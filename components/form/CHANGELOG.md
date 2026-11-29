@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.105](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.105) (11/28/2026)
+
+### Bug Fixes
+
+- **form:** Resolve display issue with form component ([fe19b3716](https://github.com/storm-software/cyclone-ui/commit/fe19b3716))
+
 ## [0.9.104](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.104) (11/28/2026)
 
 ### Updated Dependencies
