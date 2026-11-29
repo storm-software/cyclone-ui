@@ -160,33 +160,42 @@ const FormImpl = createStyledHOC(
   }
 );
 
+// The form's state options; every other prop (form attributes, styles,
+// `className`, ARIA) belongs to the `<form>` element. `disabled`, `theme`,
+// `onChange` and `onSubmit` are also View props, but the provider owns them.
+const PROVIDER_OPTIONS = new Set<string>([
+  "theme",
+  "disabled",
+  "initialValues",
+  "validate",
+  "errors",
+  "debounceMs",
+  "isEqual",
+  "defaultFieldOptions",
+  "onInitialize",
+  "onChange",
+  "onSubmit"
+] satisfies (keyof FormProviderOptions)[]);
+
 const FormGroup = ({
   children,
+  name,
   ...props
 }: FormProviderOptions & FormFrameProps) => {
-  const {
-    acceptCharset,
-    action,
-    autoComplete,
-    encType,
-    method,
-    noValidate,
-    target,
-    ...rest
-  } = props;
+  // Split by key, not by destructuring: an option the caller left out must
+  // stay absent, since the provider spreads its options over defaults (the
+  // current theme, for one).
+  const options: Record<string, unknown> = {};
+  const frameProps: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    (PROVIDER_OPTIONS.has(key) ? options : frameProps)[key] = value;
+  }
 
   return (
-    <FormProvider {...rest}>
-      <FormImpl
-        acceptCharset={acceptCharset}
-        action={action}
-        autoComplete={autoComplete}
-        encType={encType}
-        method={method}
-        noValidate={noValidate}
-        target={target}>
-        {children}
-      </FormImpl>
+    <FormProvider
+      name={name}
+      {...(options as Omit<FormProviderOptions, "name">)}>
+      <FormImpl {...frameProps}>{children}</FormImpl>
     </FormProvider>
   );
 };
