@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Modal
 
+## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.76) (11/28/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of action buttons ([777f499a5](https://github.com/storm-software/cyclone-ui/commit/777f499a5))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.110**
+- Updated **dialog** to **v0.3.111**
+- Updated **field** to **v0.5.112**
+- Updated **input** to **v0.6.112**
+- Updated **select** to **v0.6.114**
+
 ## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.75) (11/28/2026)
 
 ### Updated Dependencies

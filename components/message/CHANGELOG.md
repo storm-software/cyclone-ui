@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Message
 
+## [0.6.111](https://github.com/storm-software/cyclone-ui/releases/tag/message%400.6.111) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.111**
+- Updated **button** to **v0.6.110**
+- Updated **copy-button** to **v0.0.22**
+- Updated **toast** to **v0.0.22**
+
 ## [0.6.110](https://github.com/storm-software/cyclone-ui/releases/tag/message%400.6.110) (11/28/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.110](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.110) (11/28/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of action buttons ([777f499a5](https://github.com/storm-software/cyclone-ui/commit/777f499a5))
+
 ## [0.6.109](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.109) (11/28/2026)
 
 ### Updated Dependencies

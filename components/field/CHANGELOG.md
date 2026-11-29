@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Field
 
+## [0.5.112](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.112) (11/28/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of action buttons ([777f499a5](https://github.com/storm-software/cyclone-ui/commit/777f499a5))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.110**
+
 ## [0.5.111](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.111) (11/28/2026)
 
 ### Updated Dependencies
