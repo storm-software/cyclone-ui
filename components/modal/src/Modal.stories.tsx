@@ -228,10 +228,13 @@ const FooterActionsModal = ({
         </Modal.Body>
       </Modal.Content>
       <Modal.Footer>
-        <Modal.Footer.Actions.Secondary>
-          {secondary}
-        </Modal.Footer.Actions.Secondary>
-        <Modal.Footer.Actions.Primary>{primary}</Modal.Footer.Actions.Primary>
+        {/* In a fragment, as a layout callback would pass them. */}
+        <>
+          <Modal.Footer.Actions.Secondary>
+            {secondary}
+          </Modal.Footer.Actions.Secondary>
+          <Modal.Footer.Actions.Primary>{primary}</Modal.Footer.Actions.Primary>
+        </>
       </Modal.Footer>
     </Modal.Frame>
   </Modal>

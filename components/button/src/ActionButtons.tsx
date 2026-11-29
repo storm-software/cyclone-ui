@@ -45,8 +45,8 @@ const ActionButtonsContext = createContext<{
   gap: ActionButtonsProps["gap"];
 }>({ stacked: false, width: 0, gap: "xl" });
 
-// Each button with a unique key; a fragment counts as its children, so
-// `<>{a}{b}</>` still gives every button its own slot.
+// Each child with a unique key; a fragment counts as its children, so
+// `<>{a}{b}</>` still gives every button (or group) its own slot.
 const getButtons = (children: ReactNode, prefix = ""): [string, ReactNode][] =>
   Children.toArray(children).flatMap((child, index) => {
     const key = `${prefix}${isValidElement(child) ? child.key : index}`;
@@ -108,8 +108,9 @@ const getActionButtonsRank = (child: ReactNode) => {
  * buttons. While every button fits in one row at the widest button's width,
  * the row holds the secondary buttons at the start and the primary buttons at
  * the end. Below the `sm` breakpoint, or once they don't fit, the buttons stack
- * at full width, primary first. Without a group among its children it renders
- * them as they are.
+ * at full width, primary first, with one gap between every button. Groups may
+ * come in a fragment. Without a group among its children it renders them as
+ * they are.
  */
 const ActionButtonsImpl: FC<ActionButtonsProps> = ({
   children,
@@ -179,8 +180,9 @@ const ActionButtonsImpl: FC<ActionButtonsProps> = ({
     return () => observer.disconnect();
   }, [measure]);
 
-  const items = Children.toArray(children);
-  if (!items.some(getActionButtonsRank)) {
+  // Groups passed in a fragment (`<Footer>{actions}</Footer>`) count too.
+  const items = getButtons(children);
+  if (!items.some(([, child]) => getActionButtonsRank(child))) {
     return (
       <ActionButtonsContext.Provider value={{ ...inherited, gap }}>
         {children}
@@ -197,11 +199,15 @@ const ActionButtonsImpl: FC<ActionButtonsProps> = ({
       {...props}>
       <ActionButtonsContext.Provider
         value={{ stacked, width: layout.width, gap }}>
-        {items.sort(
-          (a, b) =>
-            (getActionButtonsRank(a) - getActionButtonsRank(b)) *
-            (stacked ? -1 : 1)
-        )}
+        {items
+          .sort(
+            ([, a], [, b]) =>
+              (getActionButtonsRank(a) - getActionButtonsRank(b)) *
+              (stacked ? -1 : 1)
+          )
+          .map(([key, child]) => (
+            <Fragment key={key}>{child}</Fragment>
+          ))}
       </ActionButtonsContext.Provider>
     </XStack>
   );

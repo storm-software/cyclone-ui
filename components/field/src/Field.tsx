@@ -137,14 +137,11 @@ const findChildElement = <TProps,>(children: ReactNode, type: unknown) =>
       isValidElement(child) && child.type === type
   );
 
-/**
- * Whether the field's label sits above its control: neither floating over it
- * nor inline beside it. The field then tightens its spacing, and its details
- * render under the label (see `FieldLabel`) instead of under the control.
- */
-const FieldLabelAboveContext = createContext(false);
+const FieldDetailsPlacementContext = createContext<"above" | "below" | null>(
+  "below"
+);
 
-const useFieldLabelAbove = () => use(FieldLabelAboveContext);
+const fieldMessageGap = "2xl";
 
 /** The ids of a field's description and messages, for `aria-describedby`. */
 const getFieldDetailsId = (name: string) => `${name}-details`;
@@ -243,7 +240,7 @@ const FieldGroupFrame = styled(YStack, {
     orientation: {
       vertical: {
         flexDirection: "column",
-        gap: "2xl"
+        gap: fieldMessageGap
       },
       horizontal: {
         flexDirection: "row",
@@ -339,7 +336,6 @@ const FieldValidationText = styled(ValidationText, {
   fontStyle: "italic",
   fontFamily: "caption",
   fontWeight: "medium",
-  marginTop: "lg",
 
   variants: {
     size: formSizeDynamic((size, env) => {
@@ -460,11 +456,16 @@ const FieldGroupInnerImpl = createStyledHOC(
       : registeredDetails;
     const hasMessages =
       messages.length > 0 || (showDisabledMessage && Boolean(disabled));
+    const detailsPlacement = labelAbove
+      ? "above"
+      : hasMessages
+        ? null
+        : "below";
     // Only the parts that are showing: details under the control give way to
     // messages, while details under an "above" label stay.
     const describedBy =
       [
-        details != null && (labelAbove || !hasMessages)
+        details != null && detailsPlacement
           ? getFieldDetailsId(presentation.id ?? name)
           : undefined,
         hasMessages ? getFieldMessagesId(presentation.id ?? name) : undefined
@@ -617,8 +618,11 @@ const FieldGroupInnerImpl = createStyledHOC(
           <FieldButtonsContext.Provider value={fieldButtons}>
             <FieldDetailsSetterContext.Provider value={setDetails}>
               <FieldDetailsContext.Provider value={details}>
-                <FieldLabelAboveContext.Provider value={labelAbove}>
-                  <YStack group={"field"} gap="md" disabled={disabled}>
+                <FieldDetailsPlacementContext.Provider value={detailsPlacement}>
+                  <YStack
+                    group={"field"}
+                    gap={fieldMessageGap}
+                    disabled={disabled}>
                     <FieldGroupFrame
                       ref={forwardedRef}
                       // A label above the control sits closer to it.
@@ -631,13 +635,9 @@ const FieldGroupInnerImpl = createStyledHOC(
                     </FieldGroupFrame>
                     <FieldValidationTextImpl
                       showDisabledMessage={showDisabledMessage}
-                      // Under a label above the control, the message's cap
-                      // height sits about as far below the control as the
-                      // label's baseline sits above it, clear of the focus ring.
-                      marginTop={labelAbove ? "lg" : "md"}
                     />
                   </YStack>
-                </FieldLabelAboveContext.Provider>
+                </FieldDetailsPlacementContext.Provider>
               </FieldDetailsContext.Provider>
             </FieldDetailsSetterContext.Provider>
           </FieldButtonsContext.Provider>
@@ -866,10 +866,8 @@ const FieldDetailsImpl = createStyledHOC(
   (props, forwardedRef) => {
     const { children, ...rest } = props;
 
-    const field = FieldApi.use();
     const setDetails = use(FieldDetailsSetterContext);
-    const messages = field.messages.get();
-    const underLabel = useFieldLabelAbove();
+    const placement = use(FieldDetailsPlacementContext);
 
     useLayoutEffect(() => {
       setDetails(children);
@@ -877,7 +875,7 @@ const FieldDetailsImpl = createStyledHOC(
       return () => setDetails(null);
     }, [children, setDetails]);
 
-    if (underLabel || (messages && messages.length > 0)) {
+    if (placement !== "below") {
       return null;
     }
 
@@ -1412,7 +1410,7 @@ const FieldLabel = createStyledHOC(
       labelVariant: registeredVariant
     } = useFieldPresentation();
     const details = use(FieldDetailsContext);
-    const detailsUnderLabel = useFieldLabelAbove();
+    const detailsUnderLabel = use(FieldDetailsPlacementContext) === "above";
     const variant = variantProp ?? labelDefaults?.variant ?? "above";
     const inline = labelDefaults?.inline;
     // Controls only hide their placeholder once the field has registered the
