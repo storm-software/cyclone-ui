@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 857 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1066 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -142,7 +142,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` suffix, for example `GithubAlt` and `MediumAlt`. The variant counts are: `regular` 844, `bold` 844, `loop` 86, `filled` 433, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1066 icons. 614 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1057, `bold` 1057, `loop` 86, `filled` 439, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -170,17 +170,27 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `AlignJustify`                 |     ✓     |   ✓    |        |          |               |
 | `AlignLeft`                    |     ✓     |   ✓    |        |          |               |
 | `AlignRight`                   |     ✓     |   ✓    |        |          |               |
+| `AlpineLinux` *                |     ✓     |   ✓    |        |          |               |
 | `Amazon` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Anchor` *                     |     ✓     |   ✓    |        |          |               |
 | `Android` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `AndroidVariant` *             |     ✓     |   ✓    |        |          |               |
+| `Ansible` *                    |     ✓     |   ✓    |        |          |               |
 | `Anthropic` *                  |     ✓     |   ✓    |        |    ✓     |               |
+| `ApacheAvro` *                 |     ✓     |   ✓    |        |          |               |
+| `ApacheKafka` *                |     ✓     |   ✓    |        |          |               |
+| `ApacheParquet` *              |     ✓     |   ✓    |        |          |               |
 | `ApiApp` *                     |     ✓     |   ✓    |        |          |               |
+| `Appimage` *                   |     ✓     |   ✓    |        |          |               |
 | `Apple` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `AppStore` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `AppStoreVariant` *            |     ✓     |   ✓    |        |          |               |
 | `Archive` *                    |     ✓     |   ✓    |        |          |               |
 | `Archive2` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `ArchiveStack` *               |     ✓     |   ✓    |        |    ✓     |               |
 | `ArchiveX` *                   |     ✓     |   ✓    |        |          |               |
+| `ArchLinux` *                  |     ✓     |   ✓    |        |          |               |
+| `Argo` *                       |     ✓     |   ✓    |        |          |               |
 | `ArrowAlignBottom`             |     ✓     |   ✓    |        |          |               |
 | `ArrowAlignCenter`             |     ✓     |   ✓    |        |          |               |
 | `ArrowAlignLeft`               |     ✓     |   ✓    |        |          |               |
@@ -220,6 +230,8 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `ArrowUpCircle`                |     ✓     |   ✓    |        |          |               |
 | `ArrowUpSquare`                |     ✓     |   ✓    |        |          |               |
 | `Article` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Arxiv` *                      |     ✓     |   ✓    |        |          |               |
+| `Asciinema` *                  |     ✓     |   ✓    |        |          |               |
 | `Asterisk` *                   |     ✓     |   ✓    |        |          |               |
 | `At`                           |     ✓     |   ✓    |        |          |               |
 | `Atom` *                       |     ✓     |   ✓    |        |    ✓     |               |
@@ -230,6 +242,8 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `AutoMode` *                   |     ✓     |   ✓    |   ✓    |          |               |
 | `Award` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `Aws` *                        |     ✓     |   ✓    |        |          |               |
+| `Babel` *                      |     ✓     |   ✓    |        |          |               |
+| `Backstage` *                  |     ✓     |   ✓    |        |          |               |
 | `BackupRestore`                |     ✓     |   ✓    |        |          |               |
 | `BadgeAccount` *               |     ✓     |   ✓    |        |    ✓     |               |
 | `BadgeAccountHorizontal` *     |     ✓     |   ✓    |        |    ✓     |               |
@@ -252,6 +266,8 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `BellPlus` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `BellRemove` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `BellRing` *                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
+| `BetterAuth` *                 |     ✓     |   ✓    |        |          |               |
+| `Biome` *                      |     ✓     |   ✓    |        |          |               |
 | `BitCoin` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Blender` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Bluesky`                      |     ✓     |   ✓    |        |    ✓     |               |
@@ -259,6 +275,7 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `BluetoothConnected` *         |     ✓     |   ✓    |        |          |               |
 | `BluetoothOff` *               |     ✓     |   ✓    |        |          |               |
 | `BluetoothSearching` *         |     ✓     |   ✓    |        |          |               |
+| `BluetoothVariant` *           |     ✓     |   ✓    |        |          |               |
 | `Bold` *                       |     ✓     |   ✓    |        |          |               |
 | `Booklet` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Bookmark` *                   |     ✓     |   ✓    |        |    ✓     |               |
@@ -282,6 +299,7 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Bug` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Bun` *                        |     ✓     |   ✓    |        |          |               |
 | `BuyMeACoffee`                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Cachyos` *                    |     ✓     |   ✓    |        |          |               |
 | `Cake`                         |     ✓     |   ✓    |        |    ✓     |               |
 | `Calendar`                     |     ✓     |   ✓    |        |          |               |
 | `Camera` *                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -309,8 +327,10 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `CellphoneKey` *               |     ✓     |   ✓    |        |          |               |
 | `CellphoneOff`                 |     ✓     |   ✓    |        |          |               |
 | `CellphoneScreenshot`          |     ✓     |   ✓    |        |          |               |
+| `Centos` *                     |     ✓     |   ✓    |        |          |               |
 | `Certificate` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `Certificate2` *               |     ✓     |   ✓    |        |    ✓     |               |
+| `ChangeDetection` *            |     ✓     |   ✓    |        |          |               |
 | `ChartArea` *                  |     ✓     |   ✓    |        |          |               |
 | `ChartBar` *                   |     ✓     |   ✓    |        |          |               |
 | `ChartCandlestick` *           |     ✓     |   ✓    |        |          |               |
@@ -365,9 +385,12 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `ChevronUp`                    |     ✓     |   ✓    |        |          |               |
 | `ChevronUpCircle`              |     ✓     |   ✓    |        |          |               |
 | `ChevronUpSquare`              |     ✓     |   ✓    |        |          |               |
+| `Chocolatey` *                 |     ✓     |   ✓    |        |          |               |
 | `Circle`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Clapperboard` *               |     ✓     |   ✓    |        |          |               |
 | `Claude` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `ClaudeCode` *                 |     ✓     |   ✓    |        |          |               |
+| `Clickhouse` *                 |     ✓     |   ✓    |        |          |               |
 | `Clipboard` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `ClipboardArrow`               |     ✓     |   ✓    |        |          |               |
 | `ClipboardCheck`               |     ✓     |   ✓    |        |          |               |
@@ -392,8 +415,12 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `CloudAltUpload`               |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `CloudDown`                    |     ✓     |   ✓    |        |          |               |
 | `Cloudflare` *                 |     ✓     |   ✓    |        |          |               |
+| `CloudflareWorkers` *          |     ✓     |   ✓    |        |          |               |
 | `CloudOff`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `CloudUp`                      |     ✓     |   ✓    |        |          |               |
+| `Cmake` *                      |     ✓     |   ✓    |        |          |               |
+| `Cncf` *                       |     ✓     |   ✓    |        |          |               |
+| `Cocoapods` *                  |     ✓     |   ✓    |        |          |               |
 | `Codepen` *                    |     ✓     |   ✓    |        |          |               |
 | `Codesandbox` *                |     ✓     |   ✓    |        |          |               |
 | `Coffee`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
@@ -403,6 +430,7 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `CogOff`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `Coin` *                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Command` *                    |     ✓     |   ✓    |        |          |               |
+| `Commitlint` *                 |     ✓     |   ✓    |        |          |               |
 | `Compass`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `CompassOff`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `Component` *                  |     ✓     |   ✓    |        |          |               |
@@ -418,6 +446,7 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `ContactsBook` *               |     ✓     |   ✓    |        |    ✓     |               |
 | `ContactsBook2` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `ContactsBook3` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `Containerd` *                 |     ✓     |   ✓    |        |          |               |
 | `Contrast` *                   |     ✓     |   ✓    |        |          |               |
 | `Cookie`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `CookieCheck`                  |     ✓     |   ✓    |        |    ✓     |               |
@@ -433,20 +462,26 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `CreditCardPlus` *             |     ✓     |   ✓    |        |          |               |
 | `CreditCardReader` *           |     ✓     |   ✓    |        |          |               |
 | `CreditCardX` *                |     ✓     |   ✓    |        |          |               |
+| `Curl` *                       |     ✓     |   ✓    |        |          |               |
 | `Currency` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `CursorAi` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `CustomerService` *            |     ✓     |   ✓    |        |    ✓     |               |
 | `CustomerService2` *           |     ✓     |   ✓    |        |    ✓     |               |
 | `Database` *                   |     ✓     |   ✓    |        |          |               |
 | `Databricks` *                 |     ✓     |   ✓    |        |          |               |
+| `DateFns` *                    |     ✓     |   ✓    |        |          |               |
+| `Dbt` *                        |     ✓     |   ✓    |        |          |               |
+| `Debian` *                     |     ✓     |   ✓    |        |          |               |
 | `Deepseek` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Dependabot` *                 |     ✓     |   ✓    |        |          |               |
 | `Dice5` *                      |     ✓     |   ✓    |        |          |               |
 | `Dices` *                      |     ✓     |   ✓    |        |          |               |
 | `Diff` *                       |     ✓     |   ✓    |        |          |               |
 | `Discord`                      |     ✓     |   ✓    |        |          |               |
 | `DiscordAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Dlthub` *                     |     ✓     |   ✓    |        |          |               |
 | `Dns` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Docker` *                     |     ✓     |   ✓    |        |          |               |
+| `Docker` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Document`                     |     ✓     |   ✓    |        |          |               |
 | `DocumentAdd`                  |     ✓     |   ✓    |        |          |               |
 | `DocumentCode`                 |     ✓     |   ✓    |        |          |               |
@@ -455,6 +490,8 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `DocumentRemove`               |     ✓     |   ✓    |        |          |               |
 | `DocumentReport`               |     ✓     |   ✓    |        |          |               |
 | `Dot` *                        |     ✓     |   ✓    |        |    ✓     |               |
+| `Dotenv` *                     |     ✓     |   ✓    |        |          |               |
+| `Dotnet` *                     |     ✓     |   ✓    |        |          |               |
 | `DotsHorizontal` *             |     ✓     |   ✓    |        |          |               |
 | `DotsVertical` *               |     ✓     |   ✓    |        |          |               |
 | `DoubleArrowHorizontal`        |     ✓     |   ✓    |        |          |               |
@@ -467,10 +504,15 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `DragHorizontal` *             |     ✓     |   ✓    |        |          |               |
 | `DragVertical` *               |     ✓     |   ✓    |        |          |               |
 | `Dribbble` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Drizzle` *                    |     ✓     |   ✓    |        |          |               |
+| `Duckdb` *                     |     ✓     |   ✓    |        |          |               |
 | `Edit`                         |     ✓     |   ✓    |        |    ✓     |               |
 | `EditFull`                     |           |        |        |    ✓     |               |
+| `Editorconfig` *               |     ✓     |   ✓    |        |          |               |
+| `Effect` *                     |     ✓     |   ✓    |        |          |               |
 | `Eject` *                      |     ✓     |   ✓    |        |          |               |
 | `Elastic` *                    |     ✓     |   ✓    |        |          |               |
+| `Element` *                    |     ✓     |   ✓    |        |          |               |
 | `Email` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailAdd` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailAi` *                    |     ✓     |   ✓    |        |    ✓     |               |
@@ -507,17 +549,26 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `EmojiSmileWink`               |     ✓     |   ✓    |        |    ✓     |               |
 | `Engine`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `EngineOff`                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Esbuild` *                    |     ✓     |   ✓    |        |          |               |
+| `Eslint` *                     |     ✓     |   ✓    |        |          |               |
 | `Eth` *                        |     ✓     |   ✓    |        |    ✓     |               |
+| `EuropeanUnion` *              |     ✓     |   ✓    |        |          |               |
 | `Exchange` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `Exchange2` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `ExchangeBox` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `ExchangeCny` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `ExchangeDollar` *             |     ✓     |   ✓    |        |    ✓     |               |
 | `ExchangeFunds` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `Expo` *                       |     ✓     |   ✓    |        |          |               |
 | `ExternalLink`                 |     ✓     |   ✓    |        |          |               |
 | `ExternalLinkRounded`          |     ✓     |   ✓    |        |          |               |
 | `Facebook` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `FacebookBox` *                |     ✓     |   ✓    |        |    ✓     |               |
+| `Fastapi` *                    |     ✓     |   ✓    |        |          |               |
+| `Fastify` *                    |     ✓     |   ✓    |        |          |               |
+| `FDroid` *                     |     ✓     |   ✓    |        |          |               |
+| `Fedora` *                     |     ✓     |   ✓    |        |          |               |
+| `Ffmpeg` *                     |     ✓     |   ✓    |        |          |               |
 | `Figma` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `File`                         |     ✓     |   ✓    |        |    ✓     |               |
 | `FileCancel`                   |     ✓     |   ✓    |        |    ✓     |               |
@@ -550,6 +601,10 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Fingerprint` *                |     ✓     |   ✓    |        |          |               |
 | `FingerprintPattern` *         |     ✓     |   ✓    |        |          |               |
 | `Flag` *                       |     ✓     |   ✓    |        |    ✓     |               |
+| `Flask` *                      |     ✓     |   ✓    |        |          |               |
+| `Flat` *                       |     ✓     |   ✓    |        |          |               |
+| `Flathub` *                    |     ✓     |   ✓    |        |          |               |
+| `Flatpak` *                    |     ✓     |   ✓    |        |          |               |
 | `FlipHorizontal` *             |     ✓     |   ✓    |        |          |               |
 | `FlipToBack` *                 |     ✓     |   ✓    |        |          |               |
 | `FlipToFront` *                |     ✓     |   ✓    |        |          |               |
@@ -580,6 +635,9 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Form` *                       |     ✓     |   ✓    |        |          |               |
 | `FormatQuoteClose` *           |     ✓     |   ✓    |        |    ✓     |               |
 | `FormatQuoteOpen` *            |     ✓     |   ✓    |        |    ✓     |               |
+| `Fossa` *                      |     ✓     |   ✓    |        |          |               |
+| `Freebsd` *                    |     ✓     |   ✓    |        |          |               |
+| `Freedesktop` *                |     ✓     |   ✓    |        |          |               |
 | `Fullscreen` *                 |     ✓     |   ✓    |        |          |               |
 | `Funds` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `Gallery` *                    |     ✓     |   ✓    |        |    ✓     |               |
@@ -590,21 +648,30 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Gemini` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Ghost` *                      |     ✓     |   ✓    |        |          |               |
 | `Gift` *                       |     ✓     |   ✓    |        |    ✓     |               |
+| `Git` *                        |     ✓     |   ✓    |        |          |               |
 | `Github` *                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `GithubAlt` *                  |     ✓     |   ✓    |        |          |               |
 | `GithubBox` *                  |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
+| `GithubSponsors` *             |     ✓     |   ✓    |        |          |               |
+| `GnuBash` *                    |     ✓     |   ✓    |        |          |               |
 | `GolfBall` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `GoogleFonts` *                |     ✓     |   ✓    |        |          |               |
+| `GoogleGemini` *               |     ✓     |   ✓    |        |          |               |
 | `GooglePlay` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `Government` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `Gps` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `GraduationCap` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `Grafana` *                    |     ✓     |   ✓    |        |          |               |
+| `Grapheneos` *                 |     ✓     |   ✓    |        |          |               |
 | `Graphql` *                    |     ✓     |   ✓    |        |          |               |
 | `Grid3`                        |     ✓     |   ✓    |        |    ✓     |               |
 | `GrokAi` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `HandClap` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Handlebars` *                 |     ✓     |   ✓    |        |          |               |
 | `HardDrive` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `Hash`                         |     ✓     |   ✓    |        |          |               |
 | `HashSmall`                    |     ✓     |   ✓    |        |          |               |
+| `HaveIBeenPwned` *             |     ✓     |   ✓    |        |          |               |
 | `HazardLights`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `HazardLightsOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `Hd` *                         |     ✓     |   ✓    |        |          |               |
@@ -618,9 +685,16 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Heart`                        |     ✓     |   ✓    |        |    ✓     |               |
 | `HeartFilledHalf`              |     ✓     |   ✓    |        |          |               |
 | `HeartHalf`                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Helm` *                       |     ✓     |   ✓    |        |          |               |
+| `Heroku` *                     |     ✓     |   ✓    |        |          |               |
+| `Hetzner` *                    |     ✓     |   ✓    |        |          |               |
 | `Home`                         |     ✓     |   ✓    |        |          |               |
+| `HomeAssistant` *              |     ✓     |   ✓    |        |          |               |
+| `Homebrew` *                   |     ✓     |   ✓    |        |          |               |
 | `HomeMd`                       |     ✓     |   ✓    |        |          |               |
 | `HomeSimple` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Hono` *                       |     ✓     |   ✓    |        |          |               |
+| `I18next` *                    |     ✓     |   ✓    |        |          |               |
 | `Iconify1`                     |     ✓     |   ✓    |        |          |               |
 | `Iconify2`                     |     ✓     |   ✓    |        |          |               |
 | `Iconify2Static`               |     ✓     |   ✓    |        |          |               |
@@ -629,14 +703,32 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `IndentDecrease` *             |     ✓     |   ✓    |        |          |               |
 | `IndentIncrease` *             |     ✓     |   ✓    |        |          |               |
 | `InformationSlabCircle` *      |     ✓     |   ✓    |        |    ✓     |               |
+| `Inkscape` *                   |     ✓     |   ✓    |        |          |               |
 | `Instagram`                    |     ✓     |   ✓    |        |          |               |
 | `Install` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `IntellijIdea` *               |     ✓     |   ✓    |        |          |               |
+| `Ios` *                        |     ✓     |   ✓    |        |          |               |
 | `Italic` *                     |     ✓     |   ✓    |        |          |               |
+| `Jest` *                       |     ✓     |   ✓    |        |          |               |
+| `Jinja` *                      |     ✓     |   ✓    |        |          |               |
+| `Jpeg` *                       |     ✓     |   ✓    |        |          |               |
+| `Json` *                       |     ✓     |   ✓    |        |          |               |
+| `JsonWebTokens` *              |     ✓     |   ✓    |        |          |               |
+| `Jupyter` *                    |     ✓     |   ✓    |        |          |               |
+| `KaliLinux` *                  |     ✓     |   ✓    |        |          |               |
+| `Kde` *                        |     ✓     |   ✓    |        |          |               |
+| `KdePlasma` *                  |     ✓     |   ✓    |        |          |               |
+| `Keepassxc` *                  |     ✓     |   ✓    |        |          |               |
 | `Key` *                        |     ✓     |   ✓    |        |    ✓     |               |
+| `Keybase` *                    |     ✓     |   ✓    |        |          |               |
 | `KeyRound` *                   |     ✓     |   ✓    |        |          |               |
 | `KeySquare` *                  |     ✓     |   ✓    |        |          |               |
 | `KeyVariant` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `Kubernetes` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Kx` *                         |     ✓     |   ✓    |        |          |               |
+| `LangchainCorporate` *         |     ✓     |   ✓    |        |          |               |
+| `Langflow` *                   |     ✓     |   ✓    |        |          |               |
+| `Langgraph` *                  |     ✓     |   ✓    |        |          |               |
 | `LanguageC` *                  |     ✓     |   ✓    |        |          |               |
 | `LanguageCpp` *                |     ✓     |   ✓    |        |          |               |
 | `LanguageCsharp` *             |     ✓     |   ✓    |        |          |               |
@@ -653,6 +745,8 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `LanguageTypescript` *         |     ✓     |   ✓    |        |    ✓     |               |
 | `Laptop`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `LaptopOff`                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Laravel` *                    |     ✓     |   ✓    |        |          |               |
+| `Launchpad` *                  |     ✓     |   ✓    |        |          |               |
 | `LayoutBottom2` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `LayoutBottombar` *            |     ✓     |   ✓    |        |    ✓     |               |
 | `LayoutBottombarCollapse` *    |     ✓     |   ✓    |        |    ✓     |               |
@@ -669,6 +763,7 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `LayoutSidebarRightCollapse` * |     ✓     |   ✓    |        |    ✓     |               |
 | `LayoutSidebarRightExpand` *   |     ✓     |   ✓    |        |    ✓     |               |
 | `LayoutTop2` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Lefthook` *                   |     ✓     |   ✓    |        |          |               |
 | `LetterSpacing` *              |     ✓     |   ✓    |        |          |               |
 | `Library` *                    |     ✓     |   ✓    |        |          |               |
 | `License` *                    |     ✓     |   ✓    |        |    ✓     |               |
@@ -679,11 +774,15 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `LineHeight` *                 |     ✓     |   ✓    |        |          |               |
 | `Link`                         |     ✓     |   ✓    |        |          |               |
 | `Linkedin` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Linux` *                      |     ✓     |   ✓    |        |          |               |
+| `LinuxFoundation` *            |     ✓     |   ✓    |        |          |               |
+| `LinuxMint` *                  |     ✓     |   ✓    |        |          |               |
 | `List`                         |     ✓     |   ✓    |        |          |               |
 | `List3`                        |     ✓     |   ✓    |        |    ✓     |               |
 | `ListBox` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `ListIndented`                 |     ✓     |   ✓    |        |          |               |
 | `ListIndentedReversed`         |     ✓     |   ✓    |        |          |               |
+| `Llvm` *                       |     ✓     |   ✓    |        |          |               |
 | `Loading`                      |           |        |   ✓    |          |               |
 | `LoadingAlt`                   |           |        |   ✓    |          |               |
 | `Lock` *                       |     ✓     |   ✓    |        |    ✓     |               |
@@ -692,8 +791,10 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `LogIn2`                       |     ✓     |   ✓    |        |          |               |
 | `Logout`                       |     ✓     |   ✓    |        |          |               |
 | `LogOut2`                      |     ✓     |   ✓    |        |          |               |
+| `Macos` *                      |     ✓     |   ✓    |        |          |               |
 | `Magnify` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Mailbox` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Make` *                       |     ✓     |   ✓    |        |          |               |
 | `MapMarker`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `MapMarkerAlt`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `MapMarkerAltOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
@@ -710,23 +811,31 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Marker`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Mastodon`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Matrix` *                     |     ✓     |   ✓    |        |          |               |
+| `Mdbook` *                     |     ✓     |   ✓    |        |          |               |
 | `MedicalServices`              |     ✓     |   ✓    |        |    ✓     |               |
 | `Medium` *                     |     ✓     |   ✓    |        |          |               |
 | `MediumAlt` *                  |     ✓     |   ✓    |        |    ✓     |               |
+| `MediumVariant` *              |     ✓     |   ✓    |        |          |               |
 | `Menu`                         |     ✓     |   ✓    |        |          |               |
 | `MenuFoldLeft`                 |     ✓     |   ✓    |        |          |               |
 | `MenuFoldRight`                |     ✓     |   ✓    |        |          |               |
 | `MenuUnfoldLeft`               |     ✓     |   ✓    |        |          |               |
 | `MenuUnfoldRight`              |     ✓     |   ✓    |        |          |               |
+| `Mermaid` *                    |     ✓     |   ✓    |        |          |               |
 | `Message` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Meta` *                       |     ✓     |   ✓    |        |    ✓     |               |
+| `MetaAi` *                     |     ✓     |   ✓    |        |          |               |
 | `Microfrontends` *             |     ✓     |   ✓    |        |          |               |
 | `Microphone` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `MicrophoneOff` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `Microsoft` *                  |     ✓     |   ✓    |        |          |               |
+| `MicrosoftStore` *             |     ✓     |   ✓    |        |          |               |
 | `MindMap` *                    |     ✓     |   ✓    |        |          |               |
 | `Minus`                        |     ✓     |   ✓    |        |          |               |
 | `MinusCircle`                  |     ✓     |   ✓    |        |    ✓     |               |
 | `MinusSquare`                  |     ✓     |   ✓    |        |    ✓     |               |
+| `ModelContextProtocol` *       |     ✓     |   ✓    |        |          |               |
+| `Monero` *                     |     ✓     |   ✓    |        |          |               |
 | `Monitor`                      |     ✓     |   ✓    |        |    ✓     |               |
 | `MonitorArrowDown`             |     ✓     |   ✓    |        |    ✓     |               |
 | `MonitorArrowUp`               |     ✓     |   ✓    |        |    ✓     |               |
@@ -741,8 +850,11 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `MoonOff`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `MoonRising`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `MoonRisingAlt`                |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
+| `MoonshotAi` *                 |     ✓     |   ✓    |        |          |               |
 | `MoonSimple`                   |     ✓     |   ✓    |        |    ✓     |               |
 | `MoonSimpleOff`                |     ✓     |   ✓    |        |    ✓     |               |
+| `Msi` *                        |     ✓     |   ✓    |        |          |               |
+| `Mullvad` *                    |     ✓     |   ✓    |        |          |               |
 | `Mushroom`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `MushroomOff`                  |     ✓     |   ✓    |        |    ✓     |               |
 | `MyLocation`                   |     ✓     |   ✓    |   ✓    |          |               |
@@ -751,25 +863,49 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `NavigationLeftUp`             |     ✓     |   ✓    |        |          |               |
 | `NavigationRightDown`          |     ✓     |   ✓    |        |          |               |
 | `NavigationRightUp`            |     ✓     |   ✓    |        |          |               |
+| `Netlify` *                    |     ✓     |   ✓    |        |          |               |
 | `Network` *                    |     ✓     |   ✓    |        |          |               |
 | `Newspaper` *                  |     ✓     |   ✓    |        |          |               |
 | `NewspaperVariant` *           |     ✓     |   ✓    |        |    ✓     |               |
 | `Nextjs` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Nix` *                        |     ✓     |   ✓    |        |          |               |
+| `Nixos` *                      |     ✓     |   ✓    |        |          |               |
 | `Notebook` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `NotepadPlusPlus` *            |     ✓     |   ✓    |        |          |               |
 | `Notion` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Npmjs` *                      |     ✓     |   ✓    |        |    ✓     |               |
+| `Nuget` *                      |     ✓     |   ✓    |        |          |               |
+| `Nuxt` *                       |     ✓     |   ✓    |        |          |               |
+| `Nx` *                         |     ✓     |   ✓    |        |          |               |
 | `Oauth` *                      |     ✓     |   ✓    |        |          |               |
+| `Omarchy` *                    |     ✓     |   ✓    |        |          |               |
+| `Onnx` *                       |     ✓     |   ✓    |        |          |               |
 | `Openai` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `OpenapiInitiative` *          |     ✓     |   ✓    |        |          |               |
+| `Openbsd` *                    |     ✓     |   ✓    |        |          |               |
+| `OpenBugBounty` *              |     ✓     |   ✓    |        |          |               |
+| `Opencode` *                   |     ✓     |   ✓    |        |          |               |
+| `OpenCollective` *             |     ✓     |   ✓    |        |          |               |
+| `Openid` *                     |     ✓     |   ✓    |        |          |               |
+| `Openlayers` *                 |     ✓     |   ✓    |        |          |               |
 | `OpenSourceInitiative` *       |     ✓     |   ✓    |        |    ✓     |               |
+| `Openstreetmap` *              |     ✓     |   ✓    |        |          |               |
+| `Opensuse` *                   |     ✓     |   ✓    |        |          |               |
+| `Opentelemetry` *              |     ✓     |   ✓    |        |          |               |
+| `Opentofu` *                   |     ✓     |   ✓    |        |          |               |
+| `Openvpn` *                    |     ✓     |   ✓    |        |          |               |
+| `Oracle` *                     |     ✓     |   ✓    |        |          |               |
 | `OrganizationChart` *          |     ✓     |   ✓    |        |          |               |
 | `Outbox` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `Owasp` *                      |     ✓     |   ✓    |        |          |               |
+| `Oxc` *                        |     ✓     |   ✓    |        |          |               |
 | `Paintbrush` *                 |     ✓     |   ✓    |        |          |               |
 | `PaintbrushVertical` *         |     ✓     |   ✓    |        |          |               |
 | `PaintDrop`                    |     ✓     |   ✓    |        |    ✓     |               |
 | `PaintDropHalf`                |           |        |        |    ✓     |               |
 | `Palette` *                    |     ✓     |   ✓    |        |          |               |
 | `PaletteSwatchVariant` *       |     ✓     |   ✓    |        |    ✓     |               |
+| `Pandas` *                     |     ✓     |   ✓    |        |          |               |
 | `Paperclip` *                  |     ✓     |   ✓    |        |          |               |
 | `Patreon`                      |     ✓     |   ✓    |        |          |               |
 | `PatreonAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |
@@ -793,7 +929,9 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `PhoneOff`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `PhoneOutgoing`                |     ✓     |   ✓    |        |    ✓     |               |
 | `PhoneRemove`                  |     ✓     |   ✓    |        |    ✓     |               |
+| `Pi` *                         |     ✓     |   ✓    |        |          |               |
 | `Pin` *                        |     ✓     |   ✓    |        |    ✓     |               |
+| `Pino` *                       |     ✓     |   ✓    |        |          |               |
 | `Pixelfed`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Pizza`                        |     ✓     |   ✓    |        |    ✓     |               |
 | `PizzaOff`                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -801,33 +939,63 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `PlayingCards` *               |     ✓     |   ✓    |        |          |               |
 | `PlayingCardsFan` *            |     ✓     |   ✓    |        |          |               |
 | `PlayOff`                      |     ✓     |   ✓    |        |    ✓     |               |
+| `Playwright` *                 |     ✓     |   ✓    |        |          |               |
 | `Pleroma`                      |     ✓     |   ✓    |        |          |               |
 | `Plus`                         |     ✓     |   ✓    |        |          |               |
 | `PlusCircle`                   |     ✓     |   ✓    |        |    ✓     |               |
 | `PlusSquare`                   |     ✓     |   ✓    |        |    ✓     |               |
 | `Pnpm` *                       |     ✓     |   ✓    |        |          |               |
 | `Podcast` *                    |     ✓     |   ✓    |        |          |               |
+| `Polars` *                     |     ✓     |   ✓    |        |          |               |
+| `Postgresql` *                 |     ✓     |   ✓    |        |          |               |
 | `Power` *                      |     ✓     |   ✓    |        |          |               |
 | `Powershell` *                 |     ✓     |   ✓    |        |          |               |
+| `Prettier` *                   |     ✓     |   ✓    |        |          |               |
 | `Prisma` *                     |     ✓     |   ✓    |        |          |               |
 | `ProductHunt` *                |     ✓     |   ✓    |        |    ✓     |               |
+| `ProductHuntVariant` *         |     ✓     |   ✓    |        |          |               |
+| `Prometheus` *                 |     ✓     |   ✓    |        |          |               |
+| `Proton` *                     |     ✓     |   ✓    |        |          |               |
+| `ProtonCalendar` *             |     ✓     |   ✓    |        |          |               |
+| `ProtonDrive` *                |     ✓     |   ✓    |        |          |               |
+| `ProtonMail` *                 |     ✓     |   ✓    |        |          |               |
+| `ProtonVpn` *                  |     ✓     |   ✓    |        |          |               |
+| `Pulumi` *                     |     ✓     |   ✓    |        |          |               |
+| `Puppeteer` *                  |     ✓     |   ✓    |        |          |               |
 | `Puzzle` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `Pydantic` *                   |     ✓     |   ✓    |        |          |               |
+| `Pypi` *                       |     ✓     |   ✓    |        |          |               |
+| `Pypy` *                       |     ✓     |   ✓    |        |          |               |
+| `Pyscaffold` *                 |     ✓     |   ✓    |        |          |               |
+| `Pytorch` *                    |     ✓     |   ✓    |        |          |               |
+| `Pyup` *                       |     ✓     |   ✓    |        |          |               |
 | `Qrcode` *                     |     ✓     |   ✓    |        |          |               |
+| `QubesOs` *                    |     ✓     |   ✓    |        |          |               |
 | `Question`                     |     ✓     |   ✓    |        |          |               |
 | `QuestionCircle` *             |     ✓     |   ✓    |        |    ✓     |               |
 | `QuestionSquare` *             |     ✓     |   ✓    |        |    ✓     |               |
 | `QwenAi` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Radar` *                      |     ✓     |   ✓    |        |    ✓     |               |
+| `Railway` *                    |     ✓     |   ✓    |        |          |               |
 | `Reactjs` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `ReactQuery` *                 |     ✓     |   ✓    |        |          |               |
+| `ReactTable` *                 |     ✓     |   ✓    |        |          |               |
 | `Reddit`                       |     ✓     |   ✓    |   ✓    |          |               |
 | `Reddit2` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `RedditCircle`                 |     ✓     |   ✓    |   ✓    |          |               |
+| `RedHat` *                     |     ✓     |   ✓    |        |          |               |
 | `Regex` *                      |     ✓     |   ✓    |        |          |               |
 | `Remove`                       |     ✓     |   ✓    |        |          |               |
+| `Render` *                     |     ✓     |   ✓    |        |          |               |
+| `Renovate` *                   |     ✓     |   ✓    |        |          |               |
 | `Reply` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `ReplyAll` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Resend` *                     |     ✓     |   ✓    |        |          |               |
+| `Robinhood` *                  |     ✓     |   ✓    |        |          |               |
 | `Robot` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `RobotArm` *                   |     ✓     |   ✓    |        |          |               |
+| `Rolldown` *                   |     ✓     |   ✓    |        |          |               |
+| `Rollup` *                     |     ✓     |   ✓    |        |          |               |
 | `Rotate180`                    |     ✓     |   ✓    |        |          |               |
 | `Rotate270`                    |     ✓     |   ✓    |        |          |               |
 | `Rotate90`                     |     ✓     |   ✓    |        |          |               |
@@ -842,6 +1010,7 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `RulerDimensionLine` *         |     ✓     |   ✓    |        |          |               |
 | `Safe2` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `SafeSquare` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Sap` *                        |     ✓     |   ✓    |        |          |               |
 | `SatelliteUplink` *            |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `SatelliteVariant` *           |     ✓     |   ✓    |        |    ✓     |               |
 | `Save` *                       |     ✓     |   ✓    |        |          |               |
@@ -853,6 +1022,8 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Search`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Security`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `SecurityOff`                  |     ✓     |   ✓    |        |    ✓     |               |
+| `SemanticRelease` *            |     ✓     |   ✓    |        |          |               |
+| `Semver` *                     |     ✓     |   ✓    |        |          |               |
 | `Send` *                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Sentry` *                     |     ✓     |   ✓    |        |          |               |
 | `Server` *                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -869,7 +1040,9 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Skull` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `Slack` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `Slideshow` *                  |     ✓     |   ✓    |        |    ✓     |               |
+| `Snapcraft` *                  |     ✓     |   ✓    |        |          |               |
 | `Snowflake` *                  |     ✓     |   ✓    |        |          |               |
+| `Solidity` *                   |     ✓     |   ✓    |        |          |               |
 | `SortAscending` *              |     ✓     |   ✓    |        |          |               |
 | `SortDescending` *             |     ✓     |   ✓    |        |          |               |
 | `Soundcloud`                   |     ✓     |   ✓    |        |          |               |
@@ -898,13 +1071,19 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Stormie` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Storybook` *                  |     ✓     |   ✓    |        |          |               |
 | `Strikethrough` *              |     ✓     |   ✓    |        |          |               |
+| `Stylelint` *                  |     ✓     |   ✓    |        |          |               |
 | `Subscript` *                  |     ✓     |   ✓    |        |          |               |
+| `Substack` *                   |     ✓     |   ✓    |        |          |               |
 | `Sunny`                        |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `SunnyOff`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `SunnyOutline`                 |     ✓     |   ✓    |   ✓    |          |               |
 | `SunRising`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `Superscript` *                |     ✓     |   ✓    |        |          |               |
 | `Survey` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `Suse` *                       |     ✓     |   ✓    |        |          |               |
+| `Svg` *                        |     ✓     |   ✓    |        |          |               |
+| `Swagger` *                    |     ✓     |   ✓    |        |          |               |
+| `Swc` *                        |     ✓     |   ✓    |        |          |               |
 | `Switch`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `SwitchOff`                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Tablet`                       |     ✓     |   ✓    |        |          |               |
@@ -916,10 +1095,16 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Tag` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `TagOff` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `TagPlus` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Tails` *                      |     ✓     |   ✓    |        |          |               |
+| `Tailscale` *                  |     ✓     |   ✓    |        |          |               |
 | `Tailwind` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Talos` *                      |     ✓     |   ✓    |        |          |               |
+| `Tanstack` *                   |     ✓     |   ✓    |        |          |               |
 | `Target` *                     |     ✓     |   ✓    |        |          |               |
+| `Tauri` *                      |     ✓     |   ✓    |        |          |               |
 | `Telegram` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `Telegram2` *                  |     ✓     |   ✓    |        |    ✓     |               |
+| `TelegramVariant` *            |     ✓     |   ✓    |        |          |               |
 | `TerminalBox` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `Terraform` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `TextBox`                      |     ✓     |   ✓    |        |          |               |
@@ -927,32 +1112,41 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Threejs` *                    |     ✓     |   ✓    |        |          |               |
 | `ThumbsDown` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `ThumbsUp` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Thunderbird` *                |     ✓     |   ✓    |        |          |               |
 | `Tiktok`                       |     ✓     |   ✓    |        |          |               |
 | `Timeline` *                   |     ✓     |   ✓    |        |          |               |
 | `Tor` *                        |     ✓     |   ✓    |        |    ✓     |               |
+| `TorBrowser` *                 |     ✓     |   ✓    |        |          |               |
+| `TorProject` *                 |     ✓     |   ✓    |        |          |               |
 | `TowerControl` *               |     ✓     |   ✓    |        |          |               |
+| `Tradingview` *                |     ✓     |   ✓    |        |          |               |
 | `Trash`                        |     ✓     |   ✓    |        |          |               |
 | `TrayArrowDown` *              |     ✓     |   ✓    |   ✓    |          |               |
 | `TrayArrowUp` *                |     ✓     |   ✓    |   ✓    |          |               |
 | `Trophy` *                     |     ✓     |   ✓    |        |          |               |
+| `Trpc` *                       |     ✓     |   ✓    |        |          |               |
 | `Tune` *                       |     ✓     |   ✓    |   ✓    |          |               |
 | `TuneVertical` *               |     ✓     |   ✓    |   ✓    |          |               |
+| `Turborepo` *                  |     ✓     |   ✓    |        |          |               |
 | `TurnLeft`                     |     ✓     |   ✓    |        |          |               |
 | `TurnRight`                    |     ✓     |   ✓    |        |          |               |
 | `TurnSharpLeft`                |     ✓     |   ✓    |        |          |               |
 | `TurnSharpRight`               |     ✓     |   ✓    |        |          |               |
 | `TurnSlightLeft`               |     ✓     |   ✓    |        |          |               |
 | `TurnSlightRight`              |     ✓     |   ✓    |        |          |               |
+| `Tuta` *                       |     ✓     |   ✓    |        |          |               |
 | `Tv` *                         |     ✓     |   ✓    |        |          |               |
 | `TvMinimal` *                  |     ✓     |   ✓    |        |          |               |
 | `Twitter`                      |     ✓     |   ✓    |        |    ✓     |               |
 | `TwitterX`                     |     ✓     |   ✓    |        |          |               |
 | `TwitterXAlt`                  |     ✓     |   ✓    |        |          |               |
 | `TwoFactorAuthentication` *    |     ✓     |   ✓    |        |          |               |
+| `Ubuntu` *                     |     ✓     |   ✓    |        |          |               |
 | `Underline` *                  |     ✓     |   ✓    |        |          |               |
 | `Undo` *                       |     ✓     |   ✓    |        |          |               |
 | `Undo2` *                      |     ✓     |   ✓    |        |          |               |
 | `Uninstall` *                  |     ✓     |   ✓    |        |    ✓     |               |
+| `Unpkg` *                      |     ✓     |   ✓    |        |          |               |
 | `Unsplash` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `Update` *                     |     ✓     |   ✓    |   ✓    |          |               |
 | `Upload`                       |     ✓     |   ✓    |   ✓    |          |               |
@@ -963,6 +1157,9 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `UsbFlashDrive` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `UTurnLeft`                    |     ✓     |   ✓    |        |          |               |
 | `UTurnRight`                   |     ✓     |   ✓    |        |          |               |
+| `Uv` *                         |     ✓     |   ✓    |        |          |               |
+| `V0` *                         |     ✓     |   ✓    |        |          |               |
+| `V8` *                         |     ✓     |   ✓    |        |          |               |
 | `ValignBaseline`               |     ✓     |   ✓    |        |          |               |
 | `ValignBottom`                 |     ✓     |   ✓    |        |          |               |
 | `ValignMiddle`                 |     ✓     |   ✓    |        |          |               |
@@ -972,7 +1169,13 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `Video` *                      |     ✓     |   ✓    |        |          |               |
 | `VideoOff` *                   |     ✓     |   ✓    |        |          |               |
 | `VisualStudio` *               |     ✓     |   ✓    |        |          |               |
+| `VisualStudioAppCenter` *      |     ✓     |   ✓    |        |          |               |
+| `VisualStudioCode` *           |     ✓     |   ✓    |        |          |               |
+| `VisualStudioVariant` *        |     ✓     |   ✓    |        |          |               |
+| `Visx` *                       |     ✓     |   ✓    |        |          |               |
 | `Vite` *                       |     ✓     |   ✓    |        |          |               |
+| `Vitest` *                     |     ✓     |   ✓    |        |          |               |
+| `ViteVariant` *                |     ✓     |   ✓    |        |          |               |
 | `VoiceAi` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Voicemail` *                  |     ✓     |   ✓    |        |          |               |
 | `VolumeHigh`                   |     ✓     |   ✓    |        |    ✓     |               |
@@ -996,13 +1199,19 @@ The catalog has 857 icons. 405 of them (marked *) are drawn for Cyclone UI in th
 | `WaterOff`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `WeatherCloudy`                |           |        |   ✓    |          |               |
 | `Web` *                        |     ✓     |   ✓    |        |          |               |
+| `Webassembly` *                |     ✓     |   ✓    |        |          |               |
+| `Webauthn` *                   |     ✓     |   ✓    |        |          |               |
 | `WebBox` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Webhook` *                    |     ✓     |   ✓    |        |          |               |
+| `Webpack` *                    |     ✓     |   ✓    |        |          |               |
+| `Whitesource` *                |     ✓     |   ✓    |        |          |               |
 | `Windows` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Wrench` *                     |     ✓     |   ✓    |        |          |               |
-| `Yarn` *                       |     ✓     |   ✓    |        |          |               |
+| `Yarn` *                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Ycombinator` *                |     ✓     |   ✓    |        |          |               |
 | `Youtube`                      |     ✓     |   ✓    |        |    ✓     |               |
+| `Yubico` *                     |     ✓     |   ✓    |        |          |               |
+| `Zx` *                         |     ✓     |   ✓    |        |          |               |
 
 ## Related
 

@@ -2102,6 +2102,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/AlpineLinux.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Amazon.tsx",
           "type": "registry:component"
         },
@@ -2114,11 +2118,35 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/AndroidVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ansible.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Anthropic.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ApacheAvro.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ApacheKafka.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ApacheParquet.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ApiApp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Appimage.tsx",
           "type": "registry:component"
         },
         {
@@ -2127,6 +2155,10 @@
         },
         {
           "path": "components/icons/src/icons/AppStore.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AppStoreVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -2143,6 +2175,14 @@
         },
         {
           "path": "components/icons/src/icons/ArchiveX.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ArchLinux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Argo.tsx",
           "type": "registry:component"
         },
         {
@@ -2302,6 +2342,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Arxiv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Asciinema.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Asterisk.tsx",
           "type": "registry:component"
         },
@@ -2339,6 +2387,14 @@
         },
         {
           "path": "components/icons/src/icons/Aws.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Babel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Backstage.tsx",
           "type": "registry:component"
         },
         {
@@ -2430,6 +2486,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/BetterAuth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Biome.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/BitCoin.tsx",
           "type": "registry:component"
         },
@@ -2455,6 +2519,10 @@
         },
         {
           "path": "components/icons/src/icons/BluetoothSearching.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BluetoothVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -2547,6 +2615,10 @@
         },
         {
           "path": "components/icons/src/icons/BuyMeACoffee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cachyos.tsx",
           "type": "registry:component"
         },
         {
@@ -2658,11 +2730,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Centos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Certificate.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Certificate2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChangeDetection.tsx",
           "type": "registry:component"
         },
         {
@@ -2882,6 +2962,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Chocolatey.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Circle.tsx",
           "type": "registry:component"
         },
@@ -2891,6 +2975,14 @@
         },
         {
           "path": "components/icons/src/icons/Claude.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ClaudeCode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Clickhouse.tsx",
           "type": "registry:component"
         },
         {
@@ -2990,11 +3082,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/CloudflareWorkers.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/CloudOff.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/CloudUp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cmake.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cncf.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cocoapods.tsx",
           "type": "registry:component"
         },
         {
@@ -3031,6 +3139,10 @@
         },
         {
           "path": "components/icons/src/icons/Command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Commitlint.tsx",
           "type": "registry:component"
         },
         {
@@ -3094,6 +3206,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Containerd.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Contrast.tsx",
           "type": "registry:component"
         },
@@ -3154,6 +3270,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Curl.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Currency.tsx",
           "type": "registry:component"
         },
@@ -3178,7 +3298,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/DateFns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dbt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Debian.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Deepseek.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dependabot.tsx",
           "type": "registry:component"
         },
         {
@@ -3199,6 +3335,10 @@
         },
         {
           "path": "components/icons/src/icons/DiscordAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dlthub.tsx",
           "type": "registry:component"
         },
         {
@@ -3239,6 +3379,14 @@
         },
         {
           "path": "components/icons/src/icons/Dot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dotenv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dotnet.tsx",
           "type": "registry:component"
         },
         {
@@ -3290,6 +3438,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Drizzle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Duckdb.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Edit.tsx",
           "type": "registry:component"
         },
@@ -3298,11 +3454,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Editorconfig.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Effect.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Eject.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Elastic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Element.tsx",
           "type": "registry:component"
         },
         {
@@ -3450,7 +3618,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Esbuild.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Eslint.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Eth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EuropeanUnion.tsx",
           "type": "registry:component"
         },
         {
@@ -3478,6 +3658,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Expo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ExternalLink.tsx",
           "type": "registry:component"
         },
@@ -3491,6 +3675,26 @@
         },
         {
           "path": "components/icons/src/icons/FacebookBox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fastapi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fastify.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/FDroid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fedora.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ffmpeg.tsx",
           "type": "registry:component"
         },
         {
@@ -3622,6 +3826,22 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Flask.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flathub.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flatpak.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/FlipHorizontal.tsx",
           "type": "registry:component"
         },
@@ -3742,6 +3962,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Fossa.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Freebsd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Freedesktop.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Fullscreen.tsx",
           "type": "registry:component"
         },
@@ -3782,6 +4014,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Git.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Github.tsx",
           "type": "registry:component"
         },
@@ -3794,7 +4030,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/GithubSponsors.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GnuBash.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/GolfBall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GoogleFonts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GoogleGemini.tsx",
           "type": "registry:component"
         },
         {
@@ -3814,6 +4066,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Grafana.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Grapheneos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Graphql.tsx",
           "type": "registry:component"
         },
@@ -3830,6 +4090,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Handlebars.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/HardDrive.tsx",
           "type": "registry:component"
         },
@@ -3839,6 +4103,10 @@
         },
         {
           "path": "components/icons/src/icons/HashSmall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/HaveIBeenPwned.tsx",
           "type": "registry:component"
         },
         {
@@ -3894,7 +4162,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Helm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heroku.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Hetzner.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/HomeAssistant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Homebrew.tsx",
           "type": "registry:component"
         },
         {
@@ -3903,6 +4191,14 @@
         },
         {
           "path": "components/icons/src/icons/HomeSimple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Hono.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/I18next.tsx",
           "type": "registry:component"
         },
         {
@@ -3938,6 +4234,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Inkscape.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Instagram.tsx",
           "type": "registry:component"
         },
@@ -3946,11 +4246,63 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/IntellijIdea.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ios.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Italic.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Jest.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jinja.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jpeg.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Json.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/JsonWebTokens.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jupyter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/KaliLinux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Kde.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/KdePlasma.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Keepassxc.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Key.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Keybase.tsx",
           "type": "registry:component"
         },
         {
@@ -3967,6 +4319,22 @@
         },
         {
           "path": "components/icons/src/icons/Kubernetes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Kx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LangchainCorporate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Langflow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Langgraph.tsx",
           "type": "registry:component"
         },
         {
@@ -4034,6 +4402,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Laravel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Launchpad.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/LayoutBottom2.tsx",
           "type": "registry:component"
         },
@@ -4098,6 +4474,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Lefthook.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/LetterSpacing.tsx",
           "type": "registry:component"
         },
@@ -4138,6 +4518,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Linux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LinuxFoundation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LinuxMint.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/List.tsx",
           "type": "registry:component"
         },
@@ -4155,6 +4547,10 @@
         },
         {
           "path": "components/icons/src/icons/ListIndentedReversed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Llvm.tsx",
           "type": "registry:component"
         },
         {
@@ -4190,11 +4586,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Macos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Magnify.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Mailbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Make.tsx",
           "type": "registry:component"
         },
         {
@@ -4262,6 +4666,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Mdbook.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MedicalServices.tsx",
           "type": "registry:component"
         },
@@ -4271,6 +4679,10 @@
         },
         {
           "path": "components/icons/src/icons/MediumAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MediumVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -4294,11 +4706,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Mermaid.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Message.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Meta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MetaAi.tsx",
           "type": "registry:component"
         },
         {
@@ -4311,6 +4731,14 @@
         },
         {
           "path": "components/icons/src/icons/MicrophoneOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Microsoft.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftStore.tsx",
           "type": "registry:component"
         },
         {
@@ -4327,6 +4755,14 @@
         },
         {
           "path": "components/icons/src/icons/MinusSquare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ModelContextProtocol.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Monero.tsx",
           "type": "registry:component"
         },
         {
@@ -4386,11 +4822,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/MoonshotAi.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MoonSimple.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/MoonSimpleOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Msi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Mullvad.tsx",
           "type": "registry:component"
         },
         {
@@ -4426,6 +4874,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Netlify.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Network.tsx",
           "type": "registry:component"
         },
@@ -4446,7 +4898,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Nixos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Notebook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/NotepadPlusPlus.tsx",
           "type": "registry:component"
         },
         {
@@ -4458,7 +4918,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Nuget.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nuxt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nx.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Oauth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Omarchy.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Onnx.tsx",
           "type": "registry:component"
         },
         {
@@ -4466,7 +4946,59 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/OpenapiInitiative.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openbsd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/OpenBugBounty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opencode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/OpenCollective.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openlayers.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/OpenSourceInitiative.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openstreetmap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opensuse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opentelemetry.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opentofu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openvpn.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Oracle.tsx",
           "type": "registry:component"
         },
         {
@@ -4475,6 +5007,14 @@
         },
         {
           "path": "components/icons/src/icons/Outbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Owasp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Oxc.tsx",
           "type": "registry:component"
         },
         {
@@ -4499,6 +5039,10 @@
         },
         {
           "path": "components/icons/src/icons/PaletteSwatchVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pandas.tsx",
           "type": "registry:component"
         },
         {
@@ -4594,7 +5138,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pi.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Pin.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pino.tsx",
           "type": "registry:component"
         },
         {
@@ -4626,6 +5178,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Playwright.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Pleroma.tsx",
           "type": "registry:component"
         },
@@ -4650,11 +5206,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Polars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Postgresql.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Power.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Powershell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Prettier.tsx",
           "type": "registry:component"
         },
         {
@@ -4666,11 +5234,75 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ProductHuntVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Prometheus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Proton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonCalendar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonDrive.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonMail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonVpn.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pulumi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Puppeteer.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Puzzle.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pydantic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pypi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pypy.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pyscaffold.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pytorch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pyup.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Qrcode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/QubesOs.tsx",
           "type": "registry:component"
         },
         {
@@ -4694,7 +5326,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Railway.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Reactjs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ReactQuery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ReactTable.tsx",
           "type": "registry:component"
         },
         {
@@ -4710,11 +5354,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/RedHat.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Regex.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Remove.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Render.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Renovate.tsx",
           "type": "registry:component"
         },
         {
@@ -4726,11 +5382,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Resend.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Robinhood.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Robot.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/RobotArm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Rolldown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Rollup.tsx",
           "type": "registry:component"
         },
         {
@@ -4790,6 +5462,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Sap.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/SatelliteUplink.tsx",
           "type": "registry:component"
         },
@@ -4831,6 +5507,14 @@
         },
         {
           "path": "components/icons/src/icons/SecurityOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/SemanticRelease.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Semver.tsx",
           "type": "registry:component"
         },
         {
@@ -4898,7 +5582,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Snapcraft.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Snowflake.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Solidity.tsx",
           "type": "registry:component"
         },
         {
@@ -5014,7 +5706,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Stylelint.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Subscript.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Substack.tsx",
           "type": "registry:component"
         },
         {
@@ -5039,6 +5739,22 @@
         },
         {
           "path": "components/icons/src/icons/Survey.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Suse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Svg.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Swagger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Swc.tsx",
           "type": "registry:component"
         },
         {
@@ -5086,11 +5802,31 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Tails.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tailscale.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tailwind.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Talos.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tanstack.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Target.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tauri.tsx",
           "type": "registry:component"
         },
         {
@@ -5099,6 +5835,10 @@
         },
         {
           "path": "components/icons/src/icons/Telegram2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TelegramVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -5130,6 +5870,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Thunderbird.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tiktok.tsx",
           "type": "registry:component"
         },
@@ -5142,7 +5886,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/TorBrowser.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TorProject.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/TowerControl.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tradingview.tsx",
           "type": "registry:component"
         },
         {
@@ -5162,11 +5918,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Trpc.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tune.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/TuneVertical.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Turborepo.tsx",
           "type": "registry:component"
         },
         {
@@ -5194,6 +5958,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Tuta.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tv.tsx",
           "type": "registry:component"
         },
@@ -5218,6 +5986,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Ubuntu.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Underline.tsx",
           "type": "registry:component"
         },
@@ -5231,6 +6003,10 @@
         },
         {
           "path": "components/icons/src/icons/Uninstall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Unpkg.tsx",
           "type": "registry:component"
         },
         {
@@ -5274,6 +6050,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Uv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/V0.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/V8.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ValignBaseline.tsx",
           "type": "registry:component"
         },
@@ -5310,7 +6098,31 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/VisualStudioAppCenter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VisualStudioCode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VisualStudioVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Visx.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Vite.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Vitest.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ViteVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -5406,11 +6218,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Webassembly.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Webauthn.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/WebBox.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Webhook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Webpack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Whitesource.tsx",
           "type": "registry:component"
         },
         {
@@ -5431,6 +6259,14 @@
         },
         {
           "path": "components/icons/src/icons/Youtube.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Yubico.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Zx.tsx",
           "type": "registry:component"
         },
         {

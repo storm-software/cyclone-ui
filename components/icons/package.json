@@ -163,6 +163,10 @@
       "import": "./dist/icons/AlignRight.mjs",
       "require": "./dist/icons/AlignRight.cjs"
     },
+    "./icons/AlpineLinux": {
+      "import": "./dist/icons/AlpineLinux.mjs",
+      "require": "./dist/icons/AlpineLinux.cjs"
+    },
     "./icons/Amazon": {
       "import": "./dist/icons/Amazon.mjs",
       "require": "./dist/icons/Amazon.cjs"
@@ -175,13 +179,37 @@
       "import": "./dist/icons/Android.mjs",
       "require": "./dist/icons/Android.cjs"
     },
+    "./icons/AndroidVariant": {
+      "import": "./dist/icons/AndroidVariant.mjs",
+      "require": "./dist/icons/AndroidVariant.cjs"
+    },
+    "./icons/Ansible": {
+      "import": "./dist/icons/Ansible.mjs",
+      "require": "./dist/icons/Ansible.cjs"
+    },
     "./icons/Anthropic": {
       "import": "./dist/icons/Anthropic.mjs",
       "require": "./dist/icons/Anthropic.cjs"
     },
+    "./icons/ApacheAvro": {
+      "import": "./dist/icons/ApacheAvro.mjs",
+      "require": "./dist/icons/ApacheAvro.cjs"
+    },
+    "./icons/ApacheKafka": {
+      "import": "./dist/icons/ApacheKafka.mjs",
+      "require": "./dist/icons/ApacheKafka.cjs"
+    },
+    "./icons/ApacheParquet": {
+      "import": "./dist/icons/ApacheParquet.mjs",
+      "require": "./dist/icons/ApacheParquet.cjs"
+    },
     "./icons/ApiApp": {
       "import": "./dist/icons/ApiApp.mjs",
       "require": "./dist/icons/ApiApp.cjs"
+    },
+    "./icons/Appimage": {
+      "import": "./dist/icons/Appimage.mjs",
+      "require": "./dist/icons/Appimage.cjs"
     },
     "./icons/Apple": {
       "import": "./dist/icons/Apple.mjs",
@@ -190,6 +218,10 @@
     "./icons/AppStore": {
       "import": "./dist/icons/AppStore.mjs",
       "require": "./dist/icons/AppStore.cjs"
+    },
+    "./icons/AppStoreVariant": {
+      "import": "./dist/icons/AppStoreVariant.mjs",
+      "require": "./dist/icons/AppStoreVariant.cjs"
     },
     "./icons/Archive": {
       "import": "./dist/icons/Archive.mjs",
@@ -206,6 +238,14 @@
     "./icons/ArchiveX": {
       "import": "./dist/icons/ArchiveX.mjs",
       "require": "./dist/icons/ArchiveX.cjs"
+    },
+    "./icons/ArchLinux": {
+      "import": "./dist/icons/ArchLinux.mjs",
+      "require": "./dist/icons/ArchLinux.cjs"
+    },
+    "./icons/Argo": {
+      "import": "./dist/icons/Argo.mjs",
+      "require": "./dist/icons/Argo.cjs"
     },
     "./icons/ArrowAlignBottom": {
       "import": "./dist/icons/ArrowAlignBottom.mjs",
@@ -363,6 +403,14 @@
       "import": "./dist/icons/Article.mjs",
       "require": "./dist/icons/Article.cjs"
     },
+    "./icons/Arxiv": {
+      "import": "./dist/icons/Arxiv.mjs",
+      "require": "./dist/icons/Arxiv.cjs"
+    },
+    "./icons/Asciinema": {
+      "import": "./dist/icons/Asciinema.mjs",
+      "require": "./dist/icons/Asciinema.cjs"
+    },
     "./icons/Asterisk": {
       "import": "./dist/icons/Asterisk.mjs",
       "require": "./dist/icons/Asterisk.cjs"
@@ -402,6 +450,14 @@
     "./icons/Aws": {
       "import": "./dist/icons/Aws.mjs",
       "require": "./dist/icons/Aws.cjs"
+    },
+    "./icons/Babel": {
+      "import": "./dist/icons/Babel.mjs",
+      "require": "./dist/icons/Babel.cjs"
+    },
+    "./icons/Backstage": {
+      "import": "./dist/icons/Backstage.mjs",
+      "require": "./dist/icons/Backstage.cjs"
     },
     "./icons/BackupRestore": {
       "import": "./dist/icons/BackupRestore.mjs",
@@ -491,6 +547,14 @@
       "import": "./dist/icons/BellRing.mjs",
       "require": "./dist/icons/BellRing.cjs"
     },
+    "./icons/BetterAuth": {
+      "import": "./dist/icons/BetterAuth.mjs",
+      "require": "./dist/icons/BetterAuth.cjs"
+    },
+    "./icons/Biome": {
+      "import": "./dist/icons/Biome.mjs",
+      "require": "./dist/icons/Biome.cjs"
+    },
     "./icons/BitCoin": {
       "import": "./dist/icons/BitCoin.mjs",
       "require": "./dist/icons/BitCoin.cjs"
@@ -518,6 +582,10 @@
     "./icons/BluetoothSearching": {
       "import": "./dist/icons/BluetoothSearching.mjs",
       "require": "./dist/icons/BluetoothSearching.cjs"
+    },
+    "./icons/BluetoothVariant": {
+      "import": "./dist/icons/BluetoothVariant.mjs",
+      "require": "./dist/icons/BluetoothVariant.cjs"
     },
     "./icons/Bold": {
       "import": "./dist/icons/Bold.mjs",
@@ -610,6 +678,10 @@
     "./icons/BuyMeACoffee": {
       "import": "./dist/icons/BuyMeACoffee.mjs",
       "require": "./dist/icons/BuyMeACoffee.cjs"
+    },
+    "./icons/Cachyos": {
+      "import": "./dist/icons/Cachyos.mjs",
+      "require": "./dist/icons/Cachyos.cjs"
     },
     "./icons/Cake": {
       "import": "./dist/icons/Cake.mjs",
@@ -719,6 +791,10 @@
       "import": "./dist/icons/CellphoneScreenshot.mjs",
       "require": "./dist/icons/CellphoneScreenshot.cjs"
     },
+    "./icons/Centos": {
+      "import": "./dist/icons/Centos.mjs",
+      "require": "./dist/icons/Centos.cjs"
+    },
     "./icons/Certificate": {
       "import": "./dist/icons/Certificate.mjs",
       "require": "./dist/icons/Certificate.cjs"
@@ -726,6 +802,10 @@
     "./icons/Certificate2": {
       "import": "./dist/icons/Certificate2.mjs",
       "require": "./dist/icons/Certificate2.cjs"
+    },
+    "./icons/ChangeDetection": {
+      "import": "./dist/icons/ChangeDetection.mjs",
+      "require": "./dist/icons/ChangeDetection.cjs"
     },
     "./icons/ChartArea": {
       "import": "./dist/icons/ChartArea.mjs",
@@ -943,6 +1023,10 @@
       "import": "./dist/icons/ChevronUpSquare.mjs",
       "require": "./dist/icons/ChevronUpSquare.cjs"
     },
+    "./icons/Chocolatey": {
+      "import": "./dist/icons/Chocolatey.mjs",
+      "require": "./dist/icons/Chocolatey.cjs"
+    },
     "./icons/Circle": {
       "import": "./dist/icons/Circle.mjs",
       "require": "./dist/icons/Circle.cjs"
@@ -954,6 +1038,14 @@
     "./icons/Claude": {
       "import": "./dist/icons/Claude.mjs",
       "require": "./dist/icons/Claude.cjs"
+    },
+    "./icons/ClaudeCode": {
+      "import": "./dist/icons/ClaudeCode.mjs",
+      "require": "./dist/icons/ClaudeCode.cjs"
+    },
+    "./icons/Clickhouse": {
+      "import": "./dist/icons/Clickhouse.mjs",
+      "require": "./dist/icons/Clickhouse.cjs"
     },
     "./icons/Clipboard": {
       "import": "./dist/icons/Clipboard.mjs",
@@ -1051,6 +1143,10 @@
       "import": "./dist/icons/Cloudflare.mjs",
       "require": "./dist/icons/Cloudflare.cjs"
     },
+    "./icons/CloudflareWorkers": {
+      "import": "./dist/icons/CloudflareWorkers.mjs",
+      "require": "./dist/icons/CloudflareWorkers.cjs"
+    },
     "./icons/CloudOff": {
       "import": "./dist/icons/CloudOff.mjs",
       "require": "./dist/icons/CloudOff.cjs"
@@ -1058,6 +1154,18 @@
     "./icons/CloudUp": {
       "import": "./dist/icons/CloudUp.mjs",
       "require": "./dist/icons/CloudUp.cjs"
+    },
+    "./icons/Cmake": {
+      "import": "./dist/icons/Cmake.mjs",
+      "require": "./dist/icons/Cmake.cjs"
+    },
+    "./icons/Cncf": {
+      "import": "./dist/icons/Cncf.mjs",
+      "require": "./dist/icons/Cncf.cjs"
+    },
+    "./icons/Cocoapods": {
+      "import": "./dist/icons/Cocoapods.mjs",
+      "require": "./dist/icons/Cocoapods.cjs"
     },
     "./icons/Codepen": {
       "import": "./dist/icons/Codepen.mjs",
@@ -1094,6 +1202,10 @@
     "./icons/Command": {
       "import": "./dist/icons/Command.mjs",
       "require": "./dist/icons/Command.cjs"
+    },
+    "./icons/Commitlint": {
+      "import": "./dist/icons/Commitlint.mjs",
+      "require": "./dist/icons/Commitlint.cjs"
     },
     "./icons/Compass": {
       "import": "./dist/icons/Compass.mjs",
@@ -1155,6 +1267,10 @@
       "import": "./dist/icons/ContactsBook3.mjs",
       "require": "./dist/icons/ContactsBook3.cjs"
     },
+    "./icons/Containerd": {
+      "import": "./dist/icons/Containerd.mjs",
+      "require": "./dist/icons/Containerd.cjs"
+    },
     "./icons/Contrast": {
       "import": "./dist/icons/Contrast.mjs",
       "require": "./dist/icons/Contrast.cjs"
@@ -1215,6 +1331,10 @@
       "import": "./dist/icons/CreditCardX.mjs",
       "require": "./dist/icons/CreditCardX.cjs"
     },
+    "./icons/Curl": {
+      "import": "./dist/icons/Curl.mjs",
+      "require": "./dist/icons/Curl.cjs"
+    },
     "./icons/Currency": {
       "import": "./dist/icons/Currency.mjs",
       "require": "./dist/icons/Currency.cjs"
@@ -1239,9 +1359,25 @@
       "import": "./dist/icons/Databricks.mjs",
       "require": "./dist/icons/Databricks.cjs"
     },
+    "./icons/DateFns": {
+      "import": "./dist/icons/DateFns.mjs",
+      "require": "./dist/icons/DateFns.cjs"
+    },
+    "./icons/Dbt": {
+      "import": "./dist/icons/Dbt.mjs",
+      "require": "./dist/icons/Dbt.cjs"
+    },
+    "./icons/Debian": {
+      "import": "./dist/icons/Debian.mjs",
+      "require": "./dist/icons/Debian.cjs"
+    },
     "./icons/Deepseek": {
       "import": "./dist/icons/Deepseek.mjs",
       "require": "./dist/icons/Deepseek.cjs"
+    },
+    "./icons/Dependabot": {
+      "import": "./dist/icons/Dependabot.mjs",
+      "require": "./dist/icons/Dependabot.cjs"
     },
     "./icons/Dice5": {
       "import": "./dist/icons/Dice5.mjs",
@@ -1262,6 +1398,10 @@
     "./icons/DiscordAlt": {
       "import": "./dist/icons/DiscordAlt.mjs",
       "require": "./dist/icons/DiscordAlt.cjs"
+    },
+    "./icons/Dlthub": {
+      "import": "./dist/icons/Dlthub.mjs",
+      "require": "./dist/icons/Dlthub.cjs"
     },
     "./icons/Dns": {
       "import": "./dist/icons/Dns.mjs",
@@ -1302,6 +1442,14 @@
     "./icons/Dot": {
       "import": "./dist/icons/Dot.mjs",
       "require": "./dist/icons/Dot.cjs"
+    },
+    "./icons/Dotenv": {
+      "import": "./dist/icons/Dotenv.mjs",
+      "require": "./dist/icons/Dotenv.cjs"
+    },
+    "./icons/Dotnet": {
+      "import": "./dist/icons/Dotnet.mjs",
+      "require": "./dist/icons/Dotnet.cjs"
     },
     "./icons/DotsHorizontal": {
       "import": "./dist/icons/DotsHorizontal.mjs",
@@ -1351,6 +1499,14 @@
       "import": "./dist/icons/Dribbble.mjs",
       "require": "./dist/icons/Dribbble.cjs"
     },
+    "./icons/Drizzle": {
+      "import": "./dist/icons/Drizzle.mjs",
+      "require": "./dist/icons/Drizzle.cjs"
+    },
+    "./icons/Duckdb": {
+      "import": "./dist/icons/Duckdb.mjs",
+      "require": "./dist/icons/Duckdb.cjs"
+    },
     "./icons/Edit": {
       "import": "./dist/icons/Edit.mjs",
       "require": "./dist/icons/Edit.cjs"
@@ -1359,6 +1515,14 @@
       "import": "./dist/icons/EditFull.mjs",
       "require": "./dist/icons/EditFull.cjs"
     },
+    "./icons/Editorconfig": {
+      "import": "./dist/icons/Editorconfig.mjs",
+      "require": "./dist/icons/Editorconfig.cjs"
+    },
+    "./icons/Effect": {
+      "import": "./dist/icons/Effect.mjs",
+      "require": "./dist/icons/Effect.cjs"
+    },
     "./icons/Eject": {
       "import": "./dist/icons/Eject.mjs",
       "require": "./dist/icons/Eject.cjs"
@@ -1366,6 +1530,10 @@
     "./icons/Elastic": {
       "import": "./dist/icons/Elastic.mjs",
       "require": "./dist/icons/Elastic.cjs"
+    },
+    "./icons/Element": {
+      "import": "./dist/icons/Element.mjs",
+      "require": "./dist/icons/Element.cjs"
     },
     "./icons/Email": {
       "import": "./dist/icons/Email.mjs",
@@ -1511,9 +1679,21 @@
       "import": "./dist/icons/EngineOff.mjs",
       "require": "./dist/icons/EngineOff.cjs"
     },
+    "./icons/Esbuild": {
+      "import": "./dist/icons/Esbuild.mjs",
+      "require": "./dist/icons/Esbuild.cjs"
+    },
+    "./icons/Eslint": {
+      "import": "./dist/icons/Eslint.mjs",
+      "require": "./dist/icons/Eslint.cjs"
+    },
     "./icons/Eth": {
       "import": "./dist/icons/Eth.mjs",
       "require": "./dist/icons/Eth.cjs"
+    },
+    "./icons/EuropeanUnion": {
+      "import": "./dist/icons/EuropeanUnion.mjs",
+      "require": "./dist/icons/EuropeanUnion.cjs"
     },
     "./icons/Exchange": {
       "import": "./dist/icons/Exchange.mjs",
@@ -1539,6 +1719,10 @@
       "import": "./dist/icons/ExchangeFunds.mjs",
       "require": "./dist/icons/ExchangeFunds.cjs"
     },
+    "./icons/Expo": {
+      "import": "./dist/icons/Expo.mjs",
+      "require": "./dist/icons/Expo.cjs"
+    },
     "./icons/ExternalLink": {
       "import": "./dist/icons/ExternalLink.mjs",
       "require": "./dist/icons/ExternalLink.cjs"
@@ -1554,6 +1738,26 @@
     "./icons/FacebookBox": {
       "import": "./dist/icons/FacebookBox.mjs",
       "require": "./dist/icons/FacebookBox.cjs"
+    },
+    "./icons/Fastapi": {
+      "import": "./dist/icons/Fastapi.mjs",
+      "require": "./dist/icons/Fastapi.cjs"
+    },
+    "./icons/Fastify": {
+      "import": "./dist/icons/Fastify.mjs",
+      "require": "./dist/icons/Fastify.cjs"
+    },
+    "./icons/FDroid": {
+      "import": "./dist/icons/FDroid.mjs",
+      "require": "./dist/icons/FDroid.cjs"
+    },
+    "./icons/Fedora": {
+      "import": "./dist/icons/Fedora.mjs",
+      "require": "./dist/icons/Fedora.cjs"
+    },
+    "./icons/Ffmpeg": {
+      "import": "./dist/icons/Ffmpeg.mjs",
+      "require": "./dist/icons/Ffmpeg.cjs"
     },
     "./icons/Figma": {
       "import": "./dist/icons/Figma.mjs",
@@ -1683,6 +1887,22 @@
       "import": "./dist/icons/Flag.mjs",
       "require": "./dist/icons/Flag.cjs"
     },
+    "./icons/Flask": {
+      "import": "./dist/icons/Flask.mjs",
+      "require": "./dist/icons/Flask.cjs"
+    },
+    "./icons/Flat": {
+      "import": "./dist/icons/Flat.mjs",
+      "require": "./dist/icons/Flat.cjs"
+    },
+    "./icons/Flathub": {
+      "import": "./dist/icons/Flathub.mjs",
+      "require": "./dist/icons/Flathub.cjs"
+    },
+    "./icons/Flatpak": {
+      "import": "./dist/icons/Flatpak.mjs",
+      "require": "./dist/icons/Flatpak.cjs"
+    },
     "./icons/FlipHorizontal": {
       "import": "./dist/icons/FlipHorizontal.mjs",
       "require": "./dist/icons/FlipHorizontal.cjs"
@@ -1803,6 +2023,18 @@
       "import": "./dist/icons/FormatQuoteOpen.mjs",
       "require": "./dist/icons/FormatQuoteOpen.cjs"
     },
+    "./icons/Fossa": {
+      "import": "./dist/icons/Fossa.mjs",
+      "require": "./dist/icons/Fossa.cjs"
+    },
+    "./icons/Freebsd": {
+      "import": "./dist/icons/Freebsd.mjs",
+      "require": "./dist/icons/Freebsd.cjs"
+    },
+    "./icons/Freedesktop": {
+      "import": "./dist/icons/Freedesktop.mjs",
+      "require": "./dist/icons/Freedesktop.cjs"
+    },
     "./icons/Fullscreen": {
       "import": "./dist/icons/Fullscreen.mjs",
       "require": "./dist/icons/Fullscreen.cjs"
@@ -1843,6 +2075,10 @@
       "import": "./dist/icons/Gift.mjs",
       "require": "./dist/icons/Gift.cjs"
     },
+    "./icons/Git": {
+      "import": "./dist/icons/Git.mjs",
+      "require": "./dist/icons/Git.cjs"
+    },
     "./icons/Github": {
       "import": "./dist/icons/Github.mjs",
       "require": "./dist/icons/Github.cjs"
@@ -1855,9 +2091,25 @@
       "import": "./dist/icons/GithubBox.mjs",
       "require": "./dist/icons/GithubBox.cjs"
     },
+    "./icons/GithubSponsors": {
+      "import": "./dist/icons/GithubSponsors.mjs",
+      "require": "./dist/icons/GithubSponsors.cjs"
+    },
+    "./icons/GnuBash": {
+      "import": "./dist/icons/GnuBash.mjs",
+      "require": "./dist/icons/GnuBash.cjs"
+    },
     "./icons/GolfBall": {
       "import": "./dist/icons/GolfBall.mjs",
       "require": "./dist/icons/GolfBall.cjs"
+    },
+    "./icons/GoogleFonts": {
+      "import": "./dist/icons/GoogleFonts.mjs",
+      "require": "./dist/icons/GoogleFonts.cjs"
+    },
+    "./icons/GoogleGemini": {
+      "import": "./dist/icons/GoogleGemini.mjs",
+      "require": "./dist/icons/GoogleGemini.cjs"
     },
     "./icons/GooglePlay": {
       "import": "./dist/icons/GooglePlay.mjs",
@@ -1875,6 +2127,14 @@
       "import": "./dist/icons/GraduationCap.mjs",
       "require": "./dist/icons/GraduationCap.cjs"
     },
+    "./icons/Grafana": {
+      "import": "./dist/icons/Grafana.mjs",
+      "require": "./dist/icons/Grafana.cjs"
+    },
+    "./icons/Grapheneos": {
+      "import": "./dist/icons/Grapheneos.mjs",
+      "require": "./dist/icons/Grapheneos.cjs"
+    },
     "./icons/Graphql": {
       "import": "./dist/icons/Graphql.mjs",
       "require": "./dist/icons/Graphql.cjs"
@@ -1891,6 +2151,10 @@
       "import": "./dist/icons/HandClap.mjs",
       "require": "./dist/icons/HandClap.cjs"
     },
+    "./icons/Handlebars": {
+      "import": "./dist/icons/Handlebars.mjs",
+      "require": "./dist/icons/Handlebars.cjs"
+    },
     "./icons/HardDrive": {
       "import": "./dist/icons/HardDrive.mjs",
       "require": "./dist/icons/HardDrive.cjs"
@@ -1902,6 +2166,10 @@
     "./icons/HashSmall": {
       "import": "./dist/icons/HashSmall.mjs",
       "require": "./dist/icons/HashSmall.cjs"
+    },
+    "./icons/HaveIBeenPwned": {
+      "import": "./dist/icons/HaveIBeenPwned.mjs",
+      "require": "./dist/icons/HaveIBeenPwned.cjs"
     },
     "./icons/HazardLights": {
       "import": "./dist/icons/HazardLights.mjs",
@@ -1955,9 +2223,29 @@
       "import": "./dist/icons/HeartHalf.mjs",
       "require": "./dist/icons/HeartHalf.cjs"
     },
+    "./icons/Helm": {
+      "import": "./dist/icons/Helm.mjs",
+      "require": "./dist/icons/Helm.cjs"
+    },
+    "./icons/Heroku": {
+      "import": "./dist/icons/Heroku.mjs",
+      "require": "./dist/icons/Heroku.cjs"
+    },
+    "./icons/Hetzner": {
+      "import": "./dist/icons/Hetzner.mjs",
+      "require": "./dist/icons/Hetzner.cjs"
+    },
     "./icons/Home": {
       "import": "./dist/icons/Home.mjs",
       "require": "./dist/icons/Home.cjs"
+    },
+    "./icons/HomeAssistant": {
+      "import": "./dist/icons/HomeAssistant.mjs",
+      "require": "./dist/icons/HomeAssistant.cjs"
+    },
+    "./icons/Homebrew": {
+      "import": "./dist/icons/Homebrew.mjs",
+      "require": "./dist/icons/Homebrew.cjs"
     },
     "./icons/HomeMd": {
       "import": "./dist/icons/HomeMd.mjs",
@@ -1966,6 +2254,14 @@
     "./icons/HomeSimple": {
       "import": "./dist/icons/HomeSimple.mjs",
       "require": "./dist/icons/HomeSimple.cjs"
+    },
+    "./icons/Hono": {
+      "import": "./dist/icons/Hono.mjs",
+      "require": "./dist/icons/Hono.cjs"
+    },
+    "./icons/I18next": {
+      "import": "./dist/icons/I18next.mjs",
+      "require": "./dist/icons/I18next.cjs"
     },
     "./icons/Iconify1": {
       "import": "./dist/icons/Iconify1.mjs",
@@ -1999,6 +2295,10 @@
       "import": "./dist/icons/InformationSlabCircle.mjs",
       "require": "./dist/icons/InformationSlabCircle.cjs"
     },
+    "./icons/Inkscape": {
+      "import": "./dist/icons/Inkscape.mjs",
+      "require": "./dist/icons/Inkscape.cjs"
+    },
     "./icons/Instagram": {
       "import": "./dist/icons/Instagram.mjs",
       "require": "./dist/icons/Instagram.cjs"
@@ -2007,13 +2307,65 @@
       "import": "./dist/icons/Install.mjs",
       "require": "./dist/icons/Install.cjs"
     },
+    "./icons/IntellijIdea": {
+      "import": "./dist/icons/IntellijIdea.mjs",
+      "require": "./dist/icons/IntellijIdea.cjs"
+    },
+    "./icons/Ios": {
+      "import": "./dist/icons/Ios.mjs",
+      "require": "./dist/icons/Ios.cjs"
+    },
     "./icons/Italic": {
       "import": "./dist/icons/Italic.mjs",
       "require": "./dist/icons/Italic.cjs"
     },
+    "./icons/Jest": {
+      "import": "./dist/icons/Jest.mjs",
+      "require": "./dist/icons/Jest.cjs"
+    },
+    "./icons/Jinja": {
+      "import": "./dist/icons/Jinja.mjs",
+      "require": "./dist/icons/Jinja.cjs"
+    },
+    "./icons/Jpeg": {
+      "import": "./dist/icons/Jpeg.mjs",
+      "require": "./dist/icons/Jpeg.cjs"
+    },
+    "./icons/Json": {
+      "import": "./dist/icons/Json.mjs",
+      "require": "./dist/icons/Json.cjs"
+    },
+    "./icons/JsonWebTokens": {
+      "import": "./dist/icons/JsonWebTokens.mjs",
+      "require": "./dist/icons/JsonWebTokens.cjs"
+    },
+    "./icons/Jupyter": {
+      "import": "./dist/icons/Jupyter.mjs",
+      "require": "./dist/icons/Jupyter.cjs"
+    },
+    "./icons/KaliLinux": {
+      "import": "./dist/icons/KaliLinux.mjs",
+      "require": "./dist/icons/KaliLinux.cjs"
+    },
+    "./icons/Kde": {
+      "import": "./dist/icons/Kde.mjs",
+      "require": "./dist/icons/Kde.cjs"
+    },
+    "./icons/KdePlasma": {
+      "import": "./dist/icons/KdePlasma.mjs",
+      "require": "./dist/icons/KdePlasma.cjs"
+    },
+    "./icons/Keepassxc": {
+      "import": "./dist/icons/Keepassxc.mjs",
+      "require": "./dist/icons/Keepassxc.cjs"
+    },
     "./icons/Key": {
       "import": "./dist/icons/Key.mjs",
       "require": "./dist/icons/Key.cjs"
+    },
+    "./icons/Keybase": {
+      "import": "./dist/icons/Keybase.mjs",
+      "require": "./dist/icons/Keybase.cjs"
     },
     "./icons/KeyRound": {
       "import": "./dist/icons/KeyRound.mjs",
@@ -2030,6 +2382,22 @@
     "./icons/Kubernetes": {
       "import": "./dist/icons/Kubernetes.mjs",
       "require": "./dist/icons/Kubernetes.cjs"
+    },
+    "./icons/Kx": {
+      "import": "./dist/icons/Kx.mjs",
+      "require": "./dist/icons/Kx.cjs"
+    },
+    "./icons/LangchainCorporate": {
+      "import": "./dist/icons/LangchainCorporate.mjs",
+      "require": "./dist/icons/LangchainCorporate.cjs"
+    },
+    "./icons/Langflow": {
+      "import": "./dist/icons/Langflow.mjs",
+      "require": "./dist/icons/Langflow.cjs"
+    },
+    "./icons/Langgraph": {
+      "import": "./dist/icons/Langgraph.mjs",
+      "require": "./dist/icons/Langgraph.cjs"
     },
     "./icons/LanguageC": {
       "import": "./dist/icons/LanguageC.mjs",
@@ -2095,6 +2463,14 @@
       "import": "./dist/icons/LaptopOff.mjs",
       "require": "./dist/icons/LaptopOff.cjs"
     },
+    "./icons/Laravel": {
+      "import": "./dist/icons/Laravel.mjs",
+      "require": "./dist/icons/Laravel.cjs"
+    },
+    "./icons/Launchpad": {
+      "import": "./dist/icons/Launchpad.mjs",
+      "require": "./dist/icons/Launchpad.cjs"
+    },
     "./icons/LayoutBottom2": {
       "import": "./dist/icons/LayoutBottom2.mjs",
       "require": "./dist/icons/LayoutBottom2.cjs"
@@ -2159,6 +2535,10 @@
       "import": "./dist/icons/LayoutTop2.mjs",
       "require": "./dist/icons/LayoutTop2.cjs"
     },
+    "./icons/Lefthook": {
+      "import": "./dist/icons/Lefthook.mjs",
+      "require": "./dist/icons/Lefthook.cjs"
+    },
     "./icons/LetterSpacing": {
       "import": "./dist/icons/LetterSpacing.mjs",
       "require": "./dist/icons/LetterSpacing.cjs"
@@ -2199,6 +2579,18 @@
       "import": "./dist/icons/Linkedin.mjs",
       "require": "./dist/icons/Linkedin.cjs"
     },
+    "./icons/Linux": {
+      "import": "./dist/icons/Linux.mjs",
+      "require": "./dist/icons/Linux.cjs"
+    },
+    "./icons/LinuxFoundation": {
+      "import": "./dist/icons/LinuxFoundation.mjs",
+      "require": "./dist/icons/LinuxFoundation.cjs"
+    },
+    "./icons/LinuxMint": {
+      "import": "./dist/icons/LinuxMint.mjs",
+      "require": "./dist/icons/LinuxMint.cjs"
+    },
     "./icons/List": {
       "import": "./dist/icons/List.mjs",
       "require": "./dist/icons/List.cjs"
@@ -2218,6 +2610,10 @@
     "./icons/ListIndentedReversed": {
       "import": "./dist/icons/ListIndentedReversed.mjs",
       "require": "./dist/icons/ListIndentedReversed.cjs"
+    },
+    "./icons/Llvm": {
+      "import": "./dist/icons/Llvm.mjs",
+      "require": "./dist/icons/Llvm.cjs"
     },
     "./icons/Loading": {
       "import": "./dist/icons/Loading.mjs",
@@ -2251,6 +2647,10 @@
       "import": "./dist/icons/LogOut2.mjs",
       "require": "./dist/icons/LogOut2.cjs"
     },
+    "./icons/Macos": {
+      "import": "./dist/icons/Macos.mjs",
+      "require": "./dist/icons/Macos.cjs"
+    },
     "./icons/Magnify": {
       "import": "./dist/icons/Magnify.mjs",
       "require": "./dist/icons/Magnify.cjs"
@@ -2258,6 +2658,10 @@
     "./icons/Mailbox": {
       "import": "./dist/icons/Mailbox.mjs",
       "require": "./dist/icons/Mailbox.cjs"
+    },
+    "./icons/Make": {
+      "import": "./dist/icons/Make.mjs",
+      "require": "./dist/icons/Make.cjs"
     },
     "./icons/MapMarker": {
       "import": "./dist/icons/MapMarker.mjs",
@@ -2323,6 +2727,10 @@
       "import": "./dist/icons/Matrix.mjs",
       "require": "./dist/icons/Matrix.cjs"
     },
+    "./icons/Mdbook": {
+      "import": "./dist/icons/Mdbook.mjs",
+      "require": "./dist/icons/Mdbook.cjs"
+    },
     "./icons/MedicalServices": {
       "import": "./dist/icons/MedicalServices.mjs",
       "require": "./dist/icons/MedicalServices.cjs"
@@ -2334,6 +2742,10 @@
     "./icons/MediumAlt": {
       "import": "./dist/icons/MediumAlt.mjs",
       "require": "./dist/icons/MediumAlt.cjs"
+    },
+    "./icons/MediumVariant": {
+      "import": "./dist/icons/MediumVariant.mjs",
+      "require": "./dist/icons/MediumVariant.cjs"
     },
     "./icons/Menu": {
       "import": "./dist/icons/Menu.mjs",
@@ -2355,6 +2767,10 @@
       "import": "./dist/icons/MenuUnfoldRight.mjs",
       "require": "./dist/icons/MenuUnfoldRight.cjs"
     },
+    "./icons/Mermaid": {
+      "import": "./dist/icons/Mermaid.mjs",
+      "require": "./dist/icons/Mermaid.cjs"
+    },
     "./icons/Message": {
       "import": "./dist/icons/Message.mjs",
       "require": "./dist/icons/Message.cjs"
@@ -2362,6 +2778,10 @@
     "./icons/Meta": {
       "import": "./dist/icons/Meta.mjs",
       "require": "./dist/icons/Meta.cjs"
+    },
+    "./icons/MetaAi": {
+      "import": "./dist/icons/MetaAi.mjs",
+      "require": "./dist/icons/MetaAi.cjs"
     },
     "./icons/Microfrontends": {
       "import": "./dist/icons/Microfrontends.mjs",
@@ -2374,6 +2794,14 @@
     "./icons/MicrophoneOff": {
       "import": "./dist/icons/MicrophoneOff.mjs",
       "require": "./dist/icons/MicrophoneOff.cjs"
+    },
+    "./icons/Microsoft": {
+      "import": "./dist/icons/Microsoft.mjs",
+      "require": "./dist/icons/Microsoft.cjs"
+    },
+    "./icons/MicrosoftStore": {
+      "import": "./dist/icons/MicrosoftStore.mjs",
+      "require": "./dist/icons/MicrosoftStore.cjs"
     },
     "./icons/MindMap": {
       "import": "./dist/icons/MindMap.mjs",
@@ -2390,6 +2818,14 @@
     "./icons/MinusSquare": {
       "import": "./dist/icons/MinusSquare.mjs",
       "require": "./dist/icons/MinusSquare.cjs"
+    },
+    "./icons/ModelContextProtocol": {
+      "import": "./dist/icons/ModelContextProtocol.mjs",
+      "require": "./dist/icons/ModelContextProtocol.cjs"
+    },
+    "./icons/Monero": {
+      "import": "./dist/icons/Monero.mjs",
+      "require": "./dist/icons/Monero.cjs"
     },
     "./icons/Monitor": {
       "import": "./dist/icons/Monitor.mjs",
@@ -2447,6 +2883,10 @@
       "import": "./dist/icons/MoonRisingAlt.mjs",
       "require": "./dist/icons/MoonRisingAlt.cjs"
     },
+    "./icons/MoonshotAi": {
+      "import": "./dist/icons/MoonshotAi.mjs",
+      "require": "./dist/icons/MoonshotAi.cjs"
+    },
     "./icons/MoonSimple": {
       "import": "./dist/icons/MoonSimple.mjs",
       "require": "./dist/icons/MoonSimple.cjs"
@@ -2454,6 +2894,14 @@
     "./icons/MoonSimpleOff": {
       "import": "./dist/icons/MoonSimpleOff.mjs",
       "require": "./dist/icons/MoonSimpleOff.cjs"
+    },
+    "./icons/Msi": {
+      "import": "./dist/icons/Msi.mjs",
+      "require": "./dist/icons/Msi.cjs"
+    },
+    "./icons/Mullvad": {
+      "import": "./dist/icons/Mullvad.mjs",
+      "require": "./dist/icons/Mullvad.cjs"
     },
     "./icons/Mushroom": {
       "import": "./dist/icons/Mushroom.mjs",
@@ -2487,6 +2935,10 @@
       "import": "./dist/icons/NavigationRightUp.mjs",
       "require": "./dist/icons/NavigationRightUp.cjs"
     },
+    "./icons/Netlify": {
+      "import": "./dist/icons/Netlify.mjs",
+      "require": "./dist/icons/Netlify.cjs"
+    },
     "./icons/Network": {
       "import": "./dist/icons/Network.mjs",
       "require": "./dist/icons/Network.cjs"
@@ -2507,9 +2959,17 @@
       "import": "./dist/icons/Nix.mjs",
       "require": "./dist/icons/Nix.cjs"
     },
+    "./icons/Nixos": {
+      "import": "./dist/icons/Nixos.mjs",
+      "require": "./dist/icons/Nixos.cjs"
+    },
     "./icons/Notebook": {
       "import": "./dist/icons/Notebook.mjs",
       "require": "./dist/icons/Notebook.cjs"
+    },
+    "./icons/NotepadPlusPlus": {
+      "import": "./dist/icons/NotepadPlusPlus.mjs",
+      "require": "./dist/icons/NotepadPlusPlus.cjs"
     },
     "./icons/Notion": {
       "import": "./dist/icons/Notion.mjs",
@@ -2519,17 +2979,89 @@
       "import": "./dist/icons/Npmjs.mjs",
       "require": "./dist/icons/Npmjs.cjs"
     },
+    "./icons/Nuget": {
+      "import": "./dist/icons/Nuget.mjs",
+      "require": "./dist/icons/Nuget.cjs"
+    },
+    "./icons/Nuxt": {
+      "import": "./dist/icons/Nuxt.mjs",
+      "require": "./dist/icons/Nuxt.cjs"
+    },
+    "./icons/Nx": {
+      "import": "./dist/icons/Nx.mjs",
+      "require": "./dist/icons/Nx.cjs"
+    },
     "./icons/Oauth": {
       "import": "./dist/icons/Oauth.mjs",
       "require": "./dist/icons/Oauth.cjs"
+    },
+    "./icons/Omarchy": {
+      "import": "./dist/icons/Omarchy.mjs",
+      "require": "./dist/icons/Omarchy.cjs"
+    },
+    "./icons/Onnx": {
+      "import": "./dist/icons/Onnx.mjs",
+      "require": "./dist/icons/Onnx.cjs"
     },
     "./icons/Openai": {
       "import": "./dist/icons/Openai.mjs",
       "require": "./dist/icons/Openai.cjs"
     },
+    "./icons/OpenapiInitiative": {
+      "import": "./dist/icons/OpenapiInitiative.mjs",
+      "require": "./dist/icons/OpenapiInitiative.cjs"
+    },
+    "./icons/Openbsd": {
+      "import": "./dist/icons/Openbsd.mjs",
+      "require": "./dist/icons/Openbsd.cjs"
+    },
+    "./icons/OpenBugBounty": {
+      "import": "./dist/icons/OpenBugBounty.mjs",
+      "require": "./dist/icons/OpenBugBounty.cjs"
+    },
+    "./icons/Opencode": {
+      "import": "./dist/icons/Opencode.mjs",
+      "require": "./dist/icons/Opencode.cjs"
+    },
+    "./icons/OpenCollective": {
+      "import": "./dist/icons/OpenCollective.mjs",
+      "require": "./dist/icons/OpenCollective.cjs"
+    },
+    "./icons/Openid": {
+      "import": "./dist/icons/Openid.mjs",
+      "require": "./dist/icons/Openid.cjs"
+    },
+    "./icons/Openlayers": {
+      "import": "./dist/icons/Openlayers.mjs",
+      "require": "./dist/icons/Openlayers.cjs"
+    },
     "./icons/OpenSourceInitiative": {
       "import": "./dist/icons/OpenSourceInitiative.mjs",
       "require": "./dist/icons/OpenSourceInitiative.cjs"
+    },
+    "./icons/Openstreetmap": {
+      "import": "./dist/icons/Openstreetmap.mjs",
+      "require": "./dist/icons/Openstreetmap.cjs"
+    },
+    "./icons/Opensuse": {
+      "import": "./dist/icons/Opensuse.mjs",
+      "require": "./dist/icons/Opensuse.cjs"
+    },
+    "./icons/Opentelemetry": {
+      "import": "./dist/icons/Opentelemetry.mjs",
+      "require": "./dist/icons/Opentelemetry.cjs"
+    },
+    "./icons/Opentofu": {
+      "import": "./dist/icons/Opentofu.mjs",
+      "require": "./dist/icons/Opentofu.cjs"
+    },
+    "./icons/Openvpn": {
+      "import": "./dist/icons/Openvpn.mjs",
+      "require": "./dist/icons/Openvpn.cjs"
+    },
+    "./icons/Oracle": {
+      "import": "./dist/icons/Oracle.mjs",
+      "require": "./dist/icons/Oracle.cjs"
     },
     "./icons/OrganizationChart": {
       "import": "./dist/icons/OrganizationChart.mjs",
@@ -2538,6 +3070,14 @@
     "./icons/Outbox": {
       "import": "./dist/icons/Outbox.mjs",
       "require": "./dist/icons/Outbox.cjs"
+    },
+    "./icons/Owasp": {
+      "import": "./dist/icons/Owasp.mjs",
+      "require": "./dist/icons/Owasp.cjs"
+    },
+    "./icons/Oxc": {
+      "import": "./dist/icons/Oxc.mjs",
+      "require": "./dist/icons/Oxc.cjs"
     },
     "./icons/Paintbrush": {
       "import": "./dist/icons/Paintbrush.mjs",
@@ -2562,6 +3102,10 @@
     "./icons/PaletteSwatchVariant": {
       "import": "./dist/icons/PaletteSwatchVariant.mjs",
       "require": "./dist/icons/PaletteSwatchVariant.cjs"
+    },
+    "./icons/Pandas": {
+      "import": "./dist/icons/Pandas.mjs",
+      "require": "./dist/icons/Pandas.cjs"
     },
     "./icons/Paperclip": {
       "import": "./dist/icons/Paperclip.mjs",
@@ -2655,9 +3199,17 @@
       "import": "./dist/icons/PhoneRemove.mjs",
       "require": "./dist/icons/PhoneRemove.cjs"
     },
+    "./icons/Pi": {
+      "import": "./dist/icons/Pi.mjs",
+      "require": "./dist/icons/Pi.cjs"
+    },
     "./icons/Pin": {
       "import": "./dist/icons/Pin.mjs",
       "require": "./dist/icons/Pin.cjs"
+    },
+    "./icons/Pino": {
+      "import": "./dist/icons/Pino.mjs",
+      "require": "./dist/icons/Pino.cjs"
     },
     "./icons/Pixelfed": {
       "import": "./dist/icons/Pixelfed.mjs",
@@ -2687,6 +3239,10 @@
       "import": "./dist/icons/PlayOff.mjs",
       "require": "./dist/icons/PlayOff.cjs"
     },
+    "./icons/Playwright": {
+      "import": "./dist/icons/Playwright.mjs",
+      "require": "./dist/icons/Playwright.cjs"
+    },
     "./icons/Pleroma": {
       "import": "./dist/icons/Pleroma.mjs",
       "require": "./dist/icons/Pleroma.cjs"
@@ -2711,6 +3267,14 @@
       "import": "./dist/icons/Podcast.mjs",
       "require": "./dist/icons/Podcast.cjs"
     },
+    "./icons/Polars": {
+      "import": "./dist/icons/Polars.mjs",
+      "require": "./dist/icons/Polars.cjs"
+    },
+    "./icons/Postgresql": {
+      "import": "./dist/icons/Postgresql.mjs",
+      "require": "./dist/icons/Postgresql.cjs"
+    },
     "./icons/Power": {
       "import": "./dist/icons/Power.mjs",
       "require": "./dist/icons/Power.cjs"
@@ -2718,6 +3282,10 @@
     "./icons/Powershell": {
       "import": "./dist/icons/Powershell.mjs",
       "require": "./dist/icons/Powershell.cjs"
+    },
+    "./icons/Prettier": {
+      "import": "./dist/icons/Prettier.mjs",
+      "require": "./dist/icons/Prettier.cjs"
     },
     "./icons/Prisma": {
       "import": "./dist/icons/Prisma.mjs",
@@ -2727,13 +3295,77 @@
       "import": "./dist/icons/ProductHunt.mjs",
       "require": "./dist/icons/ProductHunt.cjs"
     },
+    "./icons/ProductHuntVariant": {
+      "import": "./dist/icons/ProductHuntVariant.mjs",
+      "require": "./dist/icons/ProductHuntVariant.cjs"
+    },
+    "./icons/Prometheus": {
+      "import": "./dist/icons/Prometheus.mjs",
+      "require": "./dist/icons/Prometheus.cjs"
+    },
+    "./icons/Proton": {
+      "import": "./dist/icons/Proton.mjs",
+      "require": "./dist/icons/Proton.cjs"
+    },
+    "./icons/ProtonCalendar": {
+      "import": "./dist/icons/ProtonCalendar.mjs",
+      "require": "./dist/icons/ProtonCalendar.cjs"
+    },
+    "./icons/ProtonDrive": {
+      "import": "./dist/icons/ProtonDrive.mjs",
+      "require": "./dist/icons/ProtonDrive.cjs"
+    },
+    "./icons/ProtonMail": {
+      "import": "./dist/icons/ProtonMail.mjs",
+      "require": "./dist/icons/ProtonMail.cjs"
+    },
+    "./icons/ProtonVpn": {
+      "import": "./dist/icons/ProtonVpn.mjs",
+      "require": "./dist/icons/ProtonVpn.cjs"
+    },
+    "./icons/Pulumi": {
+      "import": "./dist/icons/Pulumi.mjs",
+      "require": "./dist/icons/Pulumi.cjs"
+    },
+    "./icons/Puppeteer": {
+      "import": "./dist/icons/Puppeteer.mjs",
+      "require": "./dist/icons/Puppeteer.cjs"
+    },
     "./icons/Puzzle": {
       "import": "./dist/icons/Puzzle.mjs",
       "require": "./dist/icons/Puzzle.cjs"
     },
+    "./icons/Pydantic": {
+      "import": "./dist/icons/Pydantic.mjs",
+      "require": "./dist/icons/Pydantic.cjs"
+    },
+    "./icons/Pypi": {
+      "import": "./dist/icons/Pypi.mjs",
+      "require": "./dist/icons/Pypi.cjs"
+    },
+    "./icons/Pypy": {
+      "import": "./dist/icons/Pypy.mjs",
+      "require": "./dist/icons/Pypy.cjs"
+    },
+    "./icons/Pyscaffold": {
+      "import": "./dist/icons/Pyscaffold.mjs",
+      "require": "./dist/icons/Pyscaffold.cjs"
+    },
+    "./icons/Pytorch": {
+      "import": "./dist/icons/Pytorch.mjs",
+      "require": "./dist/icons/Pytorch.cjs"
+    },
+    "./icons/Pyup": {
+      "import": "./dist/icons/Pyup.mjs",
+      "require": "./dist/icons/Pyup.cjs"
+    },
     "./icons/Qrcode": {
       "import": "./dist/icons/Qrcode.mjs",
       "require": "./dist/icons/Qrcode.cjs"
+    },
+    "./icons/QubesOs": {
+      "import": "./dist/icons/QubesOs.mjs",
+      "require": "./dist/icons/QubesOs.cjs"
     },
     "./icons/Question": {
       "import": "./dist/icons/Question.mjs",
@@ -2755,9 +3387,21 @@
       "import": "./dist/icons/Radar.mjs",
       "require": "./dist/icons/Radar.cjs"
     },
+    "./icons/Railway": {
+      "import": "./dist/icons/Railway.mjs",
+      "require": "./dist/icons/Railway.cjs"
+    },
     "./icons/Reactjs": {
       "import": "./dist/icons/Reactjs.mjs",
       "require": "./dist/icons/Reactjs.cjs"
+    },
+    "./icons/ReactQuery": {
+      "import": "./dist/icons/ReactQuery.mjs",
+      "require": "./dist/icons/ReactQuery.cjs"
+    },
+    "./icons/ReactTable": {
+      "import": "./dist/icons/ReactTable.mjs",
+      "require": "./dist/icons/ReactTable.cjs"
     },
     "./icons/Reddit": {
       "import": "./dist/icons/Reddit.mjs",
@@ -2771,6 +3415,10 @@
       "import": "./dist/icons/RedditCircle.mjs",
       "require": "./dist/icons/RedditCircle.cjs"
     },
+    "./icons/RedHat": {
+      "import": "./dist/icons/RedHat.mjs",
+      "require": "./dist/icons/RedHat.cjs"
+    },
     "./icons/Regex": {
       "import": "./dist/icons/Regex.mjs",
       "require": "./dist/icons/Regex.cjs"
@@ -2778,6 +3426,14 @@
     "./icons/Remove": {
       "import": "./dist/icons/Remove.mjs",
       "require": "./dist/icons/Remove.cjs"
+    },
+    "./icons/Render": {
+      "import": "./dist/icons/Render.mjs",
+      "require": "./dist/icons/Render.cjs"
+    },
+    "./icons/Renovate": {
+      "import": "./dist/icons/Renovate.mjs",
+      "require": "./dist/icons/Renovate.cjs"
     },
     "./icons/Reply": {
       "import": "./dist/icons/Reply.mjs",
@@ -2787,6 +3443,14 @@
       "import": "./dist/icons/ReplyAll.mjs",
       "require": "./dist/icons/ReplyAll.cjs"
     },
+    "./icons/Resend": {
+      "import": "./dist/icons/Resend.mjs",
+      "require": "./dist/icons/Resend.cjs"
+    },
+    "./icons/Robinhood": {
+      "import": "./dist/icons/Robinhood.mjs",
+      "require": "./dist/icons/Robinhood.cjs"
+    },
     "./icons/Robot": {
       "import": "./dist/icons/Robot.mjs",
       "require": "./dist/icons/Robot.cjs"
@@ -2794,6 +3458,14 @@
     "./icons/RobotArm": {
       "import": "./dist/icons/RobotArm.mjs",
       "require": "./dist/icons/RobotArm.cjs"
+    },
+    "./icons/Rolldown": {
+      "import": "./dist/icons/Rolldown.mjs",
+      "require": "./dist/icons/Rolldown.cjs"
+    },
+    "./icons/Rollup": {
+      "import": "./dist/icons/Rollup.mjs",
+      "require": "./dist/icons/Rollup.cjs"
     },
     "./icons/Rotate180": {
       "import": "./dist/icons/Rotate180.mjs",
@@ -2851,6 +3523,10 @@
       "import": "./dist/icons/SafeSquare.mjs",
       "require": "./dist/icons/SafeSquare.cjs"
     },
+    "./icons/Sap": {
+      "import": "./dist/icons/Sap.mjs",
+      "require": "./dist/icons/Sap.cjs"
+    },
     "./icons/SatelliteUplink": {
       "import": "./dist/icons/SatelliteUplink.mjs",
       "require": "./dist/icons/SatelliteUplink.cjs"
@@ -2894,6 +3570,14 @@
     "./icons/SecurityOff": {
       "import": "./dist/icons/SecurityOff.mjs",
       "require": "./dist/icons/SecurityOff.cjs"
+    },
+    "./icons/SemanticRelease": {
+      "import": "./dist/icons/SemanticRelease.mjs",
+      "require": "./dist/icons/SemanticRelease.cjs"
+    },
+    "./icons/Semver": {
+      "import": "./dist/icons/Semver.mjs",
+      "require": "./dist/icons/Semver.cjs"
     },
     "./icons/Send": {
       "import": "./dist/icons/Send.mjs",
@@ -2959,9 +3643,17 @@
       "import": "./dist/icons/Slideshow.mjs",
       "require": "./dist/icons/Slideshow.cjs"
     },
+    "./icons/Snapcraft": {
+      "import": "./dist/icons/Snapcraft.mjs",
+      "require": "./dist/icons/Snapcraft.cjs"
+    },
     "./icons/Snowflake": {
       "import": "./dist/icons/Snowflake.mjs",
       "require": "./dist/icons/Snowflake.cjs"
+    },
+    "./icons/Solidity": {
+      "import": "./dist/icons/Solidity.mjs",
+      "require": "./dist/icons/Solidity.cjs"
     },
     "./icons/SortAscending": {
       "import": "./dist/icons/SortAscending.mjs",
@@ -3075,9 +3767,17 @@
       "import": "./dist/icons/Strikethrough.mjs",
       "require": "./dist/icons/Strikethrough.cjs"
     },
+    "./icons/Stylelint": {
+      "import": "./dist/icons/Stylelint.mjs",
+      "require": "./dist/icons/Stylelint.cjs"
+    },
     "./icons/Subscript": {
       "import": "./dist/icons/Subscript.mjs",
       "require": "./dist/icons/Subscript.cjs"
+    },
+    "./icons/Substack": {
+      "import": "./dist/icons/Substack.mjs",
+      "require": "./dist/icons/Substack.cjs"
     },
     "./icons/Sunny": {
       "import": "./dist/icons/Sunny.mjs",
@@ -3102,6 +3802,22 @@
     "./icons/Survey": {
       "import": "./dist/icons/Survey.mjs",
       "require": "./dist/icons/Survey.cjs"
+    },
+    "./icons/Suse": {
+      "import": "./dist/icons/Suse.mjs",
+      "require": "./dist/icons/Suse.cjs"
+    },
+    "./icons/Svg": {
+      "import": "./dist/icons/Svg.mjs",
+      "require": "./dist/icons/Svg.cjs"
+    },
+    "./icons/Swagger": {
+      "import": "./dist/icons/Swagger.mjs",
+      "require": "./dist/icons/Swagger.cjs"
+    },
+    "./icons/Swc": {
+      "import": "./dist/icons/Swc.mjs",
+      "require": "./dist/icons/Swc.cjs"
     },
     "./icons/Switch": {
       "import": "./dist/icons/Switch.mjs",
@@ -3147,13 +3863,33 @@
       "import": "./dist/icons/TagPlus.mjs",
       "require": "./dist/icons/TagPlus.cjs"
     },
+    "./icons/Tails": {
+      "import": "./dist/icons/Tails.mjs",
+      "require": "./dist/icons/Tails.cjs"
+    },
+    "./icons/Tailscale": {
+      "import": "./dist/icons/Tailscale.mjs",
+      "require": "./dist/icons/Tailscale.cjs"
+    },
     "./icons/Tailwind": {
       "import": "./dist/icons/Tailwind.mjs",
       "require": "./dist/icons/Tailwind.cjs"
     },
+    "./icons/Talos": {
+      "import": "./dist/icons/Talos.mjs",
+      "require": "./dist/icons/Talos.cjs"
+    },
+    "./icons/Tanstack": {
+      "import": "./dist/icons/Tanstack.mjs",
+      "require": "./dist/icons/Tanstack.cjs"
+    },
     "./icons/Target": {
       "import": "./dist/icons/Target.mjs",
       "require": "./dist/icons/Target.cjs"
+    },
+    "./icons/Tauri": {
+      "import": "./dist/icons/Tauri.mjs",
+      "require": "./dist/icons/Tauri.cjs"
     },
     "./icons/Telegram": {
       "import": "./dist/icons/Telegram.mjs",
@@ -3162,6 +3898,10 @@
     "./icons/Telegram2": {
       "import": "./dist/icons/Telegram2.mjs",
       "require": "./dist/icons/Telegram2.cjs"
+    },
+    "./icons/TelegramVariant": {
+      "import": "./dist/icons/TelegramVariant.mjs",
+      "require": "./dist/icons/TelegramVariant.cjs"
     },
     "./icons/TerminalBox": {
       "import": "./dist/icons/TerminalBox.mjs",
@@ -3191,6 +3931,10 @@
       "import": "./dist/icons/ThumbsUp.mjs",
       "require": "./dist/icons/ThumbsUp.cjs"
     },
+    "./icons/Thunderbird": {
+      "import": "./dist/icons/Thunderbird.mjs",
+      "require": "./dist/icons/Thunderbird.cjs"
+    },
     "./icons/Tiktok": {
       "import": "./dist/icons/Tiktok.mjs",
       "require": "./dist/icons/Tiktok.cjs"
@@ -3203,9 +3947,21 @@
       "import": "./dist/icons/Tor.mjs",
       "require": "./dist/icons/Tor.cjs"
     },
+    "./icons/TorBrowser": {
+      "import": "./dist/icons/TorBrowser.mjs",
+      "require": "./dist/icons/TorBrowser.cjs"
+    },
+    "./icons/TorProject": {
+      "import": "./dist/icons/TorProject.mjs",
+      "require": "./dist/icons/TorProject.cjs"
+    },
     "./icons/TowerControl": {
       "import": "./dist/icons/TowerControl.mjs",
       "require": "./dist/icons/TowerControl.cjs"
+    },
+    "./icons/Tradingview": {
+      "import": "./dist/icons/Tradingview.mjs",
+      "require": "./dist/icons/Tradingview.cjs"
     },
     "./icons/Trash": {
       "import": "./dist/icons/Trash.mjs",
@@ -3223,6 +3979,10 @@
       "import": "./dist/icons/Trophy.mjs",
       "require": "./dist/icons/Trophy.cjs"
     },
+    "./icons/Trpc": {
+      "import": "./dist/icons/Trpc.mjs",
+      "require": "./dist/icons/Trpc.cjs"
+    },
     "./icons/Tune": {
       "import": "./dist/icons/Tune.mjs",
       "require": "./dist/icons/Tune.cjs"
@@ -3230,6 +3990,10 @@
     "./icons/TuneVertical": {
       "import": "./dist/icons/TuneVertical.mjs",
       "require": "./dist/icons/TuneVertical.cjs"
+    },
+    "./icons/Turborepo": {
+      "import": "./dist/icons/Turborepo.mjs",
+      "require": "./dist/icons/Turborepo.cjs"
     },
     "./icons/TurnLeft": {
       "import": "./dist/icons/TurnLeft.mjs",
@@ -3255,6 +4019,10 @@
       "import": "./dist/icons/TurnSlightRight.mjs",
       "require": "./dist/icons/TurnSlightRight.cjs"
     },
+    "./icons/Tuta": {
+      "import": "./dist/icons/Tuta.mjs",
+      "require": "./dist/icons/Tuta.cjs"
+    },
     "./icons/Tv": {
       "import": "./dist/icons/Tv.mjs",
       "require": "./dist/icons/Tv.cjs"
@@ -3279,6 +4047,10 @@
       "import": "./dist/icons/TwoFactorAuthentication.mjs",
       "require": "./dist/icons/TwoFactorAuthentication.cjs"
     },
+    "./icons/Ubuntu": {
+      "import": "./dist/icons/Ubuntu.mjs",
+      "require": "./dist/icons/Ubuntu.cjs"
+    },
     "./icons/Underline": {
       "import": "./dist/icons/Underline.mjs",
       "require": "./dist/icons/Underline.cjs"
@@ -3294,6 +4066,10 @@
     "./icons/Uninstall": {
       "import": "./dist/icons/Uninstall.mjs",
       "require": "./dist/icons/Uninstall.cjs"
+    },
+    "./icons/Unpkg": {
+      "import": "./dist/icons/Unpkg.mjs",
+      "require": "./dist/icons/Unpkg.cjs"
     },
     "./icons/Unsplash": {
       "import": "./dist/icons/Unsplash.mjs",
@@ -3335,6 +4111,18 @@
       "import": "./dist/icons/UTurnRight.mjs",
       "require": "./dist/icons/UTurnRight.cjs"
     },
+    "./icons/Uv": {
+      "import": "./dist/icons/Uv.mjs",
+      "require": "./dist/icons/Uv.cjs"
+    },
+    "./icons/V0": {
+      "import": "./dist/icons/V0.mjs",
+      "require": "./dist/icons/V0.cjs"
+    },
+    "./icons/V8": {
+      "import": "./dist/icons/V8.mjs",
+      "require": "./dist/icons/V8.cjs"
+    },
     "./icons/ValignBaseline": {
       "import": "./dist/icons/ValignBaseline.mjs",
       "require": "./dist/icons/ValignBaseline.cjs"
@@ -3371,9 +4159,33 @@
       "import": "./dist/icons/VisualStudio.mjs",
       "require": "./dist/icons/VisualStudio.cjs"
     },
+    "./icons/VisualStudioAppCenter": {
+      "import": "./dist/icons/VisualStudioAppCenter.mjs",
+      "require": "./dist/icons/VisualStudioAppCenter.cjs"
+    },
+    "./icons/VisualStudioCode": {
+      "import": "./dist/icons/VisualStudioCode.mjs",
+      "require": "./dist/icons/VisualStudioCode.cjs"
+    },
+    "./icons/VisualStudioVariant": {
+      "import": "./dist/icons/VisualStudioVariant.mjs",
+      "require": "./dist/icons/VisualStudioVariant.cjs"
+    },
+    "./icons/Visx": {
+      "import": "./dist/icons/Visx.mjs",
+      "require": "./dist/icons/Visx.cjs"
+    },
     "./icons/Vite": {
       "import": "./dist/icons/Vite.mjs",
       "require": "./dist/icons/Vite.cjs"
+    },
+    "./icons/Vitest": {
+      "import": "./dist/icons/Vitest.mjs",
+      "require": "./dist/icons/Vitest.cjs"
+    },
+    "./icons/ViteVariant": {
+      "import": "./dist/icons/ViteVariant.mjs",
+      "require": "./dist/icons/ViteVariant.cjs"
     },
     "./icons/VoiceAi": {
       "import": "./dist/icons/VoiceAi.mjs",
@@ -3467,6 +4279,14 @@
       "import": "./dist/icons/Web.mjs",
       "require": "./dist/icons/Web.cjs"
     },
+    "./icons/Webassembly": {
+      "import": "./dist/icons/Webassembly.mjs",
+      "require": "./dist/icons/Webassembly.cjs"
+    },
+    "./icons/Webauthn": {
+      "import": "./dist/icons/Webauthn.mjs",
+      "require": "./dist/icons/Webauthn.cjs"
+    },
     "./icons/WebBox": {
       "import": "./dist/icons/WebBox.mjs",
       "require": "./dist/icons/WebBox.cjs"
@@ -3474,6 +4294,14 @@
     "./icons/Webhook": {
       "import": "./dist/icons/Webhook.mjs",
       "require": "./dist/icons/Webhook.cjs"
+    },
+    "./icons/Webpack": {
+      "import": "./dist/icons/Webpack.mjs",
+      "require": "./dist/icons/Webpack.cjs"
+    },
+    "./icons/Whitesource": {
+      "import": "./dist/icons/Whitesource.mjs",
+      "require": "./dist/icons/Whitesource.cjs"
     },
     "./icons/Windows": {
       "import": "./dist/icons/Windows.mjs",
@@ -3494,6 +4322,14 @@
     "./icons/Youtube": {
       "import": "./dist/icons/Youtube.mjs",
       "require": "./dist/icons/Youtube.cjs"
+    },
+    "./icons/Yubico": {
+      "import": "./dist/icons/Yubico.mjs",
+      "require": "./dist/icons/Yubico.cjs"
+    },
+    "./icons/Zx": {
+      "import": "./dist/icons/Zx.mjs",
+      "require": "./dist/icons/Zx.cjs"
     },
     "./ThemeableIcon": {
       "import": "./dist/ThemeableIcon.mjs",

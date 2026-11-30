@@ -40,31 +40,31 @@ export const Prisma = createIcon("Prisma", {
         {
           type: "path",
           props: {
-            d: "M4.186 16.202l3.615 5.313c0.265 0.39 0.754 0.57 1.215 0.447l10.166 -2.718a1.086 1.086 0 0 0 0.713 -1.511L12.39 2.25a0.448 0.448 0 0 0 -0.787 -0.033L4.15 15.055a1.07 1.07 0 0 0 0.037 1.147z",
-            strokeDasharray: 55
+            d: "M19.968 17.107L13.262 2.865a1.072 1.072 0 0 0 -0.917 -0.613 1.064 1.064 0 0 0 -0.98 0.508l-7.274 11.782a1.105 1.105 0 0 0 0.013 1.182l3.556 5.507a1.145 1.145 0 0 0 1.283 0.472l10.322 -3.053c0.316 -0.093 0.574 -0.317 0.709 -0.613s0.133 -0.636 -0.006 -0.93m-1.501 0.611L9.709 20.307a0.367 0.367 0 0 1 -0.467 -0.422l3.128 -14.981c0.058 -0.281 0.446 -0.325 0.568 -0.065l5.792 12.299a0.418 0.418 0 0 1 -0.264 0.58",
+            fill: "currentColor",
+            fillOpacity: 0,
+            strokeWidth: 0.75,
+            strokeDasharray: 54
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [55, 0],
+              values: [54, 0],
               freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M8.5 22L12 2",
-            strokeDasharray: 21,
-            strokeDashoffset: 21
-          },
-          animations: [
+            },
             {
-              prop: "strokeDashoffset",
+              prop: "fillOpacity",
               begin: 0.6,
               dur: 0.4,
-              values: [0],
+              values: [1],
+              freeze: true
+            },
+            {
+              prop: "strokeWidth",
+              begin: 0.6,
+              dur: 0.4,
+              values: [0.75, 0],
               freeze: true
             }
           ]
@@ -86,31 +86,31 @@ export const Prisma = createIcon("Prisma", {
         {
           type: "path",
           props: {
-            d: "M4.186 16.202l3.615 5.313c0.265 0.39 0.754 0.57 1.215 0.447l10.166 -2.718a1.086 1.086 0 0 0 0.713 -1.511L12.39 2.25a0.448 0.448 0 0 0 -0.787 -0.033L4.15 15.055a1.07 1.07 0 0 0 0.037 1.147z",
-            strokeDasharray: 55
+            d: "M19.968 17.107L13.262 2.865a1.072 1.072 0 0 0 -0.917 -0.613 1.064 1.064 0 0 0 -0.98 0.508l-7.274 11.782a1.105 1.105 0 0 0 0.013 1.182l3.556 5.507a1.145 1.145 0 0 0 1.283 0.472l10.322 -3.053c0.316 -0.093 0.574 -0.317 0.709 -0.613s0.133 -0.636 -0.006 -0.93m-1.501 0.611L9.709 20.307a0.367 0.367 0 0 1 -0.467 -0.422l3.128 -14.981c0.058 -0.281 0.446 -0.325 0.568 -0.065l5.792 12.299a0.418 0.418 0 0 1 -0.264 0.58",
+            fill: "currentColor",
+            fillOpacity: 0,
+            strokeWidth: 1,
+            strokeDasharray: 54
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [55, 0],
+              values: [54, 0],
               freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M8.5 22L12 2",
-            strokeDasharray: 21,
-            strokeDashoffset: 21
-          },
-          animations: [
+            },
             {
-              prop: "strokeDashoffset",
+              prop: "fillOpacity",
               begin: 0.6,
               dur: 0.4,
-              values: [0],
+              values: [1],
+              freeze: true
+            },
+            {
+              prop: "strokeWidth",
+              begin: 0.6,
+              dur: 0.4,
+              values: [1, 0],
               freeze: true
             }
           ]

@@ -42,17 +42,27 @@ import { AlignCenter } from "./icons/AlignCenter";
 import { AlignJustify } from "./icons/AlignJustify";
 import { AlignLeft } from "./icons/AlignLeft";
 import { AlignRight } from "./icons/AlignRight";
+import { AlpineLinux } from "./icons/AlpineLinux";
 import { Amazon } from "./icons/Amazon";
 import { Anchor } from "./icons/Anchor";
 import { Android } from "./icons/Android";
+import { AndroidVariant } from "./icons/AndroidVariant";
+import { Ansible } from "./icons/Ansible";
 import { Anthropic } from "./icons/Anthropic";
+import { ApacheAvro } from "./icons/ApacheAvro";
+import { ApacheKafka } from "./icons/ApacheKafka";
+import { ApacheParquet } from "./icons/ApacheParquet";
 import { ApiApp } from "./icons/ApiApp";
+import { Appimage } from "./icons/Appimage";
 import { Apple } from "./icons/Apple";
 import { AppStore } from "./icons/AppStore";
+import { AppStoreVariant } from "./icons/AppStoreVariant";
 import { Archive } from "./icons/Archive";
 import { Archive2 } from "./icons/Archive2";
 import { ArchiveStack } from "./icons/ArchiveStack";
 import { ArchiveX } from "./icons/ArchiveX";
+import { ArchLinux } from "./icons/ArchLinux";
+import { Argo } from "./icons/Argo";
 import { ArrowAlignBottom } from "./icons/ArrowAlignBottom";
 import { ArrowAlignCenter } from "./icons/ArrowAlignCenter";
 import { ArrowAlignLeft } from "./icons/ArrowAlignLeft";
@@ -92,6 +102,8 @@ import { ArrowUp } from "./icons/ArrowUp";
 import { ArrowUpCircle } from "./icons/ArrowUpCircle";
 import { ArrowUpSquare } from "./icons/ArrowUpSquare";
 import { Article } from "./icons/Article";
+import { Arxiv } from "./icons/Arxiv";
+import { Asciinema } from "./icons/Asciinema";
 import { Asterisk } from "./icons/Asterisk";
 import { At } from "./icons/At";
 import { Atom } from "./icons/Atom";
@@ -102,6 +114,8 @@ import { AutoFix } from "./icons/AutoFix";
 import { AutoMode } from "./icons/AutoMode";
 import { Award } from "./icons/Award";
 import { Aws } from "./icons/Aws";
+import { Babel } from "./icons/Babel";
+import { Backstage } from "./icons/Backstage";
 import { BackupRestore } from "./icons/BackupRestore";
 import { BadgeAccount } from "./icons/BadgeAccount";
 import { BadgeAccountHorizontal } from "./icons/BadgeAccountHorizontal";
@@ -124,6 +138,8 @@ import { BellOff } from "./icons/BellOff";
 import { BellPlus } from "./icons/BellPlus";
 import { BellRemove } from "./icons/BellRemove";
 import { BellRing } from "./icons/BellRing";
+import { BetterAuth } from "./icons/BetterAuth";
+import { Biome } from "./icons/Biome";
 import { BitCoin } from "./icons/BitCoin";
 import { Blender } from "./icons/Blender";
 import { Bluesky } from "./icons/Bluesky";
@@ -131,6 +147,7 @@ import { Bluetooth } from "./icons/Bluetooth";
 import { BluetoothConnected } from "./icons/BluetoothConnected";
 import { BluetoothOff } from "./icons/BluetoothOff";
 import { BluetoothSearching } from "./icons/BluetoothSearching";
+import { BluetoothVariant } from "./icons/BluetoothVariant";
 import { Bold } from "./icons/Bold";
 import { Booklet } from "./icons/Booklet";
 import { Bookmark } from "./icons/Bookmark";
@@ -154,6 +171,7 @@ import { Btc } from "./icons/Btc";
 import { Bug } from "./icons/Bug";
 import { Bun } from "./icons/Bun";
 import { BuyMeACoffee } from "./icons/BuyMeACoffee";
+import { Cachyos } from "./icons/Cachyos";
 import { Cake } from "./icons/Cake";
 import { Calendar } from "./icons/Calendar";
 import { Camera } from "./icons/Camera";
@@ -181,8 +199,10 @@ import { CellphoneCheck } from "./icons/CellphoneCheck";
 import { CellphoneKey } from "./icons/CellphoneKey";
 import { CellphoneOff } from "./icons/CellphoneOff";
 import { CellphoneScreenshot } from "./icons/CellphoneScreenshot";
+import { Centos } from "./icons/Centos";
 import { Certificate } from "./icons/Certificate";
 import { Certificate2 } from "./icons/Certificate2";
+import { ChangeDetection } from "./icons/ChangeDetection";
 import { ChartArea } from "./icons/ChartArea";
 import { ChartBar } from "./icons/ChartBar";
 import { ChartCandlestick } from "./icons/ChartCandlestick";
@@ -237,9 +257,12 @@ import { ChevronTripleUp } from "./icons/ChevronTripleUp";
 import { ChevronUp } from "./icons/ChevronUp";
 import { ChevronUpCircle } from "./icons/ChevronUpCircle";
 import { ChevronUpSquare } from "./icons/ChevronUpSquare";
+import { Chocolatey } from "./icons/Chocolatey";
 import { Circle } from "./icons/Circle";
 import { Clapperboard } from "./icons/Clapperboard";
 import { Claude } from "./icons/Claude";
+import { ClaudeCode } from "./icons/ClaudeCode";
+import { Clickhouse } from "./icons/Clickhouse";
 import { Clipboard } from "./icons/Clipboard";
 import { ClipboardArrow } from "./icons/ClipboardArrow";
 import { ClipboardCheck } from "./icons/ClipboardCheck";
@@ -264,8 +287,12 @@ import { CloudAltTags } from "./icons/CloudAltTags";
 import { CloudAltUpload } from "./icons/CloudAltUpload";
 import { CloudDown } from "./icons/CloudDown";
 import { Cloudflare } from "./icons/Cloudflare";
+import { CloudflareWorkers } from "./icons/CloudflareWorkers";
 import { CloudOff } from "./icons/CloudOff";
 import { CloudUp } from "./icons/CloudUp";
+import { Cmake } from "./icons/Cmake";
+import { Cncf } from "./icons/Cncf";
+import { Cocoapods } from "./icons/Cocoapods";
 import { Codepen } from "./icons/Codepen";
 import { Codesandbox } from "./icons/Codesandbox";
 import { Coffee } from "./icons/Coffee";
@@ -275,6 +302,7 @@ import { Cog } from "./icons/Cog";
 import { CogOff } from "./icons/CogOff";
 import { Coin } from "./icons/Coin";
 import { Command } from "./icons/Command";
+import { Commitlint } from "./icons/Commitlint";
 import { Compass } from "./icons/Compass";
 import { CompassOff } from "./icons/CompassOff";
 import { Component } from "./icons/Component";
@@ -290,6 +318,7 @@ import { ConstructionAlt } from "./icons/ConstructionAlt";
 import { ContactsBook } from "./icons/ContactsBook";
 import { ContactsBook2 } from "./icons/ContactsBook2";
 import { ContactsBook3 } from "./icons/ContactsBook3";
+import { Containerd } from "./icons/Containerd";
 import { Contrast } from "./icons/Contrast";
 import { Cookie } from "./icons/Cookie";
 import { CookieCheck } from "./icons/CookieCheck";
@@ -305,18 +334,24 @@ import { CreditCardMinus } from "./icons/CreditCardMinus";
 import { CreditCardPlus } from "./icons/CreditCardPlus";
 import { CreditCardReader } from "./icons/CreditCardReader";
 import { CreditCardX } from "./icons/CreditCardX";
+import { Curl } from "./icons/Curl";
 import { Currency } from "./icons/Currency";
 import { CursorAi } from "./icons/CursorAi";
 import { CustomerService } from "./icons/CustomerService";
 import { CustomerService2 } from "./icons/CustomerService2";
 import { Database } from "./icons/Database";
 import { Databricks } from "./icons/Databricks";
+import { DateFns } from "./icons/DateFns";
+import { Dbt } from "./icons/Dbt";
+import { Debian } from "./icons/Debian";
 import { Deepseek } from "./icons/Deepseek";
+import { Dependabot } from "./icons/Dependabot";
 import { Dice5 } from "./icons/Dice5";
 import { Dices } from "./icons/Dices";
 import { Diff } from "./icons/Diff";
 import { Discord } from "./icons/Discord";
 import { DiscordAlt } from "./icons/DiscordAlt";
+import { Dlthub } from "./icons/Dlthub";
 import { Dns } from "./icons/Dns";
 import { Docker } from "./icons/Docker";
 import { Document } from "./icons/Document";
@@ -327,6 +362,8 @@ import { DocumentList } from "./icons/DocumentList";
 import { DocumentRemove } from "./icons/DocumentRemove";
 import { DocumentReport } from "./icons/DocumentReport";
 import { Dot } from "./icons/Dot";
+import { Dotenv } from "./icons/Dotenv";
+import { Dotnet } from "./icons/Dotnet";
 import { DotsHorizontal } from "./icons/DotsHorizontal";
 import { DotsVertical } from "./icons/DotsVertical";
 import { DoubleArrowHorizontal } from "./icons/DoubleArrowHorizontal";
@@ -339,10 +376,15 @@ import { DownloadOutline } from "./icons/DownloadOutline";
 import { DragHorizontal } from "./icons/DragHorizontal";
 import { DragVertical } from "./icons/DragVertical";
 import { Dribbble } from "./icons/Dribbble";
+import { Drizzle } from "./icons/Drizzle";
+import { Duckdb } from "./icons/Duckdb";
 import { Edit } from "./icons/Edit";
 import { EditFull } from "./icons/EditFull";
+import { Editorconfig } from "./icons/Editorconfig";
+import { Effect } from "./icons/Effect";
 import { Eject } from "./icons/Eject";
 import { Elastic } from "./icons/Elastic";
+import { Element } from "./icons/Element";
 import { Email } from "./icons/Email";
 import { EmailAdd } from "./icons/EmailAdd";
 import { EmailAi } from "./icons/EmailAi";
@@ -379,17 +421,26 @@ import { EmojiSmile } from "./icons/EmojiSmile";
 import { EmojiSmileWink } from "./icons/EmojiSmileWink";
 import { Engine } from "./icons/Engine";
 import { EngineOff } from "./icons/EngineOff";
+import { Esbuild } from "./icons/Esbuild";
+import { Eslint } from "./icons/Eslint";
 import { Eth } from "./icons/Eth";
+import { EuropeanUnion } from "./icons/EuropeanUnion";
 import { Exchange } from "./icons/Exchange";
 import { Exchange2 } from "./icons/Exchange2";
 import { ExchangeBox } from "./icons/ExchangeBox";
 import { ExchangeCny } from "./icons/ExchangeCny";
 import { ExchangeDollar } from "./icons/ExchangeDollar";
 import { ExchangeFunds } from "./icons/ExchangeFunds";
+import { Expo } from "./icons/Expo";
 import { ExternalLink } from "./icons/ExternalLink";
 import { ExternalLinkRounded } from "./icons/ExternalLinkRounded";
 import { Facebook } from "./icons/Facebook";
 import { FacebookBox } from "./icons/FacebookBox";
+import { Fastapi } from "./icons/Fastapi";
+import { Fastify } from "./icons/Fastify";
+import { FDroid } from "./icons/FDroid";
+import { Fedora } from "./icons/Fedora";
+import { Ffmpeg } from "./icons/Ffmpeg";
 import { Figma } from "./icons/Figma";
 import { File } from "./icons/File";
 import { FileCancel } from "./icons/FileCancel";
@@ -422,6 +473,10 @@ import { FilterVariant } from "./icons/FilterVariant";
 import { Fingerprint } from "./icons/Fingerprint";
 import { FingerprintPattern } from "./icons/FingerprintPattern";
 import { Flag } from "./icons/Flag";
+import { Flask } from "./icons/Flask";
+import { Flat } from "./icons/Flat";
+import { Flathub } from "./icons/Flathub";
+import { Flatpak } from "./icons/Flatpak";
 import { FlipHorizontal } from "./icons/FlipHorizontal";
 import { FlipToBack } from "./icons/FlipToBack";
 import { FlipToFront } from "./icons/FlipToFront";
@@ -452,6 +507,9 @@ import { ForkRight } from "./icons/ForkRight";
 import { Form } from "./icons/Form";
 import { FormatQuoteClose } from "./icons/FormatQuoteClose";
 import { FormatQuoteOpen } from "./icons/FormatQuoteOpen";
+import { Fossa } from "./icons/Fossa";
+import { Freebsd } from "./icons/Freebsd";
+import { Freedesktop } from "./icons/Freedesktop";
 import { Fullscreen } from "./icons/Fullscreen";
 import { Funds } from "./icons/Funds";
 import { Gallery } from "./icons/Gallery";
@@ -462,21 +520,30 @@ import { GaugeLow } from "./icons/GaugeLow";
 import { Gemini } from "./icons/Gemini";
 import { Ghost } from "./icons/Ghost";
 import { Gift } from "./icons/Gift";
+import { Git } from "./icons/Git";
 import { Github } from "./icons/Github";
 import { GithubAlt } from "./icons/GithubAlt";
 import { GithubBox } from "./icons/GithubBox";
+import { GithubSponsors } from "./icons/GithubSponsors";
+import { GnuBash } from "./icons/GnuBash";
 import { GolfBall } from "./icons/GolfBall";
+import { GoogleFonts } from "./icons/GoogleFonts";
+import { GoogleGemini } from "./icons/GoogleGemini";
 import { GooglePlay } from "./icons/GooglePlay";
 import { Government } from "./icons/Government";
 import { Gps } from "./icons/Gps";
 import { GraduationCap } from "./icons/GraduationCap";
+import { Grafana } from "./icons/Grafana";
+import { Grapheneos } from "./icons/Grapheneos";
 import { Graphql } from "./icons/Graphql";
 import { Grid3 } from "./icons/Grid3";
 import { GrokAi } from "./icons/GrokAi";
 import { HandClap } from "./icons/HandClap";
+import { Handlebars } from "./icons/Handlebars";
 import { HardDrive } from "./icons/HardDrive";
 import { Hash } from "./icons/Hash";
 import { HashSmall } from "./icons/HashSmall";
+import { HaveIBeenPwned } from "./icons/HaveIBeenPwned";
 import { HazardLights } from "./icons/HazardLights";
 import { HazardLightsOff } from "./icons/HazardLightsOff";
 import { Hd } from "./icons/Hd";
@@ -490,9 +557,16 @@ import { Heading6 } from "./icons/Heading6";
 import { Heart } from "./icons/Heart";
 import { HeartFilledHalf } from "./icons/HeartFilledHalf";
 import { HeartHalf } from "./icons/HeartHalf";
+import { Helm } from "./icons/Helm";
+import { Heroku } from "./icons/Heroku";
+import { Hetzner } from "./icons/Hetzner";
 import { Home } from "./icons/Home";
+import { HomeAssistant } from "./icons/HomeAssistant";
+import { Homebrew } from "./icons/Homebrew";
 import { HomeMd } from "./icons/HomeMd";
 import { HomeSimple } from "./icons/HomeSimple";
+import { Hono } from "./icons/Hono";
+import { I18next } from "./icons/I18next";
 import { Iconify1 } from "./icons/Iconify1";
 import { Iconify2 } from "./icons/Iconify2";
 import { Iconify2Static } from "./icons/Iconify2Static";
@@ -501,14 +575,32 @@ import { Inbox2 } from "./icons/Inbox2";
 import { IndentDecrease } from "./icons/IndentDecrease";
 import { IndentIncrease } from "./icons/IndentIncrease";
 import { InformationSlabCircle } from "./icons/InformationSlabCircle";
+import { Inkscape } from "./icons/Inkscape";
 import { Instagram } from "./icons/Instagram";
 import { Install } from "./icons/Install";
+import { IntellijIdea } from "./icons/IntellijIdea";
+import { Ios } from "./icons/Ios";
 import { Italic } from "./icons/Italic";
+import { Jest } from "./icons/Jest";
+import { Jinja } from "./icons/Jinja";
+import { Jpeg } from "./icons/Jpeg";
+import { Json } from "./icons/Json";
+import { JsonWebTokens } from "./icons/JsonWebTokens";
+import { Jupyter } from "./icons/Jupyter";
+import { KaliLinux } from "./icons/KaliLinux";
+import { Kde } from "./icons/Kde";
+import { KdePlasma } from "./icons/KdePlasma";
+import { Keepassxc } from "./icons/Keepassxc";
 import { Key } from "./icons/Key";
+import { Keybase } from "./icons/Keybase";
 import { KeyRound } from "./icons/KeyRound";
 import { KeySquare } from "./icons/KeySquare";
 import { KeyVariant } from "./icons/KeyVariant";
 import { Kubernetes } from "./icons/Kubernetes";
+import { Kx } from "./icons/Kx";
+import { LangchainCorporate } from "./icons/LangchainCorporate";
+import { Langflow } from "./icons/Langflow";
+import { Langgraph } from "./icons/Langgraph";
 import { LanguageC } from "./icons/LanguageC";
 import { LanguageCpp } from "./icons/LanguageCpp";
 import { LanguageCsharp } from "./icons/LanguageCsharp";
@@ -525,6 +617,8 @@ import { Languages } from "./icons/Languages";
 import { LanguageTypescript } from "./icons/LanguageTypescript";
 import { Laptop } from "./icons/Laptop";
 import { LaptopOff } from "./icons/LaptopOff";
+import { Laravel } from "./icons/Laravel";
+import { Launchpad } from "./icons/Launchpad";
 import { LayoutBottom2 } from "./icons/LayoutBottom2";
 import { LayoutBottombar } from "./icons/LayoutBottombar";
 import { LayoutBottombarCollapse } from "./icons/LayoutBottombarCollapse";
@@ -541,6 +635,7 @@ import { LayoutSidebarRight } from "./icons/LayoutSidebarRight";
 import { LayoutSidebarRightCollapse } from "./icons/LayoutSidebarRightCollapse";
 import { LayoutSidebarRightExpand } from "./icons/LayoutSidebarRightExpand";
 import { LayoutTop2 } from "./icons/LayoutTop2";
+import { Lefthook } from "./icons/Lefthook";
 import { LetterSpacing } from "./icons/LetterSpacing";
 import { Library } from "./icons/Library";
 import { License } from "./icons/License";
@@ -551,11 +646,15 @@ import { Lightning } from "./icons/Lightning";
 import { LineHeight } from "./icons/LineHeight";
 import { Link } from "./icons/Link";
 import { Linkedin } from "./icons/Linkedin";
+import { Linux } from "./icons/Linux";
+import { LinuxFoundation } from "./icons/LinuxFoundation";
+import { LinuxMint } from "./icons/LinuxMint";
 import { List } from "./icons/List";
 import { List3 } from "./icons/List3";
 import { ListBox } from "./icons/ListBox";
 import { ListIndented } from "./icons/ListIndented";
 import { ListIndentedReversed } from "./icons/ListIndentedReversed";
+import { Llvm } from "./icons/Llvm";
 import { Loading } from "./icons/Loading";
 import { LoadingAlt } from "./icons/LoadingAlt";
 import { Lock } from "./icons/Lock";
@@ -564,8 +663,10 @@ import { Login } from "./icons/Login";
 import { LogIn2 } from "./icons/LogIn2";
 import { Logout } from "./icons/Logout";
 import { LogOut2 } from "./icons/LogOut2";
+import { Macos } from "./icons/Macos";
 import { Magnify } from "./icons/Magnify";
 import { Mailbox } from "./icons/Mailbox";
+import { Make } from "./icons/Make";
 import { MapMarker } from "./icons/MapMarker";
 import { MapMarkerAlt } from "./icons/MapMarkerAlt";
 import { MapMarkerAltOff } from "./icons/MapMarkerAltOff";
@@ -582,23 +683,31 @@ import { MapTrifold } from "./icons/MapTrifold";
 import { Marker } from "./icons/Marker";
 import { Mastodon } from "./icons/Mastodon";
 import { Matrix } from "./icons/Matrix";
+import { Mdbook } from "./icons/Mdbook";
 import { MedicalServices } from "./icons/MedicalServices";
 import { Medium } from "./icons/Medium";
 import { MediumAlt } from "./icons/MediumAlt";
+import { MediumVariant } from "./icons/MediumVariant";
 import { Menu } from "./icons/Menu";
 import { MenuFoldLeft } from "./icons/MenuFoldLeft";
 import { MenuFoldRight } from "./icons/MenuFoldRight";
 import { MenuUnfoldLeft } from "./icons/MenuUnfoldLeft";
 import { MenuUnfoldRight } from "./icons/MenuUnfoldRight";
+import { Mermaid } from "./icons/Mermaid";
 import { Message } from "./icons/Message";
 import { Meta } from "./icons/Meta";
+import { MetaAi } from "./icons/MetaAi";
 import { Microfrontends } from "./icons/Microfrontends";
 import { Microphone } from "./icons/Microphone";
 import { MicrophoneOff } from "./icons/MicrophoneOff";
+import { Microsoft } from "./icons/Microsoft";
+import { MicrosoftStore } from "./icons/MicrosoftStore";
 import { MindMap } from "./icons/MindMap";
 import { Minus } from "./icons/Minus";
 import { MinusCircle } from "./icons/MinusCircle";
 import { MinusSquare } from "./icons/MinusSquare";
+import { ModelContextProtocol } from "./icons/ModelContextProtocol";
+import { Monero } from "./icons/Monero";
 import { Monitor } from "./icons/Monitor";
 import { MonitorArrowDown } from "./icons/MonitorArrowDown";
 import { MonitorArrowUp } from "./icons/MonitorArrowUp";
@@ -613,8 +722,11 @@ import { MoonAltOff } from "./icons/MoonAltOff";
 import { MoonOff } from "./icons/MoonOff";
 import { MoonRising } from "./icons/MoonRising";
 import { MoonRisingAlt } from "./icons/MoonRisingAlt";
+import { MoonshotAi } from "./icons/MoonshotAi";
 import { MoonSimple } from "./icons/MoonSimple";
 import { MoonSimpleOff } from "./icons/MoonSimpleOff";
+import { Msi } from "./icons/Msi";
+import { Mullvad } from "./icons/Mullvad";
 import { Mushroom } from "./icons/Mushroom";
 import { MushroomOff } from "./icons/MushroomOff";
 import { MyLocation } from "./icons/MyLocation";
@@ -623,25 +735,49 @@ import { NavigationLeftDown } from "./icons/NavigationLeftDown";
 import { NavigationLeftUp } from "./icons/NavigationLeftUp";
 import { NavigationRightDown } from "./icons/NavigationRightDown";
 import { NavigationRightUp } from "./icons/NavigationRightUp";
+import { Netlify } from "./icons/Netlify";
 import { Network } from "./icons/Network";
 import { Newspaper } from "./icons/Newspaper";
 import { NewspaperVariant } from "./icons/NewspaperVariant";
 import { Nextjs } from "./icons/Nextjs";
 import { Nix } from "./icons/Nix";
+import { Nixos } from "./icons/Nixos";
 import { Notebook } from "./icons/Notebook";
+import { NotepadPlusPlus } from "./icons/NotepadPlusPlus";
 import { Notion } from "./icons/Notion";
 import { Npmjs } from "./icons/Npmjs";
+import { Nuget } from "./icons/Nuget";
+import { Nuxt } from "./icons/Nuxt";
+import { Nx } from "./icons/Nx";
 import { Oauth } from "./icons/Oauth";
+import { Omarchy } from "./icons/Omarchy";
+import { Onnx } from "./icons/Onnx";
 import { Openai } from "./icons/Openai";
+import { OpenapiInitiative } from "./icons/OpenapiInitiative";
+import { Openbsd } from "./icons/Openbsd";
+import { OpenBugBounty } from "./icons/OpenBugBounty";
+import { Opencode } from "./icons/Opencode";
+import { OpenCollective } from "./icons/OpenCollective";
+import { Openid } from "./icons/Openid";
+import { Openlayers } from "./icons/Openlayers";
 import { OpenSourceInitiative } from "./icons/OpenSourceInitiative";
+import { Openstreetmap } from "./icons/Openstreetmap";
+import { Opensuse } from "./icons/Opensuse";
+import { Opentelemetry } from "./icons/Opentelemetry";
+import { Opentofu } from "./icons/Opentofu";
+import { Openvpn } from "./icons/Openvpn";
+import { Oracle } from "./icons/Oracle";
 import { OrganizationChart } from "./icons/OrganizationChart";
 import { Outbox } from "./icons/Outbox";
+import { Owasp } from "./icons/Owasp";
+import { Oxc } from "./icons/Oxc";
 import { Paintbrush } from "./icons/Paintbrush";
 import { PaintbrushVertical } from "./icons/PaintbrushVertical";
 import { PaintDrop } from "./icons/PaintDrop";
 import { PaintDropHalf } from "./icons/PaintDropHalf";
 import { Palette } from "./icons/Palette";
 import { PaletteSwatchVariant } from "./icons/PaletteSwatchVariant";
+import { Pandas } from "./icons/Pandas";
 import { Paperclip } from "./icons/Paperclip";
 import { Patreon } from "./icons/Patreon";
 import { PatreonAlt } from "./icons/PatreonAlt";
@@ -665,7 +801,9 @@ import { PhoneIncoming } from "./icons/PhoneIncoming";
 import { PhoneOff } from "./icons/PhoneOff";
 import { PhoneOutgoing } from "./icons/PhoneOutgoing";
 import { PhoneRemove } from "./icons/PhoneRemove";
+import { Pi } from "./icons/Pi";
 import { Pin } from "./icons/Pin";
+import { Pino } from "./icons/Pino";
 import { Pixelfed } from "./icons/Pixelfed";
 import { Pizza } from "./icons/Pizza";
 import { PizzaOff } from "./icons/PizzaOff";
@@ -673,33 +811,63 @@ import { Play } from "./icons/Play";
 import { PlayingCards } from "./icons/PlayingCards";
 import { PlayingCardsFan } from "./icons/PlayingCardsFan";
 import { PlayOff } from "./icons/PlayOff";
+import { Playwright } from "./icons/Playwright";
 import { Pleroma } from "./icons/Pleroma";
 import { Plus } from "./icons/Plus";
 import { PlusCircle } from "./icons/PlusCircle";
 import { PlusSquare } from "./icons/PlusSquare";
 import { Pnpm } from "./icons/Pnpm";
 import { Podcast } from "./icons/Podcast";
+import { Polars } from "./icons/Polars";
+import { Postgresql } from "./icons/Postgresql";
 import { Power } from "./icons/Power";
 import { Powershell } from "./icons/Powershell";
+import { Prettier } from "./icons/Prettier";
 import { Prisma } from "./icons/Prisma";
 import { ProductHunt } from "./icons/ProductHunt";
+import { ProductHuntVariant } from "./icons/ProductHuntVariant";
+import { Prometheus } from "./icons/Prometheus";
+import { Proton } from "./icons/Proton";
+import { ProtonCalendar } from "./icons/ProtonCalendar";
+import { ProtonDrive } from "./icons/ProtonDrive";
+import { ProtonMail } from "./icons/ProtonMail";
+import { ProtonVpn } from "./icons/ProtonVpn";
+import { Pulumi } from "./icons/Pulumi";
+import { Puppeteer } from "./icons/Puppeteer";
 import { Puzzle } from "./icons/Puzzle";
+import { Pydantic } from "./icons/Pydantic";
+import { Pypi } from "./icons/Pypi";
+import { Pypy } from "./icons/Pypy";
+import { Pyscaffold } from "./icons/Pyscaffold";
+import { Pytorch } from "./icons/Pytorch";
+import { Pyup } from "./icons/Pyup";
 import { Qrcode } from "./icons/Qrcode";
+import { QubesOs } from "./icons/QubesOs";
 import { Question } from "./icons/Question";
 import { QuestionCircle } from "./icons/QuestionCircle";
 import { QuestionSquare } from "./icons/QuestionSquare";
 import { QwenAi } from "./icons/QwenAi";
 import { Radar } from "./icons/Radar";
+import { Railway } from "./icons/Railway";
 import { Reactjs } from "./icons/Reactjs";
+import { ReactQuery } from "./icons/ReactQuery";
+import { ReactTable } from "./icons/ReactTable";
 import { Reddit } from "./icons/Reddit";
 import { Reddit2 } from "./icons/Reddit2";
 import { RedditCircle } from "./icons/RedditCircle";
+import { RedHat } from "./icons/RedHat";
 import { Regex } from "./icons/Regex";
 import { Remove } from "./icons/Remove";
+import { Render } from "./icons/Render";
+import { Renovate } from "./icons/Renovate";
 import { Reply } from "./icons/Reply";
 import { ReplyAll } from "./icons/ReplyAll";
+import { Resend } from "./icons/Resend";
+import { Robinhood } from "./icons/Robinhood";
 import { Robot } from "./icons/Robot";
 import { RobotArm } from "./icons/RobotArm";
+import { Rolldown } from "./icons/Rolldown";
+import { Rollup } from "./icons/Rollup";
 import { Rotate180 } from "./icons/Rotate180";
 import { Rotate270 } from "./icons/Rotate270";
 import { Rotate90 } from "./icons/Rotate90";
@@ -714,6 +882,7 @@ import { Ruler } from "./icons/Ruler";
 import { RulerDimensionLine } from "./icons/RulerDimensionLine";
 import { Safe2 } from "./icons/Safe2";
 import { SafeSquare } from "./icons/SafeSquare";
+import { Sap } from "./icons/Sap";
 import { SatelliteUplink } from "./icons/SatelliteUplink";
 import { SatelliteVariant } from "./icons/SatelliteVariant";
 import { Save } from "./icons/Save";
@@ -725,6 +894,8 @@ import { ScrollText } from "./icons/ScrollText";
 import { Search } from "./icons/Search";
 import { Security } from "./icons/Security";
 import { SecurityOff } from "./icons/SecurityOff";
+import { SemanticRelease } from "./icons/SemanticRelease";
+import { Semver } from "./icons/Semver";
 import { Send } from "./icons/Send";
 import { Sentry } from "./icons/Sentry";
 import { Server } from "./icons/Server";
@@ -741,7 +912,9 @@ import { Sip } from "./icons/Sip";
 import { Skull } from "./icons/Skull";
 import { Slack } from "./icons/Slack";
 import { Slideshow } from "./icons/Slideshow";
+import { Snapcraft } from "./icons/Snapcraft";
 import { Snowflake } from "./icons/Snowflake";
+import { Solidity } from "./icons/Solidity";
 import { SortAscending } from "./icons/SortAscending";
 import { SortDescending } from "./icons/SortDescending";
 import { Soundcloud } from "./icons/Soundcloud";
@@ -770,13 +943,19 @@ import { Storefront } from "./icons/Storefront";
 import { Stormie } from "./icons/Stormie";
 import { Storybook } from "./icons/Storybook";
 import { Strikethrough } from "./icons/Strikethrough";
+import { Stylelint } from "./icons/Stylelint";
 import { Subscript } from "./icons/Subscript";
+import { Substack } from "./icons/Substack";
 import { Sunny } from "./icons/Sunny";
 import { SunnyOff } from "./icons/SunnyOff";
 import { SunnyOutline } from "./icons/SunnyOutline";
 import { SunRising } from "./icons/SunRising";
 import { Superscript } from "./icons/Superscript";
 import { Survey } from "./icons/Survey";
+import { Suse } from "./icons/Suse";
+import { Svg } from "./icons/Svg";
+import { Swagger } from "./icons/Swagger";
+import { Swc } from "./icons/Swc";
 import { Switch } from "./icons/Switch";
 import { SwitchOff } from "./icons/SwitchOff";
 import { Tablet } from "./icons/Tablet";
@@ -788,10 +967,16 @@ import { Taco } from "./icons/Taco";
 import { Tag } from "./icons/Tag";
 import { TagOff } from "./icons/TagOff";
 import { TagPlus } from "./icons/TagPlus";
+import { Tails } from "./icons/Tails";
+import { Tailscale } from "./icons/Tailscale";
 import { Tailwind } from "./icons/Tailwind";
+import { Talos } from "./icons/Talos";
+import { Tanstack } from "./icons/Tanstack";
 import { Target } from "./icons/Target";
+import { Tauri } from "./icons/Tauri";
 import { Telegram } from "./icons/Telegram";
 import { Telegram2 } from "./icons/Telegram2";
+import { TelegramVariant } from "./icons/TelegramVariant";
 import { TerminalBox } from "./icons/TerminalBox";
 import { Terraform } from "./icons/Terraform";
 import { TextBox } from "./icons/TextBox";
@@ -799,32 +984,41 @@ import { TextBoxMultiple } from "./icons/TextBoxMultiple";
 import { Threejs } from "./icons/Threejs";
 import { ThumbsDown } from "./icons/ThumbsDown";
 import { ThumbsUp } from "./icons/ThumbsUp";
+import { Thunderbird } from "./icons/Thunderbird";
 import { Tiktok } from "./icons/Tiktok";
 import { Timeline } from "./icons/Timeline";
 import { Tor } from "./icons/Tor";
+import { TorBrowser } from "./icons/TorBrowser";
+import { TorProject } from "./icons/TorProject";
 import { TowerControl } from "./icons/TowerControl";
+import { Tradingview } from "./icons/Tradingview";
 import { Trash } from "./icons/Trash";
 import { TrayArrowDown } from "./icons/TrayArrowDown";
 import { TrayArrowUp } from "./icons/TrayArrowUp";
 import { Trophy } from "./icons/Trophy";
+import { Trpc } from "./icons/Trpc";
 import { Tune } from "./icons/Tune";
 import { TuneVertical } from "./icons/TuneVertical";
+import { Turborepo } from "./icons/Turborepo";
 import { TurnLeft } from "./icons/TurnLeft";
 import { TurnRight } from "./icons/TurnRight";
 import { TurnSharpLeft } from "./icons/TurnSharpLeft";
 import { TurnSharpRight } from "./icons/TurnSharpRight";
 import { TurnSlightLeft } from "./icons/TurnSlightLeft";
 import { TurnSlightRight } from "./icons/TurnSlightRight";
+import { Tuta } from "./icons/Tuta";
 import { Tv } from "./icons/Tv";
 import { TvMinimal } from "./icons/TvMinimal";
 import { Twitter } from "./icons/Twitter";
 import { TwitterX } from "./icons/TwitterX";
 import { TwitterXAlt } from "./icons/TwitterXAlt";
 import { TwoFactorAuthentication } from "./icons/TwoFactorAuthentication";
+import { Ubuntu } from "./icons/Ubuntu";
 import { Underline } from "./icons/Underline";
 import { Undo } from "./icons/Undo";
 import { Undo2 } from "./icons/Undo2";
 import { Uninstall } from "./icons/Uninstall";
+import { Unpkg } from "./icons/Unpkg";
 import { Unsplash } from "./icons/Unsplash";
 import { Update } from "./icons/Update";
 import { Upload } from "./icons/Upload";
@@ -835,6 +1029,9 @@ import { UploadOutline } from "./icons/UploadOutline";
 import { UsbFlashDrive } from "./icons/UsbFlashDrive";
 import { UTurnLeft } from "./icons/UTurnLeft";
 import { UTurnRight } from "./icons/UTurnRight";
+import { Uv } from "./icons/Uv";
+import { V0 } from "./icons/V0";
+import { V8 } from "./icons/V8";
 import { ValignBaseline } from "./icons/ValignBaseline";
 import { ValignBottom } from "./icons/ValignBottom";
 import { ValignMiddle } from "./icons/ValignMiddle";
@@ -844,7 +1041,13 @@ import { VerifiedBadge } from "./icons/VerifiedBadge";
 import { Video } from "./icons/Video";
 import { VideoOff } from "./icons/VideoOff";
 import { VisualStudio } from "./icons/VisualStudio";
+import { VisualStudioAppCenter } from "./icons/VisualStudioAppCenter";
+import { VisualStudioCode } from "./icons/VisualStudioCode";
+import { VisualStudioVariant } from "./icons/VisualStudioVariant";
+import { Visx } from "./icons/Visx";
 import { Vite } from "./icons/Vite";
+import { Vitest } from "./icons/Vitest";
+import { ViteVariant } from "./icons/ViteVariant";
 import { VoiceAi } from "./icons/VoiceAi";
 import { Voicemail } from "./icons/Voicemail";
 import { VolumeHigh } from "./icons/VolumeHigh";
@@ -868,13 +1071,19 @@ import { Water } from "./icons/Water";
 import { WaterOff } from "./icons/WaterOff";
 import { WeatherCloudy } from "./icons/WeatherCloudy";
 import { Web } from "./icons/Web";
+import { Webassembly } from "./icons/Webassembly";
+import { Webauthn } from "./icons/Webauthn";
 import { WebBox } from "./icons/WebBox";
 import { Webhook } from "./icons/Webhook";
+import { Webpack } from "./icons/Webpack";
+import { Whitesource } from "./icons/Whitesource";
 import { Windows } from "./icons/Windows";
 import { Wrench } from "./icons/Wrench";
 import { Yarn } from "./icons/Yarn";
 import { Ycombinator } from "./icons/Ycombinator";
 import { Youtube } from "./icons/Youtube";
+import { Yubico } from "./icons/Yubico";
+import { Zx } from "./icons/Zx";
 import type { IconComponent } from "./types";
 
 /**
@@ -905,17 +1114,27 @@ export const allIcons: { [component: string]: IconComponent } = {
   AlignJustify,
   AlignLeft,
   AlignRight,
+  AlpineLinux,
   Amazon,
   Anchor,
   Android,
+  AndroidVariant,
+  Ansible,
   Anthropic,
+  ApacheAvro,
+  ApacheKafka,
+  ApacheParquet,
   ApiApp,
+  Appimage,
   Apple,
   AppStore,
+  AppStoreVariant,
   Archive,
   Archive2,
   ArchiveStack,
   ArchiveX,
+  ArchLinux,
+  Argo,
   ArrowAlignBottom,
   ArrowAlignCenter,
   ArrowAlignLeft,
@@ -955,6 +1174,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowUpCircle,
   ArrowUpSquare,
   Article,
+  Arxiv,
+  Asciinema,
   Asterisk,
   At,
   Atom,
@@ -965,6 +1186,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   AutoMode,
   Award,
   Aws,
+  Babel,
+  Backstage,
   BackupRestore,
   BadgeAccount,
   BadgeAccountHorizontal,
@@ -987,6 +1210,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   BellPlus,
   BellRemove,
   BellRing,
+  BetterAuth,
+  Biome,
   BitCoin,
   Blender,
   Bluesky,
@@ -994,6 +1219,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   BluetoothConnected,
   BluetoothOff,
   BluetoothSearching,
+  BluetoothVariant,
   Bold,
   Booklet,
   Bookmark,
@@ -1017,6 +1243,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Bug,
   Bun,
   BuyMeACoffee,
+  Cachyos,
   Cake,
   Calendar,
   Camera,
@@ -1044,8 +1271,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   CellphoneKey,
   CellphoneOff,
   CellphoneScreenshot,
+  Centos,
   Certificate,
   Certificate2,
+  ChangeDetection,
   ChartArea,
   ChartBar,
   ChartCandlestick,
@@ -1100,9 +1329,12 @@ export const allIcons: { [component: string]: IconComponent } = {
   ChevronUp,
   ChevronUpCircle,
   ChevronUpSquare,
+  Chocolatey,
   Circle,
   Clapperboard,
   Claude,
+  ClaudeCode,
+  Clickhouse,
   Clipboard,
   ClipboardArrow,
   ClipboardCheck,
@@ -1127,8 +1359,12 @@ export const allIcons: { [component: string]: IconComponent } = {
   CloudAltUpload,
   CloudDown,
   Cloudflare,
+  CloudflareWorkers,
   CloudOff,
   CloudUp,
+  Cmake,
+  Cncf,
+  Cocoapods,
   Codepen,
   Codesandbox,
   Coffee,
@@ -1138,6 +1374,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   CogOff,
   Coin,
   Command,
+  Commitlint,
   Compass,
   CompassOff,
   Component,
@@ -1153,6 +1390,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ContactsBook,
   ContactsBook2,
   ContactsBook3,
+  Containerd,
   Contrast,
   Cookie,
   CookieCheck,
@@ -1168,18 +1406,24 @@ export const allIcons: { [component: string]: IconComponent } = {
   CreditCardPlus,
   CreditCardReader,
   CreditCardX,
+  Curl,
   Currency,
   CursorAi,
   CustomerService,
   CustomerService2,
   Database,
   Databricks,
+  DateFns,
+  Dbt,
+  Debian,
   Deepseek,
+  Dependabot,
   Dice5,
   Dices,
   Diff,
   Discord,
   DiscordAlt,
+  Dlthub,
   Dns,
   Docker,
   Document,
@@ -1190,6 +1434,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   DocumentRemove,
   DocumentReport,
   Dot,
+  Dotenv,
+  Dotnet,
   DotsHorizontal,
   DotsVertical,
   DoubleArrowHorizontal,
@@ -1202,10 +1448,15 @@ export const allIcons: { [component: string]: IconComponent } = {
   DragHorizontal,
   DragVertical,
   Dribbble,
+  Drizzle,
+  Duckdb,
   Edit,
   EditFull,
+  Editorconfig,
+  Effect,
   Eject,
   Elastic,
+  Element,
   Email,
   EmailAdd,
   EmailAi,
@@ -1242,17 +1493,26 @@ export const allIcons: { [component: string]: IconComponent } = {
   EmojiSmileWink,
   Engine,
   EngineOff,
+  Esbuild,
+  Eslint,
   Eth,
+  EuropeanUnion,
   Exchange,
   Exchange2,
   ExchangeBox,
   ExchangeCny,
   ExchangeDollar,
   ExchangeFunds,
+  Expo,
   ExternalLink,
   ExternalLinkRounded,
   Facebook,
   FacebookBox,
+  Fastapi,
+  Fastify,
+  FDroid,
+  Fedora,
+  Ffmpeg,
   Figma,
   File,
   FileCancel,
@@ -1285,6 +1545,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   Fingerprint,
   FingerprintPattern,
   Flag,
+  Flask,
+  Flat,
+  Flathub,
+  Flatpak,
   FlipHorizontal,
   FlipToBack,
   FlipToFront,
@@ -1315,6 +1579,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   Form,
   FormatQuoteClose,
   FormatQuoteOpen,
+  Fossa,
+  Freebsd,
+  Freedesktop,
   Fullscreen,
   Funds,
   Gallery,
@@ -1325,21 +1592,30 @@ export const allIcons: { [component: string]: IconComponent } = {
   Gemini,
   Ghost,
   Gift,
+  Git,
   Github,
   GithubAlt,
   GithubBox,
+  GithubSponsors,
+  GnuBash,
   GolfBall,
+  GoogleFonts,
+  GoogleGemini,
   GooglePlay,
   Government,
   Gps,
   GraduationCap,
+  Grafana,
+  Grapheneos,
   Graphql,
   Grid3,
   GrokAi,
   HandClap,
+  Handlebars,
   HardDrive,
   Hash,
   HashSmall,
+  HaveIBeenPwned,
   HazardLights,
   HazardLightsOff,
   Hd,
@@ -1353,9 +1629,16 @@ export const allIcons: { [component: string]: IconComponent } = {
   Heart,
   HeartFilledHalf,
   HeartHalf,
+  Helm,
+  Heroku,
+  Hetzner,
   Home,
+  HomeAssistant,
+  Homebrew,
   HomeMd,
   HomeSimple,
+  Hono,
+  I18next,
   Iconify1,
   Iconify2,
   Iconify2Static,
@@ -1364,14 +1647,32 @@ export const allIcons: { [component: string]: IconComponent } = {
   IndentDecrease,
   IndentIncrease,
   InformationSlabCircle,
+  Inkscape,
   Instagram,
   Install,
+  IntellijIdea,
+  Ios,
   Italic,
+  Jest,
+  Jinja,
+  Jpeg,
+  Json,
+  JsonWebTokens,
+  Jupyter,
+  KaliLinux,
+  Kde,
+  KdePlasma,
+  Keepassxc,
   Key,
+  Keybase,
   KeyRound,
   KeySquare,
   KeyVariant,
   Kubernetes,
+  Kx,
+  LangchainCorporate,
+  Langflow,
+  Langgraph,
   LanguageC,
   LanguageCpp,
   LanguageCsharp,
@@ -1388,6 +1689,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   LanguageTypescript,
   Laptop,
   LaptopOff,
+  Laravel,
+  Launchpad,
   LayoutBottom2,
   LayoutBottombar,
   LayoutBottombarCollapse,
@@ -1404,6 +1707,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   LayoutSidebarRightCollapse,
   LayoutSidebarRightExpand,
   LayoutTop2,
+  Lefthook,
   LetterSpacing,
   Library,
   License,
@@ -1414,11 +1718,15 @@ export const allIcons: { [component: string]: IconComponent } = {
   LineHeight,
   Link,
   Linkedin,
+  Linux,
+  LinuxFoundation,
+  LinuxMint,
   List,
   List3,
   ListBox,
   ListIndented,
   ListIndentedReversed,
+  Llvm,
   Loading,
   LoadingAlt,
   Lock,
@@ -1427,8 +1735,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   LogIn2,
   Logout,
   LogOut2,
+  Macos,
   Magnify,
   Mailbox,
+  Make,
   MapMarker,
   MapMarkerAlt,
   MapMarkerAltOff,
@@ -1445,23 +1755,31 @@ export const allIcons: { [component: string]: IconComponent } = {
   Marker,
   Mastodon,
   Matrix,
+  Mdbook,
   MedicalServices,
   Medium,
   MediumAlt,
+  MediumVariant,
   Menu,
   MenuFoldLeft,
   MenuFoldRight,
   MenuUnfoldLeft,
   MenuUnfoldRight,
+  Mermaid,
   Message,
   Meta,
+  MetaAi,
   Microfrontends,
   Microphone,
   MicrophoneOff,
+  Microsoft,
+  MicrosoftStore,
   MindMap,
   Minus,
   MinusCircle,
   MinusSquare,
+  ModelContextProtocol,
+  Monero,
   Monitor,
   MonitorArrowDown,
   MonitorArrowUp,
@@ -1476,8 +1794,11 @@ export const allIcons: { [component: string]: IconComponent } = {
   MoonOff,
   MoonRising,
   MoonRisingAlt,
+  MoonshotAi,
   MoonSimple,
   MoonSimpleOff,
+  Msi,
+  Mullvad,
   Mushroom,
   MushroomOff,
   MyLocation,
@@ -1486,25 +1807,49 @@ export const allIcons: { [component: string]: IconComponent } = {
   NavigationLeftUp,
   NavigationRightDown,
   NavigationRightUp,
+  Netlify,
   Network,
   Newspaper,
   NewspaperVariant,
   Nextjs,
   Nix,
+  Nixos,
   Notebook,
+  NotepadPlusPlus,
   Notion,
   Npmjs,
+  Nuget,
+  Nuxt,
+  Nx,
   Oauth,
+  Omarchy,
+  Onnx,
   Openai,
+  OpenapiInitiative,
+  Openbsd,
+  OpenBugBounty,
+  Opencode,
+  OpenCollective,
+  Openid,
+  Openlayers,
   OpenSourceInitiative,
+  Openstreetmap,
+  Opensuse,
+  Opentelemetry,
+  Opentofu,
+  Openvpn,
+  Oracle,
   OrganizationChart,
   Outbox,
+  Owasp,
+  Oxc,
   Paintbrush,
   PaintbrushVertical,
   PaintDrop,
   PaintDropHalf,
   Palette,
   PaletteSwatchVariant,
+  Pandas,
   Paperclip,
   Patreon,
   PatreonAlt,
@@ -1528,7 +1873,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   PhoneOff,
   PhoneOutgoing,
   PhoneRemove,
+  Pi,
   Pin,
+  Pino,
   Pixelfed,
   Pizza,
   PizzaOff,
@@ -1536,33 +1883,63 @@ export const allIcons: { [component: string]: IconComponent } = {
   PlayingCards,
   PlayingCardsFan,
   PlayOff,
+  Playwright,
   Pleroma,
   Plus,
   PlusCircle,
   PlusSquare,
   Pnpm,
   Podcast,
+  Polars,
+  Postgresql,
   Power,
   Powershell,
+  Prettier,
   Prisma,
   ProductHunt,
+  ProductHuntVariant,
+  Prometheus,
+  Proton,
+  ProtonCalendar,
+  ProtonDrive,
+  ProtonMail,
+  ProtonVpn,
+  Pulumi,
+  Puppeteer,
   Puzzle,
+  Pydantic,
+  Pypi,
+  Pypy,
+  Pyscaffold,
+  Pytorch,
+  Pyup,
   Qrcode,
+  QubesOs,
   Question,
   QuestionCircle,
   QuestionSquare,
   QwenAi,
   Radar,
+  Railway,
   Reactjs,
+  ReactQuery,
+  ReactTable,
   Reddit,
   Reddit2,
   RedditCircle,
+  RedHat,
   Regex,
   Remove,
+  Render,
+  Renovate,
   Reply,
   ReplyAll,
+  Resend,
+  Robinhood,
   Robot,
   RobotArm,
+  Rolldown,
+  Rollup,
   Rotate90,
   Rotate180,
   Rotate270,
@@ -1577,6 +1954,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   RulerDimensionLine,
   Safe2,
   SafeSquare,
+  Sap,
   SatelliteUplink,
   SatelliteVariant,
   Save,
@@ -1588,6 +1966,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   Search,
   Security,
   SecurityOff,
+  SemanticRelease,
+  Semver,
   Send,
   Sentry,
   Server,
@@ -1604,7 +1984,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   Skull,
   Slack,
   Slideshow,
+  Snapcraft,
   Snowflake,
+  Solidity,
   SortAscending,
   SortDescending,
   Soundcloud,
@@ -1633,13 +2015,19 @@ export const allIcons: { [component: string]: IconComponent } = {
   Stormie,
   Storybook,
   Strikethrough,
+  Stylelint,
   Subscript,
+  Substack,
   Sunny,
   SunnyOff,
   SunnyOutline,
   SunRising,
   Superscript,
   Survey,
+  Suse,
+  Svg,
+  Swagger,
+  Swc,
   Switch,
   SwitchOff,
   Tablet,
@@ -1651,10 +2039,16 @@ export const allIcons: { [component: string]: IconComponent } = {
   Tag,
   TagOff,
   TagPlus,
+  Tails,
+  Tailscale,
   Tailwind,
+  Talos,
+  Tanstack,
   Target,
+  Tauri,
   Telegram,
   Telegram2,
+  TelegramVariant,
   TerminalBox,
   Terraform,
   TextBox,
@@ -1662,32 +2056,41 @@ export const allIcons: { [component: string]: IconComponent } = {
   Threejs,
   ThumbsDown,
   ThumbsUp,
+  Thunderbird,
   Tiktok,
   Timeline,
   Tor,
+  TorBrowser,
+  TorProject,
   TowerControl,
+  Tradingview,
   Trash,
   TrayArrowDown,
   TrayArrowUp,
   Trophy,
+  Trpc,
   Tune,
   TuneVertical,
+  Turborepo,
   TurnLeft,
   TurnRight,
   TurnSharpLeft,
   TurnSharpRight,
   TurnSlightLeft,
   TurnSlightRight,
+  Tuta,
   Tv,
   TvMinimal,
   Twitter,
   TwitterX,
   TwitterXAlt,
   TwoFactorAuthentication,
+  Ubuntu,
   Underline,
   Undo,
   Undo2,
   Uninstall,
+  Unpkg,
   Unsplash,
   Update,
   Upload,
@@ -1698,6 +2101,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   UsbFlashDrive,
   UTurnLeft,
   UTurnRight,
+  Uv,
+  V0,
+  V8,
   ValignBaseline,
   ValignBottom,
   ValignMiddle,
@@ -1707,7 +2113,13 @@ export const allIcons: { [component: string]: IconComponent } = {
   Video,
   VideoOff,
   VisualStudio,
+  VisualStudioAppCenter,
+  VisualStudioCode,
+  VisualStudioVariant,
+  Visx,
   Vite,
+  Vitest,
+  ViteVariant,
   VoiceAi,
   Voicemail,
   VolumeHigh,
@@ -1731,11 +2143,17 @@ export const allIcons: { [component: string]: IconComponent } = {
   WaterOff,
   WeatherCloudy,
   Web,
+  Webassembly,
+  Webauthn,
   WebBox,
   Webhook,
+  Webpack,
+  Whitesource,
   Windows,
   Wrench,
   Yarn,
   Ycombinator,
-  Youtube
+  Youtube,
+  Yubico,
+  Zx
 };
