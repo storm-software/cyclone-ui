@@ -1,0 +1,17 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Admin Page
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/admin-page%400.0.2) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **button** to **v0.6.112**
+- Updated **heading-text** to **v0.5.104**
+- Updated **icons** to **v0.0.106**
+- Updated **scroll-view** to **v0.5.111**

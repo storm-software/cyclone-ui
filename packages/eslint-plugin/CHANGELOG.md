@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.93) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
 ## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.92) (11/30/2026)
 
 ### Features

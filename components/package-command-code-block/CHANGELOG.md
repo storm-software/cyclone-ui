@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Package Command Code Block
 
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.113) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+- **email-client:** Initial check-in of the `EmailClient` component package ([06504ecf8](https://github.com/storm-software/cyclone-ui/commit/06504ecf8))
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.114**
+- Updated **icons** to **v0.0.106**
+
 ## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.112) (11/30/2026)
 
 ### Updated Dependencies

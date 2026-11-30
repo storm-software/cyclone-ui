@@ -2,6 +2,27 @@
 
 # Changelog for Cyclone UI - Article Page
 
+## [0.0.104](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.104) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **breadcrumb** to **v0.4.116**
+- Updated **button** to **v0.6.112**
+- Updated **card** to **v0.6.113**
+- Updated **feedback** to **v0.0.107**
+- Updated **heading-text** to **v0.5.104**
+- Updated **icons** to **v0.0.106**
+- Updated **inline-code-text** to **v0.5.102**
+- Updated **link** to **v0.5.112**
+- Updated **table-of-contents** to **v0.0.107**
+- Updated **tag** to **v0.0.106**
+- Updated **terrain-footer** to **v0.0.72**
+
 ## [0.0.103](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.103) (11/30/2026)
 
 ### Updated Dependencies

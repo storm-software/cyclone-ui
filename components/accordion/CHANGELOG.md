@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Accordion
 
+## [0.3.111](https://github.com/storm-software/cyclone-ui/releases/tag/accordion%400.3.111) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **container** to **v0.6.110**
+- Updated **heading-text** to **v0.5.104**
+- Updated **icons** to **v0.0.106**
+
 ## [0.3.110](https://github.com/storm-software/cyclone-ui/releases/tag/accordion%400.3.110) (11/30/2026)
 
 ### Updated Dependencies

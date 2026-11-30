@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.110](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.110) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **container** to **v0.6.110**
+- Updated **heading-text** to **v0.5.104**
+- Updated **helpers** to **v0.3.105**
+
 ## [0.3.109](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.109) (11/30/2026)
 
 ### Updated Dependencies

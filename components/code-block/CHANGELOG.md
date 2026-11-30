@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.114](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.114) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the `EmailClient` component package ([06504ecf8](https://github.com/storm-software/cyclone-ui/commit/06504ecf8))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.112**
+- Updated **copy-button** to **v0.0.24**
+- Updated **icons** to **v0.0.106**
+- Updated **scroll-view** to **v0.5.111**
+
 ## [0.6.113](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.113) (11/30/2026)
 
 ### Updated Dependencies

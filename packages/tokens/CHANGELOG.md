@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.92](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.92) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
 ## [0.3.85](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.85) (11/24/2026)
 
 ### Features

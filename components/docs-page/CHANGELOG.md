@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Docs Page
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/docs-page%400.0.90) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
+### Updated Dependencies
+
+- Updated **admin-page** to **v0.0.2**
+- Updated **body-text** to **v0.5.103**
+- Updated **breadcrumb** to **v0.4.116**
+- Updated **button** to **v0.6.112**
+- Updated **divider** to **v0.0.99**
+- Updated **heading-text** to **v0.5.104**
+- Updated **icons** to **v0.0.106**
+- Updated **inline-code-text** to **v0.5.102**
+- Updated **navigation-sidebar** to **v0.0.48**
+- Updated **table-of-contents** to **v0.0.107**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/docs-page%400.0.89) (11/30/2026)
 
 ### Updated Dependencies

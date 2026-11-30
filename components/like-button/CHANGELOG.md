@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Like Button
 
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.100) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.105**
+- Updated **icons** to **v0.0.106**
+- Updated **toggle** to **v0.0.100**
+- Updated **tokens** to **v0.3.92**
+
 ## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.99) (11/30/2026)
 
 ### Updated Dependencies

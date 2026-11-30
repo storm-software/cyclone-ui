@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Footer
 
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.111) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **eyebrow-text** to **v0.5.103**
+- Updated **heading-text** to **v0.5.104**
+- Updated **icons** to **v0.0.106**
+- Updated **link** to **v0.5.112**
+
 ## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.110) (11/30/2026)
 
 ### Updated Dependencies

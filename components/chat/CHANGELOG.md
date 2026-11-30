@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Chat
 
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.6) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the `EmailClient` component package ([06504ecf8](https://github.com/storm-software/cyclone-ui/commit/06504ecf8))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **button** to **v0.6.112**
+- Updated **icons** to **v0.0.106**
+- Updated **prompt-input** to **v0.0.6**
+- Updated **prompt-message** to **v0.0.6**
+- Updated **scroll-view** to **v0.5.111**
+- Updated **suggestion** to **v0.0.6**
+- Updated **trace** to **v0.0.5**
+
 ## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.5) (11/30/2026)
 
 ### Updated Dependencies
