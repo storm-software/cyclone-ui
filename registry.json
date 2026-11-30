@@ -6952,6 +6952,41 @@
       ]
     },
     {
+      "name": "@cyclone-ui/notifications",
+      "type": "registry:component",
+      "title": "@cyclone-ui/notifications",
+      "description": "A notification center that shows the user's notifications grouped under Today, Yesterday and Earlier. A header shows the unread count and a Mark all read button, and All, Unread and Mentions filters show their counts. Each notification shows its type's icon (mention, review, reply, join or security), who did what to what, a description and a short time, which hover or keyboard focus swaps for Mark as read (or unread) and Dismiss buttons; unread ones are bolder, with a dot. The list is controlled or uncontrolled, and onSelect makes each notification a button. Use it in a page, a popover from a bell button, or a drawer.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/notifications/src/Notifications.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/notifications/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/notifications/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/number-input",
       "type": "registry:component",
       "title": "@cyclone-ui/number-input",

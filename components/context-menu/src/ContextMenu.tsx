@@ -276,13 +276,12 @@ const ContextMenuContent = ({
   );
 };
 
-// `paddingRight` keeps the items clear of the scrollbar, so it (and the
-// scrollbar gutter) only applies once the content actually overflows.
+// `paddingRight` keeps the items clear of the scrollbar, so it only applies
+// once the content actually overflows.
 const ContextMenuScrollView = ({
   children,
   onLayout,
   onContentSizeChange,
-  style,
   ...props
 }: GetProps<typeof Popover.Content.ScrollView>): JSX.Element => {
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -297,7 +296,6 @@ const ContextMenuScrollView = ({
       minHeight={0}
       paddingRight={isOverflowing ? "3xl" : 0}
       {...props}
-      style={[style, { scrollbarGutter: "auto" }]}
       onLayout={(event: any) => {
         setViewportHeight(event.nativeEvent.layout.height);
         onLayout?.(event);

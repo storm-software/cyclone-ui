@@ -311,8 +311,7 @@ const EmailClientSidebar = ({
               </Button>
             ) : null}
           </NavigationSidebar.Header>
-          {/* No scrollbar gutter, so the items line up with Compose. */}
-          <NavigationSidebar.Body style={{ scrollbarGutter: "auto" }}>
+          <NavigationSidebar.Body>
             <NavigationSidebar.Group>
               {EMAIL_CLIENT_SYSTEM_FOLDERS.map(system =>
                 item(system.id, system.name, FOLDER_ICONS[system.id]!)

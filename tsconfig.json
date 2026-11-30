@@ -515,6 +515,9 @@
     },
     {
       "path": "./components/tool"
+    },
+    {
+      "path": "./components/notifications"
     }
   ],
   "files": []

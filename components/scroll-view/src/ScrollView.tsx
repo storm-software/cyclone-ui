@@ -69,11 +69,9 @@ const ScrollViewFrame = styled(
   TamaguiScrollView,
   {
     displayName: "ScrollView",
+    // No `scrollbar-gutter`: with `overflow: auto`, the scrollbar only takes
+    // space once the content overflows, so content that fits stays centered.
     scrollEnabled: true,
-    // Reserve the native scrollbar gutter even when `overflowY: "auto"`
-    // hides its inactive scrollbar. `style` passes this web-only CSS property
-    // through React Native Web instead of treating it as a Tamagui style prop.
-    style: { scrollbarGutter: "stable" } as any,
 
     variants: {
       size: {

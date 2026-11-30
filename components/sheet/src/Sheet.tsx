@@ -325,10 +325,7 @@ const SheetSheetHandle = styled(TamaguiSheet.Handle, {
 const SheetSheetScrollView = styled(TamaguiSheet.ScrollView, {
   displayName: "SheetScrollView",
   scrollEnabled: true,
-  marginRight: "xl",
-  // Pass this web-only CSS property through React Native Web rather than
-  // treating it as a Tamagui style prop.
-  style: { scrollbarGutter: "stable" } as any
+  marginRight: "xl"
 });
 
 const SheetDialogHandle = styled(XStack, {

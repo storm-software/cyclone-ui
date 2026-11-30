@@ -61,10 +61,7 @@ const SuggestionsRoot = forwardRef<TamaguiElement, SuggestionsProps>(
       className="cyclone-suggestions"
       alignSelf="stretch"
       width="auto"
-      margin={-RING_INSET}
-      // ScrollView reserves a vertical scrollbar's gutter, which a row
-      // never has.
-      style={{ scrollbarGutter: "auto" }}>
+      margin={-RING_INSET}>
       {isWeb && <style>{FADE_STYLES}</style>}
       <View
         ref={forwardedRef}

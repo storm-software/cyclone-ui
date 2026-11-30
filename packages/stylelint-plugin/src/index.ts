@@ -4554,6 +4554,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/notifications",
+      jsx: ["Notifications"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/number-input",
       jsx: ["NumberInput"],
       roles: []

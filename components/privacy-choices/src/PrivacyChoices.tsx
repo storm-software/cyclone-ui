@@ -288,10 +288,7 @@ export const PrivacyChoices = createStyledHOC(
                 panels scroll, so the dialog fits on small screens. Sized to
                 its content; `flex={1}` would collapse it to zero because the
                 dialog only has a `maxHeight`. */}
-            <ScrollView
-              flexShrink={1}
-              size="lg"
-              style={{ scrollbarGutter: "auto" }}>
+            <ScrollView flexShrink={1} size="lg">
               <View ref={followContentHeight} overflow="hidden">
                 <View ref={contentRef}>
                   <Tabs

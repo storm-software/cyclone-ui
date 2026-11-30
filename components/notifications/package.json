@@ -1,0 +1,58 @@
+{
+  "name": "@cyclone-ui/notifications",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A notification center that shows the user's notifications grouped under Today, Yesterday and Earlier. A header shows the unread count and a Mark all read button, and All, Unread and Mentions filters show their counts. Each notification shows its type's icon (mention, review, reply, join or security), who did what to what, a description and a short time, which hover or keyboard focus swaps for Mark as read (or unread) and Dismiss buttons; unread ones are bolder, with a dot. The list is controlled or uncontrolled, and onSelect makes each notification a button. Use it in a page, a popover from a bell button, or a drawer.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/notifications"
+  },
+  "private": false,
+  "files": ["dist"],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/scroll-view": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/use-controllable-state": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/badge": "workspace:*",
+    "@cyclone-ui/popover": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./Notifications": {
+      "import": "./dist/Notifications.mjs",
+      "require": "./dist/Notifications.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

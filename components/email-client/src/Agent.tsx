@@ -25,7 +25,7 @@ import { Chat } from "@cyclone-ui/chat";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import {
   AiGenerate2Alt,
-  ApiApp,
+  ModelContextProtocol,
   ConfirmCircle,
   Email,
   Loading,
@@ -127,7 +127,7 @@ const AgentAvatar = (
     aria-hidden={true}
     fallback={
       <Text display="flex" color="ink">
-        <Stormie size={14} color="currentColor" variant="filled" />
+        <Stormie size={24} color="currentColor" variant="filled" />
       </Text>
     }
   />
@@ -367,7 +367,7 @@ export const McpPanel = ({
               justifyContent="center"
               borderRadius="xl"
               backgroundColor="primary/10">
-              <ApiApp aria-hidden={true} size={20} color="primary" />
+              <ModelContextProtocol aria-hidden={true} size={20} color="primary" />
             </View>
             <View>
               <BodyText render="h3" size="sm" color="emphasis" fontWeight="600">
@@ -493,7 +493,7 @@ export const Agent = ({
   const id = useId();
   const tabs = [
     { value: "agent", label: "Agent", icon: Stormie },
-    { value: "mcp", label: "MCP", icon: ApiApp }
+    { value: "mcp", label: "MCP", icon: ModelContextProtocol }
   ] as const;
 
   return (

@@ -82,7 +82,7 @@ The examples are the stories in [`ScrollView.stories.tsx`](../../../components/s
 - The visible thumb is `6px` wide. A transparent `lg` space gap separates it from the outer edge of the container. The track and thumb are transparent until you hover.
 - On hover, the thumb uses the `subtle` color. On thumb hover, it uses `subtle-hovered`.
 - Scrollbar buttons are hidden.
-- The container reserves the scrollbar gutter (`scrollbar-gutter: stable`).
+- The scrollbar only takes space once the content overflows (`overflow: auto`, no `scrollbar-gutter`), so content that fits stays centered.
 - Browsers without `::-webkit-scrollbar` use `scrollbar-color` instead.
 - The component adds the class `cyclone-scroll-view`. The package also exports `SCROLL_VIEW_CLASS_NAME` and `SCROLL_VIEW_STYLES`.
 

@@ -278,9 +278,7 @@ const DrawerContent: FC<DrawerContentProps> = ({ children, ...props }) => {
           {header}
         </YStack>
       )}
-      <Sheet.ScrollView
-        // No gutter until it scrolls, so the body lines up with the header.
-        style={{ scrollbarGutter: "auto" }}>
+      <Sheet.ScrollView>
         <YStack
           paddingHorizontal="6xl"
           // Room for what a field draws above its box (its focus ring and a
