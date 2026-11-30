@@ -1,38 +1,38 @@
 import { describe, expect, it } from "vitest";
 import {
-  clampPageWidth,
+  clampAdminPageWidth,
   getDraggedWidth,
   getKeyboardResizedWidth,
   getPanelWidthBounds,
   getSideNavWidthBounds,
   isSideNavShortcut,
-  resolvePageWidth,
+  resolveAdminPageWidth,
   sortSkipLinks
 } from "./utilities";
 
-describe("resolvePageWidth", () => {
+describe("resolveAdminPageWidth", () => {
   it("passes pixel numbers through", () => {
-    expect(resolvePageWidth(320, 1440)).toBe(320);
+    expect(resolveAdminPageWidth(320, 1440)).toBe(320);
   });
 
   it("parses px strings", () => {
-    expect(resolvePageWidth("280px", 1440)).toBe(280);
+    expect(resolveAdminPageWidth("280px", 1440)).toBe(280);
   });
 
   it("resolves vw strings against the viewport", () => {
-    expect(resolvePageWidth("50vw", 1440)).toBe(720);
+    expect(resolveAdminPageWidth("50vw", 1440)).toBe(720);
   });
 });
 
-describe("clampPageWidth", () => {
+describe("clampAdminPageWidth", () => {
   it("keeps widths inside the bounds and rounds them", () => {
-    expect(clampPageWidth(300.4, { min: 240, max: 720 })).toBe(300);
-    expect(clampPageWidth(100, { min: 240, max: 720 })).toBe(240);
-    expect(clampPageWidth(900, { min: 240, max: 720 })).toBe(720);
+    expect(clampAdminPageWidth(300.4, { min: 240, max: 720 })).toBe(300);
+    expect(clampAdminPageWidth(100, { min: 240, max: 720 })).toBe(240);
+    expect(clampAdminPageWidth(900, { min: 240, max: 720 })).toBe(720);
   });
 
   it("prefers the minimum when the maximum is smaller", () => {
-    expect(clampPageWidth(300, { min: 240, max: 200 })).toBe(240);
+    expect(clampAdminPageWidth(300, { min: 240, max: 200 })).toBe(240);
   });
 });
 

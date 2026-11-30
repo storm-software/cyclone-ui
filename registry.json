@@ -98,6 +98,39 @@
       ]
     },
     {
+      "name": "@cyclone-ui/admin-page",
+      "type": "registry:component",
+      "title": "@cyclone-ui/admin-page",
+      "description": "A layout compound component for an admin page with Banner, TopNav (Start, Middle and End slots), SideNav, SideNavToggle, Main and Panel areas. The SideNav can be collapsed and resized; it shows as a hover flyout when collapsed on desktop and as an overlay on mobile. The Panel can also be resized. The admin-page includes skip links and a Ctrl+[ shortcut. Use it as the shell of an application admin-page.",
+      "dependencies": [
+        "@tamagui/animate-presence@3.3.2",
+        "@tamagui/constants@3.3.2",
+        "@tamagui/core@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view"
+      ],
+      "files": [
+        {
+          "path": "components/admin-page/src/AdminPage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/admin-page/src/utilities.ts",
+          "type": "registry:file",
+          "target": "components/admin-page/src/utilities.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/alert",
       "type": "registry:component",
       "title": "@cyclone-ui/alert",
@@ -1277,7 +1310,7 @@
       "name": "@cyclone-ui/docs-page",
       "type": "registry:component",
       "title": "@cyclone-ui/docs-page",
-      "description": "A DocsPage layout compound component for documentation and long-form reading, built on Page. A collapsible SideNav sits on the page canvas beside an inset, rounded Main panel that scrolls on its own, with a Header for breadcrumbs and page actions and a Content area that centers the article beside a sticky table of contents. On smaller screens the SideNav opens as an overlay and the document scrolls. Use it as the shell of a docs or article page.",
+      "description": "A DocsPage layout compound component for documentation and long-form reading, built on AdminPage. A collapsible SideNav sits on the page canvas beside an inset, rounded Main panel that scrolls on its own, with a Header for breadcrumbs and page actions and a Content area that centers the article beside a sticky table of contents. On smaller screens the SideNav opens as an overlay and the document scrolls. Use it as the shell of a docs or article page.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
@@ -1286,7 +1319,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/page",
+        "@cyclone-ui/admin-page",
         "@cyclone-ui/table-of-contents"
       ],
       "files": [
@@ -6202,12 +6235,8 @@
       "name": "@cyclone-ui/page",
       "type": "registry:component",
       "title": "@cyclone-ui/page",
-      "description": "A Page layout compound component with Banner, TopNav (Start, Middle and End slots), SideNav, SideNavToggle, Main and Panel areas. The SideNav can be collapsed and resized; it shows as a hover flyout when collapsed on desktop and as an overlay on mobile. The Panel can also be resized. The page includes skip links and a Ctrl+[ shortcut. Use it as the shell of an application page.",
-      "dependencies": [
-        "@tamagui/animate-presence@3.3.2",
-        "@tamagui/constants@3.3.2",
-        "@tamagui/core@3.3.2"
-      ],
+      "description": "A Page layout compound component for the content of an application page. A Header holds a Breadcrumb, a Title with Meta tags beside it, a subtle Description and Actions aligned to the end of the row, and a Content area holds underlined Tabs that switch between Body sections. Every part is optional, and the layout wraps to fit any screen size.",
+      "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
         "react@^19.3.1",
@@ -6216,18 +6245,15 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/body-text",
-        "@cyclone-ui/icons",
-        "@cyclone-ui/scroll-view"
+        "@cyclone-ui/breadcrumb",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/tabs",
+        "@cyclone-ui/tag"
       ],
       "files": [
         {
           "path": "components/page/src/Page.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "components/page/src/utilities.ts",
-          "type": "registry:file",
-          "target": "components/page/src/utilities.ts"
         }
       ]
     },

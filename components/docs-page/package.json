@@ -2,7 +2,7 @@
   "name": "@cyclone-ui/docs-page",
   "version": "0.0.89",
   "type": "module",
-  "description": "A DocsPage layout compound component for documentation and long-form reading, built on Page. A collapsible SideNav sits on the page canvas beside an inset, rounded Main panel that scrolls on its own, with a Header for breadcrumbs and page actions and a Content area that centers the article beside a sticky table of contents. On smaller screens the SideNav opens as an overlay and the document scrolls. Use it as the shell of a docs or article page.",
+  "description": "A DocsPage layout compound component for documentation and long-form reading, built on AdminPage. A collapsible SideNav sits on the page canvas beside an inset, rounded Main panel that scrolls on its own, with a Header for breadcrumbs and page actions and a Content area that centers the article beside a sticky table of contents. On smaller screens the SideNav opens as an overlay and the document scrolls. Use it as the shell of a docs or article page.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
@@ -18,7 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
-    "@cyclone-ui/page": "workspace:*",
+    "@cyclone-ui/admin-page": "workspace:*",
     "@cyclone-ui/table-of-contents": "workspace:*",
     "@tamagui/core": "catalog:"
   },

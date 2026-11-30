@@ -2,7 +2,7 @@
   "name": "@cyclone-ui/page",
   "version": "0.0.107",
   "type": "module",
-  "description": "A Page layout compound component with Banner, TopNav (Start, Middle and End slots), SideNav, SideNavToggle, Main and Panel areas. The SideNav can be collapsed and resized; it shows as a hover flyout when collapsed on desktop and as an overlay on mobile. The Panel can also be resized. The page includes skip links and a Ctrl+[ shortcut. Use it as the shell of an application page.",
+  "description": "A Page layout compound component for the content of an application page. A Header holds a Breadcrumb, a Title with Meta tags beside it, a subtle Description and Actions aligned to the end of the row, and a Content area holds underlined Tabs that switch between Body sections. Every part is optional, and the layout wraps to fit any screen size.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
@@ -19,15 +19,16 @@
   },
   "dependencies": {
     "@cyclone-ui/body-text": "workspace:*",
-    "@cyclone-ui/icons": "workspace:*",
-    "@cyclone-ui/scroll-view": "workspace:*",
-    "@tamagui/animate-presence": "catalog:",
-    "@tamagui/constants": "catalog:",
+    "@cyclone-ui/breadcrumb": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/tabs": "workspace:*",
+    "@cyclone-ui/tag": "workspace:*",
     "@tamagui/core": "catalog:"
   },
   "devDependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
-    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -50,10 +51,6 @@
     "./Page": {
       "import": "./dist/Page.mjs",
       "require": "./dist/Page.cjs"
-    },
-    "./utilities": {
-      "import": "./dist/utilities.mjs",
-      "require": "./dist/utilities.cjs"
     },
     "./*": "./*"
   }

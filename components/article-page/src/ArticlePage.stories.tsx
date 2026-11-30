@@ -329,7 +329,7 @@ const StoryFooter = () => (
 );
 
 const meta = {
-  title: "Layouts/ArticlePage",
+  title: "Blocks/ArticlePage",
   component: ArticlePage,
   tags: ["autodocs"],
   parameters: {

@@ -268,7 +268,9 @@ const TabsFrameImpl = createStyledHOC(
     const tabStyle =
       tabStyleProp === "fluid" && !isWeb ? "floating" : tabStyleProp;
     const [state, setState] = useState<TabsState>({
-      ...initialState
+      ...initialState,
+      // Seeds the selected tab, so the server render shows its content.
+      currentTab: rest.value ?? rest.defaultValue ?? ""
     });
     const { steps, currentTab } = state;
 

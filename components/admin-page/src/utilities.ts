@@ -29,17 +29,17 @@ export const PAGE_PANEL_MAX_MIN_WIDTH = 400;
 export const PAGE_RESIZE_STEP = 16;
 
 /** A width in pixels, or relative to the viewport. */
-export type PageWidth = number | `${number}px` | `${number}vw`;
+export type AdminPageWidth = number | `${number}px` | `${number}vw`;
 
-export interface PageWidthBounds {
+export interface AdminPageWidthBounds {
   min: number;
   max: number;
 }
 
 /** Edge of the layout area that its splitter sits on. */
-export type PageResizeEdge = "start" | "end";
+export type AdminPageResizeEdge = "start" | "end";
 
-export const resolvePageWidth = (width: PageWidth, viewportWidth: number) => {
+export const resolveAdminPageWidth = (width: AdminPageWidth, viewportWidth: number) => {
   if (typeof width === "number") {
     return width;
   }
@@ -50,16 +50,16 @@ export const resolvePageWidth = (width: PageWidth, viewportWidth: number) => {
 };
 
 /** Rounds to whole pixels; `min` wins when the viewport makes `max` smaller. */
-export const clampPageWidth = (width: number, { min, max }: PageWidthBounds) =>
+export const clampAdminPageWidth = (width: number, { min, max }: AdminPageWidthBounds) =>
   Math.round(Math.min(Math.max(width, min), Math.max(min, max)));
 
 export const getSideNavWidthBounds = (
   viewportWidth: number,
-  minWidth: PageWidth,
-  maxWidth: PageWidth
-): PageWidthBounds => ({
-  min: resolvePageWidth(minWidth, viewportWidth),
-  max: resolvePageWidth(maxWidth, viewportWidth)
+  minWidth: AdminPageWidth,
+  maxWidth: AdminPageWidth
+): AdminPageWidthBounds => ({
+  min: resolveAdminPageWidth(minWidth, viewportWidth),
+  max: resolveAdminPageWidth(maxWidth, viewportWidth)
 });
 
 /**
@@ -70,13 +70,13 @@ export const getPanelWidthBounds = (
   viewportWidth: number,
   sideNavWidth: number,
   defaultWidth: number,
-  maxWidth?: PageWidth
-): PageWidthBounds => ({
+  maxWidth?: AdminPageWidth
+): AdminPageWidthBounds => ({
   min: Math.min(defaultWidth, PAGE_PANEL_MAX_MIN_WIDTH),
   max:
     maxWidth === undefined
       ? (viewportWidth - sideNavWidth) / 2
-      : resolvePageWidth(maxWidth, viewportWidth)
+      : resolveAdminPageWidth(maxWidth, viewportWidth)
 });
 
 /**
@@ -86,34 +86,34 @@ export const getPanelWidthBounds = (
 export const getDraggedWidth = (
   startWidth: number,
   deltaX: number,
-  edge: PageResizeEdge
+  edge: AdminPageResizeEdge
 ) => startWidth + (edge === "end" ? deltaX : -deltaX);
 
 /** The width a splitter key press resizes to, or `undefined` for other keys. */
 export const getKeyboardResizedWidth = (
   width: number,
   key: string,
-  edge: PageResizeEdge,
-  bounds: PageWidthBounds
+  edge: AdminPageResizeEdge,
+  bounds: AdminPageWidthBounds
 ) => {
   const growKey = edge === "end" ? "ArrowRight" : "ArrowLeft";
   const shrinkKey = edge === "end" ? "ArrowLeft" : "ArrowRight";
 
   switch (key) {
     case growKey:
-      return clampPageWidth(width + PAGE_RESIZE_STEP, bounds);
+      return clampAdminPageWidth(width + PAGE_RESIZE_STEP, bounds);
     case shrinkKey:
-      return clampPageWidth(width - PAGE_RESIZE_STEP, bounds);
+      return clampAdminPageWidth(width - PAGE_RESIZE_STEP, bounds);
     case "Home":
-      return clampPageWidth(bounds.min, bounds);
+      return clampAdminPageWidth(bounds.min, bounds);
     case "End":
-      return clampPageWidth(bounds.max, bounds);
+      return clampAdminPageWidth(bounds.max, bounds);
     default:
       return undefined;
   }
 };
 
-export interface PageShortcutEvent {
+export interface AdminPageShortcutEvent {
   key: string;
   ctrlKey: boolean;
   metaKey: boolean;
@@ -122,14 +122,14 @@ export interface PageShortcutEvent {
 }
 
 /** `Ctrl` + `[`, on every platform (`Cmd` + `[` is the browser's Back on macOS). */
-export const isSideNavShortcut = (event: PageShortcutEvent) =>
+export const isSideNavShortcut = (event: AdminPageShortcutEvent) =>
   event.key === "[" &&
   event.ctrlKey &&
   !event.metaKey &&
   !event.altKey &&
   !event.shiftKey;
 
-export interface PageSkipLink {
+export interface AdminPageSkipLink {
   id: string;
   label: string;
   /** Position in the skip links list; ties keep registration order. */
@@ -138,5 +138,5 @@ export interface PageSkipLink {
   order: number;
 }
 
-export const sortSkipLinks = (links: Iterable<PageSkipLink>) =>
+export const sortSkipLinks = (links: Iterable<AdminPageSkipLink>) =>
   [...links].sort((a, b) => a.index - b.index || a.order - b.order);

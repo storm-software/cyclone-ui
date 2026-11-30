@@ -237,7 +237,7 @@ const FooterExample = (props: ComponentProps<typeof Footer>) => (
 );
 
 const meta = {
-  title: "Layouts/Footer",
+  title: "Blocks/Footer",
   component: Footer,
   tags: ["autodocs"],
   args: {},

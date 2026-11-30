@@ -316,6 +316,9 @@
       "path": "./components/docs-page"
     },
     {
+      "path": "./components/admin-page"
+    },
+    {
       "path": "./packages/shiki"
     },
     {

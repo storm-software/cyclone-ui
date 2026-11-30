@@ -17,19 +17,28 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../scroll-view"
+      "path": "../body-text"
     },
     {
-      "path": "../icons"
+      "path": "../breadcrumb"
     },
     {
       "path": "../heading-text"
     },
     {
+      "path": "../tabs"
+    },
+    {
+      "path": "../tag"
+    },
+    {
+      "path": "../avatar"
+    },
+    {
       "path": "../button"
     },
     {
-      "path": "../body-text"
+      "path": "../icons"
     }
   ],
   "files": [],

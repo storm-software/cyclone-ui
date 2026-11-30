@@ -372,7 +372,7 @@ const StoryBanner = () => (
 );
 
 const meta = {
-  title: "Layouts/Page",
+  title: "Blocks/Page",
   component: Page,
   tags: ["autodocs"],
   parameters: {
