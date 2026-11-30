@@ -18,7 +18,8 @@
     "react-native": "catalog:"
   },
   "dependencies": {
-    "@cyclone-ui/code-block": "workspace:*"
+    "@cyclone-ui/code-block": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*"
   },
   "devDependencies": {
     "@storybook/react-vite": "catalog:",

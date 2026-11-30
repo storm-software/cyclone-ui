@@ -17,7 +17,7 @@
  ------------------------------------------------------------------- */
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { ChatRound, ConfirmCircle, Console, Loading } from "@cyclone-ui/icons";
+import { AiGenerate2, ConfirmCircle, Console, Loading } from "@cyclone-ui/icons";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
@@ -284,7 +284,11 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
         gap="xl"
         padding="4xl"
         borderBottomWidth={1}
-        borderColor="hairline">
+        borderColor="hairline"
+        borderTopLeftRadius="container"
+        borderTopRightRadius="container"
+        backgroundColor="elevated"
+        >
         <View flex={1}>
           <BodyText size="sm" color="emphasis" fontWeight="semibold">
             New thread
@@ -298,7 +302,7 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
       <Chat>
         {messages.length === 0 ? (
           <Chat.EmptyState
-            icon={<ChatRound size={32} />}
+            icon={<AiGenerate2 size={62} color="hairline" />}
             title="What should we build?"
             description="The agent can read your code, run commands and make changes."
           />

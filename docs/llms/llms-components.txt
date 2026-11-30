@@ -2182,6 +2182,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/BriefcaseRemove.tsx` | `component` |  |
 | `../../components/icons/src/icons/Btc.tsx` | `component` |  |
 | `../../components/icons/src/icons/Bug.tsx` | `component` |  |
+| `../../components/icons/src/icons/Bun.tsx` | `component` |  |
 | `../../components/icons/src/icons/BuyMeACoffee.tsx` | `component` |  |
 | `../../components/icons/src/icons/Cake.tsx` | `component` |  |
 | `../../components/icons/src/icons/Calendar.tsx` | `component` |  |
@@ -3602,6 +3603,7 @@ A tabbed code block that shows the equivalent npm, pnpm, yarn and bun command fo
 ### Dependencies
 
 - `@cyclone-ui/code-block`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
 
 ### Development Dependencies
 

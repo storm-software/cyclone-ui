@@ -408,20 +408,36 @@ export const CodeBlockTabsList = forwardRef<
   />
 ));
 
-export type CodeBlockTabsTriggerProps = ComponentProps<typeof TamaguiTabs.Tab>;
+export type CodeBlockTabsTriggerProps = ComponentProps<
+  typeof TamaguiTabs.Tab
+> & {
+  /** Shown before the label, in the label's color (draw it with `currentColor`). */
+  icon?: ReactNode;
+};
 export const CodeBlockTabsTrigger = forwardRef<
   TamaguiElement,
   CodeBlockTabsTriggerProps
->(({ children, value, ...props }, forwardedRef) => {
+>(({ children, value, icon, ...props }, forwardedRef) => {
   const active = useTabsContext().value === value;
+  const color = active
+    ? "emphasis-active group-hover/cyclone-code-block-tabs-trigger:emphasis-hovered"
+    : "emphasis-inactive group-hover/cyclone-code-block-tabs-trigger:emphasis-hovered";
 
   return (
     <TamaguiTabs.Tab
       ref={forwardedRef}
+      // Before `props` so callers can round the corners differently.
+      borderTopLeftRadius="container"
+      borderTopRightRadius="container"
+      borderBottomLeftRadius={0}
+      borderBottomRightRadius={0}
       {...props}
       value={value}
       transition="200ms"
       group="cyclone-code-block-tabs-trigger"
+      flexDirection="row"
+      alignItems="center"
+      gap="xl"
       flexGrow={0}
       flexShrink={0}
       paddingHorizontal="2xl"
@@ -432,10 +448,6 @@ export const CodeBlockTabsTrigger = forwardRef<
       borderRightColor="hairline"
       borderLeftColor="hairline"
       borderBottomColor={active ? "elevated" : "hairline"}
-      borderTopLeftRadius="container"
-      borderTopRightRadius="container"
-      borderBottomLeftRadius={0}
-      borderBottomRightRadius={0}
       backgroundColor={
         active
           ? "elevated hover:elevated press:elevated focus:elevated"
@@ -443,13 +455,15 @@ export const CodeBlockTabsTrigger = forwardRef<
       }
       cursor="pointer"
       className="cyclone-code-block-tabs-trigger">
+      {icon ? (
+        // A Text so `currentColor` follows the label's hover color.
+        <Text transition="200ms" color={color} display="flex">
+          {icon}
+        </Text>
+      ) : null}
       <Text
         transition="200ms"
-        color={
-          active
-            ? "emphasis-active group-hover/cyclone-code-block-tabs-trigger:emphasis-hovered"
-            : "emphasis-inactive group-hover/cyclone-code-block-tabs-trigger:emphasis-hovered"
-        }
+        color={color}
         fontFamily="display"
         fontSize="sm"
         lineHeight="xs"

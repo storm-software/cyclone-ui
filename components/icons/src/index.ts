@@ -158,6 +158,7 @@ export { BriefcasePlus } from "./icons/BriefcasePlus";
 export { BriefcaseRemove } from "./icons/BriefcaseRemove";
 export { Btc } from "./icons/Btc";
 export { Bug } from "./icons/Bug";
+export { Bun } from "./icons/Bun";
 export { BuyMeACoffee } from "./icons/BuyMeACoffee";
 export { Cake } from "./icons/Cake";
 export { Calendar } from "./icons/Calendar";

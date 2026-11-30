@@ -68,7 +68,7 @@ html { color-scheme: normal; background: ${token("floating", "#fff")}; }
 body { color: ${token("emphasis", "#1a1a1a")}; }
 a { color: ${token("link", token("primary", "#2563eb"))}; }
 blockquote { border-left-color: ${token("hairline", "#d1d5db")}; color: ${token("subtle", "#6b7280")}; }
-pre { background: ${token("sunken", "#f3f4f6")}; }
+pre { background: ${token("elevated", "#f3f4f6")}; }
 </style>`;
 };
 

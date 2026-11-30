@@ -152,6 +152,7 @@ import { BriefcasePlus } from "./icons/BriefcasePlus";
 import { BriefcaseRemove } from "./icons/BriefcaseRemove";
 import { Btc } from "./icons/Btc";
 import { Bug } from "./icons/Bug";
+import { Bun } from "./icons/Bun";
 import { BuyMeACoffee } from "./icons/BuyMeACoffee";
 import { Cake } from "./icons/Cake";
 import { Calendar } from "./icons/Calendar";
@@ -1014,6 +1015,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   BriefcaseRemove,
   Btc,
   Bug,
+  Bun,
   BuyMeACoffee,
   Cake,
   Calendar,

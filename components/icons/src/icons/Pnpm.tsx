@@ -39,96 +39,32 @@ export const Pnpm = createIcon("Pnpm", {
       children: [
         {
           type: "path",
-          props: { d: "M3 17h4v4H3z", strokeDasharray: 16 },
+          props: {
+            d: "M2.25 2.25v6.094h6.094V2.25zm6.703 0v6.094h6.092V2.25zm6.703 0v6.094H21.75V2.25zM3.875 3.875h2.844v2.844H3.875zm6.703 0h2.842v2.844H10.578zm6.703 0H20.125v2.844h-2.844zM8.953 8.953v6.094h6.092v-6.094zm6.703 0v6.094H21.75v-6.094zm1.625 1.625H20.125v2.844h-2.844zM2.25 15.656V21.75h6.094v-6.094zm6.703 0V21.75h6.092v-6.094zm6.703 0V21.75H21.75v-6.094z",
+            fill: "currentColor",
+            fillOpacity: 0,
+            strokeWidth: 0.75,
+            strokeDasharray: 25
+          },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
+              dur: 0.4,
+              values: [25, 0],
               freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M10 17h4v4h-4z", strokeDasharray: 16 },
-          animations: [
+            },
             {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
+              prop: "fillOpacity",
+              begin: 0.4,
+              dur: 0.4,
+              values: [1],
               freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M17 17h4v4h-4z", strokeDasharray: 16 },
-          animations: [
+            },
             {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M17 10h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M17 3h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M10 10h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M10 3h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M3 3h4v4H3z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
+              prop: "strokeWidth",
+              begin: 0.4,
+              dur: 0.4,
+              values: [0.75, 0],
               freeze: true
             }
           ]
@@ -149,96 +85,32 @@ export const Pnpm = createIcon("Pnpm", {
       children: [
         {
           type: "path",
-          props: { d: "M3 17h4v4H3z", strokeDasharray: 16 },
+          props: {
+            d: "M2.25 2.25v6.094h6.094V2.25zm6.703 0v6.094h6.092V2.25zm6.703 0v6.094H21.75V2.25zM3.875 3.875h2.844v2.844H3.875zm6.703 0h2.842v2.844H10.578zm6.703 0H20.125v2.844h-2.844zM8.953 8.953v6.094h6.092v-6.094zm6.703 0v6.094H21.75v-6.094zm1.625 1.625H20.125v2.844h-2.844zM2.25 15.656V21.75h6.094v-6.094zm6.703 0V21.75h6.092v-6.094zm6.703 0V21.75H21.75v-6.094z",
+            fill: "currentColor",
+            fillOpacity: 0,
+            strokeWidth: 1,
+            strokeDasharray: 25
+          },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
+              dur: 0.4,
+              values: [25, 0],
               freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M10 17h4v4h-4z", strokeDasharray: 16 },
-          animations: [
+            },
             {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
+              prop: "fillOpacity",
+              begin: 0.4,
+              dur: 0.4,
+              values: [1],
               freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M17 17h4v4h-4z", strokeDasharray: 16 },
-          animations: [
+            },
             {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M17 10h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M17 3h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M10 10h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M10 3h4v4h-4z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M3 3h4v4H3z", strokeDasharray: 16 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.2,
-              values: [16, 0],
+              prop: "strokeWidth",
+              begin: 0.4,
+              dur: 0.4,
+              values: [1, 0],
               freeze: true
             }
           ]

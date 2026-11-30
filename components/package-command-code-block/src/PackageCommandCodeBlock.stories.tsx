@@ -39,6 +39,12 @@ export const DevelopmentDependency: Story = {
   }
 };
 
+export const NoIcons: Story = {
+  args: {
+    noIcons: true
+  }
+};
+
 export const SharedSelection: Story = {
   render: args => (
     <>

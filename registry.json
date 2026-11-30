@@ -2484,6 +2484,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Bun.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/BuyMeACoffee.tsx",
           "type": "registry:component"
         },
@@ -6186,7 +6190,7 @@
         "react-native@^0.87.1",
         "react-native-svg@^15.16.1"
       ],
-      "registryDependencies": ["@cyclone-ui/code-block"],
+      "registryDependencies": ["@cyclone-ui/code-block", "@cyclone-ui/icons"],
       "files": [
         {
           "path": "components/package-command-code-block/src/PackageCommandCodeBlock.tsx",

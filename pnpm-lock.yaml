@@ -4391,6 +4391,9 @@ importers:
       '@cyclone-ui/code-block':
         specifier: workspace:*
         version: link:../code-block
+      '@cyclone-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
     devDependencies:
       '@storybook/react-vite':
         specifier: 'catalog:'

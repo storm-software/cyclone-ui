@@ -90,7 +90,7 @@ interface EmailClientContextValue {
 const EmailClientContext = createContext<EmailClientContextValue>({
   sidebarOpen: false,
   setSidebarOpen: () => {},
-  chromeColor: "sunken"
+  chromeColor: "elevated"
 });
 
 export interface EmailClientProps extends ViewProps, EmailClientChromeProps {}
@@ -105,7 +105,7 @@ export interface EmailClientProps extends ViewProps, EmailClientChromeProps {}
  * a minimum width, and so do the main column and the open email.
  */
 const EmailClientRoot = ({
-  chromeColor = "sunken",
+  chromeColor = "elevated",
   chromeBackground,
   children,
   ...props

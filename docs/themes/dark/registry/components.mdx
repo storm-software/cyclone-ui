@@ -2873,6 +2873,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/BriefcaseRemove.tsx`            | `component` | —      |
 | `components/icons/src/icons/Btc.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Bug.tsx`                        | `component` | —      |
+| `components/icons/src/icons/Bun.tsx`                        | `component` | —      |
 | `components/icons/src/icons/BuyMeACoffee.tsx`               | `component` | —      |
 | `components/icons/src/icons/Cake.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Calendar.tsx`                   | `component` | —      |
@@ -4677,6 +4678,7 @@ A tabbed code block that shows the equivalent npm, pnpm, yarn and bun command fo
 ### Dependencies
 
 - `@cyclone-ui/code-block@0.6.110`
+- `@cyclone-ui/icons@0.0.103`
 
 ### Files
 
@@ -4686,12 +4688,13 @@ A tabbed code block that shows the equivalent npm, pnpm, yarn and bun command fo
 
 ### Props
 
-| Prop          | Type                | Default | Required | Description                                         |
-| ------------- | ------------------- | ------- | -------- | --------------------------------------------------- |
-| `command`     | `NiCommand`         | —       | No       | The ni command to express. @defaultValue "ni"       |
-| `args`        | `readonly string[]` | —       | No       | Arguments passed to the ni command.                 |
-| `packageName` | `string`            | —       | No       | The package to install when no `args` are supplied. |
-| `dev`         | `boolean`           | —       | No       | Install `packageName` as a development dependency.  |
+| Prop          | Type                | Default | Required | Description                                                            |
+| ------------- | ------------------- | ------- | -------- | ---------------------------------------------------------------------- |
+| `command`     | `NiCommand`         | —       | No       | The ni command to express. @defaultValue "ni"                          |
+| `args`        | `readonly string[]` | —       | No       | Arguments passed to the ni command.                                    |
+| `packageName` | `string`            | —       | No       | The package to install when no `args` are supplied.                    |
+| `dev`         | `boolean`           | —       | No       | Install `packageName` as a development dependency.                     |
+| `noIcons`     | `boolean`           | —       | No       | Hide the package manager icons in the tab headers. @defaultValue false |
 
 ## @cyclone-ui/page
 

@@ -603,6 +603,10 @@
       "import": "./dist/icons/Bug.mjs",
       "require": "./dist/icons/Bug.cjs"
     },
+    "./icons/Bun": {
+      "import": "./dist/icons/Bun.mjs",
+      "require": "./dist/icons/Bun.cjs"
+    },
     "./icons/BuyMeACoffee": {
       "import": "./dist/icons/BuyMeACoffee.mjs",
       "require": "./dist/icons/BuyMeACoffee.cjs"
