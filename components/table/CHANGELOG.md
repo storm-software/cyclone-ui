@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.110](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.110) (11/30/2026)
+
+### Features
+
+- **ai-usage-list:** Added AI usage limit component packages ([c09d7704a](https://github.com/storm-software/cyclone-ui/commit/c09d7704a))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **heading-text** to **v0.5.107**
+- Updated **icons** to **v0.0.109**
+- Updated **progress** to **v0.5.106**
+
 ## [0.4.109](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.109) (11/30/2026)
 
 ### Updated Dependencies

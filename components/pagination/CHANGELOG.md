@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Pagination
 
+## [0.8.115](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.115) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.115**
+- Updated **icons** to **v0.0.109**
+- Updated **next-button** to **v0.5.115**
+- Updated **previous-button** to **v0.5.115**
+
 ## [0.8.114](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.114) (11/30/2026)
 
 ### Updated Dependencies

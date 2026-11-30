@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.95](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.95) (11/30/2026)
+
+### Features
+
+- **ai-usage-list:** Added AI usage limit component packages ([c09d7704a](https://github.com/storm-software/cyclone-ui/commit/c09d7704a))
+
 ## [0.3.92](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.92) (11/30/2026)
 
 ### Features
