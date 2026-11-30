@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.92) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
 ## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.91) (11/28/2026)
 
 ### Features

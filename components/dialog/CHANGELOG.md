@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.112](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.112) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **container** to **v0.6.109**
+- Updated **heading-text** to **v0.5.103**
+- Updated **overlay** to **v0.0.89**
+
 ## [0.3.111](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.111) (11/28/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Modal
 
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.78) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **dialog** to **v0.3.112**
+- Updated **field** to **v0.5.114**
+- Updated **form** to **v0.9.106**
+- Updated **icons** to **v0.0.105**
+- Updated **input** to **v0.6.114**
+- Updated **scroll-view** to **v0.5.110**
+- Updated **select** to **v0.6.116**
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.77) (11/28/2026)
 
 ### Updated Dependencies

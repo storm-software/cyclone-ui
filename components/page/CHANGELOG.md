@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Page
 
+## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.107) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **heading-text** to **v0.5.103**
+- Updated **icons** to **v0.0.105**
+- Updated **scroll-view** to **v0.5.110**
+
 ## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.106) (11/28/2026)
 
 ### Updated Dependencies

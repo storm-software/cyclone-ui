@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.111](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.111) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **container** to **v0.6.109**
+- Updated **helpers** to **v0.3.104**
+- Updated **icons** to **v0.0.105**
+- Updated **ripple-animation** to **v0.0.79**
+- Updated **tooltip** to **v0.5.110**
+
 ## [0.6.110](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.110) (11/28/2026)
 
 ### Bug Fixes

@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Address Map
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/address-map%400.0.10) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **icons** to **v0.0.105**
+- Updated **spinner** to **v0.5.102**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/address-map%400.0.9) (11/28/2026)
 
 ### Updated Dependencies

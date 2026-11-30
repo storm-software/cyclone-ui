@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.113](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.113) (11/30/2026)
+
+### Features
+
+- **email-client:** Initial check-in of the EmailClient component package ([247557f63](https://github.com/storm-software/cyclone-ui/commit/247557f63))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **icons** to **v0.0.105**
+- Updated **sheet** to **v0.0.112**
+
 ## [0.1.112](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.112) (11/28/2026)
 
 ### Updated Dependencies

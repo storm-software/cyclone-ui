@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - File Picker
 
+## [0.5.115](https://github.com/storm-software/cyclone-ui/releases/tag/file-picker%400.5.115) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.111**
+- Updated **field** to **v0.5.114**
+- Updated **file** to **v0.0.63**
+- Updated **form** to **v0.9.106**
+- Updated **helpers** to **v0.3.104**
+- Updated **icons** to **v0.0.105**
+- Updated **state** to **v0.0.106**
+
 ## [0.5.114](https://github.com/storm-software/cyclone-ui/releases/tag/file-picker%400.5.114) (11/28/2026)
 
 ### Updated Dependencies
