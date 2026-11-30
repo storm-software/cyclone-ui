@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.94) (11/30/2026)
+
+### Features
+
+- **candlestick-chart:** Added the Candlestick chart component package ([1555092aa](https://github.com/storm-software/cyclone-ui/commit/1555092aa))
+
 ## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.93) (11/30/2026)
 
 ### Features

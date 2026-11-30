@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.107) (11/30/2026)
+
+### Bug Fixes
+
+- **icons:** Added various new icons for brand logos ([28a9ac042](https://github.com/storm-software/cyclone-ui/commit/28a9ac042))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.106**
+
 ## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.106) (11/30/2026)
 
 ### Features

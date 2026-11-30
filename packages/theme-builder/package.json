@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/theme-builder",
-  "version": "0.0.93",
+  "version": "0.0.94",
   "private": false,
   "publishConfig": {
     "access": "public"
