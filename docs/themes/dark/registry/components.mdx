@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark)."
 
 # Components
 
-152 `component` items in the component registry.
+153 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -818,6 +818,77 @@ A highlighted content panel with a theme-colored gradient and diagonal pattern b
 | Prop    | Type             | Default | Required | Description |
 | ------- | ---------------- | ------- | -------- | ----------- |
 | `theme` | `ColorThemeName` | —       | No       | —           |
+
+## @cyclone-ui/candlestick-chart
+
+A candlestick chart for open, high, low and close (OHLC) price data, built on Recharts and the shared Cyclone chart parts. Hovering a candle shows a crosshair with price and date badges on the axes and a tooltip with its open, high, low and close values. It also supports volume bars, overlay lines such as moving averages, a glow effect, a zoom brush and a loading state. Use it to show how a price moved over time, such as a stock or exchange rate.
+
+- **Name:** `@cyclone-ui/candlestick-chart`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.103`
+- `@cyclone-ui/chart@0.0.75`
+- `@tamagui/core@3.3.2`
+- `@tamagui/stacks@3.3.2`
+- `motion@^11.18.2`
+- `recharts@3.8.0`
+
+### Files
+
+| Path                                                    | Type        | Target |
+| ------------------------------------------------------- | ----------- | ------ |
+| `components/candlestick-chart/src/CandlestickChart.tsx` | `component` | —      |
+
+### Props
+
+#### `CandlestickChartProps`
+
+| Prop             | Type                                   | Default | Required | Description |
+| ---------------- | -------------------------------------- | ------- | -------- | ----------- |
+| `data`           | `TData[]`                              | —       | Yes      | —           |
+| `xDataKey`       | `keyof TData & string`                 | —       | Yes      | —           |
+| `config`         | `ChartConfig`                          | —       | No       | —           |
+| `children`       | `ReactNode`                            | —       | Yes      | —           |
+| `formatValue`    | `(value: number) => string`            | —       | No       | —           |
+| `formatLabel`    | `(label: string \| number) => string`  | —       | No       | —           |
+| `animationType`  | `ChartAnimationType`                   | —       | No       | —           |
+| `barCategoryGap` | `number \| string`                     | —       | No       | —           |
+| `isLoading`      | `boolean`                              | —       | No       | —           |
+| `chartProps`     | `ComponentProps<typeof ComposedChart>` | —       | No       | —           |
+
+#### `CandlestickCandlesProps`
+
+| Prop         | Type                                                   | Default | Required | Description |
+| ------------ | ------------------------------------------------------ | ------- | -------- | ----------- |
+| `glow`       | `boolean`                                              | —       | No       | —           |
+| `radius`     | `number`                                               | —       | No       | —           |
+| `maxBarSize` | `number`                                               | —       | No       | —           |
+| `barProps`   | `Omit<ComponentProps<typeof Bar>, "dataKey" \| "ref">` | —       | No       | —           |
+
+#### `CandlestickVolumeProps`
+
+| Prop          | Type     | Default | Required | Description |
+| ------------- | -------- | ------- | -------- | ----------- |
+| `heightRatio` | `number` | —       | No       | —           |
+| `opacity`     | `number` | —       | No       | —           |
+
+#### `CandlestickLineProps`
+
+| Prop            | Type                                               | Default | Required | Description |
+| --------------- | -------------------------------------------------- | ------- | -------- | ----------- |
+| `dataKey`       | `string`                                           | —       | Yes      | —           |
+| `curveType`     | `CurveType`                                        | —       | No       | —           |
+| `strokeVariant` | `"solid" \| "dashed"`                              | —       | No       | —           |
+| `lineProps`     | `Omit<ComponentProps<typeof RechartsLine>, "ref">` | —       | No       | —           |
+
+#### `CandlestickTooltipProps`
+
+| Prop           | Type      | Default | Required | Description |
+| -------------- | --------- | ------- | -------- | ----------- |
+| `defaultIndex` | `number`  | —       | No       | —           |
+| `cursor`       | `boolean` | —       | No       | —           |
 
 ## @cyclone-ui/card
 

@@ -138,6 +138,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Bar Chart](./bar-chart.md) | A composable bar chart built on Recharts and the shared Cyclone chart parts. |
 | [Line Chart](./line-chart.md) | A composable line chart built on Recharts and the shared Cyclone chart parts. |
 | [Composed Chart](./composed-chart.md) | A composable chart that draws bars and lines on the same axes, built on Recharts and the shared Cyclone chart parts. |
+| [Candlestick Chart](./candlestick-chart.md) | A candlestick chart for open, high, low and close prices, built on Recharts and the shared Cyclone chart parts. |
 | [Pie Chart](./pie-chart.md) | A composable pie and donut chart built on Recharts and the shared Cyclone chart parts. |
 | [Radar Chart](./radar-chart.md) | A composable radar chart built on Recharts and the shared Cyclone chart parts. |
 | [Radial Chart](./radial-chart.md) | A composable radial bar chart built on Recharts and the shared Cyclone chart parts. |

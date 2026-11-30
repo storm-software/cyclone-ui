@@ -587,6 +587,35 @@ A highlighted content panel with a theme-colored gradient and diagonal pattern b
 | --- | --- | --- |
 | `../../components/callout/src/Callout.tsx` | `component` |  |
 
+## @cyclone-ui/candlestick-chart
+
+A candlestick chart for open, high, low and close (OHLC) price data, built on Recharts and the shared Cyclone chart parts. Hovering a candle shows a crosshair with price and date badges on the axes and a tooltip with its open, high, low and close values. It also supports volume bars, overlay lines such as moving averages, a glow effect, a zoom brush and a loading state. Use it to show how a price moved over time, such as a stock or exchange rate.
+
+- **Name:** `@cyclone-ui/candlestick-chart`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/chart`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/stacks`: `catalog:`
+- `motion`: `catalog:`
+- `recharts`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/candlestick-chart/src/CandlestickChart.tsx` | `component` |  |
+
 ## @cyclone-ui/card
 
 A themed card container with a gradient background and an optional accent color. Compound parts include Header (Eyebrow, Heading, Icon), Body and Footer.Link, and the footer link's arrow animates when the card is hovered. Its variant sets the surface (primary, secondary, tertiary, outlined or another Container surface), and cardStyle puts the accent bar on any edge or swaps it for a pixel hover effect. Use it to present a summary or feature with a call-to-action link.

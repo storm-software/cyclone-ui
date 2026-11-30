@@ -548,6 +548,31 @@
       ]
     },
     {
+      "name": "@cyclone-ui/candlestick-chart",
+      "type": "registry:component",
+      "title": "@cyclone-ui/candlestick-chart",
+      "description": "A candlestick chart for open, high, low and close (OHLC) price data, built on Recharts and the shared Cyclone chart parts. Hovering a candle shows a crosshair with price and date badges on the axes and a tooltip with its open, high, low and close values. It also supports volume bars, overlay lines such as moving averages, a glow effect, a zoom brush and a loading state. Use it to show how a price moved over time, such as a stock or exchange rate.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "motion@^11.18.2",
+        "recharts@3.8.0"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/body-text", "@cyclone-ui/chart"],
+      "files": [
+        {
+          "path": "components/candlestick-chart/src/CandlestickChart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/card",
       "type": "registry:component",
       "title": "@cyclone-ui/card",

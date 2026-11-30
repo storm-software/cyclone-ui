@@ -4241,6 +4241,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/candlestick-chart",
+      jsx: ["CandlestickChart"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/card",
       jsx: ["Card"],
       roles: []

@@ -391,6 +391,9 @@
       "path": "./components/composed-chart"
     },
     {
+      "path": "./components/candlestick-chart"
+    },
+    {
       "path": "./components/radial-chart"
     },
     {
