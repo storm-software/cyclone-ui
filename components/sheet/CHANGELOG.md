@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.115) (11/30/2026)
+
+### Features
+
+- **notifications:** Initial check-in of the `Notifications` component package ([f2d56620f](https://github.com/storm-software/cyclone-ui/commit/f2d56620f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **button** to **v0.6.114**
+- Updated **container** to **v0.6.112**
+- Updated **heading-text** to **v0.5.106**
+- Updated **scroll-view** to **v0.5.113**
+
 ## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.114) (11/30/2026)
 
 ### Updated Dependencies

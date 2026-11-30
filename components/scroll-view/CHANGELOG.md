@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Scroll View
 
+## [0.5.113](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.113) (11/30/2026)
+
+### Features
+
+- **notifications:** Initial check-in of the `Notifications` component package ([f2d56620f](https://github.com/storm-software/cyclone-ui/commit/f2d56620f))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.108**
+
 ## [0.5.112](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.112) (11/30/2026)
 
 ### Updated Dependencies

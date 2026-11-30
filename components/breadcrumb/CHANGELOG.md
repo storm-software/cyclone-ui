@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Breadcrumb
 
+## [0.4.118](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.118) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.114**
+- Updated **icons** to **v0.0.108**
+- Updated **link** to **v0.5.114**
+- Updated **link-text** to **v0.5.107**
+- Updated **popover** to **v0.5.116**
+
 ## [0.4.117](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.117) (11/30/2026)
 
 ### Updated Dependencies

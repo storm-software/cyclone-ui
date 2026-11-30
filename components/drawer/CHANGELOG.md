@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.116](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.116) (11/30/2026)
+
+### Features
+
+- **notifications:** Initial check-in of the `Notifications` component package ([f2d56620f](https://github.com/storm-software/cyclone-ui/commit/f2d56620f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **button** to **v0.6.114**
+- Updated **icons** to **v0.0.108**
+- Updated **sheet** to **v0.0.115**
+
 ## [0.1.115](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.115) (11/30/2026)
 
 ### Updated Dependencies

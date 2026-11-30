@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - File Tree
 
+## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.110) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.108**
+
 ## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.109) (11/30/2026)
 
 ### Updated Dependencies

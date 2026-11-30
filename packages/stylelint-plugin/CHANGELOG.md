@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.95) (11/30/2026)
+
+### Features
+
+- **notifications:** Initial check-in of the `Notifications` component package ([f2d56620f](https://github.com/storm-software/cyclone-ui/commit/f2d56620f))
+
 ## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.94) (11/30/2026)
 
 ### Features
