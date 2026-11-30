@@ -17,7 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { AddressMap } from "./AddressMap";
 
 const CITY_HALL = {
@@ -27,7 +27,7 @@ const CITY_HALL = {
 };
 
 const meta = {
-  title: "Form/AddressMap",
+  title: "Display/AddressMap",
   component: AddressMap,
   tags: ["autodocs"],
   args: { maxWidth: 560 }
@@ -40,10 +40,21 @@ type Story = StoryObj<typeof meta>;
 export const Base: Story = {
   args: { address: CITY_HALL },
   play: async ({ canvasElement }) => {
-    const map = within(canvasElement).getByRole("img", {
-      name: `Map of ${CITY_HALL.label}`
-    });
-    await expect(map).toHaveTextContent("© OpenStreetMap contributors");
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("img", { name: `Map of ${CITY_HALL.label}` })
+    ).toBeVisible();
+
+    // The attribution slides out beside its info button.
+    const info = canvas.getByRole("button", { name: "Map attribution" });
+    const text = canvas.getByText("© OpenStreetMap contributors");
+    await expect(info).toHaveAttribute("aria-expanded", "false");
+    await expect(text.closest("[inert]")).not.toBeNull();
+    await userEvent.click(info);
+    await expect(info).toHaveAttribute("aria-expanded", "true");
+    await expect(text.closest("[inert]")).toBeNull();
+    await userEvent.click(info);
+    await expect(text.closest("[inert]")).not.toBeNull();
   }
 };
 

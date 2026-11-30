@@ -4379,6 +4379,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/email-client",
+      jsx: ["EmailClient"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/error-page",
       jsx: ["ErrorPage"],
       roles: []

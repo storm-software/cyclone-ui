@@ -191,6 +191,9 @@ const ModalContent: FC<ModalContentProps> = ({ children, ...props }) => {
           // `SCROLL_VIEW_STYLES`) takes the place of part of the right
           // padding, so the body still lines up with the header.
           paddingRight="calc(var(--t-space-6xl) - 6px - var(--t-space-lg))"
+          // Room for what a field draws above its box (its focus ring and a
+          // floating label in the border), which the scroll view would clip.
+          paddingTop="2xl"
           paddingBottom="5xl"
           gap="6xl">
           {items.filter(child => !isModalHeader(child))}

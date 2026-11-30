@@ -281,7 +281,13 @@ const DrawerContent: FC<DrawerContentProps> = ({ children, ...props }) => {
       <Sheet.ScrollView
         // No gutter until it scrolls, so the body lines up with the header.
         style={{ scrollbarGutter: "auto" }}>
-        <YStack paddingHorizontal="6xl" paddingBottom="5xl" gap="6xl">
+        <YStack
+          paddingHorizontal="6xl"
+          // Room for what a field draws above its box (its focus ring and a
+          // floating label in the border), which the scroll view would clip.
+          paddingTop="2xl"
+          paddingBottom="5xl"
+          gap="6xl">
           {items.filter(child => !isDrawerHeader(child))}
         </YStack>
       </Sheet.ScrollView>

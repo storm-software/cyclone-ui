@@ -19,14 +19,24 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { MapMarker, MapTrifold } from "@cyclone-ui/icons";
+import {
+  InformationSlabCircle,
+  MapMarker,
+  MapTrifold
+} from "@cyclone-ui/icons";
 import { Spinner } from "@cyclone-ui/spinner";
 import type { GetProps } from "@tamagui/core";
-import { createStyledHOC, styled, useThemeName, View } from "@tamagui/core";
+import {
+  createStyledHOC,
+  styled,
+  Text,
+  useThemeName,
+  View
+} from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import type { ComponentProps, FC, RefAttributes } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 /** An address with the coordinates to show it at. */
 export interface AddressOption {
@@ -85,7 +95,10 @@ export interface AddressMapExtraProps {
    */
   tiles?: string;
 
-  /** The credit the tile provider requires on its map. */
+  /**
+   * The credit the tile provider requires on its map, shown beside an info
+   * button in the map's corner when the button is pressed.
+   */
   attribution?: string;
 }
 
@@ -199,7 +212,7 @@ export const AddressMap = createStyledHOC(
       tileUrl = OPEN_STREET_MAP_TILES,
       tiles,
       // Protomaps basemaps are OpenStreetMap data too.
-      attribution = tiles || tileUrl === OPEN_STREET_MAP_TILES
+      attribution = !tiles && tileUrl === OPEN_STREET_MAP_TILES
         ? OPEN_STREET_MAP_ATTRIBUTION
         : "",
       ...props
@@ -209,6 +222,8 @@ export const AddressMap = createStyledHOC(
     // The src of the last center tile that finished (or failed) loading; the
     // map shows a spinner in place of the marker until it matches.
     const [loadedSrc, setLoadedSrc] = useState<string>();
+    const [attributionOpen, setAttributionOpen] = useState(false);
+    const attributionId = useId();
 
     if (!address) {
       return (
@@ -252,111 +267,168 @@ export const AddressMap = createStyledHOC(
       : tileSrc(Math.floor(x) % scale, Math.floor(y));
 
     return (
-      <AddressMapFrame
-        ref={forwardedRef}
-        role="img"
-        aria-label={`Map of ${address.label}`}
-        {...props}>
-        {tiles ? (
-          <VectorTiles
-            tiles={tiles}
-            longitude={address.longitude}
-            latitude={address.latitude}
-            zoom={zoom}
-            src={centerSrc}
-            onLoad={setLoadedSrc}
-          />
-        ) : (
-          /* The tiles are laid out so the address is at the frame's center. */
-          <View position="absolute" left="50%" top="50%">
-            {TILE_OFFSETS.map(([dx, dy]) => {
-              const tileY = Math.floor(y) + dy;
-              if (tileY < 0 || tileY >= scale) {
-                return null;
-              }
-
-              // Longitude wraps around past the antimeridian.
-              const tileX = (((Math.floor(x) + dx) % scale) + scale) % scale;
-
-              const src = tileSrc(tileX, tileY);
-
-              return (
-                <TileImage
-                  key={`${dx},${dy}`}
-                  alt=""
-                  position="absolute"
-                  left={dx * TILE_SIZE - offsetX}
-                  top={dy * TILE_SIZE - offsetY}
-                  width={TILE_SIZE}
-                  // A CSS reset's `img { max-width: 100% }` would squash it to the 0px wrapper.
-                  maxWidth={TILE_SIZE}
-                  height={TILE_SIZE}
-                  src={src}
-                  // A server-rendered tile can finish (or fail) before hydration,
-                  // and then `onLoad`/`onError` never fire.
-                  ref={
-                    src === centerSrc
-                      ? (image: HTMLImageElement | null) => {
-                          if (image?.complete) {
-                            setLoadedSrc(src);
-                          }
-                        }
-                      : undefined
-                  }
-                  onLoad={
-                    src === centerSrc ? () => setLoadedSrc(src) : undefined
-                  }
-                  onError={
-                    src === centerSrc ? () => setLoadedSrc(src) : undefined
-                  }
-                />
-              );
-            })}
-          </View>
-        )}
-
-        {/* Positioned, so they paint over the tiles. */}
-        {loadedSrc !== centerSrc ? (
-          <View position="relative">
-            <Spinner size="large" color="var(--primary)" />
-          </View>
-        ) : (
-          <View
-            position="relative"
-            alignItems="center"
-            justifyContent="center"
-            width={56}
-            height={56}
-            borderRadius="full">
-            <View
-              position="absolute"
-              inset={0}
-              borderRadius="full"
-              backgroundColor="primary"
-              opacity={0.3}
+      <AddressMapFrame ref={forwardedRef} {...props}>
+        {/* The image role hides its children from screen readers, so it
+            leaves out the attribution button. */}
+        <View
+          role="img"
+          aria-label={`Map of ${address.label}`}
+          position="absolute"
+          inset={0}
+          alignItems="center"
+          justifyContent="center">
+          {tiles ? (
+            <VectorTiles
+              tiles={tiles}
+              longitude={address.longitude}
+              latitude={address.latitude}
+              zoom={zoom}
+              src={centerSrc}
+              onLoad={setLoadedSrc}
             />
+          ) : (
+            /* The tiles are laid out so the address is at the frame's center. */
+            <View position="absolute" left="50%" top="50%">
+              {TILE_OFFSETS.map(([dx, dy]) => {
+                const tileY = Math.floor(y) + dy;
+                if (tileY < 0 || tileY >= scale) {
+                  return null;
+                }
+
+                // Longitude wraps around past the antimeridian.
+                const tileX = (((Math.floor(x) + dx) % scale) + scale) % scale;
+
+                const src = tileSrc(tileX, tileY);
+
+                return (
+                  <TileImage
+                    key={`${dx},${dy}`}
+                    alt=""
+                    position="absolute"
+                    left={dx * TILE_SIZE - offsetX}
+                    top={dy * TILE_SIZE - offsetY}
+                    width={TILE_SIZE}
+                    // A CSS reset's `img { max-width: 100% }` would squash it to the 0px wrapper.
+                    maxWidth={TILE_SIZE}
+                    height={TILE_SIZE}
+                    src={src}
+                    // A server-rendered tile can finish (or fail) before hydration,
+                    // and then `onLoad`/`onError` never fire.
+                    ref={
+                      src === centerSrc
+                        ? (image: HTMLImageElement | null) => {
+                            if (image?.complete) {
+                              setLoadedSrc(src);
+                            }
+                          }
+                        : undefined
+                    }
+                    onLoad={
+                      src === centerSrc ? () => setLoadedSrc(src) : undefined
+                    }
+                    onError={
+                      src === centerSrc ? () => setLoadedSrc(src) : undefined
+                    }
+                  />
+                );
+              })}
+            </View>
+          )}
+
+          {/* Positioned, so they paint over the tiles. */}
+          {loadedSrc !== centerSrc ? (
+            <View position="relative">
+              <Spinner size="large" color="var(--primary)" />
+            </View>
+          ) : (
             <View
+              position="relative"
               alignItems="center"
               justifyContent="center"
-              width={32}
-              height={32}
-              borderRadius="full"
-              backgroundColor="secondary">
-              <MapMarker color="primary" size="5xl" variant="filled" />
+              width={56}
+              height={56}
+              borderRadius="full">
+              <View
+                position="absolute"
+                inset={0}
+                borderRadius="full"
+                backgroundColor="primary"
+                opacity={0.3}
+              />
+              <View
+                alignItems="center"
+                justifyContent="center"
+                width={32}
+                height={32}
+                borderRadius="full"
+                backgroundColor="secondary">
+                <MapMarker color="primary" size="5xl" variant="filled" />
+              </View>
+            </View>
+          )}
+        </View>
+
+        {!!attribution && (
+          <View
+            position="absolute"
+            right="xl"
+            bottom="xl"
+            flexDirection="row"
+            alignItems="center">
+            {/* Clips the text while it slides out from behind the button. */}
+            <View overflow="hidden" {...{ inert: !attributionOpen }}>
+              <View
+                id={attributionId}
+                height={28}
+                justifyContent="center"
+                paddingLeft="2xl"
+                paddingRight="lg"
+                borderTopLeftRadius={14}
+                borderBottomLeftRadius={14}
+                backgroundColor="surface"
+                opacity={0.8}
+                x={attributionOpen ? 0 : "100%"}
+                transition="200ms">
+                <BodyText size="sm">{attribution}</BodyText>
+              </View>
+            </View>
+            <View
+              render="button"
+              role="button"
+              {...({ type: "button" } as object)}
+              aria-label="Map attribution"
+              aria-controls={attributionId}
+              aria-expanded={attributionOpen}
+              group={true}
+              alignItems="center"
+              justifyContent="center"
+              width={28}
+              height={28}
+              padding={0}
+              borderWidth={0}
+              // Squared on the left while open, so it joins the text into one pill.
+              borderTopLeftRadius={attributionOpen ? 0 : 14}
+              borderBottomLeftRadius={attributionOpen ? 0 : 14}
+              borderTopRightRadius={14}
+              borderBottomRightRadius={14}
+              backgroundColor="surface hover:surface-hovered"
+              opacity={0.8}
+              cursor="pointer"
+              boxShadow="focus-visible:ring-offset"
+              outlineStyle="focus-visible:none"
+              transition="200ms"
+              onPress={() => setAttributionOpen(open => !open)}>
+              {/* Tamagui v3 drops `color` on a View, so a Text carries the
+                  hover color the icon's `currentColor` inherits. */}
+              <Text
+                display="flex"
+                color="primary group-hover:primary-hovered"
+                transition="200ms">
+                <InformationSlabCircle color="currentColor" size="5xl" />
+              </Text>
             </View>
           </View>
         )}
-
-        <BodyText
-          size="sm"
-          position="absolute"
-          right={0}
-          bottom={0}
-          paddingHorizontal="lg"
-          backgroundColor="surface"
-          opacity={0.8}>
-          {attribution}
-        </BodyText>
       </AddressMapFrame>
     );
   },

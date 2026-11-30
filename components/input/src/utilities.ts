@@ -88,7 +88,7 @@ export const baseInputStyle: BaseInputStyle = [
     flex: 1,
     color: "emphasis",
     placeholderTextColor: "primary-disabled",
-    selectionColor: "color6",
+    selectionColor: "data-blue-subtle",
     fontFamily: "body",
     fontWeight: "400",
     alignItems: "center",

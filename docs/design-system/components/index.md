@@ -200,6 +200,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Inline Citation](./inline-citation.md) | A citation in the text of a reply that shows its sources in a card on hover, focus or press. |
 | [Stack Trace](./stack-trace.md) | A JavaScript error with its stack: the error, your own frames, and the framework frames folded away. |
 | [Test Results](./test-results.md) | A test run's summary, suites and tests, each passed, failed, skipped or running, opening to the failures. |
+| [Email Client](./email-client.md) | An email client block ported from Cloudflare's Agentic Inbox: folders, a conversation list, threads, a compose form with a rich text editor, mailboxes, settings, and an AI agent panel with an MCP tab. |
 
 ## Utilities
 

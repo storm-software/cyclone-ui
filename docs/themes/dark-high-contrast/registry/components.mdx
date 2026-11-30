@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark High Contrast)."
 
 # Components
 
-150 `component` items in the component registry.
+151 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -1973,6 +1973,234 @@ A split Button: a main action joined to a chevron Button that opens a ContextMen
 | `onValueChange` | `(value: string) => void`                                             | —                | No       | Called with an item's `value` when that item is pressed. Pressing an item with a `value` also closes the menu. |
 | `renderButton`  | `( props: ButtonProps & { ref?: Ref<TamaguiElement> } ) => ReactNode` | —                | No       | Render the main action using a specialized Button, preserving the joined surface.                              |
 
+## @cyclone-ui/email-client
+
+An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachments in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.
+
+- **Name:** `@cyclone-ui/email-client`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/alert@0.4.111`
+- `@cyclone-ui/alert-dialog@0.4.112`
+- `@cyclone-ui/avatar@0.0.40`
+- `@cyclone-ui/body-text@0.5.101`
+- `@cyclone-ui/button@0.6.110`
+- `@cyclone-ui/bytes-text@0.5.101`
+- `@cyclone-ui/chat@0.0.4`
+- `@cyclone-ui/context-menu@0.0.102`
+- `@cyclone-ui/copy-button@0.0.22`
+- `@cyclone-ui/field@0.5.113`
+- `@cyclone-ui/file-viewer-dialog@0.0.4`
+- `@cyclone-ui/form@0.9.105`
+- `@cyclone-ui/icons@0.0.104`
+- `@cyclone-ui/input@0.6.113`
+- `@cyclone-ui/modal@0.0.77`
+- `@cyclone-ui/navigation-sidebar@0.0.46`
+- `@cyclone-ui/pagination@0.8.110`
+- `@cyclone-ui/prompt-input@0.0.4`
+- `@cyclone-ui/prompt-message@0.0.4`
+- `@cyclone-ui/scroll-view@0.5.109`
+- `@cyclone-ui/select@0.6.115`
+- `@cyclone-ui/skeleton@0.0.85`
+- `@cyclone-ui/spinner@0.5.101`
+- `@cyclone-ui/state@0.0.105`
+- `@cyclone-ui/suggestion@0.0.4`
+- `@cyclone-ui/text-area@0.1.114`
+- `@cyclone-ui/toggle@0.0.98`
+- `@cyclone-ui/toggle-group@0.0.98`
+- `@cyclone-ui/tooltip@0.5.109`
+- `@cyclone-ui/trace@0.0.3`
+- `@tamagui/core@3.3.2`
+- `dompurify@^3.4.18`
+
+### Files
+
+| Path                                             | Type        | Target |
+| ------------------------------------------------ | ----------- | ------ |
+| `components/email-client/src/Agent.tsx`          | `component` | —      |
+| `components/email-client/src/Compose.tsx`        | `component` | —      |
+| `components/email-client/src/EmailBody.tsx`      | `component` | —      |
+| `components/email-client/src/EmailClient.tsx`    | `component` | —      |
+| `components/email-client/src/List.tsx`           | `component` | —      |
+| `components/email-client/src/Mailboxes.tsx`      | `component` | —      |
+| `components/email-client/src/panels.ts`          | `file`      | —      |
+| `components/email-client/src/parts.tsx`          | `component` | —      |
+| `components/email-client/src/RichTextEditor.tsx` | `component` | —      |
+| `components/email-client/src/Settings.tsx`       | `component` | —      |
+| `components/email-client/src/Thread.tsx`         | `component` | —      |
+| `components/email-client/src/types.ts`           | `file`      | —      |
+| `components/email-client/src/utils.ts`           | `file`      | —      |
+
+### Props
+
+#### `EmailClientAgentChatProps`
+
+| Prop          | Type                                         | Default | Required | Description                                                                                     |
+| ------------- | -------------------------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `messages`    | `EmailClientAgentMessage[]`                  | —       | Yes      | —                                                                                               |
+| `status`      | `ChatStatus`                                 | —       | No       | While `submitted` or `streaming`, a "Thinking..." line shows and sending is off.                |
+| `onSend`      | `(text: string) => void \| Promise<void>`    | —       | Yes      | —                                                                                               |
+| `onStop`      | `() => void`                                 | —       | No       | Stops the reply, from the submit button while it streams.                                       |
+| `onClear`     | `() => void`                                 | —       | No       | Shows a Clear chat button.                                                                      |
+| `onEditDraft` | `(message: EmailClientAgentMessage) => void` | —       | No       | Shows "Edit & send in composer" under replies that drafted a reply (a `draft_reply` tool call). |
+| `suggestions` | `string[]`                                   | —       | No       | Prompts offered before the first message.                                                       |
+
+#### `EmailClientMcpPanelProps`
+
+| Prop    | Type                   | Default                  | Required | Description           |
+| ------- | ---------------------- | ------------------------ | -------- | --------------------- |
+| `url`   | `string`               | —                        | Yes      | The MCP server's URL. |
+| `tools` | `EmailClientMcpTool[]` | `EMAIL_CLIENT_MCP_TOOLS` | No       | —                     |
+
+#### `EmailClientAgentProps`
+
+| Prop       | Type                   | Default | Required | Description                                                |
+| ---------- | ---------------------- | ------- | -------- | ---------------------------------------------------------- |
+| `mcpUrl`   | `string`               | —       | No       | The MCP server's URL. Shows an MCP tab beside the agent's. |
+| `mcpTools` | `EmailClientMcpTool[]` | —       | No       | —                                                          |
+
+#### `EmailClientComposeProps`
+
+| Prop            | Type                                                          | Default   | Required | Description                                                                                                          |
+| --------------- | ------------------------------------------------------------- | --------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `variant`       | `"panel" \| "modal"`                                          | `"panel"` | No       | `panel` fills the split view's panel; `modal` is a dialog, shown while `open`.                                       |
+| `open`          | `boolean`                                                     | —         | No       | Whether the modal is open.                                                                                           |
+| `mode`          | `EmailClientComposeMode`                                      | —         | No       | Picks the title, such as "Reply".                                                                                    |
+| `title`         | `string`                                                      | —         | No       | Overrides the title, such as "Edit Draft".                                                                           |
+| `initialValues` | `Partial<EmailClientComposeValues>`                           | —         | No       | The starting values, such as from `getComposeValues` or a draft.                                                     |
+| `onSend`        | `(values: EmailClientComposeValues) => void \| Promise<void>` | —         | Yes      | Sends the email. Return a promise to show "Sending..." until it settles; a rejection's message shows above the form. |
+| `onSaveDraft`   | `(values: EmailClientComposeValues) => void \| Promise<void>` | —         | No       | Shows a Save as Draft button.                                                                                        |
+| `onDiscard`     | `() => void`                                                  | —         | No       | Closes the form, from Discard, the close button or the modal.                                                        |
+
+#### `EmailBodyProps`
+
+| Prop    | Type     | Default | Required | Description                                                         |
+| ------- | -------- | ------- | -------- | ------------------------------------------------------------------- |
+| `html`  | `string` | —       | Yes      | The email's HTML. It is sanitized, then shown in a sandboxed frame. |
+| `title` | `string` | —       | No       | The frame's accessible name.                                        |
+
+#### `EmailClientSidebarProps`
+
+| Prop             | Type                                      | Default | Required | Description                                                                                                                                                       |
+| ---------------- | ----------------------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mailbox`        | `{ name: string; email: string }`         | —       | Yes      | The mailbox's display name and address, shown at the top.                                                                                                         |
+| `folders`        | `EmailClientFolder[]`                     | —       | No       | The folders' unread counts and the custom folders. The system folders (inbox, sent, draft, archive and trash) are always listed; any other id is a custom folder. |
+| `folder`         | `string`                                  | —       | No       | The open folder's id.                                                                                                                                             |
+| `onFolderChange` | `(folder: string) => void`                | —       | No       | —                                                                                                                                                                 |
+| `onCompose`      | `() => void`                              | —       | No       | —                                                                                                                                                                 |
+| `onBack`         | `() => void`                              | —       | No       | Shows a "Mailboxes" back button, to the list of mailboxes.                                                                                                        |
+| `onCreateFolder` | `(name: string) => void \| Promise<void>` | —       | No       | Shows a button that opens a dialog to create a folder.                                                                                                            |
+
+#### `EmailClientHeaderProps`
+
+| Prop                | Type                      | Default | Required | Description                                                                                     |
+| ------------------- | ------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `defaultQuery`      | `string`                  | —       | No       | The search box's starting text, such as the current search.                                     |
+| `onSearch`          | `(query: string) => void` | —       | No       | Called with the query when a search is submitted, and with `""` when the search box is cleared. |
+| `agentOpen`         | `boolean`                 | —       | No       | Whether the agent panel is open.                                                                |
+| `onAgentOpenChange` | `(open: boolean) => void` | —       | No       | Shows a button that toggles the agent panel (on large screens).                                 |
+| `settingsActive`    | `boolean`                 | —       | No       | Whether the settings view is open.                                                              |
+| `onSettings`        | `() => void`              | —       | No       | Shows a settings button.                                                                        |
+
+#### `EmailClientSplitViewProps`
+
+| Prop    | Type        | Default | Required | Description                                      |
+| ------- | ----------- | ------- | -------- | ------------------------------------------------ |
+| `panel` | `ReactNode` | —       | No       | The open email or compose form, beside the list. |
+
+#### `EmailClientListProps`
+
+| Prop           | Type                                | Default | Required | Description                                                        |
+| -------------- | ----------------------------------- | ------- | -------- | ------------------------------------------------------------------ |
+| `title`        | `string`                            | —       | No       | The folder's name, such as `Inbox`. Defaults to the folder's.      |
+| `folder`       | `string`                            | —       | No       | The folder's id, which picks the empty state.                      |
+| `emails`       | `EmailClientEmail[]`                | —       | Yes      | —                                                                  |
+| `loading`      | `boolean`                           | —       | No       | Shows placeholders while there are no emails yet.                  |
+| `refreshing`   | `boolean`                           | —       | No       | Spins the refresh button.                                          |
+| `onRefresh`    | `() => void`                        | —       | No       | Shows a refresh button.                                            |
+| `onToggleStar` | `(email: EmailClientEmail) => void` | —       | No       | Shows a star button on each row.                                   |
+| `onToggleRead` | `(email: EmailClientEmail) => void` | —       | No       | Shows a mark read or unread button on hover.                       |
+| `onDelete`     | `(email: EmailClientEmail) => void` | —       | No       | Shows a delete button on hover.                                    |
+| `onCompose`    | `() => void`                        | —       | No       | Shows a Compose button in the inbox, sent and drafts empty states. |
+| `empty`        | `ReactNode`                         | —       | No       | Replaces the empty state.                                          |
+
+#### `EmailClientSearchResultsProps`
+
+| Prop      | Type                 | Default | Required | Description                                                       |
+| --------- | -------------------- | ------- | -------- | ----------------------------------------------------------------- |
+| `query`   | `string`             | —       | Yes      | The search, whose free-text words are highlighted in the results. |
+| `results` | `EmailClientEmail[]` | —       | Yes      | —                                                                 |
+| `loading` | `boolean`            | —       | No       | Shows placeholders instead of the results.                        |
+| `onBack`  | `() => void`         | —       | No       | Shows a back button, such as to the inbox.                        |
+
+#### `EmailClientMailboxesProps`
+
+| Prop        | Type                                                                  | Default | Required | Description                                                                                                                                       |
+| ----------- | --------------------------------------------------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mailboxes` | `EmailClientMailbox[]`                                                | —       | Yes      | —                                                                                                                                                 |
+| `domains`   | `string[]`                                                            | —       | No       | The domains mailboxes can be created on, listed under the title.                                                                                  |
+| `loading`   | `boolean`                                                             | —       | No       | Shows a spinner instead of the list.                                                                                                              |
+| `onOpen`    | `(mailbox: EmailClientMailbox) => void`                               | —       | No       | —                                                                                                                                                 |
+| `onCreate`  | `(mailbox: { email: string; name: string }) => void \| Promise<void>` | —       | No       | Shows New Mailbox buttons, which open a dialog for the address (on one of `domains`) and display name. A rejection's message shows in the dialog. |
+| `onDelete`  | `(mailbox: EmailClientMailbox) => void \| Promise<void>`              | —       | No       | Shows a delete button on each mailbox, which asks to confirm.                                                                                     |
+
+#### `EmailClientIconButtonProps`
+
+| Prop    | Type     | Default | Required | Description                      |
+| ------- | -------- | ------- | -------- | -------------------------------- |
+| `label` | `string` | —       | Yes      | The tooltip and accessible name. |
+
+#### `EmailClientEmptyStateProps`
+
+| Prop          | Type        | Default | Required | Description                                      |
+| ------------- | ----------- | ------- | -------- | ------------------------------------------------ |
+| `icon`        | `ReactNode` | —       | No       | —                                                |
+| `title`       | `string`    | —       | Yes      | —                                                |
+| `description` | `ReactNode` | —       | No       | —                                                |
+| `action`      | `ReactNode` | —       | No       | A button under the description, such as Compose. |
+
+#### `RichTextEditorProps`
+
+| Prop        | Type                     | Default     | Required | Description                                             |
+| ----------- | ------------------------ | ----------- | -------- | ------------------------------------------------------- |
+| `value`     | `string`                 | —           | Yes      | The message's HTML. It is sanitized before it is shown. |
+| `onChange`  | `(html: string) => void` | —           | Yes      | —                                                       |
+| `label`     | `string`                 | `"Message"` | No       | —                                                       |
+| `minHeight` | `number`                 | —           | No       | The editable area's minimum height. @default 180        |
+
+#### `EmailClientSettingsProps`
+
+| Prop                | Type                                                           | Default | Required | Description                                                                |
+| ------------------- | -------------------------------------------------------------- | ------- | -------- | -------------------------------------------------------------------------- |
+| `mailbox`           | `EmailClientMailbox`                                           | —       | Yes      | —                                                                          |
+| `displayName`       | `string`                                                       | —       | No       | The current display name. Defaults to the mailbox's name.                  |
+| `agentPrompt`       | `string`                                                       | —       | No       | The agent's current system prompt; empty for the default.                  |
+| `promptPlaceholder` | `string`                                                       | —       | No       | Shown in the empty prompt box, such as a summary of the default.           |
+| `onSave`            | `(values: EmailClientSettingsValues) => void \| Promise<void>` | —       | Yes      | Saves the settings. Return a promise to show "Saving..." until it settles. |
+
+#### `EmailClientThreadProps`
+
+| Prop             | Type                                                 | Default | Required | Description                                                                                                                       |
+| ---------------- | ---------------------------------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `email`          | `EmailClientEmail \| null`                           | —       | No       | The open email. Placeholders show until it is set.                                                                                |
+| `messages`       | `EmailClientEmail[]`                                 | —       | No       | Every email in its conversation, including `email`, in any order. They show newest first, the newest open and the rest collapsed. |
+| `self`           | `string`                                             | —       | No       | The mailbox's address, so its own emails read "You".                                                                              |
+| `draftFolder`    | `boolean`                                            | —       | No       | The open folder is Drafts: the toolbar sends or edits the draft.                                                                  |
+| `folders`        | `EmailClientFolder[]`                                | —       | No       | The folders the email can be moved to.                                                                                            |
+| `onClose`        | `() => void`                                         | —       | No       | —                                                                                                                                 |
+| `onReply`        | `(email: EmailClientEmail) => void`                  | —       | No       | Reply to the last email received in the conversation.                                                                             |
+| `onReplyAll`     | `(email: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onForward`      | `(email: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onToggleStar`   | `(email: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onToggleRead`   | `(email: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onMove`         | `(email: EmailClientEmail, folder: string) => void`  | —       | No       | —                                                                                                                                 |
+| `onDelete`       | `(email: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onSendDraft`    | `(draft: EmailClientEmail) => void \| Promise<void>` | —       | No       | Sends a draft (an email in the `draft` folder). Return a promise to show "Sending...".                                            |
+| `onEditDraft`    | `(draft: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onDiscardDraft` | `(draft: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+
 ## @cyclone-ui/error-page
 
 A full-width error page block for an HTTP status code. The code is set in giant display type, half hidden behind a band that holds an illustration for the kind of error (a loupe over a blank sheet for not found, a tripped breaker panel for server errors, a door keypad for authentication, a padlock for authorization, and more), with a large title under it. The code also picks the default title, message, description and color tone, and each can be overridden. Compose the details below with Introduction, Message, Description, Actions and Action parts. Use it for 404, 500 and other error routes.
@@ -3082,6 +3310,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/MenuFoldRight.tsx`              | `component` | —      |
 | `components/icons/src/icons/MenuUnfoldLeft.tsx`             | `component` | —      |
 | `components/icons/src/icons/MenuUnfoldRight.tsx`            | `component` | —      |
+| `components/icons/src/icons/Message.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Meta.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Microfrontends.tsx`             | `component` | —      |
 | `components/icons/src/icons/Microphone.tsx`                 | `component` | —      |
@@ -3187,6 +3416,8 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/RedditCircle.tsx`               | `component` | —      |
 | `components/icons/src/icons/Regex.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Remove.tsx`                     | `component` | —      |
+| `components/icons/src/icons/Reply.tsx`                      | `component` | —      |
+| `components/icons/src/icons/ReplyAll.tsx`                   | `component` | —      |
 | `components/icons/src/icons/Robot.tsx`                      | `component` | —      |
 | `components/icons/src/icons/RobotArm.tsx`                   | `component` | —      |
 | `components/icons/src/icons/Rotate180.tsx`                  | `component` | —      |
@@ -3256,6 +3487,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Stethoscope.tsx`                | `component` | —      |
 | `components/icons/src/icons/Stock.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Storefront.tsx`                 | `component` | —      |
+| `components/icons/src/icons/Stormie.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Storybook.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Strikethrough.tsx`              | `component` | —      |
 | `components/icons/src/icons/Subscript.tsx`                  | `component` | —      |
@@ -6732,8 +6964,9 @@ A clickable toggle component that exists in either an "on" or "off" state, with 
 | `variant`                | `ToggleVariant`                                  | —       | No       | Draws the indicator as a `Container` of the variant (as `Button` does), inside the sunken frame (or alone when `borderless`). Its background (or, when `outlined`, its border) is the color's `-inactive` shade while off and its `-active` shade while on. Unset shows a raised indicator only while on. |
 | `shadowStyle`            | `ContainerShadowStyle`                           | —       | No       | The indicator's shadow, while it shows.                                                                                                                                                                                                                                                                   |
 | `children`               | `ReactNode \| ((pressed: boolean) => ReactNode)` | —       | No       | The toggle content. Strings are wrapped in styled text; pass a function to render different content (e.g. "On"/"Off" or icons) per state.                                                                                                                                                                 |
-| `pressedBackgroundColor` | `string`                                         | —       | No       | The indicator color while pressed and `borderless` without a `variant`. Defaults to `subtle`.                                                                                                                                                                                                             |
+| `pressedBackgroundColor` | `string`                                         | —       | No       | The indicator color while pressed and `borderless` without a `variant`. Defaults to `surface-active`.                                                                                                                                                                                                     |
 | `hoveredBackgroundColor` | `string`                                         | —       | No       | The indicator color while hovered, unpressed and `borderless` without a `variant`. Defaults to none.                                                                                                                                                                                                      |
+| `squareCorners`          | `ToggleSquareCorners`                            | —       | No       | Square off the frame's and indicator's corners on one side (`start`, `end`) or `both`, where the toggle meets its neighbors. `ToggleGroup` sets it on its items.                                                                                                                                          |
 
 ## @cyclone-ui/toggle-group
 

@@ -73,7 +73,7 @@ const NavigationSidebarHeader = styled(View, {
   flexDirection: "column",
   gap: "2xl",
   padding: "4xl",
-  paddingBottom: "md"
+  paddingBottom: "2xl"
 });
 
 const NavigationSidebarBodyContent = styled(View, {

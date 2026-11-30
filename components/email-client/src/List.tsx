@@ -1,0 +1,727 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
+import type { IconProps } from "@cyclone-ui/icons";
+import {
+  Archive,
+  ArrowLeft,
+  BackupRestore,
+  Email,
+  EmailOpened,
+  File,
+  Inbox2,
+  Message,
+  Pencil,
+  Reply,
+  Search,
+  Send,
+  Star,
+  Trash
+} from "@cyclone-ui/icons";
+import { Pagination } from "@cyclone-ui/pagination";
+import { ScrollView } from "@cyclone-ui/scroll-view";
+import { Skeleton } from "@cyclone-ui/skeleton";
+import type { ViewProps } from "@tamagui/core";
+import { Text, View } from "@tamagui/core";
+import type { ComponentType, ReactNode } from "react";
+import { useState } from "react";
+import {
+  EmailClientBar,
+  EmailClientConfirm,
+  EmailClientEmptyState,
+  EmailClientIconButton,
+  EmailClientPill
+} from "./parts";
+import type { EmailClientEmail } from "./types";
+import {
+  formatListDate,
+  formatParticipants,
+  getFolderName,
+  getLocalPart,
+  getSnippetText,
+  hasUnread,
+  splitHighlights
+} from "./utils";
+
+const EMPTY_STATES: Record<
+  string,
+  {
+    icon: ComponentType<IconProps>;
+    title: string;
+    description: string;
+    compose?: boolean;
+  }
+> = {
+  inbox: {
+    icon: Inbox2,
+    title: "Your inbox is empty",
+    description:
+      "New emails will appear here when they arrive. Send an email to get the conversation started.",
+    compose: true
+  },
+  sent: {
+    icon: Send,
+    title: "No sent emails",
+    description: "Emails you send will show up here.",
+    compose: true
+  },
+  draft: {
+    icon: File,
+    title: "No drafts",
+    description: "Emails you're still working on will be saved here.",
+    compose: true
+  },
+  archive: {
+    icon: Archive,
+    title: "Archive is empty",
+    description:
+      "Move emails here to keep your inbox clean without deleting them."
+  },
+  trash: {
+    icon: Trash,
+    title: "Trash is empty",
+    description:
+      "Deleted emails will appear here. You can restore them or permanently delete them."
+  }
+};
+
+const Highlighted = ({ text, query }: { text: string; query?: string }) =>
+  query
+    ? splitHighlights(text, query).map((part, index) =>
+        part.match ? (
+          <Text
+            // eslint-disable-next-line react/no-array-index-key
+            key={index}
+            render="mark"
+            theme="warning"
+            backgroundColor="secondary"
+            color="inherit"
+            borderRadius="xs">
+            {part.text}
+          </Text>
+        ) : (
+          part.text
+        )
+      )
+    : text;
+
+interface RowProps {
+  email: EmailClientEmail;
+  selected: boolean;
+  /** Highlights a search's terms and shows the email's folder. */
+  query?: string;
+  onSelect?: (email: EmailClientEmail) => void;
+  onToggleStar?: (email: EmailClientEmail) => void;
+  onToggleRead?: (email: EmailClientEmail) => void;
+  onDelete?: (email: EmailClientEmail) => void;
+}
+
+const Row = ({
+  email,
+  selected,
+  query,
+  onSelect,
+  onToggleStar,
+  onToggleRead,
+  onDelete
+}: RowProps) => {
+  const unread = hasUnread(email);
+  const search = query !== undefined;
+  const snippet = getSnippetText(email.snippet, search ? 120 : 100);
+  const count = email.threadCount ?? 1;
+  const sender = search
+    ? getLocalPart(email.sender)
+    : formatParticipants(email);
+
+  return (
+    <View
+      role="listitem"
+      group="row"
+      position="relative"
+      flexDirection="row"
+      alignItems="center"
+      gap="lg"
+      paddingLeft="2xl"
+      borderBottomWidth={1}
+      borderBottomColor="hairline"
+      backgroundColor={selected ? "primary/10" : "transparent hover:primary/5"}>
+      <View width={8} alignItems="center" flexShrink={0}>
+        {unread ? (
+          <View
+            aria-hidden={true}
+            width={8}
+            height={8}
+            borderRadius="full"
+            backgroundColor="primary"
+          />
+        ) : null}
+      </View>
+      {onToggleStar ? (
+        <View theme={email.starred ? "warning" : undefined}>
+          <EmailClientIconButton
+            label={email.starred ? "Remove star" : "Star"}
+            aria-pressed={email.starred}
+            color={email.starred ? "primary" : "subtle"}
+            onPress={() => onToggleStar(email)}>
+            <Star
+              variant={email.starred ? "filled" : "regular"}
+              animated={false}
+            />
+          </EmailClientIconButton>
+        </View>
+      ) : null}
+      <View
+        render="button"
+        role="button"
+        flex={1}
+        minWidth={0}
+        flexDirection="column"
+        gap="lg"
+        paddingVertical="3xl"
+        paddingLeft={onToggleStar ? 0 : "md"}
+        paddingRight="4xl"
+        cursor="pointer"
+        backgroundColor="transparent"
+        borderWidth={0}
+        outlineStyle="solid"
+        outlineColor="primary"
+        outlineOffset={-2}
+        outlineWidth="0px focus-visible:2px"
+        aria-current={selected || undefined}
+        {...({ type: "button" } as object)}
+        onPress={() => onSelect?.(email)}>
+        <View flexDirection="row" alignItems="center" gap="xl">
+          <BodyText
+            size="sm"
+            numberOfLines={1}
+            flexShrink={1}
+            color={unread ? "emphasis" : "ink"}
+            fontWeight={unread ? "600" : undefined}>
+            <Highlighted text={sender} query={query} />
+          </BodyText>
+          {count > 1 ? (
+            <EmailClientPill icon={Message} aria-label={`${count} messages`}>
+              {count}
+            </EmailClientPill>
+          ) : null}
+          {search && email.folder ? (
+            <EmailClientPill>{getFolderName(email.folder)}</EmailClientPill>
+          ) : null}
+          {email.hasDraft ? (
+            <BodyText
+              theme="warning"
+              size="xs"
+              color="primary"
+              fontWeight="600">
+              Draft
+            </BodyText>
+          ) : email.needsReply ? (
+            <Text
+              theme="warning"
+              display="flex"
+              color="primary"
+              role="img"
+              aria-label="Needs reply">
+              <Reply
+                aria-hidden={true}
+                size={14}
+                color="currentColor"
+                variant="filled"
+              />
+            </Text>
+          ) : null}
+          <BodyText
+            size="xs"
+            color={unread ? "emphasis" : "subtle"}
+            fontWeight={unread ? "600" : undefined}
+            flexShrink={0}
+            marginLeft="auto"
+            paddingLeft="lg"
+            fontVariant={["tabular-nums"]}>
+            {formatListDate(email.date)}
+          </BodyText>
+        </View>
+        {search ? (
+          <>
+            <BodyText
+              size="sm"
+              numberOfLines={1}
+              textAlign="left"
+              color={unread ? "emphasis" : "ink"}
+              fontWeight={unread ? "500" : undefined}>
+              <Highlighted text={email.subject} query={query} />
+            </BodyText>
+            {snippet ? (
+              <BodyText
+                size="xs"
+                numberOfLines={1}
+                color="subtle"
+                textAlign="left">
+                <Highlighted text={snippet} query={query} />
+              </BodyText>
+            ) : null}
+          </>
+        ) : (
+          <BodyText size="sm" numberOfLines={1} color="subtle" textAlign="left">
+            <BodyText
+              render="span"
+              size="sm"
+              color={unread ? "emphasis" : "ink"}
+              fontWeight={unread ? "500" : undefined}>
+              {email.subject}
+            </BodyText>
+            {snippet ? ` — ${snippet}` : null}
+          </BodyText>
+        )}
+      </View>
+      {onToggleRead || onDelete ? (
+        <View
+          position="absolute"
+          right={0}
+          top={0}
+          bottom={0}
+          flexDirection="row"
+          alignItems="center"
+          gap="lg"
+          paddingLeft="2xl"
+          paddingRight="2xl"
+          pointerEvents="box-none"
+          opacity="0 group-hover/row:1 focus-within:1"
+          backgroundColor="canvas">
+          {/* Opaque, over the date, in the row's tint. */}
+          <View
+            position="absolute"
+            inset={0}
+            pointerEvents="none"
+            backgroundColor={selected ? "primary/10" : "primary/5"}
+          />
+          {onToggleRead ? (
+            <EmailClientIconButton
+              label={email.read ? "Mark unread" : "Mark read"}
+              onPress={() => onToggleRead(email)}>
+              {email.read ? <Email /> : <EmailOpened />}
+            </EmailClientIconButton>
+          ) : null}
+          {onDelete ? (
+            <EmailClientIconButton
+              label="Delete"
+              theme="danger"
+              onPress={() => onDelete(email)}>
+              <Trash />
+            </EmailClientIconButton>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+};
+
+// The arrow turns counter-clockwise, as it points: once per press, and on a
+// loop while refreshing. Off for reduced motion.
+const REFRESH_STYLES = `
+@keyframes cyclone-email-refresh { to { transform: rotate(-360deg); } }
+.cyclone-email-refresh-once svg { animation: cyclone-email-refresh 600ms ease-in-out; }
+.cyclone-email-refresh-loop svg { animation: cyclone-email-refresh 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-email-refresh-once svg, .cyclone-email-refresh-loop svg { animation: none; }
+}
+`;
+
+const RefreshButton = ({
+  refreshing,
+  onRefresh
+}: {
+  refreshing: boolean;
+  onRefresh: () => void;
+}) => {
+  const [spinning, setSpinning] = useState(false);
+
+  return (
+    <>
+      <style href="cyclone-email-refresh" precedence="cyclone-ui">
+        {REFRESH_STYLES}
+      </style>
+      <EmailClientIconButton
+        label={refreshing ? "Refreshing..." : "Refresh"}
+        disabled={refreshing}
+        // Muted at rest; full color on hover, press, and while it spins or
+        // refreshes (over the disabled color).
+        color={spinning || refreshing ? "primary" : "ink-inactive"}
+        className={
+          refreshing
+            ? "cyclone-email-refresh-loop"
+            : spinning
+              ? "cyclone-email-refresh-once"
+              : undefined
+        }
+        // A loop that starts mid-spin ends it, so it doesn't spin again after.
+        {...({
+          onAnimationEnd: () => setSpinning(false),
+          onAnimationIteration: () => setSpinning(false)
+        } as object)}
+        onPress={() => {
+          setSpinning(true);
+          onRefresh();
+        }}>
+        <BackupRestore />
+      </EmailClientIconButton>
+    </>
+  );
+};
+
+const ListSkeleton = () => (
+  <View aria-busy={true} aria-label="Loading emails" paddingVertical="lg">
+    {Array.from({ length: 8 }, (_, index) => (
+      <View
+        key={index}
+        flexDirection="row"
+        alignItems="center"
+        gap="3xl"
+        paddingHorizontal="4xl"
+        paddingVertical="3xl"
+        borderBottomWidth={1}
+        borderBottomColor="hairline">
+        <Skeleton shape="circle" size={16} />
+        <View flex={1} gap="xl">
+          <View flexDirection="row" gap="xl">
+            <Skeleton width={96} height={12} />
+            <Skeleton flex={1} height={12} />
+            <Skeleton width={48} height={12} />
+          </View>
+          <Skeleton width="75%" height={10} />
+        </View>
+      </View>
+    ))}
+  </View>
+);
+
+interface PagedProps {
+  /** The number of emails or conversations across every page. */
+  totalCount?: number;
+  /** The open page, from 0. */
+  pageIndex?: number;
+  /** @default 25 */
+  pageSize?: number;
+  /** Shows page buttons when there's more than one page. */
+  onPageChange?: (pageIndex: number) => void;
+}
+
+const Pager = ({
+  totalCount = 0,
+  pageIndex = 0,
+  pageSize = 25,
+  onPageChange
+}: PagedProps) =>
+  onPageChange && totalCount > pageSize ? (
+    <View
+      render="nav"
+      aria-label="Pages"
+      flexDirection="row"
+      flexWrap="wrap"
+      alignItems="center"
+      justifyContent="space-between"
+      gap="2xl"
+      flexShrink={0}
+      paddingHorizontal="4xl"
+      paddingVertical="2xl"
+      borderTopWidth={1}
+      borderTopColor="hairline">
+      <BodyText size="sm" color="subtle" fontVariant={["tabular-nums"]}>
+        Showing {pageIndex * pageSize + 1}–
+        {Math.min(totalCount, (pageIndex + 1) * pageSize)} of {totalCount}
+      </BodyText>
+      <Pagination
+        hideText={true}
+        size="sm"
+        buttonWidth="8xl"
+        pageCount={Math.ceil(totalCount / pageSize)}
+        pageIndex={pageIndex}
+        setPageIndex={onPageChange}
+      />
+    </View>
+  ) : null;
+
+interface RowActions {
+  /** The open email's id, highlighted in the list. */
+  selectedId?: string | null;
+  onSelect?: (email: EmailClientEmail) => void;
+}
+
+export interface EmailClientListProps
+  extends ViewProps, PagedProps, RowActions {
+  /** The folder's name, such as `Inbox`. Defaults to the folder's. */
+  title?: string;
+  /** The folder's id, which picks the empty state. */
+  folder?: string;
+  emails: EmailClientEmail[];
+  /** Shows placeholders while there are no emails yet. */
+  loading?: boolean;
+  /** Spins the refresh button. */
+  refreshing?: boolean;
+  /** Shows a refresh button. */
+  onRefresh?: () => void;
+  /** Shows a star button on each row. */
+  onToggleStar?: (email: EmailClientEmail) => void;
+  /** Shows a mark read or unread button on hover. */
+  onToggleRead?: (email: EmailClientEmail) => void;
+  /** Shows a delete button on hover, which asks to confirm. */
+  onDelete?: (email: EmailClientEmail) => void;
+  /** Shows a Compose button in the inbox, sent and drafts empty states. */
+  onCompose?: () => void;
+  /** Replaces the empty state. */
+  empty?: ReactNode;
+}
+
+/**
+ * A folder's emails: a header with the folder's name, conversation count and
+ * a refresh button, a row per email or conversation (unread dot, star,
+ * participants, message count, draft and needs-reply markers, date, subject
+ * and snippet, with read and delete buttons on hover), placeholders while it
+ * loads, an empty state for each system folder and page buttons.
+ */
+export const List = ({
+  title,
+  folder = "inbox",
+  emails,
+  totalCount,
+  loading = false,
+  refreshing = false,
+  onRefresh,
+  selectedId,
+  onSelect,
+  onToggleStar,
+  onToggleRead,
+  onDelete,
+  onCompose,
+  empty,
+  pageIndex,
+  pageSize,
+  onPageChange,
+  ...props
+}: EmailClientListProps) => {
+  const name = title ?? getFolderName(folder);
+  const state: (typeof EMPTY_STATES)[string] = EMPTY_STATES[folder] ?? {
+    icon: Email,
+    title: "No emails",
+    description: "This folder is empty."
+  };
+  const count = totalCount ?? emails.length;
+  // Kept after the dialog closes, so its text doesn't change as it fades.
+  const [deleting, setDeleting] = useState<EmailClientEmail | null>(null);
+  const [confirming, setConfirming] = useState(false);
+
+  return (
+    <View flex={1} minHeight={0} flexDirection="column" {...props}>
+      <EmailClientBar gap="2xl" justifyContent="space-between">
+        <BodyText
+          render="h1"
+          size="lg"
+          color="emphasis"
+          fontWeight="600"
+          numberOfLines={1}>
+          {name}
+        </BodyText>
+        <View flexDirection="row" alignItems="center" gap="lg" flexShrink={0}>
+          {count > 0 ? (
+            <BodyText
+              size="sm"
+              color="subtle"
+              display="flex max-sm:none"
+              fontVariant={["tabular-nums"]}>
+              {count} conversation{count === 1 ? "" : "s"}
+            </BodyText>
+          ) : null}
+          {onRefresh ? (
+            <RefreshButton refreshing={refreshing} onRefresh={onRefresh} />
+          ) : null}
+        </View>
+      </EmailClientBar>
+      <ScrollView size="lg" flex={1} minHeight={0} backgroundColor="canvas">
+        {emails.length > 0 ? (
+          <View role="list" aria-label={name}>
+            {emails.map(email => (
+              <Row
+                key={email.id}
+                email={email}
+                selected={email.id === selectedId}
+                onSelect={onSelect}
+                onToggleStar={onToggleStar}
+                onToggleRead={onToggleRead}
+                onDelete={
+                  onDelete
+                    ? item => {
+                        setDeleting(item);
+                        setConfirming(true);
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </View>
+        ) : loading ? (
+          <ListSkeleton />
+        ) : (
+          (empty ?? (
+            <EmailClientEmptyState
+              icon={state.icon}
+              title={state.title}
+              description={state.description}
+              action={
+                state.compose && onCompose ? (
+                  <Button variant="primary" size="sm" onPress={onCompose}>
+                    <Button.Icon>
+                      <Pencil />
+                    </Button.Icon>
+                    <Button.Text>Compose</Button.Text>
+                  </Button>
+                ) : null
+              }
+            />
+          ))
+        )}
+      </ScrollView>
+      <Pager
+        totalCount={totalCount}
+        pageIndex={pageIndex}
+        pageSize={pageSize}
+        onPageChange={onPageChange}
+      />
+      {onDelete ? (
+        <EmailClientConfirm
+          open={confirming}
+          onOpenChange={setConfirming}
+          title="Delete Email"
+          description={`Are you sure you want to delete "${deleting?.subject || "(no subject)"}"?`}
+          action="Delete"
+          onConfirm={() => {
+            if (deleting) {
+              onDelete(deleting);
+            }
+          }}
+        />
+      ) : null}
+    </View>
+  );
+};
+
+export interface EmailClientSearchResultsProps
+  extends ViewProps, PagedProps, RowActions {
+  /** The search, whose free-text words are highlighted in the results. */
+  query: string;
+  results: EmailClientEmail[];
+  /** Shows placeholders instead of the results. */
+  loading?: boolean;
+  /** Shows a back button, such as to the inbox. */
+  onBack?: () => void;
+}
+
+/**
+ * A search's results: a header with a back button and the result count, a
+ * row per email with the matched words highlighted and the email's folder,
+ * and an empty state with tips on the search operators.
+ */
+export const SearchResults = ({
+  query,
+  results,
+  totalCount,
+  loading = false,
+  onBack,
+  selectedId,
+  onSelect,
+  pageIndex,
+  pageSize,
+  onPageChange,
+  ...props
+}: EmailClientSearchResultsProps) => {
+  const count = totalCount ?? results.length;
+
+  return (
+    <View flex={1} minHeight={0} flexDirection="column" {...props}>
+      <EmailClientBar gap="xl">
+        {onBack ? (
+          <EmailClientIconButton label="Back to inbox" onPress={onBack}>
+            <ArrowLeft />
+          </EmailClientIconButton>
+        ) : null}
+        <View flex={1} minWidth={0} gap="xs">
+          <BodyText
+            render="h1"
+            size="lg"
+            color="emphasis"
+            fontWeight="600"
+            numberOfLines={1}>
+            Search Results
+          </BodyText>
+          {loading ? null : (
+            <BodyText size="xs" color="subtle" numberOfLines={1}>
+              {count} result{count === 1 ? "" : "s"}
+              {query ? ` for "${query}"` : ""}
+            </BodyText>
+          )}
+        </View>
+      </EmailClientBar>
+      <ScrollView size="lg" flex={1} minHeight={0} backgroundColor="canvas">
+        {loading ? (
+          <ListSkeleton />
+        ) : results.length > 0 ? (
+          <View role="list" aria-label="Search results">
+            {results.map(email => (
+              <Row
+                key={email.id}
+                email={email}
+                query={query}
+                selected={email.id === selectedId}
+                onSelect={onSelect}
+              />
+            ))}
+          </View>
+        ) : (
+          <EmailClientEmptyState
+            icon={Search}
+            title="No results found"
+            description={
+              query
+                ? `Nothing matched "${query}". Try different keywords or check your spelling.`
+                : "Enter a search term to find emails by subject, sender, or content."
+            }>
+            {query ? (
+              <BodyText
+                size="xs"
+                color="subtle"
+                textAlign="center"
+                maxWidth={360}>
+                Tip: Use operators like from:name, is:unread, has:attachment,
+                before:2025-01-01
+              </BodyText>
+            ) : null}
+          </EmailClientEmptyState>
+        )}
+      </ScrollView>
+      <Pager
+        totalCount={totalCount}
+        pageIndex={pageIndex}
+        pageSize={pageSize}
+        onPageChange={onPageChange}
+      />
+    </View>
+  );
+};

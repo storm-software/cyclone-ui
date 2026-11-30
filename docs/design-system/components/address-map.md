@@ -66,7 +66,7 @@ It also accepts the props of the Tamagui `View`. The frame is 240 px high and cl
 | `address`     | `AddressOption` | -                                               | The address to show. Without one, the map shows a map icon.          |
 | `zoom`        | `number`        | `15`                                            | The zoom level, from 0 (the world) to 19 (a building).               |
 | `tileUrl`     | `string`        | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | A 256 px raster tile URL with `{z}`, `{x}`, and `{y}` placeholders. |
-| `attribution` | `string`        | `© OpenStreetMap contributors` for the default tiles, otherwise empty | The credit that the tile provider requires.  |
+| `attribution` | `string`        | `© OpenStreetMap contributors` for the default tiles, otherwise empty | The credit that the tile provider requires. When set, an info button in the bottom-right corner shows it to the button's left. |
 
 OpenStreetMap tiles are for light use only. In production, set your own `tileUrl` and `attribution`.
 

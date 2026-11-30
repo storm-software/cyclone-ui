@@ -129,6 +129,7 @@ An item that renders outside a `ToggleGroup` throws an error.
 - **Single selection:** Pressing an item selects it. Pressing the selected item clears it when `allowEmpty` is `true`.
 - **Multiple selection:** Pressing an item adds it or removes it.
 - **Item style:** Each item takes its size, `variant`, `shadowStyle`, `invalid`, `borderless`, and `rounded` settings from the group. A selected item shows the raised indicator of a `Toggle`.
+- **Item corners:** Only the group's outer corners are rounded. The first item squares off its end corners, the last its start corners, and the items between both (through `Toggle`'s `squareCorners`, which an item can override). The group counts its direct children, so render the items directly inside it.
 - **Disabled:** The group disables every item. An item can also set its own `disabled`.
 - **Read-only:** The selection does not change. An item can also set its own `readOnly`.
 

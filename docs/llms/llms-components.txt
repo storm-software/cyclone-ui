@@ -1461,6 +1461,73 @@ A split Button: a main action joined to a chevron Button that opens a ContextMen
 | --- | --- | --- |
 | `../../components/dropdown-button/src/DropdownButton.tsx` | `component` |  |
 
+## @cyclone-ui/email-client
+
+An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachments in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.
+
+- **Name:** `@cyclone-ui/email-client`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/alert`: `workspace:*`
+- `@cyclone-ui/alert-dialog`: `workspace:*`
+- `@cyclone-ui/avatar`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/bytes-text`: `workspace:*`
+- `@cyclone-ui/chat`: `workspace:*`
+- `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/copy-button`: `workspace:*`
+- `@cyclone-ui/field`: `workspace:*`
+- `@cyclone-ui/file-viewer-dialog`: `workspace:*`
+- `@cyclone-ui/form`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/input`: `workspace:*`
+- `@cyclone-ui/modal`: `workspace:*`
+- `@cyclone-ui/navigation-sidebar`: `workspace:*`
+- `@cyclone-ui/pagination`: `workspace:*`
+- `@cyclone-ui/prompt-input`: `workspace:*`
+- `@cyclone-ui/prompt-message`: `workspace:*`
+- `@cyclone-ui/scroll-view`: `workspace:*`
+- `@cyclone-ui/select`: `workspace:*`
+- `@cyclone-ui/skeleton`: `workspace:*`
+- `@cyclone-ui/spinner`: `workspace:*`
+- `@cyclone-ui/state`: `workspace:*`
+- `@cyclone-ui/suggestion`: `workspace:*`
+- `@cyclone-ui/text-area`: `workspace:*`
+- `@cyclone-ui/toggle`: `workspace:*`
+- `@cyclone-ui/toggle-group`: `workspace:*`
+- `@cyclone-ui/tooltip`: `workspace:*`
+- `@cyclone-ui/trace`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `dompurify`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/email-client/src/Agent.tsx` | `component` |  |
+| `../../components/email-client/src/Compose.tsx` | `component` |  |
+| `../../components/email-client/src/EmailBody.tsx` | `component` |  |
+| `../../components/email-client/src/EmailClient.tsx` | `component` |  |
+| `../../components/email-client/src/List.tsx` | `component` |  |
+| `../../components/email-client/src/Mailboxes.tsx` | `component` |  |
+| `../../components/email-client/src/panels.ts` | `file` |  |
+| `../../components/email-client/src/parts.tsx` | `component` |  |
+| `../../components/email-client/src/RichTextEditor.tsx` | `component` |  |
+| `../../components/email-client/src/Settings.tsx` | `component` |  |
+| `../../components/email-client/src/Thread.tsx` | `component` |  |
+| `../../components/email-client/src/types.ts` | `file` |  |
+| `../../components/email-client/src/utils.ts` | `file` |  |
+
 ## @cyclone-ui/error-page
 
 A full-width error page block for an HTTP status code. The code is set in giant display type, half hidden behind a band that holds an illustration for the kind of error (a loupe over a blank sheet for not found, a tripped breaker panel for server errors, a door keypad for authentication, a padlock for authorization, and more), with a large title under it. The code also picks the default title, message, description and color tone, and each can be overridden. Compose the details below with Introduction, Message, Description, Actions and Action parts. Use it for 404, 500 and other error routes.
@@ -2552,6 +2619,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/MenuFoldRight.tsx` | `component` |  |
 | `../../components/icons/src/icons/MenuUnfoldLeft.tsx` | `component` |  |
 | `../../components/icons/src/icons/MenuUnfoldRight.tsx` | `component` |  |
+| `../../components/icons/src/icons/Message.tsx` | `component` |  |
 | `../../components/icons/src/icons/Meta.tsx` | `component` |  |
 | `../../components/icons/src/icons/Microfrontends.tsx` | `component` |  |
 | `../../components/icons/src/icons/Microphone.tsx` | `component` |  |
@@ -2657,6 +2725,8 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/RedditCircle.tsx` | `component` |  |
 | `../../components/icons/src/icons/Regex.tsx` | `component` |  |
 | `../../components/icons/src/icons/Remove.tsx` | `component` |  |
+| `../../components/icons/src/icons/Reply.tsx` | `component` |  |
+| `../../components/icons/src/icons/ReplyAll.tsx` | `component` |  |
 | `../../components/icons/src/icons/Robot.tsx` | `component` |  |
 | `../../components/icons/src/icons/RobotArm.tsx` | `component` |  |
 | `../../components/icons/src/icons/Rotate180.tsx` | `component` |  |
@@ -2726,6 +2796,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Stethoscope.tsx` | `component` |  |
 | `../../components/icons/src/icons/Stock.tsx` | `component` |  |
 | `../../components/icons/src/icons/Storefront.tsx` | `component` |  |
+| `../../components/icons/src/icons/Stormie.tsx` | `component` |  |
 | `../../components/icons/src/icons/Storybook.tsx` | `component` |  |
 | `../../components/icons/src/icons/Strikethrough.tsx` | `component` |  |
 | `../../components/icons/src/icons/Subscript.tsx` | `component` |  |

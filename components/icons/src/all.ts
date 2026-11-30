@@ -589,6 +589,7 @@ import { MenuFoldLeft } from "./icons/MenuFoldLeft";
 import { MenuFoldRight } from "./icons/MenuFoldRight";
 import { MenuUnfoldLeft } from "./icons/MenuUnfoldLeft";
 import { MenuUnfoldRight } from "./icons/MenuUnfoldRight";
+import { Message } from "./icons/Message";
 import { Meta } from "./icons/Meta";
 import { Microfrontends } from "./icons/Microfrontends";
 import { Microphone } from "./icons/Microphone";
@@ -694,6 +695,8 @@ import { Reddit2 } from "./icons/Reddit2";
 import { RedditCircle } from "./icons/RedditCircle";
 import { Regex } from "./icons/Regex";
 import { Remove } from "./icons/Remove";
+import { Reply } from "./icons/Reply";
+import { ReplyAll } from "./icons/ReplyAll";
 import { Robot } from "./icons/Robot";
 import { RobotArm } from "./icons/RobotArm";
 import { Rotate180 } from "./icons/Rotate180";
@@ -763,6 +766,7 @@ import { SteeringOff } from "./icons/SteeringOff";
 import { Stethoscope } from "./icons/Stethoscope";
 import { Stock } from "./icons/Stock";
 import { Storefront } from "./icons/Storefront";
+import { Stormie } from "./icons/Stormie";
 import { Storybook } from "./icons/Storybook";
 import { Strikethrough } from "./icons/Strikethrough";
 import { Subscript } from "./icons/Subscript";
@@ -1447,6 +1451,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   MenuFoldRight,
   MenuUnfoldLeft,
   MenuUnfoldRight,
+  Message,
   Meta,
   Microfrontends,
   Microphone,
@@ -1552,6 +1557,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   RedditCircle,
   Regex,
   Remove,
+  Reply,
+  ReplyAll,
   Robot,
   RobotArm,
   Rotate90,
@@ -1621,6 +1628,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Stethoscope,
   Stock,
   Storefront,
+  Stormie,
   Storybook,
   Strikethrough,
   Subscript,

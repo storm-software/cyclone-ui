@@ -1,0 +1,123 @@
+{
+  "name": "@cyclone-ui/email-client",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachments in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/email-client"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/alert": "workspace:*",
+    "@cyclone-ui/alert-dialog": "workspace:*",
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/bytes-text": "workspace:*",
+    "@cyclone-ui/chat": "workspace:*",
+    "@cyclone-ui/context-menu": "workspace:*",
+    "@cyclone-ui/copy-button": "workspace:*",
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/file-viewer-dialog": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/navigation-sidebar": "workspace:*",
+    "@cyclone-ui/pagination": "workspace:*",
+    "@cyclone-ui/prompt-input": "workspace:*",
+    "@cyclone-ui/prompt-message": "workspace:*",
+    "@cyclone-ui/scroll-view": "workspace:*",
+    "@cyclone-ui/select": "workspace:*",
+    "@cyclone-ui/skeleton": "workspace:*",
+    "@cyclone-ui/spinner": "workspace:*",
+    "@cyclone-ui/state": "workspace:*",
+    "@cyclone-ui/suggestion": "workspace:*",
+    "@cyclone-ui/text-area": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@cyclone-ui/tooltip": "workspace:*",
+    "@cyclone-ui/trace": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "dompurify": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/topographic-background": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./Agent": {
+      "import": "./dist/Agent.mjs",
+      "require": "./dist/Agent.cjs"
+    },
+    "./Compose": {
+      "import": "./dist/Compose.mjs",
+      "require": "./dist/Compose.cjs"
+    },
+    "./EmailBody": {
+      "import": "./dist/EmailBody.mjs",
+      "require": "./dist/EmailBody.cjs"
+    },
+    "./EmailClient": {
+      "import": "./dist/EmailClient.mjs",
+      "require": "./dist/EmailClient.cjs"
+    },
+    "./List": {
+      "import": "./dist/List.mjs",
+      "require": "./dist/List.cjs"
+    },
+    "./Mailboxes": {
+      "import": "./dist/Mailboxes.mjs",
+      "require": "./dist/Mailboxes.cjs"
+    },
+    "./panels": {
+      "import": "./dist/panels.mjs",
+      "require": "./dist/panels.cjs"
+    },
+    "./parts": {
+      "import": "./dist/parts.mjs",
+      "require": "./dist/parts.cjs"
+    },
+    "./RichTextEditor": {
+      "import": "./dist/RichTextEditor.mjs",
+      "require": "./dist/RichTextEditor.cjs"
+    },
+    "./Settings": {
+      "import": "./dist/Settings.mjs",
+      "require": "./dist/Settings.cjs"
+    },
+    "./Thread": {
+      "import": "./dist/Thread.mjs",
+      "require": "./dist/Thread.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

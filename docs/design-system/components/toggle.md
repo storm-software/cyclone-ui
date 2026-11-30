@@ -67,7 +67,7 @@ A string or number child is wrapped in styled `ToggleText`. Any other child rend
 | Part | Renders | Purpose |
 | --- | --- | --- |
 | `Toggle` | A Tamagui `View` as `<button>` with `aria-pressed` | The sunken frame. It holds the state, the size, and the press handler. It sets `aria-readonly` and `aria-invalid` when those states are on. |
-| Indicator (internal) | A Tamagui `View` | Fills the frame inside an inset and holds the children. Without a `variant`, it is raised (a `surface` background, a border, and a shadow) only while pressed. With a `variant`, it draws a `ContainerBackground` layer of that variant in both states. |
+| Indicator (internal) | A Tamagui `View` | Fills the frame inside an inset and holds the children. Without a `variant`, it uses the `-inactive` shades while not pressed and the `-active` shades, raised with a shadow, while pressed. With a `variant`, it draws a `ContainerBackground` layer of that variant in both states. |
 | `ToggleText` | A Tamagui `Text` | The label. Its color changes on hover and while pressed. `Toggle` adds it for a string or number child. Use it yourself next to an icon in function children. |
 
 The package also exports `getToggleInset(size)`, which returns the gap between the frame and the indicator.
@@ -110,15 +110,16 @@ The examples are the stories in [`Toggle.stories.tsx`](../../../components/toggl
 | `invalid` | `boolean` | `false` | Switches to the `danger` theme. |
 | `disabled` | `boolean` | `false` | Sets opacity to `0.5`, shows a `not-allowed` cursor, and ignores presses. When unset, it comes from the enclosing form control, if there is one. |
 | `readOnly` | `boolean` | `false` | Ignores presses without the disabled style. Sets `aria-readonly`. When unset, it comes from the enclosing form control, if there is one. |
-| `pressedBackgroundColor` | `string` | `"subtle"` | The indicator color when pressed and `borderless`, without a `variant`. |
+| `pressedBackgroundColor` | `string` | `"surface-active"` | The indicator color when pressed and `borderless`, without a `variant`. |
 | `hoveredBackgroundColor` | `string` | — | The indicator color on hover when not pressed, `borderless`, without a `variant`, and not disabled. |
+| `squareCorners` | `"start" \| "end" \| "both"` | — | Squares off the frame's and indicator's corners on that side, where the toggle meets a neighbor. `ToggleGroup` sets it on its items. |
 
-The package also exports `ToggleText`, `getToggleInset(size)`, and the `ToggleSize` and `ToggleVariant` types. `getToggleInset` returns the gap between the frame and the inner indicator. It is `2.5` times the size scale.
+The package also exports `ToggleText`, `getToggleInset(size)`, `getSquareCornerStyle(corners)` (the corner radii for `squareCorners`), and the `ToggleSize`, `ToggleVariant` and `ToggleSquareCorners` types. `getToggleInset` returns the gap between the frame and the inner indicator. It is `2.5` times the size scale.
 
 ## Variants and states
 
-- **Not pressed:** The frame uses a `sunken` background and a `hairline` border. The text is `subtle`. Hover changes the background to `sunken-hovered` and the text to `ink`.
-- **Pressed:** The indicator uses a `surface` background, a `hairline` border, and an `sm` shadow. The text is `emphasis`.
+- **Not pressed:** The frame uses a `sunken` background and a `hairline` border. The indicator uses a `surface-inactive` background and a `hairline-inactive` border, and the text is `ink-inactive`. Hover changes the indicator to `surface-hovered` and the text to `ink`. A `borderless` toggle has no background or border until pressed or hovered (`hoveredBackgroundColor`).
+- **Pressed:** The indicator uses a `surface-active` background, a `hairline-active` border, and an `sm` shadow. The text is `emphasis-active`. A `borderless` toggle uses `pressedBackgroundColor` (`surface-active` by default).
 - **Variants:** `variant` draws the indicator as a [Container](./container.md) of the variant in both states, with the variant's border. Any Container variant works, the same set as [Button](./button.md). The sunken frame stays around it, or is hidden when `borderless`. Not pressed uses the background's `-inactive` shade and pressed uses its `-active` shade (`tertiary` uses `surface-*`, and `outlined` shades its 2px `primary-*` border instead). Hover changes either to the `-hovered` shade. The text is `on-primary` on `primary`, `on-secondary` on `secondary` (`primary` with the uncolored base theme), and `primary` otherwise. `glass`, `noise`, and `accented` aren't offered: the state shades replace the Container's background.
 - **Focus:** A keyboard focus shows a `ring-offset` shadow.
 - **Sizes:** `sm`, `md`, and `lg`. The frame height comes from the form size token.

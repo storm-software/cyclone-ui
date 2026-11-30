@@ -2,7 +2,11 @@ import { TamaguiProvider } from "@tamagui/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ToggleGroupProps } from "./ToggleGroup";
-import { getNextSelection, ToggleGroup } from "./ToggleGroup";
+import {
+  getItemSquareCorners,
+  getNextSelection,
+  ToggleGroup
+} from "./ToggleGroup";
 
 import { config } from "../../../packages/tokens/src/tamagui/config";
 
@@ -43,6 +47,13 @@ describe("ToggleGroup", () => {
     expect(renderGroup({ disabled: true }).match(/disabled=""/g)).toHaveLength(
       2
     );
+  });
+
+  it("squares off only the corners between items", () => {
+    expect(getItemSquareCorners(0, 1)).toBeUndefined();
+    expect(getItemSquareCorners(0, 3)).toBe("end");
+    expect(getItemSquareCorners(1, 3)).toBe("both");
+    expect(getItemSquareCorners(2, 3)).toBe("start");
   });
 
   it("computes the next selection", () => {

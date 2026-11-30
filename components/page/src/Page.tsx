@@ -19,7 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { MenuFoldLeft } from "@cyclone-ui/icons";
+import { LayoutLeft2, LayoutRight2 } from "@cyclone-ui/icons";
 import type { ScrollViewProps } from "@cyclone-ui/scroll-view";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { AnimatePresence } from "@tamagui/animate-presence";
@@ -1075,7 +1075,16 @@ const PageSideNavToggle = createStyledHOC(
           onMouseLeave?.(event);
           page.endSideNavPeek();
         }}>
-        <MenuFoldLeft aria-hidden={true} size={20} color="ink" />
+        {expanded ? (
+          <LayoutRight2
+            aria-hidden={true}
+            size={20}
+            color="ink"
+            variant="filled"
+          />
+        ) : (
+          <LayoutLeft2 aria-hidden={true} size={20} color="ink" />
+        )}
       </PageSideNavToggleFrame>
     );
   },

@@ -143,7 +143,12 @@ const DialogAction = createStyledHOC(
     const onPrimary = useContainerForeground() === "on-primary";
 
     return (
-      <TamaguiDialogClose onPress={onPress} asChild={true}>
+      // Tamagui's close names its child "Dialog Close" unless an `aria-label`
+      // is passed, even `undefined`, which leaves the name to the text.
+      <TamaguiDialogClose
+        onPress={onPress}
+        asChild={true}
+        aria-label={props["aria-label"]}>
         <Button
           ref={forwardedRef}
           {...props}
@@ -167,7 +172,12 @@ const DialogClose = createStyledHOC(
     const onPrimary = useContainerForeground() === "on-primary";
 
     return (
-      <TamaguiDialogClose onPress={onPress} asChild={true}>
+      // Tamagui's close names its child "Dialog Close" unless an `aria-label`
+      // is passed, even `undefined`, which leaves the name to the text.
+      <TamaguiDialogClose
+        onPress={onPress}
+        asChild={true}
+        aria-label={props["aria-label"]}>
         <Button
           ref={forwardedRef}
           {...props}

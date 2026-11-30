@@ -64,7 +64,8 @@ const meta: Meta<typeof ToggleGroup> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const iconColor = (pressed: boolean) => (pressed ? "emphasis" : "subtle");
+const iconColor = (pressed: boolean) =>
+  pressed ? "emphasis-active" : "ink-inactive";
 
 export const Base: Story = {
   args: {
@@ -88,6 +89,28 @@ export const Base: Story = {
     ).toBeGreaterThan(
       Number.parseFloat(getComputedStyle(left).borderTopLeftRadius)
     );
+
+    // Only the outer corners are rounded, on the toggle and its indicator.
+    const right = canvas.getByRole("button", { name: "Right" });
+    const radii = (element: Element) => {
+      const style = getComputedStyle(element);
+
+      return [
+        style.borderTopLeftRadius,
+        style.borderTopRightRadius,
+        style.borderBottomRightRadius,
+        style.borderBottomLeftRadius
+      ].map(radius => Number.parseFloat(radius) > 0);
+    };
+    for (const element of [left, left.firstElementChild!]) {
+      await expect(radii(element)).toEqual([true, false, false, true]);
+    }
+    for (const element of [center, center.firstElementChild!]) {
+      await expect(radii(element)).toEqual([false, false, false, false]);
+    }
+    for (const element of [right, right.firstElementChild!]) {
+      await expect(radii(element)).toEqual([false, true, true, false]);
+    }
   }
 };
 
@@ -262,7 +285,6 @@ export const PrimaryBorderless: Story = {
     borderless: true
   }
 };
-
 
 export const Secondary: Story = {
   args: {

@@ -2351,6 +2351,10 @@
       "import": "./dist/icons/MenuUnfoldRight.mjs",
       "require": "./dist/icons/MenuUnfoldRight.cjs"
     },
+    "./icons/Message": {
+      "import": "./dist/icons/Message.mjs",
+      "require": "./dist/icons/Message.cjs"
+    },
     "./icons/Meta": {
       "import": "./dist/icons/Meta.mjs",
       "require": "./dist/icons/Meta.cjs"
@@ -2771,6 +2775,14 @@
       "import": "./dist/icons/Remove.mjs",
       "require": "./dist/icons/Remove.cjs"
     },
+    "./icons/Reply": {
+      "import": "./dist/icons/Reply.mjs",
+      "require": "./dist/icons/Reply.cjs"
+    },
+    "./icons/ReplyAll": {
+      "import": "./dist/icons/ReplyAll.mjs",
+      "require": "./dist/icons/ReplyAll.cjs"
+    },
     "./icons/Robot": {
       "import": "./dist/icons/Robot.mjs",
       "require": "./dist/icons/Robot.cjs"
@@ -3046,6 +3058,10 @@
     "./icons/Storefront": {
       "import": "./dist/icons/Storefront.mjs",
       "require": "./dist/icons/Storefront.cjs"
+    },
+    "./icons/Stormie": {
+      "import": "./dist/icons/Stormie.mjs",
+      "require": "./dist/icons/Stormie.cjs"
     },
     "./icons/Storybook": {
       "import": "./dist/icons/Storybook.mjs",

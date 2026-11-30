@@ -201,7 +201,7 @@ export const Avatar = ({
   size = "md",
   circular = true,
   fallback,
-  colored = false,
+  colored = true,
   status,
   statusLabel,
   editable = false,

@@ -244,6 +244,9 @@
       "path": "./components/error-page"
     },
     {
+      "path": "./components/email-client"
+    },
+    {
       "path": "./components/terrain-footer"
     },
     {

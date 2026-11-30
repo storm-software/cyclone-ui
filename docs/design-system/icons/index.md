@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 852 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 856 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -142,7 +142,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 852 icons. 400 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736) and [Remix Icon](https://remixicon.com) shapes. An icon whose name was already taken has an `Alt` suffix, for example `GithubAlt` and `MediumAlt`. The variant counts are: `regular` 843, `bold` 843, `loop` 86, `filled` 433, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 856 icons. 404 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736) and [Remix Icon](https://remixicon.com) shapes. An icon whose name was already taken has an `Alt` suffix, for example `GithubAlt` and `MediumAlt`. The variant counts are: `regular` 843, `bold` 843, `loop` 86, `filled` 433, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -717,6 +717,7 @@ The catalog has 852 icons. 400 of them (marked *) are drawn for Cyclone UI in th
 | `MenuFoldRight`                |     ✓     |   ✓    |        |          |               |
 | `MenuUnfoldLeft`               |     ✓     |   ✓    |        |          |               |
 | `MenuUnfoldRight`              |     ✓     |   ✓    |        |          |               |
+| `Message` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Meta` *                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Microfrontends` *             |     ✓     |   ✓    |        |          |               |
 | `Microphone` *                 |     ✓     |   ✓    |        |    ✓     |               |
@@ -822,6 +823,8 @@ The catalog has 852 icons. 400 of them (marked *) are drawn for Cyclone UI in th
 | `RedditCircle`                 |     ✓     |   ✓    |   ✓    |          |               |
 | `Regex` *                      |     ✓     |   ✓    |        |          |               |
 | `Remove`                       |     ✓     |   ✓    |        |          |               |
+| `Reply` *                      |     ✓     |   ✓    |        |    ✓     |               |
+| `ReplyAll` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `Robot` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `RobotArm` *                   |     ✓     |   ✓    |        |          |               |
 | `Rotate180`                    |     ✓     |   ✓    |        |          |               |
@@ -891,6 +894,7 @@ The catalog has 852 icons. 400 of them (marked *) are drawn for Cyclone UI in th
 | `Stethoscope` *                |     ✓     |   ✓    |        |          |               |
 | `Stock` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `Storefront` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Stormie` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Storybook` *                  |     ✓     |   ✓    |        |          |               |
 | `Strikethrough` *              |     ✓     |   ✓    |        |          |               |
 | `Subscript` *                  |     ✓     |   ✓    |        |          |               |

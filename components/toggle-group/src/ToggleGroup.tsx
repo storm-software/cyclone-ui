@@ -24,7 +24,11 @@ import {
   getSized,
   useFormControl
 } from "@cyclone-ui/helpers";
-import type { ToggleProps, ToggleVariant } from "@cyclone-ui/toggle";
+import type {
+  ToggleProps,
+  ToggleSquareCorners,
+  ToggleVariant
+} from "@cyclone-ui/toggle";
 import { getToggleInset, Toggle } from "@cyclone-ui/toggle";
 import type { GetProps, TamaguiElement } from "@tamagui/core";
 import {
@@ -33,7 +37,14 @@ import {
   View,
   withStaticProperties
 } from "@tamagui/core";
-import { createContext, forwardRef, useContext, useState } from "react";
+import {
+  Children,
+  createContext,
+  forwardRef,
+  isValidElement,
+  use,
+  useState
+} from "react";
 
 const ToggleGroupFrame = styled(View, {
   displayName: "ToggleGroup",
@@ -91,6 +102,25 @@ interface ToggleGroupContextValue {
 }
 
 const ToggleGroupContext = createContext<ToggleGroupContextValue | null>(null);
+
+// The corners an item squares off where it meets its neighbors: only its
+// outer corners, at the group's ends, stay rounded.
+const ToggleGroupCornersContext = createContext<
+  ToggleSquareCorners | undefined
+>(undefined);
+
+/** The corners to square off on the item at `index` of `count`. */
+export const getItemSquareCorners = (
+  index: number,
+  count: number
+): ToggleSquareCorners | undefined =>
+  count < 2
+    ? undefined
+    : index === 0
+      ? "end"
+      : index === count - 1
+        ? "start"
+        : "both";
 
 export interface ToggleGroupProps extends Omit<
   GetProps<typeof ToggleGroupFrame>,
@@ -185,6 +215,9 @@ const ToggleGroupFrameImpl = forwardRef<TamaguiElement, ToggleGroupProps>(
     // Always pass a theme: switching from none to a name remounts children.
     const themeName = useThemeName();
 
+    // Nulls and booleans drop out, so the ends are the first and last items.
+    const items = Children.toArray(children).filter(isValidElement);
+
     const select = (value: string) => {
       if (readOnly) return;
       const next = getNextSelection(selected, value, multiple, allowEmpty);
@@ -225,7 +258,13 @@ const ToggleGroupFrameImpl = forwardRef<TamaguiElement, ToggleGroupProps>(
           aria-invalid={invalid || undefined}
           aria-disabled={disabled || undefined}
           aria-readonly={readOnly || undefined}>
-          {children}
+          {items.map((child, index) => (
+            <ToggleGroupCornersContext.Provider
+              key={child.key}
+              value={getItemSquareCorners(index, items.length)}>
+              {child}
+            </ToggleGroupCornersContext.Provider>
+          ))}
         </ToggleGroupFrame>
       </ToggleGroupContext.Provider>
     );
@@ -245,7 +284,8 @@ export interface ToggleGroupItemProps extends Omit<
 /** A `Toggle` whose pressed state is driven by the enclosing `ToggleGroup`. */
 const ToggleGroupItem = forwardRef<TamaguiElement, ToggleGroupItemProps>(
   ({ value, disabled, ...props }, forwardedRef) => {
-    const group = useContext(ToggleGroupContext);
+    const group = use(ToggleGroupContext);
+    const squareCorners = use(ToggleGroupCornersContext);
     if (!group) {
       throw new Error(
         "`ToggleGroup.Item` must be rendered inside `ToggleGroup`"
@@ -270,6 +310,7 @@ const ToggleGroupItem = forwardRef<TamaguiElement, ToggleGroupItemProps>(
         borderWidth={0}
         padding={0}
         {...(!group.rounded && { borderRadius: "tab" })}
+        squareCorners={squareCorners}
         height={height}
         minHeight={height}
         backgroundColor="transparent"
