@@ -131,6 +131,38 @@
       ]
     },
     {
+      "name": "@cyclone-ui/ai-usage-list",
+      "type": "registry:component",
+      "title": "@cyclone-ui/ai-usage-list",
+      "description": "A log of AI API requests built on the Cyclone UI DataTable. Each row shows the request's time, a status icon (completed, truncated at max tokens, or failed), the endpoint, model (with an optional logo), total tokens, latency and cost, and expands (one at a time) to show the request ID, model, status, input and output tokens and exact latency. The header counts the shown requests and totals their cost, and All, Capped and Errors filters narrow the list. On small screens the time and model move under the endpoint, and the model, tokens and latency columns hide. AIUsageLimits is a compact plan usage card for one or more AI providers, with optional provider and model logos: tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows with meters that turn amber from 90% and red past the limit.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tanstack/react-table@^8.21.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/data-table",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/table",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ai-usage-list/src/AIUsageLimits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ai-usage-list/src/AIUsageList.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/alert",
       "type": "registry:component",
       "title": "@cyclone-ui/alert",
@@ -1193,7 +1225,7 @@
       "name": "@cyclone-ui/data-table",
       "type": "registry:component",
       "title": "@cyclone-ui/data-table",
-      "description": "A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes and resizable columns. Use it to display large, interactive datasets. Helper cells add an avatar with a name, a copyable value, and a View button (or a whole View column) that opens a row's detail view through a callback or a link.",
+      "description": "A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes, expandable rows that show details in a full-width row under them, and resizable columns. Use it to display large, interactive datasets. Helper cells add an avatar with a name, a copyable value, and a View button (or a whole View column) that opens a row's detail view through a callback or a link.",
       "dependencies": [
         "@stryke/helpers@^0.10.57",
         "@stryke/string-format@^0.17.59",

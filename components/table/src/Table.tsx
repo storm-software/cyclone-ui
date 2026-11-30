@@ -55,7 +55,8 @@ export interface TableContextProps {
   borderColor: string;
 
   /**
-   * Renders header text as small, letter-spaced, uppercase labels.
+   * Renders header text as small, letter-spaced, uppercase labels. On by
+   * default; `false` gives title-case headings.
    */
   uppercase: boolean;
 }
@@ -77,7 +78,7 @@ const TableContext = createStyledContext<
     alignHeaderCells: { x: "start", y: "center" },
     alignCells: { x: "center", y: "center" },
     borderColor: "hairline",
-    uppercase: false
+    uppercase: true
   } as TableContextProps,
   {
     keys: [
@@ -298,13 +299,15 @@ const TableHeaderText = styled(HeadingExtraSmallText, {
   style: {
     textBox: "trim-both cap alphabetic"
   } as any,
+  // Sized with the cells' `xs` text.
+  fontSize: "xs",
 
   variants: {
     uppercase: {
       true: {
         fontFamily: "eyebrow",
         fontWeight: "medium",
-        fontSize: "xs",
+        fontSize: "xxs",
         letterSpacing: isWeb ? "0.08em" : 1,
         textTransform: "uppercase",
         color: "subtle"
@@ -441,7 +444,8 @@ const TableFrame = styled(YStack, {
     alignHeaderCells: styled.dynamic<AlignHeaderCells>(),
     alignCells: styled.dynamic<AlignCells>(),
     uppercase: {
-      true: {}
+      true: {},
+      false: {}
     },
 
     sizing: {

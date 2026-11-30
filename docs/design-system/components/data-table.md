@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: Reference for the DataTable component, a TanStack Table grid with sorting, filtering, pagination, and optional row selection.
+description: Reference for the DataTable component, a TanStack Table grid with sorting, filtering, pagination, optional row selection, and expandable rows.
 documentType: reference
 tags: [component, table, data]
 component:
@@ -17,7 +17,7 @@ component:
 
 `DataTable` displays a large, interactive data set. It is built on TanStack Table and the Cyclone [Table](./table.md).
 
-You pass table options (`columns` and `data`). The grid adds sorting, faceted column filtering, client-side pagination, optional row-selection checkboxes, and optional resizable columns.
+You pass table options (`columns` and `data`). The grid adds sorting, faceted column filtering, client-side pagination, optional row-selection checkboxes, expandable rows, and optional resizable columns.
 
 ## Installation
 
@@ -73,7 +73,24 @@ Set `DataTableHeader` as a column `header` to get the sort control and the filte
 
 Set `enableRowSelection` on `options` to add a checkbox column. The value `false` leaves the column out. Any other value, including `true` and a row predicate, adds it.
 
-The grid copies `options.data` once, on the first render. Later changes to `options.data` do not show in the table.
+The grid shows the current `options.data`. Pass a new array to change the rows, and set `options.getRowId` so selection and expanded rows follow their data rather than their index.
+
+### Expandable rows
+
+Pass `renderExpandedRow` to give each row details. The grid adds a leading column with a chevron button ("Expand row N" or "Collapse row N", with `aria-expanded`), and clicking anywhere else in the row toggles it too, except on a control such as a checkbox, a button, or a link. The details render in a full-width row under the row, starting under the first data column.
+
+```tsx
+<DataTable
+  options={{ data: runs, columns, getRowId: run => run.id }}
+  renderExpandedRow={({ original }) => (
+    <BodyText size="sm" color="subtle">
+      {original.summary}
+    </BodyText>
+  )}
+/>
+```
+
+Rows expand independently. `options.getRowCanExpand` limits which rows expand, `options.initialState.expanded` opens rows on the first render, and `options.state.expanded` with `options.onExpandedChange` controls them, for example to keep one row open at a time. To put the chevron column somewhere else, such as last, add `createDataTableExpandColumn()` to `options.columns` yourself.
 
 ## Anatomy
 
@@ -98,6 +115,8 @@ The grid copies `options.data` once, on the first render. Later changes to `opti
 | `DataTable.SelectionAction` | A Cyclone `Button` (`theme="base"`, `size="sm"`) with an optional `Button.Icon` and a `Button.Text` | One action in the selection bar. |
 | Selection column | A select-all `Checkbox` in the header ("Select all rows on this page") and one `Checkbox` per row ("Select row N") | Added when `enableRowSelection` is set. |
 | Actions column | A circular ghost `Button` ("Actions for row N", tooltip "Show row actions") that opens a `ContextMenu` of the row actions | Added when `rowActions` is set. |
+| Expand column | A circular ghost `Button` ("Expand row N" or "Collapse row N", `aria-expanded`) with a chevron that turns down when the row is open | Added when `renderExpandedRow` is set, unless `options.columns` already holds `createDataTableExpandColumn()`. |
+| Details row | A `Table.Row` under an open row, with one `Table.Cell` spanning the data columns (and an empty cell under the selection and expand columns before them) | Holds what `renderExpandedRow` returns. |
 | `DataTableHeader` | A Tamagui `XStack` with the column title and sort marker, and a filter `Button` that opens a `Popover`. The popover holds a `Form` with a `SearchInput` and a virtualized list of `Checkbox` fields. | Header content for one column. Set it as the column `header`. |
 | `DataTableCell` | A `BodyText` | Cell content. Set it as the column `cell`. |
 | Column resizer | A Tamagui `View` with `role="separator"` and `aria-orientation="vertical"` on the right edge of each header cell | Added when `resizable` is set. Double-click resets the column size. |
@@ -121,6 +140,9 @@ The examples are the stories in [`DataTable.stories.tsx`](../../../components/da
 | `Card` | `variant="card"` with row selection and 5 rows per page. |
 | `RowActions` | A `rowActions` function with Approve, Decline, and Send Message. Approve is disabled for active rows. The play function picks Decline on row 2 and checks `onRowAction`. |
 | `ManyFilterValues` | 3,000 rows with unique user names. The filter list mounts only the rows in view. |
+| `ExpandableRows` | `renderExpandedRow` with a summary and tags, and 5 rows per page. The play function expands row 2 with its button, expands row 3 by clicking its name, and collapses row 3. |
+| `ExpandableCards` | `variant="card"` with row selection and row 2 open (`initialState.expanded`). The details are their own card under the row. |
+| `ExpandColumnLast` | `createDataTableExpandColumn()` at the end of `options.columns`, so the chevrons sit on the right edge. |
 
 The helper cells have their own stories in [`DataTableCells.stories.tsx`](../../../components/data-table/src/DataTableCells.stories.tsx), with five customers.
 
@@ -140,19 +162,24 @@ The helper cells have their own stories in [`DataTableCells.stories.tsx`](../../
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `options` | `DataTableOptions<TData>` | - | TanStack table options, including `columns` and `data`. Required. |
-| `pageSize` | `number \| null \| false` | `100` | Rows per page. A positive number is capped at the row count. Any other value, including `null` and `false`, uses 100, also capped at the row count. With `null` or `false`, the table shows no pagination footer. |
+| `pageSize` | `number \| null \| false` | `100` | Rows per page. A positive number is capped at the row count. With `null` or `false`, the table shows every row and no pagination footer. |
 | `resizable` | `boolean` | `false` | Lets the user drag column edges. The table then uses a fixed layout and the sum of column sizes as its width. |
 | `reorderable` | `boolean` | `false` | Lets the user drag a header onto another header. The selection and actions columns stay at the edges. |
 | `variant` | `"standard" \| "card"` | `"standard"` | `standard` divides rows with hairlines. `card` draws the header, each row, and the pagination footer as separate rounded cards. |
 | `rowActions` | `DataTableRowAction[] \| ((row: Row<TData>) => DataTableRowAction[])` | - | A trailing actions column. An array, or a function that returns actions for one row. |
 | `onRowAction` | `(value: string, row: Row<TData>) => void` | - | Called with the action `value` and the row. |
+| `renderExpandedRow` | `(row: Row<TData>) => ReactNode` | - | Makes rows expandable and renders an open row's details in a full-width row under it. See [Expandable rows](#expandable-rows). |
 | `children` | `ReactNode` | - | `DataTable.SelectionAction` elements for the selection bar. |
 
 A row action has `value`, `label`, an optional `icon`, and an optional `disabled` flag.
 
-The grid holds the sorting, filter, column order, pagination, and row selection state. Values in `options.state` override it. The grid also calls `options.onRowSelectionChange`.
+The grid holds the sorting, filter, column order, pagination, and row selection state, and TanStack holds the expanded state. Values in `options.state` override it. The grid also calls `options.onRowSelectionChange`.
 
 A column's `meta.facetFn` maps a cell value to the key that the filter uses. Rows with the same key filter together. A column without its own `filterFn` gets a filter that hides the unchecked keys.
+
+Columns are as wide as their content, and the last column takes the table's spare width. Set `meta.grow` on a column to give the spare width to it instead, for example a long text column when the last column is a button.
+
+`createDataTableExpandColumn()` returns the expand column's definition (id `__expand`), for placing it yourself in `options.columns`. When the column is last, its button sits at the right edge.
 
 ### DataTable.SelectionAction
 

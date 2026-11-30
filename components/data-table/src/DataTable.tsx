@@ -29,6 +29,7 @@ import {
   HeadingSmallText
 } from "@cyclone-ui/heading-text";
 import {
+  ChevronRight,
   Close,
   DotsVertical,
   FilterAlt,
@@ -88,6 +89,7 @@ import {
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import {
+  Fragment,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -101,6 +103,11 @@ declare module "@tanstack/react-table" {
   // eslint-disable-next-line unused-imports/no-unused-vars, ts/no-unused-vars -- Module augmentation must retain the upstream type parameter names.
   interface ColumnMeta<TData extends RowData, TValue> {
     facetFn?: (data: TData) => string;
+
+    /**
+     * Gives this column the table's spare width, instead of the last column.
+     */
+    grow?: boolean;
   }
 }
 
@@ -178,6 +185,15 @@ export interface DataTableProps<TData extends RowData> extends TableProps {
   onRowAction?: (value: string, row: Row<TData>) => void;
 
   /**
+   * Makes rows expandable: renders a row's details in a full-width row under
+   * it. A leading column gets a button that expands and collapses each row,
+   * and clicking the row does too. Put `createDataTableExpandColumn()` in
+   * `options.columns` to place that column yourself, and pass
+   * `options.getRowCanExpand` to limit which rows expand.
+   */
+  renderExpandedRow?: (row: Row<TData>) => ReactNode;
+
+  /**
    * Actions (`DataTable.SelectionAction`) shown in the bar above the column
    * headers while rows are selected.
    */
@@ -186,6 +202,11 @@ export interface DataTableProps<TData extends RowData> extends TableProps {
 
 const SELECTION_COLUMN_ID = "__selection";
 const ACTIONS_COLUMN_ID = "__actions";
+const EXPAND_COLUMN_ID = "__expand";
+
+// A row click toggles its details, except on a control inside it.
+const ROW_CONTROL_SELECTOR =
+  'a, button, input, label, select, textarea, [role="button"], [role="checkbox"]';
 
 // Cards are drawn on the cells: a `tr` can't be rounded.
 const getCardCellProps = (index: number, count: number) => ({
@@ -301,6 +322,55 @@ const DataTableRowActions = <TData extends RowData>({
   );
 };
 
+const DataTableExpandButton = <TData extends RowData>({
+  row,
+  column
+}: CellContext<TData, unknown>) => {
+  const expanded = row.getIsExpanded();
+
+  return row.getCanExpand() ? (
+    // The last column fills the table's spare width: keep the button at its end.
+    <View
+      width="100%"
+      alignItems={column.getIsLastColumn() ? "flex-end" : "center"}
+      justifyContent="center">
+      <Button
+        theme="base"
+        variant="ghost"
+        circular={true}
+        tight={true}
+        size="6xl"
+        padding="lg"
+        aria-expanded={expanded}
+        aria-label={`${expanded ? "Collapse" : "Expand"} row ${row.index + 1}`}
+        onPress={() => row.toggleExpanded()}>
+        <View transition="200ms" rotate={expanded ? "90deg" : "0deg"}>
+          <Button.Icon>
+            <ChevronRight size="2xl" />
+          </Button.Icon>
+        </View>
+      </Button>
+    </View>
+  ) : null;
+};
+
+/**
+ * The column of expand buttons for a data table with `renderExpandedRow`. The
+ * table adds it as its first column; include it in `options.columns` to put
+ * it somewhere else, such as last.
+ */
+export const createDataTableExpandColumn = <
+  TData extends RowData
+>(): ColumnDef<TData> => ({
+  id: EXPAND_COLUMN_ID,
+  size: 56,
+  enableColumnFilter: false,
+  enableResizing: false,
+  enableSorting: false,
+  header: () => null,
+  cell: DataTableExpandButton
+});
+
 const getActionsColumn = <TData extends RowData>(
   rowActions: NonNullable<DataTableProps<TData>["rowActions"]>,
   onRowAction: DataTableProps<TData>["onRowAction"]
@@ -346,7 +416,7 @@ type ContentResizeObserverConstructor = new (
   callback: () => void
 ) => ContentResizeObserver;
 
-const useContentSizedColumns = (enabled: boolean) => {
+const useContentSizedColumns = (enabled: boolean, growColumnId?: string) => {
   const tableRef = useRef<ContentSizedTableElement | null>(null);
 
   const measureColumns = useCallback(() => {
@@ -392,7 +462,7 @@ const useContentSizedColumns = (enabled: boolean) => {
       return result;
     }, new Map<string, number>());
 
-    const lastColumnId = headerCells.at(-1)?.dataset.columnId;
+    const fillColumnId = growColumnId ?? headerCells.at(-1)?.dataset.columnId;
     const intrinsicTableWidth = headerCells.reduce((width, cell) => {
       const columnId = cell.dataset.columnId;
 
@@ -403,7 +473,7 @@ const useContentSizedColumns = (enabled: boolean) => {
       const columnId = cell.dataset.columnId;
       const width = columnId ? widths.get(columnId) : undefined;
 
-      if (width && columnId !== lastColumnId) {
+      if (width && columnId !== fillColumnId) {
         cell.style.width = `${width}px`;
       }
     });
@@ -411,7 +481,7 @@ const useContentSizedColumns = (enabled: boolean) => {
     tableElement.style.width = "100%";
     tableElement.style.minWidth = `${intrinsicTableWidth}px`;
     tableElement.style.tableLayout = "fixed";
-  }, [enabled]);
+  }, [enabled, growColumnId]);
 
   useLayoutEffect(measureColumns);
 
@@ -534,6 +604,7 @@ function DataTableImpl<TData extends RowData>({
   variant = "standard",
   rowActions,
   onRowAction,
+  renderExpandedRow,
   children,
   ...rest
 }: DataTableProps<TData>) {
@@ -547,7 +618,7 @@ function DataTableImpl<TData extends RowData>({
     (/^m(?:argin|[belrstxy]?$)/.test(key) ? margins : tableProps)[key] = value;
   });
 
-  const [data] = useState<TData[]>(() => [...options.data]);
+  const data = options.data;
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnOrder, setColumnOrder] = useState<ColumnOrderState>(
@@ -564,21 +635,25 @@ function DataTableImpl<TData extends RowData>({
         ? Math.min(pageSize, data.length)
         : Math.min(100, data.length)
   });
-  const tableRef = useContentSizedColumns(!resizable);
   const rowSelectionEnabled =
     options.enableRowSelection !== undefined &&
     options.enableRowSelection !== false;
 
+  const expandable = Boolean(renderExpandedRow);
   const columns = useMemo(
     () => [
       ...(rowSelectionEnabled ? [getSelectionColumn<TData>()] : []),
+      ...(expandable &&
+      !options.columns.some(column => column.id === EXPAND_COLUMN_ID)
+        ? [createDataTableExpandColumn<TData>()]
+        : []),
       ...options.columns.map(column => ({
         filterFn: getDefaultFilterFn<TData>(column.meta?.facetFn),
         ...column
       })),
       ...(rowActions ? [getActionsColumn(rowActions, onRowAction)] : [])
     ],
-    [options.columns, rowSelectionEnabled, rowActions, onRowAction]
+    [options.columns, rowSelectionEnabled, expandable, rowActions, onRowAction]
   );
 
   const handleRowSelectionChange = useCallback<OnChangeFn<RowSelectionState>>(
@@ -595,7 +670,8 @@ function DataTableImpl<TData extends RowData>({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    // Without a page size every row shows: there are no controls to page.
+    getPaginationRowModel: pageSize ? getPaginationRowModel() : undefined,
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     onColumnFiltersChange: setColumnFilters,
@@ -604,6 +680,7 @@ function DataTableImpl<TData extends RowData>({
     onPaginationChange: setPagination,
     manualPagination: false,
     columnResizeMode: "onChange",
+    getRowCanExpand: () => expandable,
     ...options,
     state: {
       sorting,
@@ -622,6 +699,11 @@ function DataTableImpl<TData extends RowData>({
     data
   });
 
+  const tableRef = useContentSizedColumns(
+    !resizable,
+    table.getVisibleLeafColumns().find(column => column.columnDef.meta?.grow)
+      ?.id
+  );
   useInitialContentSizedColumns(tableRef, table, resizable);
 
   const leafColumnIds = table.getVisibleLeafColumns().map(column => column.id);
@@ -629,6 +711,7 @@ function DataTableImpl<TData extends RowData>({
     reorderable &&
     column.columns.length === 0 &&
     column.id !== SELECTION_COLUMN_ID &&
+    column.id !== EXPAND_COLUMN_ID &&
     column.id !== ACTIONS_COLUMN_ID;
 
   const handleColumnDragEnd = () => {
@@ -657,6 +740,17 @@ function DataTableImpl<TData extends RowData>({
   const pageCount = table.getPageCount();
   const selectedRows = table.getSelectedRowModel().rows;
   const columnCount = table.getVisibleLeafColumns().length;
+  // Details start under the first data column, past the selection and expand
+  // columns, like the row's own content.
+  const detailOffset = Math.max(
+    0,
+    table
+      .getVisibleLeafColumns()
+      .findIndex(
+        column =>
+          column.id !== SELECTION_COLUMN_ID && column.id !== EXPAND_COLUMN_ID
+      )
+  );
 
   return (
     <DataTableContext.Provider
@@ -900,44 +994,97 @@ function DataTableImpl<TData extends RowData>({
             <Table.Body>
               {tableRows.map(row => {
                 const cells = row.getVisibleCells();
+                const canExpand = expandable && row.getCanExpand();
+                const expanded = canExpand && row.getIsExpanded();
+                const detailCells = detailOffset > 0 ? 2 : 1;
 
                 return (
-                  <Table.Row
-                    key={row.id}
-                    aria-selected={row.getIsSelected()}
-                    // An explicit `undefined` would wipe the row's hover background.
-                    // Cards paint the cells instead; a row background would show
-                    // square behind their rounded corners.
-                    {...(card
-                      ? { backgroundColor: "transparent" }
-                      : row.getIsSelected()
-                        ? { backgroundColor: "surface-active" }
-                        : {})}>
-                    {cells.map((cell, index) => (
-                      <Table.Cell
-                        key={cell.id}
-                        {...(card
-                          ? {
-                              ...getCardCellProps(index, cells.length),
-                              transition: "200ms",
-                              backgroundColor: row.getIsSelected()
-                                ? "surface-active"
-                                : "surface group-hover/row:surface-hovered"
+                  <Fragment key={row.id}>
+                    <Table.Row
+                      aria-selected={row.getIsSelected()}
+                      // An explicit `undefined` would wipe the row's hover background.
+                      // Cards paint the cells instead; a row background would show
+                      // square behind their rounded corners.
+                      {...(card
+                        ? { backgroundColor: "transparent" }
+                        : row.getIsSelected()
+                          ? { backgroundColor: "surface-active" }
+                          : expanded
+                            ? { backgroundColor: "surface" }
+                            : {})}
+                      {...(canExpand
+                        ? {
+                            cursor: "pointer",
+                            onClick: (event: any) => {
+                              // Also skips clicks in portaled menus, whose
+                              // React events bubble through the row.
+                              if (
+                                event.currentTarget.contains(event.target) &&
+                                !event.target.closest(ROW_CONTROL_SELECTOR)
+                              ) {
+                                row.toggleExpanded();
+                              }
                             }
-                          : {})}
-                        style={
-                          resizable
-                            ? ({ width: cell.column.getSize() } as any)
-                            : undefined
-                        }
-                        {...({ "data-column-id": cell.column.id } as any)}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
+                          }
+                        : {})}>
+                      {cells.map((cell, index) => (
+                        <Table.Cell
+                          key={cell.id}
+                          {...(card
+                            ? {
+                                ...getCardCellProps(index, cells.length),
+                                transition: "200ms",
+                                backgroundColor: row.getIsSelected()
+                                  ? "surface-active"
+                                  : "surface group-hover/row:surface-hovered"
+                              }
+                            : expanded
+                              ? { borderBottomWidth: 0 }
+                              : {})}
+                          style={
+                            resizable
+                              ? ({ width: cell.column.getSize() } as any)
+                              : undefined
+                          }
+                          {...({ "data-column-id": cell.column.id } as any)}>
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext()
+                          )}
+                        </Table.Cell>
+                      ))}
+                    </Table.Row>
+                    {expanded && (
+                      <Table.Row
+                        backgroundColor={
+                          card
+                            ? "transparent"
+                            : row.getIsSelected()
+                              ? "surface-active"
+                              : "surface"
+                        }>
+                        {detailOffset > 0 && (
+                          <Table.Cell
+                            {...(card ? getCardCellProps(0, detailCells) : {})}
+                            {...({ colSpan: detailOffset } as any)}
+                          />
                         )}
-                      </Table.Cell>
-                    ))}
-                  </Table.Row>
+                        <Table.Cell
+                          {...(card
+                            ? getCardCellProps(detailCells - 1, detailCells)
+                            : // Close under the row it belongs to.
+                              { paddingTop: 0 })}
+                          {...({ colSpan: columnCount - detailOffset } as any)}>
+                          {/* Zero intrinsic width so long details wrap instead
+                              of widening the columns above (it still fills the
+                              cell). */}
+                          <View width={0} minWidth="100%">
+                            {renderExpandedRow?.(row)}
+                          </View>
+                        </Table.Cell>
+                      </Table.Row>
+                    )}
+                  </Fragment>
                 );
               })}
               {tableRows.length === 0 && (
@@ -1042,7 +1189,10 @@ export const DataTableCell = <TData extends RowData, TValue = any>(
   const value = props.value ? props.value : props.renderValue();
 
   return (
-    <BodyText transition="200ms" color="ink group-hover/row:ink-active">
+    <BodyText
+      size="xs"
+      transition="200ms"
+      color="ink group-hover/row:ink-active">
       {value}
     </BodyText>
   );

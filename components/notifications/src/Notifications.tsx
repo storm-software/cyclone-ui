@@ -155,7 +155,7 @@ const Row = ({
       flexDirection="row"
       alignItems="flex-start"
       borderRadius="trigger"
-      backgroundColor="transparent hover:primary/10 focus-within:primary/10">
+      backgroundColor="transparent hover:floating-hovered focus-within:floating-hovered">
       <View
         flex={1}
         minWidth={0}

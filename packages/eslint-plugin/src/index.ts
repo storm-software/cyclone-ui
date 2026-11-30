@@ -4166,6 +4166,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/ai-usage-list",
+      jsx: ["AiUsageList"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/alert",
       jsx: ["Alert"],
       roles: []
@@ -4917,7 +4922,14 @@ export const manifest: DesignSystemManifest = {
     }
   ],
   icons: [],
-  fonts: [],
+  fonts: [
+    {
+      family: "Storm Sans"
+    },
+    {
+      family: "Storm Serif"
+    }
+  ],
   tailwind: {
     name: "cyclone-ui",
     version: "0.0.0",

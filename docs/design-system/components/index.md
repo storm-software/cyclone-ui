@@ -112,7 +112,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | Component | Purpose |
 | --- | --- |
 | [Table](./table.md) | A Table compound component with Header, Body, Row, Cell, HeaderCell and Footer parts that render semantic table elements. |
-| [Data Table](./data-table.md) | A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes and resizable columns. |
+| [Data Table](./data-table.md) | A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes, expandable rows, and resizable columns. |
 | [Badge](./badge.md) | A Badge that wraps an element and pins a small count or dot to one of its corners. |
 | [Avatar](./avatar.md) | Shows a person's image at a fixed size, with an initials or icon fallback, an optional status dot, and an optional crop-and-upload flow. |
 | [File](./file.md) | A card for one file that shows its name, size, date, and type over a preview, with download and remove buttons and an upload status. |
@@ -187,6 +187,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Suggestion](./suggestion.md) | A row of prompts that the person can send in one press. It scrolls sideways when the prompts don't fit. |
 | [Checkpoint](./checkpoint.md) | A marker in a conversation that the person can restore the work to, as a divider, a bordered row or an inline label. |
 | [Model Selector](./model-selector.md) | A menu for picking the model (or effort) a prompt is sent to, from a ghost trigger in the prompt input's footer. |
+| [AI Usage List](./ai-usage-list.md) | A log of AI API requests with their status, endpoint, model, tokens, latency, and cost, which open one at a time into their details, and a card of plan limits and usage across providers and models. |
 | [Context](./context.md) | A meter of how much of the model's context window a conversation uses, with a card that breaks the tokens and cost down. |
 | [Trace](./trace.md) | The building block of the AI components: lines that report what an agent did, each with an icon, a title, a status and an optional expandable detail. |
 | [Reasoning](./reasoning.md) | A line that reads "Thinking" while the model reasons and "Thought for Ns" when it is done, opening to show the reasoning. |

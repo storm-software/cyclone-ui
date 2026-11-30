@@ -29,12 +29,15 @@ import type { ReactNode } from "react";
 import { formatRelativeTime } from "./utilities";
 
 /**
- * Text for a custom cell: the body font, darkening with its row on hover
- * (like `DataTableCell`), on one line.
+ * Text for a custom cell: the body font at `xs`, darkening with its row on
+ * hover (like `DataTableCell`), on one line.
  */
 export const TableCellText = styled(BodyText, {
   displayName: "TableCellText",
   render: "span",
+  size: "xs",
+  // After `size`, whose font weight for `xs` is semibold.
+  fontWeight: "normal",
   color: "ink group-hover/row:ink-active",
   whiteSpace: "nowrap"
 });
@@ -72,7 +75,7 @@ const TablePill = styled(XStack, {
 const TablePillText = styled(BodyText, {
   displayName: "TablePill",
   render: "span",
-  size: "sm",
+  size: "xxs",
   fontWeight: "medium",
   color: "ink",
   whiteSpace: "nowrap"
@@ -378,7 +381,7 @@ export const TableProgressCell = ({
       {showValue && (
         // Wide enough for "100%", so the bars line up down the column.
         <TableCellText
-          size="sm"
+          size="xxs"
           fontVariant={["tabular-nums"]}
           minWidth="9xl"
           textAlign="right">

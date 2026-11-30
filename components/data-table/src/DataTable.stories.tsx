@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { BodyText } from "@cyclone-ui/body-text";
 import {
   CloseSquare,
   ConfirmCircle,
@@ -23,9 +24,10 @@ import {
   EmailArrowRight,
   Pause
 } from "@cyclone-ui/icons";
+import { TableCellText, TableTagsCell } from "@cyclone-ui/table";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Avatar } from "@tamagui/avatar";
-import { Text, View } from "@tamagui/core";
+import { View } from "@tamagui/core";
 import { createColumnHelper } from "@tanstack/react-table";
 import type { ComponentType } from "react";
 import {
@@ -38,7 +40,12 @@ import {
   within
 } from "storybook/test";
 import type { DataTableOptions, DataTableProps } from "./DataTable";
-import { DataTable, DataTableCell, DataTableHeader } from "./DataTable";
+import {
+  createDataTableExpandColumn,
+  DataTable,
+  DataTableCell,
+  DataTableHeader
+} from "./DataTable";
 
 // Stories only pass `data`; the custom `render` below supplies `columns`.
 type DataTableStoryArgs = Omit<DataTableProps<Person>, "options"> & {
@@ -202,9 +209,9 @@ const StatusButton = ({ status }: { status: string }) => {
       justifyContent="center"
       theme={status?.toLocaleLowerCase() === "active" ? "success" : "danger"}
       themeShallow={true}>
-      <Text color="on-primary" paddingVertical="md">
+      <TableCellText size="xxs" color="on-primary" paddingVertical="md">
         {status}
-      </Text>
+      </TableCellText>
     </View>
   );
 };
@@ -231,8 +238,10 @@ const columns = [
               <Avatar.Fallback backgroundColor="gray6" />
             </Avatar>
             <View flexDirection="column">
-              <Text>{fullName}</Text>
-              <Text>{userName}</Text>
+              <TableCellText>{fullName}</TableCellText>
+              <TableCellText size="xxs" color="subtle">
+                {userName}
+              </TableCellText>
             </View>
           </View>
         );
@@ -281,12 +290,12 @@ export const Brand: Story = {
   }
 };
 
-export const Uppercase: Story = {
+export const TitleCaseHeaders: Story = {
   args: {
     options: {
       data: defaultData
     },
-    uppercase: true
+    uppercase: false
   }
 };
 
@@ -530,6 +539,89 @@ export const RowActions: Story = {
       ).not.toBeInTheDocument()
     );
   }
+};
+
+const renderPersonDetails: DataTableProps<Person>["renderExpandedRow"] = ({
+  original
+}) => (
+  <View gap="xl">
+    <BodyText size="xs" color="subtle">
+      {`${original.fullName} (${original.userName}) is an ${original.status.toLowerCase()} ${original.role.toLowerCase()} with ${original.visits} visits this month.`}
+    </BodyText>
+    <TableTagsCell
+      tags={[original.role, original.status, `age ${original.age}`]}
+    />
+  </View>
+);
+
+export const ExpandableRows: Story = {
+  args: {
+    options: {
+      data: defaultData
+    },
+    pageSize: 5,
+    renderExpandedRow: renderPersonDetails
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Expand row 2" }));
+    await expect(
+      canvas.getByRole("button", { name: "Collapse row 2" })
+    ).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      canvas.getByText(/is an active member with 40 visits/)
+    ).toBeVisible();
+
+    // Clicking anywhere else in a row toggles it too, and rows expand
+    // independently.
+    await userEvent.click(canvas.getByText("Bob marley"));
+    await expect(
+      canvas.getByText(/is an active admin with 20 visits/)
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Collapse row 2" })
+    ).toBeVisible();
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Collapse row 3" })
+    );
+    await expect(
+      canvas.queryByText(/is an active admin with 20 visits/)
+    ).not.toBeInTheDocument();
+  }
+};
+
+export const ExpandableCards: Story = {
+  args: {
+    ...ExpandableRows.args,
+    variant: "card",
+    options: {
+      data: defaultData,
+      enableRowSelection: true,
+      initialState: { expanded: { "1": true } }
+    }
+  }
+};
+
+export const ExpandColumnLast: Story = {
+  args: {
+    options: {
+      data: defaultData,
+      initialState: { expanded: { "0": true } }
+    },
+    pageSize: 5,
+    renderExpandedRow: renderPersonDetails
+  },
+  render: ({ options, ...props }: any) => (
+    <DataTable<Person>
+      options={{
+        ...options,
+        columns: [...columns, createDataTableExpandColumn<Person>()]
+      }}
+      {...props}
+    />
+  )
 };
 
 const manyUsersData: Person[] = Array.from({ length: 3000 }, (_, index) => ({

@@ -518,6 +518,9 @@
     },
     {
       "path": "./components/notifications"
+    },
+    {
+      "path": "./components/ai-usage-list"
     }
   ],
   "files": []
