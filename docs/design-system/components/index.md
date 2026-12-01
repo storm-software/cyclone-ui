@@ -198,6 +198,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Tool](./tool.md) | A tool call: a line that reads Running, Ran, Failed or Denied, opening to the call's input and output. |
 | [Confirmation](./confirmation.md) | A request for the person to approve or deny a tool call, and the answer once they give it. |
 | [Terminal](./terminal.md) | A command an agent ran, with its streaming output, exit code, and copy and clear buttons. |
+| [Run Log](./run-log.md) | A run's status, elapsed time and Stop button, with tabs for its steps and a terminal-style log you can filter by level. |
 | [Subagent](./subagent.md) | A subagent an agent started, with its model, instructions, tool calls and output. |
 | [Sources](./sources.md) | A "Used N sources" line that opens into the links a reply drew on. |
 | [Inline Citation](./inline-citation.md) | A citation in the text of a reply that shows its sources in a card on hover, focus or press. |

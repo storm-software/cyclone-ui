@@ -4605,6 +4605,38 @@ A RippleAnimation layer that fills its positioned parent and, when its ripple() 
 | --- | --- | --- |
 | `../../components/ripple-animation/src/RippleAnimation.tsx` | `component` |  |
 
+## @cyclone-ui/run-log
+
+RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's title, status (running, done, failed or stopped), elapsed time and a Stop button, and Steps and Log tabs. Steps lists each step with a status icon (done, running, failed or pending) and its duration. Log is a terminal-style stream in the code font, with each line's time, level, source and message, that follows new lines while scrolled to the end; All, Error, Warn, Info and Debug filters narrow it by level, and error lines are highlighted.
+
+- **Name:** `@cyclone-ui/run-log`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/scroll-view`: `workspace:*`
+- `@cyclone-ui/tabs`: `workspace:*`
+- `@cyclone-ui/toggle`: `workspace:*`
+- `@cyclone-ui/toggle-group`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/run-log/src/RunLog.tsx` | `component` |  |
+| `../../components/run-log/src/utils.ts` | `file` |  |
+
 ## @cyclone-ui/sankey-chart
 
 A composable Sankey diagram built on Recharts and the shared Cyclone chart parts. Links between nodes can use gradient, solid, source-colored or target-colored fills, and nodes can carry inside or outside labels. It also supports a loading skeleton. Use it to show how a quantity flows from sources to destinations.

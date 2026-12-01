@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Light Dimmed)."
 
 # Components
 
-155 `component` items in the component registry.
+156 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -6072,6 +6072,43 @@ A RippleAnimation layer that fills its positioned parent and, when its ripple() 
 | Prop    | Type                           | Default     | Required | Description              |
 | ------- | ------------------------------ | ----------- | -------- | ------------------------ |
 | `color` | `ColorTokens \| (string & {})` | `"primary"` | No       | The ripple's fill color. |
+
+## @cyclone-ui/run-log
+
+RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's title, status (running, done, failed or stopped), elapsed time and a Stop button, and Steps and Log tabs. Steps lists each step with a status icon (done, running, failed or pending) and its duration. Log is a terminal-style stream in the code font, with each line's time, level, source and message, that follows new lines while scrolled to the end; All, Error, Warn, Info and Debug filters narrow it by level, and error lines are highlighted.
+
+- **Name:** `@cyclone-ui/run-log`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.105`
+- `@cyclone-ui/button@0.6.114`
+- `@cyclone-ui/icons@0.0.108`
+- `@cyclone-ui/scroll-view@0.5.113`
+- `@cyclone-ui/tabs@0.3.112`
+- `@cyclone-ui/toggle@0.0.102`
+- `@cyclone-ui/toggle-group@0.0.102`
+- `@tamagui/core@3.3.2`
+
+### Files
+
+| Path                                | Type        | Target |
+| ----------------------------------- | ----------- | ------ |
+| `components/run-log/src/RunLog.tsx` | `component` | —      |
+| `components/run-log/src/utils.ts`   | `file`      | —      |
+
+### Props
+
+| Prop         | Type           | Default     | Required | Description                                                           |
+| ------------ | -------------- | ----------- | -------- | --------------------------------------------------------------------- |
+| `title`      | `string`       | —           | Yes      | What the run does, such as `Reconcile October invoices`.              |
+| `status`     | `RunLogStatus` | `"running"` | No       | How the run stands: `running`, `done`, failed (`error`) or `stopped`. |
+| `elapsed`    | `number`       | —           | No       | How long the run has taken, in milliseconds, shown after the status.  |
+| `steps`      | `RunLogStep[]` | —           | No       | The run's steps, in order, for the Steps tab.                         |
+| `lines`      | `RunLogLine[]` | —           | No       | The run's log, oldest first, for the Log tab.                         |
+| `onStop`     | `() => void`   | —           | No       | Shows a Stop button while the run is running.                         |
+| `defaultTab` | `RunLogTab`    | `"steps"`   | No       | The tab shown first.                                                  |
 
 ## @cyclone-ui/sankey-chart
 

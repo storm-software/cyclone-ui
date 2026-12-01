@@ -32,7 +32,7 @@ import { forwardRef, useEffect, useRef, useState } from "react";
 // `10xl` size token, and the minimum width is 20 track heights.
 const ProgressFrame = styled(
   View,
-  "h-[11px] w-full min-w-[220px] overflow-hidden bg-sunken",
+  "h-[11px] w-full min-w-[220px] overflow-hidden bg-elevated-inactive",
   {
     displayName: "Progress",
     variants: {
@@ -147,7 +147,7 @@ const ProgressSegment = ({
   return (
     <View
       {...fade}
-      className={`h-full flex-1 rounded-[${height}px] mx-[${(height * SEGMENT_GAP) / 2}px] bg-${filled ? color : "sunken"} ${popping ? "scale-[1.3]" : "scale-100"}`}
+      className={`h-full flex-1 rounded-[${height}px] mx-[${(height * SEGMENT_GAP) / 2}px] bg-${filled ? color : "elevated-inactive"} ${popping ? "scale-[1.3]" : "scale-100"}`}
     />
   );
 };

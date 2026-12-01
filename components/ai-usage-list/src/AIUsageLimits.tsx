@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import type { IconProps } from "@cyclone-ui/icons";
 import { Progress } from "@cyclone-ui/progress";
 import { ToggleText } from "@cyclone-ui/toggle";
@@ -96,7 +97,13 @@ const LabelIcon = ({
   icon: ComponentType<IconProps>;
   size?: number;
 }) => (
-  <Icon aria-hidden={true} size={size} color="currentColor" animated={false} />
+  <Icon
+    aria-hidden={true}
+    size={size}
+    color="currentColor"
+    animated={false}
+    variant="filled"
+  />
 );
 
 // An optional icon before a label, in the label's color.
@@ -107,19 +114,24 @@ const Label = ({
   children
 }: {
   icon?: ComponentType<IconProps>;
-  size: "xs" | "sm";
-  color: "ink" | "subtle";
+  size: "xs" | "sm" | "md" | "lg";
+  color: "ink" | "subtle" | "emphasis";
   children: ReactNode;
 }) => (
   <View
     flexDirection="row"
     alignItems="center"
-    gap="lg"
+    gap="xl"
     flexShrink={1}
     minWidth={0}>
     {icon && (
       <Text display="flex" color={color}>
-        <LabelIcon icon={icon} size={size === "sm" ? 16 : 14} />
+        <LabelIcon
+          icon={icon}
+          size={
+            size === "sm" ? 20 : size === "md" ? 24 : size === "lg" ? 28 : 16
+          }
+        />
       </Text>
     )}
     <BodyText size={size} color={color} numberOfLines={1}>
@@ -290,7 +302,7 @@ const LimitRow = ({ limit }: { limit: AIUsageLimit }) => {
  */
 export function AIUsageLimits({
   providers,
-  title = "Plan usage",
+  title = "Plan Usage",
   action,
   footer,
   ...props
@@ -307,12 +319,12 @@ export function AIUsageLimits({
         alignItems="flex-end"
         justifyContent="space-between"
         gap="2xl">
-        <View gap="xs" minWidth={0}>
-          <BodyText render="h2" size="md" color="emphasis" fontWeight="medium">
+        <View gap="md" minWidth={0}>
+          <EyebrowText render="h2" size="xs" color="subtle">
             {title}
-          </BodyText>
+          </EyebrowText>
           {provider && (
-            <Label icon={provider.icon} size="sm" color="subtle">
+            <Label icon={provider.icon} size="lg" color="emphasis">
               {[provider.name, provider.plan].filter(Boolean).join(" · ")}
             </Label>
           )}

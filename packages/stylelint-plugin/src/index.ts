@@ -4704,6 +4704,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/run-log",
+      jsx: ["RunLog"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/sankey-chart",
       jsx: ["SankeyChart"],
       roles: []

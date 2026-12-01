@@ -128,6 +128,7 @@ const ModelIcon = ({
         size={size}
         color="currentColor"
         animated={false}
+        variant="filled"
       />
     </Text>
   ) : null;
@@ -166,9 +167,11 @@ const StatusIcon = ({ status }: { status: AIUsageStatus }) => (
         ? "warning"
         : status === "error"
           ? "danger"
-          : undefined
+          : status === "completed"
+            ? "success"
+            : "subtle"
     }
-    color={status === "completed" ? "subtle" : "primary"}>
+    color="primary">
     {STATUS_ICONS[status]}
   </Text>
 );
