@@ -1,8 +1,8 @@
 ---
 title: Avatar
-description: Reference for the Avatar component, an image of a person at a fixed size with an initials or icon fallback, a status dot, and an optional crop-and-upload flow.
+description: Reference for the Avatar component, an image of a person at a fixed size with an initials or icon fallback, a status dot, an optional hover card of details about the person, and an optional crop-and-upload flow.
 documentType: reference
-tags: [component, display, avatar, image, upload]
+tags: [component, display, avatar, image, upload, hover-card]
 component:
   name: avatar
   package: "@cyclone-ui/avatar"
@@ -15,7 +15,7 @@ component:
 
 `Avatar` shows an image of a person or an account at a fixed size. It is round, or has rounded corners. While the image loads, or when it is missing or fails, it shows the initials of `name` or a person icon.
 
-Use it to identify a person next to their content, for example in a comment, a list row, or an account menu. Set `status` to show a presence dot. Set `editable` to let the user upload a new, cropped image. To show a count or a dot on a different element, use [Badge](./badge.md). To let the user attach files to a form, use [File Picker](./file-picker.md).
+Use it to identify a person next to their content, for example in a comment, a list row, or an account menu. Set `status` to show a presence dot. Set `details` to show a card about the person when the avatar is hovered: a status message, the username, a bio, facts such as the teams they belong to, and an action such as Follow. Set `editable` to let the user upload a new, cropped image. To show a count or a dot on a different element, use [Badge](./badge.md). To let the user attach files to a form, use [File Picker](./file-picker.md).
 
 ## Installation
 
@@ -26,13 +26,14 @@ pnpm exec cyclone-ui add avatar
 pnpm install
 ```
 
-- **Files:** `Avatar.tsx`, `AvatarCropModal.tsx`, and `utilities.ts`. The CLI writes them to `<path>/avatar/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Badge](./badge.md), [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Dialog](./dialog.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Modal](./modal.md), [Overlay](./overlay.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Slider](./slider.md), [Spinner](./spinner.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
-- **Adds to `package.json`:** `@tamagui/avatar` and `@tamagui/core`.
+- **Files:** `Avatar.tsx`, `AvatarCropModal.tsx`, `AvatarDetailsCard.tsx`, and `utilities.ts`. The CLI writes them to `<path>/avatar/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Badge](./badge.md), [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Dialog](./dialog.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Modal](./modal.md), [Overlay](./overlay.md), [Popover](./popover.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Sheet](./sheet.md), [Slider](./slider.md), [Spinner](./spinner.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
+- **Adds to `package.json`:** `@tamagui/avatar`, `@tamagui/core`, and `@tamagui/popper`.
 
 ## Import
 
 ```tsx
+import type { AvatarDetails } from "@cyclone-ui/avatar"
 import { Avatar } from "@cyclone-ui/avatar"
 ```
 
@@ -44,6 +45,27 @@ import { Avatar } from "@cyclone-ui/avatar"
 <Avatar name="Ada Lovelace" size="lg" status="success" statusLabel="Online" />
 
 <Avatar src={src} name={name} size="2xl" editable={true} onUpload={uploadAvatar} />
+
+<Avatar
+  src={user.photoUrl}
+  name="Ada Lovelace"
+  size="sm"
+  details={{
+    statusEmoji: "🧮",
+    statusMessage: "Annotating the Analytical Engine",
+    username: "ada",
+    description: "Mathematician and writer.",
+    action: (
+      <Button variant="outlined" size="sm" flexGrow={0}>
+        <Button.Text>Follow</Button.Text>
+      </Button>
+    ),
+    items: [
+      { icon: MapMarker, label: "London, England" },
+      { icon: OrganizationChart, label: <>Member of <Link href="/teams/notes">notes</Link></> }
+    ]
+  }}
+/>
 ```
 
 ## Anatomy
@@ -60,6 +82,7 @@ import { Avatar } from "@cyclone-ui/avatar"
 | Upload button  | A Tamagui `View` as `<button type="button">` with `aria-label="Upload image"`, and a hidden `<input type="file" accept="image/*">`. Only when `editable`. | Covers the avatar and shows a camera icon on hover and keyboard focus. It opens the file dialog. It shows a [Spinner](./spinner.md) during an upload. |
 | Crop modal     | A [Modal](./modal.md) with a crop area, a [Slider](./slider.md) for zoom, and [Button](./button.md) controls. Only when `editable`.                     | Opens after the user picks a file. The user moves and zooms the image, then saves the cropped square.                           |
 | Status dot     | A [Badge](./badge.md) with `variant="dot"`, which is `aria-hidden`. Only when `status` is set.                                                          | Shows the status color on the bottom-right edge. A CSS mask cuts a transparent ring around it out of the avatar layers.          |
+| Details card   | A hoverable [Popover](./popover.md) with an arrow. The `Avatar` frame becomes its trigger, a `<button type="button">`. Only when `details` is set and the avatar is not `editable`. | Shows, from top to bottom: the status row (`statusEmoji` and `statusMessage`, over a hairline border), an `xl` copy of the avatar with `action` at the top right, the `username` in bold and the `name`, the `description`, and the `items` as a list of icon and label rows. The card is 320 px wide. |
 
 ## Examples
 
@@ -72,6 +95,8 @@ The examples are the stories in [`Avatar.stories.tsx`](../../../components/avata
 | `BrokenImage`              | A `src` that fails to load. The fallback shows without the browser's broken-image icon.                                                                                                        |
 | `Sizes`, `Rounded`         | All six sizes with a photo and with initials, round and then with rounded corners (`circular={false}`).                                                                                         |
 | `Status`                   | The `success`, `warning`, `error`, and `default` status dots with the labels Online, Away, Busy, and Offline, at all six sizes and on editable avatars. A striped backdrop shows through the ring. |
+| `Details`                  | An `lg` avatar with an Online status and a full details card: a status message, the username "ada", a bio, a Follow button, and four items with icons and links. The play function hovers to open the card, then opens it with keyboard focus, presses `Enter` to move focus to Follow, and presses `Escape` to return focus to the avatar. |
+| `DetailsMinimal`           | A small avatar with initials whose card has only the username and name.                                                                                                                          |
 | `Editable`, `EditableRounded` | A `2xl` editable avatar with a 1-second simulated upload. The play function uploads a 400 × 200 PNG, saves the default crop, and checks that `onUpload` gets a 200 × 200 image. `EditableRounded` has rounded corners and no photo. |
 
 ## Props
@@ -89,8 +114,24 @@ The examples are the stories in [`Avatar.stories.tsx`](../../../components/avata
 | `statusLabel` | `string`                                                | -       | Describes the status to screen readers, such as `"Online"`. The dot itself is hidden from them.                                                                                  |
 | `editable`    | `boolean`                                               | `false` | Adds an upload button that picks an image, crops it, and passes the result to `onUpload`. Web only.                                                                              |
 | `onUpload`    | `(file: File) => void \| Promise<void>`                 | -       | Called with the cropped, square image. The avatar shows the image immediately. While a returned promise is pending, it shows a spinner. A rejected promise restores the previous image. |
+| `details`     | `AvatarDetails`                                         | -       | Shows a card of details about the person when the avatar is hovered, focused, or pressed. The avatar becomes a button that opens it. Ignored when `editable` is set, because hovering an editable avatar shows its upload button. See [Details](#details). |
 
-The package also exports the `AvatarProps` and `AvatarSize` types.
+The package also exports the `AvatarProps`, `AvatarSize`, `AvatarDetails`, and `AvatarDetailsItem` types.
+
+### Details
+
+Every field of `AvatarDetails` is optional. A row or section without a value does not render.
+
+| Field           | Type                  | Description                                                                                                  |
+| --------------- | --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `statusEmoji`   | `string`              | An emoji before the status message, such as `"🤖"`.                                                          |
+| `statusMessage` | `string`              | The status of the person, in a row across the top of the card.                                              |
+| `username`      | `string`              | The username or ID of the person. It shows in bold before the avatar's `name`, and names the card.          |
+| `description`   | `ReactNode`           | A short bio under the name. It can hold links.                                                               |
+| `action`        | `ReactNode`           | A control at the top right of the card, such as a Follow [Button](./button.md).                              |
+| `items`         | `AvatarDetailsItem[]` | Facts about the person, one per row, such as the teams they belong to.                                       |
+
+Each `AvatarDetailsItem` has a `label` (`ReactNode`, which can hold a [Link](./link.md)) and an optional `icon` (`ComponentType<IconProps>`, such as `OrganizationChart` from [Icons](../icons/index.md)). The icon renders at 16 px in the `subtle` color, the same color as the label.
 
 ## Sizes
 
@@ -113,6 +154,7 @@ The size also sets the corner radius (when `circular={false}`), the initials fon
 - **Result.** Save draws the square under the window to a new file of at most 512 × 512 px. A JPEG photo stays a JPEG. Other images become a PNG, which keeps transparency. The file name follows the picked file.
 - **Errors.** When the picked file cannot be opened, the modal shows "This image can't be opened. Try another one." and Save stays disabled.
 - **Cancel.** Cancel, or closing the modal, discards the picked file.
+- **Details card.** Hovering the avatar opens the card after 300 ms, so a pointer that crosses a row of avatars does not open each card. The card stays open while the pointer moves to it, and closes shortly after the pointer leaves both. Keyboard focus opens it immediately. A press (for example, a tap) opens it and keeps it open when the pointer leaves. A press outside, `Escape`, or focus moving away closes it. The card opens below the avatar, aligned to its start, and flips above when there is no room below. It does not turn into a bottom sheet on small screens.
 
 ## Accessibility
 
@@ -121,6 +163,9 @@ The size also sets the corner radius (when `circular={false}`), the initials fon
 - The initials and the status dot are hidden from screen readers. Use `statusLabel` to describe the status.
 - The upload button is a `<button type="button">` named "Upload image". It is in the tab order and shows on keyboard focus. During an upload it has `aria-busy` and is disabled.
 - The file input is not in the tab order.
+- With `details`, the avatar is a `<button type="button">` with `aria-expanded`. Its accessible name is the name and status label, the `username` when there is no name, or "Profile" when there is neither. It shows a focus ring on keyboard focus.
+- Hovering or focusing the avatar opens the card but leaves focus on the avatar. Press `Enter` or `Space` on the avatar to move focus to the first link or button in the card. `Escape` then closes the card and returns focus to the avatar.
+- The card is not modal and does not trap focus. It is named by the `username`, or by the name. The avatar copy in the card is hidden from screen readers because the name follows it, and the item icons are hidden because their labels describe them.
 - The crop modal has the title "Crop image" and a description of the controls. The crop area is a focusable `role="group"` named "Image position". The arrow keys move the image. Hold `Shift` to move it 5 times farther. The zoom slider is named "Zoom".
 
 ## Related
@@ -128,11 +173,13 @@ The size also sets the corner radius (when `circular={false}`), the initials fon
 - [Badge](./badge.md)
 - [File Picker](./file-picker.md)
 - [Modal](./modal.md)
+- [Popover](./popover.md)
 - [Slider](./slider.md)
 
 ## Source
 
 - [`components/avatar/src/Avatar.tsx`](../../../components/avatar/src/Avatar.tsx)
 - [`components/avatar/src/AvatarCropModal.tsx`](../../../components/avatar/src/AvatarCropModal.tsx)
+- [`components/avatar/src/AvatarDetailsCard.tsx`](../../../components/avatar/src/AvatarDetailsCard.tsx)
 - [`components/avatar/src/utilities.ts`](../../../components/avatar/src/utilities.ts)
 - [`components/avatar/src/Avatar.stories.tsx`](../../../components/avatar/src/Avatar.stories.tsx) (title: `Display/Avatar`)

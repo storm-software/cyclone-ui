@@ -73,6 +73,7 @@ A package containing the Avatar component used by Storm Software
 - `colored` fills the fallback with a color from the topography palette, picked from `name`, so the same name always gets the same color.
 - `status` adds a presence dot in any `Badge` color. `statusLabel` describes it to screen readers.
 - Hides a broken image, so the browser's broken-image icon does not show over the fallback.
+- `details` shows a card about the person when the avatar is hovered, focused or pressed: a status message, the username and name, a bio, facts with icons (such as the teams they belong to), and an action such as Follow. `Enter` moves keyboard focus into the card.
 - `editable` adds an upload button and a crop modal (drag or arrow keys to move, 1× to 3× zoom). `onUpload` gets the cropped square image, at most 512 × 512 px. Web only.
 
 ## Installing

@@ -30,7 +30,13 @@
       "path": "../icons"
     },
     {
+      "path": "../link"
+    },
+    {
       "path": "../modal"
+    },
+    {
+      "path": "../popover"
     },
     {
       "path": "../slider"

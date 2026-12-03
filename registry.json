@@ -317,8 +317,12 @@
       "name": "@cyclone-ui/avatar",
       "type": "registry:component",
       "title": "@cyclone-ui/avatar",
-      "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
-      "dependencies": ["@tamagui/avatar@3.3.2", "@tamagui/core@3.3.2"],
+      "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
+      "dependencies": [
+        "@tamagui/avatar@3.3.2",
+        "@tamagui/core@3.3.2",
+        "@tamagui/popper@3.3.2"
+      ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
         "react@^19.3.1",
@@ -331,6 +335,7 @@
         "@cyclone-ui/button",
         "@cyclone-ui/icons",
         "@cyclone-ui/modal",
+        "@cyclone-ui/popover",
         "@cyclone-ui/slider",
         "@cyclone-ui/spinner"
       ],
@@ -341,6 +346,10 @@
         },
         {
           "path": "components/avatar/src/AvatarCropModal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/avatar/src/AvatarDetailsCard.tsx",
           "type": "registry:component"
         },
         {
