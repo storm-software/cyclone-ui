@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Progress
 
+## [0.5.107](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.107) (12/03/2026)
+
+### Features
+
+- **run-log:** Added the `RunLog` component package ([2511f0983](https://github.com/storm-software/cyclone-ui/commit/2511f0983))
+
 ## [0.5.92](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.92) (11/19/2026)
 
 ### Bug Fixes

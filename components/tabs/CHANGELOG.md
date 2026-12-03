@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.114](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.114) (12/03/2026)
+
+### Features
+
+- **run-log:** Added the `RunLog` component package ([2511f0983](https://github.com/storm-software/cyclone-ui/commit/2511f0983))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **container** to **v0.6.114**
+- Updated **heading-text** to **v0.5.108**
+- Updated **helpers** to **v0.3.109**
+
 ## [0.3.113](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.113) (11/30/2026)
 
 ### Updated Dependencies

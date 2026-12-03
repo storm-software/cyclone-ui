@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Page
 
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.112) (12/03/2026)
+
+### Features
+
+- **schedule:** Initial check-in of the Schedule component package ([414f7126e](https://github.com/storm-software/cyclone-ui/commit/414f7126e))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.46**
+- Updated **body-text** to **v0.5.107**
+- Updated **breadcrumb** to **v0.4.120**
+- Updated **button** to **v0.6.116**
+- Updated **heading-text** to **v0.5.108**
+- Updated **icons** to **v0.0.110**
+- Updated **tabs** to **v0.3.114**
+- Updated **tag** to **v0.0.110**
+
 ## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.111) (11/30/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Circular Progress
 
+## [0.0.105](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.105) (12/03/2026)
+
+### Features
+
+- **run-log:** Added the `RunLog` component package ([2511f0983](https://github.com/storm-software/cyclone-ui/commit/2511f0983))
+
 ## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.90) (11/19/2026)
 
 ### Bug Fixes
