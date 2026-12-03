@@ -121,6 +121,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Type Table](./type-table.md) | A documentation table that lists properties with their types. |
 | [Story](./story.md) | A documentation block that displays a component with a Props panel of controls that update it, plus variants, fixed props, and a title and description. |
 | [File Tree](./file-tree.md) | A FileTree component that renders a hierarchical file structure using File leaves and expandable Folder branches. |
+| [File Manager](./file-manager.md) | A drive explorer for a remote Cloudflare R2 bucket, with a folder tree, a storage meter, folder cards, a sortable file table, uploads by button or drag and drop, previews, downloads, and deletes. |
 | [Breadcrumb](./breadcrumb.md) | A breadcrumb trail of Breadcrumb.Item links followed by the current page name. |
 | [Pagination](./pagination.md) | A page navigation bar with previous and next buttons, first and last page buttons, and a sliding window of page numbers with ellipses. |
 | [Stepper](./stepper.md) | A multi-step wizard built on Tamagui Tabs with a vertical header list that marks completed and current steps with check icons, plus optional step numbers. |

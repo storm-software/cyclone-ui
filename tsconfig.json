@@ -521,6 +521,9 @@
     },
     {
       "path": "./components/ai-usage-list"
+    },
+    {
+      "path": "./components/file-manager"
     }
   ],
   "files": []
