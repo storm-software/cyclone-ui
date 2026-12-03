@@ -20,9 +20,11 @@ import { describe, expect, it } from "vitest";
 import type { ChatClientMessage } from "./utils";
 import {
   formatChatClientDay,
+  formatChatClientNames,
   formatChatClientTyping,
   groupChatClientMessages,
-  toChatClientChannelName
+  toChatClientChannelName,
+  toggleChatClientReaction
 } from "./utils";
 
 const AMELIA = { id: "amelia", name: "Amelia Whitfield" };
@@ -57,6 +59,62 @@ describe("groupChatClientMessages", () => {
     expect(
       days.map(day => day.groups.map(group => group.messages.map(m => m.id)))
     ).toEqual([[["1", "2"], ["3"], ["4"], ["5"]], [["6"]]]);
+  });
+
+  it("gives events their own group and starts one after the last read", () => {
+    const [day] = groupChatClientMessages(
+      [
+        message("1", AMELIA, new Date(2026, 11, 2, 9, 0)),
+        { ...message("2", AMELIA, new Date(2026, 11, 2, 9, 1)), kind: "event" },
+        message("3", AMELIA, new Date(2026, 11, 2, 9, 2)),
+        message("4", AMELIA, new Date(2026, 11, 2, 9, 3)),
+        message("5", AMELIA, new Date(2026, 11, 2, 9, 4))
+      ],
+      "3"
+    );
+
+    expect(day!.groups.map(group => group.messages.map(m => m.id))).toEqual([
+      ["1"],
+      ["2"],
+      ["3"],
+      ["4", "5"]
+    ]);
+    expect(day!.groups.map(group => group.unread ?? false)).toEqual([
+      false,
+      false,
+      false,
+      true
+    ]);
+  });
+});
+
+describe("formatChatClientNames", () => {
+  it("names up to three people", () => {
+    expect(formatChatClientNames(["A"])).toBe("A");
+    expect(formatChatClientNames(["A", "B"])).toBe("A and B");
+    expect(formatChatClientNames(["A", "B", "C"])).toBe("A, B and C");
+    expect(formatChatClientNames(["A", "B", "C", "D"])).toBe(
+      "A, B, C and 1 other"
+    );
+    expect(formatChatClientNames(["A", "B", "C", "D", "E"])).toBe(
+      "A, B, C and 2 others"
+    );
+  });
+});
+
+describe("toggleChatClientReaction", () => {
+  it("adds, joins and takes back a reaction", () => {
+    const added = toggleChatClientReaction(undefined, "👍", AMELIA);
+    expect(added).toEqual([{ key: "👍", authors: [AMELIA] }]);
+
+    const joined = toggleChatClientReaction(added, "👍", MARCUS);
+    expect(joined[0]!.authors).toEqual([AMELIA, MARCUS]);
+
+    expect(toggleChatClientReaction(joined, "👍", AMELIA)).toEqual([
+      { key: "👍", authors: [MARCUS] }
+    ]);
+    // Nobody left: the emoji goes.
+    expect(toggleChatClientReaction(added, "👍", AMELIA)).toEqual([]);
   });
 });
 

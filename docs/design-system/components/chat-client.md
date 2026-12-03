@@ -1,8 +1,8 @@
 ---
 title: Chat Client
-description: A team chat block with a sidebar of channels, the open channel's messages grouped by day and author, who is typing, and a composer that sends text, emoji, and files.
+description: A team chat block with channels and direct conversations, messages grouped by day and author with reactions, replies, threads, and edits, who is typing, and a composer that sends text, emoji, and files. It covers the client features of a Matrix homeserver.
 documentType: reference
-tags: [component, chat, channels, messaging, block]
+tags: [component, chat, channels, messaging, matrix, block]
 component:
   name: chat-client
   package: "@cyclone-ui/chat-client"
@@ -13,11 +13,11 @@ component:
 
 # Chat Client
 
-`ChatClient` is a team chat, modeled on React Bits Pro's Chat 1. A sidebar lists the channels, with a search box that filters them, unread counts, and an Add channel button. Beside it, a header shows the open channel's name and topic, with optional pinned messages and members buttons. The messages fill the middle. A composer at the bottom sends text, emoji, and files.
+`ChatClient` is a team chat, modeled on React Bits Pro's Chat 1, with the features a Matrix client needs. A sidebar lists the channels and direct conversations in sections, with a search box that filters them, unread and mention counts, invitations, and Add channel, Browse channels, and New message buttons. Beside it, a header shows the open channel's name, topic, and whether it is encrypted, with optional call, search, pinned messages, and members buttons and a menu (mute, settings, leave). The messages fill the middle. A composer at the bottom sends text, emoji, and files, and replies to or edits messages.
 
-Messages are grouped under a label for their day (`Today`, `Yesterday`, or the date). Consecutive messages from the same author, sent within five minutes of each other, share one name, avatar, and time. A line under the messages says who is typing.
+Messages are grouped under a label for their day (`Today`, `Yesterday`, or the date). Consecutive messages from the same author, sent within five minutes of each other, share one name, avatar, and time. A "New" line goes under the last message the user read, and a line under the messages says who is typing. Each message can show the message it replies to, its files, link previews, reactions, its thread's replies, and read receipts. Its actions, shown on hover or focus, react to it, reply to it, open its thread beside the messages, edit it, pin it, delete it, or report it.
 
-The chrome (the sidebar, the header, and the composer's row) uses `chromeColor`, and `chromeBackground` can draw a pattern behind it, as in [Email Client](./email-client.md). The messages sit on a `canvas` panel. On small screens the sidebar is hidden, and a menu button in the header opens it over the page.
+The chrome (the sidebar, the header, and the composer's row) uses `chromeColor`, and `chromeBackground` can draw a pattern behind it, as in [Email Client](./email-client.md). The messages sit on a `canvas` panel. On small screens the sidebar is hidden, and a menu button in the header opens it over the page. An open thread covers the messages there.
 
 `ChatClient` fills its container, which must have a height.
 
@@ -31,16 +31,18 @@ pnpm install
 ```
 
 - **Files:** `ChatClient.tsx` and `utils.ts`. The CLI writes them to `<path>/chat-client/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), and [Attachment](./attachment.md), and the components they use. Imports between copied components become relative paths.
-- **Adds to `package.json`:** `@tamagui/core` and `@tamagui/use-controllable-state`.
+- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Context Menu](./context-menu.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), and [Switch](./switch.md), and the components they use. Imports between copied components become relative paths.
+- **Adds to `package.json`:** `@tamagui/core`, `@tamagui/image`, and `@tamagui/use-controllable-state`.
 
 ## Import
 
 ```tsx
 import { ChatClient } from "@cyclone-ui/chat-client";
 import type {
+  ChatClientAuthor,
   ChatClientChannel,
-  ChatClientMessage
+  ChatClientMessage,
+  ChatClientReaction
 } from "@cyclone-ui/chat-client";
 ```
 
@@ -82,7 +84,9 @@ const messages: ChatClientMessage[] = [
 
 ### Connecting a server
 
-`onSend` receives each message the user sends, with its `channelId`, `author` (the `user` prop), `sentAt`, `text`, and any `files` as data URLs. The message is added after `onSend` returns, or after its promise resolves. If the promise rejects, the text and files stay in the composer so the user can try again.
+`onSend` receives each message the user sends, with its `channelId`, `author` (the `user` prop), `sentAt`, `text`, and any `files` as data URLs, plus `replyTo` for a reply and `threadId` for a message sent in a thread. The message is added after `onSend` returns, or after its promise resolves. If the promise rejects, the text and files stay in the composer so the user can try again.
+
+The other changes the user makes work the same way: `onReact`, `onEdit`, `onDelete`, `onPinChange`, `onMutedChange`, `onInviteResponse`, and `onLeaveChannel` are called first, and the messages or channels change once they return (through `onMessagesChange` and `onChannelsChange` when controlled). `onTyping` is called as the user types, with `false` once the composer is sent or cleared.
 
 To show messages from other people, control the list with `messages` and `onMessagesChange`, and append new messages as they arrive. Pass the names of the people typing in the open channel with `typing`.
 
@@ -104,11 +108,64 @@ const [messages, setMessages] = useState<ChatClientMessage[]>([]);
 
 ### Adding channels
 
-Pass `onAddChannel` to show an Add channel button. It opens a dialog that asks for a name. The name is made lowercase, with hyphens for spaces and punctuation (`Q3 Planning` becomes `q3-planning`). `onAddChannel` receives the new channel, `{ id, name }`, before the channel is added and opened. If a channel with that name already exists, it opens instead.
+Pass `onAddChannel` to show an Add channel button. It opens a dialog that asks for a name, an optional topic, and whether the channel is private. The name is made lowercase, with hyphens for spaces and punctuation (`Q3 Planning` becomes `q3-planning`). `onAddChannel` receives the new channel, `{ id, name, topic?, private? }`, before the channel is added and opened. If a channel with that name already exists, it opens instead.
+
+`onBrowseChannelsPress` shows a Browse channels item (for a channel directory), and `onNewDirectMessagePress` shows a New message item under Direct messages (to pick someone to message). Your app shows what comes next.
+
+### Sections, direct conversations, and invitations
+
+Channels are listed in sections, in the order their first channel appears. A channel with `direct` is listed under Direct messages, with the other person's `avatar` and `presence` instead of a `#`; the others are under Channels. Set `section` to list a channel somewhere else, such as "Favorites" or a space's name. A channel with an `invite` is listed under Invites, first. Opening it shows who sent the invitation with Join and Decline buttons (`onInviteResponse`), in place of its messages. Joining keeps the channel and declining removes it.
+
+`mentionCount` shows a `primary` count that overrides the unread count. `muted` dims the channel and hides its unread count, but not its mentions. `private` shows a lock instead of a `#`. Opening a channel clears both counts.
+
+### Messages
+
+| Field | Shows |
+| --- | --- |
+| `kind: "event"` | A centered line about the channel, such as "Sofia Alvarez joined", in its own group. |
+| `kind: "notice"` / `"emote"` | Muted text from a bot or the server / "\* Jordan waves" in italics. |
+| `content` | Rich content instead of `text`, such as formatted text that you sanitized. Keep `text` as the plain version. |
+| `replyTo` | A quote of the message it answers. Pressing the quote scrolls to that message. |
+| `threadId` | The message is in that message's thread, not in the channel. The thread's first message shows "N replies", which opens the thread. |
+| `reactions` | A button for each emoji with its count. The user's own reactions are outlined, and pressing one toggles the user's reaction. |
+| `editedAt`, `deleted`, `pinned`, `mentioned` | "(edited)", "Message deleted", a "Pinned" label, and a highlight. |
+| `previews` | A card for each link, with its title, description, and image. |
+| `readBy` | Up to three avatars of the people whose latest read message it is. |
+
+Each message's actions show while the pointer is over it or focus is in it. Reply in thread is always there, and so are Add reaction and Reply, except in a `readOnly` channel. Edit (with `onEdit`) and Delete (with `onDelete`) show on the user's own messages. In a channel where the user is a `moderator`, Delete shows on every message and Pin shows with `onPinChange`. Report (with `onReport`) shows on other people's messages. Edit puts the message's text in the composer, where Enter saves it and Escape cancels. Delete asks first.
+
+When a channel has `hasMore`, its messages start with a Load earlier messages button, which calls `onLoadMore` with the channel. Add the older messages to `messages`. `lastReadId` puts a "New" line after that message.
 
 ### Header buttons
 
-`onPinnedPress` shows a pinned messages button, and `onMembersPress` shows a members button with the channel's `memberCount`. Each receives the open channel.
+`onCallPress` shows a call button (Join call when the channel has `callActive`), `onSearchPress` a search button, `onPinnedPress` a pinned messages button, and `onMembersPress` a members button with the channel's `memberCount`. Each receives the open channel. `onMutedChange`, `onSettingsPress`, and `onLeaveChannel` add Mute (or Unmute), Settings, and Leave to a menu. Leave asks first. A channel with `encrypted` shows a shield after its name.
+
+A `readOnly` channel shows a note in place of the composer: "You can't send messages in this channel." for `true`, or your own text or element, such as a link to the channel that replaced it.
+
+### Connecting a Matrix server
+
+The fields and callbacks match the Matrix Client-Server API, so an app that talks to a Matrix homeserver can map its sync data and calls onto them:
+
+| Matrix | `ChatClient` |
+| --- | --- |
+| Joined, invited (`rooms.invite`), and DM (`m.direct`) rooms | Channels, `invite: { from }`, and `direct` |
+| `m.room.name`, `m.room.topic`, `m.room.avatar`, `m.room.join_rules`, `m.room.encryption` | `name`, `topic`, `avatar`, `private`, and `encrypted` |
+| `unread_notifications` (`notification_count`, `highlight_count`) and room push rules | `unreadCount`, `mentionCount`, and `muted` / `onMutedChange` |
+| `m.tag` (`m.favourite`, `m.lowpriority`) and space children | `section` |
+| `m.fully_read` and `m.read` receipts | `lastReadId` and `readBy` |
+| `m.room.power_levels` | `readOnly` and `moderator` |
+| `m.room.tombstone` | `readOnly` with a link to the new room |
+| `m.room.message` (`m.text`, `m.notice`, `m.emote`, `m.image`, `m.file`) | `text`, `kind`, `files`, and `content` for `formatted_body` |
+| State and membership events | `kind: "event"` |
+| `m.in_reply_to`, `m.thread`, `m.replace`, `m.annotation` | `replyTo`, `threadId`, `editedAt` / `onEdit`, and `reactions` / `onReact` |
+| Redactions, `m.room.pinned_events`, and reports | `deleted` / `onDelete`, `pinned` / `onPinChange`, and `onReport` |
+| `/messages` pagination (`prev_batch`) | `hasMore` and `onLoadMore` |
+| `m.typing` (receive / send) and presence | `typing` / `onTyping`, and `presence` |
+| `/preview_url` | `previews` |
+| `m.call.member` (MatrixRTC) | `callActive` and `onCallPress` |
+| `/join`, `/leave`, `/createRoom`, `/publicRooms`, `/search` | `onInviteResponse`, `onLeaveChannel`, `onAddChannel`, `onBrowseChannelsPress`, and `onSearchPress` |
+
+Account settings (devices, keys and backups, passwords, third-party IDs, push rules) and member management (kick, ban, invite) belong in your app's own screens, such as the ones `onSettingsPress` and `onMembersPress` open.
 
 ### Chrome
 
@@ -125,22 +182,28 @@ Pass `onAddChannel` to show an Add channel button. It opens a dialog that asks f
 
 | Part | Renders | Purpose |
 | --- | --- | --- |
-| Sidebar | A [Navigation Sidebar](./navigation-sidebar.md) named "Channels" | The search box, the "Channels" group, and Add channel. |
+| Sidebar | A [Navigation Sidebar](./navigation-sidebar.md) named "Channels" | The search box, a group for each section (such as "Invites", "Channels", and "Direct messages"), Add channel, Browse channels, and New message. |
 | Search | A search [Form](./form.md) with a clearable [Input](./input.md) named "Search channels" | Filters the channels by name as the user types. |
-| Channel | A sidebar item with a `#` icon and an unread count | Opens the channel. The open channel has `aria-current="page"`. |
-| Header | A `<header>` with an `<h2>` channel name, the topic, and icon [Buttons](./button.md) | Names the open channel. On small screens it starts with a menu button that opens the sidebar. |
+| Channel | A sidebar item with a `#`, a lock, or the person's avatar, and an unread or mention count | Opens the channel. The open channel has `aria-current="page"`. |
+| Header | A `<header>` with an `<h2>` channel name, the topic, icon [Buttons](./button.md), and a [Context Menu](./context-menu.md) named "Channel options" | Names the open channel. On small screens it starts with a menu button that opens the sidebar. |
 | Messages | A [Chat](./chat.md) transcript on a `canvas` panel | The day labels and the message groups. It opens at the latest messages, and a short channel sits at the bottom. |
 | Message group | A [Prompt Message](./prompt-message.md) with an [Avatar](./avatar.md), the author's name, and a `<time>` | One author's consecutive messages. Attached files are [Attachments](./attachment.md) that open the file in a viewer and have a download button. |
+| Message actions | A `toolbar` named "Message actions" | Add reaction, Reply, Reply in thread, Edit, Pin, Report, and Delete, on hover or focus. |
+| Thread | An `<aside>` named "Thread" with its messages and a composer named "Reply in thread" | The thread's first message and its replies, beside the messages (over them on small screens). |
+| Invitation | Who sent it, with Join and Decline [Buttons](./button.md) | In place of an invited channel's messages. |
+| Confirmation | An [Alert Dialog](./alert-dialog.md) | Before a message is deleted or a channel left. |
 | Typing line | A live region with a spinner and, for example, "Sofia Alvarez is typing" | Says who is typing. Three or more people read "Several people are typing". |
 | Composer | A [Prompt Input](./prompt-input.md) named "Message #channel" with Attach file, Add emoji, and send buttons | Enter sends and Shift+Enter adds a line. Files can be attached, pasted, or dropped. Each channel keeps its own draft. |
-| Add channel dialog | A [Modal](./modal.md) with a required "Channel name" field | Names a new channel. |
+| Add channel dialog | A [Modal](./modal.md) with a required "Channel name" field, a "Topic" field, and a private [Switch](./switch.md) | Names a new channel. |
 
 ## Accessibility
 
-- The sidebar is a `nav` named "Channels". A channel with unread messages is named with its count, for example "launch-room, 4 unread".
+- The sidebar is a `nav` named "Channels". A channel with unread messages is named with its counts, for example "launch-room, 4 unread" or "Amelia Whitfield, online, 1 unread, 1 mention"; a muted one ends with "muted".
 - The transcript is a `log`, so screen readers announce new messages. The typing line is a polite live region.
 - The header's icon buttons, the composer's buttons, and each emoji have accessible names, such as "Pinned messages", "Members, 18", "Attach file", "Add emoji", and "Rocket".
 - After an emoji is picked, focus returns to the composer, after the emoji. The Add channel dialog focuses its field when it opens.
+- A message's actions show when focus moves into them, so keyboard users can Tab to them. Reply, Edit, and Reply in thread move focus to the composer they use, and Escape cancels a reply or an edit.
+- A reaction's button is named for who reacted ("Marcus Bell and You reacted with 👍") and has `aria-pressed` when the user did. Read receipts are an image named "Read by …", and the encryption mark is named "End-to-end encrypted".
 
 ## Examples
 
@@ -148,11 +211,15 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 
 | Stories | What they show |
 | --- | --- |
-| `Base` | Five channels, with two days of messages in `launch-room`. The play function sends a message with Enter, filters the channels, opens one (which clears its unread count), checks that a draft stays with its channel, adds a channel, and presses the members button. |
+| `Base` | Channels, direct conversations, and an invitation, with two days of messages in `launch-room`. The play function sends a message with Enter, filters the channels, opens one (which clears its unread count), checks that a draft stays with its channel, adds a channel, and presses the members button. |
+| `Messages` | The play function checks the "New" line, an event line, read receipts, and a link preview, joins and adds reactions, replies to a message, replies in a thread, and loads earlier messages. |
+| `MessageActions` | The play function edits the user's message (and cancels an edit with Escape), deletes it after the confirmation, and pins and reports another person's message. |
+| `Channels` | The play function checks the sections and counts, joins an invitation, mutes and leaves the channel from the header's menu, opens a read-only channel, and joins a call in a direct conversation. |
 | `Emoji` | The play function picks an emoji, checks that it is typed at the cursor, and keeps typing in the composer. |
 | `Empty` | No channels: the empty state and the Add channel button. |
 | `ChromeBackground` | The chrome over a [Topographic Background](./topographic-background.md). |
 | `ChromeColor` | The chrome in `sunken`. |
+| `ResizePanels` | The play function resizes the sidebar and the composer with the keyboard and by dragging. |
 
 ## Props
 
@@ -162,19 +229,34 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | --- | --- | --- | --- |
 | `channels` | `ChatClientChannel[]` | None | The channels. Setting it makes the list controlled. |
 | `defaultChannels` | `ChatClientChannel[]` | `[]` | The channels when uncontrolled. |
-| `onChannelsChange` | `(channels: ChatClientChannel[]) => void` | None | Called when a channel is added, or when opening one clears its unread count. |
+| `onChannelsChange` | `(channels: ChatClientChannel[]) => void` | None | Called when a channel is added, muted, joined, or left, or when opening one clears its counts. |
 | `channel` | `string` | None | The open channel's id. Setting it makes it controlled. |
 | `defaultChannel` | `string` | The first channel | The channel that is open at first when uncontrolled. |
 | `onChannelChange` | `(channel: string) => void` | None | Called with the id of the channel the user opens. |
 | `messages` | `ChatClientMessage[]` | None | Every channel's messages, oldest first. Setting it makes them controlled. |
 | `defaultMessages` | `ChatClientMessage[]` | `[]` | The messages when uncontrolled. |
-| `onMessagesChange` | `(messages: ChatClientMessage[]) => void` | None | Called with the messages after the user sends one. |
+| `onMessagesChange` | `(messages: ChatClientMessage[]) => void` | None | Called with the messages after the user sends, edits, deletes, pins, or reacts to one. |
 | `user` | `ChatClientAuthor` | `{ id: "me", name: "You" }` | The signed-in user, who sends the composer's messages. |
-| `onSend` | `(message: ChatClientMessage) => void \| Promise<void>` | None | Called with a message before it is added. A rejected promise keeps it in the composer. |
+| `onSend` | `(message: ChatClientMessage) => void \| Promise<void>` | None | Called with a message (with `replyTo` or `threadId`) before it is added. A rejected promise keeps it in the composer. |
+| `onReact` | `(message: ChatClientMessage, key: string) => void \| Promise<void>` | None | Called with an emoji the user reacts with, or takes back, before the message's `reactions` change. |
+| `onEdit` | `(message: ChatClientMessage, text: string) => void \| Promise<void>` | None | Shows Edit on the user's messages, and is called with the new text before the message changes. |
+| `onDelete` | `(message: ChatClientMessage) => void \| Promise<void>` | None | Shows Delete on the user's messages (anyone's for a `moderator`), and is called once the user confirms. |
+| `onPinChange` | `(message: ChatClientMessage, pinned: boolean) => void \| Promise<void>` | None | Shows Pin and Unpin on messages in channels where the user is a `moderator`. |
+| `onReport` | `(message: ChatClientMessage) => void` | None | Shows Report on other people's messages. |
+| `onLoadMore` | `(channel: ChatClientChannel) => void \| Promise<void>` | None | Called when the user asks for a `hasMore` channel's earlier messages. |
+| `onInviteResponse` | `(channel: ChatClientChannel, accepted: boolean) => void \| Promise<void>` | None | Shows Join and Decline for an invitation, and is called before it is joined or removed. |
+| `onTyping` | `(channel: ChatClientChannel, typing: boolean) => void` | None | Called as the user types, with whether the composer has text. |
 | `onAddChannel` | `(channel: ChatClientChannel) => void \| Promise<void>` | None | Shows the Add channel button, and is called with the new channel before it is added. |
+| `onBrowseChannelsPress` | `() => void` | None | Shows a Browse channels item in the sidebar. |
+| `onNewDirectMessagePress` | `() => void` | None | Shows a New message item under Direct messages. |
 | `typing` | `string[]` | `[]` | The names of the people typing in the open channel. |
+| `onCallPress` | `(channel: ChatClientChannel) => void` | None | Shows a call button in the header. |
+| `onSearchPress` | `(channel: ChatClientChannel) => void` | None | Shows a search button in the header. |
 | `onPinnedPress` | `(channel: ChatClientChannel) => void` | None | Shows a pinned messages button in the header. |
 | `onMembersPress` | `(channel: ChatClientChannel) => void` | None | Shows a members button in the header. |
+| `onMutedChange` | `(channel: ChatClientChannel, muted: boolean) => void \| Promise<void>` | None | Shows Mute and Unmute in the header's menu. |
+| `onSettingsPress` | `(channel: ChatClientChannel) => void` | None | Shows Settings in the header's menu. |
+| `onLeaveChannel` | `(channel: ChatClientChannel) => void \| Promise<void>` | None | Shows Leave in the header's menu, and is called once the user confirms. |
 | `locale` | `string` | The browser's | The locale for day labels and times. |
 | `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. |
 | `chromeBackground` | `ReactNode` | None | An element drawn behind the chrome, such as a `TopographicBackground`. |
@@ -184,10 +266,24 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | A unique id. |
-| `name` | `string` | Yes | The name, shown after a `#`. |
+| `name` | `string` | Yes | The name, shown after a `#` (or, when `direct`, the other person's name). |
 | `topic` | `string` | No | What the channel is for, under its name in the header. |
 | `unreadCount` | `number` | No | How many messages the user hasn't read. |
+| `mentionCount` | `number` | No | How many unread messages mention the user. Shown even when `muted`. |
 | `memberCount` | `number` | No | How many people are in the channel. |
+| `direct` | `boolean` | No | A direct conversation: listed under Direct messages, with the person's `avatar` and `presence`. |
+| `avatar` | `string` | No | The channel's (or the other person's) image. |
+| `presence` | `ChatClientPresence` | No | When `direct`, the other person's presence. |
+| `section` | `string` | No | The sidebar section, such as "Favorites". |
+| `private` | `boolean` | No | Only invited people can join: a lock instead of a `#`. |
+| `encrypted` | `boolean` | No | Shows a shield after the name in the header. |
+| `muted` | `boolean` | No | Dims the channel and hides its unread count. |
+| `invite` | `{ from?: ChatClientAuthor }` | No | An invitation the user hasn't answered. |
+| `hasMore` | `boolean` | No | Shows a Load earlier messages button. |
+| `lastReadId` | `string` | No | The last message the user read: a "New" line goes after it. |
+| `readOnly` | `ReactNode` | No | A note in place of the composer; `true` uses the default. |
+| `moderator` | `boolean` | No | The user can delete anyone's messages, and pin messages. |
+| `callActive` | `boolean` | No | A call is going on: the call button reads Join call. |
 
 ### ChatClientMessage
 
@@ -195,12 +291,23 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | A unique id. |
 | `channelId` | `string` | Yes | The channel it was sent in. |
-| `author` | `ChatClientAuthor` | Yes | Who sent it: `{ id, name, avatar? }`. Without `avatar`, the avatar shows the name's initials. |
+| `author` | `ChatClientAuthor` | Yes | Who sent it: `{ id, name, avatar?, presence? }`. Without `avatar`, the avatar shows the name's initials; `presence` (`online`, `unavailable`, or `offline`) adds a dot. |
 | `sentAt` | `Date \| string \| number` | Yes | When it was sent. |
 | `text` | `string` | Yes | The message. Line breaks are kept. |
 | `files` | `PromptInputFile[]` | No | Attached files, each `{ type: "file", mediaType, filename?, url }`. |
+| `kind` | `"text" \| "emote" \| "notice" \| "event"` | No | How it reads. Defaults to `text`. |
+| `content` | `ReactNode` | No | Shown instead of `text`. |
+| `replyTo` | `string` | No | The id of the message it replies to. |
+| `threadId` | `string` | No | The id of the message whose thread it is in. |
+| `editedAt` | `Date \| string \| number` | No | When it was last edited. |
+| `deleted` | `boolean` | No | It was deleted. |
+| `reactions` | `ChatClientReaction[]` | No | Each `{ key, authors }`: an emoji and who reacted with it. |
+| `readBy` | `ChatClientAuthor[]` | No | The people whose latest read message it is. |
+| `pinned` | `boolean` | No | It is pinned to the channel. |
+| `mentioned` | `boolean` | No | It mentions the user. |
+| `previews` | `ChatClientLinkPreview[]` | No | Each `{ url, title?, description?, image? }`: a card for a link. |
 
-`utils.ts` also exports `groupChatClientMessages`, `formatChatClientDay`, `formatChatClientTyping`, and `toChatClientChannelName`, the functions behind the day groups, the typing line, and channel names.
+`utils.ts` also exports `groupChatClientMessages`, `formatChatClientDay`, `formatChatClientTyping`, `formatChatClientNames`, `toggleChatClientReaction`, and `toChatClientChannelName`, the functions behind the day groups, the typing line, the reactions, and channel names.
 
 ## Related
 

@@ -778,9 +778,10 @@
       "name": "@cyclone-ui/chat-client",
       "type": "registry:component",
       "title": "@cyclone-ui/chat-client",
-      "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1. A sidebar lists the channels with a search box, unread counts and an Add channel button (a dialog that names the channel), beside the open channel's header (its name and topic, a pinned messages button and a members button with the member count), its messages and a composer. Messages are grouped under day labels (Today, Yesterday or the date), and consecutive messages from one author within five minutes share their name, avatar and time; attached files show as Attachment chips that open in a viewer, and a line under the messages says who is typing. The composer sends text and files (attached with a button, pasted or dropped) with Enter, has an emoji picker, and keeps a draft per channel. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar opens over the page from a menu button.",
+      "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (name, topic, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, open settings or leave. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user; its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.",
       "dependencies": [
         "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2",
         "@tamagui/use-controllable-state@3.3.2"
       ],
       "devDependencies": [
@@ -790,11 +791,13 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/alert-dialog",
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/chat",
+        "@cyclone-ui/context-menu",
         "@cyclone-ui/field",
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
@@ -803,7 +806,8 @@
         "@cyclone-ui/navigation-sidebar",
         "@cyclone-ui/popover",
         "@cyclone-ui/prompt-input",
-        "@cyclone-ui/prompt-message"
+        "@cyclone-ui/prompt-message",
+        "@cyclone-ui/switch"
       ],
       "files": [
         {

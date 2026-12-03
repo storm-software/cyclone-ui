@@ -822,7 +822,7 @@ Chat, the thread of a conversation with an agent. Chat.Content is the scrolling 
 
 ## @cyclone-ui/chat-client
 
-A ChatClient block, a team chat modeled on React Bits Pro's Chat 1. A sidebar lists the channels with a search box, unread counts and an Add channel button (a dialog that names the channel), beside the open channel's header (its name and topic, a pinned messages button and a members button with the member count), its messages and a composer. Messages are grouped under day labels (Today, Yesterday or the date), and consecutive messages from one author within five minutes share their name, avatar and time; attached files show as Attachment chips that open in a viewer, and a line under the messages says who is typing. The composer sends text and files (attached with a button, pasted or dropped) with Enter, has an emoji picker, and keeps a draft per channel. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar opens over the page from a menu button.
+A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (name, topic, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, open settings or leave. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user; its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.
 
 - **Name:** `@cyclone-ui/chat-client`
 - **Type:** `component`
@@ -830,11 +830,13 @@ A ChatClient block, a team chat modeled on React Bits Pro's Chat 1. A sidebar li
 
 ### Dependencies
 
+- `@cyclone-ui/alert-dialog`: `workspace:*`
 - `@cyclone-ui/attachment`: `workspace:*`
 - `@cyclone-ui/avatar`: `workspace:*`
 - `@cyclone-ui/body-text`: `workspace:*`
 - `@cyclone-ui/button`: `workspace:*`
 - `@cyclone-ui/chat`: `workspace:*`
+- `@cyclone-ui/context-menu`: `workspace:*`
 - `@cyclone-ui/field`: `workspace:*`
 - `@cyclone-ui/form`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
@@ -845,7 +847,9 @@ A ChatClient block, a team chat modeled on React Bits Pro's Chat 1. A sidebar li
 - `@cyclone-ui/prompt-input`: `workspace:*`
 - `@cyclone-ui/prompt-message`: `workspace:*`
 - `@cyclone-ui/state`: `workspace:*`
+- `@cyclone-ui/switch`: `workspace:*`
 - `@tamagui/core`: `catalog:`
+- `@tamagui/image`: `catalog:`
 - `@tamagui/use-controllable-state`: `catalog:`
 
 ### Development Dependencies

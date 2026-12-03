@@ -63,6 +63,15 @@
       "path": "../attachment"
     },
     {
+      "path": "../alert-dialog"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../switch"
+    },
+    {
       "path": "../topographic-background"
     }
   ],

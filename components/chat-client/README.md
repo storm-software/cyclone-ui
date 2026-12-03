@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Chat Client
 
-A `ChatClient` team chat block: a sidebar of channels with a search box, unread counts and an Add channel button, beside the open channel's header, its messages grouped by day and author, who is typing, and a composer that sends text, emoji and files.
+A `ChatClient` team chat block with what a Matrix client needs: a sidebar of channels and direct conversations, the open channel's header, its messages grouped by day and author (with reactions, replies, threads, edits and read receipts), who is typing, and a composer that sends text, emoji and files.
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -69,12 +69,14 @@ A `ChatClient` team chat block: a sidebar of channels with a search box, unread 
 
 ## Quick Features
 
-- Channels with a search box that filters as you type, unread counts that clear when a channel opens, and an Add channel dialog
-- Messages under `Today`, `Yesterday` or the date, with an author's consecutive messages (within five minutes) under one name and avatar
-- A typing line ("Sofia Alvarez is typing") and a transcript that opens at the latest messages
-- A composer that sends with Enter, attaches files (button, paste or drop), picks emoji and keeps a draft per channel
-- Controlled or uncontrolled channels, open channel and messages, with `onSend` for your server
-- `chromeColor` and `chromeBackground` around the messages, and an overlay sidebar on small screens
+- Channels and direct conversations in sections (Invites, Channels, Direct messages, or your own such as Favorites), with a search box, unread and mention counts, muted and private channels, and presence dots
+- Add channel (name, topic, private), Browse channels and New message buttons, and invitations with Join and Decline
+- A header with the topic, an encryption mark, call, search, pinned messages and members buttons, and a menu to mute, open settings or leave
+- Messages under `Today`, `Yesterday` or the date, grouped by author, with a "New" line after the last read message, event lines, notices and emotes
+- Reactions, quoted replies, threads beside the messages, edits, pins, deletes (after a confirmation), reports, link previews and read receipts
+- A composer that sends with Enter, replies to or edits a message, attaches files (button, paste or drop), picks emoji, reports typing and keeps a draft per channel and thread
+- Read-only channels, earlier messages on request, and controlled or uncontrolled channels, open channel and messages
+- `chromeColor` and `chromeBackground` around the messages, and an overlay sidebar and thread on small screens
 
 ## Installation
 
