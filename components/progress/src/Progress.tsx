@@ -115,7 +115,7 @@ const ProgressSegment = ({
   return (
     <View
       transition="150ms"
-      backgroundColor={filled ? color : "sunken"}
+      backgroundColor={filled ? color : "elevated-inactive"}
       scale={popping ? 1.3 : 1}
       {...props}
     />
@@ -186,7 +186,7 @@ export const Progress = createStyledHOC(
       <TamaguiProgress
         ref={forwardRef}
         size={size}
-        backgroundColor="sunken"
+        backgroundColor="elevated-inactive"
         {...props}
         value={value}
         max={max}>

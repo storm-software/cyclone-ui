@@ -125,6 +125,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Breadcrumb](./breadcrumb.md) | A breadcrumb trail of Breadcrumb.Item links followed by the current page name. |
 | [Pagination](./pagination.md) | A page navigation bar with previous and next buttons, first and last page buttons, and a sliding window of page numbers with ellipses. |
 | [Stepper](./stepper.md) | A multi-step wizard built on Tamagui Tabs with a vertical header list that marks completed and current steps with check icons, plus optional step numbers. |
+| [Schedule](./schedule.md) | A large week calendar with an hour rail, Day and Week views, a New button that opens the New appointment form in a modal, and a details drawer that edits or removes an event. |
 | [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
@@ -199,6 +200,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Tool](./tool.md) | A tool call: a line that reads Running, Ran, Failed or Denied, opening to the call's input and output. |
 | [Confirmation](./confirmation.md) | A request for the person to approve or deny a tool call, and the answer once they give it. |
 | [Terminal](./terminal.md) | A command an agent ran, with its streaming output, exit code, and copy and clear buttons. |
+| [Run Log](./run-log.md) | A run's status, elapsed time and Stop button, with tabs for its steps and a terminal-style log you can filter by level. |
 | [Subagent](./subagent.md) | A subagent an agent started, with its model, instructions, tool calls and output. |
 | [Sources](./sources.md) | A "Used N sources" line that opens into the links a reply drew on. |
 | [Inline Citation](./inline-citation.md) | A citation in the text of a reply that shows its sources in a card on hover, focus or press. |

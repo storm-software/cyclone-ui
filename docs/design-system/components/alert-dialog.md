@@ -94,7 +94,7 @@ import { AlertDialog } from "@cyclone-ui/alert-dialog";
 | --- | --- | --- |
 | `AlertDialog` | [Dialog](./dialog.md) | The root. It passes all its props to `Dialog`. |
 | `AlertDialog.Trigger` | `Dialog.Trigger` | The element that opens the dialog. Use `asChild` to render your own button. |
-| `AlertDialog.Container` | `Dialog.Portal` with `Dialog.Overlay` and `Dialog.Container` (`role="dialog"`) | The panel. It has no padding (`tight`) and a `maxHeight` of `85vh`. A `hairline` border layer sits over the content and under the icon band. It accepts the `Dialog.Container` props. |
+| `AlertDialog.Container` | `Dialog.Portal` with `Dialog.Overlay` and `Dialog.Container` (`role="dialog"`) | The panel. It has no padding (`tight`) and a `maxHeight` of `85vh`. Its default `maxWidth` is about 40% of a large screen (at least 420px), and the full width less 16px on each side of a small one; pass `maxWidth` to change it. A `hairline` border layer sits over the content and under the icon band. It accepts the `Dialog.Container` props. |
 | `AlertDialog.Container.Icon` | A `ThemeableIcon` at size `14xl` on a round `elevated` backing, over a `primary` band | The status icon. The band fills the top 55% and slides down over 400ms when the dialog opens. Pass children to use a custom icon. |
 | `AlertDialog.Container.Content` | A [ScrollView](./scroll-view.md) (size `lg`) around a centered `YStack` | Holds the text and actions. It scrolls when the content is taller than the panel. |
 | `AlertDialog.Container.Content.Heading` | `Dialog.Heading` (inside the Tamagui `DialogTitle`) | The heading. It names the dialog. |

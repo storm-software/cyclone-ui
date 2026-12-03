@@ -7783,6 +7783,39 @@
       ]
     },
     {
+      "name": "@cyclone-ui/run-log",
+      "type": "registry:component",
+      "title": "@cyclone-ui/run-log",
+      "description": "RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's title, status (running, done, failed or stopped), elapsed time and a Stop button, and Steps and Log tabs. Steps lists each step with a status icon (done, running, failed or pending) and its duration. Log is a terminal-style stream in the code font, with each line's time, level, source and message, that follows new lines while scrolled to the end; All, Error, Warn, Info and Debug filters narrow it by level, and error lines are highlighted.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/tabs",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/run-log/src/RunLog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/run-log/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/run-log/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/sankey-chart",
       "type": "registry:component",
       "title": "@cyclone-ui/sankey-chart",
@@ -7800,6 +7833,60 @@
         {
           "path": "components/sankey-chart/src/SankeyChart.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/schedule",
+      "type": "registry:component",
+      "title": "@cyclone-ui/schedule",
+      "description": "A large week calendar with an hour rail. Events are blocks sized to their times, side by side where they overlap, colored by an optional theme, and a line marks the current time. The header pages between weeks (or days), jumps to today, switches between Day and Week views, and a New button opens the New appointment form in a modal (name, attendees, date, start and end times with duration presets, attachments, meeting link and notes), which adds the event. Pressing an event opens its details in a drawer, where Edit opens the same form to change it and Remove takes it off after a confirmation. Events, date and view are each controlled or uncontrolled.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/date-picker",
+        "@cyclone-ui/drawer",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-picker",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/tag-picker",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/time-picker",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/schedule/src/Schedule.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/ScheduleEventDrawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/ScheduleEventModal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/schedule/src/utils.ts"
         }
       ]
     },

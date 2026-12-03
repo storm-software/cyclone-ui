@@ -18,25 +18,28 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../body-text"
+      "path": "../eyebrow-text"
     },
     {
-      "path": "../data-table"
-    },
-    {
-      "path": "../icons"
-    },
-    {
-      "path": "../progress"
-    },
-    {
-      "path": "../table"
+      "path": "../toggle-group"
     },
     {
       "path": "../toggle"
     },
     {
-      "path": "../toggle-group"
+      "path": "../table"
+    },
+    {
+      "path": "../progress"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../data-table"
+    },
+    {
+      "path": "../body-text"
     },
     {
       "path": "../button"

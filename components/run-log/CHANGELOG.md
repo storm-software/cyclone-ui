@@ -1,0 +1,19 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Run Log
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.2) (12/03/2026)
+
+### Features
+
+- **run-log:** Added the `RunLog` component package ([2511f0983](https://github.com/storm-software/cyclone-ui/commit/2511f0983))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **button** to **v0.6.116**
+- Updated **icons** to **v0.0.110**
+- Updated **scroll-view** to **v0.5.115**
+- Updated **tabs** to **v0.3.114**
+- Updated **toggle** to **v0.0.104**
+- Updated **toggle-group** to **v0.0.104**

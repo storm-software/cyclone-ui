@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Package Command Code Block
 
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.117) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.118**
+- Updated **icons** to **v0.0.110**
+
 ## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.116) (11/30/2026)
 
 ### Updated Dependencies

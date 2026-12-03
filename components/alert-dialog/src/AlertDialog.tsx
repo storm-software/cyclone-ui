@@ -87,13 +87,19 @@ const AlertDialogIcon = createStyledHOC(
 
 const AlertDialogContainer = createStyledHOC(
   Dialog.Container,
-  ({ children, ...props }, forwardedRef) => {
+  ({ children, maxWidth, ...props }, forwardedRef) => {
     return (
       <Dialog.Portal>
         <Dialog.Overlay key="overlay" />
         <Dialog.Container
           ref={forwardedRef}
           key="content"
+          // About 40% of a large screen (at least 420px), and the full width
+          // less a small gap on each side of a small one.
+          maxWidth={
+            maxWidth ??
+            "min(max(40vw, 420px), calc(100vw - 2 * var(--t-space-4xl)))"
+          }
           // Leaves room for the dialog's margin; `Content` scrolls past this.
           maxHeight="85vh"
           position="relative"

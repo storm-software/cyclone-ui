@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.97) (12/03/2026)
+
+### Features
+
+- **schedule:** Initial check-in of the Schedule component package ([414f7126e](https://github.com/storm-software/cyclone-ui/commit/414f7126e))
+- **run-log:** Added the `RunLog` component package ([2511f0983](https://github.com/storm-software/cyclone-ui/commit/2511f0983))
+
 ## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.96) (11/30/2026)
 
 ### Features
