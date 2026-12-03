@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.113) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.112**
+
 ## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.112) (12/03/2026)
 
 ### Updated Dependencies

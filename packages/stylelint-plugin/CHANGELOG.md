@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.100) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.98) (12/03/2026)
 
 ### Features

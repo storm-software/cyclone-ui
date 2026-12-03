@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Switch
 
+## [0.5.122](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.122) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.122**
+- Updated **form** to **v0.9.114**
+- Updated **helpers** to **v0.3.112**
+- Updated **icons** to **v0.0.113**
+
 ## [0.5.121](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.121) (12/03/2026)
 
 ### Updated Dependencies

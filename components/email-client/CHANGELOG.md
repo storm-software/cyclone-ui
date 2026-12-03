@@ -2,6 +2,42 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.10) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.120**
+- Updated **alert-dialog** to **v0.4.121**
+- Updated **avatar** to **v0.0.49**
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **bytes-text** to **v0.5.110**
+- Updated **chat** to **v0.0.13**
+- Updated **context-menu** to **v0.0.111**
+- Updated **copy-button** to **v0.0.31**
+- Updated **field** to **v0.5.122**
+- Updated **file-viewer-dialog** to **v0.0.13**
+- Updated **form** to **v0.9.114**
+- Updated **icons** to **v0.0.113**
+- Updated **input** to **v0.6.122**
+- Updated **modal** to **v0.0.86**
+- Updated **navigation-sidebar** to **v0.0.55**
+- Updated **pagination** to **v0.8.119**
+- Updated **prompt-input** to **v0.0.13**
+- Updated **prompt-message** to **v0.0.13**
+- Updated **scroll-view** to **v0.5.118**
+- Updated **select** to **v0.6.124**
+- Updated **skeleton** to **v0.0.94**
+- Updated **spinner** to **v0.5.110**
+- Updated **state** to **v0.0.114**
+- Updated **suggestion** to **v0.0.13**
+- Updated **text-area** to **v0.1.123**
+- Updated **toggle** to **v0.0.107**
+- Updated **toggle-group** to **v0.0.107**
+- Updated **tooltip** to **v0.5.118**
+- Updated **topographic-background** to **v0.0.41**
+- Updated **trace** to **v0.0.12**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.9) (12/03/2026)
 
 ### Updated Dependencies

@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/skeleton",
-  "version": "0.0.93",
+  "version": "0.0.94",
   "type": "module",
   "description": "A skeleton component for loading states.",
   "repository": {

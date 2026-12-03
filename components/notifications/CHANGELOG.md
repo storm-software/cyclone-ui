@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Notifications
 
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.7) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.119**
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **icons** to **v0.0.113**
+- Updated **popover** to **v0.5.121**
+- Updated **scroll-view** to **v0.5.118**
+- Updated **toggle** to **v0.0.107**
+- Updated **toggle-group** to **v0.0.107**
+
 ## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.6) (12/03/2026)
 
 ### Updated Dependencies

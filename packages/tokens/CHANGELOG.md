@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.99](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.99) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
 ## [0.3.95](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.95) (11/30/2026)
 
 ### Features
