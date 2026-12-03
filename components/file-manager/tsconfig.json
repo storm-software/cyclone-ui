@@ -1,0 +1,87 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/out-tsc/components/file-manager/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "lib": ["ESNext", "DOM"],
+    "ignoreDeprecations": "6.0",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "@nx/react/typings/cssmodule.d.ts",
+      "@nx/react/typings/image.d.ts"
+    ],
+    "outDir": "../../dist/out-tsc/components/file-manager"
+  },
+  "references": [
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../alert"
+    },
+    {
+      "path": "../alert-dialog"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../breadcrumb"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../data-table"
+    },
+    {
+      "path": "../field"
+    },
+    {
+      "path": "../file-picker"
+    },
+    {
+      "path": "../file-viewer-dialog"
+    },
+    {
+      "path": "../form"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../input"
+    },
+    {
+      "path": "../modal"
+    },
+    {
+      "path": "../navigation-sidebar"
+    },
+    {
+      "path": "../progress"
+    },
+    {
+      "path": "../scroll-view"
+    },
+    {
+      "path": "../spinner"
+    },
+    {
+      "path": "../../packages/state"
+    },
+    {
+      "path": "../table"
+    }
+  ],
+  "files": [],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": [
+    "vitest.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.spec.tsx",
+    "src/**/*.test.tsx"
+  ]
+}

@@ -4424,6 +4424,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/file-manager",
+      jsx: ["FileManager"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/file-picker",
       jsx: ["FilePicker"],
       roles: []

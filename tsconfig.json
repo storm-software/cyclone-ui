@@ -526,6 +526,9 @@
       "path": "./components/ai-usage-list"
     },
     {
+      "path": "./components/file-manager"
+    },
+    {
       "path": "./components/run-log"
     }
   ],

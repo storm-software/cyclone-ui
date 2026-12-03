@@ -1703,6 +1703,73 @@
       ]
     },
     {
+      "name": "@cyclone-ui/file-manager",
+      "type": "registry:component",
+      "title": "@cyclone-ui/file-manager",
+      "description": "A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sidebar shows the bucket's name, a folder tree that loads each folder's subfolders as it opens, and a storage meter. Beside it, a toolbar with a search box, New folder and Upload buttons sits over the open folder's path, its subfolders as cards, and a table of its files (type icon, name, type, size and last modified date) that sorts by column, selects rows to delete them together, and opens a menu to download or delete each one. Files drop onto the page to upload, after asking before replacing a file of the same name; a tray shows each upload's percentage and status, and pressing a file previews it. Long folders load more on demand. The bucket is reached through a small adapter whose list, put and delete methods match an R2 bucket binding's, so a Worker can forward each call to the binding. Without put or delete the bucket is read-only.",
+      "dependencies": [
+        "@stryke/string-format@^0.17.59",
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2",
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert",
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/breadcrumb",
+        "@cyclone-ui/button",
+        "@cyclone-ui/data-table",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-picker",
+        "@cyclone-ui/file-viewer-dialog",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/spinner",
+        "@cyclone-ui/table"
+      ],
+      "files": [
+        {
+          "path": "components/file-manager/src/FileManager.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerSidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerTable.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/types.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/types.ts"
+        },
+        {
+          "path": "components/file-manager/src/useBucketListings.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/useBucketListings.ts"
+        },
+        {
+          "path": "components/file-manager/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/file-picker",
       "type": "registry:component",
       "title": "@cyclone-ui/file-picker",
