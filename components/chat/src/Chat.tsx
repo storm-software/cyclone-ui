@@ -117,7 +117,9 @@ export type ChatContentProps = ViewProps;
  * `scrollAnchor`) scrolls up near the top, under a peek of the previous turn,
  * and its reply streams into the space below it. While the reader stays at
  * the end the view follows the reply; scrolling up leaves them where they
- * are until they scroll back down or press `Chat.ScrollButton`.
+ * are until they scroll back down or press `Chat.ScrollButton`. Without
+ * `scrollAnchor` rows it opens at the end, like a team chat; pass
+ * `flexGrow={1} justifyContent="flex-end"` to keep a short one at the bottom.
  */
 const ChatContent = forwardRef<TamaguiElement, ChatContentProps>(
   ({ children, ...props }, forwardedRef) => {
@@ -217,7 +219,10 @@ const ChatContent = forwardRef<TamaguiElement, ChatContentProps>(
         role="region"
         aria-label="Messages"
         tabIndex={0}
-        boxShadow="none focus-visible:ring-offset">
+        boxShadow="none focus-visible:ring-offset"
+        // At least the viewport's height, so a short transcript given
+        // `flexGrow={1} justifyContent="flex-end"` sits at the bottom.
+        contentContainerStyle={{ flexGrow: 1 }}>
         <View
           ref={node => {
             logRef.current = node as HTMLElement | null;

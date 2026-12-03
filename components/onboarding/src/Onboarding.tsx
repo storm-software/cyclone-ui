@@ -282,7 +282,7 @@ const OnboardingStepIndicator = forwardRef<
       flexDirection="row"
       alignItems="center"
       justifyContent="center"
-      gap="md"
+      gap="lg"
       {...props}>
       {Array.from({ length: totalSteps }, (_, i) => (
         <OnboardingStepDot

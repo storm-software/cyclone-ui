@@ -26,6 +26,7 @@
     "@tamagui/core": "catalog:"
   },
   "devDependencies": {
+    "@cyclone-ui/attachment": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
     "@cyclone-ui/prompt-message": "workspace:*",
     "@cyclone-ui/suggestion": "workspace:*",

@@ -1,0 +1,68 @@
+{
+  "name": "@cyclone-ui/chat-client",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1. A sidebar lists the channels with a search box, unread counts and an Add channel button (a dialog that names the channel), beside the open channel's header (its name and topic, a pinned messages button and a members button with the member count), its messages and a composer. Messages are grouped under day labels (Today, Yesterday or the date), and consecutive messages from one author within five minutes share their name, avatar and time; attached files show as Attachment chips that open in a viewer, and a line under the messages says who is typing. The composer sends text and files (attached with a button, pasted or dropped) with Enter, has an emoji picker, and keeps a draft per channel. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar opens over the page from a menu button.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/chat-client"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/attachment": "workspace:*",
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/chat": "workspace:*",
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/navigation-sidebar": "workspace:*",
+    "@cyclone-ui/popover": "workspace:*",
+    "@cyclone-ui/prompt-input": "workspace:*",
+    "@cyclone-ui/prompt-message": "workspace:*",
+    "@cyclone-ui/state": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/use-controllable-state": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/topographic-background": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./ChatClient": {
+      "import": "./dist/ChatClient.mjs",
+      "require": "./dist/ChatClient.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

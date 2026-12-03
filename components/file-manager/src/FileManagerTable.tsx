@@ -23,7 +23,7 @@ import { DataTable, DataTableHeader } from "@cyclone-ui/data-table";
 import type { FilePreviewKind } from "@cyclone-ui/file-viewer-dialog";
 import { getFilePreviewKind } from "@cyclone-ui/file-viewer-dialog";
 import type { IconComponent } from "@cyclone-ui/icons";
-import { Download, getFileExtensionIcon, Trash } from "@cyclone-ui/icons";
+import { Download, getFileIcon, Trash } from "@cyclone-ui/icons";
 import { TableCellText } from "@cyclone-ui/table";
 import { prettyBytes } from "@stryke/string-format/pretty-bytes";
 import type { ViewProps } from "@tamagui/core";
@@ -110,7 +110,7 @@ const FileName = ({
   const content = (
     <>
       <FileManagerIconTile
-        icon={getFileExtensionIcon(name)}
+        icon={getFileIcon(name)}
         theme={KIND_THEMES[kind]}
       />
       {compact ? (

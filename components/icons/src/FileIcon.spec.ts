@@ -1,0 +1,52 @@
+import { expect, it } from "vitest";
+import { getFileIcon } from "./FileIcon";
+import { Docker } from "./icons/Docker";
+import { Dotenv } from "./icons/Dotenv";
+import { Eslint } from "./icons/Eslint";
+import { File } from "./icons/File";
+import { Git } from "./icons/Git";
+import { Helm } from "./icons/Helm";
+import { Json } from "./icons/Json";
+import { LanguagePython } from "./icons/LanguagePython";
+import { LanguageRust } from "./icons/LanguageRust";
+import { LanguageTypescript } from "./icons/LanguageTypescript";
+import { License } from "./icons/License";
+import { Npmjs } from "./icons/Npmjs";
+import { Opentofu } from "./icons/Opentofu";
+import { Pnpm } from "./icons/Pnpm";
+import { Storybook } from "./icons/Storybook";
+import { Terraform } from "./icons/Terraform";
+import { Vite } from "./icons/Vite";
+
+it("maps file names, then extensions, to icons", () => {
+  expect(getFileIcon("package.json")).toBe(Npmjs);
+  expect(getFileIcon("apps/web/Package.JSON")).toBe(Npmjs);
+  expect(getFileIcon("data.json")).toBe(Json);
+  expect(getFileIcon("vite.config.mts")).toBe(Vite);
+  expect(getFileIcon("tsconfig.base.json")).toBe(LanguageTypescript);
+  expect(getFileIcon(".eslintrc.json")).toBe(Eslint);
+  expect(getFileIcon(".env.local")).toBe(Dotenv);
+  expect(getFileIcon("C:\\repo\\Dockerfile.dev")).toBe(Docker);
+  expect(getFileIcon("pnpm-lock.yaml")).toBe(Pnpm);
+  expect(getFileIcon("Cargo.lock")).toBe(LanguageRust);
+  expect(getFileIcon("src/Button.stories.tsx")).toBe(Storybook);
+  expect(getFileIcon("main.tofu")).toBe(Opentofu);
+  expect(getFileIcon("vite.svg")).not.toBe(Vite);
+  expect(getFileIcon("unknown")).toBe(File);
+});
+
+it("matches `*` patterns against the whole file name", () => {
+  expect(getFileIcon("docker-compose.override.yml")).toBe(Docker);
+  expect(getFileIcon("compose.prod.yaml")).toBe(Docker);
+  expect(getFileIcon("tsconfig-base.json")).toBe(LanguageTypescript);
+  expect(getFileIcon("vite.lib.config.ts")).toBe(Vite);
+  expect(getFileIcon("requirements-dev.txt")).toBe(LanguagePython);
+  expect(getFileIcon("values-prod.yaml")).toBe(Helm);
+  expect(getFileIcon("terraform.tfstate.backup")).toBe(Terraform);
+  expect(getFileIcon("LICENSE-MIT")).toBe(License);
+  expect(getFileIcon(".gitlab-ci.yml")).toBe(Git);
+  expect(getFileIcon(".envrc")).toBe(Dotenv);
+  expect(getFileIcon("stories.tsx")).not.toBe(Storybook);
+  expect(getFileIcon("Makefile.am")).not.toBe(File);
+  expect(getFileIcon("")).toBe(File);
+});

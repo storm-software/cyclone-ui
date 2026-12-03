@@ -116,6 +116,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Badge](./badge.md) | A Badge that wraps an element and pins a small count or dot to one of its corners. |
 | [Avatar](./avatar.md) | Shows a person's image at a fixed size, with an initials or icon fallback, an optional status dot, and an optional crop-and-upload flow. |
 | [File](./file.md) | A card for one file that shows its name, size, date, and type over a preview, with download and remove buttons and an upload status. |
+| [Attachment](./attachment.md) | A compact chip for a file, as in a chat composer or message: a thumbnail or file-type icon, the name, type and size, upload states, and download and remove buttons. Pressing it opens the file in a viewer. |
 | [Tag](./tag.md) | A compact label chip with Tag.Text and Tag.Icon subcomponents. |
 | [Timeline](./timeline.md) | A Timeline that renders a list of events joined by a line, vertically or horizontally. |
 | [Type Table](./type-table.md) | A documentation table that lists properties with their types. |
@@ -127,6 +128,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Stepper](./stepper.md) | A multi-step wizard built on Tamagui Tabs with a vertical header list that marks completed and current steps with check icons, plus optional step numbers. |
 | [Schedule](./schedule.md) | A large week calendar with an hour rail, Day and Week views, a New button that opens the New appointment form in a modal, and a details drawer that edits or removes an event. |
 | [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
+| [Chat Client](./chat-client.md) | A team chat block: channels with search and unread counts, messages grouped by day and author, who is typing, and a composer for text, emoji, and files. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
 | [Accordion](./accordion.md) | A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. |

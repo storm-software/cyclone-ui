@@ -114,7 +114,7 @@ export const manifest: DesignSystemManifest = {
       cssVar: "--storm-border-radius-container",
       type: "dimension",
       category: "radius",
-      value: "1rem",
+      value: "0.71875rem",
       alias: true
     },
     {
@@ -4199,6 +4199,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/attachment",
+      jsx: ["Attachment"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/avatar",
       jsx: ["Avatar"],
       roles: []
@@ -4266,6 +4271,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/chat",
       jsx: ["Chat"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/chat-client",
+      jsx: ["ChatClient"],
       roles: []
     },
     {

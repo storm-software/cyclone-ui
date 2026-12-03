@@ -76,7 +76,7 @@ export const Plus = createIcon("Plus", {
         stroke: "currentColor",
         strokeLinecap: "round",
         strokeLinejoin: "round",
-        strokeWidth: 2,
+        strokeWidth: 4,
         strokeDasharray: 16
       },
       children: [

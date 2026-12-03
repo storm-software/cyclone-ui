@@ -18,19 +18,12 @@
 
 "use client";
 
+import type { AttachmentProps } from "@cyclone-ui/attachment";
+import { Attachment } from "@cyclone-ui/attachment";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import {
-  ArrowUp,
-  Document,
-  Image,
-  Loading,
-  Plus,
-  Square
-} from "@cyclone-ui/icons";
+import { ArrowUp, Loading, Plus, Square } from "@cyclone-ui/icons";
 import { InputValue } from "@cyclone-ui/input/InputValue";
-import type { TagProps } from "@cyclone-ui/tag";
-import { Tag } from "@cyclone-ui/tag";
 import type { GetProps, TamaguiElement, ViewProps } from "@tamagui/core";
 import {
   isWeb,
@@ -267,7 +260,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
     const submit = async (event?: FormEvent<HTMLFormElement>) => {
       event?.preventDefault();
       // Only the submit button and Enter send: a `<button>` without a `type`
-      // (such as a `Tag`'s remove button) submits its form too.
+      // (such as one in a custom header) submits its form too.
       const submitter = (event?.nativeEvent as SubmitEvent | undefined)
         ?.submitter;
       if (!canSend || (submitter && submitter.getAttribute("type") !== "submit")) {
@@ -410,40 +403,34 @@ const PromptInputHeader = forwardRef<TamaguiElement, PromptInputHeaderProps>(
 
 PromptInputHeader.displayName = "PromptInput.Header";
 
-export type PromptInputAttachmentProps = Omit<TagProps, "children"> & {
+export type PromptInputAttachmentProps = Omit<
+  AttachmentProps,
+  "file" | "onRemove"
+> & {
   /** The attached file. */
   data: PromptInputAttachedFile;
 };
 
-/** A chip for an attached file: an icon, its name and a remove button. */
+/**
+ * An `Attachment` for an attached file: a thumbnail or the icon for its type,
+ * its name, type and size, and a remove button.
+ */
 const PromptInputAttachment = ({
   data,
-  onAfterRemove,
   ...props
 }: PromptInputAttachmentProps): JSX.Element => {
   const { remove, textareaRef } = usePromptInput();
-  const name = data.file.name;
 
   return (
-    <Tag
-      variant="sunken"
-      removable={true}
-      removeButtonLabel={`Remove ${name}`}
-      maxWidth="100%"
+    <Attachment
+      file={data.file}
       {...props}
-      onAfterRemove={() => {
+      onRemove={() => {
         remove(data.id);
         // The remove button is gone; keep focus in the input.
         textareaRef.current?.focus();
-        onAfterRemove?.();
-      }}>
-      <Tag.Icon>
-        {data.file.type.startsWith("image/") ? <Image /> : <Document />}
-      </Tag.Icon>
-      <Tag.Text numberOfLines={1} flexShrink={1} minWidth={0}>
-        {name}
-      </Tag.Text>
-    </Tag>
+      }}
+    />
   );
 };
 

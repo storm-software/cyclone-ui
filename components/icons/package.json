@@ -67,6 +67,10 @@
       "import": "./dist/FileExtensionIcon.mjs",
       "require": "./dist/FileExtensionIcon.cjs"
     },
+    "./FileIcon": {
+      "import": "./dist/FileIcon.mjs",
+      "require": "./dist/FileIcon.cjs"
+    },
     "./icons/Account": {
       "import": "./dist/icons/Account.mjs",
       "require": "./dist/icons/Account.cjs"

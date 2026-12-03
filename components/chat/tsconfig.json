@@ -36,6 +36,9 @@
       "path": "../prompt-input"
     },
     {
+      "path": "../attachment"
+    },
+    {
       "path": "../prompt-message"
     },
     {
