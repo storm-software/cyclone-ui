@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Story
 
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.22) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **button** to **v0.6.117**
+- Updated **field** to **v0.5.120**
+- Updated **form** to **v0.9.112**
+- Updated **heading-text** to **v0.5.109**
+- Updated **icons** to **v0.0.111**
+- Updated **input** to **v0.6.120**
+- Updated **kbd** to **v0.0.64**
+- Updated **number-input** to **v0.0.121**
+- Updated **select** to **v0.6.122**
+- Updated **skeleton** to **v0.0.92**
+- Updated **switch** to **v0.5.120**
+- Updated **theme-select** to **v0.0.23**
+
 ## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.21) (12/03/2026)
 
 ### Updated Dependencies

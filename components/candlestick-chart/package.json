@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/candlestick-chart",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "type": "module",
   "description": "A candlestick chart for open, high, low and close (OHLC) price data, built on Recharts and the shared Cyclone chart parts. Hovering a candle shows a crosshair with price and date badges on the axes and a tooltip with its open, high, low and close values. It also supports volume bars, overlay lines such as moving averages, a glow effect, a zoom brush and a loading state. Use it to show how a price moved over time, such as a stock or exchange rate.",
   "repository": {

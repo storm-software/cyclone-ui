@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.114) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **collapsible** to **v0.3.112**
+- Updated **container** to **v0.6.115**
+- Updated **inline-code-text** to **v0.5.107**
+- Updated **link** to **v0.5.117**
+- Updated **tokens** to **v0.3.97**
+
 ## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.113) (12/03/2026)
 
 ### Updated Dependencies

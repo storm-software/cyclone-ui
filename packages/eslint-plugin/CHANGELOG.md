@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.98) (12/03/2026)
+
+### Features
+
+- **file-manager:** Initial check-in of the file manager component package ([e8cdc296d](https://github.com/storm-software/cyclone-ui/commit/e8cdc296d))
+
 ## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.97) (12/03/2026)
 
 ### Features
