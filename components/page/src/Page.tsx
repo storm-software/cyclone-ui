@@ -58,7 +58,7 @@ const PageFrame = styled(View, {
   minWidth: 0,
   boxSizing: "border-box",
   paddingHorizontal: "8xl max-md:4xl",
-  paddingVertical: "8xl max-md:7xl"
+  paddingVertical: "9xl max-md:8xl"
 });
 
 export type PageProps = GetProps<typeof PageFrame>;

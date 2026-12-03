@@ -1,0 +1,550 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
+import { ChevronLeft, ChevronRight, Plus } from "@cyclone-ui/icons";
+import { ScrollView } from "@cyclone-ui/scroll-view";
+import type { ClientFileResult } from "@cyclone-ui/state";
+import { ToggleText } from "@cyclone-ui/toggle";
+import { ToggleGroup } from "@cyclone-ui/toggle-group";
+import type { ViewProps } from "@tamagui/core";
+import { View } from "@tamagui/core";
+import { useControllableState } from "@tamagui/use-controllable-state";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
+import { ScheduleEventDrawer } from "./ScheduleEventDrawer";
+import { ScheduleEventModal } from "./ScheduleEventModal";
+import type {
+  ScheduleDateInput,
+  ScheduleEventLayout,
+  ScheduleView
+} from "./utils";
+import {
+  formatScheduleRange,
+  getScheduleDays,
+  isSameDay,
+  layoutScheduleDay,
+  stepScheduleDate
+} from "./utils";
+
+export interface ScheduleEvent {
+  id: string;
+  title: string;
+  start: ScheduleDateInput;
+  end: ScheduleDateInput;
+  /**
+   * The theme of the event's block, such as `danger` or `discovery`.
+   *
+   * @defaultValue "brand"
+   */
+  theme?: string;
+  /** Who is invited. */
+  attendees?: string[];
+  /** Where to meet, such as a video call link. */
+  link?: string;
+  /** What to read before joining. */
+  notes?: string;
+  /** The agenda or brief. */
+  attachments?: ClientFileResult[];
+}
+
+export interface ScheduleProps extends Omit<ViewProps, "children"> {
+  /** The events. Makes the schedule controlled. */
+  events?: ScheduleEvent[];
+  /** The initial events when uncontrolled. */
+  defaultEvents?: ScheduleEvent[];
+  /** Called with the new list when an event is added, edited or removed. */
+  onEventsChange?: (events: ScheduleEvent[]) => void;
+  /** The day shown, or a day in the week shown. Makes the date controlled. */
+  date?: ScheduleDateInput;
+  /**
+   * The initial date when uncontrolled.
+   *
+   * @defaultValue Today
+   */
+  defaultDate?: ScheduleDateInput;
+  onDateChange?: (date: Date) => void;
+  /** Shows one day or its week. Makes the view controlled. */
+  view?: ScheduleView;
+  /** @defaultValue "week" */
+  defaultView?: ScheduleView;
+  onViewChange?: (view: ScheduleView) => void;
+  /**
+   * The first hour on the rail.
+   *
+   * @defaultValue 8
+   */
+  startHour?: number;
+  /**
+   * The hour the day ends, after the last one on the rail.
+   *
+   * @defaultValue 18
+   */
+  endHour?: number;
+  /**
+   * Shows Saturday and Sunday.
+   *
+   * @defaultValue false
+   */
+  weekends?: boolean;
+  /** Called when an event is pressed, as its details drawer opens. */
+  onEventPress?: (event: ScheduleEvent) => void;
+  /** The locale for dates and times. Defaults to the browser's. */
+  locale?: string;
+  /**
+   * The color of the chrome: the header around the grid. A color token or a
+   * CSS color.
+   *
+   * @defaultValue "elevated"
+   */
+  chromeColor?: string;
+  /**
+   * Drawn behind the chrome, over `chromeColor`, such as a
+   * `<TopographicBackground />` or an SVG. It fills the schedule; the grid
+   * covers the rest.
+   */
+  chromeBackground?: ReactNode;
+}
+
+const NO_EVENTS: ScheduleEvent[] = [];
+
+const HOUR_HEIGHT = 56;
+const RAIL_WIDTH = 56;
+// Room above the first hour for its label.
+const GRID_INSET = 12;
+
+const VIEWS: { value: ScheduleView; label: string }[] = [
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" }
+];
+
+// A native button that keeps the View's own styles.
+const pressable = (onPress: () => void, label?: string) => ({
+  render: "button" as const,
+  role: "button" as const,
+  type: "button",
+  "aria-label": label,
+  cursor: "pointer",
+  borderWidth: 0,
+  outlineStyle: "solid" as const,
+  outlineColor: "primary",
+  outlineOffset: -2,
+  outlineWidth: "0px focus-visible:2px",
+  onPress
+});
+
+const IconButton = ({
+  label,
+  onPress,
+  children
+}: {
+  label: string;
+  onPress: () => void;
+  children: ReactNode;
+}) => (
+  <Button
+    aria-label={label}
+    tooltip={label}
+    variant="ghost"
+    size="sm"
+    circular={true}
+    flexGrow={0}
+    onPress={onPress}>
+    <Button.Icon>{children}</Button.Icon>
+  </Button>
+);
+
+const EventBlock = ({
+  layout: { event, top, height, lane, lanes },
+  short,
+  time,
+  onPress
+}: {
+  layout: ScheduleEventLayout<ScheduleEvent>;
+  /** Too short for two lines, so the time follows the title. */
+  short: boolean;
+  time: Intl.DateTimeFormat;
+  onPress: (event: ScheduleEvent) => void;
+}) => (
+  <View
+    theme={event.theme ?? "base"}
+    position="absolute"
+    top={`calc(${top * 100}% + 1px)`}
+    height={`calc(${height * 100}% - 3px)`}
+    left={`calc(${(lane / lanes) * 100}% + 3px)`}
+    width={`calc(${100 / lanes}% - 6px)`}
+    flexDirection={short ? "row" : "column"}
+    alignItems="flex-start"
+    columnGap="md"
+    paddingVertical={4}
+    paddingHorizontal={8}
+    overflow="hidden"
+    borderRadius="xs"
+    backgroundColor="secondary hover:secondary-hovered"
+    {...pressable(
+      () => onPress(event),
+      `${event.title}, ${time.formatRange(new Date(event.start), new Date(event.end))}`
+    )}>
+    <BodyText
+      size="xs"
+      color="on-secondary"
+      fontWeight="medium"
+      numberOfLines={1}
+      flexShrink={0}
+      textAlign="left">
+      {event.title}
+    </BodyText>
+    <BodyText
+      size="xs"
+      color="on-secondary"
+      opacity={0.7}
+      numberOfLines={1}
+      flexShrink={0}
+      textAlign="left">
+      {time.format(new Date(event.start))}
+    </BodyText>
+  </View>
+);
+
+/**
+ * A large calendar of a week (or a day) with an hour rail, in the style of a
+ * timeline: events are blocks sized to their times, side by side where they
+ * overlap, and a line marks the current time. The header pages between weeks
+ * or days, switches the view, and opens the New appointment form, which adds
+ * an event. Pressing an event opens its details in a drawer, which
+ * edits or removes it.
+ */
+export const Schedule = ({
+  events: eventsProp,
+  defaultEvents = NO_EVENTS,
+  onEventsChange,
+  date: dateProp,
+  defaultDate,
+  onDateChange,
+  view: viewProp,
+  defaultView = "week",
+  onViewChange,
+  startHour = 8,
+  endHour = 18,
+  weekends = false,
+  onEventPress,
+  locale,
+  chromeColor = "elevated",
+  chromeBackground,
+  ...props
+}: ScheduleProps) => {
+  const [events, setEvents] = useControllableState({
+    prop: eventsProp,
+    defaultProp: defaultEvents,
+    onChange: onEventsChange
+  });
+  const [date, setDate] = useControllableState<Date>({
+    prop: dateProp === undefined ? undefined : new Date(dateProp),
+    defaultProp: defaultDate === undefined ? undefined! : new Date(defaultDate),
+    onChange: onDateChange
+  });
+  const [view, setView] = useControllableState({
+    prop: viewProp,
+    defaultProp: defaultView,
+    onChange: onViewChange
+  });
+  const [details, setDetails] = useState<ScheduleEvent>();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const openDetails = (event: ScheduleEvent) => {
+    setDetails(event);
+    setDetailsOpen(true);
+  };
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60_000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const shown = date ?? now;
+  const days = getScheduleDays(shown, view, weekends);
+  const hours = Array.from(
+    { length: endHour - startHour },
+    (_, index) => startHour + index
+  );
+  const time = new Intl.DateTimeFormat(locale, {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+  const hour = new Intl.DateTimeFormat(locale, { hour: "numeric" });
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const fullDate = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
+  const unit = view === "week" ? "week" : "day";
+  const nowTop =
+    (now.getHours() + now.getMinutes() / 60 - startHour) /
+    (endHour - startHour);
+
+  return (
+    <View
+      position="relative"
+      // A stacking context, so the background paints under the content.
+      zIndex={0}
+      flexDirection="column"
+      minHeight={0}
+      overflow="hidden"
+      borderRadius="container"
+      borderWidth={1}
+      borderColor="hairline"
+      backgroundColor={chromeColor as never}
+      {...props}>
+      {chromeBackground ? (
+        <View
+          aria-hidden={true}
+          position="absolute"
+          inset={0}
+          zIndex={-1}
+          overflow="hidden"
+          pointerEvents="none">
+          {chromeBackground}
+        </View>
+      ) : null}
+      <View
+        render="header"
+        flexDirection="row"
+        flexWrap="wrap"
+        alignItems="center"
+        gap="3xl"
+        flexShrink={0}
+        paddingHorizontal="4xl"
+        paddingVertical="3xl"
+        borderBottomWidth={1}
+        borderBottomColor="hairline">
+        <View flexDirection="row" alignItems="center" gap="md">
+          <IconButton
+            label={`Previous ${unit}`}
+            onPress={() =>
+              setDate(stepScheduleDate(shown, view, -1, weekends))
+            }>
+            <ChevronLeft />
+          </IconButton>
+          <IconButton
+            label={`Next ${unit}`}
+            onPress={() => setDate(stepScheduleDate(shown, view, 1, weekends))}>
+            <ChevronRight />
+          </IconButton>
+          <Button
+            variant="outlined"
+            size="sm"
+            flexGrow={0}
+            marginLeft="md"
+            onPress={() => setDate(new Date())}>
+            <Button.Text>Today</Button.Text>
+          </Button>
+        </View>
+        <BodyText
+          render="h2"
+          size="md"
+          color="emphasis"
+          fontWeight="medium"
+          flex={1}
+          minWidth={160}
+          aria-live="polite">
+          {formatScheduleRange(days, locale)}
+        </BodyText>
+        <ToggleGroup
+          aria-label="View"
+          size="sm"
+          variant="surface"
+          borderless={true}
+          allowEmpty={false}
+          value={view}
+          onValueChange={value => setView(value as ScheduleView)}>
+          {VIEWS.map(item => (
+            <ToggleGroup.Item key={item.value} value={item.value}>
+              {(pressed: boolean) => (
+                <ToggleText textSize="sm" active={pressed}>
+                  {item.label}
+                </ToggleText>
+              )}
+            </ToggleGroup.Item>
+          ))}
+        </ToggleGroup>
+        <ScheduleEventModal
+          defaultDate={days.find(day => isSameDay(day, now)) ?? days[0]}
+          onSave={event => setEvents([...events, event])}>
+          <Button variant="primary" size="sm" flexGrow={0}>
+            <Button.Icon>
+              <Plus variant="bold" />
+            </Button.Icon>
+            <Button.Text>New</Button.Text>
+          </Button>
+        </ScheduleEventModal>
+      </View>
+      <ScrollView
+        size="lg"
+        flexShrink={1}
+        minHeight={0}
+        backgroundColor="surface">
+        <View
+          flexDirection="row"
+          position="sticky"
+          top={0}
+          zIndex={2}
+          paddingLeft={RAIL_WIDTH}
+          borderBottomWidth={1}
+          borderBottomColor="hairline"
+          backgroundColor="surface">
+          {days.map(day => {
+            const today = isSameDay(day, now);
+
+            return (
+              <View
+                key={day.toDateString()}
+                flex={1}
+                minWidth={0}
+                flexDirection="row"
+                alignItems="center"
+                justifyContent="center"
+                gap="md"
+                paddingVertical="lg"
+                backgroundColor="transparent"
+                {...(view === "week" &&
+                  pressable(() => {
+                    setDate(day);
+                    setView("day");
+                  }, fullDate.format(day)))}>
+                <BodyText size="xs" color="subtle">
+                  {weekday.format(day)}
+                </BodyText>
+                <View
+                  minWidth={22}
+                  alignItems="center"
+                  paddingHorizontal="sm"
+                  borderRadius="xs"
+                  backgroundColor={today ? "floating" : "transparent"}>
+                  <BodyText
+                    size="xs"
+                    color={today ? "emphasis" : "ink"}
+                    fontWeight="medium">
+                    {day.getDate()}
+                  </BodyText>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+        <View
+          flexDirection="row"
+          position="relative"
+          height={hours.length * HOUR_HEIGHT + GRID_INSET}
+          paddingTop={GRID_INSET}>
+          <View width={RAIL_WIDTH} flexShrink={0} position="relative">
+            {hours.map((value, index) => (
+              <BodyText
+                key={value}
+                aria-hidden={true}
+                position="absolute"
+                top={index * HOUR_HEIGHT - 8}
+                right={12}
+                size="xs"
+                color="subtle"
+                whiteSpace="nowrap">
+                {hour.format(new Date(2000, 0, 1, value))}
+              </BodyText>
+            ))}
+          </View>
+          {hours.slice(1).map((value, index) => (
+            <View
+              key={value}
+              position="absolute"
+              left={RAIL_WIDTH}
+              right={0}
+              top={GRID_INSET + (index + 1) * HOUR_HEIGHT}
+              borderTopWidth={1}
+              borderTopColor="hairline"
+              pointerEvents="none"
+            />
+          ))}
+          {days.map(day => (
+            <View
+              key={day.toDateString()}
+              role="group"
+              aria-label={fullDate.format(day)}
+              flex={1}
+              minWidth={0}
+              position="relative"
+              borderLeftWidth={1}
+              borderLeftColor="hairline">
+              {layoutScheduleDay(events, day, startHour, endHour).map(
+                layout => (
+                  <EventBlock
+                    key={layout.event.id}
+                    layout={layout}
+                    short={layout.height * hours.length * HOUR_HEIGHT < 40}
+                    time={time}
+                    onPress={event => {
+                      onEventPress?.(event);
+                      openDetails(event);
+                    }}
+                  />
+                )
+              )}
+              {isSameDay(day, now) && nowTop >= 0 && nowTop <= 1 ? (
+                <View
+                  aria-hidden={true}
+                  position="absolute"
+                  left={0}
+                  right={0}
+                  top={`${nowTop * 100}%`}
+                  height={2}
+                  marginTop={-1}
+                  zIndex={1}
+                  pointerEvents="none"
+                  backgroundColor="primary">
+                  <View
+                    position="absolute"
+                    left={-4}
+                    top={-3}
+                    width={8}
+                    height={8}
+                    borderRadius="full"
+                    backgroundColor="primary"
+                  />
+                </View>
+              ) : null}
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+      <ScheduleEventDrawer
+        event={details}
+        open={detailsOpen}
+        onOpenChange={setDetailsOpen}
+        onSave={edited => {
+          setEvents(
+            events.map(item => (item.id === edited.id ? edited : item))
+          );
+          setDetails(edited);
+        }}
+        onRemove={removed => {
+          setEvents(events.filter(item => item.id !== removed.id));
+          setDetailsOpen(false);
+        }}
+        locale={locale}
+      />
+    </View>
+  );
+};

@@ -124,6 +124,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Breadcrumb](./breadcrumb.md) | A breadcrumb trail of Breadcrumb.Item links followed by the current page name. |
 | [Pagination](./pagination.md) | A page navigation bar with previous and next buttons, first and last page buttons, and a sliding window of page numbers with ellipses. |
 | [Stepper](./stepper.md) | A multi-step wizard built on Tamagui Tabs with a vertical header list that marks completed and current steps with check icons, plus optional step numbers. |
+| [Schedule](./schedule.md) | A large week calendar with an hour rail, Day and Week views, a New button that opens the New appointment form in a modal, and a details drawer that edits or removes an event. |
 | [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |

@@ -4716,6 +4716,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/schedule",
+      jsx: ["Schedule"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/scramble-animation",
       jsx: ["ScrambleAnimation"],
       roles: []
