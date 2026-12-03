@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Admin Page
 
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/admin-page%400.0.8) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **button** to **v0.6.118**
+- Updated **heading-text** to **v0.5.110**
+- Updated **icons** to **v0.0.112**
+- Updated **scroll-view** to **v0.5.117**
+
 ## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/admin-page%400.0.7) (12/03/2026)
 
 ### Updated Dependencies
