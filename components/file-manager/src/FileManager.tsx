@@ -522,6 +522,19 @@ export interface FileManagerProps extends Omit<ViewProps, "children"> {
   onPrefixChange?: (prefix: string) => void;
   /** Shows how much storage is used, as a meter in the sidebar. */
   storage?: FileManagerStorage;
+  /**
+   * The color of the chrome: the sidebar and the header around the folder. A
+   * color token or a CSS color.
+   *
+   * @defaultValue "elevated"
+   */
+  chromeColor?: string;
+  /**
+   * Drawn behind the chrome, over `chromeColor`, such as a
+   * `<TopographicBackground />` or an SVG. It fills the file manager; the
+   * folder covers the rest.
+   */
+  chromeBackground?: ReactNode;
 }
 
 /**
@@ -543,6 +556,8 @@ export const FileManager = ({
   defaultPrefix = "",
   onPrefixChange,
   storage,
+  chromeColor = "elevated",
+  chromeBackground,
   ...props
 }: FileManagerProps) => {
   const [rawPrefix = "", setPrefix] = useControllableState<string>({
@@ -876,13 +891,27 @@ export const FileManager = ({
   return (
     <View
       position="relative"
+      // A stacking context, so the background paints under the content.
+      zIndex={0}
       flexDirection="row"
       minHeight={0}
       overflow="hidden"
-      backgroundColor="canvas"
+      backgroundColor={chromeColor as never}
       {...props}>
+      {chromeBackground ? (
+        <View
+          aria-hidden={true}
+          position="absolute"
+          inset={0}
+          zIndex={-1}
+          overflow="hidden"
+          pointerEvents="none">
+          {chromeBackground}
+        </View>
+      ) : null}
       <FileManagerSidebar
         display="flex max-md:none"
+        backgroundColor="transparent"
         name={name}
         folders={folders}
         ensure={ensure}
@@ -948,7 +977,7 @@ export const FileManager = ({
           <View
             flexDirection="row"
             alignItems="center"
-            gap="lg"
+            gap="2xl"
             marginLeft="auto"
             flexShrink={0}>
             {canUpload ? (
@@ -988,7 +1017,8 @@ export const FileManager = ({
           gap="2xl"
           flexShrink={0}
           paddingHorizontal="5xl max-md:3xl"
-          paddingTop="4xl">
+          paddingTop="4xl"
+          backgroundColor="canvas">
           <View flex={1} minWidth={0}>
             <Breadcrumb aria-label="Folder path" currentName={folderName}>
               {prefix ? (
@@ -1026,7 +1056,11 @@ export const FileManager = ({
             <Button.Text>Refresh</Button.Text>
           </Button>
         </View>
-        <ScrollView size="lg" flex={1} minHeight={0}>
+        <ScrollView
+          size="lg"
+          flex={1}
+          minHeight={0}
+          backgroundColor="canvas">
           <View
             gap="4xl"
             paddingHorizontal="5xl max-md:3xl"

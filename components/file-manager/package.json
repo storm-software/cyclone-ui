@@ -43,6 +43,7 @@
     "@tanstack/react-table": "^8.21.3"
   },
   "devDependencies": {
+    "@cyclone-ui/topographic-background": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

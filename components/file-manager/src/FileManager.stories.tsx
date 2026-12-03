@@ -18,6 +18,7 @@
 
 // cspell:ignore wordprocessingml spreadsheetml presentationml
 
+import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
@@ -635,5 +636,27 @@ export const LoadError: Story = {
     await expect(
       await root.findByRole("button", { name: "Open README.md" })
     ).toBeVisible();
+  }
+};
+
+// The sidebar and header over a topographic map, around the folder (its
+// path, Refresh and contents stay on the canvas).
+export const ChromeBackground: Story = {
+  args: {
+    chromeBackground: <TopographicBackground variant="dark" />
+  },
+  play: async ({ canvasElement }) => {
+    await findMain(canvasElement, "All files");
+
+    // The header is transparent over the file manager's background.
+    await expect(
+      getComputedStyle(canvasElement.querySelector("header")!).backgroundColor
+    ).toBe("rgba(0, 0, 0, 0)");
+  }
+};
+
+export const ChromeColor: Story = {
+  args: {
+    chromeColor: "sunken"
   }
 };
