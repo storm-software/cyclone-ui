@@ -7210,6 +7210,36 @@
       ]
     },
     {
+      "name": "@cyclone-ui/oauth-consent",
+      "type": "registry:component",
+      "title": "@cyclone-ui/oauth-consent",
+      "description": "An OAuth consent screen that asks the user to let an app access their account. It shows the app's and the provider's logos, a heading such as \"Northwind wants access to your Halcyon workspace\", a menu to pick the workspace to connect (each with its role and a detail such as the seat count), the permissions the app asks for, an optional reassurance note and where the user is sent next. Authorize shows a pending state while the onAuthorize promise runs, then a connected view, or Try again when it rejects; Cancel calls onCancel.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/submit-button"
+      ],
+      "files": [
+        {
+          "path": "components/oauth-consent/src/OAuthConsent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/onboarding",
       "type": "registry:component",
       "title": "@cyclone-ui/onboarding",

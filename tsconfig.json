@@ -526,6 +526,9 @@
       "path": "./components/notifications"
     },
     {
+      "path": "./components/oauth-consent"
+    },
+    {
       "path": "./components/ai-usage-list"
     },
     {

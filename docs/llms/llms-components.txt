@@ -3972,6 +3972,37 @@ A label-styled text component that renders its numeric children with NumberFlow,
 | --- | --- | --- |
 | `../../components/number-text/src/NumberText.tsx` | `component` |  |
 
+## @cyclone-ui/oauth-consent
+
+An OAuth consent screen that asks the user to let an app access their account. It shows the app's and the provider's logos, a heading such as "Northwind wants access to your Halcyon workspace", a menu to pick the workspace to connect (each with its role and a detail such as the seat count), the permissions the app asks for, an optional reassurance note and where the user is sent next. Authorize shows a pending state while the onAuthorize promise runs, then a connected view, or Try again when it rejects; Cancel calls onCancel.
+
+- **Name:** `@cyclone-ui/oauth-consent`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/avatar`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/submit-button`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/use-controllable-state`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/oauth-consent/src/OAuthConsent.tsx` | `component` |  |
+
 ## @cyclone-ui/onboarding
 
 An Onboarding block that walks new users through an application in a few steps. The root tracks the current step (controlled or uncontrolled), gates the Next button with canGoNext and calls onComplete on the last step; Onboarding.Step shows its content only on its step, Onboarding.StepIndicator draws dots or pills, Onboarding.Header shows a centered title and description, and Onboarding.Navigation renders Back and Next/Complete buttons. A step can have sub-steps that Next and Back page through first, such as the items of a FeatureCarousel, a keyboard-navigable list of features that binds to the onboarding's sub-step. TipsList shows numbered tips and useOnboarding reads the state. Use it for first-run setup, product tours and personalization screens.

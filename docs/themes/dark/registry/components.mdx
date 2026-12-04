@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark)."
 
 # Components
 
-160 `component` items in the component registry.
+161 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -5215,6 +5215,46 @@ A label-styled text component that renders its numeric children with NumberFlow,
 | Path                                        | Type        | Target |
 | ------------------------------------------- | ----------- | ------ |
 | `components/number-text/src/NumberText.tsx` | `component` | —      |
+
+## @cyclone-ui/oauth-consent
+
+An OAuth consent screen that asks the user to let an app access their account. It shows the app's and the provider's logos, a heading such as "Northwind wants access to your Halcyon workspace", a menu to pick the workspace to connect (each with its role and a detail such as the seat count), the permissions the app asks for, an optional reassurance note and where the user is sent next. Authorize shows a pending state while the onAuthorize promise runs, then a connected view, or Try again when it rejects; Cancel calls onCancel.
+
+- **Name:** `@cyclone-ui/oauth-consent`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/avatar@0.0.48`
+- `@cyclone-ui/body-text@0.5.109`
+- `@cyclone-ui/button@0.6.118`
+- `@cyclone-ui/context-menu@0.0.110`
+- `@cyclone-ui/icons@0.0.112`
+- `@cyclone-ui/submit-button@0.0.51`
+- `@tamagui/core@3.3.2`
+- `@tamagui/use-controllable-state@3.3.2`
+
+### Files
+
+| Path                                            | Type        | Target |
+| ----------------------------------------------- | ----------- | ------ |
+| `components/oauth-consent/src/OAuthConsent.tsx` | `component` | —      |
+
+### Props
+
+| Prop                | Type                                            | Default | Required | Description                                                                                                                                                                                       |
+| ------------------- | ----------------------------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app`               | `OAuthConsentParty`                             | —       | Yes      | The app asking for access.                                                                                                                                                                        |
+| `provider`          | `OAuthConsentParty`                             | —       | Yes      | The service whose account the app connects to.                                                                                                                                                    |
+| `scopes`            | `OAuthConsentScope[]`                           | —       | Yes      | The permissions the app asks for.                                                                                                                                                                 |
+| `workspaces`        | `OAuthConsentWorkspace[]`                       | —       | No       | The workspaces the user can connect. With any, a menu picks one and the heading names the workspace.                                                                                              |
+| `workspace`         | `string`                                        | —       | No       | The picked workspace's `id`. Makes the picker controlled.                                                                                                                                         |
+| `defaultWorkspace`  | `string`                                        | —       | No       | The first workspace picked when uncontrolled. Defaults to the first.                                                                                                                              |
+| `onWorkspaceChange` | `(id: string) => void`                          | —       | No       | Called with a workspace's `id` when it is picked.                                                                                                                                                 |
+| `note`              | `ReactNode`                                     | —       | No       | A line of reassurance by a shield, such as what the app can't do.                                                                                                                                 |
+| `redirectTo`        | `string`                                        | —       | No       | Where the user goes next, such as `northwind.dev`, under the buttons.                                                                                                                             |
+| `onAuthorize`       | `(workspace?: string) => void \| Promise<void>` | —       | No       | Called with the picked workspace's `id` on Authorize. While a returned promise is pending the button shows a spinner; once it resolves the connected view shows, and a rejection shows Try again. |
+| `onCancel`          | `() => void`                                    | —       | No       | Called on Cancel.                                                                                                                                                                                 |
 
 ## @cyclone-ui/onboarding
 

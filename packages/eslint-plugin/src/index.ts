@@ -4591,6 +4591,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/oauth-consent",
+      jsx: ["OAuthConsent"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/onboarding",
       jsx: ["Onboarding"],
       roles: []
