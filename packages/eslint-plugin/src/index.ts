@@ -4592,7 +4592,7 @@ export const manifest: DesignSystemManifest = {
     },
     {
       name: "@cyclone-ui/oauth-consent",
-      jsx: ["OAuthConsent"],
+      jsx: ["OauthConsent"],
       roles: []
     },
     {

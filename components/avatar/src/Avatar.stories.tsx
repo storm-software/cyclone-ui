@@ -16,11 +16,19 @@
 
  ------------------------------------------------------------------- */
 
+import { Button } from "@cyclone-ui/button";
+import {
+  Briefcase,
+  Clock,
+  MapMarker,
+  OrganizationChart
+} from "@cyclone-ui/icons";
+import { Link } from "@cyclone-ui/link";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { useState } from "react";
-import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import type { AvatarProps, AvatarSize } from "./Avatar";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
+import type { AvatarDetails, AvatarProps, AvatarSize } from "./Avatar";
 import { Avatar } from "./Avatar";
 
 const PHOTO = "https://i.pravatar.cc/300?img=47";
@@ -240,4 +248,114 @@ export const Editable: Story = {
 export const EditableRounded: Story = {
   args: { size: "2xl", circular: false, src: undefined },
   render: (args: AvatarProps) => <EditableAvatar {...args} />
+};
+
+const DETAILS: AvatarDetails = {
+  statusEmoji: "🧮",
+  statusMessage: "Annotating the Analytical Engine",
+  username: "ada",
+  description:
+    "Mathematician and writer. Published the first algorithm meant to be carried out by a machine.",
+  action: (
+    <Button variant="outlined" size="sm" flexGrow={0}>
+      <Button.Text>Follow</Button.Text>
+    </Button>
+  ),
+  items: [
+    { icon: MapMarker, label: "London, England" },
+    { icon: Clock, label: "9:41 AM local time" },
+    {
+      icon: OrganizationChart,
+      label: (
+        <>
+          Member of{" "}
+          <Link href="#engine" variant="subtle" size="sm">
+            analytical-engine/notes
+          </Link>
+        </>
+      )
+    },
+    {
+      icon: Briefcase,
+      label: (
+        <>
+          Member of{" "}
+          <Link href="#society" variant="subtle" size="sm">
+            Analytical Society
+          </Link>
+        </>
+      )
+    }
+  ]
+};
+
+/**
+ * Hover, focus or press the avatar to show a card of details about the
+ * person: a status message, the username and name, a bio, facts with icons
+ * and an action. With the keyboard, `Enter` moves into the card.
+ */
+export const Details: Story = {
+  args: { details: DETAILS, status: "success", statusLabel: "Online" },
+  render: (args: AvatarProps) => (
+    <View minHeight={420}>
+      <Avatar {...args} />
+    </View>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("button", {
+      name: "Ada Lovelace, Online"
+    });
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+    await step("Hover opens the card", async () => {
+      await userEvent.hover(trigger);
+      await waitFor(async () =>
+        expect(
+          screen.getByText("Annotating the Analytical Engine")
+        ).toBeVisible()
+      );
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+      await expect(screen.getByText("ada")).toBeVisible();
+      await expect(
+        screen.getByRole("link", { name: "Analytical Society" })
+      ).toBeVisible();
+      // Hovering doesn't move focus.
+      await expect(document.body).toHaveFocus();
+      await userEvent.unhover(trigger);
+      await waitFor(
+        async () =>
+          expect(
+            screen.queryByText("Annotating the Analytical Engine")
+          ).toBeNull(),
+        { timeout: 3000 }
+      );
+    });
+
+    await step(
+      "Keyboard focus opens it, Enter moves in, Escape returns",
+      async () => {
+        await userEvent.tab();
+        await expect(trigger).toHaveFocus();
+        await waitFor(async () =>
+          expect(screen.getByRole("button", { name: "Follow" })).toBeVisible()
+        );
+        await userEvent.keyboard("{Enter}");
+        await waitFor(async () =>
+          expect(screen.getByRole("button", { name: "Follow" })).toHaveFocus()
+        );
+        await userEvent.keyboard("{Escape}");
+        await waitFor(async () =>
+          expect(screen.queryByRole("button", { name: "Follow" })).toBeNull()
+        );
+        await expect(trigger).toHaveFocus();
+      }
+    );
+  }
+};
+
+/** A card with only a name and username, on an avatar with initials. */
+export const DetailsMinimal: Story = {
+  args: { src: undefined, size: "sm", details: { username: "ada" } },
+  render: Details.render
 };
