@@ -353,6 +353,33 @@ const TableBody = styled(YStack, {
   } as const
 });
 
+// The last row drops its bottom border: the table's container (or nothing)
+// closes it, so bordered wrappers don't get a doubled line. `!important` beats
+// Tamagui's repeated atomic classes.
+const TABLE_BODY_CLASS = "cyclone-table-body";
+const TABLE_BODY_STYLES = `.${TABLE_BODY_CLASS}:last-child > tr:last-child > td { border-bottom-width: 0 !important; }`;
+
+const TableBodyImpl = createStyledHOC(
+  TableBody,
+  ({ children, className, ...props }, forwardRef) => (
+    <TableBody
+      ref={forwardRef}
+      className={`${className ?? ""} ${TABLE_BODY_CLASS}`.trim()}
+      {...props}>
+      {/* Hoisted into <head> once by React. */}
+      {isWeb && (
+        <style href={TABLE_BODY_CLASS} precedence="cyclone-ui">
+          {TABLE_BODY_STYLES}
+        </style>
+      )}
+      {children}
+    </TableBody>
+  ),
+  {
+    displayName: TABLE_NAME
+  }
+);
+
 const TableHeader = styled(YStack, {
   displayName: TABLE_NAME,
   context: TableContext,
@@ -462,7 +489,7 @@ export type TableProps = GetProps<typeof TableFrame>;
 
 export const Table = withStaticProperties(TableFrame, {
   Header: TableHeaderImpl,
-  Body: TableBody,
+  Body: TableBodyImpl,
   Row: TableRowImpl,
   Cell: TableCell,
   HeaderCell: TableHeaderCellImpl,
@@ -475,7 +502,7 @@ export const Table = withStaticProperties(TableFrame, {
  * client module (`Table.Header` is undefined on the server).
  */
 export {
-  TableBody,
+  TableBodyImpl as TableBody,
   TableCell,
   TableFooterImpl as TableFooter,
   TableHeaderImpl as TableHeader,

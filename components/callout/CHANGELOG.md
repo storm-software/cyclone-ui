@@ -2,6 +2,50 @@
 
 # Changelog for Cyclone UI - Callout
 
+## [0.4.119](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.119) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **container** to **v0.6.117**
+- Updated **eyebrow-text** to **v0.5.110**
+- Updated **heading-text** to **v0.5.111**
+- Updated **icons** to **v0.0.113**
+- Updated **state** to **v0.0.114**
+
+## [0.4.118](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.118) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **container** to **v0.6.116**
+- Updated **eyebrow-text** to **v0.5.109**
+- Updated **heading-text** to **v0.5.110**
+- Updated **icons** to **v0.0.112**
+- Updated **state** to **v0.0.113**
+
+## [0.4.117](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.117) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **container** to **v0.6.115**
+- Updated **eyebrow-text** to **v0.5.108**
+- Updated **heading-text** to **v0.5.109**
+- Updated **icons** to **v0.0.111**
+- Updated **state** to **v0.0.112**
+
+## [0.4.116](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.116) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **container** to **v0.6.114**
+- Updated **eyebrow-text** to **v0.5.107**
+- Updated **heading-text** to **v0.5.108**
+- Updated **icons** to **v0.0.110**
+- Updated **state** to **v0.0.111**
+
 ## [0.4.115](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.115) (11/30/2026)
 
 ### Updated Dependencies

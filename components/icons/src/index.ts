@@ -24,6 +24,7 @@ import * as vectors from "./vectors";
 export * from "./all";
 export * from "./create-icon";
 export * from "./FileExtensionIcon";
+export * from "./FileIcon";
 export { Account } from "./icons/Account";
 export { AccountAdd } from "./icons/AccountAdd";
 export { AccountAlert } from "./icons/AccountAlert";

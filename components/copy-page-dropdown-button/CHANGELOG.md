@@ -2,6 +2,46 @@
 
 # Changelog for Cyclone UI - Copy Page Dropdown Button
 
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.61) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.119**
+- Updated **context-menu** to **v0.0.111**
+- Updated **copy-button** to **v0.0.31**
+- Updated **dropdown-button** to **v0.0.62**
+- Updated **icons** to **v0.0.113**
+
+## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.60) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.118**
+- Updated **context-menu** to **v0.0.110**
+- Updated **copy-button** to **v0.0.30**
+- Updated **dropdown-button** to **v0.0.61**
+- Updated **icons** to **v0.0.112**
+
+## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.59) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.117**
+- Updated **context-menu** to **v0.0.109**
+- Updated **copy-button** to **v0.0.29**
+- Updated **dropdown-button** to **v0.0.60**
+- Updated **icons** to **v0.0.111**
+
+## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.58) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.116**
+- Updated **context-menu** to **v0.0.108**
+- Updated **copy-button** to **v0.0.28**
+- Updated **dropdown-button** to **v0.0.59**
+- Updated **icons** to **v0.0.110**
+
 ## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.57) (11/30/2026)
 
 ### Updated Dependencies

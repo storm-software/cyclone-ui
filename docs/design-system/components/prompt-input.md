@@ -13,7 +13,7 @@ component:
 
 # Prompt Input
 
-`PromptInput` is the field a person types a message to an AI agent in. It is a form with chips for attached files, a text box that grows with its text, and a footer with tools and a submit button. Enter sends the message and Shift+Enter adds a line. The submit button follows the chat's status: it sends, shows a spinner while the request is on its way, and stops the reply while it streams.
+`PromptInput` is the field a person types a message to an AI agent in. It is a form with [Attachment](./attachment.md) chips for attached files, a text box that grows with its text, and a footer with tools and a submit button. Enter sends the message and Shift+Enter adds a line. The submit button follows the chat's status: it sends, shows a spinner while the request is on its way, and stops the reply while it streams.
 
 Put a [Model Selector](./model-selector.md) and a [Context](./context.md) meter in its footer to pick the model and show the context window's usage.
 
@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **File:** `PromptInput.tsx`. The CLI writes it to `<path>/prompt-input/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Icons](../icons/index.md), [Input](./input.md), [Ripple Animation](./ripple-animation.md), [Tag](./tag.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
+- **Also copies:** [Attachment](./attachment.md), [Button](./button.md), [Icons](../icons/index.md), and [Input](./input.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core` and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -117,7 +117,7 @@ To limit the files, set `accept`, `maxFiles`, and `maxFileSize`, and report the 
 | --- | --- | --- |
 | `PromptInput` | A `<form>` with a `surface` background, a `hairline` border and a focus ring while the text box has focus, and a hidden file input | Holds the text, the files and the status. Files dropped anywhere on it are attached. |
 | `PromptInput.Header` | A wrapping row of `PromptInput.Attachment` chips. Renders nothing while there are no files | The attached files. |
-| `PromptInput.Attachment` | A `sunken`, removable [`Tag`](./tag.md) with an image or document icon and the file name | One attached file. |
+| `PromptInput.Attachment` | An [`Attachment`](./attachment.md) with a thumbnail or the icon for the file's extension, the name, type and size, and a remove button | One attached file. Pressing it opens the file in a viewer. |
 | `PromptInput.Textarea` | A borderless `<textarea>` ([`Input`](./input.md)'s `InputValue`) from 62 to 192 px tall | The message. Enter sends it, and pasted files are attached. |
 | `PromptInput.Footer` | A row with the content at both ends | The tools and the submit button. |
 | `PromptInput.Tools` | A wrapping row of buttons and menus | Groups tools, such as the attach button and the menus. |
@@ -165,7 +165,7 @@ The examples are the stories in [`PromptInput.stories.tsx`](../../../components/
 
 ### PromptInput.Attachment
 
-`PromptInput.Attachment` accepts the [`Tag`](./tag.md) props, such as `variant`.
+`PromptInput.Attachment` accepts the [`Attachment`](./attachment.md) props, such as `controlSize`, except `file` and `onRemove`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ The exported types are `PromptInputProps`, `PromptInputMessage`, `PromptInputFil
 - After sending, the text and the files clear, and focus returns to the text box, so the next message can be typed at once.
 - The text box grows with its text from 62 to 192 px (in browsers that support `field-sizing`), then scrolls.
 - Files are attached with the plus button, pasted into the text box, or dropped anywhere on the input, which highlights while files are dragged over it. Files that don't match `accept`, are larger than `maxFileSize`, or are past `maxFiles` are turned away, and `onError` is called once for each reason.
-- Removing a file animates its chip out, then moves focus to the text box.
+- Removing a file moves focus to the text box.
 - The submit button shows an arrow while `ready`, a spinner while `submitted`, a stop square while `streaming`, and an arrow in the `danger` theme after an `error`. While a reply is on its way and `onStop` is set, pressing it calls `onStop`.
 - Attaching files uses the browser's file input, clipboard and drag and drop, so it works on the web only.
 
@@ -238,7 +238,7 @@ The exported types are `PromptInputProps`, `PromptInputMessage`, `PromptInputFil
 - [Model Selector](./model-selector.md)
 - [Context](./context.md)
 - [Text Area](./text-area.md)
-- [Tag](./tag.md)
+- [Attachment](./attachment.md)
 - [File Picker](./file-picker.md)
 
 ## Source

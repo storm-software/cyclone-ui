@@ -2,6 +2,63 @@
 
 # Changelog for Cyclone UI - Chat
 
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.13) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.2**
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **icons** to **v0.0.113**
+- Updated **prompt-input** to **v0.0.13**
+- Updated **prompt-message** to **v0.0.13**
+- Updated **scroll-view** to **v0.5.118**
+- Updated **suggestion** to **v0.0.13**
+- Updated **trace** to **v0.0.12**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.12) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **button** to **v0.6.118**
+- Updated **icons** to **v0.0.112**
+- Updated **prompt-input** to **v0.0.12**
+- Updated **prompt-message** to **v0.0.12**
+- Updated **scroll-view** to **v0.5.117**
+- Updated **suggestion** to **v0.0.12**
+- Updated **trace** to **v0.0.11**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.11) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **button** to **v0.6.117**
+- Updated **icons** to **v0.0.111**
+- Updated **prompt-input** to **v0.0.11**
+- Updated **prompt-message** to **v0.0.11**
+- Updated **scroll-view** to **v0.5.116**
+- Updated **suggestion** to **v0.0.11**
+- Updated **trace** to **v0.0.10**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.10) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **button** to **v0.6.116**
+- Updated **icons** to **v0.0.110**
+- Updated **prompt-input** to **v0.0.10**
+- Updated **prompt-message** to **v0.0.10**
+- Updated **scroll-view** to **v0.5.115**
+- Updated **suggestion** to **v0.0.10**
+- Updated **trace** to **v0.0.9**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.9) (11/30/2026)
 
 ### Updated Dependencies

@@ -294,6 +294,7 @@ const Row = ({
           opacity={"0 group-hover/row:1 group-focus-within/row:1" as never}>
           <Button
             variant="ghost"
+            ghostOpacity={0.9}
             size="sm"
             circular={true}
             flexGrow={0}
@@ -304,6 +305,7 @@ const Row = ({
           </Button>
           <Button
             variant="ghost"
+            ghostOpacity={0.9}
             size="sm"
             circular={true}
             flexGrow={0}
@@ -425,6 +427,7 @@ export const Notifications = ({
         </View>
         <Button
           variant="ghost"
+          ghostOpacity={0.9}
           size="sm"
           flexGrow={0}
           disabled={unreadCount === 0}

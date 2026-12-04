@@ -116,15 +116,20 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Badge](./badge.md) | A Badge that wraps an element and pins a small count or dot to one of its corners. |
 | [Avatar](./avatar.md) | Shows a person's image at a fixed size, with an initials or icon fallback, an optional status dot, and an optional crop-and-upload flow. |
 | [File](./file.md) | A card for one file that shows its name, size, date, and type over a preview, with download and remove buttons and an upload status. |
+| [Attachment](./attachment.md) | A compact chip for a file, as in a chat composer or message: a thumbnail or file-type icon, the name, type and size, upload states, and download and remove buttons. Pressing it opens the file in a viewer. |
 | [Tag](./tag.md) | A compact label chip with Tag.Text and Tag.Icon subcomponents. |
 | [Timeline](./timeline.md) | A Timeline that renders a list of events joined by a line, vertically or horizontally. |
 | [Type Table](./type-table.md) | A documentation table that lists properties with their types. |
 | [Story](./story.md) | A documentation block that displays a component with a Props panel of controls that update it, plus variants, fixed props, and a title and description. |
 | [File Tree](./file-tree.md) | A FileTree component that renders a hierarchical file structure using File leaves and expandable Folder branches. |
+| [File Manager](./file-manager.md) | A drive explorer for a remote Cloudflare R2 bucket, with a folder tree, a storage meter, folder cards, a sortable file table, uploads by button or drag and drop, previews, downloads, and deletes. |
 | [Breadcrumb](./breadcrumb.md) | A breadcrumb trail of Breadcrumb.Item links followed by the current page name. |
 | [Pagination](./pagination.md) | A page navigation bar with previous and next buttons, first and last page buttons, and a sliding window of page numbers with ellipses. |
 | [Stepper](./stepper.md) | A multi-step wizard built on Tamagui Tabs with a vertical header list that marks completed and current steps with check icons, plus optional step numbers. |
+| [Schedule](./schedule.md) | A large week calendar with an hour rail, Day and Week views, a New button that opens the New appointment form in a modal, and a details drawer that edits or removes an event. |
 | [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
+| [Chat Client](./chat-client.md) | A team chat block for a Matrix-style server: channels, direct conversations, and invitations with search and unread counts; messages grouped by day and author with reactions, replies, threads, edits, and read receipts; and a composer for text, emoji, and files. |
+| [OAuth Consent](./oauth-consent.md) | An OAuth consent screen that asks the user to let an app access their account, with a workspace picker, the permissions asked for, and Cancel and Authorize buttons. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
 | [Accordion](./accordion.md) | A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. |
@@ -198,6 +203,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Tool](./tool.md) | A tool call: a line that reads Running, Ran, Failed or Denied, opening to the call's input and output. |
 | [Confirmation](./confirmation.md) | A request for the person to approve or deny a tool call, and the answer once they give it. |
 | [Terminal](./terminal.md) | A command an agent ran, with its streaming output, exit code, and copy and clear buttons. |
+| [Run Log](./run-log.md) | A run's status, elapsed time and Stop button, with tabs for its steps and a terminal-style log you can filter by level. |
 | [Subagent](./subagent.md) | A subagent an agent started, with its model, instructions, tool calls and output. |
 | [Sources](./sources.md) | A "Used N sources" line that opens into the links a reply drew on. |
 | [Inline Citation](./inline-citation.md) | A citation in the text of a reply that shows its sources in a card on hover, focus or press. |

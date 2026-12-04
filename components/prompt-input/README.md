@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Prompt Input
 
-A `PromptInput` for AI chats: the field a person types a message to an agent in. It is a form with chips for attached files, a text box that grows with its text, and a footer of tools (such as a [Model Selector](../model-selector/README.md) and a [Context](../context/README.md) meter) and a submit button that follows the chat's status.
+A `PromptInput` for AI chats: the field a person types a message to an agent in. It is a form with [Attachment](../attachment/README.md) chips for attached files, a text box that grows with its text, and a footer of tools (such as a [Model Selector](../model-selector/README.md) and a [Context](../context/README.md) meter) and a submit button that follows the chat's status.
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->

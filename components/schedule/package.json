@@ -1,0 +1,79 @@
+{
+  "name": "@cyclone-ui/schedule",
+  "version": "0.0.4",
+  "type": "module",
+  "description": "A large week calendar with an hour rail. Events are blocks sized to their times, side by side where they overlap, colored by an optional theme, and a line marks the current time. The header pages between weeks (or days), jumps to today, switches between Day and Week views, and a New button opens the New appointment form in a modal (name, attendees, date, start and end times with duration presets, attachments, meeting link and notes), which adds the event. Pressing an event opens its details in a drawer, where Edit opens the same form to change it and Remove takes it off after a confirmation. Events, date and view are each controlled or uncontrolled.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/schedule"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/alert-dialog": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/date-picker": "workspace:*",
+    "@cyclone-ui/drawer": "workspace:*",
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/file-picker": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/scroll-view": "workspace:*",
+    "@cyclone-ui/state": "workspace:*",
+    "@cyclone-ui/tag-picker": "workspace:*",
+    "@cyclone-ui/text-area": "workspace:*",
+    "@cyclone-ui/time-picker": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/use-controllable-state": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/topographic-background": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./Schedule": {
+      "import": "./dist/Schedule.mjs",
+      "require": "./dist/Schedule.cjs"
+    },
+    "./ScheduleEventDrawer": {
+      "import": "./dist/ScheduleEventDrawer.mjs",
+      "require": "./dist/ScheduleEventDrawer.cjs"
+    },
+    "./ScheduleEventModal": {
+      "import": "./dist/ScheduleEventModal.mjs",
+      "require": "./dist/ScheduleEventModal.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

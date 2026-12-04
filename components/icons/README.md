@@ -74,7 +74,7 @@ Animated [Tamagui](https://tamagui.dev) icon components (React Native and web) f
 - Draws itself in on mount and when the variant changes. `animated={false}`, or a reduced-motion preference, shows the final frame.
 - `size` takes pixels, a size token or a font size token. `color` takes a theme key, a color token or a CSS color. `mirrored` flips the icon for right-to-left layouts.
 - One import path per icon (`@cyclone-ui/icons/icons/<Name>`) keeps imports small.
-- Also exports `ThemeableIcon`, `ThemedIcon`, `FileExtensionIcon`, `createIcon`, `allIcons` and the custom `vectors`.
+- Also exports `ThemeableIcon`, `ThemedIcon`, `FileExtensionIcon`, `FileIcon`, `createIcon`, `allIcons` and the custom `vectors`.
 
 ## Installing
 

@@ -268,6 +268,9 @@
       "path": "./components/redacted-animation"
     },
     {
+      "path": "./components/schedule"
+    },
+    {
       "path": "./components/scramble-animation"
     },
     {
@@ -433,6 +436,9 @@
       "path": "./components/avatar"
     },
     {
+      "path": "./components/attachment"
+    },
+    {
       "path": "./components/theme-select"
     },
     {
@@ -520,7 +526,19 @@
       "path": "./components/notifications"
     },
     {
+      "path": "./components/oauth-consent"
+    },
+    {
       "path": "./components/ai-usage-list"
+    },
+    {
+      "path": "./components/file-manager"
+    },
+    {
+      "path": "./components/run-log"
+    },
+    {
+      "path": "./components/chat-client"
     }
   ],
   "files": []

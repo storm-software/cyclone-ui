@@ -2,6 +2,46 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.114](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.114) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **heading-text** to **v0.5.111**
+- Updated **icons** to **v0.0.113**
+- Updated **progress** to **v0.5.110**
+
+## [0.4.113](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.113) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **heading-text** to **v0.5.110**
+- Updated **icons** to **v0.0.112**
+- Updated **progress** to **v0.5.109**
+
+## [0.4.112](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.112) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **heading-text** to **v0.5.109**
+- Updated **icons** to **v0.0.111**
+- Updated **progress** to **v0.5.108**
+
+## [0.4.111](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.111) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **heading-text** to **v0.5.108**
+- Updated **icons** to **v0.0.110**
+- Updated **progress** to **v0.5.107**
+
 ## [0.4.110](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.110) (11/30/2026)
 
 ### Features

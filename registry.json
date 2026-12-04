@@ -314,6 +314,32 @@
       ]
     },
     {
+      "name": "@cyclone-ui/attachment",
+      "type": "registry:component",
+      "title": "@cyclone-ui/attachment",
+      "description": "A compact chip for a file attachment, as in a chat composer or message: an image thumbnail or the icon for the file's extension, its name, and its type and size, with download and remove buttons. Pressing it opens the file in a FileViewerDialog. It previews a uri or a just-picked File, shows the uploaded percentage while progress is below 100 (the remove button then cancels), and outlines a failed upload in the danger color with its message.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/image@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/bytes-text",
+        "@cyclone-ui/file-viewer-dialog",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/attachment/src/Attachment.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/avatar",
       "type": "registry:component",
       "title": "@cyclone-ui/avatar",
@@ -754,6 +780,53 @@
         {
           "path": "components/chat/src/Chat.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/chat-client",
+      "type": "registry:component",
+      "title": "@cyclone-ui/chat-client",
+      "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (name, topic, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, open settings or leave. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user; its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/attachment",
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/chat",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/field",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/popover",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/prompt-message",
+        "@cyclone-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/chat-client/src/ChatClient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/chat-client/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/chat-client/src/utils.ts"
         }
       ]
     },
@@ -1712,6 +1785,73 @@
       ]
     },
     {
+      "name": "@cyclone-ui/file-manager",
+      "type": "registry:component",
+      "title": "@cyclone-ui/file-manager",
+      "description": "A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sidebar shows the bucket's name, a folder tree that loads each folder's subfolders as it opens, and a storage meter. Beside it, a toolbar with a search box, New folder and Upload buttons sits over the open folder's path, its subfolders as cards, and a table of its files (type icon, name, type, size and last modified date) that sorts by column, selects rows to delete them together, and opens a menu to download or delete each one. Files drop onto the page to upload, after asking before replacing a file of the same name; a tray shows each upload's percentage and status, and pressing a file previews it. Long folders load more on demand. The bucket is reached through a small adapter whose list, put and delete methods match an R2 bucket binding's, so a Worker can forward each call to the binding. Without put or delete the bucket is read-only.",
+      "dependencies": [
+        "@stryke/string-format@^0.17.59",
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2",
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert",
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/breadcrumb",
+        "@cyclone-ui/button",
+        "@cyclone-ui/data-table",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-picker",
+        "@cyclone-ui/file-viewer-dialog",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/spinner",
+        "@cyclone-ui/table"
+      ],
+      "files": [
+        {
+          "path": "components/file-manager/src/FileManager.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerSidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerTable.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/types.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/types.ts"
+        },
+        {
+          "path": "components/file-manager/src/useBucketListings.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/useBucketListings.ts"
+        },
+        {
+          "path": "components/file-manager/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/file-picker",
       "type": "registry:component",
       "title": "@cyclone-ui/file-picker",
@@ -2044,6 +2184,10 @@
         },
         {
           "path": "components/icons/src/FileExtensionIcon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/FileIcon.tsx",
           "type": "registry:component"
         },
         {
@@ -7075,6 +7219,36 @@
       ]
     },
     {
+      "name": "@cyclone-ui/oauth-consent",
+      "type": "registry:component",
+      "title": "@cyclone-ui/oauth-consent",
+      "description": "An OAuth consent screen that asks the user to let an app access their account. It shows the app's and the provider's logos, a heading such as \"Northwind wants access to your Halcyon workspace\", a menu to pick the workspace to connect (each with its role and a detail such as the seat count), the permissions the app asks for, an optional reassurance note and where the user is sent next. Authorize shows a pending state while the onAuthorize promise runs, then a connected view, or Try again when it rejects; Cancel calls onCancel.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/submit-button"
+      ],
+      "files": [
+        {
+          "path": "components/oauth-consent/src/OAuthConsent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/onboarding",
       "type": "registry:component",
       "title": "@cyclone-ui/onboarding",
@@ -7491,7 +7665,7 @@
       "name": "@cyclone-ui/prompt-input",
       "type": "registry:component",
       "title": "@cyclone-ui/prompt-input",
-      "description": "PromptInput, the field a person types a message to an AI agent in: a form with chips for attached files, a text box that grows with its text, and a footer of tools (such as ModelSelector menus and a Context meter) and a submit button. Enter sends and Shift+Enter adds a line; files are attached with a plus button or, on the web, by pasting or dropping them, within accept, maxFiles and maxFileSize limits (onError reports the rest). onSubmit receives the text and the files as AI SDK FileUIPart-shaped data URLs, and the input clears once it resolves; the text can be controlled with value and onValueChange. The chat status (ready, submitted, streaming or error) turns the submit button into a spinner or a stop button that calls onStop, and blocks sending while a reply streams. usePromptInput reads the text, files and status.",
+      "description": "PromptInput, the field a person types a message to an AI agent in: a form with Attachment chips for attached files, a text box that grows with its text, and a footer of tools (such as ModelSelector menus and a Context meter) and a submit button. Enter sends and Shift+Enter adds a line; files are attached with a plus button or, on the web, by pasting or dropping them, within accept, maxFiles and maxFileSize limits (onError reports the rest). onSubmit receives the text and the files as AI SDK FileUIPart-shaped data URLs, and the input clears once it resolves; the text can be controlled with value and onValueChange. The chat status (ready, submitted, streaming or error) turns the submit button into a spinner or a stop button that calls onStop, and blocks sending while a reply streams. usePromptInput reads the text, files and status.",
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/use-controllable-state@3.3.2"
@@ -7503,10 +7677,10 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/attachment",
         "@cyclone-ui/button",
         "@cyclone-ui/icons",
-        "@cyclone-ui/input",
-        "@cyclone-ui/tag"
+        "@cyclone-ui/input"
       ],
       "files": [
         {
@@ -7725,6 +7899,39 @@
       ]
     },
     {
+      "name": "@cyclone-ui/run-log",
+      "type": "registry:component",
+      "title": "@cyclone-ui/run-log",
+      "description": "RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's title, status (running, done, failed or stopped), elapsed time and a Stop button, and Steps and Log tabs. Steps lists each step with a status icon (done, running, failed or pending) and its duration. Log is a terminal-style stream in the code font, with each line's time, level, source and message, that follows new lines while scrolled to the end; All, Error, Warn, Info and Debug filters narrow it by level, and error lines are highlighted.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/tabs",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/run-log/src/RunLog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/run-log/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/run-log/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/sankey-chart",
       "type": "registry:component",
       "title": "@cyclone-ui/sankey-chart",
@@ -7742,6 +7949,60 @@
         {
           "path": "components/sankey-chart/src/SankeyChart.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/schedule",
+      "type": "registry:component",
+      "title": "@cyclone-ui/schedule",
+      "description": "A large week calendar with an hour rail. Events are blocks sized to their times, side by side where they overlap, colored by an optional theme, and a line marks the current time. The header pages between weeks (or days), jumps to today, switches between Day and Week views, and a New button opens the New appointment form in a modal (name, attendees, date, start and end times with duration presets, attachments, meeting link and notes), which adds the event. Pressing an event opens its details in a drawer, where Edit opens the same form to change it and Remove takes it off after a confirmation. Events, date and view are each controlled or uncontrolled.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/date-picker",
+        "@cyclone-ui/drawer",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-picker",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/tag-picker",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/time-picker",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/schedule/src/Schedule.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/ScheduleEventDrawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/ScheduleEventModal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/schedule/src/utils.ts"
         }
       ]
     },

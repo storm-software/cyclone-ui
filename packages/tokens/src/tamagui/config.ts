@@ -253,7 +253,7 @@ const tokens = createTokens({
     button: 6,
     card: 11.5,
     checkbox: 4,
-    container: 16,
+    container: 11.5,
     control: 6,
     dialog: 9,
     drawer: 9,

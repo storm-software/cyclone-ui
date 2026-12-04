@@ -2,6 +2,50 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.116) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **collapsible** to **v0.3.114**
+- Updated **container** to **v0.6.117**
+- Updated **inline-code-text** to **v0.5.109**
+- Updated **link** to **v0.5.119**
+- Updated **tokens** to **v0.3.99**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.115) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **collapsible** to **v0.3.113**
+- Updated **container** to **v0.6.116**
+- Updated **inline-code-text** to **v0.5.108**
+- Updated **link** to **v0.5.118**
+- Updated **tokens** to **v0.3.98**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.114) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **collapsible** to **v0.3.112**
+- Updated **container** to **v0.6.115**
+- Updated **inline-code-text** to **v0.5.107**
+- Updated **link** to **v0.5.117**
+- Updated **tokens** to **v0.3.97**
+
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.113) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **collapsible** to **v0.3.111**
+- Updated **container** to **v0.6.114**
+- Updated **inline-code-text** to **v0.5.106**
+- Updated **link** to **v0.5.116**
+- Updated **tokens** to **v0.3.96**
+
 ## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.112) (11/30/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,34 @@
 
 # Changelog for Cyclone UI - Anchor
 
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.117) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.111**
+- Updated **icons** to **v0.0.113**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.116) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.110**
+- Updated **icons** to **v0.0.112**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.115) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.109**
+- Updated **icons** to **v0.0.111**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.114) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.108**
+- Updated **icons** to **v0.0.110**
+
 ## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.113) (11/30/2026)
 
 ### Updated Dependencies

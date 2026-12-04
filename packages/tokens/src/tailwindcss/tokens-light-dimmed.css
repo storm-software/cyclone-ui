@@ -930,7 +930,7 @@
   --radius-button: var(--radius-md);
   --radius-card: var(--radius-xl);
   --radius-checkbox: var(--radius-sm);
-  --radius-container: var(--radius-2xl);
+  --radius-container: var(--radius-xl);
   --radius-control: var(--radius-md);
   --radius-dialog: var(--radius-lg);
   --radius-drawer: var(--radius-lg);

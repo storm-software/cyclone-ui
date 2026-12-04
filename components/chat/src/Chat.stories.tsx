@@ -16,9 +16,13 @@
 
  ------------------------------------------------------------------- */
 
+import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
 import { AiGenerate2, ConfirmCircle, Console, Loading } from "@cyclone-ui/icons";
-import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
+import type {
+  PromptInputFile,
+  PromptInputMessage
+} from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 import { Suggestion, Suggestions } from "@cyclone-ui/suggestion";
@@ -33,7 +37,8 @@ import { Chat } from "./Chat";
 type Part =
   | { type: "text"; text: string }
   | { type: "reasoning"; text: string; streaming?: boolean }
-  | { type: "tool-runCommand"; command: string; output?: string };
+  | { type: "tool-runCommand"; command: string; output?: string }
+  | PromptInputFile;
 
 interface Message extends ChatMessage {
   id: string;
@@ -51,10 +56,14 @@ interface Script {
 const textOf = (message: Message) =>
   message.parts.map(part => (part.type === "text" ? part.text : "")).join("");
 
-const user = (id: string, text: string): Message => ({
+const user = (
+  id: string,
+  text: string,
+  files: PromptInputFile[] = []
+): Message => ({
   id,
   role: "user",
-  parts: [{ type: "text", text }]
+  parts: [...files, ...(text ? [{ type: "text" as const, text }] : [])]
 });
 
 const assistant = (id: string, script: Script): Message => ({
@@ -185,8 +194,8 @@ const useScriptedChat = (initial: Message[]) => {
       : messages,
     status: pending ? (current ? "streaming" : "submitted") : ("ready" as const),
     next,
-    send: (text: string) => {
-      setMessages(list => [...list, user(`u${list.length}`, text)]);
+    send: (text: string, files?: PromptInputFile[]) => {
+      setMessages(list => [...list, user(`u${list.length}`, text, files)]);
       setPending({ script: next, tick: -SUBMITTED_TICKS });
     }
   };
@@ -238,7 +247,21 @@ const Turn = memo(({ message, streaming }: { message: Message; streaming: boolea
     return (
       <Chat.Item scrollAnchor={true}>
         <PromptMessage from="user">
-          <PromptMessage.Content>{text}</PromptMessage.Content>
+          {message.parts.some(part => part.type === "file") ? (
+            <View flexDirection="row" flexWrap="wrap" justifyContent="flex-end" gap="lg">
+              {message.parts.map(part =>
+                part.type === "file" ? (
+                  <Attachment
+                    key={part.url}
+                    uri={part.url}
+                    name={part.filename}
+                    mimeType={part.mediaType}
+                  />
+                ) : null
+              )}
+            </View>
+          ) : null}
+          {text ? <PromptMessage.Content>{text}</PromptMessage.Content> : null}
         </PromptMessage>
       </Chat.Item>
     );
@@ -336,7 +359,7 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
           onValueChange={setText}
           status={status}
           onSubmit={(message: PromptInputMessage) => {
-            send(message.text);
+            send(message.text, message.files);
             setText(undefined);
           }}
         />
@@ -524,5 +547,31 @@ export const Empty: Story = {
       STREAM
     );
     await expect(canvas.getByText(/I added components\/mode-toggle\.tsx/)).toBeVisible();
+  }
+};
+
+/** Files sent from the composer show as attachments on the turn. */
+export const Attachments: Story = {
+  render: () => <ScriptedChat initial={[]} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvasElement.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await userEvent.upload(
+      input,
+      new File(["# Notes\n"], "notes.md", { type: "text/markdown" })
+    );
+    // An attachment in the composer, with a remove button.
+    await expect(
+      await canvas.findByRole("button", { name: "Remove notes.md" })
+    ).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Send" }));
+    const log = await canvas.findByRole("log");
+    await expect(
+      await within(log).findByRole("button", { name: "Open notes.md" })
+    ).toBeVisible();
+    await expect(within(log).getByText(THEME.prompt)).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Remove notes.md" })).toBeNull();
   }
 };

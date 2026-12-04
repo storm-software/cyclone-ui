@@ -2,6 +2,62 @@
 
 # Changelog for Cyclone UI - Modal
 
+## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.86) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **dialog** to **v0.3.120**
+- Updated **field** to **v0.5.122**
+- Updated **form** to **v0.9.114**
+- Updated **icons** to **v0.0.113**
+- Updated **input** to **v0.6.122**
+- Updated **scroll-view** to **v0.5.118**
+- Updated **select** to **v0.6.124**
+
+## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.85) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **button** to **v0.6.118**
+- Updated **dialog** to **v0.3.119**
+- Updated **field** to **v0.5.121**
+- Updated **form** to **v0.9.113**
+- Updated **icons** to **v0.0.112**
+- Updated **input** to **v0.6.121**
+- Updated **scroll-view** to **v0.5.117**
+- Updated **select** to **v0.6.123**
+
+## [0.0.84](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.84) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **button** to **v0.6.117**
+- Updated **dialog** to **v0.3.118**
+- Updated **field** to **v0.5.120**
+- Updated **form** to **v0.9.112**
+- Updated **icons** to **v0.0.111**
+- Updated **input** to **v0.6.120**
+- Updated **scroll-view** to **v0.5.116**
+- Updated **select** to **v0.6.122**
+
+## [0.0.83](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.83) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **button** to **v0.6.116**
+- Updated **dialog** to **v0.3.117**
+- Updated **field** to **v0.5.119**
+- Updated **form** to **v0.9.111**
+- Updated **icons** to **v0.0.110**
+- Updated **input** to **v0.6.119**
+- Updated **scroll-view** to **v0.5.115**
+- Updated **select** to **v0.6.121**
+
 ## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.82) (11/30/2026)
 
 ### Updated Dependencies

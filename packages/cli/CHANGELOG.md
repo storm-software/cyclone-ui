@@ -2,6 +2,34 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.102](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.102) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.110**
+- Updated **theme-builder** to **v0.0.100**
+
+## [0.6.101](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.101) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.109**
+- Updated **theme-builder** to **v0.0.99**
+
+## [0.6.100](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.100) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.108**
+- Updated **theme-builder** to **v0.0.98**
+
+## [0.6.99](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.99) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.107**
+- Updated **theme-builder** to **v0.0.97**
+
 ## [0.6.98](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.98) (11/30/2026)
 
 ### Updated Dependencies

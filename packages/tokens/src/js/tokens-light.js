@@ -14624,7 +14624,7 @@ module.exports = {
       $description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
       $type: "dimension",
-      $value: "1rem",
+      $value: "0.71875rem",
       filePath:
         "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/tokens.json",
       isSource: true,
@@ -14632,7 +14632,7 @@ module.exports = {
         $description:
           "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
         $type: "dimension",
-        $value: "{border-radius.2xl}",
+        $value: "{border-radius.xl}",
         key: "{border-radius.container}"
       },
       name: "BorderRadiusContainer",

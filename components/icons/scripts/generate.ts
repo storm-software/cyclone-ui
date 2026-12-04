@@ -50,7 +50,8 @@ const STROKE_SCALE = 0.75;
  */
 const BOLD_STROKE_SCALE: Record<string, number> = {
   confirm: 2,
-  minus: 2
+  minus: 2,
+  plus: 2
 };
 
 /**
@@ -98,6 +99,8 @@ interface IconsSpec {
 const RESERVED = new Set([
   "FileExtensionIcon",
   "FileExtensionIconProps",
+  "FileIcon",
+  "FileIconProps",
   "ICON_VARIANTS",
   "IconAnimation",
   "IconComponent",
@@ -659,6 +662,7 @@ import * as vectors from "./vectors";
 export * from "./all";
 export * from "./create-icon";
 export * from "./FileExtensionIcon";
+export * from "./FileIcon";
 ${spec.icons
   .map(icon => `export { ${icon.component} } from "./icons/${icon.component}";`)
   .join("\n")}
