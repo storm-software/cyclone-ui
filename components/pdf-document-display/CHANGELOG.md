@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Pdf Document Display
 
+## [0.5.119](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.119) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.115**
+- Updated **spinner** to **v0.5.112**
+- Updated **visually-hidden** to **v0.5.112**
+
 ## [0.5.118](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.118) (12/03/2026)
 
 ### Updated Dependencies

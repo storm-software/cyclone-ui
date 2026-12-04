@@ -2,6 +2,32 @@
 
 # Changelog for Cyclone UI - Nextjs
 
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.94) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.84**
+- Updated **body-text** to **v0.5.112**
+- Updated **calendar** to **v0.0.107**
+- Updated **chart** to **v0.0.84**
+- Updated **checkbox** to **v0.5.124**
+- Updated **composed-chart** to **v0.0.84**
+- Updated **drawer** to **v0.1.123**
+- Updated **field** to **v0.5.124**
+- Updated **footer** to **v0.0.120**
+- Updated **form** to **v0.9.116**
+- Updated **input** to **v0.6.124**
+- Updated **link** to **v0.5.121**
+- Updated **page** to **v0.0.117**
+- Updated **password-input** to **v0.0.123**
+- Updated **radio-group** to **v0.5.125**
+- Updated **select** to **v0.6.126**
+- Updated **state** to **v0.0.116**
+- Updated **switch** to **v0.5.124**
+- Updated **text-area** to **v0.1.125**
+- Updated **theme-builder** to **v0.0.102**
+- Updated **tokens** to **v0.3.101**
+
 ## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.93) (12/03/2026)
 
 ### Updated Dependencies
