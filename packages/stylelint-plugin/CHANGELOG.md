@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.101) (12/03/2026)
+
+### Features
+
+- **oauth-consent:** Added the OAuth Consent component package ([c9b11402d](https://github.com/storm-software/cyclone-ui/commit/c9b11402d))
+
 ## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.100) (12/03/2026)
 
 ### Features
