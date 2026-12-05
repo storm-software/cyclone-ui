@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.107) (12/05/2026)
+
+### Features
+
+- **rich-text-editor:** Initial check-in of the RichTextEditor component package ([169743d7d](https://github.com/storm-software/cyclone-ui/commit/169743d7d))
+
 ## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.106) (12/05/2026)
 
 ### Features

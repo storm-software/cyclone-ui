@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/icons",
-  "version": "0.0.119",
+  "version": "0.0.120",
   "type": "module",
   "description": "Animated Tamagui icon components for web and React Native covering the Material Line Icons (line-md) collection, plus the createIcon factory used to build them. Each icon is themed, draws itself in on mount, and accepts color, size (pixels or tokens), mirrored, animated, and a variant of regular, bold, loop, filled or filled-loop. Includes custom SVG graphics under the vectors entry point.",
   "repository": {
@@ -1178,6 +1178,10 @@
     "./icons/Cocoapods": {
       "import": "./dist/icons/Cocoapods.mjs",
       "require": "./dist/icons/Cocoapods.cjs"
+    },
+    "./icons/Code": {
+      "import": "./dist/icons/Code.mjs",
+      "require": "./dist/icons/Code.cjs"
     },
     "./icons/Codepen": {
       "import": "./dist/icons/Codepen.mjs",
@@ -2690,6 +2694,10 @@
     "./icons/ListIndentedReversed": {
       "import": "./dist/icons/ListIndentedReversed.mjs",
       "require": "./dist/icons/ListIndentedReversed.cjs"
+    },
+    "./icons/ListNumbered": {
+      "import": "./dist/icons/ListNumbered.mjs",
+      "require": "./dist/icons/ListNumbered.cjs"
     },
     "./icons/Llvm": {
       "import": "./dist/icons/Llvm.mjs",

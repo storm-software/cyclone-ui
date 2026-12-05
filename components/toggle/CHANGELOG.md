@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Toggle
 
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/toggle%400.0.114) (12/05/2026)
+
+### Features
+
+- **rich-text-editor:** Initial check-in of the RichTextEditor component package ([169743d7d](https://github.com/storm-software/cyclone-ui/commit/169743d7d))
+
+### Updated Dependencies
+
+- Updated **container** to **v0.6.124**
+- Updated **helpers** to **v0.3.119**
+- Updated **icons** to **v0.0.120**
+- Updated **tokens** to **v0.3.106**
+
 ## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/toggle%400.0.113) (12/05/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,47 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.17) (12/05/2026)
+
+### Features
+
+- **rich-text-editor:** Initial check-in of the RichTextEditor component package ([169743d7d](https://github.com/storm-software/cyclone-ui/commit/169743d7d))
+
+### Updated Dependencies
+
+- Updated **ai-chat** to **v0.0.19**
+- Updated **alert** to **v0.4.127**
+- Updated **alert-dialog** to **v0.4.128**
+- Updated **attachment** to **v0.0.9**
+- Updated **avatar** to **v0.0.56**
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **context-menu** to **v0.0.118**
+- Updated **copy-button** to **v0.0.38**
+- Updated **field** to **v0.5.129**
+- Updated **form** to **v0.9.121**
+- Updated **icons** to **v0.0.120**
+- Updated **input** to **v0.6.129**
+- Updated **modal** to **v0.0.93**
+- Updated **navigation-sidebar** to **v0.0.62**
+- Updated **pagination** to **v0.8.126**
+- Updated **popover** to **v0.5.128**
+- Updated **prompt-input** to **v0.0.20**
+- Updated **prompt-message** to **v0.0.20**
+- Updated **rich-text-editor** to **v0.0.2**
+- Updated **scroll-view** to **v0.5.125**
+- Updated **select** to **v0.6.131**
+- Updated **skeleton** to **v0.0.101**
+- Updated **spinner** to **v0.5.117**
+- Updated **state** to **v0.0.121**
+- Updated **suggestion** to **v0.0.20**
+- Updated **text-area** to **v0.1.130**
+- Updated **toggle** to **v0.0.114**
+- Updated **toggle-group** to **v0.0.114**
+- Updated **tooltip** to **v0.5.125**
+- Updated **topographic-background** to **v0.0.48**
+- Updated **trace** to **v0.0.19**
+
 ## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.16) (12/05/2026)
 
 ### Features

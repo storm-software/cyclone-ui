@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.120) (12/05/2026)
+
+### Features
+
+- **rich-text-editor:** Initial check-in of the RichTextEditor component package ([169743d7d](https://github.com/storm-software/cyclone-ui/commit/169743d7d))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.119**
+
 ## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.119) (12/05/2026)
 
 ### Features

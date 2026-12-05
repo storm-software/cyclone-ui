@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Page
 
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.122) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.56**
+- Updated **body-text** to **v0.5.117**
+- Updated **breadcrumb** to **v0.4.130**
+- Updated **button** to **v0.6.126**
+- Updated **heading-text** to **v0.5.118**
+- Updated **icons** to **v0.0.120**
+- Updated **tabs** to **v0.3.124**
+- Updated **tag** to **v0.0.120**
+
 ## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.121) (12/05/2026)
 
 ### Updated Dependencies
