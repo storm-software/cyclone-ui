@@ -467,7 +467,7 @@ const EmailClientSidebar = ({
             </Modal.Content>
             <Modal.Footer>
               <Modal.Footer.Actions.Secondary>
-                <Button variant="secondary" onPress={() => setCreating(false)}>
+                <Button variant="quaternary" onPress={() => setCreating(false)}>
                   <Button.Text>Cancel</Button.Text>
                 </Button>
               </Modal.Footer.Actions.Secondary>
