@@ -23,6 +23,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { ArrowsVertical, Confirm, Lock, Security } from "@cyclone-ui/icons";
+import { CheckCircle } from "@cyclone-ui/icons/vectors/CheckCircle";
 import { SubmitButton } from "@cyclone-ui/submit-button";
 import type { ViewProps } from "@tamagui/core";
 import { styled, Text, View } from "@tamagui/core";
@@ -204,8 +205,8 @@ export const OAuthConsent = ({
       {...props}>
       {authorized ? (
         <View role="status" alignItems="center" gap="5xl">
-          <Text display="flex" color="emphasis">
-            <Confirm aria-hidden={true} size={24} color="currentColor" />
+          <Text display="flex" theme="success">
+            <CheckCircle aria-hidden={true} size={64} color="primary" />
           </Text>
           <View alignItems="center" gap="lg">
             <Heading>{app.name} is connected</Heading>

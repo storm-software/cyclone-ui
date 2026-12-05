@@ -24,6 +24,9 @@
       "path": "../alert-dialog"
     },
     {
+      "path": "../attachment"
+    },
+    {
       "path": "../avatar"
     },
     {
@@ -31,9 +34,6 @@
     },
     {
       "path": "../button"
-    },
-    {
-      "path": "../bytes-text"
     },
     {
       "path": "../chat"
@@ -46,9 +46,6 @@
     },
     {
       "path": "../field"
-    },
-    {
-      "path": "../file-viewer-dialog"
     },
     {
       "path": "../form"

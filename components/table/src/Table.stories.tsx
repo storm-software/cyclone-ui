@@ -16,9 +16,9 @@
 
  ------------------------------------------------------------------- */
 
+import { Avatar } from "@cyclone-ui/avatar";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Avatar } from "@tamagui/avatar";
 import { Text, View } from "@tamagui/core";
 import {
   createColumnHelper,
@@ -296,10 +296,13 @@ const columns = [
             alignItems="center"
             gap="3xl"
             marginLeft="xl">
-            <Avatar circular size="12xl">
-              <Avatar.Image aria-label="Profile image" src={image} />
-              <Avatar.Fallback backgroundColor="gray6" />
-            </Avatar>
+            <Avatar
+              src={image}
+              name={fullName}
+              size="md"
+              // Hover or focus it for a card about the person.
+              details={{ username: userName.replace(/^@/, "") }}
+            />
             <View flexDirection="column">
               <TableCellText>{fullName}</TableCellText>
               <TableCellText size="xxs" color="subtle">

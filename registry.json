@@ -787,7 +787,7 @@
       "name": "@cyclone-ui/chat-client",
       "type": "registry:component",
       "title": "@cyclone-ui/chat-client",
-      "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (name, topic, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, open settings or leave. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user; its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.",
+      "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (picture, name, topic, description, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, edit the channel (where the user moderates it), open settings or leave. A channel's picture replaces its #, and its description shows while it is empty and on its invitation. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user, and an @-mention of someone opens the card about them (their Avatar details); its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.",
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/image@3.3.2",
@@ -816,7 +816,8 @@
         "@cyclone-ui/popover",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
-        "@cyclone-ui/switch"
+        "@cyclone-ui/switch",
+        "@cyclone-ui/text-area"
       ],
       "files": [
         {
@@ -1322,7 +1323,6 @@
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
-        "@tamagui/avatar@3.3.2",
         "react@^19.3.1",
         "react-dom@^19.3.1",
         "react-native@^0.87.1"
@@ -1525,7 +1525,7 @@
       "name": "@cyclone-ui/email-client",
       "type": "registry:component",
       "title": "@cyclone-ui/email-client",
-      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachments in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
+      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
       "dependencies": ["@tamagui/core@3.3.2", "dompurify@^3.4.18"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
@@ -1536,15 +1536,14 @@
       "registryDependencies": [
         "@cyclone-ui/alert",
         "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
-        "@cyclone-ui/bytes-text",
         "@cyclone-ui/chat",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
         "@cyclone-ui/field",
-        "@cyclone-ui/file-viewer-dialog",
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
@@ -7061,8 +7060,11 @@
       "name": "@cyclone-ui/navigation-header",
       "type": "registry:component",
       "title": "@cyclone-ui/navigation-header",
-      "description": "A responsive site header made of Logo, Navigation, Actions and MenuButton slots. Navigation.Item supports Group and Link children, which render as a desktop mega menu and a collapsible mobile panel. Items can be featured, active or external, and the header tracks page scroll.",
-      "dependencies": ["@tamagui/core@3.3.2"],
+      "description": "A responsive site header made of Logo, Navigation, Actions, Account and MenuButton slots. Navigation.Item supports Group and Link children, which render as a desktop mega menu and a collapsible mobile panel. Items can be featured, active or external, and the header tracks page scroll. Account shows the signed-in user's avatar, which opens a menu of account items (such as Account and Sign out) and a Notifications item that opens the notification center, with a dot on the avatar while any are unread.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
         "@tamagui/text@3.3.2",
@@ -7071,11 +7073,16 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/badge",
+        "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
         "@cyclone-ui/eyebrow-text",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/link",
+        "@cyclone-ui/notifications",
         "@cyclone-ui/redacted-animation",
         "@cyclone-ui/search-dialog",
         "@cyclone-ui/theme-toggler"
@@ -7083,6 +7090,10 @@
       "files": [
         {
           "path": "components/navigation-header/src/NavigationHeader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/navigation-header/src/NavigationHeaderAccount.tsx",
           "type": "registry:component"
         }
       ]
@@ -7100,6 +7111,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/kbd",
@@ -8483,7 +8495,6 @@
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
-        "@tamagui/avatar@3.3.2",
         "@tanstack/react-table@^8.21.3",
         "react@^19.3.1",
         "react-dom@^19.3.1",

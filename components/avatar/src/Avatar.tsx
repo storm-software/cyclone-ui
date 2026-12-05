@@ -33,7 +33,13 @@ import type { AvatarDetails } from "./AvatarDetailsCard";
 import { AvatarDetailsCard } from "./AvatarDetailsCard";
 import { getAvatarColor, getAvatarInitials } from "./utilities";
 
-export type { AvatarDetails, AvatarDetailsItem } from "./AvatarDetailsCard";
+export type {
+  AvatarDetails,
+  AvatarDetailsCardProps,
+  AvatarDetailsItem
+} from "./AvatarDetailsCard";
+// For other triggers of the same card, such as an @-mention of the person.
+export { AvatarDetailsCard } from "./AvatarDetailsCard";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
@@ -196,7 +202,7 @@ export interface AvatarProps extends Omit<
   onUpload?: (file: File) => void | Promise<void>;
 
   /**
-   * Shows a card of details about the person (a status message, username, bio, facts and an action) when the avatar is hovered, focused or pressed. The avatar becomes a button that opens it. Not on an `editable` avatar, whose hover reveals the upload button.
+   * Shows a card of details about the person (a status message, username, bio, facts and an action) when the avatar is hovered, focused or pressed. The avatar becomes a button that opens it, and `aria-hidden` is ignored. Not on an `editable` avatar, whose hover reveals the upload button.
    */
   details?: AvatarDetails;
 }
@@ -289,7 +295,9 @@ export const Avatar = ({
             outlineOffset: 2
           }
         : {})}
-      {...props}>
+      {...props}
+      // A focusable trigger can't be hidden from screen readers.
+      {...(card ? { "aria-hidden": undefined } : {})}>
       <TamaguiAvatar.Image
         {...layer}
         src={imageSrc}

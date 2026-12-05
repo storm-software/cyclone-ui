@@ -358,6 +358,14 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
           value={text ?? (draft && !busy ? next.prompt : "")}
           onValueChange={setText}
           status={status}
+          // A stand-in for a speech-to-text API: it hears the next prompt.
+          onTranscribe={async () => {
+            await new Promise(resolve => {
+              setTimeout(resolve, 400);
+            });
+
+            return next.prompt;
+          }}
           onSubmit={(message: PromptInputMessage) => {
             send(message.text, message.files);
             setText(undefined);
@@ -573,5 +581,31 @@ export const Attachments: Story = {
     ).toBeVisible();
     await expect(within(log).getByText(THEME.prompt)).toBeVisible();
     await expect(canvas.queryByRole("button", { name: "Remove notes.md" })).toBeNull();
+  }
+};
+
+/**
+ * The microphone dictates a message: it records until pressed again, then the
+ * transcript is added to the text box.
+ */
+export const Dictation: Story = {
+  render: () => <ScriptedChat initial={[]} draft={false} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // A silent stream in place of the microphone.
+    const getUserMedia = spyOn(navigator.mediaDevices, "getUserMedia").mockResolvedValue(
+      new AudioContext().createMediaStreamDestination().stream
+    );
+
+    await userEvent.click(canvas.getByRole("button", { name: "Dictate" }));
+    const stop = await canvas.findByRole("button", { name: "Stop recording" });
+    await expect(stop).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(stop);
+
+    await waitFor(async () =>
+      expect(canvas.getByRole("textbox", { name: "Message" })).toHaveValue(THEME.prompt)
+    );
+    await expect(canvas.getByRole("button", { name: "Dictate" })).toBeEnabled();
+    getUserMedia.mockRestore();
   }
 };

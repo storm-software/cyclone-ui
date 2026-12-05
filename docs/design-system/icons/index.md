@@ -237,7 +237,7 @@ The catalog has 1066 icons. 614 of them (marked *) are drawn for Cyclone UI in t
 | `At`                           |     ✓     |   ✓    |        |          |               |
 | `Atom` *                       |     ✓     |   ✓    |        |    ✓     |               |
 | `Attachment` *                 |     ✓     |   ✓    |        |          |               |
-| `AudioLines` *                 |     ✓     |   ✓    |        |          |               |
+| `AudioLines` *                 |     ✓     |   ✓    |   ✓    |          |               |
 | `Auth0` *                      |     ✓     |   ✓    |        |          |               |
 | `AutoFix` *                    |     ✓     |   ✓    |   ✓    |          |               |
 | `AutoMode` *                   |     ✓     |   ✓    |   ✓    |          |               |
@@ -493,7 +493,7 @@ The catalog has 1066 icons. 614 of them (marked *) are drawn for Cyclone UI in t
 | `Dot` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Dotenv` *                     |     ✓     |   ✓    |        |          |               |
 | `Dotnet` *                     |     ✓     |   ✓    |        |          |               |
-| `DotsHorizontal` *             |     ✓     |   ✓    |        |          |               |
+| `DotsHorizontal` *             |     ✓     |   ✓    |   ✓    |          |               |
 | `DotsVertical` *               |     ✓     |   ✓    |        |          |               |
 | `DoubleArrowHorizontal`        |     ✓     |   ✓    |        |          |               |
 | `DoubleArrowVertical`          |     ✓     |   ✓    |        |          |               |

@@ -126,7 +126,7 @@ Rows expand independently. `options.getRowCanExpand` limits which rows expand, `
 
 ## Examples
 
-The examples are the stories in [`DataTable.stories.tsx`](../../../components/data-table/src/DataTable.stories.tsx). Each story shows 13 people in four columns (user with avatar, age, status, and role). Every column uses `DataTableHeader`, and the user column has a `facetFn` that filters by user name.
+The examples are the stories in [`DataTable.stories.tsx`](../../../components/data-table/src/DataTable.stories.tsx). Each story shows 13 people in four columns (user with a `DataTableAvatarCell` whose avatar opens a `details` card, age, status, and role). Every column uses `DataTableHeader`, and the user column has a `facetFn` that filters by user name.
 
 | Stories | What they show |
 | --- | --- |
@@ -151,7 +151,7 @@ The helper cells have their own stories in [`DataTableCells.stories.tsx`](../../
 | `AllCells` | Every helper cell, including the [Table cells](./table.md#cells), and a View column. The play function presses View on row 2 and checks the details panel under the grid. |
 | `ViewButtons` | View columns with the default button, an icon-only button, a link (`href`), and an Edit label and icon. The play function checks the link's `href` and the icon-only button's `onView` call. |
 | `CopyCell` | Copyable IDs and emails (the email cell shows only the name). The play function stubs the clipboard, copies an ID, and waits for the button to reset. |
-| `AvatarCell` | Avatar cells with and without a description, a status dot, the initials fallback, and a square `md` avatar. |
+| `AvatarCell` | Avatar cells with and without a description, a status dot with a `details` card, the initials fallback, and a square `md` avatar. |
 
 ## Props
 
@@ -224,7 +224,7 @@ const columns = [
 
 | Component | Props | What it shows |
 | --- | --- | --- |
-| `DataTableAvatarCell` | `name` (required), `description`, and [Avatar](./avatar.md) props (`src`, `size` default `"sm"`, `status`, and so on) | An avatar beside the name and an optional muted second line. The avatar is hidden from screen readers, which read the name beside it. |
+| `DataTableAvatarCell` | `name` (required), `description`, and [Avatar](./avatar.md) props (`src`, `size` default `"sm"`, `status`, `details`, and so on) | An avatar beside the name and an optional muted second line. The avatar is hidden from screen readers, which read the name beside it, unless `details` makes it a button that opens a card about the person. |
 | `DataTableCopyCell` | `value`, `children` | The value (or `children`) and a button that copies `value` to the clipboard. The button shows a check for 2 seconds after a copy. It uses the web clipboard, so it does nothing on native. |
 | `DataTableViewButton` | `row` (required), `onView`, `href`, `label` (default `"View"`), `icon` (default an eye), `iconOnly` (default `false`), and [Button](./button.md) props | A ghost button that opens a row's detail view. It calls `onView(row.original, row)`. `href` (a string, or a function of the row's data and the row) renders it as a link. Screen readers hear the label with the row number, such as "View row 2". With `iconOnly`, it is a round icon button with the label as its tooltip. |
 | `createDataTableViewColumn` | The `DataTableViewButton` props except `row`, plus `id` (default `"view"`) | A column definition with a `DataTableViewButton` in each row and no header, sorting, filtering, or resizing. Change `label` and `icon` for other row buttons, such as Edit. |

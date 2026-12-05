@@ -23,7 +23,7 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `audio-lines` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `audio-lines` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants.
  */
 export const AudioLines = createIcon("AudioLines", {
   regular: [
@@ -192,6 +192,169 @@ export const AudioLines = createIcon("AudioLines", {
               dur: 0.2,
               values: [0],
               freeze: true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  loop: [
+    {
+      type: "g",
+      props: {
+        fill: "none",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        strokeWidth: 1.5,
+        stroke: "currentColor"
+      },
+      children: [
+        {
+          type: "path",
+          props: { d: "M2 10v3", strokeDasharray: 3 },
+          animations: [
+            {
+              prop: "strokeDashoffset",
+              dur: 0.2,
+              values: [3, 0],
+              freeze: true
+            },
+            { prop: "strokeDasharray", begin: 1.2, values: [24], freeze: true },
+            {
+              prop: "d",
+              begin: 1.2,
+              dur: 1.6,
+              values: ["M2 10v3", "M2 7v9", "M2 9v5", "M2 5.5v12", "M2 10v3"],
+              keyTimes: [0, 0.25, 0.5, 0.75, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "path",
+          props: { d: "M6 6v11", strokeDasharray: 11, strokeDashoffset: 11 },
+          animations: [
+            {
+              prop: "strokeDashoffset",
+              begin: 0.2,
+              dur: 0.2,
+              values: [0],
+              freeze: true
+            },
+            { prop: "strokeDasharray", begin: 1.2, values: [24], freeze: true },
+            {
+              prop: "d",
+              begin: 1.2,
+              dur: 1.6,
+              values: ["M6 6v11", "M6 9v5", "M6 4v15", "M6 8v7", "M6 6v11"],
+              keyTimes: [0, 0.25, 0.5, 0.75, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "path",
+          props: { d: "M10 3v18", strokeDasharray: 18, strokeDashoffset: 18 },
+          animations: [
+            {
+              prop: "strokeDashoffset",
+              begin: 0.4,
+              dur: 0.2,
+              values: [0],
+              freeze: true
+            },
+            { prop: "strokeDasharray", begin: 1.2, values: [24], freeze: true },
+            {
+              prop: "d",
+              begin: 1.2,
+              dur: 1.6,
+              values: [
+                "M10 3v18",
+                "M10 8v8",
+                "M10 5v14",
+                "M10 9v6",
+                "M10 3v18"
+              ],
+              keyTimes: [0, 0.25, 0.5, 0.75, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "path",
+          props: { d: "M14 8v7", strokeDasharray: 7, strokeDashoffset: 7 },
+          animations: [
+            {
+              prop: "strokeDashoffset",
+              begin: 0.6,
+              dur: 0.2,
+              values: [0],
+              freeze: true
+            },
+            { prop: "strokeDasharray", begin: 1.2, values: [24], freeze: true },
+            {
+              prop: "d",
+              begin: 1.2,
+              dur: 1.6,
+              values: ["M14 8v7", "M14 4v15", "M14 7v9", "M14 3v17", "M14 8v7"],
+              keyTimes: [0, 0.25, 0.5, 0.75, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "path",
+          props: { d: "M18 5v13", strokeDasharray: 13, strokeDashoffset: 13 },
+          animations: [
+            {
+              prop: "strokeDashoffset",
+              begin: 0.8,
+              dur: 0.2,
+              values: [0],
+              freeze: true
+            },
+            { prop: "strokeDasharray", begin: 1.2, values: [24], freeze: true },
+            {
+              prop: "d",
+              begin: 1.2,
+              dur: 1.6,
+              values: [
+                "M18 5v13",
+                "M18 8v7",
+                "M18 3v17",
+                "M18 9v5",
+                "M18 5v13"
+              ],
+              keyTimes: [0, 0.25, 0.5, 0.75, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "path",
+          props: { d: "M22 10v3", strokeDasharray: 3, strokeDashoffset: 3 },
+          animations: [
+            {
+              prop: "strokeDashoffset",
+              begin: 1,
+              dur: 0.2,
+              values: [0],
+              freeze: true
+            },
+            { prop: "strokeDasharray", begin: 1.2, values: [24], freeze: true },
+            {
+              prop: "d",
+              begin: 1.2,
+              dur: 1.6,
+              values: [
+                "M22 10v3",
+                "M22 6v11",
+                "M22 8.5v6",
+                "M22 7v9",
+                "M22 10v3"
+              ],
+              keyTimes: [0, 0.25, 0.5, 0.75, 1],
+              repeat: true
             }
           ]
         }

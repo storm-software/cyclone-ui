@@ -16,6 +16,8 @@
 
  ------------------------------------------------------------------- */
 
+/* eslint-disable react/no-clone-element */
+
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
@@ -58,7 +60,7 @@ const PageFrame = styled(View, {
   minWidth: 0,
   boxSizing: "border-box",
   paddingHorizontal: "8xl max-md:4xl",
-  paddingVertical: "9xl max-md:8xl"
+  paddingVertical: "12xl max-md:10xl"
 });
 
 export type PageProps = GetProps<typeof PageFrame>;

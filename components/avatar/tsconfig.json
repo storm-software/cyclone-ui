@@ -18,13 +18,16 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../badge"
+      "path": "../popover"
     },
     {
-      "path": "../body-text"
+      "path": "../spinner"
     },
     {
-      "path": "../button"
+      "path": "../slider"
+    },
+    {
+      "path": "../modal"
     },
     {
       "path": "../icons"
@@ -33,16 +36,13 @@
       "path": "../link"
     },
     {
-      "path": "../modal"
+      "path": "../button"
     },
     {
-      "path": "../popover"
+      "path": "../body-text"
     },
     {
-      "path": "../slider"
-    },
-    {
-      "path": "../spinner"
+      "path": "../badge"
     }
   ],
   "files": [],

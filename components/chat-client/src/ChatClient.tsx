@@ -20,7 +20,7 @@
 
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { Attachment } from "@cyclone-ui/attachment";
-import { Avatar } from "@cyclone-ui/avatar";
+import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
@@ -59,6 +59,7 @@ import { PromptInput, usePromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
 import { Switch } from "@cyclone-ui/switch";
+import { TextArea } from "@cyclone-ui/text-area";
 import type { ViewProps } from "@tamagui/core";
 import { Text, useMedia, View } from "@tamagui/core";
 import { Image } from "@tamagui/image";
@@ -70,6 +71,7 @@ import {
   use,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState
 } from "react";
@@ -84,6 +86,7 @@ import {
   formatChatClientNames,
   formatChatClientTyping,
   groupChatClientMessages,
+  splitChatClientMentions,
   toChatClientChannelName,
   toggleChatClientReaction
 } from "./utils";
@@ -95,6 +98,11 @@ export interface ChatClientChannel {
   name: string;
   /** What the channel is for, under its name in the header. */
   topic?: string;
+  /**
+   * More about the channel, such as who it's for and its rules: shown while
+   * it has no messages, and on its invitation.
+   */
+  description?: string;
   /** Messages the user hasn't read. Opening the channel clears it. */
   unreadCount?: number;
   /**
@@ -109,7 +117,10 @@ export interface ChatClientChannel {
    * `presence` instead of a `#`, under Direct messages.
    */
   direct?: boolean;
-  /** The channel's image (or, when `direct`, the other person's). */
+  /**
+   * The channel's picture, in place of its `#` (or, when `direct`, the
+   * other person's avatar).
+   */
   avatar?: string;
   /** When `direct`, the other person's presence. */
   presence?: ChatClientPresence;
@@ -143,7 +154,10 @@ export interface ChatClientChannel {
    * "You can't send messages in this channel."
    */
   readOnly?: ReactNode;
-  /** The user can delete anyone's messages, and pin messages. */
+  /**
+   * The user can delete anyone's messages, pin messages, and edit the
+   * channel (`onEditChannel`). Channels the user adds have it.
+   */
   moderator?: boolean;
   /** A call is going on: the call button reads Join call. */
   callActive?: boolean;
@@ -231,12 +245,20 @@ export interface ChatClientProps extends Omit<ViewProps, "children"> {
    */
   onTyping?: (channel: ChatClientChannel, typing: boolean) => void;
   /**
-   * Shows an Add channel button, which asks for a name, a topic and whether
-   * it is private, and calls this with the new channel before adding and
-   * opening it. Names are made lowercase with hyphens, and an existing name
-   * opens that channel instead.
+   * Shows an Add channel button, which asks for a name, a topic, a
+   * description, a picture and whether it is private, and calls this with
+   * the new channel before adding and opening it. Names are made lowercase
+   * with hyphens, and an existing name opens that channel instead. The
+   * picture is a `data:` URL.
    */
   onAddChannel?: (channel: ChatClientChannel) => void | Promise<void>;
+  /**
+   * Shows Edit channel in the header's menu where the user is a
+   * `moderator` (not in direct conversations), which changes the same
+   * fields as Add channel. Called with the changed channel before it
+   * changes; its `id` stays the same.
+   */
+  onEditChannel?: (channel: ChatClientChannel) => void | Promise<void>;
   /** Shows Browse channels in the sidebar, such as for a channel directory. */
   onBrowseChannelsPress?: () => void;
   /** Shows New message under Direct messages, to pick someone to message. */
@@ -296,15 +318,76 @@ const EMOJI = [
   ["🙏", "Folded hands"],
   ["👀", "Eyes"],
   ["🔥", "Fire"],
-  ["✅", "Check mark"],
-  ["😊", "Smiling face"],
-  ["🤔", "Thinking face"],
+  ["✔️", "Check mark"],
   ["👏", "Clapping hands"],
   ["🚀", "Rocket"],
   ["💯", "Hundred points"],
   ["😅", "Grinning face with sweat"],
   ["🙌", "Raising hands"],
-  ["👋", "Waving hand"]
+  ["👋", "Waving hand"],
+  ["💬", "Speech bubble"],
+  ["🔍", "Magnifying glass"],
+  ["🔗", "Link"],
+  ["📎", "Paperclip"],
+  ["📄", "Document"],
+  ["📅", "Calendar"],
+  ["😊", "Smiling face"],
+  ["🤔", "Thinking face"],
+  ["😍", "Smiling face with heart-eyes"],
+  ["🤣", "Rolling on the floor laughing"],
+  ["😭", "Loudly crying face"],
+  ["😮", "Face with open mouth"],
+  ["😎", "Smiling face with sunglasses"],
+  ["🥳", "Partying face"],
+  ["🤯", "Exploding head"],
+  ["🙄", "Face with rolling eyes"],
+  ["😴", "Sleeping face"],
+  ["🤗", "Smiling face with open hands"],
+  ["😉", "Winking face"],
+  ["😢", "Crying face"],
+  ["💔", "Broken heart"],
+  ["💪", "Flexed biceps"],
+  ["🤝", "Handshake"],
+  ["✌️", "Victory hand"],
+  ["🤦", "Person facepalming"],
+  ["⭐", "Star"],
+  ["✨", "Sparkles"],
+  ["💡", "Light bulb"],
+  ["📌", "Pushpin"],
+  ["✅", "Check mark button"],
+  ["❌", "Cross mark"],
+  ["⚠️", "Warning"],
+  ["🎯", "Direct hit"],
+  ["☕", "Hot beverage"],
+  ["🎂", "Birthday cake"],
+  ["💀", "Skull"],
+  ["👻", "Ghost"],
+  ["👽", "Alien"],
+  ["👾", "Alien monster"],
+  ["🤖", "Robot"],
+  ["🎤", "Microphone"],
+  ["🎧", "Headphones"],
+  ["🎺", "Trumpet"],
+  ["🎷", "Saxophone"],
+  ["🎸", "Guitar"],
+  ["🎹", "Keyboard"],
+  ["⚡", "Lightning"],
+  ["🔋", "Battery"],
+  ["🔌", "Plug"],
+  ["🔦", "Flashlight"],
+  ["🌙", "Moon"],
+  ["🌑", "New moon face"],
+  ["🌒", "First quarter moon face"],
+  ["🌓", "Waxing crescent moon face"],
+  ["🌔", "Full moon face"],
+  ["🌕", "Waning crescent moon face"],
+  ["🌖", "Last quarter moon face"],
+  ["🌗", "Waning gibbous moon face"],
+  ["🌘", "Waxing gibbous moon face"],
+  ["☀️", "Sun"],
+  ["🌍", "Earth globe"],
+  ["🌎", "Earth globe 2"],
+  ["🌐", "Globe with meridians"]
 ] as const;
 
 const PRESENCE = {
@@ -321,7 +404,10 @@ const presenceProps = (presence?: ChatClientPresence) =>
 const channelTitle = (channel: ChatClientChannel) =>
   channel.direct ? channel.name : `#${channel.name}`;
 
-/** The other person's avatar, a lock for a private channel, or a `#`. */
+/**
+ * The other person's avatar, the channel's picture, a lock for a private
+ * channel, or a `#`.
+ */
 const ChannelIcon = ({
   channel,
   large = false
@@ -329,14 +415,16 @@ const ChannelIcon = ({
   channel: ChatClientChannel;
   large?: boolean;
 }) =>
-  channel.direct ? (
+  channel.direct || channel.avatar ? (
     // Decorative: the name (and, in the sidebar, the presence) is the label.
     <View aria-hidden={true}>
       <Avatar
         name={channel.name}
         src={channel.avatar}
         size={large ? "lg" : "xs"}
-        {...presenceProps(channel.presence)}
+        // A channel's picture has rounded corners; a person's is round.
+        circular={Boolean(channel.direct)}
+        {...presenceProps(channel.direct ? channel.presence : undefined)}
       />
     </View>
   ) : channel.private ? (
@@ -371,7 +459,7 @@ const EmojiGrid = ({ onPick }: { onPick: (emoji: string) => void }) => (
     aria-label="Emoji"
     flexDirection="row"
     flexWrap="wrap"
-    width={128}>
+    width={256}>
     {EMOJI.map(([emoji, name]) => (
       <Button
         key={name}
@@ -668,6 +756,8 @@ interface MessageActions {
   byId: ReadonlyMap<string, ChatClientMessage>;
   /** Each thread's replies, by the id of its first message. */
   replies: ReadonlyMap<string, ChatClientMessage[]>;
+  /** The people who can be mentioned (`@name`), by name. */
+  people: ReadonlyMap<string, ChatClientAuthor>;
   /** The element id of a message's row. */
   rowId: (id: string, place: ComposerPlace) => string;
   // Each is missing where the user can't do it.
@@ -773,6 +863,65 @@ const ReplyQuote = ({
   );
 };
 
+/**
+ * A mention of someone (`@name`). With their `details`, it is a button that opens
+ * the card about them, like their avatar.
+ */
+const Mention = ({ person }: { person: ChatClientAuthor }) => {
+  const { details } = person;
+  const mention = (
+    <BodyText
+      render={details ? "button" : "span"}
+      {...(details ? { type: "button" } : {})}
+      size="sm"
+      color="primary"
+      fontWeight="600"
+      paddingHorizontal={2}
+      borderWidth={0}
+      borderRadius="sm"
+      backgroundColor={details ? "primary/10 hover:primary/20" : "primary/10"}
+      cursor={details ? "pointer" : undefined}
+      outlineWidth={0}
+      boxShadow="focus-visible:ring-offset">
+      {`@${person.name}`}
+    </BodyText>
+  );
+
+  return details ? (
+    <AvatarDetailsCard
+      details={details}
+      name={person.name}
+      avatar={
+        // The name follows it in the card.
+        <Avatar
+          aria-hidden={true}
+          name={person.name}
+          src={person.avatar}
+          size="xl"
+          {...presenceProps(person.presence)}
+        />
+      }>
+      {mention}
+    </AvatarDetailsCard>
+  ) : (
+    mention
+  );
+};
+
+/** A message's text, with its mentions (`@name`) of the channel's people. */
+const MessageText = ({ text }: { text: string }) => {
+  const { people } = useMessageActions();
+
+  return splitChatClientMentions(text, [...people.keys()]).map((part, index) =>
+    index % 2 === 0 ? (
+      part
+    ) : (
+      // eslint-disable-next-line react/no-array-index-key -- Parts have no ids.
+      <Mention key={index} person={people.get(part)!} />
+    )
+  );
+};
+
 interface MessageRowProps {
   message: ChatClientMessage;
   place: ComposerPlace;
@@ -862,7 +1011,7 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
               color={message.kind === "notice" ? "subtle" : "ink"}
               fontStyle={message.kind === "emote" ? "italic" : undefined}>
               {message.kind === "emote" ? `* ${message.author.name} ` : null}
-              {message.text}
+              <MessageText text={message.text} />
               {edited}
             </BodyText>
           ) : null}
@@ -1147,6 +1296,7 @@ const Timeline = ({
                   <BodyText size="xs" color="primary" fontWeight="600">
                     New
                   </BodyText>
+                  <View flex={1} height={1} backgroundColor="primary" />
                 </Chat.Item>
               ) : null}
               <Chat.Item>
@@ -1161,10 +1311,12 @@ const Timeline = ({
                         name={group.author.name}
                         src={group.author.avatar}
                         size="sm"
+                        details={group.author.details}
                         {...presenceProps(group.author.presence)}
                       />
                     }>
-                    <PromptMessage.Header>
+                    {/* Clears the rows' -8 margin (their hover inset). */}
+                    <PromptMessage.Header marginBottom={8}>
                       <BodyText
                         size="sm"
                         color="emphasis"
@@ -1372,11 +1524,241 @@ const FocusFirstField = () => {
   useEffect(() => {
     ref.current
       ?.closest('[role="dialog"], dialog')
-      ?.querySelector<HTMLElement>("input:not([disabled]), textarea")
+      // Not a hidden file input, such as an editable avatar's.
+      ?.querySelector<HTMLElement>(
+        "input:not([disabled]):not([type=file]), textarea"
+      )
       ?.focus();
   }, []);
 
   return <View ref={ref as never} display="none" />;
+};
+
+/** What the channel dialog asks for. */
+interface ChannelValues {
+  name: string;
+  topic: string;
+  description: string;
+  /** The picture, as a `data:` URL. */
+  avatar?: string;
+  private: boolean;
+}
+
+/** Reads a file as a `data:` URL. */
+const readDataUrl = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () =>
+      reject(reader.error ?? new Error(`Can't read ${file.name}`));
+    reader.readAsDataURL(file);
+  });
+
+/** Leaves out the keys whose value is `undefined`. */
+const withoutUndefined = <T extends object>(value: T) =>
+  Object.fromEntries(
+    Object.entries(value).filter(([, item]) => item !== undefined)
+  ) as T;
+
+interface ChannelFormProps {
+  formName: string;
+  /** The channel to edit; adds one when missing. */
+  channel?: ChatClientChannel;
+  /** Every channel, so a renamed channel can't take another's name. */
+  channels: ChatClientChannel[];
+  onSave: (values: ChannelValues) => Promise<void>;
+}
+
+/** The channel dialog's fields, starting from `channel`'s values. */
+const ChannelForm = ({
+  formName,
+  channel,
+  channels,
+  onSave
+}: ChannelFormProps) => {
+  const [picture, setPicture] = useState(channel?.avatar);
+  // The form keeps the submit handler it mounted with, so it reads this.
+  const pictureRef = useRef(picture);
+  const changePicture = (value?: string) => {
+    pictureRef.current = value;
+    setPicture(value);
+  };
+  const validateName = useMemo(
+    () => ({
+      onChange: [
+        (value: string | null) => {
+          const name = toChatClientChannelName(value ?? "");
+          // Adding a taken name opens that channel instead.
+          const taken =
+            channel &&
+            channels.some(
+              item =>
+                item.id !== channel.id && !item.direct && item.name === name
+            );
+
+          return taken
+            ? [{ type: "danger" as const, message: `#${name} already exists` }]
+            : [];
+        }
+      ]
+    }),
+    [channel, channels]
+  );
+
+  return (
+    <Form
+      name={formName}
+      initialValues={{
+        channelName: channel?.name ?? "",
+        topic: channel?.topic ?? "",
+        description: channel?.description ?? "",
+        private: channel?.private ?? false
+      }}
+      onSubmit={async ({ get, atoms }) => {
+        const values = get(atoms.values);
+        await onSave({
+          name: String(values.channelName ?? ""),
+          topic: String(values.topic ?? ""),
+          description: String(values.description ?? ""),
+          avatar: pictureRef.current,
+          private: Boolean(values.private)
+        });
+      }}>
+      <View gap="6xl">
+        <View flexDirection="row" alignItems="center" gap="3xl">
+          <Avatar
+            size="lg"
+            circular={false}
+            editable={true}
+            src={picture}
+            fallback={
+              <Text display="flex" color="subtle">
+                <Hash aria-hidden={true} size={24} color="currentColor" />
+              </Text>
+            }
+            onUpload={async file => changePicture(await readDataUrl(file))}
+          />
+          <View flex={1} minWidth={0} gap="xs" alignItems="flex-start">
+            {/* Styled like the fields' labels and details. */}
+            <BodyText size="md" color="primary" fontWeight="600">
+              Picture
+            </BodyText>
+            <BodyText size="xs" color="subtle" fontStyle="italic">
+              Shown in place of the #. Press the image to upload one.
+            </BodyText>
+          </View>
+          {picture ? (
+            <Button
+              variant="outlined"
+              size="sm"
+              flexGrow={0}
+              aria-label="Remove picture"
+              onPress={() => changePicture(undefined)}>
+              <Button.Text>Remove</Button.Text>
+            </Button>
+          ) : null}
+        </View>
+        <Field
+          size="sm"
+          name="channelName"
+          required={true}
+          validate={validateName}>
+          <Field.Label variant="above">Channel name</Field.Label>
+          <Input>
+            <Input.TextBox>
+              <Input.TextBox.Value placeholder="e.g. launch-room" />
+            </Input.TextBox>
+          </Input>
+          <Field.Details>Lowercase, with hyphens for spaces</Field.Details>
+        </Field>
+        <Field size="sm" name="topic">
+          <Field.Label variant="above">Topic</Field.Label>
+          <Input>
+            <Input.TextBox>
+              <Input.TextBox.Value placeholder="What it's for" />
+            </Input.TextBox>
+          </Input>
+          <Field.Details>
+            Shown under the name, above the messages
+          </Field.Details>
+        </Field>
+        <Field size="sm" name="description">
+          <Field.Label variant="above">Description</Field.Label>
+          <TextArea placeholder="Who it's for, and how to use it" rows={3} />
+        </Field>
+        <Field size="sm" name="private">
+          <View flexDirection="row" alignItems="flex-start" gap="xl">
+            <Switch size="sm" />
+            <View flex={1} minWidth={0}>
+              <Field.Label paddingBottom={0}>Private</Field.Label>
+              <Field.Details>
+                Only people who are invited can join
+              </Field.Details>
+            </View>
+          </View>
+        </Field>
+      </View>
+    </Form>
+  );
+};
+
+interface ChannelDialogProps extends Omit<
+  ChannelFormProps,
+  "formName" | "onSave"
+> {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSave: ChannelFormProps["onSave"];
+}
+
+/** Adds a channel, or edits `channel`. */
+const ChannelDialog = ({
+  open,
+  onOpenChange,
+  channel,
+  ...props
+}: ChannelDialogProps) => {
+  const formName = `chat-client-channel-${useId()}`;
+
+  return (
+    <Modal open={open} onOpenChange={onOpenChange}>
+      <Modal.Frame maxWidth={520}>
+        <Modal.Content>
+          <Modal.Header closable={true}>
+            <Modal.Title>
+              {channel ? "Edit channel" : "Add channel"}
+            </Modal.Title>
+            <Modal.Description>
+              {channel
+                ? `Everyone in ${channelTitle(channel)} sees the changes.`
+                : "A place for your team to talk about one subject."}
+            </Modal.Description>
+          </Modal.Header>
+          <FocusFirstField />
+          <ChannelForm formName={formName} channel={channel} {...props} />
+        </Modal.Content>
+        <Modal.Footer>
+          <Modal.Footer.Actions.Secondary>
+            <Button
+              variant="outlined"
+              size="sm"
+              onPress={() => onOpenChange(false)}>
+              <Button.Text>Cancel</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Secondary>
+          <Modal.Footer.Actions.Primary>
+            <Button
+              variant="primary"
+              size="sm"
+              type="submit"
+              {...({ form: formName } as object)}>
+              <Button.Text>{channel ? "Save" : "Add"}</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Primary>
+        </Modal.Footer>
+      </Modal.Frame>
+    </Modal>
+  );
 };
 
 /**
@@ -1417,6 +1799,7 @@ export const ChatClient = ({
   onInviteResponse,
   onTyping,
   onAddChannel,
+  onEditChannel,
   onBrowseChannelsPress,
   onNewDirectMessagePress,
   typing = NO_TYPING,
@@ -1450,7 +1833,12 @@ export const ChatClient = ({
   const [query, setQuery] = useState("");
   // By channel id, and `thread:<id>` for a thread.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [adding, setAdding] = useState(false);
+  // The channel dialog, adding a channel or editing `channel`. It keeps the
+  // channel while it closes.
+  const [channelDialog, setChannelDialog] = useState<{
+    open: boolean;
+    channel?: ChatClientChannel;
+  }>({ open: false });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState<number>(
     CHAT_CLIENT_PANEL_SIZES.sidebar.initial
@@ -1466,9 +1854,14 @@ export const ChatClient = ({
   const [focusPlace, setFocusPlace] = useState<ComposerPlace>();
   const [confirm, setConfirm] = useState<ConfirmRequest>();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Set when a menu choice opens a dialog (Edit channel, or Leave's
+  // confirmation), which keeps focus: the menu doesn't return it to its
+  // trigger behind the dialog, which could close it. A ref, since the menu
+  // keeps the props it closed with while it animates out.
+  const menuOpensDialogRef = useRef(false);
   // Over the page on small screens, so it needs its own background there.
   const overlay = useMedia()["max-md"] ?? false;
-  const formName = `chat-client-channel-${useId()}`;
+  const formName = `chat-client-search-${useId()}`;
   const rowBaseId = useId();
   const nextIdRef = useRef(0);
   const composerRef = useRef<HTMLTextAreaElement>(null);
@@ -1521,8 +1914,18 @@ export const ChatClient = ({
   const timeline = channelMessages.filter(
     message => message.threadId === undefined
   );
+  // The channel's authors, and the user (whose `details` win).
+  const people = new Map(
+    [...channelMessages.map(message => message.author), user].map(person => [
+      person.name,
+      person
+    ])
+  );
   const threadRoot = threadId === undefined ? undefined : byId.get(threadId);
   const canSend = Boolean(active && !active.invite && !active.readOnly);
+  const canEditChannel = Boolean(
+    onEditChannel && active?.moderator && !active.direct
+  );
   const typingText = formatChatClientTyping(typing);
   const time = new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
@@ -1600,19 +2003,39 @@ export const ChatClient = ({
     }
   };
 
-  const add = async (typed: string, topic: string, isPrivate: boolean) => {
-    const name = toChatClientChannelName(typed);
+  /** Changes `channel`, or adds a channel (and opens it) without one. */
+  const saveChannel = async (
+    values: ChannelValues,
+    channel?: ChatClientChannel
+  ) => {
+    const name = toChatClientChannelName(values.name);
     if (!name) {
+      return;
+    }
+    // Empty fields are left out (or cleared).
+    const fields = {
+      name,
+      topic: values.topic.trim() || undefined,
+      description: values.description.trim() || undefined,
+      avatar: values.avatar,
+      private: values.private || undefined
+    };
+    if (channel) {
+      await onEditChannel?.(withoutUndefined({ ...channel, ...fields }));
+      updateChannel(channel.id, item =>
+        withoutUndefined({ ...item, ...fields })
+      );
+
       return;
     }
     const existing = channels.find(item => item.name === name);
     if (!existing) {
-      const created: ChatClientChannel = {
+      // Whoever adds a channel moderates it.
+      const created = withoutUndefined({
         id: name,
-        name,
-        ...(topic.trim() ? { topic: topic.trim() } : {}),
-        ...(isPrivate ? { private: true } : {})
-      };
+        ...fields,
+        moderator: true
+      });
       await onAddChannel?.(created);
       setChannels(current => [...current, created]);
     }
@@ -1742,6 +2165,7 @@ export const ChatClient = ({
     time,
     byId,
     replies,
+    people,
     rowId: (id, place) => `${rowBaseId}-${place}-${id}`,
     react: canSend
       ? (message, key) => {
@@ -1899,7 +2323,7 @@ export const ChatClient = ({
           <NavigationSidebar aria-label="Channels">
             <NavigationSidebar.Header>
               <Form
-                name={`${formName}-search`}
+                name={formName}
                 {...({ role: "search" } as object)}
                 initialValues={{ query: "" }}>
                 <Field
@@ -1943,7 +2367,7 @@ export const ChatClient = ({
                           color="currentColor"
                         />
                       }
-                      onPress={() => setAdding(true)}>
+                      onPress={() => setChannelDialog({ open: true })}>
                       Add channel
                     </NavigationSidebar.Item>
                   ) : null}
@@ -2112,7 +2536,10 @@ export const ChatClient = ({
                     )}
                   </Button>
                 ) : null}
-                {onMutedChange || onSettingsPress || onLeaveChannel ? (
+                {onMutedChange ||
+                canEditChannel ||
+                onSettingsPress ||
+                onLeaveChannel ? (
                   <ContextMenu
                     size="sm"
                     placement="bottom-end"
@@ -2120,8 +2547,12 @@ export const ChatClient = ({
                     onOpenChange={setMenuOpen}
                     onValueChange={(value: string) => {
                       setMenuOpen(false);
+                      menuOpensDialogRef.current =
+                        value === "edit" || value === "leave";
                       if (value === "mute") {
                         void toggleMuted(active);
+                      } else if (value === "edit") {
+                        setChannelDialog({ open: true, channel: active });
                       } else if (value === "settings") {
                         onSettingsPress?.(active);
                       } else {
@@ -2133,12 +2564,25 @@ export const ChatClient = ({
                         <DotsHorizontal />
                       </IconButton>
                     </ContextMenu.Trigger>
-                    <ContextMenu.Content>
+                    <ContextMenu.Content
+                      onCloseAutoFocus={event => {
+                        if (menuOpensDialogRef.current) {
+                          menuOpensDialogRef.current = false;
+                          event.cancel();
+                        }
+                      }}>
                       <ContextMenu.Content.ScrollView>
                         {onMutedChange ? (
                           <ContextMenu.Item value="mute">
                             <ContextMenu.Item.Text>
                               {active.muted ? "Unmute" : "Mute"}
+                            </ContextMenu.Item.Text>
+                          </ContextMenu.Item>
+                        ) : null}
+                        {canEditChannel ? (
+                          <ContextMenu.Item value="edit">
+                            <ContextMenu.Item.Text>
+                              Edit channel
                             </ContextMenu.Item.Text>
                           </ContextMenu.Item>
                         ) : null}
@@ -2184,11 +2628,17 @@ export const ChatClient = ({
                       ? `${active.invite.from.name} invited you to #${active.name}`
                       : `You're invited to #${active.name}`}
                 </BodyText>
-                {active.topic ? (
-                  <BodyText size="sm" color="subtle" textAlign="center">
-                    {active.topic}
-                  </BodyText>
-                ) : null}
+                {[active.topic, active.description].map(text =>
+                  text ? (
+                    <BodyText
+                      key={text}
+                      size="sm"
+                      color="subtle"
+                      textAlign="center">
+                      {text}
+                    </BodyText>
+                  ) : null
+                )}
                 {onInviteResponse ? (
                   <View flexDirection="row" gap="xl" marginTop="xl">
                     <Button
@@ -2207,7 +2657,11 @@ export const ChatClient = ({
             ) : timeline.length === 0 && !active?.hasMore ? (
               <Chat.EmptyState
                 icon={
-                  <Hash aria-hidden={true} size={32} color="currentColor" />
+                  active ? (
+                    <ChannelIcon channel={active} large={true} />
+                  ) : (
+                    <Hash aria-hidden={true} size={32} color="currentColor" />
+                  )
                 }
                 title={
                   active
@@ -2216,7 +2670,8 @@ export const ChatClient = ({
                 }
                 description={
                   active
-                    ? "This is the start of the channel. Say hello!"
+                    ? (active.description ??
+                      "This is the start of the channel. Say hello!")
                     : "Add a channel to start talking."
                 }
               />
@@ -2244,25 +2699,28 @@ export const ChatClient = ({
             )}
             <View
               flexDirection="row"
-              alignItems="center"
+              alignItems="baseline"
               gap="lg"
               flexShrink={0}
               minHeight={28}
               paddingHorizontal="4xl"
-              paddingBottom="lg"
+              paddingBottom="2xl"
               aria-live="polite">
               {typingText ? (
                 <>
-                  <Text display="flex" color="subtle">
-                    <Loading
-                      aria-hidden={true}
-                      size={14}
-                      color="currentColor"
-                    />
-                  </Text>
                   <BodyText size="xs" color="subtle">
                     {typingText}
                   </BodyText>
+                  {/* Baseline-aligned by the icon's bottom; the dots sit
+                      7.9px (of 18) above it, so drop them onto the text. */}
+                  <Text display="flex" color="subtle" y={8}>
+                    <DotsHorizontal
+                      aria-hidden={true}
+                      variant="loop"
+                      size={18}
+                      color="currentColor"
+                    />
+                  </Text>
                 </>
               ) : null}
             </View>
@@ -2382,71 +2840,19 @@ export const ChatClient = ({
             ) : null}
           </View>
         ) : null}
-        {onAddChannel ? (
-          <Modal open={adding} onOpenChange={setAdding}>
-            <Modal.Frame>
-              <Modal.Content>
-                <Modal.Header closable={true}>
-                  <Modal.Title>Add channel</Modal.Title>
-                </Modal.Header>
-                <FocusFirstField />
-                <Form
-                  name={formName}
-                  initialValues={{ channelName: "", topic: "", private: false }}
-                  onSubmit={async ({ get, atoms }) => {
-                    const values = get(atoms.values);
-                    await add(
-                      String(values.channelName ?? ""),
-                      String(values.topic ?? ""),
-                      Boolean(values.private)
-                    );
-                    setAdding(false);
-                  }}>
-                  <View gap="6xl">
-                    <Field name="channelName" required={true}>
-                      <Field.Label>Channel name</Field.Label>
-                      <Input>
-                        <Input.TextBox>
-                          <Input.TextBox.Value placeholder="e.g. launch-room" />
-                        </Input.TextBox>
-                      </Input>
-                    </Field>
-                    <Field name="topic">
-                      <Field.Label>Topic</Field.Label>
-                      <Input>
-                        <Input.TextBox>
-                          <Input.TextBox.Value placeholder="What it's for" />
-                        </Input.TextBox>
-                      </Input>
-                    </Field>
-                    <Field name="private">
-                      <View flexDirection="row" alignItems="center" gap="xl">
-                        <Switch size="sm" />
-                        <Field.Label paddingBottom={0}>
-                          Private: only people who are invited can join
-                        </Field.Label>
-                      </View>
-                    </Field>
-                  </View>
-                </Form>
-              </Modal.Content>
-              <Modal.Footer>
-                <Modal.Footer.Actions.Secondary>
-                  <Button variant="secondary" onPress={() => setAdding(false)}>
-                    <Button.Text>Cancel</Button.Text>
-                  </Button>
-                </Modal.Footer.Actions.Secondary>
-                <Modal.Footer.Actions.Primary>
-                  <Button
-                    variant="primary"
-                    type="submit"
-                    {...({ form: formName } as object)}>
-                    <Button.Text>Add</Button.Text>
-                  </Button>
-                </Modal.Footer.Actions.Primary>
-              </Modal.Footer>
-            </Modal.Frame>
-          </Modal>
+        {onAddChannel || onEditChannel ? (
+          <ChannelDialog
+            open={channelDialog.open}
+            onOpenChange={open =>
+              setChannelDialog(current => ({ ...current, open }))
+            }
+            channel={channelDialog.channel}
+            channels={channels}
+            onSave={async values => {
+              await saveChannel(values, channelDialog.channel);
+              setChannelDialog(current => ({ ...current, open: false }));
+            }}
+          />
         ) : null}
         <Confirm request={confirm} onClose={() => setConfirm(undefined)} />
       </View>

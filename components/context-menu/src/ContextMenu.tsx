@@ -86,6 +86,7 @@ interface ContextMenuContextValue {
   value?: string;
   onValueChange?: (value: string) => void;
   variant?: ContainerVariant;
+  separator: boolean;
 }
 
 // A hovered, focused or highlighted item's background on each filled menu;
@@ -128,7 +129,7 @@ const getItemColor = ({
 // Frames take `size` from the item rather than through `context`: a styled
 // `context` merges every value (including `value`) into the frame's props.
 const ContextMenuContext = createStyledContext<ContextMenuContextValue, "size">(
-  { size: "md" },
+  { size: "md", separator: true },
   { keys: ["size"] }
 );
 
@@ -160,6 +161,14 @@ export interface ContextMenuExtraProps {
    * Called with an item's `value` when that item is pressed.
    */
   onValueChange?: (value: string) => void;
+
+  /**
+   * Draws a rule between items. When `false`, items have no rule, the menu
+   * drops its horizontal padding and the item highlights touch, so a hovered
+   * item fills the menu's full width. Rules a consumer draws itself (such as
+   * between group headings and items) are kept. Defaults to `true`.
+   */
+  separator?: boolean;
 }
 
 /**
@@ -174,6 +183,7 @@ const ContextMenuFrame = createStyledHOC(
       value,
       onValueChange,
       variant,
+      separator = true,
       ...props
     }: Omit<GetProps<typeof Popover>, "size" | "variant"> &
       ContextMenuExtraProps,
@@ -183,7 +193,8 @@ const ContextMenuFrame = createStyledHOC(
       size={size}
       value={value}
       onValueChange={onValueChange}
-      variant={variant}>
+      variant={variant}
+      separator={separator}>
       <Popover
         ref={forwardedRef}
         variant={variant}
@@ -206,7 +217,7 @@ const ContextMenuContent = ({
   children,
   ...props
 }: ContextMenuContentProps): JSX.Element => {
-  const { size } = ContextMenuContext.useStyledContext();
+  const { size, separator } = ContextMenuContext.useStyledContext();
   const { contentHorizontalPadding, contentVerticalPadding, contentGap } = getContextMenuSize(size);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const [narrow, setNarrow] = useState(false);
@@ -233,7 +244,8 @@ const ContextMenuContent = ({
       // side it placed (or flipped) the menu, less `stayInFrame`'s 10px. The
       // scroll view shrinks to fit.
       maxHeight="calc(var(--tamagui-popper-available-height, 100vh) - 10px)"
-      paddingHorizontal={contentHorizontalPadding}
+      // Without separators, item highlights run edge to edge.
+      paddingHorizontal={separator ? contentHorizontalPadding : 0}
       paddingVertical={contentVerticalPadding}
       {...props}>
       {/* Adapted to a sheet, only the children render, so they carry the
@@ -528,7 +540,8 @@ const ContextMenuItem = ({
     size,
     value: selectedValue,
     onValueChange,
-    variant
+    variant,
+    separator
   } = ContextMenuContext.useStyledContext();
 
   const disabled = Boolean(disabledProp);
@@ -602,6 +615,9 @@ const ContextMenuItem = ({
               ? highlight
               : `transparent group-hover/item:${highlight} group-focus-visible/item:${highlight}`
         })}
+        // Without separators, adjacent highlights touch: full-height,
+        // square rows rather than inset rounded pills.
+        {...(!separator && { top: 0, bottom: 0, borderRadius: 0 })}
       />
       {/* Only the content: the hover background stays the menu's. */}
       <Theme name={theme}>
@@ -654,7 +670,9 @@ const ContextMenuItem = ({
           )}
         </ContextMenuItemGroup>
       </Theme>
-      <ContextMenuItemDivider size={size} data-context-menu-item-divider />
+      {separator && (
+        <ContextMenuItemDivider size={size} data-context-menu-item-divider />
+      )}
     </ContextMenuItemFrame>
   );
 

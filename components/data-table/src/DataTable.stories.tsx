@@ -18,6 +18,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import {
+  Briefcase,
   CloseSquare,
   ConfirmCircle,
   Download,
@@ -26,7 +27,6 @@ import {
 } from "@cyclone-ui/icons";
 import { TableCellText, TableTagsCell } from "@cyclone-ui/table";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Avatar } from "@tamagui/avatar";
 import { View } from "@tamagui/core";
 import { createColumnHelper } from "@tanstack/react-table";
 import type { ComponentType } from "react";
@@ -46,6 +46,7 @@ import {
   DataTableCell,
   DataTableHeader
 } from "./DataTable";
+import { DataTableAvatarCell } from "./DataTableCells";
 
 // Stories only pass `data`; the custom `render` below supplies `columns`.
 type DataTableStoryArgs = Omit<DataTableProps<Person>, "options"> & {
@@ -221,29 +222,25 @@ const columns = [
     row => ({
       fullName: row.fullName,
       userName: row.userName,
-      image: row.avatar
+      image: row.avatar,
+      role: row.role
     }),
     {
+      // Hover or focus an avatar for a card about the person.
       cell: info => {
-        const { fullName, userName, image } = info.getValue();
+        const { fullName, userName, image, role } = info.getValue();
 
         return (
-          <View
-            flexDirection="row"
-            alignItems="center"
-            gap="3xl"
-            marginLeft="xl">
-            <Avatar circular size="12xl">
-              <Avatar.Image aria-label="Profile image" src={image} />
-              <Avatar.Fallback backgroundColor="gray6" />
-            </Avatar>
-            <View flexDirection="column">
-              <TableCellText>{fullName}</TableCellText>
-              <TableCellText size="xxs" color="subtle">
-                {userName}
-              </TableCellText>
-            </View>
-          </View>
+          <DataTableAvatarCell
+            name={fullName}
+            description={userName}
+            src={image}
+            size="md"
+            details={{
+              username: userName.replace(/^@/, ""),
+              items: [{ icon: Briefcase, label: role }]
+            }}
+          />
         );
       },
       header: DataTableHeader,

@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Avatar } from "@cyclone-ui/avatar";
 import {
   Account,
   Briefcase,
@@ -122,7 +123,24 @@ const meta: Meta<typeof NavigationSidebar> = {
         </NavigationSidebar.Group>
       </NavigationSidebar.Body>
       <NavigationSidebar.Footer>
-        <NavigationSidebar.Account name="Dana Mireles" description="Admin" />
+        <NavigationSidebar.Account
+          name="Dana Mireles"
+          description="Admin"
+          avatar={
+            // Hover or focus it for a card about the user.
+            <Avatar
+              name="Dana Mireles"
+              size="sm"
+              details={{
+                statusEmoji: "📦",
+                statusMessage: "Reviewing Q3 carrier contracts",
+                username: "dana",
+                description: "Operations admin at Northwind Logistics.",
+                items: [{ icon: Briefcase, label: "Operations" }]
+              }}
+            />
+          }
+        />
       </NavigationSidebar.Footer>
     </NavigationSidebar>
   )
@@ -154,6 +172,9 @@ export const Default: Story = {
       canvas.getByRole("button", { name: "Settings" })
     ).toHaveAttribute("aria-disabled", "true");
     await expect(canvas.getByText("DM")).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Dana Mireles" })
+    ).toHaveAttribute("aria-expanded", "false");
   }
 };
 

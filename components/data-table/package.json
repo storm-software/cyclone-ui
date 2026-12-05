@@ -64,7 +64,6 @@
   },
   "devDependencies": {
     "@storybook/react-vite": "catalog:",
-    "@tamagui/avatar": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-native": "catalog:"

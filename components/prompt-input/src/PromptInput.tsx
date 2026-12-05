@@ -22,7 +22,14 @@ import type { AttachmentProps } from "@cyclone-ui/attachment";
 import { Attachment } from "@cyclone-ui/attachment";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import { ArrowUp, Loading, Plus, Square } from "@cyclone-ui/icons";
+import {
+  ArrowUp,
+  AudioLines,
+  Loading,
+  Microphone,
+  Plus,
+  Square
+} from "@cyclone-ui/icons";
 import { InputValue } from "@cyclone-ui/input/InputValue";
 import type { GetProps, TamaguiElement, ViewProps } from "@tamagui/core";
 import {
@@ -41,7 +48,14 @@ import type {
   ReactNode,
   RefObject
 } from "react";
-import { createContext, forwardRef, use, useRef, useState } from "react";
+import {
+  createContext,
+  forwardRef,
+  use,
+  useEffect,
+  useRef,
+  useState
+} from "react";
 
 /** The status of a chat, as the AI SDK's `useChat` reports it. */
 export type ChatStatus = "submitted" | "streaming" | "ready" | "error";
@@ -89,6 +103,8 @@ export interface PromptInputContextValue {
   openFileDialog: () => void;
   status: ChatStatus;
   onStop?: () => void;
+  /** Turns recorded speech into text; see `PromptInputProps.onTranscribe`. */
+  onTranscribe?: (audio: Blob) => string | Promise<string>;
   /** Whether there is text or a file to send and no reply is on its way. */
   canSend: boolean;
   /** Sends the message, as the form's submit does. */
@@ -175,6 +191,13 @@ export type PromptInputProps = Omit<ViewProps, "onSubmit"> & {
   /** Called when attached files are turned away. */
   onError?: (error: PromptInputError) => void;
   /**
+   * Turns a recording into text, such as with a speech-to-text API. While set
+   * (on the web), the footer shows a microphone button: pressing it records,
+   * pressing it again stops, and the text this returns is added to the
+   * message.
+   */
+  onTranscribe?: (audio: Blob) => string | Promise<string>;
+  /**
    * Custom parts. Defaults to a `PromptInput.Header`, a `PromptInput.Textarea`
    * and a `PromptInput.Footer` with an attach and a submit button.
    */
@@ -200,6 +223,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
       maxFiles,
       maxFileSize,
       onError,
+      onTranscribe,
       children,
       ...props
     },
@@ -288,6 +312,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
       openFileDialog: () => inputRef.current?.click(),
       status,
       onStop,
+      onTranscribe,
       canSend,
       submit,
       textareaRef,
@@ -360,6 +385,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
               <PromptInputFooter>
                 <PromptInputTools>
                   <PromptInputAddAttachments />
+                  <PromptInputMicrophone />
                 </PromptInputTools>
                 <PromptInputSubmit />
               </PromptInputFooter>
@@ -590,6 +616,110 @@ const PromptInputAddAttachments = forwardRef<
 
 PromptInputAddAttachments.displayName = "PromptInput.AddAttachments";
 
+export type PromptInputMicrophoneProps = ButtonProps;
+
+/**
+ * A round ghost button that dictates the message: a microphone that starts
+ * recording, sound bars while it records (press again to stop) and a spinner
+ * while `onTranscribe` turns the recording into text. It renders nothing
+ * without `onTranscribe`, and on native.
+ */
+const PromptInputMicrophone = forwardRef<
+  TamaguiElement,
+  PromptInputMicrophoneProps
+>(({ onPress, ...props }, forwardedRef) => {
+  const { onTranscribe, setText, textareaRef } = usePromptInput();
+  const [state, setState] = useState<"idle" | "recording" | "transcribing">(
+    "idle"
+  );
+  const recorderRef = useRef<MediaRecorder | null>(null);
+
+  // Leaving mid-recording turns the microphone off and drops the recording.
+  useEffect(
+    () => () => {
+      const recorder = recorderRef.current;
+      if (recorder) {
+        recorder.onstop = null;
+        recorder.stream.getTracks().forEach(track => track.stop());
+      }
+    },
+    []
+  );
+
+  if (!isWeb || !onTranscribe) return null;
+
+  const start = async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const recorder = new MediaRecorder(stream);
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = event => chunks.push(event.data);
+    recorder.onstop = async () => {
+      recorderRef.current = null;
+      stream.getTracks().forEach(track => track.stop());
+      setState("transcribing");
+      try {
+        const transcript = (
+          await onTranscribe(new Blob(chunks, { type: recorder.mimeType }))
+        ).trim();
+        // The text box's value now, in case it was edited while recording.
+        const current = textareaRef.current?.value.trimEnd() ?? "";
+        if (transcript) {
+          setText(current ? `${current} ${transcript}` : transcript);
+        }
+      } finally {
+        setState("idle");
+        textareaRef.current?.focus();
+      }
+    };
+    recorderRef.current = recorder;
+    recorder.start();
+    setState("recording");
+  };
+
+  const label =
+    state === "recording"
+      ? "Stop recording"
+      : state === "transcribing"
+        ? "Transcribing"
+        : "Dictate";
+
+  return (
+    <Button
+      ref={forwardedRef}
+      variant="ghost"
+      size="sm"
+      circular={true}
+      flexGrow={0}
+      aria-label={label}
+      aria-pressed={state === "recording"}
+      disabled={state === "transcribing"}
+      tooltip={label}
+      {...props}
+      onPress={event => {
+        onPress?.(event);
+        if (state === "recording") {
+          recorderRef.current?.stop();
+        } else if (state === "idle") {
+          // ponytail: a refused microphone leaves the button idle; surface it
+          // through `onError` if people need to be told why.
+          start().catch(() => setState("idle"));
+        }
+      }}>
+      <Button.Icon>
+        {state === "recording" ? (
+          <AudioLines variant="loop" />
+        ) : state === "transcribing" ? (
+          <Loading />
+        ) : (
+          <Microphone />
+        )}
+      </Button.Icon>
+    </Button>
+  );
+});
+
+PromptInputMicrophone.displayName = "PromptInput.Microphone";
+
 export type PromptInputSubmitProps = ButtonProps;
 
 /**
@@ -644,6 +774,7 @@ export const PromptInput = withStaticProperties(PromptInputRoot, {
   Footer: PromptInputFooter,
   Tools: PromptInputTools,
   AddAttachments: PromptInputAddAttachments,
+  Microphone: PromptInputMicrophone,
   Submit: PromptInputSubmit
 });
 
@@ -656,6 +787,7 @@ export {
   PromptInputAttachment,
   PromptInputFooter,
   PromptInputHeader,
+  PromptInputMicrophone,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools

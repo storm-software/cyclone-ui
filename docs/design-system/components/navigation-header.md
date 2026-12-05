@@ -90,6 +90,9 @@ Every part except `NavigationHeader` is a slot. A slot renders nothing by itself
   <NavigationHeader.Search />
   <NavigationHeader.ThemeToggler />
   <NavigationHeader.Actions />
+  <NavigationHeader.Account>
+    <ContextMenu.Item />
+  </NavigationHeader.Account>
   <NavigationHeader.Social>
     <NavigationHeader.Social.Link />
   </NavigationHeader.Social>
@@ -108,11 +111,12 @@ Every part except `NavigationHeader` is a slot. A slot renders nothing by itself
 | `NavigationHeader.Search` | A [`SearchDialog`](./search-dialog.md) after the navigation | A search button and dialog. |
 | `NavigationHeader.ThemeToggler` | A [`ThemeToggler`](./theme-toggler.md) after the search | A light and dark mode toggle. |
 | `NavigationHeader.Actions` | Its children at the end of the bar (from `xl` up). In the compact menu, each action is stretched to full width under a `hairline` border. | Account and sign-up actions. |
+| `NavigationHeader.Account` | The signed-in user's [`Avatar`](./avatar.md) as a button at the end of the bar, at every width. It opens a [`ContextMenu`](./context-menu.md) headed by the `name` and `description`, with a rule under the heading and full-width items with no rule between them (`separator={false}`). With `notifications`, the menu starts with a Notifications item that shows the unread count and opens [`Notifications`](./notifications.md) in place of the menu, and a [`Badge`](./badge.md) dot on the avatar marks unread notifications. | The account menu, such as Account and Sign out. The avatar, menu and notification center load only when the slot is rendered. |
 | `NavigationHeader.Social` | A `<nav>` with `aria-label` at the bottom of the compact menu | Social links. They show only in the compact menu. `label` defaults to `"Social links"`. |
 | `NavigationHeader.Social.Link` | A [`Link`](./link.md) with `target="_blank"`, `rel="noopener noreferrer"`, and `aria-label`, that holds the icon | One icon link to a social profile. |
 | `NavigationHeader.MenuButton` | Sets the label of the menu button. The header always renders the button below `xl`: a circular ghost [`Button`](./button.md) with an animated menu icon and a `tooltip`. | Opens and closes the compact menu. `label` defaults to `"Navigation menu"`. |
 
-`NavigationHeaderLogoSlot`, `NavigationHeaderNavigationSlot`, `NavigationHeaderItemSlot`, `NavigationHeaderGroupSlot`, `NavigationHeaderLinkSlot`, `NavigationHeaderSearchSlot`, `NavigationHeaderThemeTogglerSlot`, `NavigationHeaderActionsSlot`, `NavigationHeaderSocialSlot`, `NavigationHeaderSocialLinkSlot`, and `NavigationHeaderMenuButtonSlotComponent` are also exported by name. Use them in React Server Components, which cannot read `NavigationHeader.Logo` from a client module.
+`NavigationHeaderLogoSlot`, `NavigationHeaderNavigationSlot`, `NavigationHeaderItemSlot`, `NavigationHeaderGroupSlot`, `NavigationHeaderLinkSlot`, `NavigationHeaderSearchSlot`, `NavigationHeaderThemeTogglerSlot`, `NavigationHeaderActionsSlot`, `NavigationHeaderAccountSlot`, `NavigationHeaderSocialSlot`, `NavigationHeaderSocialLinkSlot`, and `NavigationHeaderMenuButtonSlotComponent` are also exported by name. Use them in React Server Components, which cannot read `NavigationHeader.Logo` from a client module.
 
 ## Examples
 
@@ -121,7 +125,7 @@ The examples are the stories in [`NavigationHeader.stories.tsx`](../../../compon
 | Stories | What they show |
 | --- | --- |
 | `Default` | The full header: a logo, five items (two with mega menus, one with an active `ChatGPT` link), a search, a theme toggle, `Log in` and `Get started` actions, and GitHub and Discord social links. |
-| `SignedIn` | The logo, the navigation, and a circular profile button as the only action. It has no search, theme toggle, or social links. |
+| `SignedIn` | `NavigationHeader.Account` in place of the actions: the avatar opens Notifications (two unread, so the avatar has a dot), Account, and a `danger` Sign out. |
 | `Transparent`, `Dotted` | The `transparent` (blurred, translucent) and `dotted` backgrounds. |
 | `TransparentAtTop` | `transparentAtTop`: the background is hidden at the top of the page and shows when the page scrolls. |
 | `Compact` | The `mobile2` viewport, with the menu button and the compact menu. |
@@ -184,6 +188,31 @@ The examples are the stories in [`NavigationHeader.stories.tsx`](../../../compon
 
 Each takes `children` (`ReactNode`, required).
 
+### `NavigationHeader.Account`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | - | Required. The user's name: the avatar's initials and the menu heading. |
+| `description` | `ReactNode` | - | A second line under the name, such as the email. |
+| `src` | `string \| null` | - | The avatar image URL. |
+| `label` | `string` | `"Account"` | The avatar button's accessible name. With unread notifications it reads `"<label>, <n> unread notifications"`. |
+| `children` | `ReactNode` | - | `ContextMenu.Item`s. Pressing an item with a `value` closes the menu. |
+| `notifications` | `NotificationsProps` | - | Adds the Notifications item and the unread dot. Controlled (`notifications` + `onNotificationsChange`) or uncontrolled (`defaultNotifications`), like [`Notifications`](./notifications.md). |
+
+```tsx
+<NavigationHeader.Account
+  name="Dana Mireles"
+  description="dana@northwind.com"
+  notifications={{ notifications, onNotificationsChange: setNotifications }}>
+  <ContextMenu.Item value="account" onPress={openAccount}>
+    <ContextMenu.Item.Label>Account</ContextMenu.Item.Label>
+  </ContextMenu.Item>
+  <ContextMenu.Item value="sign-out" theme="danger" onPress={signOut}>
+    <ContextMenu.Item.Label>Sign out</ContextMenu.Item.Label>
+  </ContextMenu.Item>
+</NavigationHeader.Account>
+```
+
 ### `NavigationHeader.Social` and `NavigationHeader.Social.Link`
 
 | Part | Prop | Type | Default | Description |
@@ -237,6 +266,7 @@ While the page is at the top, the logo and the center of the bar (navigation, se
 - **Current page.** Active items and links have `aria-current="page"`.
 - **Menu button.** It has `aria-expanded`, `aria-controls` (the compact menu), and an `aria-label` of `"Open <label>"` or `"Close <label>"`. Its icon is hidden from screen readers.
 - **Closed compact menu.** It stays mounted so it can fade out. It is marked `inert`, so the hidden links leave the tab order and the accessibility tree.
+- **Account.** The avatar is a button whose `aria-label` includes the unread count. The menu and the notification center close with `Escape` and return focus to it.
 - **Social links.** Each link has an `aria-label`. The icon is hidden from screen readers.
 - **Focus.** Item and social links show a 2 px `primary` outline on keyboard focus.
 - **Reduced motion.** With `prefers-reduced-motion: reduce`, the header skips the scale, the mega menu reveal, the staggered entrance, the compact menu fade, and the background fade.
@@ -244,6 +274,8 @@ While the page is at the top, the logo and the center of the bar (navigation, se
 ## Related
 
 - [Navigation sidebar](./navigation-sidebar.md)
+- [Notifications](./notifications.md)
+- [Context menu](./context-menu.md)
 - [Footer](./footer.md)
 - [Search dialog](./search-dialog.md)
 - [Theme Toggler](./theme-toggler.md)
@@ -253,4 +285,5 @@ While the page is at the top, the logo and the center of the bar (navigation, se
 ## Source
 
 - [`components/navigation-header/src/NavigationHeader.tsx`](../../../components/navigation-header/src/NavigationHeader.tsx)
+- [`components/navigation-header/src/NavigationHeaderAccount.tsx`](../../../components/navigation-header/src/NavigationHeaderAccount.tsx)
 - [`components/navigation-header/src/NavigationHeader.stories.tsx`](../../../components/navigation-header/src/NavigationHeader.stories.tsx) (title: `Blocks/NavigationHeader`)

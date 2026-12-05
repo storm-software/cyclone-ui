@@ -99,6 +99,7 @@ The examples are the stories in [`ContextMenu.stories.tsx`](../../../components/
 | Stories | What they show |
 | --- | --- |
 | `Base` | Six actions. The play function selects "Rename", reopens the menu, and checks that "Rename" has a check mark. "Delete" is disabled: it shows a lock, and a press does not close the menu. A long action ends in an ellipsis, and hover shows its full text in a tooltip. |
+| `WithoutSeparators` | `separator={false}`: no rule between items, and a hovered item's highlight fills the menu's width. The play function checks that no item rule renders and that the highlight covers the whole row. |
 | `SmallSize`, `LargeSize` | The `sm` and `lg` sizes. |
 | `Primary`, `Secondary`, `Tertiary`, `Outlined`, `Floating` | Each of these `variant` values. On `primary` and `secondary`, the items use `on-primary` and `on-secondary`. |
 | `Accented`, `Glass`, `Flat` | The `accented`, `glass`, and `shadowStyle="flat"` surface props. |
@@ -116,6 +117,7 @@ The examples are the stories in [`ContextMenu.stories.tsx`](../../../components/
 | `value` | `string` | - | The selected item. That item shows a check mark. |
 | `onValueChange` | `(value: string) => void` | - | Called with the pressed item's `value`. |
 | `variant` | [Container](./container.md) variant | - | The menu surface, passed to [Popover](./popover.md#variants) with its other surface props (`shadowStyle`, `glass`, `noise`, `accented`). On `primary` and `secondary`, item text, icons, and indicators use `on-primary` / `on-secondary` (`primary` on `secondary` with the uncolored base theme). Hovered, focused, and highlighted items use `primary-hovered`, `secondary-hovered`, or `surface-hovered` on the `primary`, `secondary`, and `tertiary` menus, and `floating-active` on the others. Unset, the menu uses the `Popover` default, `elevated`. |
+| `separator` | `boolean` | `true` | Draws a hairline rule between items. When `false`, items have no rule, the menu drops its horizontal padding, and item highlights are square and full height, so a hovered item fills the menu's width and adjacent rows touch. Rules that a consumer draws itself, such as [Model Selector](./model-selector.md)'s rule between groups and their headings, are kept. In the small-screen sheet, the sheet's own padding still applies. |
 
 ### `ContextMenu.Item`
 

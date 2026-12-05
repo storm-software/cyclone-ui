@@ -18,6 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/kbd": "workspace:*",

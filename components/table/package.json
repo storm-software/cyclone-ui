@@ -27,8 +27,8 @@
     "react-native-svg": "catalog:"
   },
   "devDependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
     "@storybook/react-vite": "catalog:",
-    "@tamagui/avatar": "catalog:",
     "@tanstack/react-table": "^8.21.3",
     "react": "catalog:",
     "react-dom": "catalog:",

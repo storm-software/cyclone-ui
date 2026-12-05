@@ -72,6 +72,9 @@
       "path": "../switch"
     },
     {
+      "path": "../text-area"
+    },
+    {
       "path": "../topographic-background"
     }
   ],

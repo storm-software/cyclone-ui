@@ -73,7 +73,7 @@ An `EmailClient` block, a port of the UI of Cloudflare's [Agentic Inbox](https:/
 - `EmailClient.Sidebar`: the mailbox, Compose, the system folders with unread counts, and custom folders with a New folder dialog. It opens over the page on small screens.
 - `EmailClient.Header`: a search box whose magnifier submits (as Enter does) and that clears with a button, and agent and settings toggles.
 - `EmailClient.List` and `EmailClient.SearchResults`: unread dots, stars, participants, message counts, draft and needs-reply markers, snippets, hover (and keyboard) actions, placeholders, per-folder empty states and pages. Search results highlight the matched words.
-- `EmailClient.Thread`: reply, reply all, forward, star, mark read, move to folder, view source and delete; collapsible messages; drafts with Send, Edit and Discard; attachments in a preview dialog.
+- `EmailClient.Thread`: reply, reply all, forward, star, mark read, move to folder, view source and delete; collapsible messages; drafts with Send, Edit and Discard; attachment chips (`@cyclone-ui/attachment`) that open in a preview dialog.
 - `EmailClient.Compose`: To, CC/BCC, Subject and a rich text editor, with Discard, Save as Draft and Send, as a panel or a modal. `getComposeValues` fills it for a reply, reply all or forward.
 - `EmailClient.Body`: email HTML sanitized with DOMPurify, in a sandboxed `iframe` that can't run scripts and grows to fit. Emails without their own colors take the theme's.
 - `EmailClient.Agent`: the email agent's chat (AI SDK `UIMessage`s, tool calls as lines, "Edit & send in composer") and an MCP tab with the server URL and its tools.

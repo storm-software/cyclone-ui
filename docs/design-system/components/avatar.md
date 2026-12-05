@@ -116,7 +116,7 @@ The examples are the stories in [`Avatar.stories.tsx`](../../../components/avata
 | `onUpload`    | `(file: File) => void \| Promise<void>`                 | -       | Called with the cropped, square image. The avatar shows the image immediately. While a returned promise is pending, it shows a spinner. A rejected promise restores the previous image. |
 | `details`     | `AvatarDetails`                                         | -       | Shows a card of details about the person when the avatar is hovered, focused, or pressed. The avatar becomes a button that opens it. Ignored when `editable` is set, because hovering an editable avatar shows its upload button. See [Details](#details). |
 
-The package also exports the `AvatarProps`, `AvatarSize`, `AvatarDetails`, and `AvatarDetailsItem` types.
+The package also exports the `AvatarProps`, `AvatarSize`, `AvatarDetails`, `AvatarDetailsItem`, and `AvatarDetailsCardProps` types.
 
 ### Details
 
@@ -132,6 +132,23 @@ Every field of `AvatarDetails` is optional. A row or section without a value doe
 | `items`         | `AvatarDetailsItem[]` | Facts about the person, one per row, such as the teams they belong to.                                       |
 
 Each `AvatarDetailsItem` has a `label` (`ReactNode`, which can hold a [Link](./link.md)) and an optional `icon` (`ComponentType<IconProps>`, such as `OrganizationChart` from [Icons](../icons/index.md)). The icon renders at 16 px in the `subtle` color, the same color as the label.
+
+### Other triggers
+
+`AvatarDetailsCard` opens the same card from another element, such as an `@` mention of the person in a message ([Chat Client](./chat-client.md) does this). Pass `details`, the person's `name`, the `avatar` to show at the top of the card (an `xl` `Avatar` with `aria-hidden`), and the trigger as its only child. The child is rendered as the popover's trigger, so make it a `<button type="button">`; it opens the card on hover, keyboard focus, or press, like the avatar.
+
+```tsx
+import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar"
+
+<AvatarDetailsCard
+  details={details}
+  name="Ada Lovelace"
+  avatar={<Avatar aria-hidden name="Ada Lovelace" size="xl" />}>
+  <BodyText render="button" type="button">
+    @Ada Lovelace
+  </BodyText>
+</AvatarDetailsCard>
+```
 
 ## Sizes
 

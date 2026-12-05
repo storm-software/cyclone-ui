@@ -67,6 +67,9 @@ const ModelSelectorRoot = ({
   onOpenChange,
   onValueChange,
   size = "md",
+  // Full-width rows under the group headings; `ModelSelector.Separator`
+  // still rules the groups apart.
+  separator = false,
   ...props
 }: ModelSelectorProps): JSX.Element => {
   const [open, setOpen] = useControllableState({
@@ -79,6 +82,7 @@ const ModelSelectorRoot = ({
     <ModelSelectorSizeContext value={size}>
       <ContextMenu
         size={size}
+        separator={separator}
         {...props}
         open={open}
         onOpenChange={(next: boolean) => setOpen(next)}

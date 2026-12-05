@@ -2,7 +2,7 @@
   "name": "@cyclone-ui/navigation-header",
   "version": "0.0.124",
   "type": "module",
-  "description": "A responsive site header made of Logo, Navigation, Actions and MenuButton slots. Navigation.Item supports Group and Link children, which render as a desktop mega menu and a collapsible mobile panel. Items can be featured, active or external, and the header tracks page scroll.",
+  "description": "A responsive site header made of Logo, Navigation, Actions, Account and MenuButton slots. Navigation.Item supports Group and Link children, which render as a desktop mega menu and a collapsible mobile panel. Items can be featured, active or external, and the header tracks page scroll. Account shows the signed-in user's avatar, which opens a menu of account items (such as Account and Sign out) and a Notifications item that opens the notification center, with a dot on the avatar while any are unread.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
@@ -18,15 +18,21 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/badge": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/eyebrow-text": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/link": "workspace:*",
+    "@cyclone-ui/notifications": "workspace:*",
     "@cyclone-ui/redacted-animation": "workspace:*",
     "@cyclone-ui/search-dialog": "workspace:*",
     "@cyclone-ui/theme-toggler": "workspace:*",
-    "@tamagui/core": "catalog:"
+    "@tamagui/core": "catalog:",
+    "@tamagui/use-controllable-state": "catalog:"
   },
   "devDependencies": {
     "@cyclone-ui/state": "workspace:*",

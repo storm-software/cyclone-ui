@@ -51,6 +51,7 @@ import {
   useState,
   useSyncExternalStore
 } from "react";
+import type { NavigationHeaderAccountProps } from "./NavigationHeaderAccount";
 
 // Loaded only when a `NavigationHeader.Search` slot is rendered, so headers
 // without search don't ship the dialog (Dialog, Input, ToggleGroup: ~26 KB
@@ -59,6 +60,14 @@ import {
 const SearchDialog = lazy(async () =>
   import("@cyclone-ui/search-dialog").then(module => ({
     default: module.SearchDialog
+  }))
+);
+
+// Loaded only when a `NavigationHeader.Account` slot is rendered, so signed-out
+// headers don't ship the avatar, menu and notification center.
+const NavigationHeaderAccountMenu = lazy(async () =>
+  import("./NavigationHeaderAccount").then(module => ({
+    default: module.NavigationHeaderAccountMenu
   }))
 );
 
@@ -511,6 +520,14 @@ const NavigationHeaderMenuButtonSlot = styled(View, {
   marginRight: -4
 });
 
+// Stays on the bar at every width, between the search and the menu button on
+// compact screens.
+const NavigationHeaderAccountFrame = styled(View, {
+  displayName: "NavigationHeaderAccount",
+  order: "0 max-xl:1",
+  flexShrink: 0
+});
+
 // Kept separate from the animated panel so inline animation styles cannot
 // override responsive visibility.
 const NavigationHeaderMobileLayer = styled(View, {
@@ -733,6 +750,14 @@ export interface NavigationHeaderMenuButtonProps {
   label?: string;
 }
 
+export type { NavigationHeaderAccountProps };
+
+/**
+ * The signed-in user's avatar, which opens a menu of account items and, with
+ * `notifications`, the notification center. Shown at the end of the bar.
+ */
+const NavigationHeaderAccountSlot = (_: NavigationHeaderAccountProps) => null;
+
 /** Optional configuration for the compact navigation trigger. */
 const NavigationHeaderMenuButtonSlotComponent = (
   _: NavigationHeaderMenuButtonProps
@@ -906,6 +931,10 @@ const NavigationHeaderRoot = createStyledHOC(
     const themeToggler = getSlot<NavigationHeaderThemeTogglerProps>(
       children,
       NavigationHeaderThemeTogglerSlot
+    );
+    const account = getSlot<NavigationHeaderAccountProps>(
+      children,
+      NavigationHeaderAccountSlot
     );
     const menuButton = getSlot<NavigationHeaderMenuButtonProps>(
       children,
@@ -1114,6 +1143,22 @@ const NavigationHeaderRoot = createStyledHOC(
 
           {centerSlot}
           {actionsSlot}
+          {account && (
+            <NavigationHeaderAccountFrame>
+              <Suspense
+                fallback={
+                  // The `sm` avatar's size.
+                  <View
+                    width="8xl"
+                    height="8xl"
+                    borderRadius="full"
+                    backgroundColor="sunken"
+                  />
+                }>
+                <NavigationHeaderAccountMenu {...account.props} />
+              </Suspense>
+            </NavigationHeaderAccountFrame>
+          )}
 
           <NavigationHeaderMenuButtonSlot>
             <Button
@@ -1349,6 +1394,7 @@ export const NavigationHeader = withStaticProperties(NavigationHeaderRoot, {
   Search: NavigationHeaderSearchSlot,
   ThemeToggler: NavigationHeaderThemeTogglerSlot,
   Actions: NavigationHeaderActionsSlot,
+  Account: NavigationHeaderAccountSlot,
   Social: withStaticProperties(NavigationHeaderSocialSlot, {
     Link: NavigationHeaderSocialLinkSlot
   }),
@@ -1360,6 +1406,7 @@ export const NavigationHeader = withStaticProperties(NavigationHeaderRoot, {
  * client module (`NavigationHeader.LogoSlot` is undefined on the server).
  */
 export {
+  NavigationHeaderAccountSlot,
   NavigationHeaderActionsSlot,
   NavigationHeaderGroupSlot,
   NavigationHeaderItemSlot,

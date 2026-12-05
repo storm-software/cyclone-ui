@@ -70,6 +70,7 @@ A `ContextMenu` component used to render a context menu. It is a simple componen
 - Item indicators: a check mark on the item whose `value` matches the menu `value`, a lock on a `disabled` item, and a chevron on an item with child `items`.
 - Submenus open beside the item on hover, press or `ArrowRight`. On small screens, they expand inline.
 - `ArrowDown` and `ArrowUp` move focus between items, skip disabled items, and wrap at the ends.
+- `separator={false}` removes the rule between items and lets a hovered item fill the menu's width.
 - Sizes `sm`, `md` (default) and `lg`. Surface `variant` from Container, plus `shadowStyle`, `glass`, `noise` and `accented`.
 - `highlighted` items for combobox-style active options, and a per-item `theme`, such as `danger`.
 - Long labels end in an ellipsis and show the full text in a tooltip.

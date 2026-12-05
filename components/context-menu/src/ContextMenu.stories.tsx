@@ -146,6 +146,29 @@ export const Base: Story = {
   }
 };
 
+// No rule between items; a hovered item's highlight fills the menu's width.
+export const WithoutSeparators: Story = {
+  args: { separator: false },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const document = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Actions" }));
+    const copy = (
+      await document.findAllByRole("button", { name: "Copy" })
+    ).find(element => element.hasAttribute("data-context-menu-item"))!;
+    await expect(
+      copy.ownerDocument.querySelector("[data-context-menu-item-divider]")
+    ).toBeNull();
+
+    // The highlight covers the whole row, so adjacent rows touch.
+    const highlight = copy.firstElementChild!.getBoundingClientRect();
+    const row = copy.getBoundingClientRect();
+    await expect(highlight.height).toBeCloseTo(row.height, 0);
+    await expect(highlight.width).toBeCloseTo(row.width, 0);
+  }
+};
+
 export const SmallSize: Story = { args: { size: "sm" } };
 
 export const LargeSize: Story = { args: { size: "lg" } };

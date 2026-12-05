@@ -17,13 +17,15 @@
  ------------------------------------------------------------------- */
 
 import { Button } from "@cyclone-ui/button";
-import { Account, Discord, Github } from "@cyclone-ui/icons";
+import { ContextMenu } from "@cyclone-ui/context-menu";
+import { Account, Discord, Github, Logout } from "@cyclone-ui/icons";
 import { StormLogoIcon, StormLogoText } from "@cyclone-ui/icons/vectors";
 import { useThemeMode } from "@cyclone-ui/state/theme";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { styled, Theme, View } from "@tamagui/core";
 import { SizableText } from "@tamagui/text";
 import type { ReactNode } from "react";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import { NavigationHeader } from "./NavigationHeader";
 
 const StoryCanvas = styled(View, {
@@ -286,6 +288,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
+
+/** The avatar opens Account, Sign out and the notification center; its dot marks unread notifications. */
 export const SignedIn: Story = {
   render: args => (
     <StoryPage>
@@ -294,21 +299,86 @@ export const SignedIn: Story = {
           <StoryLogo />
         </NavigationHeader.Logo>
         {storyNavigation}
-        <NavigationHeader.Actions>
-          <Button
-            aria-label="Open profile"
-            variant="ghost"
-            circular={true}
-            flexGrow={0}
-            size="10xl">
-            <Button.Icon>
-              <Account aria-hidden={true} />
-            </Button.Icon>
-          </Button>
-        </NavigationHeader.Actions>
+        {storySearch}
+        <NavigationHeader.ThemeToggler />
+        <NavigationHeader.Account
+          name="Dana Mireles"
+          description="dana@northwind.com"
+          notifications={{
+            defaultNotifications: [
+              {
+                id: "1",
+                type: "mention",
+                actor: "Ana Reyes",
+                action: "mentioned you in",
+                target: "Q3 rollout plan",
+                date: minutesAgo(12)
+              },
+              {
+                id: "2",
+                type: "review",
+                actor: "Wei Chen",
+                action: "requested review on",
+                target: "Billing usage meter",
+                date: minutesAgo(48)
+              },
+              {
+                id: "3",
+                type: "join",
+                actor: "Maya Brooks",
+                action: "joined",
+                target: "Cedar Labs",
+                date: minutesAgo(60 * 30),
+                read: true
+              }
+            ]
+          }}>
+          <ContextMenu.Item value="account" onPress={fn()}>
+            <ContextMenu.Item.Icon display="flex" alignItems="center">
+              <Account size="2xl" color="currentColor" />
+            </ContextMenu.Item.Icon>
+            <ContextMenu.Item.Label>Account</ContextMenu.Item.Label>
+          </ContextMenu.Item>
+          <ContextMenu.Item value="sign-out" theme="danger" onPress={fn()}>
+            <ContextMenu.Item.Icon display="flex" alignItems="center">
+              <Logout size="2xl" color="currentColor" />
+            </ContextMenu.Item.Icon>
+            <ContextMenu.Item.Label>Sign out</ContextMenu.Item.Label>
+          </ContextMenu.Item>
+        </NavigationHeader.Account>
+        {storySocial}
       </NavigationHeader>
     </StoryPage>
-  )
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // The account menu loads lazily, and its content is portalled.
+    const trigger = await canvas.findByRole(
+      "button",
+      { name: "Account, 2 unread notifications" },
+      { timeout: 5000 }
+    );
+
+    await userEvent.click(trigger);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Sign out" })
+    );
+    await waitFor(async () =>
+      expect(screen.queryByText("dana@northwind.com")).not.toBeInTheDocument()
+    );
+
+    await userEvent.click(trigger);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Notifications, 2 unread" })
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Mark all read" })
+    );
+    // The avatar's dot and count clear.
+    await waitFor(async () =>
+      expect(trigger).toHaveAttribute("aria-label", "Account")
+    );
+  }
 };
 
 export const Transparent: Story = {

@@ -102,13 +102,16 @@ export interface AvatarDetailsCardProps {
   name?: string;
   /** The larger avatar at the top of the card. */
   avatar: ReactNode;
-  /** The avatar, rendered as a `<button>`: the card's trigger. */
+  /**
+   * The card's trigger, rendered as a `<button>`: the avatar, or another
+   * mention of the person, such as `@name` in a message.
+   */
   children: ReactElement;
 }
 
 /**
- * A hover card with details about a person. It opens when the avatar is
- * hovered, focused with the keyboard or pressed (touch), and closes on
+ * A hover card with details about a person. It opens when the avatar (or
+ * another trigger) is hovered, focused with the keyboard or pressed (touch), and closes on
  * `Escape`, when the pointer leaves or when focus moves away. Pressing the
  * avatar with the keyboard moves focus into the card.
  */

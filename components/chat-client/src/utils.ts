@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import type { AvatarDetails } from "@cyclone-ui/avatar";
 import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import type { ReactNode } from "react";
 
@@ -33,6 +34,11 @@ export interface ChatClientAuthor {
   avatar?: string;
   /** Shows a dot on their avatar. */
   presence?: ChatClientPresence;
+  /**
+   * A card about them (status, username, bio, facts and an action) that
+   * opens from their avatar beside their messages.
+   */
+  details?: AvatarDetails;
 }
 
 /** One emoji (or text) people reacted to a message with. */
@@ -264,4 +270,29 @@ export const toggleChatClientReaction = (
 
     return authors.length > 0 ? [{ ...item, authors }] : [];
   });
+};
+
+/**
+ * Splits a message's text around mentions of the given names, such as
+ * `@Jordan Lee`. A mention ends where the name does, not inside a longer
+ * word (`@Jordan Leeds` isn't one).
+ *
+ * @param text - The message's text.
+ * @param names - The names that can be mentioned.
+ * @returns The text and the mentioned names, alternating: the names are at
+ * the odd indexes.
+ */
+export const splitChatClientMentions = (
+  text: string,
+  names: readonly string[]
+) => {
+  const escaped = names
+    .filter(Boolean)
+    // The longest first, so "@Jordan Lee" beats "@Jordan".
+    .toSorted((a, b) => b.length - a.length)
+    .map(name => name.replace(/[$()*+.?[\\\]^{|}]/g, "\\$&"));
+
+  return escaped.length > 0
+    ? text.split(new RegExp(`@(${escaped.join("|")})(?![\\p{L}\\p{N}_])`, "u"))
+    : [text];
 };

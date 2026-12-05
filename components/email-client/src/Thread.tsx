@@ -18,12 +18,11 @@
 
 "use client";
 
+import { Attachment } from "@cyclone-ui/attachment";
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { BytesText } from "@cyclone-ui/bytes-text";
 import { ContextMenu } from "@cyclone-ui/context-menu";
-import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
 import {
   ArrowLeft,
   ChevronDown,
@@ -32,9 +31,7 @@ import {
   DocumentCode,
   Email,
   EmailOpened,
-  File,
   FolderArrowRight,
-  Image,
   Message as MessageIcon,
   Paperclip,
   Pencil,
@@ -81,12 +78,10 @@ const BODY_INDENT = "42px max-md:0px";
 const Attachments = ({
   attachments = NO_ATTACHMENTS,
   heading = false,
-  onOpen,
   ...props
 }: ViewProps & {
   attachments?: EmailClientAttachment[];
   heading?: boolean;
-  onOpen: (attachment: EmailClientAttachment) => void;
 }) => {
   const files = attachments.filter(file => file.disposition !== "inline");
   if (files.length === 0) {
@@ -107,23 +102,13 @@ const Attachments = ({
       ) : null}
       <View flexDirection="row" flexWrap="wrap" gap="xl">
         {files.map(file => (
-          <Button
+          <Attachment
             key={file.id}
-            variant="outlined"
-            size="sm"
-            flexGrow={0}
-            aria-label={`Open ${file.filename}`}
-            onPress={() => onOpen(file)}>
-            <Button.Icon>
-              {file.mimetype.startsWith("image/") ? <Image /> : <File />}
-            </Button.Icon>
-            <Button.Text maxWidth={160} numberOfLines={1}>
-              {file.filename}
-            </Button.Text>
-            <BytesText size="xs" color="subtle">
-              {file.size}
-            </BytesText>
-          </Button>
+            uri={file.url}
+            name={file.filename}
+            mimeType={file.mimetype}
+            size={file.size}
+          />
         ))}
       </View>
     </View>
@@ -139,7 +124,6 @@ interface MessageProps {
   last: boolean;
   onToggle: () => void;
   onViewSource: () => void;
-  onOpenAttachment: (attachment: EmailClientAttachment) => void;
   onSendDraft?: () => void;
   onEditDraft?: () => void;
   onDiscardDraft?: () => void;
@@ -154,7 +138,6 @@ const Message = ({
   last,
   onToggle,
   onViewSource,
-  onOpenAttachment,
   onSendDraft,
   onEditDraft,
   onDiscardDraft
@@ -296,10 +279,7 @@ const Message = ({
                 ) : null}
               </View>
             ) : null}
-            <Attachments
-              attachments={email.attachments}
-              onOpen={onOpenAttachment}
-            />
+            <Attachments attachments={email.attachments} />
           </View>
         </View>
       ) : (
@@ -443,7 +423,6 @@ export const Thread = ({
   // Collapsed messages, by id; the newest starts open.
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const [source, setSource] = useState<EmailClientEmail | null>(null);
-  const [preview, setPreview] = useState<EmailClientAttachment | null>(null);
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -659,7 +638,6 @@ export const Thread = ({
                   setToggled(state => ({ ...state, [message.id]: !expanded }))
                 }
                 onViewSource={() => setSource(message)}
-                onOpenAttachment={setPreview}
                 onSendDraft={
                   draft && sendDraft ? () => void sendDraft(message) : undefined
                 }
@@ -695,11 +673,7 @@ export const Thread = ({
               </BodyText>
             </View>
             <EmailBody html={email.body ?? ""} />
-            <Attachments
-              attachments={email.attachments}
-              heading={true}
-              onOpen={setPreview}
-            />
+            <Attachments attachments={email.attachments} heading={true} />
           </View>
         )}
       </ScrollView>
@@ -758,14 +732,6 @@ export const Thread = ({
           </Modal.Content>
         </Modal.Frame>
       </Modal>
-      <FileViewerDialog
-        open={preview !== null}
-        onOpenChange={open => !open && setPreview(null)}
-        uri={preview?.url}
-        name={preview?.filename}
-        mimeType={preview?.mimetype}
-        size={preview?.size}
-      />
     </View>
   );
 };

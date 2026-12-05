@@ -42,6 +42,21 @@
     },
     {
       "path": "../button"
+    },
+    {
+      "path": "../avatar"
+    },
+    {
+      "path": "../badge"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../notifications"
     }
   ],
   "files": [],

@@ -161,6 +161,7 @@ The examples are the stories in [`ModelSelector.stories.tsx`](../../../component
 | `defaultOpen` | `boolean` | `false` | Whether the menu starts open when uncontrolled. |
 | `onOpenChange` | `(open: boolean) => void` | None | Called with the new open state. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the items' text and spacing. |
+| `separator` | `boolean` | `false` | The [`ContextMenu`](./context-menu.md#props) `separator`. Off by default: no rule between items, and a hovered item fills the menu's width. `ModelSelector.Separator` still draws the rule between groups. Pass `true` for a rule between every item. |
 
 ### ModelSelector.Trigger
 

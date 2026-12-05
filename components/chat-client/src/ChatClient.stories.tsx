@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Clock, MapMarker } from "@cyclone-ui/icons";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -31,19 +32,47 @@ import type { ChatClientChannel, ChatClientProps } from "./ChatClient";
 import { ChatClient } from "./ChatClient";
 import type { ChatClientMessage } from "./utils";
 
+// Hover (or focus) their avatars beside messages for these cards.
 const AMELIA = {
   id: "amelia",
   name: "Amelia Whitfield",
-  presence: "online" as const
+  presence: "online" as const,
+  details: {
+    statusEmoji: "🚀",
+    statusMessage: "Shipping the June billing update",
+    username: "amelia",
+    description: "Product lead for billing and checkout.",
+    items: [
+      { icon: MapMarker, label: "Lisbon, Portugal" },
+      { icon: Clock, label: "3:12 PM local time" }
+    ]
+  }
 };
 const MARCUS = {
   id: "marcus",
   name: "Marcus Bell",
-  presence: "unavailable" as const
+  presence: "unavailable" as const,
+  details: {
+    statusEmoji: "🌴",
+    statusMessage: "Out until Monday",
+    username: "marcus",
+    description: "Backend engineer on payments.",
+    items: [{ icon: MapMarker, label: "Toronto, Canada" }]
+  }
 };
 const SOFIA = { id: "sofia", name: "Sofia Alvarez" };
 const DANIEL = { id: "daniel", name: "Daniel Park" };
-const ME = { id: "me", name: "Jordan Lee" };
+// Hover (or focus) an "@Jordan Lee" in a message for this card.
+const ME = {
+  id: "me",
+  name: "Jordan Lee",
+  presence: "online" as const,
+  details: {
+    username: "jordan",
+    description: "Release manager for billing.",
+    items: [{ icon: MapMarker, label: "Austin, Texas" }]
+  }
+};
 const BOT = { id: "release-bot", name: "Release bot" };
 
 const CHANNELS: ChatClientChannel[] = [
@@ -51,6 +80,7 @@ const CHANNELS: ChatClientChannel[] = [
     id: "q4-offsite",
     name: "q4-offsite",
     topic: "Planning the October offsite",
+    description: "Agenda, travel and rooms for the three days in Lisbon.",
     invite: { from: MARCUS }
   },
   {
@@ -70,11 +100,21 @@ const CHANNELS: ChatClientChannel[] = [
     hasMore: true,
     lastReadId: "marcus-2"
   },
-  { id: "design-review", name: "design-review", memberCount: 9, private: true },
+  {
+    id: "design-review",
+    name: "design-review",
+    description:
+      "Critiques of work in progress. Post a link and say what you want feedback on.",
+    memberCount: 9,
+    private: true
+  },
   {
     id: "support-escalations",
     name: "support-escalations",
     topic: "Tickets that need an engineer",
+    // A channel's picture, in place of its `#`.
+    avatar:
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23e8a33d'/%3E%3Cpath d='M32 14 52 50H12Z' fill='%23424264'/%3E%3Crect x='30' y='26' width='4' height='13' fill='%23e8a33d'/%3E%3Crect x='30' y='42' width='4' height='4' fill='%23e8a33d'/%3E%3C/svg%3E",
     unreadCount: 2,
     memberCount: 12
   },
@@ -204,7 +244,7 @@ const MESSAGES: ChatClientMessage[] = [
     "launch-room",
     SOFIA,
     at("09:24"),
-    "Taking that one. I will split the copy so the filtered case has its own message and a reset action."
+    "Taking that one, thanks @Marcus Bell. I will split the copy so the filtered case has its own message and a reset action."
   ),
   message(
     "amelia-thread",
@@ -313,6 +353,7 @@ const meta: Meta<ChatClientProps> = {
     onInviteResponse: fn(),
     onTyping: fn(),
     onAddChannel: fn(),
+    onEditChannel: fn(),
     onBrowseChannelsPress: fn(),
     onNewDirectMessagePress: fn(),
     onCallPress: fn(),
@@ -441,7 +482,8 @@ export const Base: Story = {
     ).toBeVisible();
     await expect(args.onAddChannel).toHaveBeenCalledWith({
       id: "q3-planning",
-      name: "q3-planning"
+      name: "q3-planning",
+      moderator: true
     });
     await expect(
       canvas.getByRole("button", { name: "q3-planning" })
@@ -676,6 +718,16 @@ export const Messages: Story = {
     await expect(args.onLoadMore).toHaveBeenCalledWith(
       expect.objectContaining({ id: "launch-room" })
     );
+
+    // An @-mention opens the card about the person, like their avatar.
+    const mention = canvas.getByRole("button", { name: "@Marcus Bell" });
+    mention.scrollIntoView({ block: "center" });
+    await userEvent.hover(mention);
+    const card = within(await body.findByRole("dialog", { name: "marcus" }));
+    await waitFor(
+      async () => expect(card.getByText("Out until Monday")).toBeVisible(),
+      { timeout: 3000 }
+    );
   }
 };
 
@@ -769,6 +821,109 @@ export const MessageActions: Story = {
  * mention counts, muted and private channels, a read-only channel, and the
  * header's call button and menu.
  */
+/**
+ * Edit channel, in the header's menu where the user is a `moderator`,
+ * changes its picture, name, topic, description and privacy.
+ */
+export const EditChannel: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Channel options" })
+    );
+    await userEvent.click(
+      await body.findByRole("button", { name: "Edit channel" })
+    );
+    const dialog = within(
+      await body.findByRole("dialog", { name: "Edit channel" })
+    );
+    const name = dialog.getByRole("textbox", { name: /Channel name/ });
+    await waitFor(async () => expect(name).toHaveFocus());
+    await expect(name).toHaveValue("launch-room");
+    // Still there once the menu has closed.
+    await new Promise(resolve => {
+      setTimeout(resolve, 500);
+    });
+    await expect(name).toHaveFocus();
+
+    // Another channel's name is taken.
+    await userEvent.clear(name);
+    await userEvent.type(name, "General");
+    await userEvent.click(dialog.getByRole("button", { name: "Save" }));
+    // Validation waits for typing to pause.
+    await expect(
+      await dialog.findByText("#general already exists", {}, { timeout: 3000 })
+    ).toBeInTheDocument();
+    await expect(args.onEditChannel).not.toHaveBeenCalled();
+
+    await userEvent.clear(name);
+    await userEvent.type(name, "Launch Room 2");
+    const topic = dialog.getByRole("textbox", { name: "Topic" });
+    await userEvent.clear(topic);
+    await userEvent.type(topic, "Shipping the July update");
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: "Description" }),
+      "Go and no-go calls."
+    );
+    // A picture: a 1×1 PNG, cropped.
+    const png = Uint8Array.from(
+      atob(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+      ),
+      char => char.charCodeAt(0)
+    );
+    await fireEvent.change(
+      canvasElement.ownerDocument.querySelector(
+        '[role="dialog"] input[type="file"]'
+      )!,
+      {
+        target: { files: [new File([png], "team.png", { type: "image/png" })] }
+      }
+    );
+    const crop = within(
+      await body.findByRole("dialog", { name: "Crop image" })
+    );
+    await userEvent.click(crop.getByRole("button", { name: "Save" }));
+    await expect(
+      await dialog.findByRole(
+        "button",
+        { name: "Remove picture" },
+        { timeout: 3000 }
+      )
+    ).toBeInTheDocument();
+    await userEvent.click(dialog.getByRole("button", { name: "Save" }));
+
+    await expect(
+      await canvas.findByRole("heading", { name: "launch-room-2" })
+    ).toBeVisible();
+    await expect(canvas.getByText("Shipping the July update")).toBeVisible();
+    await expect(args.onEditChannel).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "launch-room",
+        name: "launch-room-2",
+        topic: "Shipping the July update",
+        description: "Go and no-go calls.",
+        avatar: expect.stringMatching(/^data:image\/png;base64,/)
+      })
+    );
+
+    // Not in a channel the user doesn't moderate.
+    await userEvent.click(canvas.getByRole("button", { name: "general" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Channel options" })
+    );
+    await expect(
+      await body.findByRole("button", { name: "Mute" })
+    ).toBeInTheDocument();
+    await expect(
+      body.queryByRole("button", { name: "Edit channel" })
+    ).toBeNull();
+    await userEvent.keyboard("{Escape}");
+  }
+};
+
 export const Channels: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);

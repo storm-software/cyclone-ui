@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **File:** `NavigationSidebar.tsx`. The CLI writes it to `<path>/navigation-sidebar/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Icons](../icons/index.md), [Kbd](./kbd.md), and [Scroll View](./scroll-view.md). Imports between copied components become relative paths.
+- **Also copies:** [Avatar](./avatar.md), [Body Text](./body-text.md), [Icons](../icons/index.md), [Kbd](./kbd.md), and [Scroll View](./scroll-view.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -109,7 +109,7 @@ Inside `Page.SideNav`, set `render="div"`. `Page.SideNav` is already a navigatio
 | `NavigationSidebar.Item` | A Tamagui `View` as `<a>` with `href`. Otherwise (or when disabled) a `<button role="button" type="button">`. | One destination: an optional icon, a one-line label, and optional `end` content such as a count. |
 | `NavigationSidebar.Folder` | A `NavigationSidebar.Item` button with `aria-expanded` and `aria-controls`, and a `View` for the nested items | An item that expands to show nested items. A chevron turns 90° while it is open. The nested items are indented, with a `hairline` line on the left. |
 | `NavigationSidebar.Footer` | A Tamagui `View` with a `hairline` top border. It does not shrink. | The bottom area. |
-| `NavigationSidebar.Account` | A Tamagui `View` row | The signed-in user: a round avatar (two initials of `name` by default), the name, the description, and optional `end` content such as a menu button. |
+| `NavigationSidebar.Account` | A Tamagui `View` row | The signed-in user: an [Avatar](./avatar.md) (the initials of `name` by default), the name, the description, and optional `end` content such as a menu button. |
 
 `NavigationSidebarHeader`, `NavigationSidebarSwitcher`, `NavigationSidebarSearch`, `NavigationSidebarBody`, `NavigationSidebarGroup`, `NavigationSidebarItem`, `NavigationSidebarFolder`, `NavigationSidebarFooter`, and `NavigationSidebarAccount` are also exported by name. Use them in React Server Components, which cannot read `NavigationSidebar.Item` from a client module.
 
@@ -119,7 +119,7 @@ The examples are the stories in [`NavigationSidebar.stories.tsx`](../../../compo
 
 | Stories | What they show |
 | --- | --- |
-| `Default` | A bordered sidebar with a workspace switcher, a search button with a `Ctrl` `K` shortcut, three groups (an active item, items with counts, and a disabled item), and the account in the footer. The play function checks the `nav` landmark, `aria-current="page"`, `aria-keyshortcuts`, the named group, `aria-disabled`, and the `DM` initials. |
+| `Default` | A bordered sidebar with a workspace switcher, a search button with a `Ctrl` `K` shortcut, three groups (an active item, items with counts, and a disabled item), and the account in the footer. The play function checks the `nav` landmark, `aria-current="page"`, `aria-keyshortcuts`, the named group, `aria-disabled`, the `DM` initials, and the avatar button that opens the user's `details` card. |
 | `Borderless` | The same sidebar with `bordered={false}`. It sits flush on the page, as in `DocsPage`. |
 | `Folders` | A docs tree with a search button and two folders. One folder starts open with `defaultOpen`. The play function opens and closes the folders and checks `aria-expanded` and the visibility of the nested links. |
 
@@ -199,7 +199,7 @@ These accept the props of a Tamagui `View`.
 | --- | --- | --- | --- |
 | `name` | `string` | - | Required. The name of the user. |
 | `description` | `ReactNode` | - | A second line, such as the role or the email. |
-| `avatar` | `ReactNode` | Two initials of `name` | A profile image. |
+| `avatar` | `ReactNode` | An `Avatar` with the initials of `name` | An [`Avatar`](./avatar.md) (`size="sm"`), such as one with `src` and `details` (a hover card about the user). |
 | `end` | `ReactNode` | - | Shows after the name, such as a menu button. |
 
 ## States
@@ -223,7 +223,7 @@ These accept the props of a Tamagui `View`.
 - **Folders.** The folder button has `aria-expanded` and `aria-controls`, which points to the nested items.
 - **Search.** The button has `aria-label` set to `placeholder` and `aria-keyshortcuts` set to the shortcut. The search icon and the `Kbd` keys are hidden from screen readers.
 - **Switcher.** The logo and the arrow icon are hidden from screen readers, so the accessible name comes from the title and the description. Set `aria-label` (for example `"Switch workspace"`) to name the action.
-- **Account.** The avatar is hidden from screen readers.
+- **Account.** The default avatar is hidden from screen readers. An avatar with `details` is a button named for the user that opens the card.
 
 ## Related
 
