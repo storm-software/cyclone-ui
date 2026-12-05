@@ -1,6 +1,6 @@
 ---
 name: cyclone-ui-nextjs
-description: Set up or troubleshoot Cyclone UI and Tamagui in Next.js using @cyclone-ui/nextjs. Use for withCycloneUI, CycloneUIProvider, theme persistence, SSR and hydration, Server Component composition, or Cyclone integration with Cache Components, Partial Prerendering, and Partial Prefetching. Covers App Router and Pages Router with Turbopack or Webpack; use cyclone-ui-setup for copying registry components.
+description: Set up or troubleshoot Cyclone UI and Tamagui in Next.js using @cyclone-ui/nextjs. Use for withCycloneUI, CycloneUIProvider, theme persistence, SSR and hydration, Server Component composition, or Cyclone integration with Cache Components, Partial Prerendering, and Partial Prefetching. Covers App Router and Pages Router with Turbopack or Webpack; use cyclone-ui-setup for copying registry components or installing the agent plugins.
 ---
 
 # Set up Cyclone UI in a Next.js app
@@ -10,7 +10,7 @@ description: Set up or troubleshoot Cyclone UI and Tamagui in Next.js using @cyc
 - `@cyclone-ui/nextjs`: `withCycloneUI(nextConfig, options?)` (`tokens` plus Webpack options) for `next.config.*`
 - `@cyclone-ui/nextjs/provider`: `CycloneUIProvider` (a `"use client"` root provider), plus `useThemeSetting` and `useRootTheme`
 
-To copy Cyclone components into the app (`cyclone-ui init`/`add`), use the **cyclone-ui-setup** skill. In an App Router app, run `init --rsc` so the components keep their `"use client"` directives. This skill covers only the framework wiring.
+To copy Cyclone components into the app (`cyclone-ui init`/`add`) or install the Cyclone UI agent plugins (these skills and the CLI's MCP server), use the **cyclone-ui-setup** skill. In an App Router app, run `init --rsc` so the components keep their `"use client"` directives. This skill covers only the framework wiring.
 
 ## Use flat named exports in React Server Components
 

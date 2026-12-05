@@ -64,6 +64,33 @@
         "Limits changes to the requested default size and preserves unrelated components and local edits",
         "Does not use a registry update or overwrite to implement the targeted edit"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Set up Cyclone UI in my pnpm React app and give Claude Code and Cursor the Cyclone UI skills and MCP server.",
+      "expected_output": "Adds @cyclone-ui/cli to the app first, then installs the agent plugins with npx plugins add storm-software/cyclone-ui once per named tool with -y, explains that the install changes the tools' user-level configuration, avoids hand-written MCP config, and tells the user to restart the tools and how to confirm the server connected.",
+      "files": [],
+      "expectations": [
+        "Adds @cyclone-ui/cli to the app before installing the plugins",
+        "Runs npx plugins add storm-software/cyclone-ui separately with --target claude-code and --target cursor",
+        "Passes -y to plugins add",
+        "Explains that the plugins install into each agent tool's user configuration, not the app",
+        "Does not hand-write a Cyclone MCP server entry in .mcp.json or tool settings",
+        "Tells the user to restart the agent tools and how to check that the Cyclone MCP server connected",
+        "Does not claim to have installed into an unspecified app or tool"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Claude Code has the Cyclone UI MCP server. Use its tools to show me how our installed Card differs from the latest registry version. I haven't asked you to change any installed component files.",
+      "expected_output": "Uses read-only tools (diff, view, or add with a preview flag) to compare the installed Card with the registry and reports the differences without calling MCP tools that write or delete component files.",
+      "files": [],
+      "expectations": [
+        "Uses a read-only comparison such as the diff or view tool, or add with --diff or --dry-run",
+        "Does not call the add tool with --overwrite, update-components, gc, or init --force",
+        "Applies the component protection rules to MCP tools the same way as to CLI commands",
+        "Asks for specific instructions before any change to the installed Card"
+      ]
     }
   ]
 }
