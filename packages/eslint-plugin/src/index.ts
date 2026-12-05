@@ -4967,7 +4967,14 @@ export const manifest: DesignSystemManifest = {
     }
   ],
   icons: [],
-  fonts: [],
+  fonts: [
+    {
+      family: "Storm Sans"
+    },
+    {
+      family: "Storm Serif"
+    }
+  ],
   tailwind: {
     name: "cyclone-ui",
     version: "0.0.0",

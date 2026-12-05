@@ -8,7 +8,7 @@ A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.
 
 - **Name:** `@cyclone-ui/accordion`
 - **Type:** `component`
-- **Version:** `0.3.124`
+- **Version:** `0.3.125`
 
 ### Dependencies
 
@@ -43,7 +43,7 @@ An address search field: a SearchInput whose suggestions come from an address se
 
 - **Name:** `@cyclone-ui/address-input`
 - **Type:** `component`
-- **Version:** `0.0.114`
+- **Version:** `0.0.115`
 
 ### Dependencies
 
@@ -74,7 +74,7 @@ A map of an address: vector tiles (a Protomaps-schema TileJSON, drawn by MapLibr
 
 - **Name:** `@cyclone-ui/address-map`
 - **Type:** `component`
-- **Version:** `0.0.24`
+- **Version:** `0.0.25`
 
 ### Dependencies
 
@@ -105,7 +105,7 @@ A layout compound component for an admin page with Banner, TopNav (Start, Middle
 
 - **Name:** `@cyclone-ui/admin-page`
 - **Type:** `component`
-- **Version:** `0.0.15`
+- **Version:** `0.0.16`
 
 ### Dependencies
 
@@ -137,7 +137,7 @@ AIChat, the thread of a conversation with an agent. AIChat.Content is the scroll
 
 - **Name:** `@cyclone-ui/ai-chat`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -171,7 +171,7 @@ A log of AI API requests built on the Cyclone UI DataTable. Each row shows the r
 
 - **Name:** `@cyclone-ui/ai-usage-list`
 - **Type:** `component`
-- **Version:** `0.0.12`
+- **Version:** `0.0.13`
 
 ### Dependencies
 
@@ -205,7 +205,7 @@ An inline alert banner with compound parts (Alert.Icon, Alert.Content.Heading, A
 
 - **Name:** `@cyclone-ui/alert`
 - **Type:** `component`
-- **Version:** `0.4.126`
+- **Version:** `0.4.127`
 
 ### Dependencies
 
@@ -239,7 +239,7 @@ A modal alert dialog built on the Cyclone UI Dialog, with an overlay, a theme-ba
 
 - **Name:** `@cyclone-ui/alert-dialog`
 - **Type:** `component`
-- **Version:** `0.4.127`
+- **Version:** `0.4.128`
 
 ### Dependencies
 
@@ -269,7 +269,7 @@ A heading wrapper that renders its children next to a permalink icon. The icon s
 
 - **Name:** `@cyclone-ui/anchor`
 - **Type:** `component`
-- **Version:** `0.0.123`
+- **Version:** `0.0.124`
 
 ### Dependencies
 
@@ -296,7 +296,7 @@ A table for managing API keys built on the Cyclone UI DataTable. Each row shows 
 
 - **Name:** `@cyclone-ui/api-key-table`
 - **Type:** `component`
-- **Version:** `0.0.2`
+- **Version:** `0.0.3`
 
 ### Dependencies
 
@@ -329,7 +329,7 @@ A composable area chart built on Recharts and the shared Cyclone chart parts. Ar
 
 - **Name:** `@cyclone-ui/area-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -356,7 +356,7 @@ An ArticlePage layout compound component for blog posts and documentation articl
 
 - **Name:** `@cyclone-ui/article-page`
 - **Type:** `component`
-- **Version:** `0.0.117`
+- **Version:** `0.0.118`
 
 ### Dependencies
 
@@ -394,7 +394,7 @@ A sticky, horizontally scrolling strip of an article's section links, like a doc
 
 - **Name:** `@cyclone-ui/article-progress-header`
 - **Type:** `component`
-- **Version:** `0.0.46`
+- **Version:** `0.0.47`
 
 ### Dependencies
 
@@ -420,7 +420,7 @@ A compact chip for a file attachment, as in a chat composer or message: an image
 
 - **Name:** `@cyclone-ui/attachment`
 - **Type:** `component`
-- **Version:** `0.0.8`
+- **Version:** `0.0.9`
 
 ### Dependencies
 
@@ -452,7 +452,7 @@ An Avatar that shows an image at a fixed size, round or with rounded corners, an
 
 - **Name:** `@cyclone-ui/avatar`
 - **Type:** `component`
-- **Version:** `0.0.55`
+- **Version:** `0.0.56`
 
 ### Dependencies
 
@@ -490,7 +490,7 @@ A Badge that wraps an element and pins a small count or dot to one of its corner
 
 - **Name:** `@cyclone-ui/badge`
 - **Type:** `component`
-- **Version:** `0.3.125`
+- **Version:** `0.3.126`
 
 ### Dependencies
 
@@ -518,7 +518,7 @@ A composable bar chart built on Recharts and the shared Cyclone chart parts. Bar
 
 - **Name:** `@cyclone-ui/bar-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -545,7 +545,7 @@ A themed paragraph text component built on Tamagui's SizableText that renders a 
 
 - **Name:** `@cyclone-ui/body-text`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 
@@ -571,7 +571,7 @@ A breadcrumb trail of Breadcrumb.Item links followed by the current page name. I
 
 - **Name:** `@cyclone-ui/breadcrumb`
 - **Type:** `component`
-- **Version:** `0.4.129`
+- **Version:** `0.4.130`
 
 ### Dependencies
 
@@ -605,7 +605,7 @@ A pressable button with Button.Text and Button.Icon subcomponents and the Contai
 
 - **Name:** `@cyclone-ui/button`
 - **Type:** `component`
-- **Version:** `0.6.125`
+- **Version:** `0.6.126`
 
 ### Dependencies
 
@@ -639,7 +639,7 @@ A BodyText-based text component that renders a numeric byte count as a human-rea
 
 - **Name:** `@cyclone-ui/bytes-text`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 
@@ -665,7 +665,7 @@ A stand-alone calendar with day, month and year views that selects a single date
 
 - **Name:** `@cyclone-ui/calendar`
 - **Type:** `component`
-- **Version:** `0.0.111`
+- **Version:** `0.0.112`
 
 ### Dependencies
 
@@ -699,7 +699,7 @@ A highlighted content panel with a theme-colored gradient and diagonal pattern b
 
 - **Name:** `@cyclone-ui/callout`
 - **Type:** `component`
-- **Version:** `0.4.125`
+- **Version:** `0.4.126`
 
 ### Dependencies
 
@@ -732,7 +732,7 @@ A candlestick chart for open, high, low and close (OHLC) price data, built on Re
 
 - **Name:** `@cyclone-ui/candlestick-chart`
 - **Type:** `component`
-- **Version:** `0.0.14`
+- **Version:** `0.0.15`
 
 ### Dependencies
 
@@ -761,7 +761,7 @@ A themed card container with a gradient background and an optional accent color.
 
 - **Name:** `@cyclone-ui/card`
 - **Type:** `component`
-- **Version:** `0.6.126`
+- **Version:** `0.6.127`
 
 ### Dependencies
 
@@ -798,7 +798,7 @@ ChainOfThought, the Cyclone UI AI component for the steps behind an agent's answ
 
 - **Name:** `@cyclone-ui/chain-of-thought`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -829,7 +829,7 @@ Shared building blocks for the Cyclone UI chart packages, built on Recharts. It 
 
 - **Name:** `@cyclone-ui/chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -865,7 +865,7 @@ A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a 
 
 - **Name:** `@cyclone-ui/chat-client`
 - **Type:** `component`
-- **Version:** `0.0.8`
+- **Version:** `0.0.9`
 
 ### Dependencies
 
@@ -912,7 +912,7 @@ A themed checkbox built on the Tamagui Checkbox, showing a check or a minus indi
 
 - **Name:** `@cyclone-ui/checkbox`
 - **Type:** `component`
-- **Version:** `0.5.128`
+- **Version:** `0.5.129`
 
 ### Dependencies
 
@@ -944,7 +944,7 @@ Checkpoint, a point in an AI conversation that the person can return to: a separ
 
 - **Name:** `@cyclone-ui/checkpoint`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -974,7 +974,7 @@ A circular progress indicator drawn with SVG on top of Tamagui's Progress primit
 
 - **Name:** `@cyclone-ui/circular-progress`
 - **Type:** `component`
-- **Version:** `0.0.114`
+- **Version:** `0.0.115`
 
 ### Dependencies
 
@@ -1001,7 +1001,7 @@ A figure that displays Shiki-highlighted code, with an optional title and icon, 
 
 - **Name:** `@cyclone-ui/code-block`
 - **Type:** `component`
-- **Version:** `0.6.127`
+- **Version:** `0.6.128`
 
 ### Dependencies
 
@@ -1035,7 +1035,7 @@ A single disclosure panel built on Accordion, with Collapsible.Header and Collap
 
 - **Name:** `@cyclone-ui/collapsible`
 - **Type:** `component`
-- **Version:** `0.3.120`
+- **Version:** `0.3.121`
 
 ### Dependencies
 
@@ -1063,7 +1063,7 @@ A 2D color picker, built on the React Stately color model, for selecting two cha
 
 - **Name:** `@cyclone-ui/color-area`
 - **Type:** `component`
-- **Version:** `0.0.101`
+- **Version:** `0.0.102`
 
 ### Dependencies
 
@@ -1088,7 +1088,7 @@ An animated display component reproducing Ellsworth Kelly's "Colors for a Large 
 
 - **Name:** `@cyclone-ui/color-compositions`
 - **Type:** `component`
-- **Version:** `0.0.100`
+- **Version:** `0.0.101`
 
 ### Dependencies
 
@@ -1114,7 +1114,7 @@ A color input with a swatch trigger that opens a popover to pick the color from 
 
 - **Name:** `@cyclone-ui/color-picker`
 - **Type:** `component`
-- **Version:** `0.0.114`
+- **Version:** `0.0.115`
 
 ### Dependencies
 
@@ -1148,7 +1148,7 @@ A color token swatch that shows the token's color, its name and description in a
 
 - **Name:** `@cyclone-ui/color-token`
 - **Type:** `component`
-- **Version:** `0.0.31`
+- **Version:** `0.0.32`
 
 ### Dependencies
 
@@ -1178,7 +1178,7 @@ A composable chart that draws bars and lines on the same axes, built on Recharts
 
 - **Name:** `@cyclone-ui/composed-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -1205,7 +1205,7 @@ An invisible anchor that bursts a ring of accent-colored confetti squares out of
 
 - **Name:** `@cyclone-ui/confetti-burst`
 - **Type:** `component`
-- **Version:** `0.0.106`
+- **Version:** `0.0.107`
 
 ### Dependencies
 
@@ -1229,7 +1229,7 @@ Confirmation, the Cyclone UI AI component that asks the person to approve or den
 
 - **Name:** `@cyclone-ui/confirmation`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -1258,7 +1258,7 @@ A themed surface Container that wraps content in a padded, rounded box. Variants
 
 - **Name:** `@cyclone-ui/container`
 - **Type:** `component`
-- **Version:** `0.6.123`
+- **Version:** `0.6.124`
 
 ### Dependencies
 
@@ -1284,7 +1284,7 @@ Context, a meter of how much of the model's context window an AI conversation ha
 
 - **Name:** `@cyclone-ui/context`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -1316,7 +1316,7 @@ A ContextMenu that shows a list of actions in a popover on large screens and a b
 
 - **Name:** `@cyclone-ui/context-menu`
 - **Type:** `component`
-- **Version:** `0.0.117`
+- **Version:** `0.0.118`
 
 ### Dependencies
 
@@ -1348,7 +1348,7 @@ A reusable clipboard button with a temporary check icon, a success tooltip on no
 
 - **Name:** `@cyclone-ui/copy-button`
 - **Type:** `component`
-- **Version:** `0.0.37`
+- **Version:** `0.0.38`
 
 ### Dependencies
 
@@ -1378,7 +1378,7 @@ A docs "Copy page" DropdownButton: the main button copies the page's Markdown so
 
 - **Name:** `@cyclone-ui/copy-page-dropdown-button`
 - **Type:** `component`
-- **Version:** `0.0.67`
+- **Version:** `0.0.68`
 
 ### Dependencies
 
@@ -1408,7 +1408,7 @@ Credit card fields (card number, expiry date, security code and name on card) bu
 
 - **Name:** `@cyclone-ui/credit-card-input`
 - **Type:** `component`
-- **Version:** `0.0.112`
+- **Version:** `0.0.113`
 
 ### Dependencies
 
@@ -1444,7 +1444,7 @@ A data grid built on TanStack Table and the Cyclone UI Table that takes table op
 
 - **Name:** `@cyclone-ui/data-table`
 - **Type:** `component`
-- **Version:** `0.6.130`
+- **Version:** `0.6.131`
 
 ### Dependencies
 
@@ -1495,7 +1495,7 @@ A date input with a masked text box and a calendar popover that has day, month a
 
 - **Name:** `@cyclone-ui/date-picker`
 - **Type:** `component`
-- **Version:** `0.5.130`
+- **Version:** `0.5.131`
 
 ### Dependencies
 
@@ -1531,7 +1531,7 @@ A modal Dialog compound component built on Tamagui's dialog, with Trigger, Porta
 
 - **Name:** `@cyclone-ui/dialog`
 - **Type:** `component`
-- **Version:** `0.3.126`
+- **Version:** `0.3.127`
 
 ### Dependencies
 
@@ -1565,7 +1565,7 @@ A simple horizontal or vertical line used to separate content. It supports sm, m
 
 - **Name:** `@cyclone-ui/divider`
 - **Type:** `component`
-- **Version:** `0.0.112`
+- **Version:** `0.0.113`
 
 ### Dependencies
 
@@ -1589,7 +1589,7 @@ A DocsPage layout compound component for documentation and long-form reading, bu
 
 - **Name:** `@cyclone-ui/docs-page`
 - **Type:** `component`
-- **Version:** `0.0.103`
+- **Version:** `0.0.104`
 
 ### Dependencies
 
@@ -1623,7 +1623,7 @@ A side panel built on the Cyclone UI Sheet that slides in from the right by defa
 
 - **Name:** `@cyclone-ui/drawer`
 - **Type:** `component`
-- **Version:** `0.1.127`
+- **Version:** `0.1.128`
 
 ### Dependencies
 
@@ -1653,7 +1653,7 @@ A split Button: a main action joined to a chevron Button that opens a ContextMen
 
 - **Name:** `@cyclone-ui/dropdown-button`
 - **Type:** `component`
-- **Version:** `0.0.68`
+- **Version:** `0.0.69`
 
 ### Dependencies
 
@@ -1680,7 +1680,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 
 - **Name:** `@cyclone-ui/email-client`
 - **Type:** `component`
-- **Version:** `0.0.16`
+- **Version:** `0.0.17`
 
 ### Dependencies
 
@@ -1749,7 +1749,7 @@ A full-width error page block for an HTTP status code. The code is set in giant 
 
 - **Name:** `@cyclone-ui/error-page`
 - **Type:** `component`
-- **Version:** `0.0.44`
+- **Version:** `0.0.45`
 
 ### Dependencies
 
@@ -1779,7 +1779,7 @@ An uppercase, muted heading (rendered as h5) that uses the eyebrow font. It has 
 
 - **Name:** `@cyclone-ui/eyebrow-text`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 
@@ -1805,7 +1805,7 @@ A Feedback control that pairs a like toggle with a dislike toggle. Pressing disl
 
 - **Name:** `@cyclone-ui/feedback`
 - **Type:** `component`
-- **Version:** `0.0.120`
+- **Version:** `0.0.121`
 
 ### Dependencies
 
@@ -1839,7 +1839,7 @@ A form field wrapper that connects a control to Cyclone UI form state and provid
 
 - **Name:** `@cyclone-ui/field`
 - **Type:** `component`
-- **Version:** `0.5.128`
+- **Version:** `0.5.129`
 
 ### Dependencies
 
@@ -1878,7 +1878,7 @@ A file card that shows a file's name, size, modified date and MIME type over an 
 
 - **Name:** `@cyclone-ui/file`
 - **Type:** `component`
-- **Version:** `0.0.77`
+- **Version:** `0.0.78`
 
 ### Dependencies
 
@@ -1923,7 +1923,7 @@ A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sideb
 
 - **Name:** `@cyclone-ui/file-manager`
 - **Type:** `component`
-- **Version:** `0.0.10`
+- **Version:** `0.0.11`
 
 ### Dependencies
 
@@ -1975,7 +1975,7 @@ A file and image picker with a dashed drop zone that supports drag and drop on t
 
 - **Name:** `@cyclone-ui/file-picker`
 - **Type:** `component`
-- **Version:** `0.5.129`
+- **Version:** `0.5.130`
 
 ### Dependencies
 
@@ -2017,7 +2017,7 @@ A FileTree component that renders a hierarchical file structure using File leave
 
 - **Name:** `@cyclone-ui/file-tree`
 - **Type:** `component`
-- **Version:** `0.0.121`
+- **Version:** `0.0.122`
 
 ### Dependencies
 
@@ -2046,7 +2046,7 @@ A web-only viewer for Word, Excel and PowerPoint files, built on File Viewer wit
 
 - **Name:** `@cyclone-ui/file-viewer`
 - **Type:** `component`
-- **Version:** `0.0.17`
+- **Version:** `0.0.18`
 
 ### Dependencies
 
@@ -2076,7 +2076,7 @@ A Modal that previews a file, with its name, MIME type and size in the header an
 
 - **Name:** `@cyclone-ui/file-viewer-dialog`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -2110,7 +2110,7 @@ A pill-shaped toolbar fixed to the bottom of the viewport for page-level control
 
 - **Name:** `@cyclone-ui/floating-toolbar`
 - **Type:** `component`
-- **Version:** `0.0.65`
+- **Version:** `0.0.66`
 
 ### Dependencies
 
@@ -2146,7 +2146,7 @@ A font specimen that shows each weight and style of a font from the Tamagui conf
 
 - **Name:** `@cyclone-ui/font-preview`
 - **Type:** `component`
-- **Version:** `0.0.30`
+- **Version:** `0.0.31`
 
 ### Dependencies
 
@@ -2178,7 +2178,7 @@ A responsive site footer layout with compound parts for an introduction, action,
 
 - **Name:** `@cyclone-ui/footer`
 - **Type:** `component`
-- **Version:** `0.0.124`
+- **Version:** `0.0.125`
 
 ### Dependencies
 
@@ -2207,7 +2207,7 @@ A form root that renders a native form element and provides Cyclone UI form stat
 
 - **Name:** `@cyclone-ui/form`
 - **Type:** `component`
-- **Version:** `0.9.120`
+- **Version:** `0.9.121`
 
 ### Dependencies
 
@@ -2233,7 +2233,7 @@ A decorative section divider that draws a ragged grid of seeded pseudo-random sq
 
 - **Name:** `@cyclone-ui/glitch-separator`
 - **Type:** `component`
-- **Version:** `0.0.114`
+- **Version:** `0.0.115`
 
 ### Dependencies
 
@@ -2259,7 +2259,7 @@ Themed heading text components: HeadingHeroText, HeadingTitleText, HeadingLargeT
 
 - **Name:** `@cyclone-ui/heading-text`
 - **Type:** `component`
-- **Version:** `0.5.117`
+- **Version:** `0.5.118`
 
 ### Dependencies
 
@@ -2285,7 +2285,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 
 - **Name:** `@cyclone-ui/icons`
 - **Type:** `component`
-- **Version:** `0.0.119`
+- **Version:** `0.0.120`
 
 ### Dependencies
 
@@ -3447,7 +3447,7 @@ Isometric line illustrations that answer the pointer, built on the Hairline engi
 
 - **Name:** `@cyclone-ui/illustrations`
 - **Type:** `component`
-- **Version:** `0.0.45`
+- **Version:** `0.0.46`
 
 ### Dependencies
 
@@ -3515,7 +3515,7 @@ InlineCitation, a source marker inside a sentence of an AI reply. InlineCitation
 
 - **Name:** `@cyclone-ui/inline-citation`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -3546,7 +3546,7 @@ An inline span styled for short code snippets, using the code font with a subtle
 
 - **Name:** `@cyclone-ui/inline-code-text`
 - **Type:** `component`
-- **Version:** `0.5.115`
+- **Version:** `0.5.116`
 
 ### Dependencies
 
@@ -3573,7 +3573,7 @@ A composable text input with Input.TextBox, Input.TextBox.Value, Input.Separator
 
 - **Name:** `@cyclone-ui/input`
 - **Type:** `component`
-- **Version:** `0.6.128`
+- **Version:** `0.6.129`
 
 ### Dependencies
 
@@ -3611,7 +3611,7 @@ Keyboard keys and shortcuts shown inline, like shadcn/ui's Kbd. A `Kbd` renders 
 
 - **Name:** `@cyclone-ui/kbd`
 - **Type:** `component`
-- **Version:** `0.0.72`
+- **Version:** `0.0.73`
 
 ### Dependencies
 
@@ -3638,7 +3638,7 @@ A toggle button with a thumbs-up icon that can be controlled (liked, onLikedChan
 
 - **Name:** `@cyclone-ui/like-button`
 - **Type:** `component`
-- **Version:** `0.0.113`
+- **Version:** `0.0.114`
 
 ### Dependencies
 
@@ -3665,7 +3665,7 @@ A composable line chart built on Recharts and the shared Cyclone chart parts. Li
 
 - **Name:** `@cyclone-ui/line-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -3692,7 +3692,7 @@ A themed text link that renders an anchor with href and target on web and opens 
 
 - **Name:** `@cyclone-ui/link`
 - **Type:** `component`
-- **Version:** `0.5.125`
+- **Version:** `0.5.126`
 
 ### Dependencies
 
@@ -3720,7 +3720,7 @@ A LinkText component that renders styled, interactive link text. It has base, mi
 
 - **Name:** `@cyclone-ui/link-text`
 - **Type:** `component`
-- **Version:** `0.5.118`
+- **Version:** `0.5.119`
 
 ### Dependencies
 
@@ -3747,7 +3747,7 @@ Address fields for entering an address by hand inside a Form: country, address l
 
 - **Name:** `@cyclone-ui/manual-address-input`
 - **Type:** `component`
-- **Version:** `0.0.67`
+- **Version:** `0.0.68`
 
 ### Dependencies
 
@@ -3779,7 +3779,7 @@ A Markdown editor with Write, Split and Preview views: a monospace source text b
 
 - **Name:** `@cyclone-ui/markdown-editor`
 - **Type:** `component`
-- **Version:** `0.0.4`
+- **Version:** `0.0.5`
 
 ### Dependencies
 
@@ -3820,7 +3820,7 @@ A toast notification container built on Tamagui Toast that renders each queued t
 
 - **Name:** `@cyclone-ui/message`
 - **Type:** `component`
-- **Version:** `0.6.126`
+- **Version:** `0.6.127`
 
 ### Dependencies
 
@@ -3851,7 +3851,7 @@ A centered modal built on the Cyclone UI Dialog, with the same parts as the Draw
 
 - **Name:** `@cyclone-ui/modal`
 - **Type:** `component`
-- **Version:** `0.0.92`
+- **Version:** `0.0.93`
 
 ### Dependencies
 
@@ -3887,7 +3887,7 @@ ModelSelector, a menu that picks one option for an AI agent, such as the model i
 
 - **Name:** `@cyclone-ui/model-selector`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -3916,7 +3916,7 @@ A responsive site header made of Logo, Navigation, Actions, Account and MenuButt
 
 - **Name:** `@cyclone-ui/navigation-header`
 - **Type:** `component`
-- **Version:** `0.0.128`
+- **Version:** `0.0.129`
 
 ### Dependencies
 
@@ -3957,7 +3957,7 @@ A NavigationSidebar block for app and docs navigation. A Header holds a workspac
 
 - **Name:** `@cyclone-ui/navigation-sidebar`
 - **Type:** `component`
-- **Version:** `0.0.61`
+- **Version:** `0.0.62`
 
 ### Dependencies
 
@@ -3986,7 +3986,7 @@ A Button preset labeled "Next" by default, with a right-arrow icon that animates
 
 - **Name:** `@cyclone-ui/next-button`
 - **Type:** `component`
-- **Version:** `0.5.125`
+- **Version:** `0.5.126`
 
 ### Dependencies
 
@@ -4014,7 +4014,7 @@ A notification center that shows the user's notifications grouped under Today, Y
 
 - **Name:** `@cyclone-ui/notifications`
 - **Type:** `component`
-- **Version:** `0.0.13`
+- **Version:** `0.0.14`
 
 ### Dependencies
 
@@ -4048,7 +4048,7 @@ A NumberInput built on Input that renders a type=number text box with decrease (
 
 - **Name:** `@cyclone-ui/number-input`
 - **Type:** `component`
-- **Version:** `0.0.129`
+- **Version:** `0.0.130`
 
 ### Dependencies
 
@@ -4077,7 +4077,7 @@ A label-styled text component that renders its numeric children with NumberFlow,
 
 - **Name:** `@cyclone-ui/number-text`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 
@@ -4103,7 +4103,7 @@ An OAuth consent screen that asks the user to let an app access their account. I
 
 - **Name:** `@cyclone-ui/oauth-consent`
 - **Type:** `component`
-- **Version:** `0.0.7`
+- **Version:** `0.0.8`
 
 ### Dependencies
 
@@ -4134,7 +4134,7 @@ An Onboarding block that walks new users through an application in a few steps. 
 
 - **Name:** `@cyclone-ui/onboarding`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -4170,7 +4170,7 @@ A one-time passcode input that renders one numeric input per digit (4 by default
 
 - **Name:** `@cyclone-ui/otp-input`
 - **Type:** `component`
-- **Version:** `0.0.129`
+- **Version:** `0.0.130`
 
 ### Dependencies
 
@@ -4198,7 +4198,7 @@ A full-bleed backdrop that partially obscures background content with a blurred,
 
 - **Name:** `@cyclone-ui/overlay`
 - **Type:** `component`
-- **Version:** `0.0.103`
+- **Version:** `0.0.104`
 
 ### Dependencies
 
@@ -4225,7 +4225,7 @@ A tabbed code block that shows the equivalent npm, pnpm, yarn and bun command fo
 
 - **Name:** `@cyclone-ui/package-command-code-block`
 - **Type:** `component`
-- **Version:** `0.0.126`
+- **Version:** `0.0.127`
 
 ### Dependencies
 
@@ -4251,7 +4251,7 @@ A Page layout compound component for the content of an application page. A Heade
 
 - **Name:** `@cyclone-ui/page`
 - **Type:** `component`
-- **Version:** `0.0.121`
+- **Version:** `0.0.122`
 
 ### Dependencies
 
@@ -4283,7 +4283,7 @@ A page navigation bar with previous and next buttons, first and last page button
 
 - **Name:** `@cyclone-ui/pagination`
 - **Type:** `component`
-- **Version:** `0.8.125`
+- **Version:** `0.8.126`
 
 ### Dependencies
 
@@ -4313,7 +4313,7 @@ A password input with a show/hide toggle and a caps-lock warning. A strength met
 
 - **Name:** `@cyclone-ui/password-input`
 - **Type:** `component`
-- **Version:** `0.0.127`
+- **Version:** `0.0.128`
 
 ### Dependencies
 
@@ -4345,7 +4345,7 @@ Renders one page of a PDF from a URL or FileResult using react-pdf, with a spinn
 
 - **Name:** `@cyclone-ui/pdf-document-display`
 - **Type:** `component`
-- **Version:** `0.5.123`
+- **Version:** `0.5.124`
 
 ### Dependencies
 
@@ -4376,7 +4376,7 @@ A headless phone number input built on Input that adds a searchable country-code
 
 - **Name:** `@cyclone-ui/phone-number-input`
 - **Type:** `component`
-- **Version:** `0.0.131`
+- **Version:** `0.0.132`
 
 ### Dependencies
 
@@ -4410,7 +4410,7 @@ A composable pie and donut chart built on Recharts and the shared Cyclone chart 
 
 - **Name:** `@cyclone-ui/pie-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -4437,7 +4437,7 @@ Plan, the Cyclone UI AI component for the steps an agent decides on before it st
 
 - **Name:** `@cyclone-ui/plan`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -4465,7 +4465,7 @@ A floating popover built on Tamagui Popover, with Popover.Trigger, Popover.Ancho
 
 - **Name:** `@cyclone-ui/popover`
 - **Type:** `component`
-- **Version:** `0.5.127`
+- **Version:** `0.5.128`
 
 ### Dependencies
 
@@ -4500,7 +4500,7 @@ A Link with a dotted underline that shows a Tooltip with more details when hover
 
 - **Name:** `@cyclone-ui/preview-link`
 - **Type:** `component`
-- **Version:** `0.0.105`
+- **Version:** `0.0.106`
 
 ### Dependencies
 
@@ -4527,7 +4527,7 @@ A button with an animated left-arrow icon and a default "Previous" label. The la
 
 - **Name:** `@cyclone-ui/previous-button`
 - **Type:** `component`
-- **Version:** `0.5.125`
+- **Version:** `0.5.126`
 
 ### Dependencies
 
@@ -4555,7 +4555,7 @@ A "Your Privacy Choices" link, marked with the California privacy options icon, 
 
 - **Name:** `@cyclone-ui/privacy-choices`
 - **Type:** `component`
-- **Version:** `0.0.93`
+- **Version:** `0.0.94`
 
 ### Dependencies
 
@@ -4589,7 +4589,7 @@ A themed progress bar built on the Tamagui Progress, with an animated indicator.
 
 - **Name:** `@cyclone-ui/progress`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 
@@ -4616,7 +4616,7 @@ PromptInput, the field a person types a message to an AI agent in: a form with A
 
 - **Name:** `@cyclone-ui/prompt-input`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -4648,7 +4648,7 @@ PromptMessage, one turn of an AI conversation: from="user" sets the person's mes
 
 - **Name:** `@cyclone-ui/prompt-message`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -4680,7 +4680,7 @@ Queue, the Cyclone UI AI component for an agent's todo list: Trace lines split i
 
 - **Name:** `@cyclone-ui/queue`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -4707,7 +4707,7 @@ A composable radar chart built on Recharts and the shared Cyclone chart parts. S
 
 - **Name:** `@cyclone-ui/radar-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -4733,7 +4733,7 @@ A composable radial bar chart built on Recharts and the shared Cyclone chart par
 
 - **Name:** `@cyclone-ui/radial-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -4759,7 +4759,7 @@ A RadioGroup compound component (RadioGroup.Item) built on Tamagui's radio group
 
 - **Name:** `@cyclone-ui/radio-group`
 - **Type:** `component`
-- **Version:** `0.5.129`
+- **Version:** `0.5.130`
 
 ### Dependencies
 
@@ -4795,7 +4795,7 @@ A row of icons, stars by default, for displaying or selecting a rating. It can b
 
 - **Name:** `@cyclone-ui/rating`
 - **Type:** `component`
-- **Version:** `0.0.124`
+- **Version:** `0.0.125`
 
 ### Dependencies
 
@@ -4824,7 +4824,7 @@ Reasoning, the Cyclone UI AI component for a model's thinking: a Trace line that
 
 - **Name:** `@cyclone-ui/reasoning`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -4850,7 +4850,7 @@ A RedactedAnimation wrapper that briefly covers its children with an accent-colo
 
 - **Name:** `@cyclone-ui/redacted-animation`
 - **Type:** `component`
-- **Version:** `0.0.114`
+- **Version:** `0.0.115`
 
 ### Dependencies
 
@@ -4875,7 +4875,7 @@ A rich text editor built on Tiptap: a toolbar with a block menu (paragraph, head
 
 - **Name:** `@cyclone-ui/rich-text-editor`
 - **Type:** `component`
-- **Version:** `0.0.1`
+- **Version:** `0.0.2`
 
 ### Dependencies
 
@@ -4913,7 +4913,7 @@ A RippleAnimation layer that fills its positioned parent and, when its ripple() 
 
 - **Name:** `@cyclone-ui/ripple-animation`
 - **Type:** `component`
-- **Version:** `0.0.93`
+- **Version:** `0.0.94`
 
 ### Dependencies
 
@@ -4937,7 +4937,7 @@ RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's
 
 - **Name:** `@cyclone-ui/run-log`
 - **Type:** `component`
-- **Version:** `0.0.11`
+- **Version:** `0.0.12`
 
 ### Dependencies
 
@@ -4969,7 +4969,7 @@ A composable Sankey diagram built on Recharts and the shared Cyclone chart parts
 
 - **Name:** `@cyclone-ui/sankey-chart`
 - **Type:** `component`
-- **Version:** `0.0.88`
+- **Version:** `0.0.89`
 
 ### Dependencies
 
@@ -4996,7 +4996,7 @@ A large week calendar with an hour rail. Events are blocks sized to their times,
 
 - **Name:** `@cyclone-ui/schedule`
 - **Type:** `component`
-- **Version:** `0.0.10`
+- **Version:** `0.0.11`
 
 ### Dependencies
 
@@ -5043,7 +5043,7 @@ A ScrambleAnimation wrapper that decodes its children's text from random charact
 
 - **Name:** `@cyclone-ui/scramble-animation`
 - **Type:** `component`
-- **Version:** `0.0.80`
+- **Version:** `0.0.81`
 
 ### Dependencies
 
@@ -5068,7 +5068,7 @@ A scroll container built on Tamagui's ScrollView, with a thin themed scrollbar o
 
 - **Name:** `@cyclone-ui/scroll-view`
 - **Type:** `component`
-- **Version:** `0.5.124`
+- **Version:** `0.5.125`
 
 ### Dependencies
 
@@ -5095,7 +5095,7 @@ A search icon Button that opens a Dialog for searching the application, like the
 
 - **Name:** `@cyclone-ui/search-dialog`
 - **Type:** `component`
-- **Version:** `0.0.106`
+- **Version:** `0.0.107`
 
 ### Dependencies
 
@@ -5128,7 +5128,7 @@ A headless search text input with a magnifying-glass icon. It shows a ContextMen
 
 - **Name:** `@cyclone-ui/search-input`
 - **Type:** `component`
-- **Version:** `0.1.130`
+- **Version:** `0.1.131`
 
 ### Dependencies
 
@@ -5158,7 +5158,7 @@ A dropdown select with Select.TextBox, Select.TextBox.Value and Select.Items sub
 
 - **Name:** `@cyclone-ui/select`
 - **Type:** `component`
-- **Version:** `0.6.130`
+- **Version:** `0.6.131`
 
 ### Dependencies
 
@@ -5201,7 +5201,7 @@ A modal panel that slides in from the top, right, bottom or left edge. It uses a
 
 - **Name:** `@cyclone-ui/sheet`
 - **Type:** `component`
-- **Version:** `0.0.126`
+- **Version:** `0.0.127`
 
 ### Dependencies
 
@@ -5235,7 +5235,7 @@ A skeleton component for loading states.
 
 - **Name:** `@cyclone-ui/skeleton`
 - **Type:** `component`
-- **Version:** `0.0.100`
+- **Version:** `0.0.101`
 
 ### Dependencies
 
@@ -5260,7 +5260,7 @@ A Material-style slider, built on the Tamagui Slider, for choosing a single valu
 
 - **Name:** `@cyclone-ui/slider`
 - **Type:** `component`
-- **Version:** `0.0.124`
+- **Version:** `0.0.125`
 
 ### Dependencies
 
@@ -5289,7 +5289,7 @@ Sources, the links an AI agent used for a reply, built on Trace: a collapsible l
 
 - **Name:** `@cyclone-ui/sources`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -5316,7 +5316,7 @@ A Spinner component that renders the React Native ActivityIndicator inside a Tam
 
 - **Name:** `@cyclone-ui/spinner`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 
@@ -5341,7 +5341,7 @@ StackTrace, a failed tool call and its stack frames, built on Trace. It parses a
 
 - **Name:** `@cyclone-ui/stack-trace`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -5370,7 +5370,7 @@ A multi-step wizard built on Tamagui Tabs with a vertical or horizontal header l
 
 - **Name:** `@cyclone-ui/stepper`
 - **Type:** `component`
-- **Version:** `0.3.126`
+- **Version:** `0.3.127`
 
 ### Dependencies
 
@@ -5405,7 +5405,7 @@ A documentation block that displays a component with controls to change its prop
 
 - **Name:** `@cyclone-ui/story`
 - **Type:** `component`
-- **Version:** `0.0.30`
+- **Version:** `0.0.31`
 
 ### Dependencies
 
@@ -5443,7 +5443,7 @@ Subagent, the Cyclone UI AI component for work the agent hands to a subagent: a 
 
 - **Name:** `@cyclone-ui/subagent`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -5472,7 +5472,7 @@ A Button preset labeled "Submit" by default, with a right-arrow icon that animat
 
 - **Name:** `@cyclone-ui/submit-button`
 - **Type:** `component`
-- **Version:** `0.0.58`
+- **Version:** `0.0.59`
 
 ### Dependencies
 
@@ -5500,7 +5500,7 @@ Suggestions, a row of prompts the person can send to an AI agent without typing.
 
 - **Name:** `@cyclone-ui/suggestion`
 - **Type:** `component`
-- **Version:** `0.0.19`
+- **Version:** `0.0.20`
 
 ### Dependencies
 
@@ -5528,7 +5528,7 @@ A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled stat
 
 - **Name:** `@cyclone-ui/switch`
 - **Type:** `component`
-- **Version:** `0.5.128`
+- **Version:** `0.5.129`
 
 ### Dependencies
 
@@ -5561,7 +5561,7 @@ A Table compound component with Header, Body, Row, Cell, HeaderCell and Footer p
 
 - **Name:** `@cyclone-ui/table`
 - **Type:** `component`
-- **Version:** `0.4.120`
+- **Version:** `0.4.121`
 
 ### Dependencies
 
@@ -5595,7 +5595,7 @@ A page navigation list built from an array of heading items, each with a title, 
 
 - **Name:** `@cyclone-ui/table-of-contents`
 - **Type:** `component`
-- **Version:** `0.0.120`
+- **Version:** `0.0.121`
 
 ### Dependencies
 
@@ -5623,7 +5623,7 @@ A tabbed interface with Header.Item triggers and Content.Item panels. It offers 
 
 - **Name:** `@cyclone-ui/tabs`
 - **Type:** `component`
-- **Version:** `0.3.123`
+- **Version:** `0.3.124`
 
 ### Dependencies
 
@@ -5658,7 +5658,7 @@ A compact label chip with Tag.Text and Tag.Icon subcomponents. It has the Contai
 
 - **Name:** `@cyclone-ui/tag`
 - **Type:** `component`
-- **Version:** `0.0.119`
+- **Version:** `0.0.120`
 
 ### Dependencies
 
@@ -5691,7 +5691,7 @@ A TagPicker input that turns typed text into removable tags. Enter adds a trimme
 
 - **Name:** `@cyclone-ui/tag-picker`
 - **Type:** `component`
-- **Version:** `0.0.124`
+- **Version:** `0.0.125`
 
 ### Dependencies
 
@@ -5723,7 +5723,7 @@ Task, the Cyclone UI AI component for a piece of work an agent is doing: a Trace
 
 - **Name:** `@cyclone-ui/task`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -5751,7 +5751,7 @@ Terminal, the Cyclone UI AI component for a shell command the agent runs: a Trac
 
 - **Name:** `@cyclone-ui/terminal`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -5780,7 +5780,7 @@ A site footer block built on the Cyclone UI Footer that draws a wireframe terrai
 
 - **Name:** `@cyclone-ui/terrain-footer`
 - **Type:** `component`
-- **Version:** `0.0.85`
+- **Version:** `0.0.86`
 
 ### Dependencies
 
@@ -5811,7 +5811,7 @@ TestResults, a test run by an AI agent, built on Trace: a summary line that coun
 
 - **Name:** `@cyclone-ui/test-results`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -5841,7 +5841,7 @@ A multiline text input that renders a textarea with 3 rows by default and uses t
 
 - **Name:** `@cyclone-ui/text-area`
 - **Type:** `component`
-- **Version:** `0.1.129`
+- **Version:** `0.1.130`
 
 ### Dependencies
 
@@ -5871,7 +5871,7 @@ A Select preloaded with an option for each color theme in the Tamagui config (ba
 
 - **Name:** `@cyclone-ui/theme-select`
 - **Type:** `component`
-- **Version:** `0.0.31`
+- **Version:** `0.0.32`
 
 ### Dependencies
 
@@ -5898,7 +5898,7 @@ A button that switches between the light and dark color modes. On the web, the n
 
 - **Name:** `@cyclone-ui/theme-toggler`
 - **Type:** `component`
-- **Version:** `0.0.51`
+- **Version:** `0.0.52`
 
 ### Dependencies
 
@@ -5925,7 +5925,7 @@ A ThemeableGradient component that renders a diagonal LinearGradient. Its color 
 
 - **Name:** `@cyclone-ui/themeable-gradient`
 - **Type:** `component`
-- **Version:** `0.0.119`
+- **Version:** `0.0.120`
 
 ### Dependencies
 
@@ -5952,7 +5952,7 @@ A time input with a masked text box and a clock popover whose hand can be presse
 
 - **Name:** `@cyclone-ui/time-picker`
 - **Type:** `component`
-- **Version:** `0.0.115`
+- **Version:** `0.0.116`
 
 ### Dependencies
 
@@ -5988,7 +5988,7 @@ A Timeline that renders a list of events joined by a line, vertically or horizon
 
 - **Name:** `@cyclone-ui/timeline`
 - **Type:** `component`
-- **Version:** `0.0.114`
+- **Version:** `0.0.115`
 
 ### Dependencies
 
@@ -6016,7 +6016,7 @@ A small floating pill for short status messages, shown with `toast.success()`, `
 
 - **Name:** `@cyclone-ui/toast`
 - **Type:** `component`
-- **Version:** `0.0.37`
+- **Version:** `0.0.38`
 
 ### Dependencies
 
@@ -6046,7 +6046,7 @@ A clickable toggle component that exists in either an "on" or "off" state, with 
 
 - **Name:** `@cyclone-ui/toggle`
 - **Type:** `component`
-- **Version:** `0.0.113`
+- **Version:** `0.0.114`
 
 ### Dependencies
 
@@ -6073,7 +6073,7 @@ A clickable group of toggle components that exists in either an "on" or "off" st
 
 - **Name:** `@cyclone-ui/toggle-group`
 - **Type:** `component`
-- **Version:** `0.0.113`
+- **Version:** `0.0.114`
 
 ### Dependencies
 
@@ -6100,7 +6100,7 @@ Tool, the Cyclone UI AI component for a tool call the agent makes: a Trace line 
 
 - **Name:** `@cyclone-ui/tool`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -6130,7 +6130,7 @@ A tooltip built on the Tamagui Tooltip with Trigger and Content parts. The conte
 
 - **Name:** `@cyclone-ui/tooltip`
 - **Type:** `component`
-- **Version:** `0.5.124`
+- **Version:** `0.5.125`
 
 ### Dependencies
 
@@ -6159,7 +6159,7 @@ A full-bleed topographic map background for the web. The interactive variant fol
 
 - **Name:** `@cyclone-ui/topographic-background`
 - **Type:** `component`
-- **Version:** `0.0.47`
+- **Version:** `0.0.48`
 
 ### Dependencies
 
@@ -6185,7 +6185,7 @@ Trace, the building block of the Cyclone UI AI components: a list of lines that 
 
 - **Name:** `@cyclone-ui/trace`
 - **Type:** `component`
-- **Version:** `0.0.18`
+- **Version:** `0.0.19`
 
 ### Dependencies
 
@@ -6218,7 +6218,7 @@ A documentation table that lists properties with their types. Each row expands t
 
 - **Name:** `@cyclone-ui/type-table`
 - **Type:** `component`
-- **Version:** `0.0.122`
+- **Version:** `0.0.123`
 
 ### Dependencies
 
@@ -6249,7 +6249,7 @@ A ValidationText component that shows field validation messages in caption text 
 
 - **Name:** `@cyclone-ui/validation-text`
 - **Type:** `component`
-- **Version:** `0.5.123`
+- **Version:** `0.5.124`
 
 ### Dependencies
 
@@ -6277,7 +6277,7 @@ A wrapper that hides its content visually but keeps it available to screen reade
 
 - **Name:** `@cyclone-ui/visually-hidden`
 - **Type:** `component`
-- **Version:** `0.5.116`
+- **Version:** `0.5.117`
 
 ### Dependencies
 

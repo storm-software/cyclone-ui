@@ -2642,7 +2642,7 @@ export const ChatClient = ({
                 {onInviteResponse ? (
                   <View flexDirection="row" gap="xl" marginTop="xl">
                     <Button
-                      variant="secondary"
+                      variant="quaternary"
                       onPress={() => respond(active, false)}>
                       <Button.Text>Decline</Button.Text>
                     </Button>
