@@ -1127,8 +1127,28 @@ export const ComposeModal: Story = {
   },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
+    const canvas = within(canvasElement);
     await userEvent.click(await body.findByRole("button", { name: "Send" }));
-    await expect(within(canvasElement).getByText("Not sent")).toBeVisible();
+    await expect(canvas.getByText("Not sent")).toBeVisible();
+
+    // Once it could send, the editor's toolbar formats the message without
+    // sending it.
+    await userEvent.type(
+      body.getByRole("textbox", { name: /^To/ }),
+      "ana@example.com"
+    );
+    await userEvent.type(body.getByRole("textbox", { name: /^Subject/ }), "Hi");
+    await userEvent.click(body.getByRole("button", { name: "Bold" }));
+    await userEvent.click(body.getByRole("button", { name: "Italic" }));
+    await new Promise(resolve => {
+      setTimeout(resolve, 600);
+    });
+    await expect(canvas.getByText("Not sent")).toBeVisible();
+
+    await userEvent.click(body.getByRole("button", { name: "Send" }));
+    await waitFor(async () =>
+      expect(canvas.getByText("Sent to ana@example.com")).toBeVisible()
+    );
   }
 };
 
@@ -1152,7 +1172,11 @@ export const Editor: Story = {
 
     return (
       <View padding="4xl" gap="xl" maxWidth={720}>
-        <EmailClient.Editor value={html} onChange={setHtml} />
+        <EmailClient.Editor
+          label="Message"
+          defaultValue={html}
+          onValueChange={setHtml}
+        />
         <BodyText render="pre" size="xs" data-testid="html">
           {html}
         </BodyText>
@@ -1161,37 +1185,31 @@ export const Editor: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const editor = canvas.getByRole("textbox", { name: "Message" });
+    const page = within(canvasElement.ownerDocument.body);
+    const html = () => canvas.getByTestId("html").textContent;
+    const editor = await canvas.findByRole("textbox", { name: "Message" });
     await userEvent.click(editor);
     await userEvent.keyboard("{Control>}a{/Control}");
     await userEvent.click(canvas.getByRole("button", { name: "Italic" }));
-    await waitFor(async () =>
-      expect(canvas.getByTestId("html").textContent).toMatch(
-        /<i>|font-style: italic/
-      )
-    );
+    await waitFor(async () => expect(html()).toContain("<em>Hello </em>"));
     await expect(
       canvas.getByRole("button", { name: "Italic" })
     ).toHaveAttribute("aria-pressed", "true");
 
-    // Switching list types turns the other one off.
-    await userEvent.click(canvas.getByRole("button", { name: "Bullet list" }));
-    await waitFor(async () =>
-      expect(canvas.getByTestId("html").textContent).toContain("<ul>")
+    // Switching list types leaves one list.
+    await userEvent.click(canvas.getByRole("button", { name: "Paragraph" }));
+    await userEvent.click(
+      await page.findByRole("button", { name: "Bulleted list" })
+    );
+    await waitFor(async () => expect(html()).toContain("<ul>"));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Bulleted list" })
     );
     await userEvent.click(
-      canvas.getByRole("button", { name: "Numbered list" })
+      await page.findByRole("button", { name: "Numbered list" })
     );
-    await waitFor(async () =>
-      expect(canvas.getByTestId("html").textContent).toContain("<ol>")
-    );
-    await expect(canvas.getByTestId("html").textContent).not.toContain("<ul>");
-    await expect(
-      canvas.getByRole("button", { name: "Numbered list" })
-    ).toHaveAttribute("aria-pressed", "true");
-    await expect(
-      canvas.getByRole("button", { name: "Bullet list" })
-    ).toHaveAttribute("aria-pressed", "false");
+    await waitFor(async () => expect(html()).toContain("<ol>"));
+    await expect(html()).not.toContain("<ul>");
   }
 };
 

@@ -1552,6 +1552,7 @@
         "@cyclone-ui/pagination",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
+        "@cyclone-ui/rich-text-editor",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/select",
         "@cyclone-ui/skeleton",
@@ -1595,10 +1596,6 @@
         },
         {
           "path": "components/email-client/src/parts.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/email-client/src/RichTextEditor.tsx",
           "type": "registry:component"
         },
         {
@@ -3290,6 +3287,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Code.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Codepen.tsx",
           "type": "registry:component"
         },
@@ -4731,6 +4732,10 @@
         },
         {
           "path": "components/icons/src/icons/ListIndentedReversed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ListNumbered.tsx",
           "type": "registry:component"
         },
         {
@@ -7935,6 +7940,47 @@
         {
           "path": "components/redacted-animation/src/RedactedAnimation.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/rich-text-editor",
+      "type": "registry:component",
+      "title": "@cyclone-ui/rich-text-editor",
+      "description": "A rich text editor built on Tiptap: a toolbar with a block menu (paragraph, headings, quote, bulleted and numbered lists), bold, italic, strikethrough, inline code and link toggles, undo, redo and a save status, over a centered page with an optional header (such as a title and byline), and a footer with the word and character counts and reading time. Markdown shortcuts (such as `# `, `- ` and `**bold**`) format as you type. The value is HTML; links that would run script are refused.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tiptap/extensions@^3.35.1",
+        "@tiptap/pm@^3.35.1",
+        "@tiptap/react@^3.35.1",
+        "@tiptap/starter-kit@^3.35.1"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/popover",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/rich-text-editor/src/RichTextEditor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/rich-text-editor/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/rich-text-editor/src/utils.ts"
         }
       ]
     },

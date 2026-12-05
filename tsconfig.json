@@ -542,6 +542,9 @@
     },
     {
       "path": "./components/markdown-editor"
+    },
+    {
+      "path": "./components/rich-text-editor"
     }
   ],
   "files": []

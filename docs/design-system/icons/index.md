@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1066 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1068 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -143,7 +143,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1066 icons. 614 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1057, `bold` 1057, `loop` 86, `filled` 439, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1059, `bold` 1059, `loop` 86, `filled` 439, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -422,6 +422,7 @@ The catalog has 1066 icons. 614 of them (marked *) are drawn for Cyclone UI in t
 | `Cmake` *                      |     ✓     |   ✓    |        |          |               |
 | `Cncf` *                       |     ✓     |   ✓    |        |          |               |
 | `Cocoapods` *                  |     ✓     |   ✓    |        |          |               |
+| `Code` *                       |     ✓     |   ✓    |        |          |               |
 | `Codepen` *                    |     ✓     |   ✓    |        |          |               |
 | `Codesandbox` *                |     ✓     |   ✓    |        |          |               |
 | `Coffee`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
@@ -783,6 +784,7 @@ The catalog has 1066 icons. 614 of them (marked *) are drawn for Cyclone UI in t
 | `ListBox` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `ListIndented`                 |     ✓     |   ✓    |        |          |               |
 | `ListIndentedReversed`         |     ✓     |   ✓    |        |          |               |
+| `ListNumbered` *               |     ✓     |   ✓    |        |          |               |
 | `Llvm` *                       |     ✓     |   ✓    |        |          |               |
 | `Loading`                      |           |        |   ✓    |          |               |
 | `LoadingAlt`                   |           |        |   ✓    |          |               |

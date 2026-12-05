@@ -24,7 +24,6 @@ export * from "./List";
 export * from "./Mailboxes";
 export * from "./panels";
 export * from "./parts";
-export * from "./RichTextEditor";
 export * from "./Settings";
 export * from "./Thread";
 export * from "./types";

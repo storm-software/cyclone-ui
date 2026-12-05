@@ -382,6 +382,9 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
     return (
       <ToggleFrame
         theme={invalid ? "danger" : themeName}
+        // Not typed on a styled View; keeps a toggle in a form from
+        // submitting it (a `<button>`'s default type is `submit`).
+        {...({ type: "button" } as object)}
         {...props}
         ref={forwardedRef}
         frameSize={size}

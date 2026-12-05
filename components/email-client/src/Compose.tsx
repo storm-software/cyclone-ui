@@ -26,6 +26,7 @@ import { Form } from "@cyclone-ui/form";
 import { Close, Save, Send, Trash } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
+import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
@@ -36,7 +37,6 @@ import {
   EmailClientFocusFirstField,
   EmailClientIconButton
 } from "./parts";
-import { RichTextEditor } from "./RichTextEditor";
 import type { EmailClientComposeMode, EmailClientComposeValues } from "./types";
 
 const TITLES: Record<EmailClientComposeMode, string> = {
@@ -210,7 +210,12 @@ export const Compose = ({
           <BodyText size="sm" color="emphasis" fontWeight="500">
             Message
           </BodyText>
-          <RichTextEditor value={body} onChange={setBody} />
+          <RichTextEditor
+            label="Message"
+            placeholder="Write your message…"
+            defaultValue={initialValues?.body}
+            onValueChange={setBody}
+          />
         </View>
       </View>
     </Form>

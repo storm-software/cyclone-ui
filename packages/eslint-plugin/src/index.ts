@@ -4726,6 +4726,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/rich-text-editor",
+      jsx: ["RichTextEditor"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/ripple-animation",
       jsx: ["RippleAnimation"],
       roles: []
