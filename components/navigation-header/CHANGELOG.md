@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Navigation Header
 
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.125) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.52**
+- Updated **badge** to **v0.3.122**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **context-menu** to **v0.0.114**
+- Updated **eyebrow-text** to **v0.5.113**
+- Updated **heading-text** to **v0.5.114**
+- Updated **icons** to **v0.0.116**
+- Updated **link** to **v0.5.122**
+- Updated **notifications** to **v0.0.10**
+- Updated **redacted-animation** to **v0.0.111**
+- Updated **search-dialog** to **v0.0.103**
+- Updated **state** to **v0.0.117**
+- Updated **theme-toggler** to **v0.0.48**
+
 ## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.124) (12/03/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.114) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **container** to **v0.6.120**
+- Updated **helpers** to **v0.3.115**
+- Updated **icons** to **v0.0.116**
+- Updated **popover** to **v0.5.124**
+- Updated **tooltip** to **v0.5.121**
+
 ## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.113) (12/03/2026)
 
 ### Updated Dependencies

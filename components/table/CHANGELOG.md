@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.117](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.117) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.52**
+- Updated **body-text** to **v0.5.113**
+- Updated **heading-text** to **v0.5.114**
+- Updated **icons** to **v0.0.116**
+- Updated **progress** to **v0.5.113**
+
 ## [0.4.116](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.116) (12/03/2026)
 
 ### Updated Dependencies

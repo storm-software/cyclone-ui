@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Oauth Consent
 
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/oauth-consent%400.0.4) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.52**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **context-menu** to **v0.0.114**
+- Updated **icons** to **v0.0.116**
+- Updated **submit-button** to **v0.0.55**
+
 ## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/oauth-consent%400.0.3) (12/03/2026)
 
 ### Updated Dependencies

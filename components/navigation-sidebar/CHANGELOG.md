@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Navigation Sidebar
 
+## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.58) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.52**
+- Updated **body-text** to **v0.5.113**
+- Updated **icons** to **v0.0.116**
+- Updated **kbd** to **v0.0.69**
+- Updated **scroll-view** to **v0.5.121**
+
 ## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.57) (12/03/2026)
 
 ### Updated Dependencies

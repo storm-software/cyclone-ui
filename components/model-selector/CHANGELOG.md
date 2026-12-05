@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Model Selector
 
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.15) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.122**
+- Updated **context-menu** to **v0.0.114**
+- Updated **eyebrow-text** to **v0.5.113**
+- Updated **icons** to **v0.0.116**
+
 ## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.14) (12/03/2026)
 
 ### Updated Dependencies

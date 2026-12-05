@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Prompt Input
 
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.16) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.5**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **context** to **v0.0.16**
+- Updated **icons** to **v0.0.116**
+- Updated **input** to **v0.6.125**
+- Updated **model-selector** to **v0.0.15**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.15) (12/03/2026)
 
 ### Updated Dependencies

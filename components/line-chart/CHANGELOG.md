@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Line Chart
 
+## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/line-chart%400.0.85) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.85**
+
 ## [0.0.84](https://github.com/storm-software/cyclone-ui/releases/tag/line-chart%400.0.84) (12/03/2026)
 
 ### Updated Dependencies

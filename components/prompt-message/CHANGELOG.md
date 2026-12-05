@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Prompt Message
 
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.16) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.52**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **code-block** to **v0.6.124**
+- Updated **container** to **v0.6.120**
+- Updated **copy-button** to **v0.0.34**
+- Updated **icons** to **v0.0.116**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.15) (12/03/2026)
 
 ### Updated Dependencies
