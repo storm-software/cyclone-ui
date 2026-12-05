@@ -3164,6 +3164,9 @@ importers:
       '@cyclone-ui/pagination':
         specifier: workspace:*
         version: link:../pagination
+      '@cyclone-ui/popover':
+        specifier: workspace:*
+        version: link:../popover
       '@cyclone-ui/prompt-input':
         specifier: workspace:*
         version: link:../prompt-input

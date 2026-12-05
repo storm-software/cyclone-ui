@@ -30,10 +30,16 @@ import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
   EmailClientEmail,
+  EmailClientFilter,
   EmailClientFolder,
   EmailClientMailbox
 } from "./types";
-import { getComposeValues, getFolderName, splitHighlights } from "./utils";
+import {
+  filterEmails,
+  getComposeValues,
+  getFolderName,
+  splitHighlights
+} from "./utils";
 
 // cspell:ignore Priya kwame amara
 
@@ -63,7 +69,12 @@ const MAILBOXES: EmailClientMailbox[] = [
 ];
 
 const CUSTOM_FOLDERS: EmailClientFolder[] = [
-  { id: "receipts", name: "Receipts", unreadCount: 1 }
+  {
+    id: "receipts",
+    name: "Receipts",
+    unreadCount: 1,
+    color: "data-green-emphasis"
+  }
 ];
 
 // A 1×1 PNG, so the image attachment previews without the network.
@@ -353,6 +364,7 @@ const Demo = (props: DemoProps) => {
   const [status, setStatus] = useState<ChatStatus>("ready");
   const [pageIndex, setPageIndex] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [filters, setFilters] = useState<EmailClientFilter[]>([]);
 
   const update = (ids: string[], patch: Partial<EmailClientEmail>) =>
     setEmails(list =>
@@ -549,11 +561,14 @@ const Demo = (props: DemoProps) => {
         <EmailClient.List
           folder={folder}
           title={allFolders.find(item => item.id === folder)?.name}
-          emails={toConversations(emails, folder).slice(
+          // Filtered before paging, as a server would.
+          emails={filterEmails(toConversations(emails, folder), filters).slice(
             pageIndex * 8,
             pageIndex * 8 + 8
           )}
-          totalCount={toConversations(emails, folder).length}
+          totalCount={
+            filterEmails(toConversations(emails, folder), filters).length
+          }
           pageIndex={pageIndex}
           pageSize={8}
           onPageChange={setPageIndex}
@@ -590,7 +605,12 @@ const Demo = (props: DemoProps) => {
   return (
     <EmailClient
       chromeColor={props.chromeColor}
-      chromeBackground={props.chromeBackground}>
+      chromeBackground={props.chromeBackground}
+      filters={filters}
+      onFiltersChange={next => {
+        setFilters(next);
+        setPageIndex(0);
+      }}>
       <EmailClient.Sidebar
         mailbox={{ name: profile.displayName, email: MAILBOX.email }}
         folders={allFolders}
@@ -604,15 +624,16 @@ const Demo = (props: DemoProps) => {
           setSettings(false);
           close();
         }}
-        onCreateFolder={name =>
+        onCreateFolder={(name, color) =>
           setFolders(list => [
             ...list,
-            { id: name.toLowerCase().replaceAll(/\W+/g, "-"), name }
+            { id: name.toLowerCase().replaceAll(/\W+/g, "-"), name, color }
           ])
         }
       />
       <EmailClient.Main>
         <EmailClient.Header
+          filterable={true}
           defaultQuery={query}
           onSearch={value => {
             setQuery(value);
@@ -912,6 +933,91 @@ export const DraftReply: Story = {
 };
 
 /** Search results, with the matched words highlighted and each email's folder. */
+/**
+ * Filter the list with a view (such as Unread) or Add filter, then press a
+ * filter's chip to change its operator or value.
+ */
+export const Filtering: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const list = () => within(canvas.getByRole("list", { name: "Inbox" }));
+
+    await expect(
+      list().getByRole("button", { name: /weekly product digest/ })
+    ).toBeVisible();
+
+    // A view replaces the filters.
+    await userEvent.click(canvas.getByRole("button", { name: "Unread" }));
+    await expect(
+      await canvas.findByRole("button", {
+        name: "Edit filter: Status is Unread"
+      })
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        list().queryByRole("button", { name: /weekly product digest/ })
+      ).toBeNull()
+    );
+
+    // Add a subject filter and type its value.
+    await userEvent.click(canvas.getByRole("button", { name: "Add filter" }));
+    await userEvent.click(await body.findByRole("button", { name: "Subject" }));
+    const value = await body.findByRole("textbox", { name: "Subject value" });
+    await waitFor(() => expect(value).toHaveFocus());
+    await userEvent.type(value, "renewal");
+    await waitFor(() =>
+      expect(
+        list().queryByRole("button", { name: /Requesting access/ })
+      ).toBeNull()
+    );
+    await expect(
+      list().getByRole("button", { name: /Q3 vendor renewal/ })
+    ).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect(
+      await canvas.findByRole("button", {
+        name: "Edit filter: Subject contains renewal"
+      })
+    ).toBeVisible();
+
+    // No view matches two filters; Unread did, until a filter was added.
+    await expect(
+      canvas.getByRole("button", { name: "Unread" })
+    ).toHaveAttribute("aria-pressed", "false");
+
+    // Change the status filter's operator.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Edit filter: Status is Unread" })
+    );
+    await userEvent.click(await body.findByRole("button", { name: "is not" }));
+    await expect(
+      await canvas.findByRole("button", {
+        name: "Edit filter: Status is not Unread"
+      })
+    ).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect(
+      await canvas.findByRole("heading", { name: "No matching conversations" })
+    ).toBeVisible();
+
+    // Remove one, then clear the rest.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Remove Status filter" })
+    );
+    await expect(
+      await list().findByRole("button", { name: /Q3 vendor renewal/ })
+    ).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Clear all" }));
+    await expect(
+      await list().findByRole("button", { name: /weekly product digest/ })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "All mail" })
+    ).toHaveAttribute("aria-pressed", "true");
+  }
+};
+
 export const Search: Story = {
   render: () => <Demo query="renewal" />
 };
@@ -1003,10 +1109,18 @@ export const Folders: Story = {
     const name = await body.findByRole("textbox", { name: /Folder name/ });
     await waitFor(async () => expect(name).toHaveFocus());
     await userEvent.keyboard("Projects");
+    const blue = body.getByRole("button", { name: "Blue" });
+    await userEvent.click(blue);
+    const swatch = getComputedStyle(
+      blue.querySelector("div:empty")!
+    ).backgroundColor;
     await userEvent.click(body.getByRole("button", { name: "Create" }));
-    await expect(
-      await canvas.findByRole("button", { name: "Projects" })
-    ).toBeVisible();
+    const projects = await canvas.findByRole("button", { name: "Projects" });
+    await expect(projects).toBeVisible();
+    // The new folder's icon takes the picked color.
+    await expect(getComputedStyle(projects.querySelector("svg")!).color).toBe(
+      swatch
+    );
 
     await userEvent.click(canvas.getByRole("button", { name: /^news/ }));
     await userEvent.click(

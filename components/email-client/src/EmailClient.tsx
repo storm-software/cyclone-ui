@@ -41,6 +41,7 @@ import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
+import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { useMedia, View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -56,6 +57,12 @@ import {
 import { Agent } from "./Agent";
 import { Compose } from "./Compose";
 import { EmailBody } from "./EmailBody";
+import type { EmailClientFiltersProps } from "./Filters";
+import {
+  EmailClientFiltersContext,
+  FilterBar,
+  useEmailClientFiltersState
+} from "./Filters";
 import { List, SearchResults } from "./List";
 import { Mailboxes } from "./Mailboxes";
 import type { EmailClientPanel } from "./panels";
@@ -78,7 +85,7 @@ import {
 import { RichTextEditor } from "./RichTextEditor";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
-import type { EmailClientFolder } from "./types";
+import type { EmailClientFilterPreset, EmailClientFolder } from "./types";
 import { EMAIL_CLIENT_SYSTEM_FOLDERS } from "./utils";
 
 interface EmailClientContextValue {
@@ -93,7 +100,8 @@ const EmailClientContext = createContext<EmailClientContextValue>({
   chromeColor: "elevated"
 });
 
-export interface EmailClientProps extends ViewProps, EmailClientChromeProps {}
+export interface EmailClientProps
+  extends ViewProps, EmailClientChromeProps, EmailClientFiltersProps {}
 
 /**
  * The email client's frame: a row of the `Sidebar`, the `Main` column (the
@@ -102,14 +110,24 @@ export interface EmailClientProps extends ViewProps, EmailClientChromeProps {}
  * panes. On small screens the sidebar opens over the page from the header's
  * menu button, and the agent panel is hidden. Drag the edge of the sidebar,
  * the list (beside an open email) or the agent panel to resize it; each keeps
- * a minimum width, and so do the main column and the open email.
+ * a minimum width, and so do the main column and the open email. It holds the
+ * list's filters, which the `Header`'s Add filter button adds to and a
+ * `filterable` `List` shows and applies.
  */
 const EmailClientRoot = ({
   chromeColor = "elevated",
   chromeBackground,
+  filters,
+  defaultFilters,
+  onFiltersChange,
   children,
   ...props
 }: EmailClientProps) => {
+  const filtersValue = useEmailClientFiltersState({
+    filters,
+    defaultFilters,
+    onFiltersChange
+  });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const value = useMemo(
     () => ({ sidebarOpen, setSidebarOpen, chromeColor }),
@@ -128,21 +146,23 @@ const EmailClientRoot = ({
   return (
     <EmailClientContext value={value}>
       <EmailClientWidthsContext value={widthsValue}>
-        <View
-          position="relative"
-          // A stacking context, so the background paints under the panes.
-          zIndex={0}
-          flexDirection="row"
-          flex={1}
-          minHeight={0}
-          overflow="hidden"
-          backgroundColor={chromeColor as never}
-          {...props}>
-          <EmailClientChromeBackground>
-            {chromeBackground}
-          </EmailClientChromeBackground>
-          {children}
-        </View>
+        <EmailClientFiltersContext value={filtersValue}>
+          <View
+            position="relative"
+            // A stacking context, so the background paints under the panes.
+            zIndex={0}
+            flexDirection="row"
+            flex={1}
+            minHeight={0}
+            overflow="hidden"
+            backgroundColor={chromeColor as never}
+            {...props}>
+            <EmailClientChromeBackground>
+              {chromeBackground}
+            </EmailClientChromeBackground>
+            {children}
+          </View>
+        </EmailClientFiltersContext>
       </EmailClientWidthsContext>
     </EmailClientContext>
   );
@@ -175,6 +195,17 @@ const FOLDER_ICONS: Record<string, typeof Inbox2> = {
   trash: Trash
 };
 
+/** The colors offered for a new folder (theme keys, light and dark aware). */
+const FOLDER_COLORS = [
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "blue",
+  "purple",
+  "pink"
+] as const;
+
 export interface EmailClientSidebarProps extends ViewProps {
   /** The mailbox's display name and address, shown at the top. */
   mailbox: { name: string; email: string };
@@ -190,8 +221,11 @@ export interface EmailClientSidebarProps extends ViewProps {
   onCompose?: () => void;
   /** Shows a "Mailboxes" back button, to the list of mailboxes. */
   onBack?: () => void;
-  /** Shows a button that opens a dialog to create a folder. */
-  onCreateFolder?: (name: string) => void | Promise<void>;
+  /**
+   * Shows a button that opens a dialog to create a folder, with its name and
+   * an optional icon color (a theme key such as `data-blue-emphasis`).
+   */
+  onCreateFolder?: (name: string, color?: string) => void | Promise<void>;
 }
 
 /**
@@ -214,6 +248,13 @@ const EmailClientSidebar = ({
   const overlay = useMedia()["max-md"] ?? false;
   const [width, setWidth] = useEmailClientPanelWidth("sidebar");
   const [creating, setCreating] = useState(false);
+  const [newColor, setNewColor] = useState<string | null>(null);
+  // The Form keeps its first onSubmit, so it reads the color from a ref.
+  const newColorRef = useRef<string | null>(null);
+  const pickColor = (color: string | null) => {
+    newColorRef.current = color;
+    setNewColor(color);
+  };
   const formName = `email-client-folder-${useId()}`;
   // No count for 0.
   const unread = (id: string) => {
@@ -228,10 +269,23 @@ const EmailClientSidebar = ({
     onFolderChange?.(id);
     setSidebarOpen(false);
   };
-  const item = (id: string, name: string, Icon: typeof Inbox2) => (
+  const item = (
+    id: string,
+    name: string,
+    Icon: typeof Inbox2,
+    variant: "filled" | "regular" = "regular",
+    color?: string | null
+  ) => (
     <NavigationSidebar.Item
       key={id}
-      icon={<Icon aria-hidden={true} size={16} color="currentColor" />}
+      icon={
+        <Icon
+          aria-hidden={true}
+          size={16}
+          color={color ?? "currentColor"}
+          variant={variant}
+        />
+      }
       active={folder === id}
       end={unread(id)}
       onPress={() => select(id)}>
@@ -333,12 +387,17 @@ const EmailClientSidebar = ({
                       label="New folder"
                       // Muted at rest; full color on hover and press.
                       color="ink-inactive"
-                      onPress={() => setCreating(true)}>
+                      onPress={() => {
+                        pickColor(null);
+                        setCreating(true);
+                      }}>
                       <Plus />
                     </EmailClientIconButton>
                   ) : null}
                 </View>
-                {custom.map(entry => item(entry.id, entry.name, Folder))}
+                {custom.map(entry =>
+                  item(entry.id, entry.name, Folder, "filled", entry.color)
+                )}
               </View>
             ) : null}
           </NavigationSidebar.Body>
@@ -366,7 +425,8 @@ const EmailClientSidebar = ({
                 initialValues={{ folderName: "" }}
                 onSubmit={async ({ get, atoms }) => {
                   await onCreateFolder(
-                    String(get(atoms.values).folderName).trim()
+                    String(get(atoms.values).folderName).trim(),
+                    newColorRef.current ?? undefined
                   );
                   setCreating(false);
                 }}>
@@ -379,6 +439,31 @@ const EmailClientSidebar = ({
                   </Input>
                 </Field>
               </Form>
+              <View gap="lg">
+                <BodyText size="sm" color="subtle">
+                  Color
+                </BodyText>
+                <ToggleGroup
+                  aria-label="Folder color"
+                  size="sm"
+                  alignSelf="flex-start"
+                  value={newColor}
+                  onValueChange={next => pickColor(next as string | null)}>
+                  {FOLDER_COLORS.map(name => (
+                    <ToggleGroup.Item
+                      key={name}
+                      value={`data-${name}-emphasis`}
+                      aria-label={name[0]!.toUpperCase() + name.slice(1)}>
+                      <View
+                        width={12}
+                        height={12}
+                        borderRadius={100_000}
+                        backgroundColor={`data-${name}-emphasis` as never}
+                      />
+                    </ToggleGroup.Item>
+                  ))}
+                </ToggleGroup>
+              </View>
             </Modal.Content>
             <Modal.Footer>
               <Modal.Footer.Actions.Secondary>
@@ -418,12 +503,21 @@ export interface EmailClientHeaderProps extends ViewProps {
   settingsActive?: boolean;
   /** Shows a settings button. */
   onSettings?: () => void;
+  /**
+   * Shows the filters below the search box: views, an Add filter button and
+   * a chip per filter. A `List` (and `SearchResults`) shows the
+   * emails that match; see `EmailClient`'s `onFiltersChange`.
+   */
+  filterable?: boolean;
+  /** The views under the search box. Defaults to All mail, Unread, Starred and Needs reply. */
+  filterPresets?: EmailClientFilterPreset[];
 }
 
 /**
  * The bar over the open view: a menu button for the sidebar on small screens,
  * the search box (it understands `from:`, `is:unread` and `has:attachment`
- * operators, if the consumer does), and the agent and settings buttons.
+ * operators, if the consumer does) over the filters, and the agent and
+ * settings buttons.
  */
 const EmailClientHeader = ({
   defaultQuery = "",
@@ -432,6 +526,8 @@ const EmailClientHeader = ({
   onAgentOpenChange,
   settingsActive = false,
   onSettings,
+  filterable = false,
+  filterPresets,
   children,
   ...props
 }: EmailClientHeaderProps) => {
@@ -443,92 +539,91 @@ const EmailClientHeader = ({
   return (
     <View
       render="header"
-      flexDirection="row"
-      alignItems="center"
-      gap="2xl"
       flexShrink={0}
-      minHeight={64}
       paddingHorizontal="4xl max-md:2xl"
       borderBottomWidth={1}
       borderBottomColor="hairline"
       {...props}>
-      <View display="none max-md:flex">
-        <EmailClientIconButton
-          label="Open folders"
-          onPress={() => setSidebarOpen(true)}>
-          <Menu />
-        </EmailClientIconButton>
-      </View>
-      {onSearch ? (
-        <View flex={1} minWidth={0} maxWidth={560}>
-          <Form
-            name={formName}
-            {...({ role: "search" } as object)}
-            initialValues={{ query: defaultQuery }}
-            onSubmit={({ get, atoms }) =>
-              onSearch(String(get(atoms.values).query ?? "").trim())
-            }>
-            <Field
-              name="query"
-              size="sm"
-              clearable={true}
-              onChange={({
-                get,
-                atoms
-              }: CallbackContext<FieldAtoms<string>>) => {
-                const query = get(atoms.value) ?? "";
-                if (!query && lastQueryRef.current) {
-                  onSearch("");
-                }
-                lastQueryRef.current = query;
-              }}>
-              <Input>
-                <Input.TextBox>
-                  {/* The magnifier submits the search, as Enter does. */}
-                  <Field.Icon
-                    position="start"
-                    type="submit"
-                    aria-label="Search"
-                    tooltip="Search">
-                    <Search />
-                  </Field.Icon>
-                  <Input.TextBox.Value
-                    aria-label="Search emails"
-                    enterKeyHint="search"
-                    placeholder="Search emails... (try from:name, is:unread, has:attachment)"
-                  />
-                </Input.TextBox>
-              </Input>
-            </Field>
-          </Form>
+      <View flexDirection="row" alignItems="center" gap="2xl" minHeight={64}>
+        <View display="none max-md:flex">
+          <EmailClientIconButton
+            label="Open folders"
+            onPress={() => setSidebarOpen(true)}>
+            <Menu />
+          </EmailClientIconButton>
         </View>
-      ) : null}
-      <View
-        flexDirection="row"
-        alignItems="center"
-        gap="lg"
-        marginLeft="auto"
-        flexShrink={0}>
-        {children}
-        {onAgentOpenChange ? (
-          <View display="flex max-lg:none">
-            <EmailClientIconToggle
-              label={agentOpen ? "Hide agent panel" : "Show agent panel"}
-              pressed={agentOpen}
-              icon={Stormie}
-              onPressedChange={onAgentOpenChange}
-            />
+        {onSearch ? (
+          <View flex={1} minWidth={0} maxWidth={560}>
+            <Form
+              name={formName}
+              {...({ role: "search" } as object)}
+              initialValues={{ query: defaultQuery }}
+              onSubmit={({ get, atoms }) =>
+                onSearch(String(get(atoms.values).query ?? "").trim())
+              }>
+              <Field
+                name="query"
+                size="sm"
+                clearable={true}
+                onChange={({
+                  get,
+                  atoms
+                }: CallbackContext<FieldAtoms<string>>) => {
+                  const query = get(atoms.value) ?? "";
+                  if (!query && lastQueryRef.current) {
+                    onSearch("");
+                  }
+                  lastQueryRef.current = query;
+                }}>
+                <Input>
+                  <Input.TextBox>
+                    {/* The magnifier submits the search, as Enter does. */}
+                    <Field.Icon
+                      position="start"
+                      type="submit"
+                      aria-label="Search"
+                      tooltip="Search">
+                      <Search />
+                    </Field.Icon>
+                    <Input.TextBox.Value
+                      aria-label="Search emails"
+                      enterKeyHint="search"
+                      placeholder="Search emails... (try from:name, is:unread, has:attachment)"
+                    />
+                  </Input.TextBox>
+                </Input>
+              </Field>
+            </Form>
           </View>
         ) : null}
-        {onSettings ? (
-          <EmailClientIconToggle
-            label="Settings"
-            pressed={settingsActive}
-            icon={Cog}
-            onPressedChange={() => onSettings()}
-          />
-        ) : null}
+        <View
+          flexDirection="row"
+          alignItems="center"
+          gap="lg"
+          marginLeft="auto"
+          flexShrink={0}>
+          {children}
+          {onAgentOpenChange ? (
+            <View display="flex max-lg:none">
+              <EmailClientIconToggle
+                label={agentOpen ? "Hide agent panel" : "Show agent panel"}
+                pressed={agentOpen}
+                icon={Stormie}
+                onPressedChange={onAgentOpenChange}
+              />
+            </View>
+          ) : null}
+          {onSettings ? (
+            <EmailClientIconToggle
+              label="Settings"
+              pressed={settingsActive}
+              icon={Cog}
+              onPressedChange={() => onSettings()}
+            />
+          ) : null}
+        </View>
       </View>
+      {filterable ? <FilterBar presets={filterPresets} /> : null}
     </View>
   );
 };
