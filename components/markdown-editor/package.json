@@ -1,0 +1,68 @@
+{
+  "name": "@cyclone-ui/markdown-editor",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A Markdown editor with Write, Split and Preview views: a monospace source text box, the rendered page, or both side by side (stacked on small screens). The header shows the document's title, a live word count and the view picker. MarkdownPreview renders Markdown (with GitHub tables, task lists and strikethrough) using Cyclone UI text, list, code block and table components, never raw HTML, and drops links that would run script.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/markdown-editor"
+  },
+  "private": false,
+  "files": ["dist"],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/checkbox": "workspace:*",
+    "@cyclone-ui/code-block": "workspace:*",
+    "@cyclone-ui/divider": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/inline-code-text": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
+    "@cyclone-ui/scroll-view": "workspace:*",
+    "@cyclone-ui/table": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/use-controllable-state": "catalog:",
+    "marked": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./MarkdownEditor": {
+      "import": "./dist/MarkdownEditor.mjs",
+      "require": "./dist/MarkdownEditor.cjs"
+    },
+    "./MarkdownPreview": {
+      "import": "./dist/MarkdownPreview.mjs",
+      "require": "./dist/MarkdownPreview.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

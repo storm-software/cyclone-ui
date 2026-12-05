@@ -20,9 +20,9 @@
 
 import {
   ChevronRight,
-  File as FileIcon,
   Folder as FolderIcon,
-  FolderOpen as FolderOpenIcon
+  FolderOpen as FolderOpenIcon,
+  getIconByFileName
 } from "@cyclone-ui/icons";
 import { AnimatePresence } from "@tamagui/animate-presence";
 import type { GetProps } from "@tamagui/core";
@@ -84,11 +84,13 @@ const TreeChildren = styled(YStack, {
 
 const FileTreeOpenContext = createContext(false);
 
-const defaultFileIcon = <FileIcon aria-hidden size="2xl" variant="regular" animated={false} />;
+const defaultFolderIcon = (
+  <FolderIcon aria-hidden size="2xl" variant="filled" animated={false} />
+);
 
-const defaultFolderIcon = <FolderIcon aria-hidden size="2xl" variant="filled" animated={false} />;
-
-const defaultFolderOpenIcon = <FolderOpenIcon aria-hidden size="2xl" variant="filled" animated={false} />;
+const defaultFolderOpenIcon = (
+  <FolderOpenIcon aria-hidden size="2xl" variant="filled" animated={false} />
+);
 
 const getTreeIcon = (icon: ReactNode, color: string): ReactNode =>
   isValidElement<{ color?: string }>(icon)
@@ -104,12 +106,12 @@ export const FileTree = FileTreeFrame;
 export interface FileProps {
   /** File name displayed in tree. */
   name: ReactNode;
-  /** Replaces default file icon. */
+  /** Replaces the icon picked from `name` (`package.json`, `vite.config.ts`, `*.tsx`). */
   icon?: ReactNode;
 }
 
 /** Leaf in FileTree. */
-export const File = ({ name, icon = defaultFileIcon }: FileProps) => {
+export const File = ({ name, icon }: FileProps) => {
   const parentOpen = use(FileTreeOpenContext);
   const [hovered, setHovered] = useState(false);
   const color = hovered || parentOpen ? "primary" : "subtle";
@@ -119,7 +121,17 @@ export const File = ({ name, icon = defaultFileIcon }: FileProps) => {
       role="treeitem"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}>
-      {getTreeIcon(icon, color)}
+      {getTreeIcon(
+        icon ??
+          getIconByFileName({
+            fileName: typeof name === "string" ? name : "",
+            "aria-hidden": true,
+            size: "2xl",
+            variant: "regular",
+            animated: false
+          }),
+        color
+      )}
       <TreeLabel color={color}>{name}</TreeLabel>
     </TreeNode>
   );

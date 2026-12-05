@@ -222,7 +222,7 @@ export const CodeBlockCopyButton = ({
   containerRef,
   ...props
 }: CodeBlockCopyButtonProps) => (
-  <CopyButton {...props} value={() => getCopyText(containerRef.current)} />
+  <CopyButton animate={false} {...props} value={() => getCopyText(containerRef.current)} />
 );
 
 const DefaultActions = ({ children, className }: CodeBlockActionsProps) =>

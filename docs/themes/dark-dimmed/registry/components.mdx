@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark Dimmed)."
 
 # Components
 
-161 `component` items in the component registry.
+162 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -4834,6 +4834,62 @@ Address fields for entering an address by hand inside a Form: country, address l
 | ---------- | -------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `endpoint` | `string` | —       | Yes      | The address search API, as for `AddressInput`: it is sent `GET \<endpoint>?q=\<address>` once the first address line and the city or postal code are filled in, and its first match is shown. |
 | `name`     | `string` | —       | No       | The same `name` prefix given to the `ManualAddressInput`.                                                                                                                                     |
+
+## @cyclone-ui/markdown-editor
+
+A Markdown editor with Write, Split and Preview views: a monospace source text box, the rendered page, or both side by side (stacked on small screens). The header shows the document's title, a live word count and the view picker. MarkdownPreview renders Markdown (with GitHub tables, task lists and strikethrough) using Cyclone UI text, list, code block and table components, never raw HTML, and drops links that would run script.
+
+- **Name:** `@cyclone-ui/markdown-editor`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.112`
+- `@cyclone-ui/checkbox@0.5.124`
+- `@cyclone-ui/code-block@0.6.123`
+- `@cyclone-ui/divider@0.0.108`
+- `@cyclone-ui/heading-text@0.5.113`
+- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/inline-code-text@0.5.111`
+- `@cyclone-ui/input@0.6.124`
+- `@cyclone-ui/link@0.5.121`
+- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/table@0.4.116`
+- `@cyclone-ui/toggle@0.0.109`
+- `@cyclone-ui/toggle-group@0.0.109`
+- `@tamagui/core@3.3.2`
+- `@tamagui/use-controllable-state@3.3.2`
+- `marked@^15.0.12`
+
+### Files
+
+| Path                                                 | Type        | Target |
+| ---------------------------------------------------- | ----------- | ------ |
+| `components/markdown-editor/src/MarkdownEditor.tsx`  | `component` | —      |
+| `components/markdown-editor/src/MarkdownPreview.tsx` | `component` | —      |
+| `components/markdown-editor/src/utils.ts`            | `file`      | —      |
+
+### Props
+
+#### `MarkdownEditorProps`
+
+| Prop            | Type                                 | Default | Required | Description                                                       |
+| --------------- | ------------------------------------ | ------- | -------- | ----------------------------------------------------------------- |
+| `title`         | `ReactNode`                          | —       | No       | The document's name, such as `streaming-meter.md`, in the header. |
+| `value`         | `string`                             | —       | No       | The Markdown source. Makes the editor controlled.                 |
+| `defaultValue`  | `string`                             | —       | No       | The source when uncontrolled.                                     |
+| `onValueChange` | `(value: string) => void`            | —       | No       | Called with the source as it is edited.                           |
+| `view`          | `MarkdownEditorView`                 | —       | No       | The view. Makes it controlled.                                    |
+| `defaultView`   | `MarkdownEditorView`                 | —       | No       | The view when uncontrolled. Defaults to `split`.                  |
+| `onViewChange`  | `(view: MarkdownEditorView) => void` | —       | No       | Called with the view when another is picked.                      |
+| `placeholder`   | `string`                             | —       | No       | Shown in an empty source.                                         |
+| `readOnly`      | `boolean`                            | —       | No       | Show the source without letting it be edited.                     |
+
+#### `MarkdownPreviewProps`
+
+| Prop     | Type     | Default | Required | Description                                                                     |
+| -------- | -------- | ------- | -------- | ------------------------------------------------------------------------------- |
+| `source` | `string` | —       | Yes      | The Markdown to render, with GitHub's tables, task lists and ~~strikethrough~~. |
 
 ## @cyclone-ui/message
 

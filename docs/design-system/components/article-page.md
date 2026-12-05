@@ -106,7 +106,7 @@ The example is the story in [`ArticlePage.stories.tsx`](../../../components/arti
 
 | Stories | What they show |
 | --- | --- |
-| `Default` | A full blog post. The header has a `Breadcrumb`, a title, a summary, a cover illustration in `Media`, and `Details` with the author, date, reading time, `Share` links, and tags. `Main` holds the article with a table of contents and share links, a feedback `Section`, and a "Keep reading" `Section` of `Card` items. A `TerrainFooter` comes after `Main`. The play function checks the "Share on X" link URL. At 1024 px and wider, it scrolls into the article and checks that the table of contents stays in view. |
+| `Default` | A full blog post. The header has a `Breadcrumb` with a `CopyPageDropdownButton` across from it, a title, a summary, a cover illustration in `Media`, and `Details` with the author (a colored `Avatar` that opens a details card on hover, beside their name), date, reading time, `Share` links, and tags. `Main` holds the article with a table of contents and share links, a feedback `Section`, and a "Keep reading" `Section` of `Card` items. A `TerrainFooter` comes after `Main`. The play function checks the "Share on X" link URL. At 1024 px and wider, it scrolls into the article and checks that the table of contents stays in view. |
 
 ## Props
 

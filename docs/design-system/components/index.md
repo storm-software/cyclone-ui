@@ -54,6 +54,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Field](./field.md) | A form field wrapper that connects a control to Cyclone UI form state and provides Field.Label, Field.Link, Field.Details, Field.Icon and Field.ThemeIcon parts. |
 | [Input](./input.md) | A composable text input with Input.TextBox, Input.TextBox.Value, Input.Separator and Input.Trigger (with Icon and Text) subcomponents. |
 | [Text Area](./text-area.md) | A multiline text input that renders a textarea with 3 rows by default and uses the same tokens as the Cyclone UI Input. |
+| [Markdown Editor](./markdown-editor.md) | A Markdown editor with Write, Split and Preview views, a live word count, and a preview that renders Markdown with Cyclone UI components. |
 | [Checkbox](./checkbox.md) | A themed checkbox built on the Tamagui Checkbox, showing a check or a minus indicator for the indeterminate state. |
 | [Radio Group](./radio-group.md) | A RadioGroup compound component (RadioGroup.Item) built on Tamagui's radio group. |
 | [Switch](./switch.md) | A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled state. |

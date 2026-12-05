@@ -89,7 +89,9 @@ import {
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import {
+  cloneElement,
   Fragment,
+  isValidElement,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -239,6 +241,7 @@ const getSelectionColumn = <TData extends RowData>(): ColumnDef<TData> => ({
       <View width="100%" alignItems="center" justifyContent="center">
         <Checkbox
           name="data-table-select-all"
+          size="sm"
           aria-label="Select all rows on this page"
           checked={checked}
           disabled={!hasSelectableRows}
@@ -253,6 +256,7 @@ const getSelectionColumn = <TData extends RowData>(): ColumnDef<TData> => ({
     <View width="100%" alignItems="center" justifyContent="center">
       <Checkbox
         name={`data-table-select-row-${row.id}`}
+        size="sm"
         aria-label={`Select row ${row.index + 1}`}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
@@ -310,7 +314,12 @@ const DataTableRowActions = <TData extends RowData>({
               {action.icon && (
                 // Flex centers an SVG, which would otherwise sit on the baseline.
                 <ContextMenu.Item.Icon display="flex" alignItems="center">
-                  {action.icon}
+                  {/* Icons default to black; follow the item's text color. */}
+                  {isValidElement<{ color?: string }>(action.icon)
+                    ? cloneElement(action.icon, {
+                        color: action.icon.props.color ?? "currentColor"
+                      })
+                    : action.icon}
                 </ContextMenu.Item.Icon>
               )}
               <ContextMenu.Item.Label>{action.label}</ContextMenu.Item.Label>
@@ -1158,6 +1167,7 @@ export function DataTableSelectionAction<TData extends RowData>({
   return (
     <Button
       theme="base"
+      variant="quaternary"
       size="sm"
       disabled={disabled}
       onPress={() => onAction(selectedRows)}>

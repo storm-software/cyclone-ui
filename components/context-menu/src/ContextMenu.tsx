@@ -803,7 +803,8 @@ const ContextMenuItemIcon = (props: GetProps<typeof BodyText>): JSX.Element => {
   const { fontSize, lineHeight } = getContextMenuSize(size);
   const foreground = useItemForeground(variant);
   const itemState = use(ContextMenuItemStateContext);
-  const color = itemState.themed ? getItemColor(itemState) : foreground;
+  // Same as the label: the portal's inherited color is black in dark themes.
+  const color = (!itemState.themed && foreground) || getItemColor(itemState);
 
   return (
     <BodyText

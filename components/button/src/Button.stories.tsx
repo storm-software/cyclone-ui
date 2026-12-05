@@ -160,6 +160,15 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    children: "Button Text",
+    variant: "quaternary",
+    disabled: false,
+    animate: false
+  }
+};
+
 export const Outlined: Story = {
   args: {
     children: "Button Text",
@@ -373,6 +382,17 @@ export const DangerTertiary: Story = {
   }
 };
 
+
+export const DangerQuaternary: Story = {
+  args: {
+    children: "Button Text",
+    theme: "danger",
+    variant: "quaternary",
+    disabled: false,
+    animate: false
+  }
+};
+
 export const DangerOutlined: Story = {
   args: {
     children: "Button Text",
@@ -461,6 +481,17 @@ export const WarningTertiary: Story = {
     children: "Button Text",
     theme: "warning",
     variant: "tertiary",
+    disabled: false,
+    animate: false
+  }
+};
+
+
+export const WarningQuaternary: Story = {
+  args: {
+    children: "Button Text",
+    theme: "warning",
+    variant: "quaternary",
     disabled: false,
     animate: false
   }
@@ -559,6 +590,17 @@ export const SuccessTertiary: Story = {
   }
 };
 
+
+export const SuccessQuaternary: Story = {
+  args: {
+    children: "Button Text",
+    theme: "success",
+    variant: "quaternary",
+    disabled: false,
+    animate: false
+  }
+};
+
 export const SuccessOutlined: Story = {
   args: {
     children: "Button Text",
@@ -652,6 +694,17 @@ export const InfoTertiary: Story = {
   }
 };
 
+
+export const InfoQuaternary: Story = {
+  args: {
+    children: "Button Text",
+    theme: "info",
+    variant: "quaternary",
+    disabled: false,
+    animate: false
+  }
+};
+
 export const InfoOutlined: Story = {
   args: {
     children: "Button Text",
@@ -740,6 +793,16 @@ export const DiscoveryTertiary: Story = {
     children: "Button Text",
     theme: "discovery",
     variant: "tertiary",
+    disabled: false,
+    animate: false
+  }
+};
+
+export const DiscoveryQuaternary: Story = {
+  args: {
+    children: "Button Text",
+    theme: "discovery",
+    variant: "quaternary",
     disabled: false,
     animate: false
   }

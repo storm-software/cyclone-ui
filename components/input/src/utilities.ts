@@ -134,7 +134,10 @@ export const baseInputStyle: BaseInputStyle = [
   {
     // Tamagui v3 removed `accept`; `isInput` selects the input style props,
     // which include `placeholderTextColor` and `selectionColor` as colors.
-    isInput: true
+    isInput: true,
+    // `readOnly` is an `InputContext` key, so Tamagui would keep it as a
+    // context value and never set the element's `readonly` attribute.
+    inlineProps: new Set(["readOnly"])
   }
 ];
 

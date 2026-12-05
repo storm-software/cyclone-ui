@@ -4546,6 +4546,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/markdown-editor",
+      jsx: ["MarkdownEditor"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/message",
       jsx: ["Message"],
       roles: []

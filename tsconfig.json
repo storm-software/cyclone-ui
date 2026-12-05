@@ -539,6 +539,9 @@
     },
     {
       "path": "./components/chat-client"
+    },
+    {
+      "path": "./components/markdown-editor"
     }
   ],
   "files": []

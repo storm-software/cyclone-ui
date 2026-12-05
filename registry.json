@@ -6969,6 +6969,53 @@
       ]
     },
     {
+      "name": "@cyclone-ui/markdown-editor",
+      "type": "registry:component",
+      "title": "@cyclone-ui/markdown-editor",
+      "description": "A Markdown editor with Write, Split and Preview views: a monospace source text box, the rendered page, or both side by side (stacked on small screens). The header shows the document's title, a live word count and the view picker. MarkdownPreview renders Markdown (with GitHub tables, task lists and strikethrough) using Cyclone UI text, list, code block and table components, never raw HTML, and drops links that would run script.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2",
+        "marked@^15.0.12"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/checkbox",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/divider",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/inline-code-text",
+        "@cyclone-ui/input",
+        "@cyclone-ui/link",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/table",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/markdown-editor/src/MarkdownEditor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/markdown-editor/src/MarkdownPreview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/markdown-editor/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/markdown-editor/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/message",
       "type": "registry:component",
       "title": "@cyclone-ui/message",

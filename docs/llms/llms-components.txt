@@ -3700,6 +3700,47 @@ Address fields for entering an address by hand inside a Form: country, address l
 | `../../components/manual-address-input/src/address-format.ts` | `file` |  |
 | `../../components/manual-address-input/src/ManualAddressInput.tsx` | `component` |  |
 
+## @cyclone-ui/markdown-editor
+
+A Markdown editor with Write, Split and Preview views: a monospace source text box, the rendered page, or both side by side (stacked on small screens). The header shows the document's title, a live word count and the view picker. MarkdownPreview renders Markdown (with GitHub tables, task lists and strikethrough) using Cyclone UI text, list, code block and table components, never raw HTML, and drops links that would run script.
+
+- **Name:** `@cyclone-ui/markdown-editor`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/checkbox`: `workspace:*`
+- `@cyclone-ui/code-block`: `workspace:*`
+- `@cyclone-ui/divider`: `workspace:*`
+- `@cyclone-ui/heading-text`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/inline-code-text`: `workspace:*`
+- `@cyclone-ui/input`: `workspace:*`
+- `@cyclone-ui/link`: `workspace:*`
+- `@cyclone-ui/scroll-view`: `workspace:*`
+- `@cyclone-ui/table`: `workspace:*`
+- `@cyclone-ui/toggle`: `workspace:*`
+- `@cyclone-ui/toggle-group`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/use-controllable-state`: `catalog:`
+- `marked`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/markdown-editor/src/MarkdownEditor.tsx` | `component` |  |
+| `../../components/markdown-editor/src/MarkdownPreview.tsx` | `component` |  |
+| `../../components/markdown-editor/src/utils.ts` | `file` |  |
+
 ## @cyclone-ui/message
 
 A toast notification container built on Tamagui Toast that renders each queued toast as a dismissible Alert in the bottom-right corner. It maps the toast's message type (including error and help) to an alert theme, and toasts can be swiped away. Use it to show temporary app-wide notifications.

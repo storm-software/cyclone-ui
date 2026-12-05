@@ -80,7 +80,12 @@ type ButtonReverseCascadeVariant = `reverse-${ButtonCascadeEffect}`;
 
 type ButtonCascadeVariant = ButtonCascadeEffect | ButtonReverseCascadeVariant;
 
-type ButtonVariant = ContainerVariant | ButtonCascadeVariant | "ghost" | "link";
+type ButtonVariant =
+  | ContainerVariant
+  | ButtonCascadeVariant
+  | "quaternary"
+  | "ghost"
+  | "link";
 
 // The variants whose fill and border are drawn by a `Container` layer.
 const isContainerVariant = (
@@ -385,6 +390,8 @@ const getDisabledColors = (variant: ButtonVariant | undefined) => {
     return disabledColors("secondary-disabled", "primary-disabled");
   } else if (variant === "outlined" || isCascadeVariant(variant)) {
     return disabledColors("transparent", "primary-disabled");
+  } else if (variant === "quaternary") {
+    return disabledColors("transparent", "hairline-disabled");
   } else if (variant === "ghost" || variant === "link") {
     return disabledColors("transparent", "transparent");
   }
@@ -467,6 +474,12 @@ const ButtonFrame = styled(View, {
       "reverse-diagonal-cascade-left": reverseCascadeFrameStyle,
       "reverse-diagonal-cascade-bottom": reverseCascadeFrameStyle,
       "reverse-diagonal-cascade-right": reverseCascadeFrameStyle,
+
+      quaternary: {
+        backgroundColor: "transparent hover:transparent press:transparent",
+        borderWidth: 1,
+        borderColor: "hairline"
+      },
 
       ghost: {
         backgroundColor: "transparent hover:transparent press:transparent",
@@ -750,6 +763,10 @@ const ButtonTextFrame = styled(Text, {
 
       "reverse-diagonal-cascade-right": {
         color: "on-primary"
+      },
+
+      quaternary: {
+        color: "primary"
       },
 
       ghost: {
@@ -1310,9 +1327,12 @@ const ButtonContainerImpl = createStyledHOC(
                 })}
           />
         )}
-        {variant === "ghost" && (
+        {(variant === "ghost" || variant === "quaternary") && (
           <ButtonHoverBackground
             effect="ghost"
+            // `quaternary` hovers in the base theme's ghost shade, whatever the
+            // button's theme; its content keeps the button theme's colors.
+            theme={variant === "quaternary" ? "base" : undefined}
             circular={circular}
             rounded={rounded}
             position="absolute"
