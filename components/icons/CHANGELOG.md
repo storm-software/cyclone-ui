@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.119) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.118**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.118) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.117**
+
 ## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.117) (12/05/2026)
 
 ### Updated Dependencies

@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1068 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1101 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -28,7 +28,7 @@ pnpm exec cyclone-ui add icons
 pnpm install
 ```
 
-- **Files:** every icon module, `ThemeableIcon.tsx`, the vectors, and the helpers (`create-icon.tsx`, `animate.ts`, `types.ts`, `all.ts`, `FileExtensionIcon.tsx`, `FileIcon.tsx`). The CLI writes them to `<path>/icons/`. `path` comes from `components.json` and defaults to `components`.
+- **Files:** every icon module, `ThemeableIcon.tsx`, the vectors, and the helpers (`create-icon.tsx`, `animate.ts`, `types.ts`, `all.ts`, `DeviceIcon.tsx`, `FileExtensionIcon.tsx`, `FileIcon.tsx`). The CLI writes them to `<path>/icons/`. `path` comes from `components.json` and defaults to `components`.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/helpers`, `@tamagui/helpers-icon`, `@tamagui/helpers-tamagui`, `motion`, and `react-native-svg`.
 
 Many components copy the icons package with them. See the Installation section of each [component page](../components/index.md).
@@ -64,6 +64,7 @@ Package exports (from `components/icons/package.json`):
 | `@cyclone-ui/icons/create-icon`  | `createIcon` and `resolveIconSize`.                                     |
 | `@cyclone-ui/icons/types`        | `ICON_VARIANTS` and the TypeScript types.                               |
 | `@cyclone-ui/icons/ThemeableIcon` | [`ThemeableIcon`, `ThemedIcon`, and `getIconByTheme`](./themeable-icon.md). The package root exports them too. |
+| `@cyclone-ui/icons/DeviceIcon` | `DeviceIcon` and `getDeviceIcon`, which pick an icon for a device's operating system from its name or a user-agent string (`"Mac OS"` → `Macos`, `"iPhone; CPU iPhone OS 18_1 like Mac OS X"` → `Ios`) and fall back to `Computer`. The package root exports them too. |
 | `@cyclone-ui/icons/FileExtensionIcon` | `FileExtensionIcon`, `getFileExtensionIcon`, and `getIconByFileExtension`, which pick an icon for a file extension. The package root exports them too. |
 | `@cyclone-ui/icons/FileIcon` | `FileIcon` and `getFileIcon`, which pick an icon for a file name (`package.json` → `Npmjs`, `vite.config.ts` → `Vite`) and fall back to the extension icon. The package root exports them too. |
 | `@cyclone-ui/icons/vectors`      | The [vectors](./vectors.md). The package root exports them as the `vectors` namespace. |
@@ -143,7 +144,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1059, `bold` 1059, `loop` 86, `filled` 439, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1092, `bold` 1092, `loop` 86, `filled` 439, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -296,6 +297,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `BriefcaseMinus`               |     ✓     |   ✓    |        |    ✓     |               |
 | `BriefcasePlus`                |     ✓     |   ✓    |        |    ✓     |               |
 | `BriefcaseRemove`              |     ✓     |   ✓    |        |    ✓     |               |
+| `Bruno` *                      |     ✓     |   ✓    |        |          |               |
 | `Btc` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Bug` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Bun` *                        |     ✓     |   ✓    |        |          |               |
@@ -475,6 +477,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Dbt` *                        |     ✓     |   ✓    |        |          |               |
 | `Debian` *                     |     ✓     |   ✓    |        |          |               |
 | `Deepseek` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `Deno` *                       |     ✓     |   ✓    |        |          |               |
 | `Dependabot` *                 |     ✓     |   ✓    |        |          |               |
 | `Dice5` *                      |     ✓     |   ✓    |        |          |               |
 | `Dices` *                      |     ✓     |   ✓    |        |          |               |
@@ -611,6 +614,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `FlipToBack` *                 |     ✓     |   ✓    |        |          |               |
 | `FlipToFront` *                |     ✓     |   ✓    |        |          |               |
 | `FlipVertical` *               |     ✓     |   ✓    |        |          |               |
+| `FlyIo` *                      |     ✓     |   ✓    |        |          |               |
 | `Folder`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `FolderArrowDown`              |     ✓     |   ✓    |        |    ✓     |               |
 | `FolderArrowLeft`              |     ✓     |   ✓    |        |    ✓     |               |
@@ -714,8 +718,10 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Jest` *                       |     ✓     |   ✓    |        |          |               |
 | `Jinja` *                      |     ✓     |   ✓    |        |          |               |
 | `Jpeg` *                       |     ✓     |   ✓    |        |          |               |
+| `Jsdelivr` *                   |     ✓     |   ✓    |        |          |               |
 | `Json` *                       |     ✓     |   ✓    |        |          |               |
 | `JsonWebTokens` *              |     ✓     |   ✓    |        |          |               |
+| `Jsr` *                        |     ✓     |   ✓    |        |          |               |
 | `Jupyter` *                    |     ✓     |   ✓    |        |          |               |
 | `KaliLinux` *                  |     ✓     |   ✓    |        |          |               |
 | `Kde` *                        |     ✓     |   ✓    |        |          |               |
@@ -727,6 +733,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `KeySquare` *                  |     ✓     |   ✓    |        |          |               |
 | `KeyVariant` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `Kubernetes` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Kubespray` *                  |     ✓     |   ✓    |        |          |               |
 | `Kx` *                         |     ✓     |   ✓    |        |          |               |
 | `LangchainCorporate` *         |     ✓     |   ✓    |        |          |               |
 | `Langflow` *                   |     ✓     |   ✓    |        |          |               |
@@ -766,12 +773,24 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `LayoutSidebarRightExpand` *   |     ✓     |   ✓    |        |    ✓     |               |
 | `LayoutTop2` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `Lefthook` *                   |     ✓     |   ✓    |        |          |               |
+| `Leptos` *                     |     ✓     |   ✓    |        |          |               |
 | `LetterSpacing` *              |     ✓     |   ✓    |        |          |               |
 | `Library` *                    |     ✓     |   ✓    |        |          |               |
+| `Libreoffice` *                |     ✓     |   ✓    |        |          |               |
+| `LibreofficeBase` *            |     ✓     |   ✓    |        |          |               |
+| `LibreofficeCalc` *            |     ✓     |   ✓    |        |          |               |
+| `LibreofficeDraw` *            |     ✓     |   ✓    |        |          |               |
+| `LibreofficeImpress` *         |     ✓     |   ✓    |        |          |               |
+| `LibreofficeMath` *            |     ✓     |   ✓    |        |          |               |
+| `LibreofficeWriter` *          |     ✓     |   ✓    |        |          |               |
+| `Libretranslate` *             |     ✓     |   ✓    |        |          |               |
+| `Libretube` *                  |     ✓     |   ✓    |        |          |               |
+| `Librewolf` *                  |     ✓     |   ✓    |        |          |               |
 | `License` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Lightbulb`                    |     ✓     |   ✓    |        |    ✓     |               |
 | `LightbulbOff`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `LightDark`                    |     ✓     |   ✓    |   ✓    |          |               |
+| `Lighthouse` *                 |     ✓     |   ✓    |        |          |               |
 | `Lightning` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `LineHeight` *                 |     ✓     |   ✓    |        |          |               |
 | `Link`                         |     ✓     |   ✓    |        |          |               |
@@ -798,6 +817,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Magnify` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Mailbox` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Make` *                       |     ✓     |   ✓    |        |          |               |
+| `Manjaro` *                    |     ✓     |   ✓    |        |          |               |
 | `MapMarker`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `MapMarkerAlt`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `MapMarkerAltOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
@@ -815,6 +835,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Mastodon`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Matrix` *                     |     ✓     |   ✓    |        |          |               |
 | `Mdbook` *                     |     ✓     |   ✓    |        |          |               |
+| `Mdx` *                        |     ✓     |   ✓    |        |          |               |
 | `MedicalServices`              |     ✓     |   ✓    |        |    ✓     |               |
 | `Medium` *                     |     ✓     |   ✓    |        |          |               |
 | `MediumAlt` *                  |     ✓     |   ✓    |        |    ✓     |               |
@@ -832,7 +853,13 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Microphone` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `MicrophoneOff` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `Microsoft` *                  |     ✓     |   ✓    |        |          |               |
+| `MicrosoftExcel` *             |     ✓     |   ✓    |        |          |               |
+| `MicrosoftOffice` *            |     ✓     |   ✓    |        |          |               |
+| `MicrosoftPowerpoint` *        |     ✓     |   ✓    |        |          |               |
+| `MicrosoftSqlServer` *         |     ✓     |   ✓    |        |          |               |
 | `MicrosoftStore` *             |     ✓     |   ✓    |        |          |               |
+| `MicrosoftTeams` *             |     ✓     |   ✓    |        |          |               |
+| `MicrosoftWord` *              |     ✓     |   ✓    |        |          |               |
 | `MindMap` *                    |     ✓     |   ✓    |        |          |               |
 | `Minus`                        |     ✓     |   ✓    |        |          |               |
 | `MinusCircle`                  |     ✓     |   ✓    |        |    ✓     |               |
@@ -873,6 +900,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Nextjs` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Nix` *                        |     ✓     |   ✓    |        |          |               |
 | `Nixos` *                      |     ✓     |   ✓    |        |          |               |
+| `Nodejs` *                     |     ✓     |   ✓    |        |          |               |
 | `Notebook` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `NotepadPlusPlus` *            |     ✓     |   ✓    |        |          |               |
 | `Notion` *                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -950,7 +978,9 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Pnpm` *                       |     ✓     |   ✓    |        |          |               |
 | `Podcast` *                    |     ✓     |   ✓    |        |          |               |
 | `Polars` *                     |     ✓     |   ✓    |        |          |               |
+| `Postcss` *                    |     ✓     |   ✓    |        |          |               |
 | `Postgresql` *                 |     ✓     |   ✓    |        |          |               |
+| `Postman` *                    |     ✓     |   ✓    |        |          |               |
 | `Power` *                      |     ✓     |   ✓    |        |          |               |
 | `Powershell` *                 |     ✓     |   ✓    |        |          |               |
 | `Prettier` *                   |     ✓     |   ✓    |        |          |               |
@@ -964,8 +994,10 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `ProtonMail` *                 |     ✓     |   ✓    |        |          |               |
 | `ProtonVpn` *                  |     ✓     |   ✓    |        |          |               |
 | `Pulumi` *                     |     ✓     |   ✓    |        |          |               |
+| `Puppet` *                     |     ✓     |   ✓    |        |          |               |
 | `Puppeteer` *                  |     ✓     |   ✓    |        |          |               |
 | `Puzzle` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `Pwa` *                        |     ✓     |   ✓    |        |          |               |
 | `Pydantic` *                   |     ✓     |   ✓    |        |          |               |
 | `Pypi` *                       |     ✓     |   ✓    |        |          |               |
 | `Pypy` *                       |     ✓     |   ✓    |        |          |               |
@@ -1055,6 +1087,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Speedometer`                  |     ✓     |   ✓    |   ✓    |          |               |
 | `SpellCheck` *                 |     ✓     |   ✓    |        |          |               |
 | `Spotify`                      |     ✓     |   ✓    |        |    ✓     |               |
+| `Sqlite` *                     |     ✓     |   ✓    |        |          |               |
 | `Square`                       |     ✓     |   ✓    |        |    ✓     |               |
 | `StackOverflow` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `Star`                         |     ✓     |   ✓    |        |    ✓     |               |
@@ -1179,6 +1212,7 @@ The catalog has 1068 icons. 616 of them (marked *) are drawn for Cyclone UI in t
 | `Vite` *                       |     ✓     |   ✓    |        |          |               |
 | `Vitest` *                     |     ✓     |   ✓    |        |          |               |
 | `ViteVariant` *                |     ✓     |   ✓    |        |          |               |
+| `Vlt` *                        |     ✓     |   ✓    |        |          |               |
 | `VoiceAi` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Voicemail` *                  |     ✓     |   ✓    |        |          |               |
 | `VolumeHigh`                   |     ✓     |   ✓    |        |    ✓     |               |

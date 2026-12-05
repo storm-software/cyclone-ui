@@ -16,12 +16,18 @@
 
  ------------------------------------------------------------------- */
 
+import type { EmailClientEmail, EmailClientFilter } from "./types";
 import {
+  createFilter,
+  describeFilter,
+  EMAIL_CLIENT_FILTER_PRESETS,
+  filterEmails,
   formatParticipants,
   getComposeValues,
   getSnippetText,
   getSourceHeaders,
   hasOwnColors,
+  isSameFilters,
   splitHighlights
 } from "./utils";
 
@@ -108,5 +114,84 @@ describe("email client utils", () => {
     expect(
       getSourceHeaders({ ...original, rawHeaders: '[{"name":"X","value":1}]' })
     ).toEqual([{ key: "X", value: "1" }]);
+  });
+});
+
+describe("email client filters", () => {
+  const now = Date.parse("2026-12-05T12:00:00Z");
+  const email = (id: string, extra: Partial<EmailClientEmail> = {}) => ({
+    id,
+    subject: `Subject ${id}`,
+    sender: `${id}@example.com`,
+    recipient: "me@example.com",
+    date: "2026-12-05T10:00:00Z",
+    read: true,
+    starred: false,
+    ...extra
+  });
+  const emails = [
+    email("ana", { read: false, threadCount: 3 }),
+    email("bo", { starred: true, date: "2026-11-01T10:00:00Z" }),
+    email("cy", {
+      subject: "Invoice due",
+      attachments: [{ id: "1", filename: "a.pdf", mimetype: "", size: 1 }]
+    })
+  ];
+  const ids = (filters: EmailClientFilter[]) =>
+    filterEmails(emails, filters, now).map(item => item.id);
+
+  it("matches every filter", () => {
+    expect(ids([])).toEqual(["ana", "bo", "cy"]);
+    expect(ids([{ field: "status", operator: "is", value: "unread" }])).toEqual(
+      ["ana"]
+    );
+    expect(
+      ids([
+        { field: "status", operator: "is-not", value: "unread" },
+        { field: "status", operator: "is-not", value: "starred" }
+      ])
+    ).toEqual(["cy"]);
+    expect(
+      ids([{ field: "status", operator: "is", value: "attachments" }])
+    ).toEqual(["cy"]);
+    expect(
+      ids([{ field: "subject", operator: "contains", value: " INVOICE " }])
+    ).toEqual(["cy"]);
+    expect(
+      ids([{ field: "from", operator: "excludes", value: "bo@" }])
+    ).toEqual(["ana", "cy"]);
+    expect(ids([{ field: "date", operator: "older", value: "7" }])).toEqual([
+      "bo"
+    ]);
+    expect(ids([{ field: "messages", operator: "more", value: "1" }])).toEqual([
+      "ana"
+    ]);
+  });
+
+  it("ignores filters without a value", () => {
+    expect(ids([{ field: "from", operator: "excludes", value: " " }])).toEqual([
+      "ana",
+      "bo",
+      "cy"
+    ]);
+    expect(ids([{ field: "messages", operator: "fewer", value: "x" }])).toEqual(
+      ["ana", "bo", "cy"]
+    );
+  });
+
+  it("describes filters and matches presets", () => {
+    expect(
+      describeFilter({ field: "status", operator: "is-not", value: "unread" })
+    ).toEqual(["Status", "is not", "Unread"]);
+    expect(createFilter("date")).toEqual({
+      field: "date",
+      operator: "within",
+      value: "1"
+    });
+    expect(
+      isSameFilters(EMAIL_CLIENT_FILTER_PRESETS[1]!.filters, [
+        { field: "status", operator: "is", value: "unread" }
+      ])
+    ).toBe(true);
   });
 });

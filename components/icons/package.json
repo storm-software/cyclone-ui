@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/icons",
-  "version": "0.0.117",
+  "version": "0.0.119",
   "type": "module",
   "description": "Animated Tamagui icon components for web and React Native covering the Material Line Icons (line-md) collection, plus the createIcon factory used to build them. Each icon is themed, draws itself in on mount, and accepts color, size (pixels or tokens), mirrored, animated, and a variant of regular, bold, loop, filled or filled-loop. Includes custom SVG graphics under the vectors entry point.",
   "repository": {
@@ -62,6 +62,10 @@
     "./create-icon": {
       "import": "./dist/create-icon.mjs",
       "require": "./dist/create-icon.cjs"
+    },
+    "./DeviceIcon": {
+      "import": "./dist/DeviceIcon.mjs",
+      "require": "./dist/DeviceIcon.cjs"
     },
     "./FileExtensionIcon": {
       "import": "./dist/FileExtensionIcon.mjs",
@@ -666,6 +670,10 @@
     "./icons/BriefcaseRemove": {
       "import": "./dist/icons/BriefcaseRemove.mjs",
       "require": "./dist/icons/BriefcaseRemove.cjs"
+    },
+    "./icons/Bruno": {
+      "import": "./dist/icons/Bruno.mjs",
+      "require": "./dist/icons/Bruno.cjs"
     },
     "./icons/Btc": {
       "import": "./dist/icons/Btc.mjs",
@@ -1379,6 +1387,10 @@
       "import": "./dist/icons/Deepseek.mjs",
       "require": "./dist/icons/Deepseek.cjs"
     },
+    "./icons/Deno": {
+      "import": "./dist/icons/Deno.mjs",
+      "require": "./dist/icons/Deno.cjs"
+    },
     "./icons/Dependabot": {
       "import": "./dist/icons/Dependabot.mjs",
       "require": "./dist/icons/Dependabot.cjs"
@@ -1923,6 +1935,10 @@
       "import": "./dist/icons/FlipVertical.mjs",
       "require": "./dist/icons/FlipVertical.cjs"
     },
+    "./icons/FlyIo": {
+      "import": "./dist/icons/FlyIo.mjs",
+      "require": "./dist/icons/FlyIo.cjs"
+    },
     "./icons/Folder": {
       "import": "./dist/icons/Folder.mjs",
       "require": "./dist/icons/Folder.cjs"
@@ -2335,6 +2351,10 @@
       "import": "./dist/icons/Jpeg.mjs",
       "require": "./dist/icons/Jpeg.cjs"
     },
+    "./icons/Jsdelivr": {
+      "import": "./dist/icons/Jsdelivr.mjs",
+      "require": "./dist/icons/Jsdelivr.cjs"
+    },
     "./icons/Json": {
       "import": "./dist/icons/Json.mjs",
       "require": "./dist/icons/Json.cjs"
@@ -2342,6 +2362,10 @@
     "./icons/JsonWebTokens": {
       "import": "./dist/icons/JsonWebTokens.mjs",
       "require": "./dist/icons/JsonWebTokens.cjs"
+    },
+    "./icons/Jsr": {
+      "import": "./dist/icons/Jsr.mjs",
+      "require": "./dist/icons/Jsr.cjs"
     },
     "./icons/Jupyter": {
       "import": "./dist/icons/Jupyter.mjs",
@@ -2386,6 +2410,10 @@
     "./icons/Kubernetes": {
       "import": "./dist/icons/Kubernetes.mjs",
       "require": "./dist/icons/Kubernetes.cjs"
+    },
+    "./icons/Kubespray": {
+      "import": "./dist/icons/Kubespray.mjs",
+      "require": "./dist/icons/Kubespray.cjs"
     },
     "./icons/Kx": {
       "import": "./dist/icons/Kx.mjs",
@@ -2543,6 +2571,10 @@
       "import": "./dist/icons/Lefthook.mjs",
       "require": "./dist/icons/Lefthook.cjs"
     },
+    "./icons/Leptos": {
+      "import": "./dist/icons/Leptos.mjs",
+      "require": "./dist/icons/Leptos.cjs"
+    },
     "./icons/LetterSpacing": {
       "import": "./dist/icons/LetterSpacing.mjs",
       "require": "./dist/icons/LetterSpacing.cjs"
@@ -2550,6 +2582,46 @@
     "./icons/Library": {
       "import": "./dist/icons/Library.mjs",
       "require": "./dist/icons/Library.cjs"
+    },
+    "./icons/Libreoffice": {
+      "import": "./dist/icons/Libreoffice.mjs",
+      "require": "./dist/icons/Libreoffice.cjs"
+    },
+    "./icons/LibreofficeBase": {
+      "import": "./dist/icons/LibreofficeBase.mjs",
+      "require": "./dist/icons/LibreofficeBase.cjs"
+    },
+    "./icons/LibreofficeCalc": {
+      "import": "./dist/icons/LibreofficeCalc.mjs",
+      "require": "./dist/icons/LibreofficeCalc.cjs"
+    },
+    "./icons/LibreofficeDraw": {
+      "import": "./dist/icons/LibreofficeDraw.mjs",
+      "require": "./dist/icons/LibreofficeDraw.cjs"
+    },
+    "./icons/LibreofficeImpress": {
+      "import": "./dist/icons/LibreofficeImpress.mjs",
+      "require": "./dist/icons/LibreofficeImpress.cjs"
+    },
+    "./icons/LibreofficeMath": {
+      "import": "./dist/icons/LibreofficeMath.mjs",
+      "require": "./dist/icons/LibreofficeMath.cjs"
+    },
+    "./icons/LibreofficeWriter": {
+      "import": "./dist/icons/LibreofficeWriter.mjs",
+      "require": "./dist/icons/LibreofficeWriter.cjs"
+    },
+    "./icons/Libretranslate": {
+      "import": "./dist/icons/Libretranslate.mjs",
+      "require": "./dist/icons/Libretranslate.cjs"
+    },
+    "./icons/Libretube": {
+      "import": "./dist/icons/Libretube.mjs",
+      "require": "./dist/icons/Libretube.cjs"
+    },
+    "./icons/Librewolf": {
+      "import": "./dist/icons/Librewolf.mjs",
+      "require": "./dist/icons/Librewolf.cjs"
     },
     "./icons/License": {
       "import": "./dist/icons/License.mjs",
@@ -2566,6 +2638,10 @@
     "./icons/LightDark": {
       "import": "./dist/icons/LightDark.mjs",
       "require": "./dist/icons/LightDark.cjs"
+    },
+    "./icons/Lighthouse": {
+      "import": "./dist/icons/Lighthouse.mjs",
+      "require": "./dist/icons/Lighthouse.cjs"
     },
     "./icons/Lightning": {
       "import": "./dist/icons/Lightning.mjs",
@@ -2667,6 +2743,10 @@
       "import": "./dist/icons/Make.mjs",
       "require": "./dist/icons/Make.cjs"
     },
+    "./icons/Manjaro": {
+      "import": "./dist/icons/Manjaro.mjs",
+      "require": "./dist/icons/Manjaro.cjs"
+    },
     "./icons/MapMarker": {
       "import": "./dist/icons/MapMarker.mjs",
       "require": "./dist/icons/MapMarker.cjs"
@@ -2734,6 +2814,10 @@
     "./icons/Mdbook": {
       "import": "./dist/icons/Mdbook.mjs",
       "require": "./dist/icons/Mdbook.cjs"
+    },
+    "./icons/Mdx": {
+      "import": "./dist/icons/Mdx.mjs",
+      "require": "./dist/icons/Mdx.cjs"
     },
     "./icons/MedicalServices": {
       "import": "./dist/icons/MedicalServices.mjs",
@@ -2803,9 +2887,33 @@
       "import": "./dist/icons/Microsoft.mjs",
       "require": "./dist/icons/Microsoft.cjs"
     },
+    "./icons/MicrosoftExcel": {
+      "import": "./dist/icons/MicrosoftExcel.mjs",
+      "require": "./dist/icons/MicrosoftExcel.cjs"
+    },
+    "./icons/MicrosoftOffice": {
+      "import": "./dist/icons/MicrosoftOffice.mjs",
+      "require": "./dist/icons/MicrosoftOffice.cjs"
+    },
+    "./icons/MicrosoftPowerpoint": {
+      "import": "./dist/icons/MicrosoftPowerpoint.mjs",
+      "require": "./dist/icons/MicrosoftPowerpoint.cjs"
+    },
+    "./icons/MicrosoftSqlServer": {
+      "import": "./dist/icons/MicrosoftSqlServer.mjs",
+      "require": "./dist/icons/MicrosoftSqlServer.cjs"
+    },
     "./icons/MicrosoftStore": {
       "import": "./dist/icons/MicrosoftStore.mjs",
       "require": "./dist/icons/MicrosoftStore.cjs"
+    },
+    "./icons/MicrosoftTeams": {
+      "import": "./dist/icons/MicrosoftTeams.mjs",
+      "require": "./dist/icons/MicrosoftTeams.cjs"
+    },
+    "./icons/MicrosoftWord": {
+      "import": "./dist/icons/MicrosoftWord.mjs",
+      "require": "./dist/icons/MicrosoftWord.cjs"
     },
     "./icons/MindMap": {
       "import": "./dist/icons/MindMap.mjs",
@@ -2966,6 +3074,10 @@
     "./icons/Nixos": {
       "import": "./dist/icons/Nixos.mjs",
       "require": "./dist/icons/Nixos.cjs"
+    },
+    "./icons/Nodejs": {
+      "import": "./dist/icons/Nodejs.mjs",
+      "require": "./dist/icons/Nodejs.cjs"
     },
     "./icons/Notebook": {
       "import": "./dist/icons/Notebook.mjs",
@@ -3275,9 +3387,17 @@
       "import": "./dist/icons/Polars.mjs",
       "require": "./dist/icons/Polars.cjs"
     },
+    "./icons/Postcss": {
+      "import": "./dist/icons/Postcss.mjs",
+      "require": "./dist/icons/Postcss.cjs"
+    },
     "./icons/Postgresql": {
       "import": "./dist/icons/Postgresql.mjs",
       "require": "./dist/icons/Postgresql.cjs"
+    },
+    "./icons/Postman": {
+      "import": "./dist/icons/Postman.mjs",
+      "require": "./dist/icons/Postman.cjs"
     },
     "./icons/Power": {
       "import": "./dist/icons/Power.mjs",
@@ -3331,6 +3451,10 @@
       "import": "./dist/icons/Pulumi.mjs",
       "require": "./dist/icons/Pulumi.cjs"
     },
+    "./icons/Puppet": {
+      "import": "./dist/icons/Puppet.mjs",
+      "require": "./dist/icons/Puppet.cjs"
+    },
     "./icons/Puppeteer": {
       "import": "./dist/icons/Puppeteer.mjs",
       "require": "./dist/icons/Puppeteer.cjs"
@@ -3338,6 +3462,10 @@
     "./icons/Puzzle": {
       "import": "./dist/icons/Puzzle.mjs",
       "require": "./dist/icons/Puzzle.cjs"
+    },
+    "./icons/Pwa": {
+      "import": "./dist/icons/Pwa.mjs",
+      "require": "./dist/icons/Pwa.cjs"
     },
     "./icons/Pydantic": {
       "import": "./dist/icons/Pydantic.mjs",
@@ -3694,6 +3822,10 @@
     "./icons/Spotify": {
       "import": "./dist/icons/Spotify.mjs",
       "require": "./dist/icons/Spotify.cjs"
+    },
+    "./icons/Sqlite": {
+      "import": "./dist/icons/Sqlite.mjs",
+      "require": "./dist/icons/Sqlite.cjs"
     },
     "./icons/Square": {
       "import": "./dist/icons/Square.mjs",
@@ -4190,6 +4322,10 @@
     "./icons/ViteVariant": {
       "import": "./dist/icons/ViteVariant.mjs",
       "require": "./dist/icons/ViteVariant.cjs"
+    },
+    "./icons/Vlt": {
+      "import": "./dist/icons/Vlt.mjs",
+      "require": "./dist/icons/Vlt.cjs"
     },
     "./icons/VoiceAi": {
       "import": "./dist/icons/VoiceAi.mjs",

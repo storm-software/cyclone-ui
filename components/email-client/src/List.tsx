@@ -28,6 +28,7 @@ import {
   Email,
   EmailOpened,
   File,
+  FilterOff,
   Inbox2,
   Message,
   Pencil,
@@ -43,7 +44,8 @@ import { Skeleton } from "@cyclone-ui/skeleton";
 import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
 import type { ComponentType, ReactNode } from "react";
-import { useState } from "react";
+import { use, useState } from "react";
+import { EmailClientFiltersContext } from "./Filters";
 import {
   EmailClientBar,
   EmailClientConfirm,
@@ -53,6 +55,7 @@ import {
 } from "./parts";
 import type { EmailClientEmail } from "./types";
 import {
+  filterEmails,
   formatListDate,
   formatParticipants,
   getFolderName,
@@ -493,7 +496,8 @@ export interface EmailClientListProps
 
 /**
  * A folder's emails: a header with the folder's name, conversation count and
- * a refresh button, a row per email or conversation (unread dot, star,
+ * a refresh button, a row per email or conversation that matches the
+ * client's filters (see the `Header`'s `filterable`) (unread dot, star,
  * participants, message count, draft and needs-reply markers, date, subject
  * and snippet, with read and delete buttons on hover), placeholders while it
  * loads, an empty state for each system folder and page buttons.
@@ -524,6 +528,8 @@ export const List = ({
     title: "No emails",
     description: "This folder is empty."
   };
+  const { filters, setFilters } = use(EmailClientFiltersContext);
+  const shown = filterEmails(emails, filters);
   const count = totalCount ?? emails.length;
   // Kept after the dialog closes, so its text doesn't change as it fades.
   const [deleting, setDeleting] = useState<EmailClientEmail | null>(null);
@@ -547,6 +553,9 @@ export const List = ({
               color="subtle"
               display="flex max-sm:none"
               fontVariant={["tabular-nums"]}>
+              {filters.length > 0 && totalCount === undefined
+                ? `${shown.length} of `
+                : ""}
               {count} conversation{count === 1 ? "" : "s"}
             </BodyText>
           ) : null}
@@ -556,9 +565,9 @@ export const List = ({
         </View>
       </EmailClientBar>
       <ScrollView size="lg" flex={1} minHeight={0} backgroundColor="canvas">
-        {emails.length > 0 ? (
+        {shown.length > 0 ? (
           <View role="list" aria-label={name}>
-            {emails.map(email => (
+            {shown.map(email => (
               <Row
                 key={email.id}
                 email={email}
@@ -579,6 +588,17 @@ export const List = ({
           </View>
         ) : loading ? (
           <ListSkeleton />
+        ) : filters.length > 0 ? (
+          <EmailClientEmptyState
+            icon={FilterOff}
+            title="No matching conversations"
+            description="Nothing here matches the filters. Change or remove one to see more."
+            action={
+              <Button size="sm" onPress={() => setFilters(() => [])}>
+                <Button.Text>Clear filters</Button.Text>
+              </Button>
+            }
+          />
         ) : (
           (empty ?? (
             <EmailClientEmptyState
@@ -652,7 +672,10 @@ export const SearchResults = ({
   onPageChange,
   ...props
 }: EmailClientSearchResultsProps) => {
-  const count = totalCount ?? results.length;
+  const { filters } = use(EmailClientFiltersContext);
+  const shown = filterEmails(results, filters);
+  const count =
+    totalCount ?? (filters.length > 0 ? shown.length : results.length);
 
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
@@ -682,9 +705,9 @@ export const SearchResults = ({
       <ScrollView size="lg" flex={1} minHeight={0} backgroundColor="canvas">
         {loading ? (
           <ListSkeleton />
-        ) : results.length > 0 ? (
+        ) : shown.length > 0 ? (
           <View role="list" aria-label="Search results">
-            {results.map(email => (
+            {shown.map(email => (
               <Row
                 key={email.id}
                 email={email}

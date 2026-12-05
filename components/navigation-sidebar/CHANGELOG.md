@@ -2,6 +2,26 @@
 
 # Changelog for Cyclone UI - Navigation Sidebar
 
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.61) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.55**
+- Updated **body-text** to **v0.5.116**
+- Updated **icons** to **v0.0.119**
+- Updated **kbd** to **v0.0.72**
+- Updated **scroll-view** to **v0.5.124**
+
+## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.60) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.54**
+- Updated **body-text** to **v0.5.115**
+- Updated **icons** to **v0.0.118**
+- Updated **kbd** to **v0.0.71**
+- Updated **scroll-view** to **v0.5.123**
+
 ## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.59) (12/05/2026)
 
 ### Updated Dependencies

@@ -20,6 +20,7 @@ export * from "./Agent";
 export * from "./Compose";
 export * from "./EmailBody";
 export * from "./EmailClient";
+export * from "./Filters";
 export * from "./List";
 export * from "./Mailboxes";
 export * from "./panels";

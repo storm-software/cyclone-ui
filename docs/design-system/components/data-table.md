@@ -171,7 +171,7 @@ The helper cells have their own stories in [`DataTableCells.stories.tsx`](../../
 | `renderExpandedRow` | `(row: Row<TData>) => ReactNode` | - | Makes rows expandable and renders an open row's details in a full-width row under it. See [Expandable rows](#expandable-rows). |
 | `children` | `ReactNode` | - | `DataTable.SelectionAction` elements for the selection bar. |
 
-A row action has `value`, `label`, an optional `icon`, and an optional `disabled` flag.
+A row action has `value`, `label`, an optional `icon`, an optional `disabled` flag, and an optional `theme` that colors its text and icon, such as `danger` for a destructive action.
 
 The grid holds the sorting, filter, column order, pagination, and row selection state, and TanStack holds the expanded state. Values in `options.state` override it. The grid also calls `options.onRowSelectionChange`.
 

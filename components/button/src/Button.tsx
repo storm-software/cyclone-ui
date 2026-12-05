@@ -1403,6 +1403,9 @@ const ButtonContainerImpl = createStyledHOC(
         {...(props.unstyled === undefined
           ? null
           : { unstyled: props.unstyled })}
+        // `Button.Text` and `Button.Icon` color their content with it (and
+        // fall back to the variant's color without it).
+        {...(props.color === undefined ? null : { color: props.color })}
         variant={variant}
         size={size}
         disabled={disabled}

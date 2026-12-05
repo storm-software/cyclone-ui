@@ -73,6 +73,11 @@ export interface EmailClientFolder {
   id: string;
   name: string;
   unreadCount?: number;
+  /**
+   * The folder icon's color: a theme key (such as `data-blue-emphasis`) or any
+   * CSS color. Uncolored folders use the sidebar's text color.
+   */
+  color?: string | null;
 }
 
 /** A mailbox (an email address the client sends and receives for). */
@@ -94,3 +99,25 @@ export interface EmailClientComposeValues {
 }
 
 export type EmailClientComposeMode = "new" | "reply" | "reply-all" | "forward";
+
+/** What a list filter tests. */
+export type EmailClientFilterField =
+  "status" | "from" | "subject" | "date" | "messages";
+
+/**
+ * One condition of a list's filters, such as "Status is Unread". Every
+ * filter must match for an email to show.
+ */
+export interface EmailClientFilter {
+  field: EmailClientFilterField;
+  /** One of the field's operators, such as `is` or `is-not`. */
+  operator: string;
+  /** One of the field's options, the text to look for, or a number. */
+  value: string;
+}
+
+/** A named set of filters, shown as a view above the list. */
+export interface EmailClientFilterPreset {
+  label: string;
+  filters: EmailClientFilter[];
+}

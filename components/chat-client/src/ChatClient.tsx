@@ -18,13 +18,13 @@
 
 "use client";
 
+import { AIChat } from "@cyclone-ui/ai-chat";
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { Attachment } from "@cyclone-ui/attachment";
 import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import { Chat } from "@cyclone-ui/chat";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
@@ -1250,7 +1250,7 @@ const Timeline = ({
   return (
     <>
       {onLoadMore ? (
-        <Chat.Item alignItems="center">
+        <AIChat.Item alignItems="center">
           <Button
             variant="ghost"
             size="sm"
@@ -1274,19 +1274,19 @@ const Timeline = ({
             ) : null}
             <Button.Text>Load earlier messages</Button.Text>
           </Button>
-        </Chat.Item>
+        </AIChat.Item>
       ) : null}
       {groupChatClientMessages(messages, lastReadId).map(day => (
         <Fragment key={day.id}>
-          <Chat.Item>
+          <AIChat.Item>
             <BodyText size="xs" color="subtle" textAlign="center">
               {formatChatClientDay(day.date, now, locale)}
             </BodyText>
-          </Chat.Item>
+          </AIChat.Item>
           {day.groups.map(group => (
             <Fragment key={group.id}>
               {group.unread ? (
-                <Chat.Item
+                <AIChat.Item
                   role="separator"
                   aria-label="New messages"
                   flexDirection="row"
@@ -1297,9 +1297,9 @@ const Timeline = ({
                     New
                   </BodyText>
                   <View flex={1} height={1} backgroundColor="primary" />
-                </Chat.Item>
+                </AIChat.Item>
               ) : null}
-              <Chat.Item>
+              <AIChat.Item>
                 {group.messages[0]?.kind === "event" ? (
                   <BodyText size="xs" color="subtle" textAlign="center">
                     {group.messages[0].content ?? group.messages[0].text}
@@ -1345,7 +1345,7 @@ const Timeline = ({
                     ))}
                   </PromptMessage>
                 )}
-              </Chat.Item>
+              </AIChat.Item>
             </Fragment>
           ))}
         </Fragment>
@@ -2605,7 +2605,7 @@ export const ChatClient = ({
               </>
             ) : null}
           </View>
-          <Chat
+          <AIChat
             minHeight={MESSAGES_MIN_HEIGHT}
             backgroundColor="canvas"
             borderWidth={1}
@@ -2613,7 +2613,7 @@ export const ChatClient = ({
             borderRadius="container"
             overflow="hidden">
             {active?.invite ? (
-              <Chat.EmptyState>
+              <AIChat.EmptyState>
                 <Text display="flex" color="subtle" marginBottom="xl">
                   <ChannelIcon channel={active} large={true} />
                 </Text>
@@ -2653,9 +2653,9 @@ export const ChatClient = ({
                     </Button>
                   </View>
                 ) : null}
-              </Chat.EmptyState>
+              </AIChat.EmptyState>
             ) : timeline.length === 0 && !active?.hasMore ? (
-              <Chat.EmptyState
+              <AIChat.EmptyState
                 icon={
                   active ? (
                     <ChannelIcon channel={active} large={true} />
@@ -2676,7 +2676,7 @@ export const ChatClient = ({
                 }
               />
             ) : (
-              <Chat.Content
+              <AIChat.Content
                 // A channel opens at its latest messages.
                 key={active?.id}
                 // The messages sit at the bottom, by the composer.
@@ -2695,7 +2695,7 @@ export const ChatClient = ({
                       : undefined
                   }
                 />
-              </Chat.Content>
+              </AIChat.Content>
             )}
             <View
               flexDirection="row"
@@ -2724,8 +2724,8 @@ export const ChatClient = ({
                 </>
               ) : null}
             </View>
-            <Chat.ScrollButton />
-          </Chat>
+            <AIChat.ScrollButton />
+          </AIChat>
           {active && !active.invite ? (
             active.readOnly ? (
               <View flexShrink={0} paddingTop="xl">
@@ -2812,14 +2812,14 @@ export const ChatClient = ({
                 <Close />
               </IconButton>
             </View>
-            <Chat
+            <AIChat
               minHeight={MESSAGES_MIN_HEIGHT}
               backgroundColor="canvas"
               borderWidth={1}
               borderColor="hairline"
               borderRadius="container"
               overflow="hidden">
-              <Chat.Content
+              <AIChat.Content
                 key={threadRoot.id}
                 flexGrow={1}
                 justifyContent="flex-end"
@@ -2830,9 +2830,9 @@ export const ChatClient = ({
                   now={now}
                   locale={locale}
                 />
-              </Chat.Content>
-              <Chat.ScrollButton />
-            </Chat>
+              </AIChat.Content>
+              <AIChat.ScrollButton />
+            </AIChat>
             {canSend ? (
               <View flexShrink={0} paddingTop="xl">
                 {composerFor("thread", "Reply in thread")}

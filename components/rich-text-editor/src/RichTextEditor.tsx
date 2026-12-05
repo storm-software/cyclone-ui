@@ -470,7 +470,7 @@ const Toolbar = ({ editor, readOnly, status }: ToolbarProps) => {
       alignItems="center"
       gap="md"
       padding="xl"
-      backgroundColor="elevated"
+      backgroundColor="surface"
       borderBottomWidth={1}
       borderBottomColor="hairline">
       <BlockMenu

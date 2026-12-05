@@ -51,6 +51,7 @@ import { matchSorter } from "@stryke/helpers/match-sorter";
 import { titleCase } from "@stryke/string-format/title-case";
 import { isNumber } from "@stryke/type-checks/is-number";
 import type { SelectOption } from "@stryke/types/form";
+import type { ThemeName } from "@tamagui/core";
 import {
   createStyledContext,
   getTokens,
@@ -153,6 +154,12 @@ export interface DataTableRowAction {
   label: string;
   icon?: ReactNode;
   disabled?: boolean;
+
+  /**
+   * Colors the item's text and icon with this theme, such as `danger` for a
+   * destructive action like Delete.
+   */
+  theme?: ThemeName;
 }
 
 export type DataTableVariant = "standard" | "card";
@@ -310,7 +317,8 @@ const DataTableRowActions = <TData extends RowData>({
               key={action.value}
               aria-label={action.label}
               value={action.value}
-              disabled={action.disabled}>
+              disabled={action.disabled}
+              theme={action.theme}>
               {action.icon && (
                 // Flex centers an SVG, which would otherwise sit on the baseline.
                 <ContextMenu.Item.Icon display="flex" alignItems="center">

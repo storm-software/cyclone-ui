@@ -132,6 +132,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
 | [Chat Client](./chat-client.md) | A team chat block for a Matrix-style server: channels, direct conversations, and invitations with search and unread counts; messages grouped by day and author with reactions, replies, threads, edits, and read receipts; and a composer for text, emoji, and files. |
 | [OAuth Consent](./oauth-consent.md) | An OAuth consent screen that asks the user to let an app access their account, with a workspace picker, the permissions asked for, and Cancel and Authorize buttons. |
+| [API Key Table](./api-key-table.md) | A table for managing API keys, with masked keys that reveal and copy, service keys that never show in full, and a menu to rotate or revoke each key. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
 | [Accordion](./accordion.md) | A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. |
@@ -188,7 +189,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 
 | Component | Purpose |
 | --- | --- |
-| [Chat](./chat.md) | The thread of a conversation with an agent: a scrolling transcript that moves a new turn near the top, lets its reply stream in below, and follows it only while the reader stays at the end. |
+| [AI Chat](./ai-chat.md) | The thread of a conversation with an agent: a scrolling transcript that moves a new turn near the top, lets its reply stream in below, and follows it only while the reader stays at the end. |
 | [Prompt Message](./prompt-message.md) | One turn of a conversation: the person's message in a bubble or the agent's reply, with an avatar, a header, and copy, feedback and retry actions. |
 | [Prompt Input](./prompt-input.md) | The field a person types a message to an agent in, with attached files, a text box that grows, tools, and a submit button that shows the reply's status. |
 | [Suggestion](./suggestion.md) | A row of prompts that the person can send in one press. It scrolls sideways when the prompts don't fit. |

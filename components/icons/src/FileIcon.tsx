@@ -31,6 +31,7 @@ import { Aws } from "./icons/Aws";
 import { Babel } from "./icons/Babel";
 import { Backstage } from "./icons/Backstage";
 import { Biome } from "./icons/Biome";
+import { Bruno } from "./icons/Bruno";
 import { Bun } from "./icons/Bun";
 import { Chocolatey } from "./icons/Chocolatey";
 import { ClaudeCode } from "./icons/ClaudeCode";
@@ -45,6 +46,7 @@ import { Curl } from "./icons/Curl";
 import { CursorAi } from "./icons/CursorAi";
 import { Databricks } from "./icons/Databricks";
 import { Dbt } from "./icons/Dbt";
+import { Deno } from "./icons/Deno";
 import { Dependabot } from "./icons/Dependabot";
 import { Docker } from "./icons/Docker";
 import { Dotenv } from "./icons/Dotenv";
@@ -54,6 +56,7 @@ import { Esbuild } from "./icons/Esbuild";
 import { Eslint } from "./icons/Eslint";
 import { Expo } from "./icons/Expo";
 import { Flathub } from "./icons/Flathub";
+import { FlyIo } from "./icons/FlyIo";
 import { Fossa } from "./icons/Fossa";
 import { Gemini } from "./icons/Gemini";
 import { Git } from "./icons/Git";
@@ -66,6 +69,7 @@ import { Heroku } from "./icons/Heroku";
 import { Homebrew } from "./icons/Homebrew";
 import { I18next } from "./icons/I18next";
 import { Jest } from "./icons/Jest";
+import { Jsr } from "./icons/Jsr";
 import { Kubernetes } from "./icons/Kubernetes";
 import { LanguageGo } from "./icons/LanguageGo";
 import { LanguageJava } from "./icons/LanguageJava";
@@ -76,16 +80,31 @@ import { LanguageRust } from "./icons/LanguageRust";
 import { LanguageTypescript } from "./icons/LanguageTypescript";
 import { Laravel } from "./icons/Laravel";
 import { Lefthook } from "./icons/Lefthook";
+import { Leptos } from "./icons/Leptos";
+import { LibreofficeBase } from "./icons/LibreofficeBase";
+import { LibreofficeCalc } from "./icons/LibreofficeCalc";
+import { LibreofficeDraw } from "./icons/LibreofficeDraw";
+import { LibreofficeImpress } from "./icons/LibreofficeImpress";
+import { LibreofficeMath } from "./icons/LibreofficeMath";
+import { LibreofficeWriter } from "./icons/LibreofficeWriter";
+import { Librewolf } from "./icons/Librewolf";
 import { License } from "./icons/License";
+import { Lighthouse } from "./icons/Lighthouse";
 import { Llvm } from "./icons/Llvm";
 import { Macos } from "./icons/Macos";
 import { Make } from "./icons/Make";
 import { Mdbook } from "./icons/Mdbook";
+import { Mdx } from "./icons/Mdx";
 import { Microfrontends } from "./icons/Microfrontends";
+import { MicrosoftExcel } from "./icons/MicrosoftExcel";
+import { MicrosoftPowerpoint } from "./icons/MicrosoftPowerpoint";
+import { MicrosoftSqlServer } from "./icons/MicrosoftSqlServer";
+import { MicrosoftWord } from "./icons/MicrosoftWord";
 import { ModelContextProtocol } from "./icons/ModelContextProtocol";
 import { Netlify } from "./icons/Netlify";
 import { Nextjs } from "./icons/Nextjs";
 import { Nix } from "./icons/Nix";
+import { Nodejs } from "./icons/Nodejs";
 import { Npmjs } from "./icons/Npmjs";
 import { Nuget } from "./icons/Nuget";
 import { Nuxt } from "./icons/Nuxt";
@@ -95,12 +114,16 @@ import { Opencode } from "./icons/Opencode";
 import { Oxc } from "./icons/Oxc";
 import { Playwright } from "./icons/Playwright";
 import { Pnpm } from "./icons/Pnpm";
+import { Postcss } from "./icons/Postcss";
 import { Postgresql } from "./icons/Postgresql";
+import { Postman } from "./icons/Postman";
 import { Prettier } from "./icons/Prettier";
 import { Prisma } from "./icons/Prisma";
 import { Prometheus } from "./icons/Prometheus";
 import { Pulumi } from "./icons/Pulumi";
+import { Puppet } from "./icons/Puppet";
 import { Puppeteer } from "./icons/Puppeteer";
+import { Pwa } from "./icons/Pwa";
 import { Pypi } from "./icons/Pypi";
 import { Pyup } from "./icons/Pyup";
 import { Railway } from "./icons/Railway";
@@ -113,6 +136,7 @@ import { Security } from "./icons/Security";
 import { SemanticRelease } from "./icons/SemanticRelease";
 import { Sentry } from "./icons/Sentry";
 import { Snapcraft } from "./icons/Snapcraft";
+import { Sqlite } from "./icons/Sqlite";
 import { Storybook } from "./icons/Storybook";
 import { Stylelint } from "./icons/Stylelint";
 import { Swagger } from "./icons/Swagger";
@@ -127,6 +151,7 @@ import { Uv } from "./icons/Uv";
 import { Vercel } from "./icons/Vercel";
 import { Vite } from "./icons/Vite";
 import { Vitest } from "./icons/Vitest";
+import { Vlt } from "./icons/Vlt";
 import { Webpack } from "./icons/Webpack";
 import { Windows } from "./icons/Windows";
 import { Yarn } from "./icons/Yarn";
@@ -142,6 +167,10 @@ const FILE_NAMES = (
     [Pnpm, "pnpm-lock pnpm-workspace .pnpmfile"],
     [Yarn, "yarn.lock .yarnrc .pnp"],
     [Bun, "bun.lock bun.lockb bunfig.toml"],
+    [Vlt, "vlt.json vlt-lock.json"],
+    [Deno, "deno.json deno.jsonc deno.lock"],
+    [Jsr, "jsr.json jsr.jsonc"],
+    [Nodejs, ".nvmrc .node-version"],
     [Uv, "uv.lock uv.toml"],
     [
       LanguagePython,
@@ -188,6 +217,10 @@ const FILE_NAMES = (
     [Nextjs, "next.config next-env.d.ts"],
     [Nuxt, "nuxt.config"],
     [Tailwind, "tailwind.config tailwind.*.config.*"],
+    [Postcss, "postcss.config .postcssrc"],
+    [Lighthouse, "lighthouserc .lighthouserc"],
+    [Leptos, "leptosfmt.toml"],
+    [Pwa, "*.webmanifest"],
     [Tauri, "tauri.conf"],
     [Expo, "eas.json"],
     [Tanstack, "tsr.config.json"],
@@ -202,6 +235,7 @@ const FILE_NAMES = (
     [Make, "makefile* gnumakefile"],
     [Cmake, "cmakelists.txt *.cmake.in"],
     [Mdbook, "book.toml"],
+    [Mdx, "*.mdx"],
     // Linters, formatters and hooks
     [Eslint, "eslint.config .eslintrc"],
     [Prettier, "prettier.config .prettierrc"],
@@ -238,6 +272,7 @@ const FILE_NAMES = (
     ],
     [Kubernetes, "kustomization *.k8s.*"],
     [Helm, "chart.yaml chart.lock values*.yaml helmfile* .helmignore"],
+    [Puppet, "puppetfile hiera.yaml *.pp"],
     [Ansible, "ansible.cfg .ansible-lint playbook*.yml playbook*.yaml"],
     [Terraform, ".terraform *.tfstate* *.tf.json"],
     [Pulumi, "pulumi"],
@@ -247,6 +282,7 @@ const FILE_NAMES = (
     [CloudflareWorkers, "wrangler"],
     [Railway, "railway"],
     [Render, "render.yaml"],
+    [FlyIo, "fly.toml"],
     [Heroku, "procfile"],
     [Prometheus, "prometheus alertmanager"],
     [Sentry, ".sentryclirc sentry.properties sentry.*.config.*"],
@@ -254,8 +290,22 @@ const FILE_NAMES = (
     [Databricks, "databricks.yml"],
     [Dbt, "dbt_project.yml"],
     [Codesandbox, "sandbox.config.json"],
+    [Bruno, "bruno.json *.bru"],
+    [Postman, "*.postman_collection.json *.postman_environment.json"],
     [OpenapiInitiative, "openapi*"],
     [Swagger, "swagger*"],
+    // Documents and databases
+    [MicrosoftWord, "*.doc *.docx *.docm *.dot *.dotx"],
+    [MicrosoftExcel, "*.xls *.xlsx *.xlsm *.xlt *.xltx"],
+    [MicrosoftPowerpoint, "*.ppt *.pptx *.pps *.ppsx *.pot *.potx"],
+    [LibreofficeWriter, "*.odt *.ott *.fodt"],
+    [LibreofficeCalc, "*.ods *.ots *.fods"],
+    [LibreofficeImpress, "*.odp *.otp *.fodp"],
+    [LibreofficeDraw, "*.odg *.otg *.fodg"],
+    [LibreofficeMath, "*.odf"],
+    [LibreofficeBase, "*.odb"],
+    [Sqlite, "*.sqlite *.sqlite3 *.db3"],
+    [MicrosoftSqlServer, "*.mdf *.ndf *.ldf"],
     // Shells and operating systems
     [GnuBash, ".bash* .profile"],
     [Console, ".zsh* .zprofile .zlogin .zlogout"],
@@ -263,6 +313,7 @@ const FILE_NAMES = (
     [Curl, ".curlrc"],
     [Postgresql, ".psqlrc"],
     [Tor, "torrc"],
+    [Librewolf, "librewolf.overrides.cfg"],
     [Macos, ".ds_store"],
     [Windows, "desktop.ini"]
   ] as const

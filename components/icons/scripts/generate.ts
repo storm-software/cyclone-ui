@@ -97,6 +97,8 @@ interface IconsSpec {
 
 // Identifiers exported by the hand-written modules
 const RESERVED = new Set([
+  "DeviceIcon",
+  "DeviceIconProps",
   "FileExtensionIcon",
   "FileExtensionIconProps",
   "FileIcon",
@@ -661,6 +663,7 @@ import * as vectors from "./vectors";
 
 export * from "./all";
 export * from "./create-icon";
+export * from "./DeviceIcon";
 export * from "./FileExtensionIcon";
 export * from "./FileIcon";
 ${spec.icons

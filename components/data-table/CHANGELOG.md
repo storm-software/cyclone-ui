@@ -2,6 +2,54 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.130](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.130) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.55**
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **checkbox** to **v0.5.128**
+- Updated **context-menu** to **v0.0.117**
+- Updated **copy-button** to **v0.0.37**
+- Updated **field** to **v0.5.128**
+- Updated **form** to **v0.9.120**
+- Updated **heading-text** to **v0.5.117**
+- Updated **icons** to **v0.0.119**
+- Updated **pagination** to **v0.8.125**
+- Updated **popover** to **v0.5.127**
+- Updated **scroll-view** to **v0.5.124**
+- Updated **search-input** to **v0.1.130**
+- Updated **select** to **v0.6.130**
+- Updated **state** to **v0.0.120**
+- Updated **table** to **v0.4.120**
+
+## [0.6.129](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.54**
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **checkbox** to **v0.5.127**
+- Updated **context-menu** to **v0.0.116**
+- Updated **copy-button** to **v0.0.36**
+- Updated **field** to **v0.5.127**
+- Updated **form** to **v0.9.119**
+- Updated **heading-text** to **v0.5.116**
+- Updated **icons** to **v0.0.118**
+- Updated **pagination** to **v0.8.124**
+- Updated **popover** to **v0.5.126**
+- Updated **scroll-view** to **v0.5.123**
+- Updated **search-input** to **v0.1.129**
+- Updated **select** to **v0.6.129**
+- Updated **state** to **v0.0.119**
+- Updated **table** to **v0.4.119**
+
 ## [0.6.128](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.128) (12/05/2026)
 
 ### Features

@@ -18,10 +18,10 @@
 
 "use client";
 
+import { AIChat } from "@cyclone-ui/ai-chat";
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Chat } from "@cyclone-ui/chat";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import {
   AiGenerate2Alt,
@@ -203,9 +203,9 @@ export const AgentChat = ({
           />
         ) : null}
       </EmailClientBar>
-      <Chat backgroundColor="canvas">
+      <AIChat backgroundColor="canvas">
         {messages.length === 0 ? (
-          <Chat.EmptyState>
+          <AIChat.EmptyState>
             <View width="100%" alignItems="center" gap="3xl">
               <View
                 theme="discovery"
@@ -236,9 +236,9 @@ export const AgentChat = ({
                 ))}
               </View>
             </View>
-          </Chat.EmptyState>
+          </AIChat.EmptyState>
         ) : (
-          <Chat.Content aria-busy={busy}>
+          <AIChat.Content aria-busy={busy}>
             {messages.map(message => {
               const user = message.role === "user";
               const drafted = message.parts.some(
@@ -246,7 +246,7 @@ export const AgentChat = ({
               );
 
               return (
-                <Chat.Item key={message.id} scrollAnchor={user}>
+                <AIChat.Item key={message.id} scrollAnchor={user}>
                   <PromptMessage
                     from={user ? "user" : "assistant"}
                     avatar={user ? UserAvatar : AgentAvatar}>
@@ -302,11 +302,11 @@ export const AgentChat = ({
                       </Button>
                     ) : null}
                   </PromptMessage>
-                </Chat.Item>
+                </AIChat.Item>
               );
             })}
             {status === "submitted" ? (
-              <Chat.Item>
+              <AIChat.Item>
                 <PromptMessage avatar={AgentAvatar}>
                   <Trace.Line status="running">
                     <Trace.Icon>
@@ -315,12 +315,12 @@ export const AgentChat = ({
                     <Trace.Title>Thinking...</Trace.Title>
                   </Trace.Line>
                 </PromptMessage>
-              </Chat.Item>
+              </AIChat.Item>
             ) : null}
-          </Chat.Content>
+          </AIChat.Content>
         )}
-        <Chat.ScrollButton />
-      </Chat>
+        <AIChat.ScrollButton />
+      </AIChat>
       <View
         flexShrink={0}
         padding="2xl"

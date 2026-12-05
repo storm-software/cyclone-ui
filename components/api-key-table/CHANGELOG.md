@@ -1,0 +1,18 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - API Key Table
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.2) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **copy-button** to **v0.0.37**
+- Updated **data-table** to **v0.6.130**
+- Updated **icons** to **v0.0.119**
+- Updated **table** to **v0.4.120**

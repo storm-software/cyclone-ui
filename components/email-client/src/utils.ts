@@ -19,7 +19,10 @@
 import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
-  EmailClientEmail
+  EmailClientEmail,
+  EmailClientFilter,
+  EmailClientFilterField,
+  EmailClientFilterPreset
 } from "./types";
 
 /** The ids of the folders every mailbox has, in sidebar order. */
@@ -304,3 +307,185 @@ export const getComposeValues = (
     body: `<p></p><blockquote>On ${formatQuotedDate(original.date)}, ${escapeHtml(original.sender)} wrote:<br><br>${quoteBody(original.body)}</blockquote>`
   };
 };
+
+type Choice = readonly [value: string, label: string];
+
+const TEXT_OPERATORS: readonly Choice[] = [
+  ["contains", "contains"],
+  ["excludes", "doesn't contain"]
+];
+
+/**
+ * The fields a list can be filtered by: each one's label, operators (the
+ * first is the default), and either its options or the kind of value typed.
+ */
+export const EMAIL_CLIENT_FILTER_FIELDS: Record<
+  EmailClientFilterField,
+  {
+    label: string;
+    operators: readonly Choice[];
+    options?: readonly Choice[];
+    type?: "text" | "number";
+  }
+> = {
+  status: {
+    label: "Status",
+    operators: [
+      ["is", "is"],
+      ["is-not", "is not"]
+    ],
+    options: [
+      ["unread", "Unread"],
+      ["starred", "Starred"],
+      ["needs-reply", "Needs reply"],
+      ["draft", "Has draft"],
+      ["attachments", "Has attachments"]
+    ]
+  },
+  from: { label: "From", operators: TEXT_OPERATORS, type: "text" },
+  subject: { label: "Subject", operators: TEXT_OPERATORS, type: "text" },
+  date: {
+    label: "Date",
+    operators: [
+      ["within", "within the last"],
+      ["older", "older than"]
+    ],
+    options: [
+      ["1", "1 day"],
+      ["7", "7 days"],
+      ["30", "30 days"],
+      ["365", "1 year"]
+    ]
+  },
+  messages: {
+    label: "Messages",
+    operators: [
+      ["more", "more than"],
+      ["fewer", "fewer than"]
+    ],
+    type: "number"
+  }
+};
+
+const choiceLabel = (choices: readonly Choice[] | undefined, value: string) =>
+  choices?.find(([key]) => key === value)?.[1] ?? value;
+
+/** A filter's parts as text, such as `["Status", "is not", "Unread"]`. */
+export const describeFilter = ({
+  field,
+  operator,
+  value
+}: EmailClientFilter) => {
+  const spec = EMAIL_CLIENT_FILTER_FIELDS[field];
+
+  return [
+    spec.label,
+    choiceLabel(spec.operators, operator),
+    choiceLabel(spec.options, value)
+  ] as const;
+};
+
+/** A new filter on the field, with its first operator and option. */
+export const createFilter = (
+  field: EmailClientFilterField
+): EmailClientFilter => {
+  const spec = EMAIL_CLIENT_FILTER_FIELDS[field];
+
+  return {
+    field,
+    operator: spec.operators[0]![0],
+    value: spec.options?.[0]?.[0] ?? ""
+  };
+};
+
+/** Whether the filter has a value to test; blank ones match everything. */
+export const isFilterComplete = ({ field, value }: EmailClientFilter) =>
+  EMAIL_CLIENT_FILTER_FIELDS[field].type === "number"
+    ? value.trim() !== "" && Number.isFinite(Number(value))
+    : value.trim() !== "";
+
+const STATUS: Record<string, (email: EmailClientEmail) => boolean> = {
+  unread: hasUnread,
+  starred: email => email.starred,
+  "needs-reply": email => Boolean(email.needsReply),
+  draft: email => Boolean(email.hasDraft),
+  attachments: email =>
+    (email.attachments ?? []).some(file => file.disposition !== "inline")
+};
+
+const DAY = 86_400_000;
+
+const matchesFilter = (
+  email: EmailClientEmail,
+  filter: EmailClientFilter,
+  now: number
+) => {
+  if (!isFilterComplete(filter)) {
+    return true;
+  }
+  const { field, operator, value } = filter;
+  switch (field) {
+    case "status":
+      return (STATUS[value]?.(email) ?? false) !== (operator === "is-not");
+    case "from":
+    case "subject": {
+      const text =
+        field === "from"
+          ? `${email.sender} ${email.participants ?? ""}`
+          : email.subject;
+
+      return (
+        text.toLowerCase().includes(value.trim().toLowerCase()) !==
+        (operator === "excludes")
+      );
+    }
+    case "date":
+      return (
+        now - Date.parse(email.date) <= Number(value) * DAY !==
+        (operator === "older")
+      );
+    case "messages": {
+      const count = email.threadCount ?? 1;
+
+      return operator === "fewer"
+        ? count < Number(value)
+        : count > Number(value);
+    }
+    default:
+      return true;
+  }
+};
+
+/**
+ * The emails that match every filter. A list filters the emails it's given;
+ * one that's paged elsewhere should filter before paging, with this.
+ */
+export const filterEmails = <TEmail extends EmailClientEmail>(
+  emails: TEmail[],
+  filters: EmailClientFilter[],
+  now = Date.now()
+) =>
+  filters.length === 0
+    ? emails
+    : emails.filter(email =>
+        filters.every(filter => matchesFilter(email, filter, now))
+      );
+
+/** Whether two sets of filters are the same, in the same order. */
+export const isSameFilters = (a: EmailClientFilter[], b: EmailClientFilter[]) =>
+  a.length === b.length &&
+  a.every(
+    (filter, index) =>
+      filter.field === b[index]?.field &&
+      filter.operator === b[index].operator &&
+      filter.value === b[index].value
+  );
+
+/** The views shown above a filterable list by default. */
+export const EMAIL_CLIENT_FILTER_PRESETS: EmailClientFilterPreset[] = [
+  { label: "All mail", filters: [] },
+  ...(["unread", "starred", "needs-reply"] as const).map(value => ({
+    label: choiceLabel(EMAIL_CLIENT_FILTER_FIELDS.status.options, value),
+    filters: [{ field: "status" as const, operator: "is", value }]
+  }))
+];

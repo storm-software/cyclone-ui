@@ -127,7 +127,7 @@
   "evenBetterToml.taplo.configFile.enabled": true,
   "evenBetterToml.taplo.configFile.path": "./node_modules/@storm-software/linting-tools/taplo/config.toml",
   "markdownlint.configFile": "~/repos/cyclone-ui/node_modules/@storm-software/markdownlint/config/recommended.markdownlint-cli2.jsonc",
-  "eslint.debug": true,
+  "eslint.debug": false,
   "eslint.useRealpaths": true,
   "eslint.codeAction.disableRuleComment": {
     "enable": true,
@@ -137,6 +137,16 @@
     "enable": true
   },
   "eslint.useFlatConfig": true,
+  // Editor-only: the Code Spell Checker extension already spell-checks with
+  // .vscode/cspell.json, and the ESLint cspell rule is the slowest rule per lint.
+  // CI and `pnpm lint` still run it.
+  "eslint.options": {
+    "overrideConfig": {
+      "rules": {
+        "@cspell/spellchecker": "off"
+      }
+    }
+  },
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
   "editor.tabCompletion": "on",
@@ -153,56 +163,28 @@
     "*.acidic": "acidic"
   },
   "[javascript]": {
-    "editor.formatOnSave": true,
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "explicit",
-      "quickfix.biome": "explicit",
-      "source.sortMembers": "explicit"
-    }
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[javascriptreact]": {
-    "editor.formatOnSave": true,
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "explicit",
-      "quickfix.biome": "explicit",
-      "source.sortMembers": "explicit"
-    }
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[typescript]": {
-    "editor.formatOnSave": true,
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "explicit",
-      "quickfix.biome": "explicit",
-      "source.sortMembers": "explicit"
-    }
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[typescriptreact]": {
-    "editor.formatOnSave": true,
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "explicit",
-      "quickfix.biome": "explicit",
-      "source.sortMembers": "explicit"
-    }
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[json]": {
-    "editor.formatOnSave": true,
     "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[jsonc]": {
-    "editor.formatOnSave": true,
     "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "[markdown]": {
-    "editor.formatOnSave": true,
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
     "editor.formatOnPaste": true
   },
   "[mdx]": {
-    "editor.formatOnSave": true,
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
     "editor.wordWrap": "on"
   },
