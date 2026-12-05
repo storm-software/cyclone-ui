@@ -1,0 +1,55 @@
+{
+  "name": "@cyclone-ui/candlestick-chart",
+  "version": "0.0.10",
+  "type": "module",
+  "description": "A candlestick chart for open, high, low and close (OHLC) price data, built on Recharts and the shared Cyclone chart parts. Hovering a candle shows a crosshair with price and date badges on the axes and a tooltip with its open, high, low and close values. It also supports volume bars, overlay lines such as moving averages, a glow effect, a zoom brush and a loading state. Use it to show how a price moved over time, such as a stock or exchange rate.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/candlestick-chart"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/chart": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/stacks": "catalog:",
+    "motion": "catalog:",
+    "recharts": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./CandlestickChart": {
+      "import": "./dist/CandlestickChart.mjs",
+      "require": "./dist/CandlestickChart.cjs"
+    },
+    "./*": "./*"
+  }
+}

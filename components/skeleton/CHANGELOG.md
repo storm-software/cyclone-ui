@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Skeleton
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.80) (11/24/2026)
+
+### Features
+
+- **button:** Added the ActionButtons export ([74fe2d204](https://github.com/storm-software/cyclone-ui/commit/74fe2d204))
+
+## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.76) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.75) (11/18/2026)
+
+### Features
+
+- **skeleton:** Added `variant` property to `Skeleton` component ([6c6fe8031](https://github.com/storm-software/cyclone-ui/commit/6c6fe8031))
+
 ## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.60) (11/14/2026)
 
 ### Documentation

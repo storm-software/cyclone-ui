@@ -1,0 +1,70 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Candlestick Chart
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.10) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+- Updated **chart** to **v0.0.84**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.9) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+- Updated **chart** to **v0.0.83**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.8) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **chart** to **v0.0.82**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.7) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **chart** to **v0.0.81**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.6) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **chart** to **v0.0.80**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.5) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **chart** to **v0.0.79**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.4) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **chart** to **v0.0.78**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.3) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **chart** to **v0.0.77**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.2) (11/30/2026)
+
+### Features
+
+- **candlestick-chart:** Added the Candlestick chart component package ([1555092aa](https://github.com/storm-software/cyclone-ui/commit/1555092aa))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+- Updated **chart** to **v0.0.76**

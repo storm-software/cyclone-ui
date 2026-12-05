@@ -83,8 +83,9 @@ import { XStack, YStack } from "@tamagui/stacks";
 // this package's declarations.
 import type {} from "@tamagui/get-font-sized";
 import { SizableText } from "@tamagui/text";
-import type { ReactNode, RefObject } from "react";
+import type { ReactElement, ReactNode, RefObject } from "react";
 import {
+  Children,
   cloneElement,
   createContext,
   isValidElement,
@@ -123,14 +124,24 @@ export type {
 const useFieldPresentation = () => useFormControl() as FormControlState;
 
 /**
- * Whether the field's details render under an "above" label (see
- * `FieldLabel`) instead of under the control.
+ * Get a field's first direct child element of a component type.
+ *
+ * @remarks
+ * The field's parts register themselves in layout effects, which never run on
+ * the server, so the field reads a direct child's props to lay itself out on
+ * its first render too.
  */
-const useFieldDetailsUnderLabel = () => {
-  const { labelVariant, labelDefaults } = useFieldPresentation();
+const findChildElement = <TProps,>(children: ReactNode, type: unknown) =>
+  Children.toArray(children).find(
+    (child): child is ReactElement<TProps> =>
+      isValidElement(child) && child.type === type
+  );
 
-  return labelVariant === "above" && !labelDefaults?.inline;
-};
+const FieldDetailsPlacementContext = createContext<"above" | "below" | null>(
+  "below"
+);
+
+const fieldMessageGap = "2xl";
 
 /** The ids of a field's description and messages, for `aria-describedby`. */
 const getFieldDetailsId = (name: string) => `${name}-details`;
@@ -175,7 +186,7 @@ export const getFieldLabelId = (id: string) => `${id}-label`;
 // Tamagui `Label`'s layout effect writes `aria-labelledby` onto it. A control
 // that hydrates later (the Select trigger sits in a Suspense boundary) then
 // mismatches. Native still needs `Label`'s press-to-focus.
-const FieldLabelElement = (isWeb ? LabelFrame : TamaguiLabel) as typeof TamaguiLabel;
+const FieldLabelElement = (isWeb ? LabelFrame : TamaguiLabel);
 
 const FieldDetailsContext = createContext<ReactNode>(null);
 
@@ -229,7 +240,7 @@ const FieldGroupFrame = styled(YStack, {
     orientation: {
       vertical: {
         flexDirection: "column",
-        gap: "2xl"
+        gap: fieldMessageGap
       },
       horizontal: {
         flexDirection: "row",
@@ -325,7 +336,6 @@ const FieldValidationText = styled(ValidationText, {
   fontStyle: "italic",
   fontFamily: "caption",
   fontWeight: "medium",
-  marginTop: "lg",
 
   variants: {
     size: formSizeDynamic((size, env) => {
@@ -427,15 +437,35 @@ const FieldGroupInnerImpl = createStyledHOC(
     const messages = field.messages.get();
     const invalid = field.invalid.get();
     const presentation = useFieldPresentation();
-    const [details, setDetails] = useState<ReactNode>(null);
-    const detailsUnderLabel = useFieldDetailsUnderLabel();
+    // A direct `Field.Label` child's explicit variant and `Field.Details`
+    // child's content are known before they register themselves (as when
+    // rendering on the server), so the label's spacing and the details render
+    // where they stay once hydrated.
+    const labelVariant =
+      findChildElement<{ variant?: FieldLabelVariant }>(children, FieldLabel)
+        ?.props.variant ?? presentation.labelVariant;
+    const labelAbove =
+      labelVariant === "above" && !presentation.labelDefaults?.inline;
+    const detailsElement = findChildElement<{ children?: ReactNode }>(
+      children,
+      FieldDetailsImpl
+    );
+    const [registeredDetails, setDetails] = useState<ReactNode>(null);
+    const details = detailsElement
+      ? (detailsElement.props.children ?? null)
+      : registeredDetails;
     const hasMessages =
       messages.length > 0 || (showDisabledMessage && Boolean(disabled));
+    const detailsPlacement = labelAbove
+      ? "above"
+      : hasMessages
+        ? null
+        : "below";
     // Only the parts that are showing: details under the control give way to
     // messages, while details under an "above" label stay.
     const describedBy =
       [
-        details != null && (detailsUnderLabel || !hasMessages)
+        details != null && detailsPlacement
           ? getFieldDetailsId(presentation.id ?? name)
           : undefined,
         hasMessages ? getFieldMessagesId(presentation.id ?? name) : undefined
@@ -588,18 +618,26 @@ const FieldGroupInnerImpl = createStyledHOC(
           <FieldButtonsContext.Provider value={fieldButtons}>
             <FieldDetailsSetterContext.Provider value={setDetails}>
               <FieldDetailsContext.Provider value={details}>
-                <YStack group={"field"} gap="lg" disabled={disabled}>
-                  <FieldGroupFrame
-                    ref={forwardedRef}
-                    {...rest}
-                    disabled={disabled}
-                    variant={variant}>
-                    {children}
-                  </FieldGroupFrame>
-                  <FieldValidationTextImpl
-                    showDisabledMessage={showDisabledMessage}
-                  />
-                </YStack>
+                <FieldDetailsPlacementContext.Provider value={detailsPlacement}>
+                  <YStack
+                    group={"field"}
+                    gap={fieldMessageGap}
+                    disabled={disabled}>
+                    <FieldGroupFrame
+                      ref={forwardedRef}
+                      // A label above the control sits closer to it.
+                      {...(labelAbove &&
+                        rest.orientation !== "horizontal" && { gap: "lg" })}
+                      {...rest}
+                      disabled={disabled}
+                      variant={variant}>
+                      {children}
+                    </FieldGroupFrame>
+                    <FieldValidationTextImpl
+                      showDisabledMessage={showDisabledMessage}
+                    />
+                  </YStack>
+                </FieldDetailsPlacementContext.Provider>
               </FieldDetailsContext.Provider>
             </FieldDetailsSetterContext.Provider>
           </FieldButtonsContext.Provider>
@@ -828,10 +866,8 @@ const FieldDetailsImpl = createStyledHOC(
   (props, forwardedRef) => {
     const { children, ...rest } = props;
 
-    const field = FieldApi.use();
     const setDetails = use(FieldDetailsSetterContext);
-    const messages = field.messages.get();
-    const underLabel = useFieldDetailsUnderLabel();
+    const placement = use(FieldDetailsPlacementContext);
 
     useLayoutEffect(() => {
       setDetails(children);
@@ -839,7 +875,7 @@ const FieldDetailsImpl = createStyledHOC(
       return () => setDetails(null);
     }, [children, setDetails]);
 
-    if (underLabel || (messages && messages.length > 0)) {
+    if (placement !== "below") {
       return null;
     }
 
@@ -1374,7 +1410,7 @@ const FieldLabel = createStyledHOC(
       labelVariant: registeredVariant
     } = useFieldPresentation();
     const details = use(FieldDetailsContext);
-    const detailsUnderLabel = useFieldDetailsUnderLabel();
+    const detailsUnderLabel = use(FieldDetailsPlacementContext) === "above";
     const variant = variantProp ?? labelDefaults?.variant ?? "above";
     const inline = labelDefaults?.inline;
     // Controls only hide their placeholder once the field has registered the
@@ -1426,8 +1462,10 @@ const FieldLabel = createStyledHOC(
       </XStack>
     ) : detailsUnderLabel && details ? (
       // Unlike under the control, these details stay up while a validation
-      // message shows.
-      <YStack gap="sm">
+      // message shows. The details' line height is tighter than the label's,
+      // so the padding keeps their descenders as clear of the control's focus
+      // ring as the label's.
+      <YStack gap="sm" paddingBottom="md">
         {label}
         <FieldDetailsText
           marginLeft={fieldVariant === "underlined" ? "zero" : "md"}>

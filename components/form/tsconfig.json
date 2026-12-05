@@ -18,10 +18,19 @@
       "path": "../../tools/config"
     },
     {
+      "path": "../../packages/tokens"
+    },
+    {
       "path": "../../packages/state"
     }
   ],
   "files": [],
   "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["vitest.config.mts", "src/**/*.spec.ts", "src/**/*.test.ts"]
+  "exclude": [
+    "vitest.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.spec.tsx",
+    "src/**/*.test.tsx"
+  ]
 }

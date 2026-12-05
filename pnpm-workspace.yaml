@@ -12,6 +12,11 @@ catalog:
   "@cloudflare/workers-types": ^4.20260702.1
   "@maskito/core": ^3.11.1
   "@maskito/react": ^3.11.1
+  "@file-viewer/pptx": 3.3.6
+  "@file-viewer/react": 3.3.6
+  "@file-viewer/renderer-pptx": 3.3.6
+  "@file-viewer/renderer-spreadsheet": 3.3.6
+  "@file-viewer/renderer-word": 3.3.6
   "@powerlines/nx": ^0.13.259
   "@powerlines/tsconfig": ^0.4.262
   "@powerlines/tsdoc": ^0.2.210
@@ -24,7 +29,7 @@ catalog:
   "@shell-shock/eslint-plugin": ^0.0.100
   "@shell-shock/nx": ^0.0.109
   "@shell-shock/preset-cli": ^0.9.48
-  "@storm-software/eslint-plugin-pnpm": ^0.0.120
+  "@storm-software/eslint-plugin-pnpm": ^0.0.122
   "@storybook/addon-docs": ^10.6.7
   "@storybook/addon-vitest": ^10.6.7
   "@storybook/react": ^10.6.7
@@ -104,20 +109,20 @@ catalog:
   "@razorwind/shell-shock": ^0.0.32
   "@razorwind/tailwindcss": ^0.0.109
   "@razorwind/tamagui": ^0.0.117
-  "@storm-software/cloudflare-tools": ^0.71.308
-  "@storm-software/config": ^1.138.93
-  "@storm-software/config-tools": ^1.190.157
-  "@storm-software/cspell": ^0.46.224
-  "@storm-software/eslint-config-react": ^0.0.115
-  "@storm-software/eslint-plugin-tsdoc": ^0.0.120
-  "@storm-software/git-tools": ^2.133.3
-  "@storm-software/linting-tools": ^1.134.88
-  "@storm-software/markdownlint": ^0.30.312
-  "@storm-software/pnpm-tools": ^0.7.171
-  "@storm-software/prettier": ^0.59.210
-  "@storm-software/tsconfig": ^0.48.223
-  "@storm-software/untyped": ^0.24.299
-  "@storm-software/workspace-tools": ^1.297.29
+  "@storm-software/cloudflare-tools": ^0.71.311
+  "@storm-software/config": ^1.138.95
+  "@storm-software/config-tools": ^1.190.159
+  "@storm-software/cspell": ^0.46.226
+  "@storm-software/eslint-config-react": ^0.0.117
+  "@storm-software/eslint-plugin-tsdoc": ^0.0.122
+  "@storm-software/git-tools": ^2.133.5
+  "@storm-software/linting-tools": ^1.134.90
+  "@storm-software/markdownlint": ^0.30.314
+  "@storm-software/pnpm-tools": ^0.7.173
+  "@storm-software/prettier": ^0.59.212
+  "@storm-software/tsconfig": ^0.48.225
+  "@storm-software/untyped": ^0.24.301
+  "@storm-software/workspace-tools": ^1.297.31
   "@stryke/async": ^0.1.45
   "@stryke/env": ^0.20.136
   "@stryke/helpers": ^0.10.57
@@ -130,8 +135,8 @@ catalog:
   "@swc-node/register": 1.11.1
   "@swc/core": 1.15.41
   "@swc/helpers": 0.5.23
-  "@trpc/client": ^11.28.3
-  "@trpc/server": ^11.28.3
+  "@trpc/client": ^11.29.5
+  "@trpc/server": ^11.29.5
   "@types/chroma-js": ^2.4.5
   "@types/react": ^19.3.0
   "@types/react-dom": ^19.3.0
@@ -144,6 +149,7 @@ catalog:
   "@vitest/browser-playwright": ~4.1.12
   bunshi: ^2.2.0
   chroma-js: ^2.6.0
+  dompurify: ^3.4.18
   esbuild: ^0.24.2
   eslint: ^10.15.0
   eslint-flat-config-utils: ^2.1.4
@@ -169,8 +175,8 @@ catalog:
   react-native-web: 0.19.12
   react-refresh: ^0.10.0
   recharts: 3.8.0
-  react-email: ^6.11.13
-  "@react-email/ui": ^6.11.13
+  react-email: ^6.11.16
+  "@react-email/ui": ^6.11.16
   "@opentelemetry/api": ^1.10.0
   motion: ^11.18.2
   next: ^16.4.6
@@ -190,7 +196,7 @@ catalog:
   wrangler: ^3.114.17
   zod: ^3.25.76
   zx: ^8.8.5
-  "@storm-software/tsdoc": ^0.13.309
+  "@storm-software/tsdoc": ^0.13.311
   playwright: ^1.65.1
   style-dictionary: ^5.8.0
   "@maskito/phone": 3.11.1
@@ -198,6 +204,7 @@ catalog:
   "@razorwind/shiki": ^0.0.85
   "@razorwind/llms": ^0.0.47
   "@razorwind/maplibre": ^0.0.11
+  maplibre-gl: ^5.24.1
   "@razorwind/docgen": ^0.0.109
   ui-ux-pro-max-cli: ^2.15.0
   "@power-plant/core": ^0.0.98
@@ -206,7 +213,7 @@ catalog:
   "@shell-shock/plugin-skills": ^0.0.27
   "@razorwind/eslint": ^0.0.40
   "@razorwind/stylelint": ^0.0.40
-  "@sourcebook/config": ^0.0.15
+  "@sourcebook/config": ^0.0.16
   "@tanstack/react-virtual": ^3.14.26
   "@nx/maven": 24.0.3
   tsx: ^4.23.15

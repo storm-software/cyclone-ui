@@ -39,7 +39,7 @@
       "type": "registry:component",
       "title": "@cyclone-ui/address-input",
       "description": "An address search field: a SearchInput whose suggestions come from an address search API endpoint (GET <endpoint>?q=<text> returning label/latitude/longitude options), with a map of the chosen address. It provides Map, Search and TextBox parts; the map sits outside the Field so a floating label still lines up.",
-      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/image@3.3.2"],
+      "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
         "react@^19.3.1",
@@ -47,7 +47,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/body-text",
+        "@cyclone-ui/address-map",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/icons",
         "@cyclone-ui/search-input"
@@ -60,10 +60,113 @@
       ]
     },
     {
+      "name": "@cyclone-ui/address-map",
+      "type": "registry:component",
+      "title": "@cyclone-ui/address-map",
+      "description": "A map of an address: vector tiles (a Protomaps-schema TileJSON, drawn by MapLibre in Cyclone's map style) or raster tiles (OpenStreetMap by default) centered on its latitude and longitude, with a marker and the tile provider's attribution, or a placeholder while there is no address. Shared by AddressInput and ManualAddressInput.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2",
+        "maplibre-gl@^5.24.1"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/address-map/src/AddressMap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/address-map/src/styles/cyclone-dark.json",
+          "type": "registry:file",
+          "target": "components/address-map/src/styles/cyclone-dark.json"
+        },
+        {
+          "path": "components/address-map/src/styles/cyclone-light.json",
+          "type": "registry:file",
+          "target": "components/address-map/src/styles/cyclone-light.json"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/admin-page",
+      "type": "registry:component",
+      "title": "@cyclone-ui/admin-page",
+      "description": "A layout compound component for an admin page with Banner, TopNav (Start, Middle and End slots), SideNav, SideNavToggle, Main and Panel areas. The SideNav can be collapsed and resized; it shows as a hover flyout when collapsed on desktop and as an overlay on mobile. The Panel can also be resized. The admin-page includes skip links and a Ctrl+[ shortcut. Use it as the shell of an application admin-page.",
+      "dependencies": [
+        "@tamagui/animate-presence@3.3.2",
+        "@tamagui/constants@3.3.2",
+        "@tamagui/core@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view"
+      ],
+      "files": [
+        {
+          "path": "components/admin-page/src/AdminPage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/admin-page/src/utilities.ts",
+          "type": "registry:file",
+          "target": "components/admin-page/src/utilities.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/ai-usage-list",
+      "type": "registry:component",
+      "title": "@cyclone-ui/ai-usage-list",
+      "description": "A log of AI API requests built on the Cyclone UI DataTable. Each row shows the request's time, a status icon (completed, truncated at max tokens, or failed), the endpoint, model (with an optional logo), total tokens, latency and cost, and expands (one at a time) to show the request ID, model, status, input and output tokens and exact latency. The header counts the shown requests and totals their cost, and All, Capped and Errors filters narrow the list. On small screens the time and model move under the endpoint, and the model, tokens and latency columns hide. AIUsageLimits is a compact plan usage card for one or more AI providers, with optional provider and model logos: tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows with meters that turn amber from 90% and red past the limit.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tanstack/react-table@^8.21.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/data-table",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/table",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/ai-usage-list/src/AIUsageLimits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ai-usage-list/src/AIUsageList.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/alert",
       "type": "registry:component",
       "title": "@cyclone-ui/alert",
-      "description": "An inline alert banner with compound parts (Alert.Icon, Alert.Content.Heading, Alert.Content.Body, Alert.Close). Its type prop (base, brand, danger, warning, info, success, discovery, positive, negative) sets the color theme and default icon. Use it to show status or feedback messages in the page.",
+      "description": "An inline alert banner with compound parts (Alert.Icon, Alert.Content.Heading, Alert.Content.Body, Alert.Content.Details, Alert.Close). Alert.Content.Details is an optional toggle that shows and hides more information. Its type prop (base, brand, danger, warning, info, success, discovery, positive, negative) sets the color theme and default icon. Use it to show status or feedback messages in the page.",
       "dependencies": [
         "@tamagui/animate-presence@3.3.2",
         "@tamagui/core@3.3.2",
@@ -80,6 +183,7 @@
       "registryDependencies": [
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/collapsible",
         "@cyclone-ui/container",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons"
@@ -210,11 +314,41 @@
       ]
     },
     {
+      "name": "@cyclone-ui/attachment",
+      "type": "registry:component",
+      "title": "@cyclone-ui/attachment",
+      "description": "A compact chip for a file attachment, as in a chat composer or message: an image thumbnail or the icon for the file's extension, its name, and its type and size, with download and remove buttons. Pressing it opens the file in a FileViewerDialog. It previews a uri or a just-picked File, shows the uploaded percentage while progress is below 100 (the remove button then cancels), and outlines a failed upload in the danger color with its message.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/image@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/bytes-text",
+        "@cyclone-ui/file-viewer-dialog",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/attachment/src/Attachment.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/avatar",
       "type": "registry:component",
       "title": "@cyclone-ui/avatar",
-      "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
-      "dependencies": ["@tamagui/avatar@3.3.2", "@tamagui/core@3.3.2"],
+      "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
+      "dependencies": [
+        "@tamagui/avatar@3.3.2",
+        "@tamagui/core@3.3.2",
+        "@tamagui/popper@3.3.2"
+      ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
         "react@^19.3.1",
@@ -227,6 +361,7 @@
         "@cyclone-ui/button",
         "@cyclone-ui/icons",
         "@cyclone-ui/modal",
+        "@cyclone-ui/popover",
         "@cyclone-ui/slider",
         "@cyclone-ui/spinner"
       ],
@@ -237,6 +372,10 @@
         },
         {
           "path": "components/avatar/src/AvatarCropModal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/avatar/src/AvatarDetailsCard.tsx",
           "type": "registry:component"
         },
         {
@@ -373,6 +512,10 @@
       ],
       "files": [
         {
+          "path": "components/button/src/ActionButtons.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/button/src/Button.tsx",
           "type": "registry:component"
         }
@@ -472,6 +615,31 @@
       ]
     },
     {
+      "name": "@cyclone-ui/candlestick-chart",
+      "type": "registry:component",
+      "title": "@cyclone-ui/candlestick-chart",
+      "description": "A candlestick chart for open, high, low and close (OHLC) price data, built on Recharts and the shared Cyclone chart parts. Hovering a candle shows a crosshair with price and date badges on the axes and a tooltip with its open, high, low and close values. It also supports volume bars, overlay lines such as moving averages, a glow effect, a zoom brush and a loading state. Use it to show how a price moved over time, such as a stock or exchange rate.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "motion@^11.18.2",
+        "recharts@3.8.0"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/body-text", "@cyclone-ui/chart"],
+      "files": [
+        {
+          "path": "components/candlestick-chart/src/CandlestickChart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/card",
       "type": "registry:component",
       "title": "@cyclone-ui/card",
@@ -502,6 +670,32 @@
       "files": [
         {
           "path": "components/card/src/Card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/chain-of-thought",
+      "type": "registry:component",
+      "title": "@cyclone-ui/chain-of-thought",
+      "description": "ChainOfThought, the Cyclone UI AI component for the steps behind an agent's answer: a summary Trace line that expands into the steps. The summary's status and title follow its steps: Researching with a running shimmer while a step runs (or isStreaming is set), then Researched in 3 steps, with the failed ones counted and the danger color when any failed. ChainOfThought.Step is a line with a label, a description, an icon and a status (complete, active, pending or error) that opens into its detail when it has children; ChainOfThought.SearchResults shows results as tags and ChainOfThought.Image a captioned image. It opens while it runs and closes when done unless the reader chose; built on Task.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/tag",
+        "@cyclone-ui/task",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/chain-of-thought/src/ChainOfThought.tsx",
           "type": "registry:component"
         }
       ]
@@ -565,6 +759,78 @@
       ]
     },
     {
+      "name": "@cyclone-ui/chat",
+      "type": "registry:component",
+      "title": "@cyclone-ui/chat",
+      "description": "Chat, the thread of a conversation with an agent. Chat.Content is the scrolling transcript, a log of Chat.Item rows: it opens at the start of the last turn, scrolls a new turn (a Chat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. Chat.ScrollButton returns to the end, Chat.EmptyState fills an empty thread and Chat.Download saves it as Markdown with messagesToMarkdown.",
+      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view"
+      ],
+      "files": [
+        {
+          "path": "components/chat/src/Chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/chat-client",
+      "type": "registry:component",
+      "title": "@cyclone-ui/chat-client",
+      "description": "A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (name, topic, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, open settings or leave. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user; its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/attachment",
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/chat",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/field",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/popover",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/prompt-message",
+        "@cyclone-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/chat-client/src/ChatClient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/chat-client/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/chat-client/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/checkbox",
       "type": "registry:component",
       "title": "@cyclone-ui/checkbox",
@@ -586,6 +852,31 @@
       "files": [
         {
           "path": "components/checkbox/src/Checkbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/checkpoint",
+      "type": "registry:component",
+      "title": "@cyclone-ui/checkpoint",
+      "description": "Checkpoint, a point in an AI conversation that the person can return to: a separator after a turn that shows a decorative Checkpoint.Icon (a restore clock by default), a label and a Checkpoint.Trigger button (Restore by default, with an optional tooltip) between two rules. The border variant puts a rule under the row instead and the inline variant drops the rules. Restoring keeps that turn and drops every message after it.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/helpers-tamagui@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/divider",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/checkpoint/src/Checkpoint.tsx",
           "type": "registry:component"
         }
       ]
@@ -818,6 +1109,30 @@
       ]
     },
     {
+      "name": "@cyclone-ui/confirmation",
+      "type": "registry:component",
+      "title": "@cyclone-ui/confirmation",
+      "description": "Confirmation, the Cyclone UI AI component that asks the person to approve or deny a tool call before it runs: a bordered row with an optional icon, the question with an optional description, and Deny and Approve buttons. It reads the tool part's `approval` and `state`, shows only while an approval is pending or answered, and swaps the question for `Confirmation.Accepted` or `Confirmation.Rejected` content once the person answers. Confirmation.Action is a small Button.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/helpers-tamagui@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/container"
+      ],
+      "files": [
+        {
+          "path": "components/confirmation/src/Confirmation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/container",
       "type": "registry:component",
       "title": "@cyclone-ui/container",
@@ -833,6 +1148,36 @@
       "files": [
         {
           "path": "components/container/src/Container.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/context",
+      "type": "registry:component",
+      "title": "@cyclone-ui/context",
+      "description": "Context, a meter of how much of the model's context window an AI conversation has used. The root takes usedTokens, maxTokens, an optional usage breakdown (input, output, reasoning and cached input tokens, in the AI SDK's LanguageModelUsage shape) and an optional cost in US dollars. Context.Trigger is a small ghost button with the percentage used and a CircularProgress ring; hovering, focusing or pressing it opens a Popover card (a bottom sheet on small screens) with the used and maximum tokens in compact notation, a Progress bar, a row per kind of token and, when cost is set, the total cost. The parts (ContentHeader, ContentBody, ContentFooter and the InputUsage, OutputUsage, ReasoningUsage and CacheUsage rows) compose for custom cards, and useContextValue reads the usage.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/popper@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/circular-progress",
+        "@cyclone-ui/popover",
+        "@cyclone-ui/progress"
+      ],
+      "files": [
+        {
+          "path": "components/context/src/Context.tsx",
           "type": "registry:component"
         }
       ]
@@ -962,7 +1307,7 @@
       "name": "@cyclone-ui/data-table",
       "type": "registry:component",
       "title": "@cyclone-ui/data-table",
-      "description": "A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes and resizable columns. Use it to display large, interactive datasets. Helper cells add an avatar with a name, a copyable value, and a View button (or a whole View column) that opens a row's detail view through a callback or a link.",
+      "description": "A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes, expandable rows that show details in a full-width row under them, and resizable columns. Use it to display large, interactive datasets. Helper cells add an avatar with a name, a copyable value, and a View button (or a whole View column) that opens a row's detail view through a callback or a link.",
       "dependencies": [
         "@stryke/helpers@^0.10.57",
         "@stryke/string-format@^0.17.59",
@@ -1104,7 +1449,7 @@
       "name": "@cyclone-ui/docs-page",
       "type": "registry:component",
       "title": "@cyclone-ui/docs-page",
-      "description": "A DocsPage layout compound component for documentation and long-form reading, built on Page. A collapsible SideNav sits on the page canvas beside an inset, rounded Main panel that scrolls on its own, with a Header for breadcrumbs and page actions and a Content area that centers the article beside a sticky table of contents. On smaller screens the SideNav opens as an overlay and the document scrolls. Use it as the shell of a docs or article page.",
+      "description": "A DocsPage layout compound component for documentation and long-form reading, built on AdminPage. A collapsible SideNav sits on the page canvas beside an inset, rounded Main panel that scrolls on its own, with a Header for breadcrumbs and page actions and a Content area that centers the article beside a sticky table of contents. On smaller screens the SideNav opens as an overlay and the document scrolls. Use it as the shell of a docs or article page.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
@@ -1113,7 +1458,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/page",
+        "@cyclone-ui/admin-page",
         "@cyclone-ui/table-of-contents"
       ],
       "files": [
@@ -1173,6 +1518,107 @@
         {
           "path": "components/dropdown-button/src/DropdownButton.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/email-client",
+      "type": "registry:component",
+      "title": "@cyclone-ui/email-client",
+      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachments in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
+      "dependencies": ["@tamagui/core@3.3.2", "dompurify@^3.4.18"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert",
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/bytes-text",
+        "@cyclone-ui/chat",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-viewer-dialog",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/pagination",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/prompt-message",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/select",
+        "@cyclone-ui/skeleton",
+        "@cyclone-ui/spinner",
+        "@cyclone-ui/suggestion",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group",
+        "@cyclone-ui/tooltip",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/email-client/src/Agent.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/Compose.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/EmailBody.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/EmailClient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/List.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/Mailboxes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/panels.ts",
+          "type": "registry:file",
+          "target": "components/email-client/src/panels.ts"
+        },
+        {
+          "path": "components/email-client/src/parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/RichTextEditor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/Settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/Thread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/types.ts",
+          "type": "registry:file",
+          "target": "components/email-client/src/types.ts"
+        },
+        {
+          "path": "components/email-client/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/email-client/src/utils.ts"
         }
       ]
     },
@@ -1294,7 +1740,7 @@
       "name": "@cyclone-ui/file",
       "type": "registry:component",
       "title": "@cyclone-ui/file",
-      "description": "A file card that shows a file's name, size, modified date and MIME type over an image, text or PDF preview, with download and remove buttons. While an upload is underway, it shows an inline progress bar with the uploaded percentage.",
+      "description": "A file card that shows a file's name, size, modified date and MIME type over an image, text, PDF or Office preview, with download and remove buttons. The name opens the file in a FileViewerDialog. While an upload is underway, it shows an inline progress bar with the uploaded percentage.",
       "dependencies": [
         "@stryke/date@^0.0.29",
         "@tamagui/core@3.3.2",
@@ -1314,6 +1760,8 @@
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/bytes-text",
+        "@cyclone-ui/file-viewer",
+        "@cyclone-ui/file-viewer-dialog",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/link",
@@ -1327,8 +1775,79 @@
           "type": "registry:component"
         },
         {
+          "path": "components/file/src/FileOfficePreview.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/file/src/FilePdfPreview.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/file-manager",
+      "type": "registry:component",
+      "title": "@cyclone-ui/file-manager",
+      "description": "A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sidebar shows the bucket's name, a folder tree that loads each folder's subfolders as it opens, and a storage meter. Beside it, a toolbar with a search box, New folder and Upload buttons sits over the open folder's path, its subfolders as cards, and a table of its files (type icon, name, type, size and last modified date) that sorts by column, selects rows to delete them together, and opens a menu to download or delete each one. Files drop onto the page to upload, after asking before replacing a file of the same name; a tray shows each upload's percentage and status, and pressing a file previews it. Long folders load more on demand. The bucket is reached through a small adapter whose list, put and delete methods match an R2 bucket binding's, so a Worker can forward each call to the binding. Without put or delete the bucket is read-only.",
+      "dependencies": [
+        "@stryke/string-format@^0.17.59",
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2",
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert",
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/breadcrumb",
+        "@cyclone-ui/button",
+        "@cyclone-ui/data-table",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-picker",
+        "@cyclone-ui/file-viewer-dialog",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/spinner",
+        "@cyclone-ui/table"
+      ],
+      "files": [
+        {
+          "path": "components/file-manager/src/FileManager.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerSidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerTable.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/types.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/types.ts"
+        },
+        {
+          "path": "components/file-manager/src/useBucketListings.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/useBucketListings.ts"
+        },
+        {
+          "path": "components/file-manager/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/file-manager/src/utils.ts"
         }
       ]
     },
@@ -1403,6 +1922,73 @@
       "files": [
         {
           "path": "components/file-tree/src/FileTree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/file-viewer",
+      "type": "registry:component",
+      "title": "@cyclone-ui/file-viewer",
+      "description": "A web-only viewer for Word, Excel and PowerPoint files, built on File Viewer with only its Word, spreadsheet and PPTX renderers. It follows the Cyclone light or dark theme, loads its parsing workers from the renderer packages so apps need no asset setup, and exports isOfficeFile to check a file's name or MIME type.",
+      "dependencies": [
+        "@file-viewer/pptx@3.3.6",
+        "@file-viewer/react@3.3.6",
+        "@file-viewer/renderer-pptx@3.3.6",
+        "@file-viewer/renderer-spreadsheet@3.3.6",
+        "@file-viewer/renderer-word@3.3.6",
+        "@tamagui/core@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "files": [
+        {
+          "path": "components/file-viewer/src/FileViewer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-viewer/src/isOfficeFile.ts",
+          "type": "registry:file",
+          "target": "components/file-viewer/src/isOfficeFile.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/file-viewer-dialog",
+      "type": "registry:component",
+      "title": "@cyclone-ui/file-viewer-dialog",
+      "description": "A Modal that previews a file, with its name, MIME type and size in the header and a download button in the footer. Images and text show on every platform; on the web, PDFs show one page at a time with page buttons, Word, Excel and PowerPoint files open in File Viewer, and video and audio play in the browser's player. Other files show a message to download them. It also exports getFilePreviewKind, which sorts a file by its MIME type and extension.",
+      "dependencies": [
+        "@stryke/string-format@^0.17.59",
+        "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2",
+        "@tamagui/stacks@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/file-viewer",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/pdf-document-display"
+      ],
+      "files": [
+        {
+          "path": "components/file-viewer-dialog/src/FileViewerDialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-viewer-dialog/src/FileViewerDialogWebPreview.tsx",
           "type": "registry:component"
         }
       ]
@@ -1601,6 +2187,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/FileIcon.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Account.tsx",
           "type": "registry:component"
         },
@@ -1629,6 +2219,26 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Ad.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ai.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AiAgent.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AiGenerate2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AiGenerate2Alt.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Alarm.tsx",
           "type": "registry:component"
         },
@@ -1642,6 +2252,10 @@
         },
         {
           "path": "components/icons/src/icons/AlarmPlus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Album.tsx",
           "type": "registry:component"
         },
         {
@@ -1673,7 +2287,87 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/AlpineLinux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Amazon.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Anchor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Android.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AndroidVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ansible.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Anthropic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ApacheAvro.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ApacheKafka.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ApacheParquet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ApiApp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Appimage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Apple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AppStore.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AppStoreVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Archive.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Archive2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ArchiveStack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ArchiveX.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ArchLinux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Argo.tsx",
           "type": "registry:component"
         },
         {
@@ -1829,6 +2523,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Article.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Arxiv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Asciinema.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Asterisk.tsx",
           "type": "registry:component"
         },
@@ -1837,7 +2543,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Atom.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Attachment.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/AudioLines.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Auth0.tsx",
           "type": "registry:component"
         },
         {
@@ -1849,7 +2567,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Award.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Aws.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Babel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Backstage.tsx",
           "type": "registry:component"
         },
         {
@@ -1881,11 +2611,39 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Battery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BatteryCharging.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BatteryExclamationPoint.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BatteryFull.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BatteryLow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BatteryMedium.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Beer.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/BeerAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Behance.tsx",
           "type": "registry:component"
         },
         {
@@ -1913,7 +2671,75 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/BetterAuth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Biome.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BitCoin.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Blender.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Bluesky.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Bluetooth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BluetoothConnected.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BluetoothOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BluetoothSearching.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BluetoothVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Bold.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Booklet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Bookmark.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Bookmark2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Bookmark3.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BookMarked.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Brain.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/BrainCircuit.tsx",
           "type": "registry:component"
         },
         {
@@ -1961,11 +2787,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Btc.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Bug.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Bun.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/BuyMeACoffee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cachyos.tsx",
           "type": "registry:component"
         },
         {
@@ -2021,6 +2859,22 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/CaseLower.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CaseSensitive.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CaseUpper.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cash.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Cctv.tsx",
           "type": "registry:component"
         },
@@ -2061,7 +2915,47 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Centos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Certificate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Certificate2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChangeDetection.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartArea.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartBar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartCandlestick.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartColumn.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartLine.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartNetwork.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ChartPie.tsx",
           "type": "registry:component"
         },
         {
@@ -2114,6 +3008,10 @@
         },
         {
           "path": "components/icons/src/icons/CheckAll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CheckboxMultipleBlank.tsx",
           "type": "registry:component"
         },
         {
@@ -2249,7 +3147,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Chocolatey.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Circle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Clapperboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Claude.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ClaudeCode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Clickhouse.tsx",
           "type": "registry:component"
         },
         {
@@ -2297,6 +3215,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ClosedCaption.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/CloseSmall.tsx",
           "type": "registry:component"
         },
@@ -2341,11 +3263,39 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Cloudflare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CloudflareWorkers.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/CloudOff.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/CloudUp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cmake.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cncf.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Cocoapods.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Codepen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Codesandbox.tsx",
           "type": "registry:component"
         },
         {
@@ -2369,11 +3319,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Coin.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Command.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Commitlint.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Compass.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/CompassOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Component.tsx",
           "type": "registry:component"
         },
         {
@@ -2409,6 +3375,30 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ConstructionAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ContactsBook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ContactsBook2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ContactsBook3.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Containerd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Contrast.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Cookie.tsx",
           "type": "registry:component"
         },
@@ -2437,11 +3427,111 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Copilot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CreditCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CreditCardCheck.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CreditCardMinus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CreditCardPlus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CreditCardReader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CreditCardX.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Curl.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Currency.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CursorAi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CustomerService.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CustomerService2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Database.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Databricks.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/DateFns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dbt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Debian.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Deepseek.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dependabot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dice5.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dices.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Diff.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Discord.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/DiscordAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dlthub.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Dns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Docker.tsx",
           "type": "registry:component"
         },
         {
@@ -2474,6 +3564,14 @@
         },
         {
           "path": "components/icons/src/icons/Dot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dotenv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Dotnet.tsx",
           "type": "registry:component"
         },
         {
@@ -2521,6 +3619,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Dribbble.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Drizzle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Duckdb.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Edit.tsx",
           "type": "registry:component"
         },
@@ -2529,7 +3639,35 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Editorconfig.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Effect.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Eject.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Elastic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Element.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Email.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailAdd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailAi.tsx",
           "type": "registry:component"
         },
         {
@@ -2561,11 +3699,31 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/EmailClose.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailDownload.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailForbid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailLock.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/EmailMinus.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/EmailMultiple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailOpen.tsx",
           "type": "registry:component"
         },
         {
@@ -2586,6 +3744,22 @@
         },
         {
           "path": "components/icons/src/icons/EmailRemove.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailSend.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailSettings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailStar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailUnread.tsx",
           "type": "registry:component"
         },
         {
@@ -2629,6 +3803,50 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Esbuild.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Eslint.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Eth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EuropeanUnion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Exchange.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Exchange2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ExchangeBox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ExchangeCny.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ExchangeDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ExchangeFunds.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Expo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ExternalLink.tsx",
           "type": "registry:component"
         },
@@ -2638,6 +3856,34 @@
         },
         {
           "path": "components/icons/src/icons/Facebook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/FacebookBox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fastapi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fastify.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/FDroid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fedora.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ffmpeg.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Figma.tsx",
           "type": "registry:component"
         },
         {
@@ -2709,6 +3955,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/FileZip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Film.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Filter.tsx",
           "type": "registry:component"
         },
@@ -2750,6 +4004,26 @@
         },
         {
           "path": "components/icons/src/icons/FingerprintPattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flag.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flask.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flathub.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Flatpak.tsx",
           "type": "registry:component"
         },
         {
@@ -2837,6 +4111,22 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/FolderZipAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/FontMono.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/FontSansSerif.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/FontSerif.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ForkLeft.tsx",
           "type": "registry:component"
         },
@@ -2845,11 +4135,39 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Form.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/FormatQuoteClose.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/FormatQuoteOpen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fossa.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Freebsd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Freedesktop.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Fullscreen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Funds.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Gallery.tsx",
           "type": "registry:component"
         },
         {
@@ -2869,7 +4187,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Gemini.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ghost.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Gift.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Git.tsx",
           "type": "registry:component"
         },
         {
@@ -2877,7 +4207,59 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/GithubAlt.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/GithubBox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GithubSponsors.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GnuBash.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GolfBall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GoogleFonts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GoogleGemini.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GooglePlay.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Government.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Gps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/GraduationCap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Grafana.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Grapheneos.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Graphql.tsx",
           "type": "registry:component"
         },
         {
@@ -2885,7 +4267,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/GrokAi.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/HandClap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Handlebars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/HardDrive.tsx",
           "type": "registry:component"
         },
         {
@@ -2897,11 +4291,47 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/HaveIBeenPwned.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/HazardLights.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/HazardLightsOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Hd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading1.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading3.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading4.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading5.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heading6.tsx",
           "type": "registry:component"
         },
         {
@@ -2917,7 +4347,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Helm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Heroku.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Hetzner.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/HomeAssistant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Homebrew.tsx",
           "type": "registry:component"
         },
         {
@@ -2926,6 +4376,14 @@
         },
         {
           "path": "components/icons/src/icons/HomeSimple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Hono.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/I18next.tsx",
           "type": "registry:component"
         },
         {
@@ -2945,7 +4403,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Inbox2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/IndentDecrease.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/IndentIncrease.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/InformationSlabCircle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Inkscape.tsx",
           "type": "registry:component"
         },
         {
@@ -2953,7 +4427,75 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Install.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/IntellijIdea.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ios.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Italic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jest.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jinja.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jpeg.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Json.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/JsonWebTokens.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jupyter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/KaliLinux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Kde.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/KdePlasma.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Keepassxc.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Key.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Keybase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/KeyRound.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/KeySquare.tsx",
           "type": "registry:component"
         },
         {
@@ -2962,6 +4504,22 @@
         },
         {
           "path": "components/icons/src/icons/Kubernetes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Kx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LangchainCorporate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Langflow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Langgraph.tsx",
           "type": "registry:component"
         },
         {
@@ -3013,6 +4571,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Languages.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/LanguageTypescript.tsx",
           "type": "registry:component"
         },
@@ -3022,6 +4584,90 @@
         },
         {
           "path": "components/icons/src/icons/LaptopOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Laravel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Launchpad.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutBottom2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutBottombar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutBottombarCollapse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutBottombarExpand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutLeft2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutNavbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutNavbarCollapse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutNavbarExpand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutRight2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutSidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutSidebarLeftCollapse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutSidebarLeftExpand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutSidebarRight.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutSidebarRightCollapse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutSidebarRightExpand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LayoutTop2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Lefthook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LetterSpacing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Library.tsx",
           "type": "registry:component"
         },
         {
@@ -3045,11 +4691,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/LineHeight.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Link.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Linkedin.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Linux.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LinuxFoundation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LinuxMint.tsx",
           "type": "registry:component"
         },
         {
@@ -3070,6 +4732,10 @@
         },
         {
           "path": "components/icons/src/icons/ListIndentedReversed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Llvm.tsx",
           "type": "registry:component"
         },
         {
@@ -3105,11 +4771,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Macos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Magnify.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Mailbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Make.tsx",
           "type": "registry:component"
         },
         {
@@ -3173,11 +4847,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Matrix.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Mdbook.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MedicalServices.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Medium.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MediumAlt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MediumVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -3201,11 +4891,43 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Mermaid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Message.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Meta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MetaAi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Microfrontends.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Microphone.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/MicrophoneOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Microsoft.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftStore.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MindMap.tsx",
           "type": "registry:component"
         },
         {
@@ -3218,6 +4940,14 @@
         },
         {
           "path": "components/icons/src/icons/MinusSquare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ModelContextProtocol.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Monero.tsx",
           "type": "registry:component"
         },
         {
@@ -3277,11 +5007,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/MoonshotAi.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MoonSimple.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/MoonSimpleOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Msi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Mullvad.tsx",
           "type": "registry:component"
         },
         {
@@ -3317,7 +5059,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Netlify.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Network.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Newspaper.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/NewspaperVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nextjs.tsx",
           "type": "registry:component"
         },
         {
@@ -3325,11 +5083,131 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Nixos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Notebook.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/NotepadPlusPlus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Notion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Npmjs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nuget.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nuxt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Oauth.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Omarchy.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Onnx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openai.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/OpenapiInitiative.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openbsd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/OpenBugBounty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opencode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/OpenCollective.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openlayers.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/OpenSourceInitiative.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openstreetmap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opensuse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opentelemetry.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Opentofu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Openvpn.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Oracle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/OrganizationChart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Outbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Owasp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Oxc.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Paintbrush.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/PaintbrushVertical.tsx",
           "type": "registry:component"
         },
         {
@@ -3341,11 +5219,27 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Palette.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/PaletteSwatchVariant.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pandas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Paperclip.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Patreon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/PatreonAlt.tsx",
           "type": "registry:component"
         },
         {
@@ -3354,6 +5248,10 @@
         },
         {
           "path": "components/icons/src/icons/PauseOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Paypal.tsx",
           "type": "registry:component"
         },
         {
@@ -3425,7 +5323,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pi.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Pin.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pino.tsx",
           "type": "registry:component"
         },
         {
@@ -3445,7 +5351,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/PlayingCards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/PlayingCardsFan.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/PlayOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Playwright.tsx",
           "type": "registry:component"
         },
         {
@@ -3465,11 +5383,111 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pnpm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Podcast.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Polars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Postgresql.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Power.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Powershell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Prettier.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Prisma.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProductHunt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProductHuntVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Prometheus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Proton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonCalendar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonDrive.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonMail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ProtonVpn.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pulumi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Puppeteer.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Puzzle.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pydantic.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pypi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pypy.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pyscaffold.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pytorch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pyup.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Qrcode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/QubesOs.tsx",
           "type": "registry:component"
         },
         {
@@ -3485,7 +5503,35 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/QwenAi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Radar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Railway.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Reactjs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ReactQuery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ReactTable.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Reddit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Reddit2.tsx",
           "type": "registry:component"
         },
         {
@@ -3493,11 +5539,55 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/RedHat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Regex.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Remove.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Render.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Renovate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Reply.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ReplyAll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Resend.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Robinhood.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Robot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/RobotArm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Rolldown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Rollup.tsx",
           "type": "registry:component"
         },
         {
@@ -3541,7 +5631,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Ruler.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/RulerDimensionLine.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Safe2.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/SafeSquare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sap.tsx",
           "type": "registry:component"
         },
         {
@@ -3550,6 +5656,30 @@
         },
         {
           "path": "components/icons/src/icons/SatelliteVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Save.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Save2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/SaveAll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Scales.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Scroll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ScrollText.tsx",
           "type": "registry:component"
         },
         {
@@ -3565,7 +5695,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/SemanticRelease.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Semver.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Send.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sentry.tsx",
           "type": "registry:component"
         },
         {
@@ -3585,7 +5727,55 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Shredder.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Signal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/SignalHigh.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/SignalLow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/SignalMedium.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/SignalZero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sip.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Skull.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Slack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Slideshow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Snapcraft.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Snowflake.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Solidity.tsx",
           "type": "registry:component"
         },
         {
@@ -3601,6 +5791,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Sparkle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sparkles.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Speed.tsx",
           "type": "registry:component"
         },
@@ -3609,11 +5807,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/SpellCheck.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Spotify.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Square.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/StackOverflow.tsx",
           "type": "registry:component"
         },
         {
@@ -3661,7 +5867,39 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Stethoscope.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Stock.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Storefront.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Stormie.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Storybook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Strikethrough.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Stylelint.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Subscript.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Substack.tsx",
           "type": "registry:component"
         },
         {
@@ -3678,6 +5916,30 @@
         },
         {
           "path": "components/icons/src/icons/SunRising.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Superscript.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Survey.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Suse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Svg.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Swagger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Swc.tsx",
           "type": "registry:component"
         },
         {
@@ -3725,11 +5987,47 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Tails.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tailscale.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tailwind.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Talos.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tanstack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Target.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tauri.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Telegram.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Telegram2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TelegramVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TerminalBox.tsx",
           "type": "registry:component"
         },
         {
@@ -3745,6 +6043,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Threejs.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ThumbsDown.tsx",
           "type": "registry:component"
         },
@@ -3753,11 +6055,35 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Thunderbird.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tiktok.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Timeline.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TorBrowser.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TorProject.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TowerControl.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tradingview.tsx",
           "type": "registry:component"
         },
         {
@@ -3773,11 +6099,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Trophy.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Trpc.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Tune.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/TuneVertical.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Turborepo.tsx",
           "type": "registry:component"
         },
         {
@@ -3805,6 +6143,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Tuta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Tv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/TvMinimal.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Twitter.tsx",
           "type": "registry:component"
         },
@@ -3818,6 +6168,34 @@
         },
         {
           "path": "components/icons/src/icons/TwoFactorAuthentication.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ubuntu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Underline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Undo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Undo2.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Uninstall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Unpkg.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Unsplash.tsx",
           "type": "registry:component"
         },
         {
@@ -3857,6 +6235,18 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Uv.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/V0.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/V8.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ValignBaseline.tsx",
           "type": "registry:component"
         },
@@ -3870,6 +6260,62 @@
         },
         {
           "path": "components/icons/src/icons/ValignTop.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Vercel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VerifiedBadge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Video.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VideoOff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VisualStudio.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VisualStudioAppCenter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VisualStudioCode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VisualStudioVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Visx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Vite.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Vitest.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ViteVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/VoiceAi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Voicemail.tsx",
           "type": "registry:component"
         },
         {
@@ -3909,6 +6355,30 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Vscode.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Wallet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/WalletCards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/WalletMinimal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Wand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/WandSparkles.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Watch.tsx",
           "type": "registry:component"
         },
@@ -3933,11 +6403,55 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Webassembly.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Webauthn.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/WebBox.tsx",
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Webhook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Webpack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Whitesource.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Windows.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Wrench.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Yarn.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Ycombinator.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Youtube.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Yubico.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Zx.tsx",
           "type": "registry:component"
         },
         {
@@ -4228,6 +6742,36 @@
       ]
     },
     {
+      "name": "@cyclone-ui/inline-citation",
+      "type": "registry:component",
+      "title": "@cyclone-ui/inline-citation",
+      "description": "InlineCitation, a source marker inside a sentence of an AI reply. InlineCitationCardTrigger is a small button labeled with the first source's hostname and a +N count (sources prop); it opens a hover card (InlineCitationCard, a Popover with open, defaultOpen and onOpenChange) on hover, keyboard focus or press, and Enter moves focus into it. InlineCitationCardBody holds InlineCitationSource (title, url, description), InlineCitationQuote and a carousel (InlineCitationCarousel with Header, Index, Prev, Next, Content and Item) that pages through several sources. InlineCitationText highlights the cited text while the citation is hovered.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/popper@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/popover",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/inline-citation/src/InlineCitation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/inline-code-text",
       "type": "registry:component",
       "title": "@cyclone-ui/inline-code-text",
@@ -4408,6 +6952,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/address-map",
         "@cyclone-ui/field",
         "@cyclone-ui/input",
         "@cyclone-ui/select"
@@ -4440,7 +6985,12 @@
         "react-dom@^19.3.1",
         "react-native@^0.87.1"
       ],
-      "registryDependencies": ["@cyclone-ui/alert", "@cyclone-ui/button"],
+      "registryDependencies": [
+        "@cyclone-ui/alert",
+        "@cyclone-ui/button",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/toast"
+      ],
       "files": [
         {
           "path": "components/message/src/Message.tsx",
@@ -4475,6 +7025,34 @@
       "files": [
         {
           "path": "components/modal/src/Modal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/model-selector",
+      "type": "registry:component",
+      "title": "@cyclone-ui/model-selector",
+      "description": "ModelSelector, a menu that picks one option for an AI agent, such as the model it runs (grouped by provider, each with a short description) or how hard it thinks (effort). It is built on ContextMenu, so it opens as a popover on large screens and a bottom sheet on small ones; the root takes value, onValueChange and open/defaultOpen/onOpenChange, and picking an option closes the menu. ModelSelector.Trigger is a small ghost button showing the selected option (with an optional muted label such as Effort) and a chevron; ModelSelector.Content, Group (with a heading), Item (with a description), Name and Separator build the menu.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/eyebrow-text",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/model-selector/src/ModelSelector.tsx",
           "type": "registry:component"
         }
       ]
@@ -4559,6 +7137,41 @@
       ]
     },
     {
+      "name": "@cyclone-ui/notifications",
+      "type": "registry:component",
+      "title": "@cyclone-ui/notifications",
+      "description": "A notification center that shows the user's notifications grouped under Today, Yesterday and Earlier. A header shows the unread count and a Mark all read button, and All, Unread and Mentions filters show their counts. Each notification shows its type's icon (mention, review, reply, join or security), who did what to what, a description and a short time, which hover or keyboard focus swaps for Mark as read (or unread) and Dismiss buttons; unread ones are bolder, with a dot. The list is controlled or uncontrolled, and onSelect makes each notification a button. Use it in a page, a popover from a bell button, or a drawer.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/notifications/src/Notifications.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/notifications/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/notifications/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/number-input",
       "type": "registry:component",
       "title": "@cyclone-ui/number-input",
@@ -4601,6 +7214,66 @@
       "files": [
         {
           "path": "components/number-text/src/NumberText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/oauth-consent",
+      "type": "registry:component",
+      "title": "@cyclone-ui/oauth-consent",
+      "description": "An OAuth consent screen that asks the user to let an app access their account. It shows the app's and the provider's logos, a heading such as \"Northwind wants access to your Halcyon workspace\", a menu to pick the workspace to connect (each with its role and a detail such as the seat count), the permissions the app asks for, an optional reassurance note and where the user is sent next. Authorize shows a pending state while the onAuthorize promise runs, then a connected view, or Try again when it rejects; Cancel calls onCancel.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/submit-button"
+      ],
+      "files": [
+        {
+          "path": "components/oauth-consent/src/OAuthConsent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/onboarding",
+      "type": "registry:component",
+      "title": "@cyclone-ui/onboarding",
+      "description": "An Onboarding block that walks new users through an application in a few steps. The root tracks the current step (controlled or uncontrolled), gates the Next button with canGoNext and calls onComplete on the last step; Onboarding.Step shows its content only on its step, Onboarding.StepIndicator draws dots or pills, Onboarding.Header shows a centered title and description, and Onboarding.Navigation renders Back and Next/Complete buttons. A step can have sub-steps that Next and Back page through first, such as the items of a FeatureCarousel, a keyboard-navigable list of features that binds to the onboarding's sub-step. TipsList shows numbered tips and useOnboarding reads the state. Use it for first-run setup, product tours and personalization screens.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/container",
+        "@cyclone-ui/eyebrow-text",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/next-button",
+        "@cyclone-ui/previous-button"
+      ],
+      "files": [
+        {
+          "path": "components/onboarding/src/Onboarding.tsx",
           "type": "registry:component"
         }
       ]
@@ -4661,7 +7334,7 @@
         "react-native@^0.87.1",
         "react-native-svg@^15.16.1"
       ],
-      "registryDependencies": ["@cyclone-ui/code-block"],
+      "registryDependencies": ["@cyclone-ui/code-block", "@cyclone-ui/icons"],
       "files": [
         {
           "path": "components/package-command-code-block/src/PackageCommandCodeBlock.tsx",
@@ -4673,12 +7346,8 @@
       "name": "@cyclone-ui/page",
       "type": "registry:component",
       "title": "@cyclone-ui/page",
-      "description": "A Page layout compound component with Banner, TopNav (Start, Middle and End slots), SideNav, SideNavToggle, Main and Panel areas. The SideNav can be collapsed and resized; it shows as a hover flyout when collapsed on desktop and as an overlay on mobile. The Panel can also be resized. The page includes skip links and a Ctrl+[ shortcut. Use it as the shell of an application page.",
-      "dependencies": [
-        "@tamagui/animate-presence@3.3.2",
-        "@tamagui/constants@3.3.2",
-        "@tamagui/core@3.3.2"
-      ],
+      "description": "A Page layout compound component for the content of an application page. A Header holds a Breadcrumb, a Title with Meta tags beside it, a subtle Description and Actions aligned to the end of the row, and a Content area holds underlined Tabs that switch between Body sections. Every part is optional, and the layout wraps to fit any screen size.",
+      "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
         "react@^19.3.1",
@@ -4687,18 +7356,15 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/body-text",
-        "@cyclone-ui/icons",
-        "@cyclone-ui/scroll-view"
+        "@cyclone-ui/breadcrumb",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/tabs",
+        "@cyclone-ui/tag"
       ],
       "files": [
         {
           "path": "components/page/src/Page.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "components/page/src/utilities.ts",
-          "type": "registry:file",
-          "target": "components/page/src/utilities.ts"
         }
       ]
     },
@@ -4843,6 +7509,26 @@
       ]
     },
     {
+      "name": "@cyclone-ui/plan",
+      "type": "registry:component",
+      "title": "@cyclone-ui/plan",
+      "description": "Plan, the Cyclone UI AI component for the steps an agent decides on before it starts: a Trace line with the goal and progress (Plan.Title, Plan.Description such as 2 of 4 done) that shimmers while isStreaming is true and expands into the steps. Each Plan.Step is done, running or pending, with a check, a dotted circle or an empty circle, and pending steps are dimmed. The plan starts open; open, defaultOpen and onOpenChange control it, Plan.Action puts buttons beside the line and Plan.Footer below it. Use Task instead when the steps come from the work itself.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/icons", "@cyclone-ui/trace"],
+      "files": [
+        {
+          "path": "components/plan/src/Plan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/popover",
       "type": "registry:component",
       "title": "@cyclone-ui/popover",
@@ -4976,6 +7662,87 @@
       ]
     },
     {
+      "name": "@cyclone-ui/prompt-input",
+      "type": "registry:component",
+      "title": "@cyclone-ui/prompt-input",
+      "description": "PromptInput, the field a person types a message to an AI agent in: a form with Attachment chips for attached files, a text box that grows with its text, and a footer of tools (such as ModelSelector menus and a Context meter) and a submit button. Enter sends and Shift+Enter adds a line; files are attached with a plus button or, on the web, by pasting or dropping them, within accept, maxFiles and maxFileSize limits (onError reports the rest). onSubmit receives the text and the files as AI SDK FileUIPart-shaped data URLs, and the input clears once it resolves; the text can be controlled with value and onValueChange. The chat status (ready, submitted, streaming or error) turns the submit button into a spinner or a stop button that calls onStop, and blocks sending while a reply streams. usePromptInput reads the text, files and status.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/attachment",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/prompt-input/src/PromptInput.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/prompt-message",
+      "type": "registry:component",
+      "title": "@cyclone-ui/prompt-message",
+      "description": "PromptMessage, one turn of an AI conversation: from=\"user\" sets the person's message at the end in a surface bubble, while the agent's reply spans the row unframed. Parts: an optional avatar beside the turn, PromptMessage.Header for the sender and time, PromptMessage.Content (variant surface, primary, tinted or ghost; a status theme such as danger tints it), and PromptMessage.Actions with ghost icon buttons that have tooltips: PromptMessage.Action, PromptMessage.Copy (a CopyButton that swaps to a check) and PromptMessage.Feedback (good and bad response toggles with aria-pressed, controlled or uncontrolled).",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/container",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/prompt-message/src/PromptMessage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/queue",
+      "type": "registry:component",
+      "title": "@cyclone-ui/queue",
+      "description": "Queue, the Cyclone UI AI component for an agent's todo list: Trace lines split into a section of what is left (N to do) and a section of what is done (N completed), each a collapsible line. Pass todos (id, title, description, status pending, in_progress or completed) for the default sections, or compose Queue.Section, Queue.SectionLabel, Queue.List and Queue.Item parts. Each todo shows an empty circle, a dotted circle or a check for its status, the todo in progress shimmers while isStreaming is true, a todo with a description opens to show it, and Queue.ItemAction adds an icon button.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/queue/src/Queue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/radar-chart",
       "type": "registry:component",
       "title": "@cyclone-ui/radar-chart",
@@ -5073,6 +7840,26 @@
       ]
     },
     {
+      "name": "@cyclone-ui/reasoning",
+      "type": "registry:component",
+      "title": "@cyclone-ui/reasoning",
+      "description": "Reasoning, the Cyclone UI AI component for a model's thinking: a Trace line that reads Thinking with a running shimmer while isStreaming is true, then Thought for Ns, and expands into the thinking text. It opens while the model thinks and closes when it finishes unless the reader opened or closed it, and it measures the duration itself when duration is not given. Pass the text as children, or compose Reasoning.Trigger and Reasoning.Content; open, defaultOpen and onOpenChange control it, and useReasoning reads its state.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/icons", "@cyclone-ui/trace"],
+      "files": [
+        {
+          "path": "components/reasoning/src/Reasoning.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/redacted-animation",
       "type": "registry:component",
       "title": "@cyclone-ui/redacted-animation",
@@ -5112,6 +7899,39 @@
       ]
     },
     {
+      "name": "@cyclone-ui/run-log",
+      "type": "registry:component",
+      "title": "@cyclone-ui/run-log",
+      "description": "RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's title, status (running, done, failed or stopped), elapsed time and a Stop button, and Steps and Log tabs. Steps lists each step with a status icon (done, running, failed or pending) and its duration. Log is a terminal-style stream in the code font, with each line's time, level, source and message, that follows new lines while scrolled to the end; All, Error, Warn, Info and Debug filters narrow it by level, and error lines are highlighted.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/tabs",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/run-log/src/RunLog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/run-log/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/run-log/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/sankey-chart",
       "type": "registry:component",
       "title": "@cyclone-ui/sankey-chart",
@@ -5129,6 +7949,60 @@
         {
           "path": "components/sankey-chart/src/SankeyChart.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/schedule",
+      "type": "registry:component",
+      "title": "@cyclone-ui/schedule",
+      "description": "A large week calendar with an hour rail. Events are blocks sized to their times, side by side where they overlap, colored by an optional theme, and a line marks the current time. The header pages between weeks (or days), jumps to today, switches between Day and Week views, and a New button opens the New appointment form in a modal (name, attendees, date, start and end times with duration presets, attachments, meeting link and notes), which adds the event. Pressing an event opens its details in a drawer, where Edit opens the same form to change it and Remove takes it off after a confirmation. Events, date and view are each controlled or uncontrolled.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/date-picker",
+        "@cyclone-ui/drawer",
+        "@cyclone-ui/field",
+        "@cyclone-ui/file-picker",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/tag-picker",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/time-picker",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/schedule/src/Schedule.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/ScheduleEventDrawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/ScheduleEventModal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/schedule/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/schedule/src/utils.ts"
         }
       ]
     },
@@ -5366,6 +8240,26 @@
       ]
     },
     {
+      "name": "@cyclone-ui/sources",
+      "type": "registry:component",
+      "title": "@cyclone-ui/sources",
+      "description": "Sources, the links an AI agent used for a reply, built on Trace: a collapsible line that reads \"Used N sources\" (SourcesTrigger with count) and opens into a list of links. Source renders one link that opens in a new tab, titled by title or the URL's hostname, with an external-link icon and screen reader text. Sources takes open, defaultOpen and onOpenChange.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/icons", "@cyclone-ui/trace"],
+      "files": [
+        {
+          "path": "components/sources/src/Sources.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/spinner",
       "type": "registry:component",
       "title": "@cyclone-ui/spinner",
@@ -5380,6 +8274,36 @@
       "files": [
         {
           "path": "components/spinner/src/Spinner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/stack-trace",
+      "type": "registry:component",
+      "title": "@cyclone-ui/stack-trace",
+      "description": "StackTrace, a failed tool call and its stack frames, built on Trace. It parses a JavaScript stack string (trace prop) into the error type, message and frames (function, file, line, column), and renders a danger line that reads \"Failed: TypeError: ...\" and opens (open, defaultOpen, onOpenChange) into the full error, your own frames as lines that call onFilePathClick, and the node_modules and Node internal frames folded into a dimmed monospace block. StackTraceActions and StackTraceCopyButton sit beside the line. parseStackTrace is exported.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/stack-trace/src/parse-stack-trace.ts",
+          "type": "registry:file",
+          "target": "components/stack-trace/src/parse-stack-trace.ts"
+        },
+        {
+          "path": "components/stack-trace/src/StackTrace.tsx",
           "type": "registry:component"
         }
       ]
@@ -5452,6 +8376,31 @@
       ]
     },
     {
+      "name": "@cyclone-ui/subagent",
+      "type": "registry:component",
+      "title": "@cyclone-ui/subagent",
+      "description": "Subagent, the Cyclone UI AI component for work the agent hands to a subagent: a Trace line (\"Running the research agent\", then \"Ran the research agent\") with the model in a tag, that opens to the task it was given, a nested list of its tool calls and what it found. Subagent.Header takes `name`, `model` and the tool part's `state`; Subagent.Tool renders one tool call with Tool. Also exported under the AI SDK Elements names (Agent, AgentHeader, …).",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/tag",
+        "@cyclone-ui/tool",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/subagent/src/Subagent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/submit-button",
       "type": "registry:component",
       "title": "@cyclone-ui/submit-button",
@@ -5471,6 +8420,26 @@
       "files": [
         {
           "path": "components/submit-button/src/SubmitButton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/suggestion",
+      "type": "registry:component",
+      "title": "@cyclone-ui/suggestion",
+      "description": "Suggestions, a row of prompts the person can send to an AI agent without typing. Suggestions lays the pills out on one line that scrolls sideways when they don't fit, fading the edge that has more to show; each Suggestion is a rounded Button labeled with its suggestion (or children) that calls onClick with the suggestion text when pressed. Put the row above the prompt input.",
+      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/button", "@cyclone-ui/scroll-view"],
+      "files": [
+        {
+          "path": "components/suggestion/src/Suggestion.tsx",
           "type": "registry:component"
         }
       ]
@@ -5664,6 +8633,56 @@
       ]
     },
     {
+      "name": "@cyclone-ui/task",
+      "type": "registry:component",
+      "title": "@cyclone-ui/task",
+      "description": "Task, the Cyclone UI AI component for a piece of work an agent is doing: a Trace line with a title and a status icon that expands into the steps the agent took, each a Task.Item line with an optional icon and description. The task's status follows its items (running while one runs, error once one failed, done after), it opens while it runs and closes when done unless the reader chose, and isStreaming keeps it running between steps. Task.ItemFile shows a file name inline, and useTask reads the state. Use Plan instead when the steps are known up front.",
+      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/icons",
+        "@cyclone-ui/inline-code-text",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/task/src/Task.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/terminal",
+      "type": "registry:component",
+      "title": "@cyclone-ui/terminal",
+      "description": "Terminal, the Cyclone UI AI component for a shell command the agent runs: a Trace line (\"Running pnpm build\", \"Ran pnpm build\", or \"pnpm lint exited with code 1\" in the danger color) that opens once output streams in, with the output in a code-font block that scrolls to the end as it grows. It takes `output`, `isStreaming`, `command`, `exitCode`, `autoScroll` and `onClear`, with copy and clear buttons beside the line.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/button",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/terminal/src/Terminal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/terrain-footer",
       "type": "registry:component",
       "title": "@cyclone-ui/terrain-footer",
@@ -5683,6 +8702,33 @@
         },
         {
           "path": "components/terrain-footer/src/TerrainFooter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/test-results",
+      "type": "registry:component",
+      "title": "@cyclone-ui/test-results",
+      "description": "TestResults, a test run by an AI agent, built on Trace: a summary line that counts the tests (\"Ran 42 tests, 2 failed\", summary prop, with an optional duration and progress bar) and opens into its suites. TestSuite (name, status) is a collapsible line with TestSuiteStats that opens when it has a failure; Test (name, status, duration) is a line with a passed, failed, skipped or running status, and a failed test opens into TestError, the failure message and stack in the code font. Without a summary the run reads as running.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/trace",
+        "@cyclone-ui/visually-hidden"
+      ],
+      "files": [
+        {
+          "path": "components/test-results/src/TestResults.tsx",
           "type": "registry:component"
         }
       ]
@@ -5903,6 +8949,32 @@
       ]
     },
     {
+      "name": "@cyclone-ui/tool",
+      "type": "registry:component",
+      "title": "@cyclone-ui/tool",
+      "description": "Tool, the Cyclone UI AI component for a tool call the agent makes: a Trace line whose title, status and icon follow the tool part's `state` (\"Running …\", \"Ran …\", \"Failed to run …\", \"Denied …\"), and that opens to show the call's input and output as pretty-printed JSON code blocks. Tool.Header takes the part's `type`, `state`, `title` and `approval`; Tool.Input and Tool.Output take `input`, `output` and `errorText`. Pending approvals use Confirmation.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/confirmation",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/tool/src/Tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/tooltip",
       "type": "registry:component",
       "title": "@cyclone-ui/tooltip",
@@ -5956,6 +9028,34 @@
           "path": "components/topographic-background/src/topography.ts",
           "type": "registry:file",
           "target": "components/topographic-background/src/topography.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/trace",
+      "type": "registry:component",
+      "title": "@cyclone-ui/trace",
+      "description": "Trace, the building block of the Cyclone UI AI components: a list of lines that report what an agent did, each an icon, a one-line title that truncates and an optional description such as a duration or count. A line's status shows running work with a shimmering title, failed work in the danger color and pending work dimmed. Trace.Collapsible expands a line into its detail (text, code or nested lines) and can be controlled; Trace.Link opens a page and Trace.Button opens a dialog, sheet or popover. Use it for reasoning, tool calls, sources, plans and tasks.",
+      "dependencies": [
+        "@tamagui/constants@3.3.2",
+        "@tamagui/core@3.3.2",
+        "@tamagui/helpers-tamagui@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/collapsible",
+        "@cyclone-ui/visually-hidden"
+      ],
+      "files": [
+        {
+          "path": "components/trace/src/Trace.tsx",
+          "type": "registry:component"
         }
       ]
     },

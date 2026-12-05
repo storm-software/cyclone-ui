@@ -1,0 +1,87 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/out-tsc/components/chat-client/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "lib": ["ESNext", "DOM"],
+    "ignoreDeprecations": "6.0",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "@nx/react/typings/cssmodule.d.ts",
+      "@nx/react/typings/image.d.ts"
+    ],
+    "outDir": "../../dist/out-tsc/components/chat-client"
+  },
+  "references": [
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../avatar"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../chat"
+    },
+    {
+      "path": "../field"
+    },
+    {
+      "path": "../form"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../input"
+    },
+    {
+      "path": "../modal"
+    },
+    {
+      "path": "../navigation-sidebar"
+    },
+    {
+      "path": "../popover"
+    },
+    {
+      "path": "../prompt-input"
+    },
+    {
+      "path": "../prompt-message"
+    },
+    {
+      "path": "../../packages/state"
+    },
+    {
+      "path": "../attachment"
+    },
+    {
+      "path": "../alert-dialog"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../switch"
+    },
+    {
+      "path": "../topographic-background"
+    }
+  ],
+  "files": [],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": [
+    "vitest.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.spec.tsx",
+    "src/**/*.test.tsx"
+  ]
+}

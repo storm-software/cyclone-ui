@@ -288,10 +288,7 @@ export const PrivacyChoices = createStyledHOC(
                 panels scroll, so the dialog fits on small screens. Sized to
                 its content; `flex={1}` would collapse it to zero because the
                 dialog only has a `maxHeight`. */}
-            <ScrollView
-              flexShrink={1}
-              size="lg"
-              style={{ scrollbarGutter: "auto" }}>
+            <ScrollView flexShrink={1} size="lg">
               <View ref={followContentHeight} overflow="hidden">
                 <View ref={contentRef}>
                   <Tabs
@@ -376,15 +373,10 @@ export const PrivacyChoices = createStyledHOC(
             </ScrollView>
 
             <PrivacyChoicesActions>
-              <Dialog.Action
-                // Tamagui's close button otherwise names itself "Dialog Close".
-                aria-label={confirmLabel}
-                flexGrow={1}
-                onPress={() => setChoices(draft)}>
+              <Dialog.Action flexGrow={1} onPress={() => setChoices(draft)}>
                 <Dialog.Action.Text>{confirmLabel}</Dialog.Action.Text>
               </Dialog.Action>
               <Dialog.Close
-                aria-label={rejectLabel}
                 flexGrow={1}
                 onPress={() =>
                   setChoices(resolveChoices(categories, choices, () => false))

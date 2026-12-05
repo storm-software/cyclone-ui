@@ -23,7 +23,11 @@ import { isWeb, styled, useThemeName, View } from "@tamagui/core";
 import { useEffect, useRef } from "react";
 import {
   topographyColorSrc,
+  topographyDarkHighContrastSrc,
+  topographyDarkLowContrastSrc,
   topographyDarkSrc,
+  topographyLightHighContrastSrc,
+  topographyLightLowContrastSrc,
   topographyLightSrc
 } from "./images";
 import type { Topography } from "./topography";
@@ -37,8 +41,8 @@ const TopographicBackgroundFrame = styled(View, {
   pointerEvents: "none"
 });
 
-// Painting under the cursor needs a hovering, precise pointer; touch-first
-// devices keep the static image.
+// Painting under the cursor needs a hovering, precise pointer. Touch-first
+// devices keep the static image, unless a `paintShader` animates it.
 const HOVER_POINTER = "(hover: hover) and (pointer: fine)";
 
 const fill = {
@@ -51,14 +55,29 @@ const fill = {
 /**
  * - `interactive`: the grey map for the current theme, gently warping, with
  *   colour painted in under the cursor. Touch-first devices get the static
- *   image for the current theme instead.
+ *   image for the current theme instead, or, with a `paintShader`, the
+ *   warping map and that paint without the cursor brush.
  * - `dark`, `light`, `color`: the static image only, with no motion or hover.
+ * - `dark-high-contrast`, `dark-low-contrast`, `light-high-contrast`,
+ *   `light-low-contrast`: the static dark or light image with the same
+ *   greys spread further apart or drawn closer together in lightness.
  */
 export type TopographicBackgroundVariant =
   | "interactive"
   | "dark"
+  | "dark-high-contrast"
+  | "dark-low-contrast"
   | "light"
+  | "light-high-contrast"
+  | "light-low-contrast"
   | "color";
+
+const CONTRAST_SRC = {
+  "dark-high-contrast": topographyDarkHighContrastSrc,
+  "dark-low-contrast": topographyDarkLowContrastSrc,
+  "light-high-contrast": topographyLightHighContrastSrc,
+  "light-low-contrast": topographyLightLowContrastSrc
+};
 
 export type TopographicBackgroundProps = GetProps<
   typeof TopographicBackgroundFrame
@@ -93,10 +112,10 @@ export type TopographicBackgroundProps = GetProps<
    * seconds, modulo 3600, and `light` is true in a light theme. Frames are
    * drawn when `floor(timestamp / (1000 / 30))` changes, so a renderer
    * elsewhere on the page that follows the same rules can draw the same
-   * effect in step. Name any helpers so that they don't clash with the
-   * renderer's own (`hash`, `noise`, `toLinear`). Only the `interactive`
-   * renderer draws it, so touch-first devices don't, and reduced motion
-   * turns it off.
+   * effect in step. It eases in with the warp over the first 4 seconds. Name
+   * any helpers so that they don't clash with the renderer's own (`hash`,
+   * `noise`, `toLinear`). Only the `interactive` renderer draws it, also
+   * on touch-first devices, and reduced motion turns it off.
    */
   paintShader?: string;
 };
@@ -123,11 +142,8 @@ export const TopographicBackground = ({
   useEffect(() => {
     // Checked after hydration so the server-rendered (static shell) markup is
     // the same for every device: the static image, under an empty canvas.
-    if (
-      !interactive ||
-      !canvasRef.current ||
-      !matchMedia(HOVER_POINTER).matches
-    ) {
+    const brush = matchMedia(HOVER_POINTER).matches;
+    if (!interactive || !canvasRef.current || (!brush && !paintShader)) {
       return;
     }
     const instance = startTopography(
@@ -135,7 +151,8 @@ export const TopographicBackground = ({
       darkSrc,
       colorSrc,
       () => lightRef.current,
-      paintShader
+      paintShader,
+      brush
     );
     topographyRef.current = instance;
 
@@ -166,11 +183,16 @@ export const TopographicBackground = ({
             alt=""
             draggable={false}
             src={
-              variant === "color"
-                ? colorSrc
-                : variant === "light" || (interactive && light)
+              variant === "interactive"
+                ? light
                   ? lightSrc
                   : darkSrc
+                : {
+                    dark: darkSrc,
+                    light: lightSrc,
+                    color: colorSrc,
+                    ...CONTRAST_SRC
+                  }[variant]
             }
             style={{ ...fill, objectFit: "cover" }}
           />

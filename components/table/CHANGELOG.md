@@ -2,6 +2,216 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.116](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.116) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+- Updated **heading-text** to **v0.5.113**
+- Updated **icons** to **v0.0.115**
+- Updated **progress** to **v0.5.112**
+
+## [0.4.115](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.115) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+- Updated **heading-text** to **v0.5.112**
+- Updated **icons** to **v0.0.114**
+- Updated **progress** to **v0.5.111**
+
+## [0.4.114](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.114) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **heading-text** to **v0.5.111**
+- Updated **icons** to **v0.0.113**
+- Updated **progress** to **v0.5.110**
+
+## [0.4.113](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.113) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **heading-text** to **v0.5.110**
+- Updated **icons** to **v0.0.112**
+- Updated **progress** to **v0.5.109**
+
+## [0.4.112](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.112) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **heading-text** to **v0.5.109**
+- Updated **icons** to **v0.0.111**
+- Updated **progress** to **v0.5.108**
+
+## [0.4.111](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.111) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **heading-text** to **v0.5.108**
+- Updated **icons** to **v0.0.110**
+- Updated **progress** to **v0.5.107**
+
+## [0.4.110](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.110) (11/30/2026)
+
+### Features
+
+- **ai-usage-list:** Added AI usage limit component packages ([c09d7704a](https://github.com/storm-software/cyclone-ui/commit/c09d7704a))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **heading-text** to **v0.5.107**
+- Updated **icons** to **v0.0.109**
+- Updated **progress** to **v0.5.106**
+
+## [0.4.109](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.109) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **heading-text** to **v0.5.106**
+- Updated **icons** to **v0.0.108**
+- Updated **progress** to **v0.5.105**
+
+## [0.4.108](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.108) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+- Updated **heading-text** to **v0.5.105**
+- Updated **icons** to **v0.0.107**
+- Updated **progress** to **v0.5.104**
+
+## [0.4.107](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.107) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **heading-text** to **v0.5.104**
+- Updated **icons** to **v0.0.106**
+- Updated **progress** to **v0.5.103**
+
+## [0.4.106](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.106) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **heading-text** to **v0.5.103**
+- Updated **icons** to **v0.0.105**
+- Updated **progress** to **v0.5.102**
+
+## [0.4.105](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.105) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.101**
+- Updated **heading-text** to **v0.5.102**
+- Updated **icons** to **v0.0.104**
+- Updated **progress** to **v0.5.101**
+
+## [0.4.104](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.104) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.100**
+- Updated **heading-text** to **v0.5.101**
+- Updated **icons** to **v0.0.103**
+- Updated **progress** to **v0.5.100**
+
+## [0.4.103](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.103) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.99**
+- Updated **heading-text** to **v0.5.100**
+- Updated **icons** to **v0.0.102**
+- Updated **progress** to **v0.5.99**
+
+## [0.4.102](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.102) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.98**
+- Updated **heading-text** to **v0.5.99**
+- Updated **icons** to **v0.0.101**
+- Updated **progress** to **v0.5.98**
+
+## [0.4.101](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.101) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.97**
+- Updated **heading-text** to **v0.5.98**
+- Updated **icons** to **v0.0.100**
+- Updated **progress** to **v0.5.97**
+
+## [0.4.100](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.100) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.96**
+- Updated **heading-text** to **v0.5.97**
+- Updated **icons** to **v0.0.99**
+- Updated **progress** to **v0.5.96**
+
+## [0.4.99](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.99) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.95**
+- Updated **heading-text** to **v0.5.96**
+- Updated **icons** to **v0.0.98**
+- Updated **progress** to **v0.5.95**
+
+## [0.4.98](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.98) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.94**
+- Updated **heading-text** to **v0.5.95**
+- Updated **icons** to **v0.0.97**
+- Updated **progress** to **v0.5.94**
+
+## [0.4.97](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.97) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.93**
+- Updated **heading-text** to **v0.5.94**
+- Updated **icons** to **v0.0.96**
+- Updated **progress** to **v0.5.93**
+
+## [0.4.96](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.96) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.92**
+- Updated **heading-text** to **v0.5.93**
+- Updated **icons** to **v0.0.95**
+- Updated **progress** to **v0.5.92**
+
+## [0.4.95](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.95) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.91**
+- Updated **heading-text** to **v0.5.92**
+- Updated **icons** to **v0.0.94**
+- Updated **progress** to **v0.5.91**
+
 ## [0.4.94](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.94) (11/18/2026)
 
 ### Updated Dependencies

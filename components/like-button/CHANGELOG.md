@@ -2,6 +2,208 @@
 
 # Changelog for Cyclone UI - Like Button
 
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.109) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.114**
+- Updated **icons** to **v0.0.115**
+- Updated **toggle** to **v0.0.109**
+- Updated **tokens** to **v0.3.101**
+
+## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.108) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.113**
+- Updated **icons** to **v0.0.114**
+- Updated **toggle** to **v0.0.108**
+- Updated **tokens** to **v0.3.100**
+
+## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.107) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.112**
+- Updated **icons** to **v0.0.113**
+- Updated **toggle** to **v0.0.107**
+- Updated **tokens** to **v0.3.99**
+
+## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.106) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.111**
+- Updated **icons** to **v0.0.112**
+- Updated **toggle** to **v0.0.106**
+- Updated **tokens** to **v0.3.98**
+
+## [0.0.105](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.105) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.110**
+- Updated **icons** to **v0.0.111**
+- Updated **toggle** to **v0.0.105**
+- Updated **tokens** to **v0.3.97**
+
+## [0.0.104](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.104) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.109**
+- Updated **icons** to **v0.0.110**
+- Updated **toggle** to **v0.0.104**
+- Updated **tokens** to **v0.3.96**
+
+## [0.0.103](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.103) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.108**
+- Updated **icons** to **v0.0.109**
+- Updated **toggle** to **v0.0.103**
+- Updated **tokens** to **v0.3.95**
+
+## [0.0.102](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.102) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.107**
+- Updated **icons** to **v0.0.108**
+- Updated **toggle** to **v0.0.102**
+- Updated **tokens** to **v0.3.94**
+
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.101) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.106**
+- Updated **icons** to **v0.0.107**
+- Updated **toggle** to **v0.0.101**
+- Updated **tokens** to **v0.3.93**
+
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.100) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.105**
+- Updated **icons** to **v0.0.106**
+- Updated **toggle** to **v0.0.100**
+- Updated **tokens** to **v0.3.92**
+
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.99) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.104**
+- Updated **icons** to **v0.0.105**
+- Updated **toggle** to **v0.0.99**
+- Updated **tokens** to **v0.3.91**
+
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.98) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.103**
+- Updated **icons** to **v0.0.104**
+- Updated **toggle** to **v0.0.98**
+- Updated **tokens** to **v0.3.90**
+
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.97) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.102**
+- Updated **icons** to **v0.0.103**
+- Updated **toggle** to **v0.0.97**
+- Updated **tokens** to **v0.3.89**
+
+## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.96) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.101**
+- Updated **icons** to **v0.0.102**
+- Updated **toggle** to **v0.0.96**
+- Updated **tokens** to **v0.3.88**
+
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.95) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.100**
+- Updated **icons** to **v0.0.101**
+- Updated **toggle** to **v0.0.95**
+- Updated **tokens** to **v0.3.87**
+
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.94) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.99**
+- Updated **icons** to **v0.0.100**
+- Updated **toggle** to **v0.0.94**
+- Updated **tokens** to **v0.3.86**
+
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.93) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.98**
+- Updated **icons** to **v0.0.99**
+- Updated **toggle** to **v0.0.93**
+- Updated **tokens** to **v0.3.85**
+
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.92) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.97**
+- Updated **icons** to **v0.0.98**
+- Updated **toggle** to **v0.0.92**
+- Updated **tokens** to **v0.3.84**
+
+## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.91) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.96**
+- Updated **icons** to **v0.0.97**
+- Updated **toggle** to **v0.0.91**
+- Updated **tokens** to **v0.3.83**
+
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.90) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.95**
+- Updated **icons** to **v0.0.96**
+- Updated **toggle** to **v0.0.90**
+- Updated **tokens** to **v0.3.82**
+
+## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.89) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.94**
+- Updated **icons** to **v0.0.95**
+- Updated **toggle** to **v0.0.89**
+- Updated **tokens** to **v0.3.81**
+
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.88) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.93**
+- Updated **icons** to **v0.0.94**
+- Updated **toggle** to **v0.0.88**
+- Updated **tokens** to **v0.3.80**
+
 ## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.87) (11/18/2026)
 
 ### Updated Dependencies

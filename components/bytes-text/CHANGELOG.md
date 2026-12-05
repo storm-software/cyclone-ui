@@ -2,6 +2,142 @@
 
 # Changelog for Cyclone UI - Bytes Text
 
+## [0.5.112](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.112) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+
+## [0.5.111](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.111) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+
+## [0.5.110](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.110) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+
+## [0.5.109](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.109) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+
+## [0.5.108](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.108) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+
+## [0.5.107](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.107) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+
+## [0.5.106](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.106) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+
+## [0.5.105](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.105) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+
+## [0.5.104](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.104) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+
+## [0.5.103](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.103) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+
+## [0.5.102](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.102) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+
+## [0.5.101](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.101) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.101**
+
+## [0.5.100](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.100) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.100**
+
+## [0.5.99](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.99) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.99**
+
+## [0.5.98](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.98) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.98**
+
+## [0.5.97](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.97) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.97**
+
+## [0.5.96](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.96) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.96**
+
+## [0.5.95](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.95) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.95**
+
+## [0.5.94](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.94) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.94**
+
+## [0.5.93](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.93) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.93**
+
+## [0.5.92](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.92) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.92**
+
+## [0.5.91](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.91) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.91**
+
 ## [0.5.90](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.90) (11/18/2026)
 
 ### Updated Dependencies

@@ -302,7 +302,7 @@ const StoryMain = () => (
 );
 
 const meta = {
-  title: "Layouts/DocsPage",
+  title: "Blocks/DocsPage",
   component: DocsPage,
   tags: ["autodocs"],
   parameters: {

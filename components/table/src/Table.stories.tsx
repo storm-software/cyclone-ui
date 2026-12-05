@@ -28,6 +28,7 @@ import {
 } from "@tanstack/react-table";
 import { useState } from "react";
 import { Table } from "./Table";
+import { TableCellText } from "./TableCells";
 
 const meta: Meta<typeof Table> = {
   title: "Tables/Table",
@@ -102,12 +103,12 @@ const meta: Meta<typeof Table> = {
                           cell.getContext()
                         )
                       ) : (
-                        <Text>
+                        <TableCellText>
                           {flexRender(
                             cell.column.columnDef.cell,
                             cell.getContext()
                           )}
-                        </Text>
+                        </TableCellText>
                       )}
                     </Table.Cell>
                   ))}
@@ -300,14 +301,10 @@ const columns = [
               <Avatar.Fallback backgroundColor="gray6" />
             </Avatar>
             <View flexDirection="column">
-              <Text>{fullName}</Text>
-              <Text
-                fontSize="xs"
-                lineHeight="sm"
-                fontWeight="extralight"
-                theme="alt2">
+              <TableCellText>{fullName}</TableCellText>
+              <TableCellText size="xxs" color="subtle">
                 {userName}
-              </Text>
+              </TableCellText>
             </View>
           </View>
         );
@@ -343,9 +340,9 @@ export const Base: Story = {
   }
 };
 
-export const Uppercase: Story = {
+export const TitleCaseHeaders: Story = {
   args: {
-    uppercase: true
+    uppercase: false
   }
 };
 

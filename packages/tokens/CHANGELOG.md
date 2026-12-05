@@ -2,6 +2,42 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.99](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.99) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+## [0.3.95](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.95) (11/30/2026)
+
+### Features
+
+- **ai-usage-list:** Added AI usage limit component packages ([c09d7704a](https://github.com/storm-software/cyclone-ui/commit/c09d7704a))
+
+## [0.3.92](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.92) (11/30/2026)
+
+### Features
+
+- **admin-page:** Added separate `AdminPage` component with `Page` layout component ([919883b47](https://github.com/storm-software/cyclone-ui/commit/919883b47))
+
+## [0.3.85](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.85) (11/24/2026)
+
+### Features
+
+- **button:** Added the ActionButtons export ([74fe2d204](https://github.com/storm-software/cyclone-ui/commit/74fe2d204))
+
+## [0.3.82](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.82) (11/19/2026)
+
+### Features
+
+- **address-map:** Initial check-in of the `AddressMap` component package ([2f4a24e3e](https://github.com/storm-software/cyclone-ui/commit/2f4a24e3e))
+
+## [0.3.81](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.81) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
 ## [0.3.78](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.78) (11/18/2026)
 
 ### Features

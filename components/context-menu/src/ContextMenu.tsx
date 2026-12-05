@@ -44,7 +44,15 @@ import {
   withStaticProperties
 } from "@tamagui/core";
 import type { JSX, ReactNode } from "react";
-import { createContext, use, useLayoutEffect, useMemo, useState } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  use,
+  useLayoutEffect,
+  useMemo,
+  useState
+} from "react";
 import { getContextMenuSize } from "./utilities";
 
 // Menus narrower than this center their item text, unless an item shows an
@@ -262,19 +270,18 @@ const ContextMenuContent = ({
           }
         }}>
         {isWeb && <style>{CONTEXT_MENU_STYLES}</style>}
-        {children}
+        {wrapItems(children)}
       </View>
     </Popover.Content>
   );
 };
 
-// `paddingRight` keeps the items clear of the scrollbar, so it (and the
-// scrollbar gutter) only applies once the content actually overflows.
+// `paddingRight` keeps the items clear of the scrollbar, so it only applies
+// once the content actually overflows.
 const ContextMenuScrollView = ({
   children,
   onLayout,
   onContentSizeChange,
-  style,
   ...props
 }: GetProps<typeof Popover.Content.ScrollView>): JSX.Element => {
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -289,7 +296,6 @@ const ContextMenuScrollView = ({
       minHeight={0}
       paddingRight={isOverflowing ? "3xl" : 0}
       {...props}
-      style={[style, { scrollbarGutter: "auto" }]}
       onLayout={(event: any) => {
         setViewportHeight(event.nativeEvent.layout.height);
         onLayout?.(event);
@@ -301,6 +307,37 @@ const ContextMenuScrollView = ({
       <View width="100%">{children}</View>
     </Popover.Content.ScrollView>
   );
+};
+
+// Items placed straight in the content get the scroll view that
+// `ContextMenu.Content.ScrollView` would give them: the content's `gap`, which
+// spaces a header from the list, would otherwise space every item apart.
+// ponytail: matches only `ContextMenu.Item` elements; a component that renders
+// one still needs an explicit `ContextMenu.Content.ScrollView`.
+const wrapItems = (children: ReactNode): ReactNode[] => {
+  const result: ReactNode[] = [];
+  let items: ReactNode[] = [];
+  const flush = () => {
+    if (items.length > 0) {
+      result.push(
+        <ContextMenuScrollView key={result.length}>{items}</ContextMenuScrollView>
+      );
+      items = [];
+    }
+  };
+
+  // eslint-disable-next-line react/no-children-to-array
+  Children.toArray(children).forEach(child => {
+    if (isValidElement(child) && child.type === ContextMenuItem) {
+      items.push(child);
+    } else {
+      flush();
+      result.push(child);
+    }
+  });
+  flush();
+
+  return result;
 };
 
 const ContextMenuItemFrame = styled(View, {

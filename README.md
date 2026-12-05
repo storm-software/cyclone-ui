@@ -71,7 +71,7 @@
 
 # Quick Features
 
-- **124 component packages** for [Tamagui](https://tamagui.dev), for web and React Native: forms, overlays, layout, navigation, data display, charts, text, and motion. Each has a [catalog page](./docs/design-system/components/index.md) with installation, usage, anatomy, examples, and props.
+- **161 component packages** for [Tamagui](https://tamagui.dev), for web and React Native: forms, overlays, layout, navigation, data display, charts, AI chat and agent output, text, and motion. Each has a [catalog page](./docs/design-system/components/index.md) with installation, usage, anatomy, examples, and props.
 - **Copy-and-own installs.** Like shadcn/ui, the [`cyclone-ui` CLI](./docs/packages/cli.md) copies component source into your project and adds the packages it needs.
 - **Design tokens and themes.** The token JSON in `packages/tokens/src/tokens` generates the Tamagui config, CSS variables, and six themes (light, dark, and their dimmed and high-contrast forms) with [Razorwind](https://github.com/storm-software/razorwind). See [Tokens](./docs/design-system/tokens/index.md).
 - **Fonts, icons, and illustrations.** The [Storm Sans and Storm Serif](./docs/design-system/fonts/index.md) font families, 585 animated [icons](./docs/design-system/icons/index.md), and 34 themed [illustrations](./docs/design-system/illustrations/index.md).
@@ -331,9 +331,10 @@ Thanks goes to these wonderful people
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="20%"><a href="http://www.sullypat.com/"><img src="https://avatars.githubusercontent.com/u/99053093?v=4&size=100" width="100px" height="100px" alt="Patrick Sullivan"/><br /><sub><b>Patrick Sullivan</b></sub></a><br /><a href="#design-sullivanpj" title="Design">🎨</a> <a href="https://github.com/storm-software/cyclone-ui/commits?author=sullivanpj" title="Code">💻</a> <a href="#tool-sullivanpj" title="Tools">🔧</a> <a href="https://github.com/storm-software/cyclone-ui/commits?author=sullivanpj" title="Documentation">📖</a> <a href="https://github.com/storm-software/cyclone-ui/commits?author=sullivanpj" title="Tests">⚠️</a> <a href="#maintenance-sullivanpj" title="Maintenance">🚧</a></td>
+      <td align="center" valign="top" width="20%"><a href="http://www.sullypat.com/"><img src="https://avatars.githubusercontent.com/u/99053093?v=4&size=100" width="100px" height="100px" alt="Patrick Sullivan"/><br /><sub><b>Patrick Sullivan</b></sub></a><br /><a href="#design-sullivanpj" title="Design">🎨</a> <a href="https://github.com/storm-software/cyclone-ui/commits?author=sullivanpj" title="Code">💻</a> <a href="#tool-sullivanpj" title="Tools">🔧</a> <a href="https://github.com/storm-software/cyclone-ui/commits?author=sullivanpj" title="Documentation">📖</a> <a href="https://github.com/storm-software/cyclone-ui/commits?author=sullivanpj" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="20%"><a href="https://tylerbenning.com/"><img src="https://avatars.githubusercontent.com/u/7265547?v=4&size=100" width="100px" height="100px" alt="Tyler Benning"/><br /><sub><b>Tyler Benning</b></sub></a><br /><a href="#design-tbenning" title="Design">🎨</a></td>
       <td align="center" valign="top" width="20%"><a href="http://stormsoftware.com"><img src="https://avatars.githubusercontent.com/u/149802440?v=4&size=100" width="100px" height="100px" alt="Stormie"/><br /><sub><b>Stormie</b></sub></a><br /><a href="#maintenance-stormie-bot" title="Maintenance">🚧</a></td>
+      <td align="center" valign="top" width="20%"><a href="https://www.zackkoppert.com"><img src="https://avatars.githubusercontent.com/u/6935431?v=4&size=100" width="100px" height="100px" alt="Zack Koppert"/><br /><sub><b>Zack Koppert</b></sub></a><br /><a href="https://github.com/storm-software/cyclone-ui/commits?author=zkoppert" title="Code">💻</a></td>
     </tr>
   </tbody>
   <tfoot>
@@ -365,9 +366,9 @@ specification. Contributions of any kind welcome!
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://public.storm-cdn.com/storm-software/banner-1280x320-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="https://public.storm-cdn.com/storm-software/banner-1280x320-light.webp">
-<img src="https://public.storm-cdn.com/storm-software/banner-1280x320-dark.webp" width="100%" alt="Storm Software" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://public.storm-cdn.com/storm-software/media/banner-1280x320-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="https://public.storm-cdn.com/storm-software/media/banner-1280x320-light.webp">
+<img src="https://public.storm-cdn.com/storm-software/media/banner-1280x320-dark.webp" width="100%" alt="Storm Software" />
 </picture>
 </div>
 <br />

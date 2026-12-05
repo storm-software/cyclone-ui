@@ -1,0 +1,631 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
+import { Field } from "@cyclone-ui/field";
+import { Form } from "@cyclone-ui/form";
+import {
+  Archive,
+  ChevronLeft,
+  Cog,
+  File,
+  Folder,
+  Inbox2,
+  Menu,
+  Pencil,
+  Plus,
+  Search,
+  Send,
+  Stormie,
+  Trash
+} from "@cyclone-ui/icons";
+import { Input } from "@cyclone-ui/input";
+import { Modal } from "@cyclone-ui/modal";
+import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
+import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
+import type { ViewProps } from "@tamagui/core";
+import { useMedia, View, withStaticProperties } from "@tamagui/core";
+import type { ReactNode } from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useId,
+  useMemo,
+  useRef,
+  useState
+} from "react";
+import { Agent } from "./Agent";
+import { Compose } from "./Compose";
+import { EmailBody } from "./EmailBody";
+import { List, SearchResults } from "./List";
+import { Mailboxes } from "./Mailboxes";
+import type { EmailClientPanel } from "./panels";
+import {
+  EMAIL_CLIENT_MAIN_MIN_WIDTH,
+  EMAIL_CLIENT_PANEL_WIDTHS,
+  EMAIL_CLIENT_THREAD_MIN_WIDTH,
+  EmailClientWidthsContext,
+  useEmailClientPanelWidth
+} from "./panels";
+import type { EmailClientChromeProps } from "./parts";
+import {
+  EmailClientChromeBackground,
+  EmailClientFocusFirstField,
+  EmailClientIconButton,
+  EmailClientIconToggle,
+  EmailClientOverline,
+  EmailClientSplitter
+} from "./parts";
+import { RichTextEditor } from "./RichTextEditor";
+import { Settings } from "./Settings";
+import { Thread } from "./Thread";
+import type { EmailClientFolder } from "./types";
+import { EMAIL_CLIENT_SYSTEM_FOLDERS } from "./utils";
+
+interface EmailClientContextValue {
+  sidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
+  chromeColor: string;
+}
+
+const EmailClientContext = createContext<EmailClientContextValue>({
+  sidebarOpen: false,
+  setSidebarOpen: () => {},
+  chromeColor: "elevated"
+});
+
+export interface EmailClientProps extends ViewProps, EmailClientChromeProps {}
+
+/**
+ * The email client's frame: a row of the `Sidebar`, the `Main` column (the
+ * `Header` over the open view) and the `Agent` panel. It fills its container.
+ * The chrome (`chromeColor`, `chromeBackground`) shows around the `canvas`
+ * panes. On small screens the sidebar opens over the page from the header's
+ * menu button, and the agent panel is hidden. Drag the edge of the sidebar,
+ * the list (beside an open email) or the agent panel to resize it; each keeps
+ * a minimum width, and so do the main column and the open email.
+ */
+const EmailClientRoot = ({
+  chromeColor = "elevated",
+  chromeBackground,
+  children,
+  ...props
+}: EmailClientProps) => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const value = useMemo(
+    () => ({ sidebarOpen, setSidebarOpen, chromeColor }),
+    [sidebarOpen, chromeColor]
+  );
+  const [widths, setWidths] = useState<
+    Partial<Record<EmailClientPanel, number>>
+  >({});
+  const setWidth = useCallback(
+    (panel: EmailClientPanel, width: number) =>
+      setWidths(current => ({ ...current, [panel]: width })),
+    []
+  );
+  const widthsValue = useMemo(() => ({ widths, setWidth }), [widths, setWidth]);
+
+  return (
+    <EmailClientContext value={value}>
+      <EmailClientWidthsContext value={widthsValue}>
+        <View
+          position="relative"
+          // A stacking context, so the background paints under the panes.
+          zIndex={0}
+          flexDirection="row"
+          flex={1}
+          minHeight={0}
+          overflow="hidden"
+          backgroundColor={chromeColor as never}
+          {...props}>
+          <EmailClientChromeBackground>
+            {chromeBackground}
+          </EmailClientChromeBackground>
+          {children}
+        </View>
+      </EmailClientWidthsContext>
+    </EmailClientContext>
+  );
+};
+
+/** The column beside the sidebar: the `Header` over the open view. */
+const EmailClientMain = (props: ViewProps) => {
+  // Beside the sidebar, it keeps room for the list and an open email; on
+  // small screens the sidebar opens over it instead.
+  const narrow = useMedia()["max-md"] ?? false;
+
+  return (
+    <View
+      flex={1}
+      minWidth={narrow ? 0 : EMAIL_CLIENT_MAIN_MIN_WIDTH}
+      overflow="hidden"
+      flexDirection="column"
+      {...props}
+    />
+  );
+};
+
+const NO_FOLDERS: EmailClientFolder[] = [];
+
+const FOLDER_ICONS: Record<string, typeof Inbox2> = {
+  inbox: Inbox2,
+  sent: Send,
+  draft: File,
+  archive: Archive,
+  trash: Trash
+};
+
+export interface EmailClientSidebarProps extends ViewProps {
+  /** The mailbox's display name and address, shown at the top. */
+  mailbox: { name: string; email: string };
+  /**
+   * The folders' unread counts and the custom folders. The system folders
+   * (inbox, sent, draft, archive and trash) are always listed; any other id
+   * is a custom folder.
+   */
+  folders?: EmailClientFolder[];
+  /** The open folder's id. */
+  folder?: string;
+  onFolderChange?: (folder: string) => void;
+  onCompose?: () => void;
+  /** Shows a "Mailboxes" back button, to the list of mailboxes. */
+  onBack?: () => void;
+  /** Shows a button that opens a dialog to create a folder. */
+  onCreateFolder?: (name: string) => void | Promise<void>;
+}
+
+/**
+ * The mailbox's name and address, a Compose button, the system folders with
+ * their unread counts and the custom folders, with a button to create one.
+ */
+const EmailClientSidebar = ({
+  mailbox,
+  folders = NO_FOLDERS,
+  folder,
+  onFolderChange,
+  onCompose,
+  onBack,
+  onCreateFolder,
+  ...props
+}: EmailClientSidebarProps) => {
+  const { sidebarOpen, setSidebarOpen, chromeColor } = use(EmailClientContext);
+  // Transparent over the client's chrome, but solid where it opens over the
+  // page on small screens.
+  const overlay = useMedia()["max-md"] ?? false;
+  const [width, setWidth] = useEmailClientPanelWidth("sidebar");
+  const [creating, setCreating] = useState(false);
+  const formName = `email-client-folder-${useId()}`;
+  // No count for 0.
+  const unread = (id: string) => {
+    const count = folders.find(item => item.id === id)?.unreadCount;
+
+    return count === 0 ? undefined : count;
+  };
+  const custom = folders.filter(
+    item => !EMAIL_CLIENT_SYSTEM_FOLDERS.some(system => system.id === item.id)
+  );
+  const select = (id: string) => {
+    onFolderChange?.(id);
+    setSidebarOpen(false);
+  };
+  const item = (id: string, name: string, Icon: typeof Inbox2) => (
+    <NavigationSidebar.Item
+      key={id}
+      icon={<Icon aria-hidden={true} size={16} color="currentColor" />}
+      active={folder === id}
+      end={unread(id)}
+      onPress={() => select(id)}>
+      {name}
+    </NavigationSidebar.Item>
+  );
+
+  return (
+    <>
+      {sidebarOpen ? (
+        <View
+          aria-hidden={true}
+          display="none max-md:flex"
+          position="absolute"
+          inset={0}
+          zIndex={20}
+          backgroundColor="black/30"
+          onPress={() => setSidebarOpen(false)}
+        />
+      ) : null}
+      <View
+        display={sidebarOpen ? "flex" : "flex max-md:none"}
+        position="relative max-md:absolute"
+        top={0}
+        bottom={0}
+        left={0}
+        zIndex={30}
+        width={width}
+        minWidth={EMAIL_CLIENT_PANEL_WIDTHS.sidebar.min}
+        // Gives way to the main column, down to its minimum width.
+        flexShrink={1}
+        backgroundColor={(overlay ? chromeColor : "transparent") as never}
+        borderRightWidth={1}
+        borderRightColor="hairline"
+        {...props}>
+        <NavigationSidebar aria-label="Folders">
+          <NavigationSidebar.Header gap="4xl">
+            <View gap="2xl">
+              {onBack ? (
+                // A sidebar item, so it spans the sidebar like the folders.
+                <NavigationSidebar.Item
+                  icon={
+                    <ChevronLeft
+                      aria-hidden={true}
+                      size={16}
+                      color="currentColor"
+                    />
+                  }
+                  onPress={onBack}>
+                  Mailboxes
+                </NavigationSidebar.Item>
+              ) : null}
+              <View gap="xs" paddingHorizontal="2xl">
+                <BodyText
+                  size="md"
+                  color="emphasis"
+                  fontWeight="600"
+                  numberOfLines={1}>
+                  {mailbox.name}
+                </BodyText>
+                <BodyText size="sm" color="subtle" numberOfLines={1}>
+                  {mailbox.email}
+                </BodyText>
+              </View>
+            </View>
+            {onCompose ? (
+              <Button
+                variant="primary"
+                onPress={() => {
+                  onCompose();
+                  setSidebarOpen(false);
+                }}>
+                <Button.Icon>
+                  <Pencil />
+                </Button.Icon>
+                <Button.Text>Compose</Button.Text>
+              </Button>
+            ) : null}
+          </NavigationSidebar.Header>
+          <NavigationSidebar.Body>
+            <NavigationSidebar.Group>
+              {EMAIL_CLIENT_SYSTEM_FOLDERS.map(system =>
+                item(system.id, system.name, FOLDER_ICONS[system.id]!)
+              )}
+            </NavigationSidebar.Group>
+            {custom.length > 0 || onCreateFolder ? (
+              <View role="group" aria-label="Folders" gap="md">
+                <View
+                  flexDirection="row"
+                  alignItems="center"
+                  justifyContent="space-between"
+                  minHeight={32}
+                  paddingLeft="2xl"
+                  paddingTop="4xl"
+                  paddingBottom="md">
+                  <EmailClientOverline>Folders</EmailClientOverline>
+                  {onCreateFolder ? (
+                    <EmailClientIconButton
+                      label="New folder"
+                      // Muted at rest; full color on hover and press.
+                      color="ink-inactive"
+                      onPress={() => setCreating(true)}>
+                      <Plus />
+                    </EmailClientIconButton>
+                  ) : null}
+                </View>
+                {custom.map(entry => item(entry.id, entry.name, Folder))}
+              </View>
+            ) : null}
+          </NavigationSidebar.Body>
+        </NavigationSidebar>
+        {overlay ? null : (
+          <EmailClientSplitter
+            panel="sidebar"
+            edge="end"
+            label="Resize sidebar"
+            width={width}
+            onWidthChange={setWidth}
+          />
+        )}
+      </View>
+      {onCreateFolder ? (
+        <Modal open={creating} onOpenChange={setCreating}>
+          <Modal.Frame>
+            <Modal.Content>
+              <Modal.Header closable={true}>
+                <Modal.Title>Create folder</Modal.Title>
+              </Modal.Header>
+              <EmailClientFocusFirstField />
+              <Form
+                name={formName}
+                initialValues={{ folderName: "" }}
+                onSubmit={async ({ get, atoms }) => {
+                  await onCreateFolder(
+                    String(get(atoms.values).folderName).trim()
+                  );
+                  setCreating(false);
+                }}>
+                <Field name="folderName" required={true}>
+                  <Field.Label>Folder name</Field.Label>
+                  <Input>
+                    <Input.TextBox>
+                      <Input.TextBox.Value placeholder="e.g. Projects" />
+                    </Input.TextBox>
+                  </Input>
+                </Field>
+              </Form>
+            </Modal.Content>
+            <Modal.Footer>
+              <Modal.Footer.Actions.Secondary>
+                <Button variant="secondary" onPress={() => setCreating(false)}>
+                  <Button.Text>Cancel</Button.Text>
+                </Button>
+              </Modal.Footer.Actions.Secondary>
+              <Modal.Footer.Actions.Primary>
+                <Button
+                  variant="primary"
+                  type="submit"
+                  {...({ form: formName } as object)}>
+                  <Button.Text>Create</Button.Text>
+                </Button>
+              </Modal.Footer.Actions.Primary>
+            </Modal.Footer>
+          </Modal.Frame>
+        </Modal>
+      ) : null}
+    </>
+  );
+};
+
+export interface EmailClientHeaderProps extends ViewProps {
+  /** The search box's starting text, such as the current search. */
+  defaultQuery?: string;
+  /**
+   * Called with the query when a search is submitted, and with `""` when
+   * the search box is cleared.
+   */
+  onSearch?: (query: string) => void;
+  /** Whether the agent panel is open. */
+  agentOpen?: boolean;
+  /** Shows a button that toggles the agent panel (on large screens). */
+  onAgentOpenChange?: (open: boolean) => void;
+  /** Whether the settings view is open. */
+  settingsActive?: boolean;
+  /** Shows a settings button. */
+  onSettings?: () => void;
+}
+
+/**
+ * The bar over the open view: a menu button for the sidebar on small screens,
+ * the search box (it understands `from:`, `is:unread` and `has:attachment`
+ * operators, if the consumer does), and the agent and settings buttons.
+ */
+const EmailClientHeader = ({
+  defaultQuery = "",
+  onSearch,
+  agentOpen = false,
+  onAgentOpenChange,
+  settingsActive = false,
+  onSettings,
+  children,
+  ...props
+}: EmailClientHeaderProps) => {
+  const { setSidebarOpen } = use(EmailClientContext);
+  const formName = `email-client-search-${useId()}`;
+  // Fields report their value on mount too, so only a change to empty clears.
+  const lastQueryRef = useRef(defaultQuery);
+
+  return (
+    <View
+      render="header"
+      flexDirection="row"
+      alignItems="center"
+      gap="2xl"
+      flexShrink={0}
+      minHeight={64}
+      paddingHorizontal="4xl max-md:2xl"
+      borderBottomWidth={1}
+      borderBottomColor="hairline"
+      {...props}>
+      <View display="none max-md:flex">
+        <EmailClientIconButton
+          label="Open folders"
+          onPress={() => setSidebarOpen(true)}>
+          <Menu />
+        </EmailClientIconButton>
+      </View>
+      {onSearch ? (
+        <View flex={1} minWidth={0} maxWidth={560}>
+          <Form
+            name={formName}
+            {...({ role: "search" } as object)}
+            initialValues={{ query: defaultQuery }}
+            onSubmit={({ get, atoms }) =>
+              onSearch(String(get(atoms.values).query ?? "").trim())
+            }>
+            <Field
+              name="query"
+              size="sm"
+              clearable={true}
+              onChange={({
+                get,
+                atoms
+              }: CallbackContext<FieldAtoms<string>>) => {
+                const query = get(atoms.value) ?? "";
+                if (!query && lastQueryRef.current) {
+                  onSearch("");
+                }
+                lastQueryRef.current = query;
+              }}>
+              <Input>
+                <Input.TextBox>
+                  {/* The magnifier submits the search, as Enter does. */}
+                  <Field.Icon
+                    position="start"
+                    type="submit"
+                    aria-label="Search"
+                    tooltip="Search">
+                    <Search />
+                  </Field.Icon>
+                  <Input.TextBox.Value
+                    aria-label="Search emails"
+                    enterKeyHint="search"
+                    placeholder="Search emails... (try from:name, is:unread, has:attachment)"
+                  />
+                </Input.TextBox>
+              </Input>
+            </Field>
+          </Form>
+        </View>
+      ) : null}
+      <View
+        flexDirection="row"
+        alignItems="center"
+        gap="lg"
+        marginLeft="auto"
+        flexShrink={0}>
+        {children}
+        {onAgentOpenChange ? (
+          <View display="flex max-lg:none">
+            <EmailClientIconToggle
+              label={agentOpen ? "Hide agent panel" : "Show agent panel"}
+              pressed={agentOpen}
+              icon={Stormie}
+              onPressedChange={onAgentOpenChange}
+            />
+          </View>
+        ) : null}
+        {onSettings ? (
+          <EmailClientIconToggle
+            label="Settings"
+            pressed={settingsActive}
+            icon={Cog}
+            onPressedChange={() => onSettings()}
+          />
+        ) : null}
+      </View>
+    </View>
+  );
+};
+
+export interface EmailClientSplitViewProps extends ViewProps {
+  /** The open email or compose form, beside the list. */
+  panel?: ReactNode;
+}
+
+/**
+ * The list (its children) beside the open email (`panel`). With a panel, the
+ * list narrows to a column you can resize by dragging its edge, and on small
+ * screens only the panel shows.
+ */
+const EmailClientSplitView = ({
+  panel,
+  children,
+  ...props
+}: EmailClientSplitViewProps) => {
+  const [width, setWidth] = useEmailClientPanelWidth("list");
+
+  return (
+    <View flex={1} minHeight={0} flexDirection="row" {...props}>
+      <View
+        display={panel ? "flex max-md:none" : "flex"}
+        flexDirection="column"
+        minWidth={0}
+        {...(panel
+          ? {
+              // Positions its splitter.
+              position: "relative",
+              width,
+              minWidth: EMAIL_CLIENT_PANEL_WIDTHS.list.min,
+              // Gives way to the open email, down to its minimum width.
+              flexShrink: 1,
+              borderRightWidth: 1,
+              borderRightColor: "hairline"
+            }
+          : { flex: 1 })}>
+        {children}
+        {panel ? (
+          <EmailClientSplitter
+            panel="list"
+            edge="end"
+            label="Resize list"
+            width={width}
+            onWidthChange={setWidth}
+          />
+        ) : null}
+      </View>
+      {panel ? (
+        <View
+          flex={1}
+          minWidth={EMAIL_CLIENT_THREAD_MIN_WIDTH}
+          flexDirection="column">
+          {panel}
+        </View>
+      ) : null}
+    </View>
+  );
+};
+
+/**
+ * An email client block, ported from Cloudflare's Agentic Inbox: compose the
+ * parts below and wire them to your mail API.
+ *
+ * - `Sidebar`: the mailbox, Compose and the folders.
+ * - `Main`: the `Header` (search, agent and settings buttons) over the open
+ *   view, such as a `SplitView` of a `List` (or `SearchResults`) beside a
+ *   `Thread` or `Compose` panel, or `Settings`.
+ * - `Agent`: the AI agent's chat and its MCP server details.
+ *
+ * `Mailboxes` is the page that lists the mailboxes, before one is opened.
+ */
+export const EmailClient = withStaticProperties(EmailClientRoot, {
+  Sidebar: EmailClientSidebar,
+  Main: EmailClientMain,
+  Header: EmailClientHeader,
+  SplitView: EmailClientSplitView,
+  List,
+  SearchResults,
+  Thread,
+  Compose,
+  Body: EmailBody,
+  Editor: RichTextEditor,
+  Agent,
+  Settings,
+  Mailboxes
+});
+
+/**
+ * Flat named exports for React Server Components, which cannot dot into a
+ * client module (`EmailClient.Sidebar` is undefined on the server).
+ */
+export {
+  EmailClientHeader,
+  EmailClientMain,
+  EmailClientSidebar,
+  EmailClientSplitView
+};

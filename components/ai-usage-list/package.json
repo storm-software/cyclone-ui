@@ -1,0 +1,60 @@
+{
+  "name": "@cyclone-ui/ai-usage-list",
+  "version": "0.0.8",
+  "type": "module",
+  "description": "A log of AI API requests built on the Cyclone UI DataTable. Each row shows the request's time, a status icon (completed, truncated at max tokens, or failed), the endpoint, model (with an optional logo), total tokens, latency and cost, and expands (one at a time) to show the request ID, model, status, input and output tokens and exact latency. The header counts the shown requests and totals their cost, and All, Capped and Errors filters narrow the list. On small screens the time and model move under the endpoint, and the model, tokens and latency columns hide. AIUsageLimits is a compact plan usage card for one or more AI providers, with optional provider and model logos: tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows with meters that turn amber from 90% and red past the limit.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/ai-usage-list"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/data-table": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/progress": "workspace:*",
+    "@cyclone-ui/table": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tanstack/react-table": "^8.21.3"
+  },
+  "devDependencies": {
+    "@cyclone-ui/button": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./AIUsageLimits": {
+      "import": "./dist/AIUsageLimits.mjs",
+      "require": "./dist/AIUsageLimits.cjs"
+    },
+    "./AIUsageList": {
+      "import": "./dist/AIUsageList.mjs",
+      "require": "./dist/AIUsageList.cjs"
+    },
+    "./*": "./*"
+  }
+}

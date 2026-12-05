@@ -26,6 +26,8 @@ import {
   CodeBlockTabsTrigger,
   Pre
 } from "@cyclone-ui/code-block";
+import type { IconComponent } from "@cyclone-ui/icons";
+import { Bun, Npmjs, Pnpm, Yarn } from "@cyclone-ui/icons";
 import { useCallback, useEffect, useState } from "react";
 
 const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
@@ -33,9 +35,24 @@ const DEFAULT_PACKAGE_MANAGER: PackageManager = "pnpm";
 const PACKAGE_MANAGER_STORAGE_KEY = "cyclone-ui.package-manager";
 const PACKAGE_MANAGER_CHANGE_EVENT = "cyclone-ui:package-manager-change";
 
+// Tighter than CodeBlock's tab padding (`!important`, so three classes beat it),
+// with the copy button centered on the one-line command (its `top` is a Tamagui
+// atomic class repeated for specificity, hence `!important`).
+const PACKAGE_COMMAND_STYLES = `
+.cyclone-package-command-code-block .cyclone-code-block-tabs-content .cyclone-code-block-viewport { padding-block: .5rem !important; }
+.cyclone-package-command-code-block .cyclone-code-block-tabs-content .cyclone-code-block-floating-actions { top: 50% !important; margin-top: 0; transform: translateY(-50%); }
+`;
+
 export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 export type NiCommand =
   "ni" | "nr" | "nlx" | "nup" | "nun" | "nci" | "nd" | "na";
+
+const PACKAGE_MANAGER_ICONS: Record<PackageManager, IconComponent> = {
+  npm: Npmjs,
+  pnpm: Pnpm,
+  yarn: Yarn,
+  bun: Bun
+};
 
 export interface PackageCommandCodeBlockProps {
   /** The ni command to express. @defaultValue "ni" */
@@ -49,6 +66,9 @@ export interface PackageCommandCodeBlockProps {
 
   /** Install `packageName` as a development dependency. */
   dev?: boolean;
+
+  /** Hide the package manager icons in the tab headers. @defaultValue false */
+  noIcons?: boolean;
 }
 
 function isPackageManager(value: string | null): value is PackageManager {
@@ -285,7 +305,8 @@ export function PackageCommandCodeBlock({
   command = "ni",
   args,
   packageName,
-  dev = false
+  dev = false,
+  noIcons = false
 }: PackageCommandCodeBlockProps) {
   const [packageManager, setPackageManager] = useState(DEFAULT_PACKAGE_MANAGER);
 
@@ -349,15 +370,29 @@ export function PackageCommandCodeBlock({
   return (
     <CodeBlockTabs
       value={selectedPackageManager}
-      onValueChange={handlePackageManagerChange}>
+      onValueChange={handlePackageManagerChange}
+      className="cyclone-package-command-code-block">
+      <style>{PACKAGE_COMMAND_STYLES}</style>
       <CodeBlockTabsList aria-label="Package manager">
-        {packageCommands.map(({ packageManager: availablePackageManager }) => (
-          <CodeBlockTabsTrigger
-            key={availablePackageManager}
-            value={availablePackageManager}>
-            {availablePackageManager}
-          </CodeBlockTabsTrigger>
-        ))}
+        {packageCommands.map(({ packageManager: availablePackageManager }) => {
+          const Icon = PACKAGE_MANAGER_ICONS[availablePackageManager];
+
+          return (
+            <CodeBlockTabsTrigger
+              key={availablePackageManager}
+              value={availablePackageManager}
+              // The `Tabs` tab radius.
+              borderTopLeftRadius="tab"
+              borderTopRightRadius="tab"
+              icon={
+                noIcons ? undefined : (
+                  <Icon aria-hidden={true} size={16} color="currentColor" />
+                )
+              }>
+              {availablePackageManager}
+            </CodeBlockTabsTrigger>
+          );
+        })}
       </CodeBlockTabsList>
       {packageCommands.map(({ packageManager, packageCommand }) => (
         <CodeBlockTab key={packageManager} value={packageManager}>

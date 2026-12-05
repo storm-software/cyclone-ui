@@ -1,0 +1,1217 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+import { BodyText } from "@cyclone-ui/body-text";
+import type { ChatStatus } from "@cyclone-ui/prompt-input";
+import { TopographicBackground } from "@cyclone-ui/topographic-background";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
+import { useState } from "react";
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
+import type { EmailClientAgentMessage } from "./Agent";
+import type { EmailClientProps } from "./EmailClient";
+import { EmailClient } from "./EmailClient";
+import type {
+  EmailClientComposeMode,
+  EmailClientComposeValues,
+  EmailClientEmail,
+  EmailClientFolder,
+  EmailClientMailbox
+} from "./types";
+import { getComposeValues, getFolderName, splitHighlights } from "./utils";
+
+// cspell:ignore Priya kwame amara
+
+const minutesAgo = (minutes: number) =>
+  new Date(Date.now() - minutes * 60_000).toISOString();
+
+const SELF = "dana@northwind.example";
+
+const MAILBOX: EmailClientMailbox = {
+  id: SELF,
+  email: SELF,
+  name: "Dana Mireles"
+};
+
+const MAILBOXES: EmailClientMailbox[] = [
+  MAILBOX,
+  {
+    id: "support@northwind.example",
+    email: "support@northwind.example",
+    name: "Support"
+  },
+  {
+    id: "billing@northwind.example",
+    email: "billing@northwind.example",
+    name: "Billing"
+  }
+];
+
+const CUSTOM_FOLDERS: EmailClientFolder[] = [
+  { id: "receipts", name: "Receipts", unreadCount: 1 }
+];
+
+// A 1×1 PNG, so the image attachment previews without the network.
+const PIXEL =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+const paragraphs = (...lines: string[]) =>
+  lines.map(line => `<p>${line}</p>`).join("");
+
+const request = (id: string, name: string, minutes: number, read: boolean) => ({
+  id,
+  threadId: id,
+  folder: "inbox",
+  subject: "Requesting access to the Email Service beta",
+  sender: `${name}@appsinprogress.example`,
+  recipient: SELF,
+  date: minutesAgo(minutes),
+  read,
+  starred: false,
+  body: paragraphs(
+    "Hi,",
+    `My name is ${name.charAt(0).toUpperCase()}${name.slice(1)} and I would like to request access to the Email Service private beta. I'm excited about the product and would love to try it out.`,
+    "Thanks!"
+  )
+});
+
+const EMAILS: EmailClientEmail[] = [
+  {
+    ...request("t1", "john", 4, false),
+    needsReply: true,
+    messageId: "<t1@appsinprogress.example>"
+  },
+  {
+    id: "t1-draft",
+    threadId: "t1",
+    folder: "draft",
+    inReplyTo: "t1",
+    subject: "Re: Requesting access to the Email Service beta",
+    sender: SELF,
+    recipient: "john@appsinprogress.example",
+    date: minutesAgo(2),
+    read: true,
+    starred: false,
+    body: paragraphs(
+      "Hey John,",
+      "Thanks for reaching out. What's your account ID? I'll get you enabled as soon as I have it.",
+      "Dana"
+    )
+  },
+  {
+    id: "t2-1",
+    threadId: "t2",
+    folder: "inbox",
+    subject: "Q3 vendor renewal",
+    sender: "priya@vendorco.example",
+    recipient: SELF,
+    cc: "finance@northwind.example",
+    date: minutesAgo(300),
+    read: true,
+    starred: true,
+    body: paragraphs(
+      "Hi Dana,",
+      "Our contract renews on the 1st. I've attached the updated order form and the <strong>new pricing</strong> for next year.",
+      "Best,<br>Priya"
+    ),
+    attachments: [
+      {
+        id: "a1",
+        filename: "order-form.pdf",
+        mimetype: "application/pdf",
+        size: 182_340
+      },
+      {
+        id: "a2",
+        filename: "pricing.png",
+        mimetype: "image/png",
+        size: 68,
+        url: PIXEL
+      }
+    ]
+  },
+  {
+    id: "t2-2",
+    threadId: "t2",
+    folder: "sent",
+    subject: "Re: Q3 vendor renewal",
+    sender: SELF,
+    recipient: "priya@vendorco.example",
+    date: minutesAgo(240),
+    read: true,
+    starred: false,
+    body: paragraphs("Thanks Priya, I'll review it with finance this week.")
+  },
+  {
+    id: "t2-3",
+    threadId: "t2",
+    folder: "inbox",
+    subject: "Re: Q3 vendor renewal",
+    sender: "priya@vendorco.example",
+    recipient: SELF,
+    date: minutesAgo(60),
+    read: false,
+    starred: false,
+    body: paragraphs(
+      "Sounds good! Let me know if finance has questions about the order form."
+    )
+  },
+  {
+    id: "t3",
+    threadId: "t3",
+    folder: "inbox",
+    subject: "Your weekly product digest",
+    sender: "news@productdigest.example",
+    recipient: SELF,
+    date: minutesAgo(60 * 26),
+    read: true,
+    starred: false,
+    snippet: "<style>p{}</style>This week: faster builds, a new CLI &amp; more",
+    body: `<h2>This week</h2><p>Faster builds, a new CLI &amp; more.</p><table border="1"><tr><th>Release</th><th>Notes</th></tr><tr><td>v2.4</td><td>Incremental builds</td></tr><tr><td>v2.5</td><td>New <code>init</code> command</td></tr></table><blockquote>“The fastest release yet.”</blockquote><p><a href="https://example.com/digest">Read the full digest</a></p><img src="x" onerror="alert('xss')"><script>alert('xss')</script>`
+  },
+  ...["nadia", "elena", "kwame", "amara", "wei", "sofia", "carlos"].map(
+    (name, index) =>
+      request(`r${index}`, name, 60 * 30 + index * 90, index % 2 === 1)
+  ),
+  {
+    id: "s1",
+    threadId: "s1",
+    folder: "sent",
+    subject: "Offsite agenda",
+    sender: SELF,
+    recipient: "team@northwind.example",
+    date: minutesAgo(60 * 50),
+    read: true,
+    starred: false,
+    body: paragraphs("Here's the agenda for next week's offsite.")
+  },
+  {
+    id: "ar1",
+    threadId: "ar1",
+    folder: "archive",
+    subject: "Welcome to Northwind",
+    sender: "hello@northwind.example",
+    recipient: SELF,
+    date: minutesAgo(60 * 24 * 400),
+    read: true,
+    starred: false,
+    body: paragraphs("Welcome aboard!")
+  },
+  {
+    id: "rc1",
+    threadId: "rc1",
+    folder: "receipts",
+    subject: "Your receipt #4821",
+    sender: "billing@cloudhost.example",
+    recipient: SELF,
+    date: minutesAgo(60 * 24 * 3),
+    read: false,
+    starred: false,
+    body: paragraphs("Thanks for your payment of $42.00.")
+  }
+];
+
+const AGENT_MESSAGES: EmailClientAgentMessage[] = [
+  {
+    id: "m1",
+    role: "user",
+    parts: [
+      {
+        type: "text",
+        text: '[Auto-triggered] New email from john@appsinprogress.example: "Requesting access to the Email Service beta"'
+      }
+    ]
+  },
+  {
+    id: "m2",
+    role: "assistant",
+    parts: [
+      { type: "tool-get_email", state: "output-available" },
+      { type: "tool-draft_reply", state: "output-available" },
+      {
+        type: "text",
+        text: "Created draft reply to john@appsinprogress.example."
+      }
+    ]
+  }
+];
+
+/** One row per conversation in `folder`: its newest email, with thread totals. */
+const toConversations = (emails: EmailClientEmail[], folder: string) => {
+  const threads = new Map<string, EmailClientEmail[]>();
+  for (const email of emails) {
+    const key = email.threadId ?? email.id;
+    threads.set(key, [...(threads.get(key) ?? []), email]);
+  }
+
+  return [...threads.values()]
+    .filter(thread => thread.some(email => email.folder === folder))
+    .map(thread => {
+      const sorted = thread.toSorted((a, b) => b.date.localeCompare(a.date));
+      const inFolder = sorted.find(email => email.folder === folder)!;
+      const visible = sorted.filter(email => email.folder !== "draft");
+
+      return {
+        ...inFolder,
+        date: (visible[0] ?? inFolder).date,
+        threadCount: visible.length,
+        threadUnreadCount: visible.filter(email => !email.read).length,
+        participants: [...new Set(visible.map(email => email.sender))].join(
+          ", "
+        ),
+        hasDraft:
+          folder !== "draft" && sorted.some(email => email.folder === "draft")
+      };
+    })
+    .toSorted((a, b) => b.date.localeCompare(a.date));
+};
+
+const delay = (ms: number) =>
+  new Promise<void>(resolve => {
+    setTimeout(resolve, ms);
+  });
+
+const OPERATOR = /\b(from|is|has):(\S+)/gi;
+
+// A small search: free text plus `from:`, `is:unread`, `is:starred` and
+// `has:attachment`.
+const matches = (email: EmailClientEmail, query: string) => {
+  for (const [, key, value] of query.matchAll(OPERATOR)) {
+    const operator = `${key!.toLowerCase()}:${value!.toLowerCase()}`;
+    if (
+      key!.toLowerCase() === "from" &&
+      !email.sender.includes(value!.toLowerCase())
+    )
+      return false;
+    if (operator === "is:unread" && email.read) return false;
+    if (operator === "is:starred" && !email.starred) return false;
+    if (operator === "has:attachment" && !email.attachments?.length)
+      return false;
+  }
+
+  return (
+    splitHighlights(
+      `${email.sender} ${email.subject} ${email.body ?? ""}`,
+      query
+    ).some(part => part.match) || !query.replace(OPERATOR, "").trim()
+  );
+};
+
+interface ComposeState {
+  key: number;
+  mode: EmailClientComposeMode;
+  title?: string;
+  values: Partial<EmailClientComposeValues>;
+  draftId?: string;
+  threadId?: string | null;
+}
+
+interface DemoProps extends Pick<
+  EmailClientProps,
+  "chromeColor" | "chromeBackground"
+> {
+  screen?: "mailboxes" | "mailbox";
+  folder?: string;
+  query?: string;
+  settings?: boolean;
+}
+
+const MCP_URL = "https://inbox.northwind.example/mcp";
+
+/** The whole client, wired to in-memory sample data. */
+const Demo = (props: DemoProps) => {
+  const [screen, setScreen] = useState(props.screen ?? "mailbox");
+  const [mailboxes, setMailboxes] = useState(MAILBOXES);
+  const [emails, setEmails] = useState(EMAILS);
+  const [folders, setFolders] = useState(CUSTOM_FOLDERS);
+  const [folder, setFolder] = useState(props.folder ?? "inbox");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [compose, setCompose] = useState<ComposeState | null>(null);
+  const [query, setQuery] = useState(props.query ?? "");
+  const [settings, setSettings] = useState(props.settings ?? false);
+  const [profile, setProfile] = useState({
+    displayName: MAILBOX.name,
+    agentPrompt: ""
+  });
+  const [agentOpen, setAgentOpen] = useState(true);
+  const [messages, setMessages] = useState(AGENT_MESSAGES);
+  const [status, setStatus] = useState<ChatStatus>("ready");
+  const [pageIndex, setPageIndex] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const update = (ids: string[], patch: Partial<EmailClientEmail>) =>
+    setEmails(list =>
+      list.map(email =>
+        ids.includes(email.id) ? { ...email, ...patch } : email
+      )
+    );
+  const remove = (id: string) =>
+    setEmails(list => list.filter(email => email.id !== id));
+  const threadOf = (email: EmailClientEmail) =>
+    emails.filter(
+      item =>
+        (item.threadId ?? item.id) === (email.threadId ?? email.id) &&
+        item.folder !== "trash"
+    );
+  const selected = emails.find(email => email.id === selectedId) ?? null;
+  const close = () => {
+    setSelectedId(null);
+    setCompose(null);
+  };
+  const startCompose = (
+    mode: EmailClientComposeMode,
+    original?: EmailClientEmail | null,
+    draft?: EmailClientEmail
+  ) => {
+    setSelectedId(null);
+    setSettings(false);
+    setCompose({
+      key: Date.now(),
+      mode,
+      title: draft ? "Edit Draft" : undefined,
+      draftId: draft?.id,
+      threadId: draft?.threadId ?? original?.threadId,
+      values: draft
+        ? {
+            to: draft.recipient,
+            cc: draft.cc,
+            bcc: draft.bcc,
+            subject: draft.subject,
+            body: draft.body ?? ""
+          }
+        : getComposeValues(mode, original, SELF)
+    });
+  };
+  const unreadIn = (id: string) =>
+    emails.filter(email => email.folder === id && !email.read).length;
+  const allFolders: EmailClientFolder[] = [
+    ...["inbox", "sent", "draft", "archive", "trash"].map(id => ({
+      id,
+      name: getFolderName(id),
+      unreadCount:
+        id === "draft"
+          ? emails.filter(email => email.folder === "draft").length
+          : unreadIn(id)
+    })),
+    ...folders.map(item => ({ ...item, unreadCount: unreadIn(item.id) }))
+  ];
+
+  if (screen === "mailboxes") {
+    return (
+      <EmailClient.Mailboxes
+        chromeColor={props.chromeColor}
+        chromeBackground={props.chromeBackground}
+        mailboxes={mailboxes}
+        domains={["northwind.example", "northwind.dev"]}
+        onOpen={() => setScreen("mailbox")}
+        onCreate={async mailbox => {
+          await delay(300);
+          if (mailboxes.some(item => item.email === mailbox.email)) {
+            throw new Error(`${mailbox.email} already exists`);
+          }
+          setMailboxes(list => [...list, { id: mailbox.email, ...mailbox }]);
+        }}
+        onDelete={mailbox =>
+          setMailboxes(list => list.filter(item => item.id !== mailbox.id))
+        }
+      />
+    );
+  }
+
+  const panel = compose ? (
+    <EmailClient.Compose
+      key={compose.key}
+      mode={compose.mode}
+      title={compose.title}
+      initialValues={compose.values}
+      onDiscard={() => setCompose(null)}
+      onSaveDraft={async values => {
+        await delay(400);
+        const id = compose.draftId ?? `draft-${Date.now()}`;
+        setEmails(list => [
+          ...list.filter(email => email.id !== id),
+          {
+            id,
+            threadId: compose.threadId ?? id,
+            folder: "draft",
+            sender: SELF,
+            recipient: values.to,
+            cc: values.cc,
+            bcc: values.bcc,
+            subject: values.subject,
+            body: values.body,
+            date: new Date().toISOString(),
+            read: true,
+            starred: false
+          }
+        ]);
+        setCompose(state => (state ? { ...state, draftId: id } : state));
+      }}
+      onSend={async values => {
+        await delay(600);
+        if (values.to.includes("fail")) {
+          throw new Error("Couldn't reach the mail server. Try again.");
+        }
+        setEmails(list => [
+          ...list.filter(email => email.id !== compose.draftId),
+          {
+            id: `sent-${Date.now()}`,
+            threadId: compose.threadId ?? `sent-${Date.now()}`,
+            folder: "sent",
+            sender: SELF,
+            recipient: values.to,
+            subject: values.subject,
+            body: values.body,
+            date: new Date().toISOString(),
+            read: true,
+            starred: false
+          }
+        ]);
+        setCompose(null);
+      }}
+    />
+  ) : selected ? (
+    <EmailClient.Thread
+      email={selected}
+      messages={threadOf(selected)}
+      self={SELF}
+      draftFolder={folder === "draft"}
+      folders={allFolders}
+      onClose={close}
+      onReply={email => startCompose("reply", email)}
+      onReplyAll={email => startCompose("reply-all", email)}
+      onForward={email => startCompose("forward", email)}
+      onToggleStar={email => update([email.id], { starred: !email.starred })}
+      onToggleRead={email => update([email.id], { read: !email.read })}
+      onMove={(email, target) => {
+        update([email.id], { folder: target });
+        close();
+      }}
+      onDelete={email => {
+        if (email.folder === "trash") remove(email.id);
+        else update([email.id], { folder: "trash" });
+        close();
+      }}
+      onSendDraft={async draft => {
+        // Long enough for the play to see "Sending..." on a busy machine.
+        await delay(1500);
+        update([draft.id], { folder: "sent", date: new Date().toISOString() });
+      }}
+      onEditDraft={draft =>
+        startCompose(
+          "reply",
+          emails.find(email => email.id === draft.inReplyTo),
+          draft
+        )
+      }
+      onDiscardDraft={draft => remove(draft.id)}
+    />
+  ) : null;
+
+  const content = settings ? (
+    <EmailClient.Settings
+      mailbox={MAILBOX}
+      displayName={profile.displayName}
+      agentPrompt={profile.agentPrompt}
+      onSave={async values => {
+        await delay(400);
+        setProfile(values);
+      }}
+    />
+  ) : (
+    <EmailClient.SplitView panel={panel}>
+      {query ? (
+        <EmailClient.SearchResults
+          query={query}
+          results={emails.filter(
+            email => email.folder !== "draft" && matches(email, query)
+          )}
+          selectedId={selectedId}
+          onSelect={email => setSelectedId(email.id)}
+          onBack={() => setQuery("")}
+        />
+      ) : (
+        <EmailClient.List
+          folder={folder}
+          title={allFolders.find(item => item.id === folder)?.name}
+          emails={toConversations(emails, folder).slice(
+            pageIndex * 8,
+            pageIndex * 8 + 8
+          )}
+          totalCount={toConversations(emails, folder).length}
+          pageIndex={pageIndex}
+          pageSize={8}
+          onPageChange={setPageIndex}
+          selectedId={selectedId}
+          refreshing={refreshing}
+          onRefresh={() => {
+            setRefreshing(true);
+            setTimeout(() => setRefreshing(false), 1200);
+          }}
+          onCompose={() => startCompose("new")}
+          onSelect={email => {
+            setCompose(null);
+            setSelectedId(email.id);
+            update(
+              threadOf(email).map(item => item.id),
+              { read: true }
+            );
+          }}
+          onToggleStar={email =>
+            update([email.id], { starred: !email.starred })
+          }
+          onToggleRead={email =>
+            update(
+              threadOf(email).map(item => item.id),
+              { read: !email.read }
+            )
+          }
+          onDelete={email => update([email.id], { folder: "trash" })}
+        />
+      )}
+    </EmailClient.SplitView>
+  );
+
+  return (
+    <EmailClient
+      chromeColor={props.chromeColor}
+      chromeBackground={props.chromeBackground}>
+      <EmailClient.Sidebar
+        mailbox={{ name: profile.displayName, email: MAILBOX.email }}
+        folders={allFolders}
+        folder={folder}
+        onBack={() => setScreen("mailboxes")}
+        onCompose={() => startCompose("new")}
+        onFolderChange={id => {
+          setFolder(id);
+          setPageIndex(0);
+          setQuery("");
+          setSettings(false);
+          close();
+        }}
+        onCreateFolder={name =>
+          setFolders(list => [
+            ...list,
+            { id: name.toLowerCase().replaceAll(/\W+/g, "-"), name }
+          ])
+        }
+      />
+      <EmailClient.Main>
+        <EmailClient.Header
+          defaultQuery={query}
+          onSearch={value => {
+            setQuery(value);
+            setSettings(false);
+            close();
+          }}
+          agentOpen={agentOpen}
+          onAgentOpenChange={setAgentOpen}
+          settingsActive={settings}
+          onSettings={() => {
+            setSettings(value => !value);
+            close();
+          }}
+        />
+        {content}
+      </EmailClient.Main>
+      {agentOpen ? (
+        <EmailClient.Agent
+          messages={messages}
+          status={status}
+          mcpUrl={MCP_URL}
+          onClear={() => setMessages([])}
+          onStop={() => setStatus("ready")}
+          onEditDraft={() => {
+            const draft = emails.find(email => email.folder === "draft");
+            if (draft) {
+              startCompose(
+                "reply",
+                emails.find(email => email.id === draft.inReplyTo),
+                draft
+              );
+            }
+          }}
+          onSend={async text => {
+            const id = Date.now();
+            setMessages(list => [
+              ...list,
+              { id: `u${id}`, role: "user", parts: [{ type: "text", text }] }
+            ]);
+            setStatus("submitted");
+            await delay(900);
+            const unread = emails.filter(
+              email => email.folder === "inbox" && !email.read
+            );
+            setMessages(list => [
+              ...list,
+              {
+                id: `a${id}`,
+                role: "assistant",
+                parts: [
+                  { type: "tool-list_emails", state: "output-available" },
+                  {
+                    type: "text",
+                    text: `You have ${unread.length} unread emails. The latest is "${unread[0]?.subject ?? "none"}" from ${unread[0]?.sender ?? "nobody"}.`
+                  }
+                ]
+              }
+            ]);
+            setStatus("ready");
+          }}
+        />
+      ) : null}
+    </EmailClient>
+  );
+};
+
+const meta: Meta<typeof EmailClient> = {
+  title: "Blocks/EmailClient",
+  component: EmailClient,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "fullscreen"
+  },
+  decorators: [
+    Story => (
+      <View height="100vh" minHeight={640} flexDirection="column">
+        <Story />
+      </View>
+    )
+  ],
+  render: () => <Demo />
+} satisfies Meta<typeof EmailClient>;
+
+export default meta;
+
+type Story = StoryObj<typeof EmailClient>;
+
+/**
+ * The inbox beside the agent panel. Open a conversation to read it, reply,
+ * star it or move it, and try the search operators and the agent.
+ */
+export const Base: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // Opening a conversation shows its messages, newest (the draft) first.
+    await userEvent.click(canvas.getByRole("button", { name: /^priya, dana/ }));
+    await expect(
+      await canvas.findByRole("heading", { name: "Re: Q3 vendor renewal" })
+    ).toBeVisible();
+    await expect(canvas.getByText("3 messages in this thread")).toBeVisible();
+
+    // Star from the toolbar.
+    const toolbarStar = canvas
+      .getAllByRole("button", { name: "Star" })
+      .find(button => !button.closest('[role="listitem"]'))!;
+    await userEvent.click(toolbarStar);
+    await waitFor(async () =>
+      expect(
+        canvas
+          .getAllByRole("button", { name: "Remove star" })
+          .some(button => !button.closest('[role="listitem"]'))
+      ).toBe(true)
+    );
+
+    // Reply opens the compose panel addressed to the last sender.
+    await userEvent.click(canvas.getByRole("button", { name: "Reply" }));
+    await expect(
+      await canvas.findByRole("heading", { name: "Reply" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByDisplayValue("priya@vendorco.example")
+    ).toBeVisible();
+    await expect(
+      canvas.getByDisplayValue("Re: Q3 vendor renewal")
+    ).toBeVisible();
+  }
+};
+
+/**
+ * The chrome (sidebar, header, footers and agent tabs) over a topographic
+ * map: one `chromeBackground` runs through all of it, around the panes.
+ */
+export const TopographicChrome: Story = {
+  render: () => (
+    <Demo chromeBackground={<TopographicBackground variant="dark" />} />
+  ),
+  play: async ({ canvasElement }) => {
+    // The chrome is transparent over the client's background.
+    await expect(
+      getComputedStyle(canvasElement.querySelector("header")!).backgroundColor
+    ).toBe("rgba(0, 0, 0, 0)");
+  }
+};
+
+/**
+ * Deleting, discarding and clearing ask first, in a `danger` dialog about 30%
+ * of the screen wide. Cancel keeps the email; Delete moves it to the trash.
+ */
+export const DeleteConfirmation: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const row = () =>
+      canvas.queryByText("news")?.closest('[role="listitem"]') ?? null;
+    const deleteFromRow = async () =>
+      userEvent.click(
+        within(row() as HTMLElement).getByRole("button", { name: "Delete" })
+      );
+
+    await deleteFromRow();
+    let dialog = await body.findByRole("dialog", { name: "Delete Email" });
+    // Once it has faded in.
+    await waitFor(
+      async () =>
+        expect(
+          within(dialog).getByText(
+            /Are you sure you want to delete "Your weekly product digest/
+          )
+        ).toBeVisible(),
+      { timeout: 5000 }
+    );
+    // About 30% of the window wide on a large screen.
+    await expect(dialog.getBoundingClientRect().width).toBeLessThanOrEqual(
+      window.innerWidth * 0.3 + 1
+    );
+
+    // Cancel keeps it.
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Cancel" })
+    );
+    await waitFor(
+      async () =>
+        expect(body.queryByRole("dialog", { name: "Delete Email" })).toBeNull(),
+      { timeout: 5000 }
+    );
+    await expect(row()).not.toBeNull();
+
+    // Delete moves it to the trash.
+    await deleteFromRow();
+    dialog = await body.findByRole("dialog", { name: "Delete Email" });
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Delete" })
+    );
+    await waitFor(async () => expect(row()).toBeNull(), { timeout: 5000 });
+  }
+};
+
+/** A custom chrome color. */
+export const CustomChromeColor: Story = {
+  render: () => <Demo chromeColor="elevated" />
+};
+
+/** The mailboxes page on the same topographic chrome as the client. */
+export const MailboxesTopographicChrome: Story = {
+  render: () => (
+    <Demo screen="mailboxes" chromeBackground={<TopographicBackground />} />
+  )
+};
+
+/**
+ * Drag the edge of the sidebar, the list (beside an open email) or the agent
+ * panel to resize it, or focus the edge and use the arrow keys, Home and End.
+ * Each panel keeps a minimum width, and so do the main column and the email.
+ */
+export const ResizePanels: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const widthOf = (element: Element) => element.getBoundingClientRect().width;
+    const panelOf = (separator: HTMLElement) => separator.parentElement!;
+
+    // The sidebar: 16px a key press, from 200px (Home) to 400px (End).
+    const sidebar = canvas.getByRole("separator", { name: "Resize sidebar" });
+    sidebar.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(async () => expect(widthOf(panelOf(sidebar))).toBe(272));
+    await userEvent.keyboard("{Home}");
+    await waitFor(async () => expect(widthOf(panelOf(sidebar))).toBe(200));
+    await userEvent.keyboard("{End}");
+    await waitFor(async () => expect(widthOf(panelOf(sidebar))).toBe(400));
+    await expect(sidebar).toHaveAttribute("aria-valuenow", "400");
+
+    // The agent panel, dragged 100px wider from its edge.
+    const agent = canvas.getByRole("separator", { name: "Resize agent panel" });
+    const { left, top } = agent.getBoundingClientRect();
+    await fireEvent.pointerDown(agent, {
+      button: 0,
+      pointerId: 1,
+      clientX: left,
+      clientY: top + 200
+    });
+    await fireEvent.pointerMove(agent, {
+      pointerId: 1,
+      clientX: left - 100,
+      clientY: top + 200
+    });
+    await fireEvent.pointerUp(agent, {
+      pointerId: 1,
+      clientX: left - 100,
+      clientY: top + 200
+    });
+    // As far as the main column's 540px minimum allows (1440 - 400 - 540).
+    await waitFor(async () =>
+      expect(widthOf(panelOf(agent))).toBe(
+        Math.min(480, widthOf(canvasElement.firstElementChild!) - 400 - 540)
+      )
+    );
+
+    // The list widens only as far as the open email's 300px minimum allows.
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(canvas.getByRole("button", { name: /^priya, dana/ }));
+    const list = await canvas.findByRole("separator", { name: "Resize list" });
+    list.focus();
+    await userEvent.keyboard("{End}");
+    await waitFor(async () =>
+      expect(widthOf(panelOf(list).nextElementSibling!)).toBe(300)
+    );
+
+    // Home takes every panel back to its minimum.
+    await userEvent.keyboard("{Home}");
+    await waitFor(async () => expect(widthOf(panelOf(list))).toBe(240));
+    agent.focus();
+    await userEvent.keyboard("{Home}");
+    await waitFor(async () => expect(widthOf(panelOf(agent))).toBe(280));
+  }
+};
+
+/** A thread with an unsent draft reply, which can be sent, edited or discarded. */
+export const DraftReply: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^john/ }));
+    const draft = within(
+      await canvas.findByRole("group", { name: "Draft reply" })
+    );
+    await userEvent.click(draft.getByRole("button", { name: "Send" }));
+    await expect(
+      draft.getByRole("button", { name: "Sending..." })
+    ).toBeDisabled();
+    // Once sent, it is no longer a draft.
+    await waitFor(
+      async () =>
+        expect(canvas.queryByRole("group", { name: "Draft reply" })).toBeNull(),
+      { timeout: 10_000 }
+    );
+  }
+};
+
+/** Search results, with the matched words highlighted and each email's folder. */
+export const Search: Story = {
+  render: () => <Demo query="renewal" />
+};
+
+/** The Trash folder, with its empty state. Refresh spins its icon. */
+export const EmptyFolder: Story = {
+  render: () => <Demo folder="trash" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Refresh" }));
+    const refreshing = await canvas.findByRole("button", {
+      name: "Refreshing..."
+    });
+    await expect(
+      getComputedStyle(refreshing.querySelector("svg")!).animationName
+    ).toBe("cyclone-email-refresh");
+    await expect(
+      await canvas.findByRole(
+        "button",
+        { name: "Refresh" },
+        { timeout: 10_000 }
+      )
+    ).toBeEnabled();
+  }
+};
+
+/** The mailbox's settings: display name and the agent's prompt. */
+export const Settings: Story = {
+  render: () => <Demo settings={true} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const defaultPrompt = canvas.getByRole("button", { name: "Default" });
+    const customPrompt = canvas.getByRole("button", { name: "Custom" });
+    // A floating label hides the placeholder until the box has focus.
+    const prompt = canvas.getByRole("textbox", { name: /System prompt/ });
+
+    await expect(defaultPrompt).toHaveAttribute("aria-pressed", "true");
+    // Custom moves to the prompt box; writing in it keeps Custom.
+    await userEvent.click(customPrompt);
+    await expect(customPrompt).toHaveAttribute("aria-pressed", "true");
+    await waitFor(async () => expect(prompt).toHaveFocus());
+    await userEvent.keyboard("Be brief.");
+    await expect(prompt).toHaveValue("Be brief.");
+    // Default clears it.
+    await userEvent.click(defaultPrompt);
+    await expect(defaultPrompt).toHaveAttribute("aria-pressed", "true");
+    await waitFor(async () => expect(prompt).toHaveValue(""));
+  }
+};
+
+/** The page that lists the mailboxes, with New Mailbox and delete dialogs. */
+export const Mailboxes: Story = {
+  render: () => <Demo screen="mailboxes" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "New Mailbox" }));
+    const prefix = await body.findByRole("textbox", { name: "Address prefix" });
+    await waitFor(async () => expect(prefix).toHaveFocus());
+    await userEvent.keyboard("sales");
+    await userEvent.click(body.getByRole("button", { name: "Create" }));
+    await expect(
+      await canvas.findByText("sales@northwind.example")
+    ).toBeVisible();
+
+    await userEvent.click(
+      canvas.getByRole("button", {
+        name: "Delete mailbox billing@northwind.example"
+      })
+    );
+    await userEvent.click(
+      await body.findByRole("button", { name: "Delete" }, { timeout: 5000 })
+    );
+    await waitFor(async () =>
+      expect(canvas.queryByText("billing@northwind.example")).toBeNull()
+    );
+  }
+};
+
+/** Folder actions: create a folder, then move an email into it. */
+export const Folders: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "New folder" }));
+    // The dialog focuses the name field once it opens.
+    const name = await body.findByRole("textbox", { name: /Folder name/ });
+    await waitFor(async () => expect(name).toHaveFocus());
+    await userEvent.keyboard("Projects");
+    await userEvent.click(body.getByRole("button", { name: "Create" }));
+    await expect(
+      await canvas.findByRole("button", { name: "Projects" })
+    ).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: /^news/ }));
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Move to folder" })
+    );
+    // The menu's item, not the sidebar's folder.
+    await waitFor(async () =>
+      expect(body.getAllByRole("button", { name: "Projects" })).toHaveLength(2)
+    );
+    await userEvent.click(
+      body
+        .getAllByRole("button", { name: "Projects" })
+        .find(button => !canvasElement.contains(button))!
+    );
+    await waitFor(async () =>
+      expect(canvas.queryByRole("button", { name: /^news/ })).toBeNull()
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Projects" }));
+    await expect(
+      await canvas.findByRole("button", { name: /^news/ })
+    ).toBeVisible();
+  }
+};
+
+/** An attachment opens in a preview dialog. */
+export const Attachments: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: /^priya, dana/ }));
+    // The first message, which has the attachments, starts collapsed.
+    const first = (
+      await canvas.findAllByRole("group", { name: "priya@vendorco.example" })
+    ).at(-1)!;
+    await userEvent.click(
+      within(first).getByRole("button", { expanded: false })
+    );
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Open pricing.png" })
+    );
+    await expect(
+      await body.findByRole("img", { name: "pricing.png" })
+    ).toBeInTheDocument();
+  }
+};
+
+/** Ask the agent, then see how to connect over MCP. */
+export const Agent: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.type(
+      canvas.getByPlaceholderText("Ask your email agent..."),
+      "Any unread emails?{Enter}"
+    );
+    await expect(await canvas.findByText("Any unread emails?")).toBeVisible();
+    await expect(
+      await canvas.findByText(
+        /^You have \d+ unread emails/,
+        {},
+        { timeout: 10_000 }
+      )
+    ).toBeVisible();
+
+    const mcp = canvas.getByRole("tab", { name: "MCP" });
+    await userEvent.click(mcp);
+    await expect(mcp).toHaveAttribute("aria-selected", "true");
+    await expect(
+      canvas.getByRole("tabpanel", { name: "MCP" })
+    ).toBeInTheDocument();
+    await expect(await canvas.findByText("Connect via MCP")).toBeVisible();
+    await expect(canvas.getByText(MCP_URL)).toBeVisible();
+    await expect(canvas.getByText("send_email")).toBeVisible();
+  }
+};
+
+/** On a phone, the sidebar opens over the page and the open email takes over the list. */
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile2" } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Open folders" }));
+    await userEvent.click(await canvas.findByRole("button", { name: /^Sent/ }));
+    await expect(
+      await canvas.findByRole("heading", { name: "Sent" })
+    ).toBeVisible();
+    await userEvent.click(canvas.getAllByRole("button", { name: /^dana/ })[0]!);
+    await expect(
+      await canvas.findByRole("button", { name: "Back to list" })
+    ).toBeVisible();
+  }
+};
+
+/** The compose form as a modal, which checks its required fields on Send. */
+export const ComposeModal: Story = {
+  render: () => {
+    const [open, setOpen] = useState(true);
+    const [sent, setSent] = useState<EmailClientComposeValues>();
+
+    return (
+      <View padding="4xl" gap="xl">
+        <BodyText>{sent ? `Sent to ${sent.to}` : "Not sent"}</BodyText>
+        <EmailClient.Compose
+          variant="modal"
+          open={open}
+          onDiscard={() => setOpen(false)}
+          onSaveDraft={() => delay(300)}
+          onSend={async values => {
+            await delay(300);
+            setSent(values);
+            setOpen(false);
+          }}
+        />
+      </View>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await body.findByRole("button", { name: "Send" }));
+    await expect(within(canvasElement).getByText("Not sent")).toBeVisible();
+  }
+};
+
+/** Placeholders while a folder and an email load. */
+export const Loading: Story = {
+  render: () => (
+    <EmailClient>
+      <EmailClient.Main>
+        <EmailClient.SplitView panel={<EmailClient.Thread />}>
+          <EmailClient.List emails={[]} loading={true} />
+        </EmailClient.SplitView>
+      </EmailClient.Main>
+    </EmailClient>
+  )
+};
+
+/** The rich text editor on its own. */
+export const Editor: Story = {
+  render: () => {
+    const [html, setHtml] = useState("<p>Hello <b>world</b></p>");
+
+    return (
+      <View padding="4xl" gap="xl" maxWidth={720}>
+        <EmailClient.Editor value={html} onChange={setHtml} />
+        <BodyText render="pre" size="xs" data-testid="html">
+          {html}
+        </BodyText>
+      </View>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const editor = canvas.getByRole("textbox", { name: "Message" });
+    await userEvent.click(editor);
+    await userEvent.keyboard("{Control>}a{/Control}");
+    await userEvent.click(canvas.getByRole("button", { name: "Italic" }));
+    await waitFor(async () =>
+      expect(canvas.getByTestId("html").textContent).toMatch(
+        /<i>|font-style: italic/
+      )
+    );
+    await expect(
+      canvas.getByRole("button", { name: "Italic" })
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Switching list types turns the other one off.
+    await userEvent.click(canvas.getByRole("button", { name: "Bullet list" }));
+    await waitFor(async () =>
+      expect(canvas.getByTestId("html").textContent).toContain("<ul>")
+    );
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Numbered list" })
+    );
+    await waitFor(async () =>
+      expect(canvas.getByTestId("html").textContent).toContain("<ol>")
+    );
+    await expect(canvas.getByTestId("html").textContent).not.toContain("<ul>");
+    await expect(
+      canvas.getByRole("button", { name: "Numbered list" })
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      canvas.getByRole("button", { name: "Bullet list" })
+    ).toHaveAttribute("aria-pressed", "false");
+  }
+};
+
+/** An email's HTML is sanitized and shown in a frame that can't run scripts. */
+export const SanitizedBody: Story = {
+  render: () => (
+    <View padding="4xl" maxWidth={720}>
+      <EmailClient.Body html={EMAILS.find(email => email.id === "t3")!.body!} />
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const frame = canvasElement.querySelector("iframe")!;
+    await expect(frame.getAttribute("sandbox")).not.toContain("allow-scripts");
+    await waitFor(async () =>
+      expect(frame.srcdoc).toContain("Read the full digest")
+    );
+    await expect(frame.srcdoc).not.toMatch(/<script>alert|onerror/);
+    await waitFor(async () => expect(frame.offsetHeight).toBeGreaterThan(150));
+    await expect(
+      frame.contentDocument!.querySelector("a")!.getAttribute("rel")
+    ).toBe("noopener noreferrer");
+  }
+};

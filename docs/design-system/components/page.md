@@ -7,7 +7,7 @@ component:
   name: page
   package: "@cyclone-ui/page"
   stories:
-    - title: Layouts/Page
+    - title: Blocks/Page
       file: components/page/src/Page.stories.tsx
 ---
 
@@ -259,5 +259,5 @@ The first `Tab` shows skip links to the areas of the page. The built-in links co
 
 - [`components/page/src/Page.tsx`](../../../components/page/src/Page.tsx)
 - [`components/page/src/utilities.ts`](../../../components/page/src/utilities.ts)
-- [`components/page/src/Page.stories.tsx`](../../../components/page/src/Page.stories.tsx) (title: `Layouts/Page`)
+- [`components/page/src/Page.stories.tsx`](../../../components/page/src/Page.stories.tsx) (title: `Blocks/Page`)
 - [`components/page/src/utilities.spec.ts`](../../../components/page/src/utilities.spec.ts)

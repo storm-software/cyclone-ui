@@ -19,11 +19,15 @@
 "use client";
 
 import type {
-  PageMainProps,
-  PageProps,
-  PageSideNavProps
-} from "@cyclone-ui/page";
-import { Page, PAGE_TOP_NAV_HEIGHT, usePageSideNav } from "@cyclone-ui/page";
+  AdminPageMainProps,
+  AdminPageProps,
+  AdminPageSideNavProps
+} from "@cyclone-ui/admin-page";
+import {
+  AdminPage,
+  PAGE_TOP_NAV_HEIGHT,
+  useAdminPageSideNav
+} from "@cyclone-ui/admin-page";
 import type { TableOfContentsItem } from "@cyclone-ui/table-of-contents";
 import { TableOfContents } from "@cyclone-ui/table-of-contents";
 import type { GetProps } from "@tamagui/core";
@@ -41,7 +45,7 @@ export const DOCS_PAGE_ARTICLE_MAX_WIDTH = 760;
 
 export const DOCS_PAGE_TOC_WIDTH = 240;
 
-export type DocsPageProps = PageProps;
+export type DocsPageProps = AdminPageProps;
 
 // The header's toggle sits on the left edge, so a hover flyout would open
 // whenever the pointer drifts there; the side nav only opens on click.
@@ -49,17 +53,17 @@ const DocsPageRoot = ({
   sideNavFlyoutEnabled = false,
   ...props
 }: DocsPageProps) => (
-  <Page sideNavFlyoutEnabled={sideNavFlyoutEnabled} {...props} />
+  <AdminPage sideNavFlyoutEnabled={sideNavFlyoutEnabled} {...props} />
 );
 
-export type DocsPageSideNavProps = PageSideNavProps;
+export type DocsPageSideNavProps = AdminPageSideNavProps;
 
 /** Sits on the page canvas; it only takes its own surface as an overlay. */
 const DocsPageSideNavImpl = ({
   defaultWidth = DOCS_PAGE_SIDE_NAV_WIDTH,
   ...props
 }: DocsPageSideNavProps) => (
-  <Page.SideNav
+  <AdminPage.SideNav
     defaultWidth={defaultWidth}
     backgroundColor="canvas max-lg:surface"
     borderRightWidth="0px max-lg:1px"
@@ -68,9 +72,9 @@ const DocsPageSideNavImpl = ({
 );
 
 const DocsPageSideNav = withStaticProperties(DocsPageSideNavImpl, {
-  Header: Page.SideNav.Header,
-  Body: Page.SideNav.Body,
-  Footer: Page.SideNav.Footer
+  Header: AdminPage.SideNav.Header,
+  Body: AdminPage.SideNav.Body,
+  Footer: AdminPage.SideNav.Footer
 });
 
 // Grows and shrinks into main's height on desktop, so only `Content` scrolls.
@@ -88,20 +92,20 @@ const DocsPagePanel = styled(View, {
   overflow: "visible lg:hidden"
 });
 
-export type DocsPageMainProps = Omit<PageMainProps, "fixed">;
+export type DocsPageMainProps = Omit<AdminPageMainProps, "fixed">;
 
 /**
  * An inset, rounded panel beside the side nav. On desktop only its
  * `Content` scrolls; smaller screens scroll the document.
  */
 const DocsPageMain = ({ children, ...props }: DocsPageMainProps) => (
-  <Page.Main
+  <AdminPage.Main
     fixed={true}
     boxSizing="border-box"
     padding="0px lg:2xl"
     {...props}>
     <DocsPagePanel>{children}</DocsPagePanel>
-  </Page.Main>
+  </AdminPage.Main>
 );
 
 const DocsPageHeaderFrame = styled(View, {
@@ -128,11 +132,13 @@ const DocsPageHeaderFrame = styled(View, {
 const DocsPageHeaderImpl = createStyledHOC(
   DocsPageHeaderFrame,
   ({ children, ...props }, forwardedRef) => {
-    const { expanded } = usePageSideNav();
+    const { expanded } = useAdminPageSideNav();
 
     return (
       <DocsPageHeaderFrame ref={forwardedRef} {...props}>
-        <Page.SideNavToggle display={expanded ? "none max-lg:flex" : "flex"} />
+        <AdminPage.SideNavToggle
+          display={expanded ? "none max-lg:flex" : "flex"}
+        />
         {children}
       </DocsPageHeaderFrame>
     );
@@ -216,7 +222,7 @@ const DocsPageContent = createStyledHOC(
 
 /**
  * A spacious layout for documentation and long-form documentation, built on
- * `Page`. Compose its areas as direct children:
+ * `AdminPage`. Compose its areas as direct children:
  *
  * - `DocsPage.SideNav`: sits on the page canvas on desktop and opens as an
  *   overlay on smaller screens, with `Header`, `Body` (scrolls) and `Footer`.
@@ -225,11 +231,12 @@ const DocsPageContent = createStyledHOC(
  *   and the `Content`, which centers the documentation beside its table of contents.
  *
  * Collapse state, the `Ctrl` + `[` shortcut and skip links
- * work as they do in `Page`, and `usePageSideNav` controls the side nav.
+ * work as they do in `AdminPage`, and `useAdminPageSideNav` controls the side
+ * nav.
  */
 export const DocsPage = withStaticProperties(DocsPageRoot, {
   SideNav: DocsPageSideNav,
-  SideNavToggle: Page.SideNavToggle,
+  SideNavToggle: AdminPage.SideNavToggle,
   Main: DocsPageMain,
   Header: DocsPageHeader,
   Content: DocsPageContent
@@ -246,7 +253,7 @@ export {
   DocsPageMain,
   DocsPageSideNav
 };
-export const DocsPageSideNavHeader = Page.SideNav.Header;
-export const DocsPageSideNavBody = Page.SideNav.Body;
-export const DocsPageSideNavFooter = Page.SideNav.Footer;
-export const DocsPageSideNavToggle = Page.SideNavToggle;
+export const DocsPageSideNavHeader = AdminPage.SideNav.Header;
+export const DocsPageSideNavBody = AdminPage.SideNav.Body;
+export const DocsPageSideNavFooter = AdminPage.SideNav.Footer;
+export const DocsPageSideNavToggle = AdminPage.SideNavToggle;

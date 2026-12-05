@@ -105,7 +105,7 @@ The pure helpers (`CHART_DATA_COLORS`, `axisValueToPercentFormatter`, `getColors
 
 ## Examples
 
-`chart` has no stories file. Its parts appear in the stories of the chart packages: see the examples on the [area](./area-chart.md#examples), [bar](./bar-chart.md#examples), [line](./line-chart.md#examples), [composed](./composed-chart.md#examples), [pie](./pie-chart.md#examples), [radar](./radar-chart.md#examples), [radial](./radial-chart.md#examples), and [Sankey](./sankey-chart.md#examples) chart pages. The line chart's `Legend*` and `Bg*` stories show each legend shape and each `ChartBackground` pattern.
+`chart` has no stories file. Its parts appear in the stories of the chart packages: see the examples on the [area](./area-chart.md#examples), [bar](./bar-chart.md#examples), [line](./line-chart.md#examples), [composed](./composed-chart.md#examples), [candlestick](./candlestick-chart.md#examples), [pie](./pie-chart.md#examples), [radar](./radar-chart.md#examples), [radial](./radial-chart.md#examples), and [Sankey](./sankey-chart.md#examples) chart pages. The line chart's `Legend*` and `Bg*` stories show each legend shape and each `ChartBackground` pattern.
 
 ## Props
 
@@ -248,6 +248,7 @@ To add the brush to your own chart, `useChartBrushSlot(children)` finds the `Cha
 - [Bar chart](./bar-chart.md)
 - [Line chart](./line-chart.md)
 - [Composed chart](./composed-chart.md)
+- [Candlestick chart](./candlestick-chart.md)
 - [Pie chart](./pie-chart.md)
 - [Radar chart](./radar-chart.md)
 - [Radial chart](./radial-chart.md)

@@ -2,6 +2,164 @@
 
 # Changelog for Cyclone UI - Vite
 
+## [0.0.83](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.83) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.102**
+- Updated **tokens** to **v0.3.101**
+
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.82) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.101**
+- Updated **tokens** to **v0.3.100**
+
+## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.81) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.100**
+- Updated **tokens** to **v0.3.99**
+
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.80) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.99**
+- Updated **tokens** to **v0.3.98**
+
+## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.79) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.98**
+- Updated **tokens** to **v0.3.97**
+
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.78) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.97**
+- Updated **tokens** to **v0.3.96**
+
+## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.77) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.96**
+- Updated **tokens** to **v0.3.95**
+
+## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.76) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.95**
+- Updated **tokens** to **v0.3.94**
+
+## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.75) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.94**
+- Updated **tokens** to **v0.3.93**
+
+## [0.0.74](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.74) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.93**
+- Updated **tokens** to **v0.3.92**
+
+## [0.0.73](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.73) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.92**
+- Updated **tokens** to **v0.3.91**
+
+## [0.0.72](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.72) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.91**
+- Updated **tokens** to **v0.3.90**
+
+## [0.0.71](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.71) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.90**
+- Updated **tokens** to **v0.3.89**
+
+## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.70) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.89**
+- Updated **tokens** to **v0.3.88**
+
+## [0.0.69](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.69) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.88**
+- Updated **tokens** to **v0.3.87**
+
+## [0.0.68](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.68) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.87**
+- Updated **tokens** to **v0.3.86**
+
+## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.67) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.86**
+- Updated **tokens** to **v0.3.85**
+
+## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.66) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.85**
+- Updated **tokens** to **v0.3.84**
+
+## [0.0.65](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.65) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.84**
+- Updated **tokens** to **v0.3.83**
+
+## [0.0.64](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.64) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.83**
+- Updated **tokens** to **v0.3.82**
+
+## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.63) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.82**
+- Updated **tokens** to **v0.3.81**
+
+## [0.0.62](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.62) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.81**
+- Updated **tokens** to **v0.3.80**
+
 ## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.61) (11/18/2026)
 
 ### Updated Dependencies

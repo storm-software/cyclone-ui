@@ -380,7 +380,7 @@ const getDisabledColors = (variant: ButtonVariant | undefined) => {
   if (variant === "tertiary") {
     return disabledColors("surface", "primary-disabled");
   } else if (variant === "secondary") {
-    return disabledColors("secondary-disabled", "hairlineInactive");
+    return disabledColors("secondary-disabled", "hairline-inactive");
   } else if (variant === "primary" || isReverseCascadeVariant(variant)) {
     return disabledColors("secondary-disabled", "primary-disabled");
   } else if (variant === "outlined" || isCascadeVariant(variant)) {
@@ -878,7 +878,7 @@ const pressedColorForVariant = (
 
   if (
     variant === "primary" ||
-    variant === "secondary" ||
+    (variant === "secondary" && !themeName?.endsWith("base")) ||
     isCascadeVariant(variant)
   ) {
     return "on-primary";
@@ -953,14 +953,18 @@ const ButtonIcon = createStyledHOC(
       color,
       size: contextSize
     } = ButtonContext.useStyledContext();
+    // The same theme-dependent colors as `Button.Text`: a `secondary` button
+    // in a base theme has `primary` content, not `on-primary`.
+    const theme = useThemeName();
     const adjusted = useMemo(
       () => getSized(resolveSizeToken(size ?? contextSize)!, { shift: -6 }),
       [size, contextSize]
     );
     const groupColor = `group-hover/button:${hoverColorForVariant(
       variant,
-      disabled
-    )} group-press/button:${pressedColorForVariant(variant, disabled)}`;
+      disabled,
+      theme
+    )} group-press/button:${pressedColorForVariant(variant, disabled, theme)}`;
 
     return (
       <View
@@ -974,7 +978,7 @@ const ButtonIcon = createStyledHOC(
           disabled={disabled}
           size={adjusted}
           color={joinFlatValues(
-            colorForVariant(variant, disabled, color),
+            colorForVariant(variant, disabled, color, theme),
             groupColor,
             // Callers extend the icon color with their own flat clauses, e.g.
             // `color="group-hover/button:hovered"`.

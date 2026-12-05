@@ -2,6 +2,214 @@
 
 # Changelog for Cyclone UI - Theme Toggler
 
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.47) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.121**
+- Updated **icons** to **v0.0.115**
+- Updated **state** to **v0.0.116**
+- Updated **tokens** to **v0.3.101**
+
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.46) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.120**
+- Updated **icons** to **v0.0.114**
+- Updated **state** to **v0.0.115**
+- Updated **tokens** to **v0.3.100**
+
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.45) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.119**
+- Updated **icons** to **v0.0.113**
+- Updated **state** to **v0.0.114**
+- Updated **tokens** to **v0.3.99**
+
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.44) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.118**
+- Updated **icons** to **v0.0.112**
+- Updated **state** to **v0.0.113**
+- Updated **tokens** to **v0.3.98**
+
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.43) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.117**
+- Updated **icons** to **v0.0.111**
+- Updated **state** to **v0.0.112**
+- Updated **tokens** to **v0.3.97**
+
+## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.42) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.116**
+- Updated **icons** to **v0.0.110**
+- Updated **state** to **v0.0.111**
+- Updated **tokens** to **v0.3.96**
+
+## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.41) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.115**
+- Updated **icons** to **v0.0.109**
+- Updated **state** to **v0.0.110**
+- Updated **tokens** to **v0.3.95**
+
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.40) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.114**
+- Updated **icons** to **v0.0.108**
+- Updated **state** to **v0.0.109**
+- Updated **tokens** to **v0.3.94**
+
+## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.39) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.113**
+- Updated **icons** to **v0.0.107**
+- Updated **state** to **v0.0.108**
+- Updated **tokens** to **v0.3.93**
+
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.38) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.112**
+- Updated **icons** to **v0.0.106**
+- Updated **state** to **v0.0.107**
+- Updated **tokens** to **v0.3.92**
+
+## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.37) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.111**
+- Updated **icons** to **v0.0.105**
+- Updated **state** to **v0.0.106**
+- Updated **tokens** to **v0.3.91**
+
+## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.36) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.110**
+
+## [0.0.35](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.35) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.109**
+- Updated **icons** to **v0.0.104**
+- Updated **state** to **v0.0.105**
+- Updated **tokens** to **v0.3.90**
+
+## [0.0.34](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.34) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.108**
+- Updated **icons** to **v0.0.103**
+- Updated **state** to **v0.0.104**
+- Updated **tokens** to **v0.3.89**
+
+## [0.0.33](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.33) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.107**
+- Updated **icons** to **v0.0.102**
+- Updated **state** to **v0.0.103**
+- Updated **tokens** to **v0.3.88**
+
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.32) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.106**
+- Updated **icons** to **v0.0.101**
+- Updated **state** to **v0.0.102**
+- Updated **tokens** to **v0.3.87**
+
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.31) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.105**
+- Updated **icons** to **v0.0.100**
+- Updated **state** to **v0.0.101**
+- Updated **tokens** to **v0.3.86**
+
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.30) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.104**
+- Updated **icons** to **v0.0.99**
+- Updated **state** to **v0.0.100**
+- Updated **tokens** to **v0.3.85**
+
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.29) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.103**
+- Updated **icons** to **v0.0.98**
+- Updated **state** to **v0.0.99**
+- Updated **tokens** to **v0.3.84**
+
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.28) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.102**
+- Updated **icons** to **v0.0.97**
+- Updated **state** to **v0.0.98**
+- Updated **tokens** to **v0.3.83**
+
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.27) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.101**
+- Updated **icons** to **v0.0.96**
+- Updated **state** to **v0.0.97**
+- Updated **tokens** to **v0.3.82**
+
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.26) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.100**
+- Updated **icons** to **v0.0.95**
+- Updated **state** to **v0.0.96**
+- Updated **tokens** to **v0.3.81**
+
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.25) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.99**
+- Updated **icons** to **v0.0.94**
+- Updated **state** to **v0.0.95**
+- Updated **tokens** to **v0.3.80**
+
 ## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.24) (11/18/2026)
 
 ### Updated Dependencies

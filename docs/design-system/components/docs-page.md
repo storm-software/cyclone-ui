@@ -7,7 +7,7 @@ component:
   name: docs-page
   package: "@cyclone-ui/docs-page"
   stories:
-    - title: Layouts/DocsPage
+    - title: Blocks/DocsPage
       file: components/docs-page/src/DocsPage.stories.tsx
 ---
 
@@ -161,4 +161,4 @@ It also accepts the props of a Tamagui `View`.
 ## Source
 
 - [`components/docs-page/src/DocsPage.tsx`](../../../components/docs-page/src/DocsPage.tsx)
-- [`components/docs-page/src/DocsPage.stories.tsx`](../../../components/docs-page/src/DocsPage.stories.tsx) (title: `Layouts/DocsPage`)
+- [`components/docs-page/src/DocsPage.stories.tsx`](../../../components/docs-page/src/DocsPage.stories.tsx) (title: `Blocks/DocsPage`)

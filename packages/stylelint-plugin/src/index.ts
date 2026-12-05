@@ -90,7 +90,7 @@ export const manifest: DesignSystemManifest = {
       cssVar: "--storm-border-radius-button",
       type: "dimension",
       category: "radius",
-      value: "0.5625rem",
+      value: "0.375rem",
       alias: true
     },
     {
@@ -114,7 +114,7 @@ export const manifest: DesignSystemManifest = {
       cssVar: "--storm-border-radius-container",
       type: "dimension",
       category: "radius",
-      value: "1rem",
+      value: "0.71875rem",
       alias: true
     },
     {
@@ -4154,6 +4154,21 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/address-map",
+      jsx: ["AddressMap"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/admin-page",
+      jsx: ["AdminPage"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/ai-usage-list",
+      jsx: ["AiUsageList"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/alert",
       jsx: ["Alert"],
       roles: []
@@ -4181,6 +4196,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/article-progress-header",
       jsx: ["ArticleProgressHeader"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/attachment",
+      jsx: ["Attachment"],
       roles: []
     },
     {
@@ -4229,8 +4249,18 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/candlestick-chart",
+      jsx: ["CandlestickChart"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/card",
       jsx: ["Card"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/chain-of-thought",
+      jsx: ["ChainOfThought"],
       roles: []
     },
     {
@@ -4239,9 +4269,24 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/chat",
+      jsx: ["Chat"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/chat-client",
+      jsx: ["ChatClient"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/checkbox",
       jsx: ["Checkbox"],
       roles: ["checkbox"]
+    },
+    {
+      name: "@cyclone-ui/checkpoint",
+      jsx: ["Checkpoint"],
+      roles: []
     },
     {
       name: "@cyclone-ui/circular-progress",
@@ -4289,8 +4334,18 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/confirmation",
+      jsx: ["Confirmation"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/container",
       jsx: ["Container"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/context",
+      jsx: ["Context"],
       roles: []
     },
     {
@@ -4349,6 +4404,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/email-client",
+      jsx: ["EmailClient"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/error-page",
       jsx: ["ErrorPage"],
       roles: []
@@ -4374,6 +4434,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/file-manager",
+      jsx: ["FileManager"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/file-picker",
       jsx: ["FilePicker"],
       roles: []
@@ -4381,6 +4446,16 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/file-tree",
       jsx: ["FileTree"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/file-viewer",
+      jsx: ["FileViewer"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/file-viewer-dialog",
+      jsx: ["FileViewerDialog"],
       roles: []
     },
     {
@@ -4421,6 +4496,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/illustrations",
       jsx: ["Illustrations"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/inline-citation",
+      jsx: ["InlineCitation"],
       roles: []
     },
     {
@@ -4474,6 +4554,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/model-selector",
+      jsx: ["ModelSelector"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/navigation-header",
       jsx: ["NavigationHeader"],
       roles: []
@@ -4489,6 +4574,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/notifications",
+      jsx: ["Notifications"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/number-input",
       jsx: ["NumberInput"],
       roles: []
@@ -4496,6 +4586,16 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/number-text",
       jsx: ["NumberText"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/oauth-consent",
+      jsx: ["OauthConsent"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/onboarding",
+      jsx: ["Onboarding"],
       roles: []
     },
     {
@@ -4544,6 +4644,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/plan",
+      jsx: ["Plan"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/popover",
       jsx: ["Popover"],
       roles: []
@@ -4569,6 +4674,21 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/prompt-input",
+      jsx: ["PromptInput"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/prompt-message",
+      jsx: ["PromptMessage"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/queue",
+      jsx: ["Queue"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/radar-chart",
       jsx: ["RadarChart"],
       roles: []
@@ -4589,6 +4709,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/reasoning",
+      jsx: ["Reasoning"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/redacted-animation",
       jsx: ["RedactedAnimation"],
       roles: []
@@ -4599,8 +4724,18 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/run-log",
+      jsx: ["RunLog"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/sankey-chart",
       jsx: ["SankeyChart"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/schedule",
+      jsx: ["Schedule"],
       roles: []
     },
     {
@@ -4644,8 +4779,18 @@ export const manifest: DesignSystemManifest = {
       roles: ["range"]
     },
     {
+      name: "@cyclone-ui/sources",
+      jsx: ["Sources"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/spinner",
       jsx: ["Spinner"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/stack-trace",
+      jsx: ["StackTrace"],
       roles: []
     },
     {
@@ -4659,8 +4804,18 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/subagent",
+      jsx: ["Subagent"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/submit-button",
       jsx: ["SubmitButton"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/suggestion",
+      jsx: ["Suggestion"],
       roles: []
     },
     {
@@ -4694,8 +4849,23 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/task",
+      jsx: ["Task"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/terminal",
+      jsx: ["Terminal"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/terrain-footer",
       jsx: ["TerrainFooter"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/test-results",
+      jsx: ["TestResults"],
       roles: []
     },
     {
@@ -4744,6 +4914,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/tool",
+      jsx: ["Tool"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/tooltip",
       jsx: ["Tooltip"],
       roles: []
@@ -4751,6 +4926,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/topographic-background",
       jsx: ["TopographicBackground"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/trace",
+      jsx: ["Trace"],
       roles: []
     },
     {

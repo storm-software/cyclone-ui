@@ -64,6 +64,12 @@
       "path": "./components/file"
     },
     {
+      "path": "./components/file-viewer"
+    },
+    {
+      "path": "./components/file-viewer-dialog"
+    },
+    {
       "path": "./components/next-button"
     },
     {
@@ -238,6 +244,9 @@
       "path": "./components/error-page"
     },
     {
+      "path": "./components/email-client"
+    },
+    {
       "path": "./components/terrain-footer"
     },
     {
@@ -257,6 +266,9 @@
     },
     {
       "path": "./components/redacted-animation"
+    },
+    {
+      "path": "./components/schedule"
     },
     {
       "path": "./components/scramble-animation"
@@ -305,6 +317,9 @@
     },
     {
       "path": "./components/docs-page"
+    },
+    {
+      "path": "./components/admin-page"
     },
     {
       "path": "./packages/shiki"
@@ -379,6 +394,9 @@
       "path": "./components/composed-chart"
     },
     {
+      "path": "./components/candlestick-chart"
+    },
+    {
       "path": "./components/radial-chart"
     },
     {
@@ -418,6 +436,9 @@
       "path": "./components/avatar"
     },
     {
+      "path": "./components/attachment"
+    },
+    {
       "path": "./components/theme-select"
     },
     {
@@ -431,6 +452,93 @@
     },
     {
       "path": "./components/font-preview"
+    },
+    {
+      "path": "./components/address-map"
+    },
+    {
+      "path": "./components/onboarding"
+    },
+    {
+      "path": "./components/chain-of-thought"
+    },
+    {
+      "path": "./components/inline-citation"
+    },
+    {
+      "path": "./components/model-selector"
+    },
+    {
+      "path": "./components/prompt-message"
+    },
+    {
+      "path": "./components/confirmation"
+    },
+    {
+      "path": "./components/prompt-input"
+    },
+    {
+      "path": "./components/test-results"
+    },
+    {
+      "path": "./components/stack-trace"
+    },
+    {
+      "path": "./components/checkpoint"
+    },
+    {
+      "path": "./components/suggestion"
+    },
+    {
+      "path": "./components/reasoning"
+    },
+    {
+      "path": "./components/subagent"
+    },
+    {
+      "path": "./components/terminal"
+    },
+    {
+      "path": "./components/context"
+    },
+    {
+      "path": "./components/sources"
+    },
+    {
+      "path": "./components/queue"
+    },
+    {
+      "path": "./components/trace"
+    },
+    {
+      "path": "./components/chat"
+    },
+    {
+      "path": "./components/plan"
+    },
+    {
+      "path": "./components/task"
+    },
+    {
+      "path": "./components/tool"
+    },
+    {
+      "path": "./components/notifications"
+    },
+    {
+      "path": "./components/oauth-consent"
+    },
+    {
+      "path": "./components/ai-usage-list"
+    },
+    {
+      "path": "./components/file-manager"
+    },
+    {
+      "path": "./components/run-log"
+    },
+    {
+      "path": "./components/chat-client"
     }
   ],
   "files": []

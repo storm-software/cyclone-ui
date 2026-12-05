@@ -1,0 +1,295 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+import { TopographicBackground } from "@cyclone-ui/topographic-background";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
+import type { ScheduleEvent, ScheduleProps } from "./Schedule";
+import { Schedule } from "./Schedule";
+import { addDays, getScheduleDays } from "./utils";
+
+// This week's Monday, so the current time line shows.
+const monday = getScheduleDays(new Date(), "week")[0]!;
+
+const at = (day: number, time: string) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  const date = addDays(monday, day);
+  date.setHours(hours!, minutes, 0, 0);
+
+  return date;
+};
+
+const EVENTS: ScheduleEvent[] = [
+  { id: "1", title: "Standup", start: at(0, "09:00"), end: at(0, "09:30") },
+  {
+    id: "2",
+    title: "Roadmap shaping",
+    start: at(0, "11:00"),
+    end: at(0, "12:30"),
+    attendees: ["Nadia Haddad", "Owen Park"],
+    link: "https://meet.example.com/roadmap",
+    notes: "Bring the top three bets for next quarter."
+  },
+  {
+    id: "3",
+    title: "1:1 with Nadia",
+    start: at(1, "10:00"),
+    end: at(1, "11:00")
+  },
+  { id: "4", title: "Vendor call", start: at(1, "10:30"), end: at(1, "11:30") },
+  {
+    id: "5",
+    title: "Design critique",
+    start: at(1, "14:00"),
+    end: at(1, "16:00")
+  },
+  {
+    id: "6",
+    title: "Mobile QA handoff",
+    start: at(2, "09:30"),
+    end: at(2, "10:30")
+  },
+  {
+    id: "7",
+    title: "All-hands",
+    start: at(2, "13:00"),
+    end: at(2, "14:00"),
+    theme: "discovery"
+  },
+  {
+    id: "8",
+    title: "Hiring panel",
+    start: at(3, "11:00"),
+    end: at(3, "12:00")
+  },
+  {
+    id: "9",
+    title: "Platform retro",
+    start: at(3, "15:00"),
+    end: at(3, "16:00")
+  },
+  {
+    id: "10",
+    title: "Focus block",
+    start: at(4, "09:00"),
+    end: at(4, "12:00")
+  },
+  {
+    id: "11",
+    title: "Customer demo",
+    start: at(4, "14:00"),
+    end: at(4, "15:00")
+  }
+];
+
+const meta: Meta<ScheduleProps> = {
+  title: "Blocks/Schedule",
+  component: Schedule,
+  tags: ["autodocs"],
+  args: {
+    defaultEvents: EVENTS,
+    defaultDate: monday,
+    onEventsChange: fn(),
+    onEventPress: fn()
+  },
+  decorators: [
+    Story => (
+      <View padding="xl" maxWidth={1200} width="100%" alignSelf="center">
+        <Story />
+      </View>
+    )
+  ]
+} satisfies Meta<ScheduleProps>;
+
+export default meta;
+type Story = StoryObj<ScheduleProps>;
+
+export const Base: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const title = canvas.getByRole("heading", { level: 2 });
+    const week = title.textContent;
+
+    // Overlapping events share the column side by side.
+    const oneOnOne = canvas.getByRole("button", { name: /^1:1 with Nadia/ });
+    const vendor = canvas.getByRole("button", { name: /^Vendor call/ });
+    await expect(oneOnOne.getBoundingClientRect().right).toBeLessThanOrEqual(
+      vendor.getBoundingClientRect().left
+    );
+    // Pressing an event opens its details drawer.
+    await userEvent.click(vendor);
+    await expect(args.onEventPress).toHaveBeenCalledWith(EVENTS[3]);
+    await screen.findByRole("dialog", { name: "Vendor call" });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(async () =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    );
+
+    // Pages a week on and back.
+    await userEvent.click(canvas.getByRole("button", { name: "Next week" }));
+    await expect(title.textContent).not.toBe(week);
+    await userEvent.click(canvas.getByRole("button", { name: "Today" }));
+    await expect(title.textContent).toBe(week);
+
+    // The New appointment form adds an event on the day it starts with.
+    await userEvent.click(canvas.getByRole("button", { name: "New" }));
+    const dialog = await screen.findByRole("dialog");
+    const name = within(dialog).getAllByRole("textbox")[0]!;
+    await waitFor(async () => expect(name).toHaveFocus());
+    await userEvent.type(name, "Launch review");
+
+    // A duration moves Ends from Starts (9:00 AM).
+    const duration = within(dialog).getByRole("group", { name: "Duration" });
+    await expect(
+      within(duration).getByRole("button", { name: "1 hour" })
+    ).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(
+      within(duration).getByRole("button", { name: "2 hours" })
+    );
+    await waitFor(async () =>
+      expect(
+        dialog.querySelector<HTMLInputElement>('input[name="end"]')!.value
+      ).toBe("11:00\u00A0AM")
+    );
+
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Create appointment" })
+    );
+    await expect(
+      await canvas.findByRole("button", { name: /^Launch review/ })
+    ).toBeVisible();
+    const added = (args.onEventsChange as ReturnType<typeof fn>).mock
+      .lastCall![0] as ScheduleEvent[];
+    const launch = added.find(event => event.title === "Launch review")!;
+    await expect(
+      new Date(launch.end).getTime() - new Date(launch.start).getTime()
+    ).toBe(2 * 60 * 60 * 1000);
+  }
+};
+
+// Pressing an event opens its details in a drawer, which edits and removes
+// it.
+export const Details: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: /^Roadmap shaping/ })
+    );
+    await expect(args.onEventPress).toHaveBeenCalledTimes(1);
+
+    const drawer = await screen.findByRole("dialog", {
+      name: "Roadmap shaping"
+    });
+    // The content fades in.
+    await waitFor(async () =>
+      expect(within(drawer).getByText("Nadia Haddad, Owen Park")).toBeVisible()
+    );
+    await expect(
+      within(drawer).getByRole("link", {
+        name: "https://meet.example.com/roadmap"
+      })
+    ).toHaveAttribute("href", "https://meet.example.com/roadmap");
+
+    // Edit opens the form in the drawer's place, with the event's values.
+    // Saving updates the block and brings the drawer back.
+    await userEvent.click(within(drawer).getByRole("button", { name: "Edit" }));
+    const form = await screen.findByRole("dialog", {
+      name: "Edit appointment"
+    });
+    const name = within(form).getAllByRole("textbox")[0]!;
+    await waitFor(async () => expect(name).toHaveFocus());
+    await expect(name).toHaveValue("Roadmap shaping");
+    await userEvent.clear(name);
+    await userEvent.type(name, "Roadmap review");
+    await userEvent.click(
+      within(form).getByRole("button", { name: "Save changes" })
+    );
+    await expect(
+      await canvas.findByRole("button", { name: /^Roadmap review, 11:00/ })
+    ).toBeVisible();
+    const edited = await screen.findByRole("dialog", {
+      name: "Roadmap review"
+    });
+
+    // Remove asks first, also in the drawer's place.
+    await userEvent.click(
+      within(edited).getByRole("button", { name: "Remove" })
+    );
+    const confirm = await screen.findByRole("dialog", {
+      name: "Remove this appointment?"
+    });
+    await userEvent.click(
+      within(confirm).getByRole("button", { name: "Remove" })
+    );
+    await waitFor(async () =>
+      expect(
+        canvas.queryByRole("button", { name: /^Roadmap review/ })
+      ).not.toBeInTheDocument()
+    );
+    await expect(args.onEventsChange).toHaveBeenLastCalledWith(
+      expect.not.arrayContaining([expect.objectContaining({ id: "2" })])
+    );
+  }
+};
+
+export const Day: Story = {
+  args: {
+    defaultView: "day"
+  }
+};
+
+export const Weekends: Story = {
+  args: {
+    weekends: true
+  }
+};
+
+// The rail scrolls when the block is shorter than the hours.
+export const AllDay: Story = {
+  args: {
+    startHour: 0,
+    endHour: 24,
+    height: 640
+  }
+};
+
+export const Empty: Story = {
+  args: {
+    defaultEvents: []
+  }
+};
+
+// The header over a topographic map, around the grid.
+export const ChromeBackground: Story = {
+  args: {
+    chromeBackground: <TopographicBackground variant="dark" />
+  },
+  play: async ({ canvasElement }) => {
+    // The header is transparent over the schedule's background.
+    await expect(
+      getComputedStyle(canvasElement.querySelector("header")!).backgroundColor
+    ).toBe("rgba(0, 0, 0, 0)");
+  }
+};
+
+export const ChromeColor: Story = {
+  args: {
+    chromeColor: "sunken"
+  }
+};

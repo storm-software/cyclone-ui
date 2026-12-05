@@ -57,7 +57,7 @@ export const DataTableAvatarCell = ({
     <YStack>
       <TableCellText>{name}</TableCellText>
       {description != null && (
-        <TableCellText size="sm" color="subtle">
+        <TableCellText size="xxs" color="subtle">
           {description}
         </TableCellText>
       )}

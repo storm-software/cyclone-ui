@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Overlay
 
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/overlay%400.0.97) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/overlay%400.0.79) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
 ## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/overlay%400.0.63) (11/14/2026)
 
 ### Documentation

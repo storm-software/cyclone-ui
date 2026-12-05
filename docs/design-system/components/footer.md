@@ -7,7 +7,7 @@ component:
   name: footer
   package: "@cyclone-ui/footer"
   stories:
-    - title: Layouts/Footer
+    - title: Blocks/Footer
       file: components/footer/src/Footer.stories.tsx
 ---
 
@@ -178,4 +178,4 @@ The parts accept the props of the component they are built on (see [Anatomy](#an
 ## Source
 
 - [`components/footer/src/Footer.tsx`](../../../components/footer/src/Footer.tsx)
-- [`components/footer/src/Footer.stories.tsx`](../../../components/footer/src/Footer.stories.tsx) (title: `Layouts/Footer`)
+- [`components/footer/src/Footer.stories.tsx`](../../../components/footer/src/Footer.stories.tsx) (title: `Blocks/Footer`)

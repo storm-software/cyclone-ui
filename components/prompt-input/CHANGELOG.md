@@ -1,0 +1,171 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Prompt Input
+
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.15) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.4**
+- Updated **body-text** to **v0.5.112**
+- Updated **button** to **v0.6.121**
+- Updated **context** to **v0.0.15**
+- Updated **icons** to **v0.0.115**
+- Updated **input** to **v0.6.124**
+- Updated **model-selector** to **v0.0.14**
+
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.14) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.3**
+- Updated **body-text** to **v0.5.111**
+- Updated **button** to **v0.6.120**
+- Updated **context** to **v0.0.14**
+- Updated **icons** to **v0.0.114**
+- Updated **input** to **v0.6.123**
+- Updated **model-selector** to **v0.0.13**
+
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.13) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.2**
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **context** to **v0.0.13**
+- Updated **icons** to **v0.0.113**
+- Updated **input** to **v0.6.122**
+- Updated **model-selector** to **v0.0.12**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.12) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **button** to **v0.6.118**
+- Updated **context** to **v0.0.12**
+- Updated **icons** to **v0.0.112**
+- Updated **input** to **v0.6.121**
+- Updated **model-selector** to **v0.0.11**
+- Updated **tag** to **v0.0.112**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.11) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **button** to **v0.6.117**
+- Updated **context** to **v0.0.11**
+- Updated **icons** to **v0.0.111**
+- Updated **input** to **v0.6.120**
+- Updated **model-selector** to **v0.0.10**
+- Updated **tag** to **v0.0.111**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.10) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **button** to **v0.6.116**
+- Updated **context** to **v0.0.10**
+- Updated **icons** to **v0.0.110**
+- Updated **input** to **v0.6.119**
+- Updated **model-selector** to **v0.0.9**
+- Updated **tag** to **v0.0.110**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.9) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **button** to **v0.6.115**
+- Updated **context** to **v0.0.9**
+- Updated **icons** to **v0.0.109**
+- Updated **input** to **v0.6.118**
+- Updated **model-selector** to **v0.0.8**
+- Updated **tag** to **v0.0.109**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.8) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **button** to **v0.6.114**
+- Updated **context** to **v0.0.8**
+- Updated **icons** to **v0.0.108**
+- Updated **input** to **v0.6.117**
+- Updated **model-selector** to **v0.0.7**
+- Updated **tag** to **v0.0.108**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.7) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+- Updated **button** to **v0.6.113**
+- Updated **context** to **v0.0.7**
+- Updated **icons** to **v0.0.107**
+- Updated **input** to **v0.6.116**
+- Updated **model-selector** to **v0.0.6**
+- Updated **tag** to **v0.0.107**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.6) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **button** to **v0.6.112**
+- Updated **context** to **v0.0.6**
+- Updated **icons** to **v0.0.106**
+- Updated **input** to **v0.6.115**
+- Updated **model-selector** to **v0.0.5**
+- Updated **tag** to **v0.0.106**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.5) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **context** to **v0.0.5**
+- Updated **icons** to **v0.0.105**
+- Updated **input** to **v0.6.114**
+- Updated **model-selector** to **v0.0.4**
+- Updated **tag** to **v0.0.105**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.4) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **context** to **v0.0.4**
+- Updated **input** to **v0.6.113**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.3) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.110**
+- Updated **context** to **v0.0.3**
+- Updated **input** to **v0.6.112**
+- Updated **model-selector** to **v0.0.3**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.2) (11/28/2026)
+
+### Features
+
+- **monorepo:** Added various AI component packages ([dd2949e80](https://github.com/storm-software/cyclone-ui/commit/dd2949e80))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.101**
+- Updated **button** to **v0.6.109**
+- Updated **context** to **v0.0.2**
+- Updated **icons** to **v0.0.104**
+- Updated **input** to **v0.6.111**
+- Updated **model-selector** to **v0.0.2**
+- Updated **tag** to **v0.0.104**

@@ -1,0 +1,148 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Tool
+
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.14) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+- Updated **code-block** to **v0.6.123**
+- Updated **confirmation** to **v0.0.14**
+- Updated **drawer** to **v0.1.123**
+- Updated **icons** to **v0.0.115**
+- Updated **trace** to **v0.0.14**
+
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.13) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+- Updated **code-block** to **v0.6.122**
+- Updated **confirmation** to **v0.0.13**
+- Updated **drawer** to **v0.1.122**
+- Updated **icons** to **v0.0.114**
+- Updated **trace** to **v0.0.13**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.12) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **code-block** to **v0.6.121**
+- Updated **confirmation** to **v0.0.12**
+- Updated **drawer** to **v0.1.121**
+- Updated **icons** to **v0.0.113**
+- Updated **trace** to **v0.0.12**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.11) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **code-block** to **v0.6.120**
+- Updated **confirmation** to **v0.0.11**
+- Updated **drawer** to **v0.1.120**
+- Updated **icons** to **v0.0.112**
+- Updated **trace** to **v0.0.11**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.10) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **code-block** to **v0.6.119**
+- Updated **confirmation** to **v0.0.10**
+- Updated **drawer** to **v0.1.119**
+- Updated **icons** to **v0.0.111**
+- Updated **trace** to **v0.0.10**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.9) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **code-block** to **v0.6.118**
+- Updated **confirmation** to **v0.0.9**
+- Updated **drawer** to **v0.1.118**
+- Updated **icons** to **v0.0.110**
+- Updated **trace** to **v0.0.9**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.8) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **code-block** to **v0.6.117**
+- Updated **confirmation** to **v0.0.8**
+- Updated **drawer** to **v0.1.117**
+- Updated **icons** to **v0.0.109**
+- Updated **trace** to **v0.0.8**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.7) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **code-block** to **v0.6.116**
+- Updated **confirmation** to **v0.0.7**
+- Updated **drawer** to **v0.1.116**
+- Updated **icons** to **v0.0.108**
+- Updated **trace** to **v0.0.7**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.6) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+- Updated **code-block** to **v0.6.115**
+- Updated **confirmation** to **v0.0.6**
+- Updated **drawer** to **v0.1.115**
+- Updated **icons** to **v0.0.107**
+- Updated **trace** to **v0.0.6**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.5) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **code-block** to **v0.6.114**
+- Updated **confirmation** to **v0.0.5**
+- Updated **drawer** to **v0.1.114**
+- Updated **icons** to **v0.0.106**
+- Updated **trace** to **v0.0.5**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.4) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **code-block** to **v0.6.113**
+- Updated **confirmation** to **v0.0.4**
+- Updated **drawer** to **v0.1.113**
+- Updated **icons** to **v0.0.105**
+- Updated **trace** to **v0.0.4**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.3) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.112**
+- Updated **confirmation** to **v0.0.3**
+- Updated **drawer** to **v0.1.112**
+- Updated **trace** to **v0.0.3**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.2) (11/28/2026)
+
+### Features
+
+- **monorepo:** Added various AI component packages ([dd2949e80](https://github.com/storm-software/cyclone-ui/commit/dd2949e80))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.101**
+- Updated **code-block** to **v0.6.111**
+- Updated **confirmation** to **v0.0.2**
+- Updated **drawer** to **v0.1.111**
+- Updated **icons** to **v0.0.104**
+- Updated **trace** to **v0.0.2**

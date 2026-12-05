@@ -1,0 +1,121 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Confirmation
+
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.14) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+- Updated **button** to **v0.6.121**
+- Updated **container** to **v0.6.119**
+- Updated **icons** to **v0.0.115**
+
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.13) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+- Updated **button** to **v0.6.120**
+- Updated **container** to **v0.6.118**
+- Updated **icons** to **v0.0.114**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.12) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **container** to **v0.6.117**
+- Updated **icons** to **v0.0.113**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.11) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **button** to **v0.6.118**
+- Updated **container** to **v0.6.116**
+- Updated **icons** to **v0.0.112**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.10) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **button** to **v0.6.117**
+- Updated **container** to **v0.6.115**
+- Updated **icons** to **v0.0.111**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.9) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **button** to **v0.6.116**
+- Updated **container** to **v0.6.114**
+- Updated **icons** to **v0.0.110**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.8) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **button** to **v0.6.115**
+- Updated **container** to **v0.6.113**
+- Updated **icons** to **v0.0.109**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.7) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **button** to **v0.6.114**
+- Updated **container** to **v0.6.112**
+- Updated **icons** to **v0.0.108**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.6) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+- Updated **button** to **v0.6.113**
+- Updated **container** to **v0.6.111**
+- Updated **icons** to **v0.0.107**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.5) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **button** to **v0.6.112**
+- Updated **container** to **v0.6.110**
+- Updated **icons** to **v0.0.106**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.4) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **container** to **v0.6.109**
+- Updated **icons** to **v0.0.105**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.3) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.110**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.2) (11/28/2026)
+
+### Features
+
+- **monorepo:** Added various AI component packages ([dd2949e80](https://github.com/storm-software/cyclone-ui/commit/dd2949e80))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.101**
+- Updated **button** to **v0.6.109**
+- Updated **container** to **v0.6.108**
+- Updated **icons** to **v0.0.104**

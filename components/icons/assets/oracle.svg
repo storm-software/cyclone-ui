@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
+		<path d="M15.585 5.835h-7.166a6.165 6.165 0 0 0 -0.007 12.33h7.173a6.165 6.165 0 0 0 0 -12.33m-0.157 10.158H8.576a3.993 3.993 0 0 1 0 -7.986h6.852a3.992 3.992 0 1 1 0 7.986" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="54">
+			<animate attributeName="stroke-dashoffset" dur="0.6s" fill="freeze" values="54;0" />
+			<animate attributeName="fill-opacity" begin="0.6s" dur="0.4s" fill="freeze" to="1" />
+			<animate attributeName="stroke-width" begin="0.6s" dur="0.4s" fill="freeze" values="1;0" />
+		</path>
+	</g>
+</svg>

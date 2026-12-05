@@ -106,7 +106,7 @@ const ProgressSegment = ({
   return (
     <View
       {...fade}
-      className={`h-[24%] w-[${width}] rounded-[999px] bg-${filled ? color : "sunken"} ${popping ? "scale-[1.3]" : "scale-100"}`}
+      className={`h-[24%] w-[${width}] rounded-[999px] bg-${filled ? color : "elevated-inactive"} ${popping ? "scale-[1.3]" : "scale-100"}`}
     />
   );
 };
@@ -185,7 +185,7 @@ export const CircularProgress = forwardRef<
       theme[color as any] ?? color,
       "color"
     );
-    const trackColor = getVariableValue(theme.sunken, "color");
+    const trackColor = getVariableValue(theme["elevated-inactive"], "color");
     const progressRatio = (value ?? 0) / max;
     const count = Math.max(1, Math.round(segments));
     const filled = useStaggeredCount(

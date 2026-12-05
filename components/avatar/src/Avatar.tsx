@@ -29,7 +29,11 @@ import { styled, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AvatarCropModal } from "./AvatarCropModal";
-import { getAvatarInitials } from "./utilities";
+import type { AvatarDetails } from "./AvatarDetailsCard";
+import { AvatarDetailsCard } from "./AvatarDetailsCard";
+import { getAvatarColor, getAvatarInitials } from "./utilities";
+
+export type { AvatarDetails, AvatarDetailsItem } from "./AvatarDetailsCard";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
@@ -165,6 +169,13 @@ export interface AvatarProps extends Omit<
   fallback?: ReactNode;
 
   /**
+   * Fills the fallback with a color from the topography palette, picked from `name`, so the same name always gets the same color. Has no effect without a `name`.
+   *
+   * @defaultValue false
+   */
+  colored?: boolean;
+
+  /**
    * Shows a status dot (a `Badge` in this color, such as `"success"` for online) on the bottom-right edge, cut out of the avatar by a transparent ring.
    */
   status?: BadgeColor;
@@ -183,10 +194,15 @@ export interface AvatarProps extends Omit<
    * Called with the cropped, square image (at most 512px). The avatar shows it right away, and while a returned promise is pending it shows a spinner. A rejected promise restores the previous image.
    */
   onUpload?: (file: File) => void | Promise<void>;
+
+  /**
+   * Shows a card of details about the person (a status message, username, bio, facts and an action) when the avatar is hovered, focused or pressed. The avatar becomes a button that opens it. Not on an `editable` avatar, whose hover reveals the upload button.
+   */
+  details?: AvatarDetails;
 }
 
 /**
- * An image at a fixed size and shape, with a fallback of initials or an icon while it loads or when it is missing. An `editable` avatar uploads a new, cropped image.
+ * An image at a fixed size and shape, with a fallback of initials or an icon while it loads or when it is missing. An `editable` avatar uploads a new, cropped image, and one with `details` shows a card about the person on hover.
  */
 export const Avatar = ({
   src,
@@ -194,10 +210,12 @@ export const Avatar = ({
   size = "md",
   circular = true,
   fallback,
+  colored = true,
   status,
   statusLabel,
   editable = false,
   onUpload,
+  details,
   ...props
 }: AvatarProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -235,7 +253,10 @@ export const Avatar = ({
   const imageSrc = preview ?? src ?? undefined;
   const sizes = AVATAR_SIZES[size];
   const initials = name ? getAvatarInitials(name) : "";
+  const color = colored && name ? getAvatarColor(name) : undefined;
   const label = [name, status && statusLabel].filter(Boolean).join(", ");
+  // An editable avatar's hover reveals its upload button instead.
+  const card = editable ? undefined : details;
   // The layers clip themselves (and cut out the status ring), instead of the
   // frame, so the status dot can sit over the frame's edge.
   const layer = {
@@ -244,7 +265,7 @@ export const Avatar = ({
     ...(status ? { maskImage: getStatusMask(sizes.dot, sizes.ring) } : {})
   } as const;
 
-  return (
+  const avatar = (
     <TamaguiAvatar
       size={sizes.frame}
       circular={circular}
@@ -252,6 +273,22 @@ export const Avatar = ({
       // `circular` variant's radius.
       {...(circular ? {} : { borderRadius: sizes.radius })}
       overflow="visible"
+      {...(card
+        ? {
+            render: "button",
+            // Not a form's submit button. `type` is missing from View's props.
+            type: "button",
+            "aria-label": label || card.username || "Profile",
+            padding: 0,
+            borderWidth: 0,
+            backgroundColor: "transparent",
+            cursor: "pointer",
+            outlineStyle: "focus-visible:solid",
+            outlineWidth: "focus-visible:2px",
+            outlineColor: "focus-visible:primary-active",
+            outlineOffset: 2
+          }
+        : {})}
       {...props}>
       <TamaguiAvatar.Image
         {...layer}
@@ -270,7 +307,7 @@ export const Avatar = ({
         {...layer}
         alignItems="center"
         justifyContent="center"
-        backgroundColor="sunken"
+        backgroundColor={color?.background ?? "sunken"}
         {...(label
           ? { role: "img", "aria-label": label }
           : { "aria-hidden": true })}>
@@ -279,13 +316,17 @@ export const Avatar = ({
             <BodyText
               render="span"
               size={sizes.text}
-              color="ink"
+              color={color?.color ?? "ink"}
               fontWeight="semibold"
               aria-hidden={true}>
               {initials}
             </BodyText>
           ) : (
-            <Account size={sizes.icon} color="subtle" animated={false} />
+            <Account
+              size={sizes.icon}
+              color={color?.color ?? "subtle"}
+              animated={false}
+            />
           ))}
       </TamaguiAvatar.Fallback>
       {editable && (
@@ -346,5 +387,29 @@ export const Avatar = ({
         />
       )}
     </TamaguiAvatar>
+  );
+
+  return card ? (
+    <AvatarDetailsCard
+      details={card}
+      name={name}
+      avatar={
+        // The name follows it in the card.
+        <Avatar
+          aria-hidden={true}
+          src={src}
+          name={name}
+          size="xl"
+          circular={circular}
+          fallback={fallback}
+          colored={colored}
+          status={status}
+          statusLabel={statusLabel}
+        />
+      }>
+      {avatar}
+    </AvatarDetailsCard>
+  ) : (
+    avatar
   );
 };

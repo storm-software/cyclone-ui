@@ -66,6 +66,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [OTP Input](./otp-input.md) | A one-time passcode input that renders one numeric input per digit (4 by default). |
 | [Phone Number Input](./phone-number-input.md) | A headless phone number input built on Input that adds a searchable country-code picker with flags in a menu. |
 | [Address Input](./address-input.md) | An address search field: a SearchInput whose suggestions come from an address search API endpoint (GET <endpoint>?q=<text> returning label/latitude/longitude options), with a map of the chosen address. |
+| [Address Map](./address-map.md) | A static map centered on an address, with a marker and the tile attribution. Shared by Address Input and Manual Address Input. |
 | [Credit Card Input](./credit-card-input.md) | Credit card fields (card number, expiry date, security code and name on card) built on Input, with a card preview that follows what is entered. |
 | [Date Picker](./date-picker.md) | A date input with a masked text box and a calendar popover that has day, month and year views. |
 | [Time Picker](./time-picker.md) | A time input with a masked text box and a clock popover whose hand can be pressed or dragged to pick the hour and minutes. |
@@ -111,18 +112,25 @@ The pages below describe the public parts and props. Choose a semantic token for
 | Component | Purpose |
 | --- | --- |
 | [Table](./table.md) | A Table compound component with Header, Body, Row, Cell, HeaderCell and Footer parts that render semantic table elements. |
-| [Data Table](./data-table.md) | A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes and resizable columns. |
+| [Data Table](./data-table.md) | A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes, expandable rows, and resizable columns. |
 | [Badge](./badge.md) | A Badge that wraps an element and pins a small count or dot to one of its corners. |
 | [Avatar](./avatar.md) | Shows a person's image at a fixed size, with an initials or icon fallback, an optional status dot, and an optional crop-and-upload flow. |
 | [File](./file.md) | A card for one file that shows its name, size, date, and type over a preview, with download and remove buttons and an upload status. |
+| [Attachment](./attachment.md) | A compact chip for a file, as in a chat composer or message: a thumbnail or file-type icon, the name, type and size, upload states, and download and remove buttons. Pressing it opens the file in a viewer. |
 | [Tag](./tag.md) | A compact label chip with Tag.Text and Tag.Icon subcomponents. |
 | [Timeline](./timeline.md) | A Timeline that renders a list of events joined by a line, vertically or horizontally. |
 | [Type Table](./type-table.md) | A documentation table that lists properties with their types. |
 | [Story](./story.md) | A documentation block that displays a component with a Props panel of controls that update it, plus variants, fixed props, and a title and description. |
 | [File Tree](./file-tree.md) | A FileTree component that renders a hierarchical file structure using File leaves and expandable Folder branches. |
+| [File Manager](./file-manager.md) | A drive explorer for a remote Cloudflare R2 bucket, with a folder tree, a storage meter, folder cards, a sortable file table, uploads by button or drag and drop, previews, downloads, and deletes. |
 | [Breadcrumb](./breadcrumb.md) | A breadcrumb trail of Breadcrumb.Item links followed by the current page name. |
 | [Pagination](./pagination.md) | A page navigation bar with previous and next buttons, first and last page buttons, and a sliding window of page numbers with ellipses. |
 | [Stepper](./stepper.md) | A multi-step wizard built on Tamagui Tabs with a vertical header list that marks completed and current steps with check icons, plus optional step numbers. |
+| [Schedule](./schedule.md) | A large week calendar with an hour rail, Day and Week views, a New button that opens the New appointment form in a modal, and a details drawer that edits or removes an event. |
+| [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
+| [Chat Client](./chat-client.md) | A team chat block for a Matrix-style server: channels, direct conversations, and invitations with search and unread counts; messages grouped by day and author with reactions, replies, threads, edits, and read receipts; and a composer for text, emoji, and files. |
+| [OAuth Consent](./oauth-consent.md) | An OAuth consent screen that asks the user to let an app access their account, with a workspace picker, the permissions asked for, and Cancel and Authorize buttons. |
+| [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
 | [Accordion](./accordion.md) | A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. |
 | [Collapsible](./collapsible.md) | A single disclosure panel built on Accordion, with Collapsible.Header and Collapsible.Content subcomponents and a chevron icon. |
@@ -136,6 +144,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Bar Chart](./bar-chart.md) | A composable bar chart built on Recharts and the shared Cyclone chart parts. |
 | [Line Chart](./line-chart.md) | A composable line chart built on Recharts and the shared Cyclone chart parts. |
 | [Composed Chart](./composed-chart.md) | A composable chart that draws bars and lines on the same axes, built on Recharts and the shared Cyclone chart parts. |
+| [Candlestick Chart](./candlestick-chart.md) | A candlestick chart for open, high, low and close prices, built on Recharts and the shared Cyclone chart parts. |
 | [Pie Chart](./pie-chart.md) | A composable pie and donut chart built on Recharts and the shared Cyclone chart parts. |
 | [Radar Chart](./radar-chart.md) | A composable radar chart built on Recharts and the shared Cyclone chart parts. |
 | [Radial Chart](./radial-chart.md) | A composable radial bar chart built on Recharts and the shared Cyclone chart parts. |
@@ -172,6 +181,35 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Color Compositions](./color-compositions.md) | An animated display component reproducing Ellsworth Kelly's "Colors for a Large Wall" as a grid of colored panels. |
 | [Scramble Animation](./scramble-animation.md) | Decodes its text from random characters on mount and scrambles the characters near the pointer. |
 | [Topographic Background](./topographic-background.md) | A full-bleed topographic map background. The interactive variant warps the contours with WebGL and paints color in under the pointer. |
+
+## AI
+
+| Component | Purpose |
+| --- | --- |
+| [Chat](./chat.md) | The thread of a conversation with an agent: a scrolling transcript that moves a new turn near the top, lets its reply stream in below, and follows it only while the reader stays at the end. |
+| [Prompt Message](./prompt-message.md) | One turn of a conversation: the person's message in a bubble or the agent's reply, with an avatar, a header, and copy, feedback and retry actions. |
+| [Prompt Input](./prompt-input.md) | The field a person types a message to an agent in, with attached files, a text box that grows, tools, and a submit button that shows the reply's status. |
+| [Suggestion](./suggestion.md) | A row of prompts that the person can send in one press. It scrolls sideways when the prompts don't fit. |
+| [Checkpoint](./checkpoint.md) | A marker in a conversation that the person can restore the work to, as a divider, a bordered row or an inline label. |
+| [Model Selector](./model-selector.md) | A menu for picking the model (or effort) a prompt is sent to, from a ghost trigger in the prompt input's footer. |
+| [AI Usage List](./ai-usage-list.md) | A log of AI API requests with their status, endpoint, model, tokens, latency, and cost, which open one at a time into their details, and a card of plan limits and usage across providers and models. |
+| [Context](./context.md) | A meter of how much of the model's context window a conversation uses, with a card that breaks the tokens and cost down. |
+| [Trace](./trace.md) | The building block of the AI components: lines that report what an agent did, each with an icon, a title, a status and an optional expandable detail. |
+| [Reasoning](./reasoning.md) | A line that reads "Thinking" while the model reasons and "Thought for Ns" when it is done, opening to show the reasoning. |
+| [Chain of Thought](./chain-of-thought.md) | An agent's research steps, with search results and images, under a summary line that opens while it works. |
+| [Plan](./plan.md) | A plan an agent made before it starts: a title, a description and its steps, each done, running or pending. |
+| [Task](./task.md) | A task an agent works through, whose status follows its steps: running, failed or done. |
+| [Queue](./queue.md) | An agent's to-do list, in "to do" and "completed" sections that open into each item's details. |
+| [Tool](./tool.md) | A tool call: a line that reads Running, Ran, Failed or Denied, opening to the call's input and output. |
+| [Confirmation](./confirmation.md) | A request for the person to approve or deny a tool call, and the answer once they give it. |
+| [Terminal](./terminal.md) | A command an agent ran, with its streaming output, exit code, and copy and clear buttons. |
+| [Run Log](./run-log.md) | A run's status, elapsed time and Stop button, with tabs for its steps and a terminal-style log you can filter by level. |
+| [Subagent](./subagent.md) | A subagent an agent started, with its model, instructions, tool calls and output. |
+| [Sources](./sources.md) | A "Used N sources" line that opens into the links a reply drew on. |
+| [Inline Citation](./inline-citation.md) | A citation in the text of a reply that shows its sources in a card on hover, focus or press. |
+| [Stack Trace](./stack-trace.md) | A JavaScript error with its stack: the error, your own frames, and the framework frames folded away. |
+| [Test Results](./test-results.md) | A test run's summary, suites and tests, each passed, failed, skipped or running, opening to the failures. |
+| [Email Client](./email-client.md) | An email client block ported from Cloudflare's Agentic Inbox: folders, a conversation list, threads, a compose form with a rich text editor, mailboxes, settings, and an AI agent panel with an MCP tab. |
 
 ## Utilities
 

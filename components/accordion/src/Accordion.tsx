@@ -36,7 +36,12 @@ import { AccordionToggle } from "@cyclone-ui/icons/vectors";
 import { isString } from "@stryke/type-checks/is-string";
 import type { AccordionSingleProps } from "@tamagui/accordion";
 import { Accordion as TamaguiAccordion } from "@tamagui/accordion";
-import type { GetProps, TamaguiElement } from "@tamagui/core";
+import type {
+  ColorTokens,
+  FontSizeTokens,
+  GetProps,
+  TamaguiElement
+} from "@tamagui/core";
 import {
   createStyledContext,
   createStyledHOC,
@@ -539,7 +544,23 @@ const AccordionItemHeader = styled(TamaguiAccordion.Trigger, {
 
 const AccordionItemHeaderImpl = createStyledHOC(
   AccordionItemHeader,
-  ({ children, ...props }, forwardedRef) => {
+  (
+    {
+      children,
+      iconSize = "6xl",
+      iconColor,
+      ...props
+    }: GetProps<typeof AccordionItemHeader> & {
+      /** The size of the toggle or chevron icon (a `size` token or pixels). */
+      iconSize?: number | FontSizeTokens;
+      /**
+       * The toggle or chevron icon's color, in place of the variant's
+       * foreground (`primary` on surfaces). Takes hover and group clauses.
+       */
+      iconColor?: ColorTokens | string;
+    },
+    forwardedRef
+  ) => {
     const {
       numbered,
       direction,
@@ -579,12 +600,16 @@ const AccordionItemHeaderImpl = createStyledHOC(
         <Text
           display="flex"
           transition="250ms"
-          color={foreground ?? "primary group-hover/accordion:primary-hovered"}>
+          color={
+            iconColor ??
+            foreground ??
+            "primary group-hover/accordion:primary-hovered"
+          }>
           {icon === "toggle" && (
             <AccordionToggle
               isExpanded={open}
               color="currentColor"
-              size="6xl"
+              size={iconSize}
               strokeWidth={3.25}
             />
           )}
@@ -600,7 +625,11 @@ const AccordionItemHeaderImpl = createStyledHOC(
               alignItems="center"
               justifyContent="center"
               pointerEvents="none">
-              <ChevronDown aria-hidden={true} color="currentColor" size="6xl" />
+              <ChevronDown
+                aria-hidden={true}
+                color="currentColor"
+                size={iconSize}
+              />
             </View>
           )}
         </Text>

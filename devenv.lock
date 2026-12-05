@@ -3,11 +3,11 @@
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1794919186,
-        "narHash": "sha256-28wJt3wsO/UqPMKI3plQtQF4TkBFTbRgxF2Vkj22a6M=",
+        "lastModified": 1796228890,
+        "narHash": "sha256-faUKt1h9YsgD297YVubEONouvopJa2JgtNjb4YBsAh8=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "8efcb88c3fc5d110b0f1c499e01156cab23011d1",
+        "rev": "a025877b8bdbb50e5c372a91414f8351ad35e442",
         "type": "github"
       },
       "original": {
@@ -63,11 +63,11 @@
     "storm-ops": {
       "flake": false,
       "locked": {
-        "lastModified": 1794305497,
-        "narHash": "sha256-8ZTRf7O9GylbZKbGsGu48yea/JqiuYtOd+Edt41yKB0=",
+        "lastModified": 1795132725,
+        "narHash": "sha256-xRc/QIhd78FDkc7jZn2VcteDa1isEAUYqv0la/InloM=",
         "owner": "storm-software",
         "repo": "storm-ops",
-        "rev": "00f0f919cc0963b528a5d6d99e9373a03c4517c2",
+        "rev": "30728b1795cd201c9057b43ec16b11040111ab21",
         "type": "github"
       },
       "original": {

@@ -4706,7 +4706,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.container",
       type: "dimension",
-      value: "var(--border-radius-2xl)",
+      value: "var(--border-radius-xl)",
       cssVar: "--cu-border-radius-container",
       description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
@@ -4736,7 +4736,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.button",
       type: "dimension",
-      value: "var(--border-radius-lg)",
+      value: "var(--border-radius-md)",
       cssVar: "--cu-border-radius-button",
       description:
         "Corner radius for triggers and other pressable elements (8px, `border-radius.lg`). Used by Button, Badge, DatePicker triggers, SearchInput results, Select items, Tabs triggers and CodeBlock header controls. Circular and rounded Button variants override it.",
@@ -10171,7 +10171,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.container",
       type: "dimension",
-      value: "var(--border-radius-2xl)",
+      value: "var(--border-radius-xl)",
       cssVar: "--cu-border-radius-container",
       description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
@@ -10201,7 +10201,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.button",
       type: "dimension",
-      value: "var(--border-radius-lg)",
+      value: "var(--border-radius-md)",
       cssVar: "--cu-border-radius-button",
       description:
         "Corner radius for triggers and other pressable elements (8px, `border-radius.lg`). Used by Button, Badge, DatePicker triggers, SearchInput results, Select items, Tabs triggers and CodeBlock header controls. Circular and rounded Button variants override it.",
@@ -15636,7 +15636,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.container",
       type: "dimension",
-      value: "var(--border-radius-2xl)",
+      value: "var(--border-radius-xl)",
       cssVar: "--cu-border-radius-container",
       description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
@@ -15666,7 +15666,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.button",
       type: "dimension",
-      value: "var(--border-radius-lg)",
+      value: "var(--border-radius-md)",
       cssVar: "--cu-border-radius-button",
       description:
         "Corner radius for triggers and other pressable elements (8px, `border-radius.lg`). Used by Button, Badge, DatePicker triggers, SearchInput results, Select items, Tabs triggers and CodeBlock header controls. Circular and rounded Button variants override it.",
@@ -21102,7 +21102,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.container",
       type: "dimension",
-      value: "var(--border-radius-2xl)",
+      value: "var(--border-radius-xl)",
       cssVar: "--cu-border-radius-container",
       description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
@@ -21132,7 +21132,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.button",
       type: "dimension",
-      value: "var(--border-radius-lg)",
+      value: "var(--border-radius-md)",
       cssVar: "--cu-border-radius-button",
       description:
         "Corner radius for triggers and other pressable elements (8px, `border-radius.lg`). Used by Button, Badge, DatePicker triggers, SearchInput results, Select items, Tabs triggers and CodeBlock header controls. Circular and rounded Button variants override it.",
@@ -26568,7 +26568,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.container",
       type: "dimension",
-      value: "var(--border-radius-2xl)",
+      value: "var(--border-radius-xl)",
       cssVar: "--cu-border-radius-container",
       description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
@@ -26598,7 +26598,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.button",
       type: "dimension",
-      value: "var(--border-radius-lg)",
+      value: "var(--border-radius-md)",
       cssVar: "--cu-border-radius-button",
       description:
         "Corner radius for triggers and other pressable elements (8px, `border-radius.lg`). Used by Button, Badge, DatePicker triggers, SearchInput results, Select items, Tabs triggers and CodeBlock header controls. Circular and rounded Button variants override it.",
@@ -32034,7 +32034,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.container",
       type: "dimension",
-      value: "var(--border-radius-2xl)",
+      value: "var(--border-radius-xl)",
       cssVar: "--cu-border-radius-container",
       description:
         "Corner radius for large framed regions that group other content (8px, `border-radius.xl`). Used by Container, Accordion, Callout, CodeBlock, FileTree, FilePicker, Table, Stepper and InlineCodeText.",
@@ -32064,7 +32064,7 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
     {
       path: "border-radius.button",
       type: "dimension",
-      value: "var(--border-radius-lg)",
+      value: "var(--border-radius-md)",
       cssVar: "--cu-border-radius-button",
       description:
         "Corner radius for triggers and other pressable elements (8px, `border-radius.lg`). Used by Button, Badge, DatePicker triggers, SearchInput results, Select items, Tabs triggers and CodeBlock header controls. Circular and rounded Button variants override it.",

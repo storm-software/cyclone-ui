@@ -2,6 +2,142 @@
 
 # Changelog for Cyclone UI - Confetti Burst
 
+## [0.0.102](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.102) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.101**
+
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.101) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.100**
+
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.100) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.99**
+
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.99) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.98**
+
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.98) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.97**
+
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.97) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.96**
+
+## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.96) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.95**
+
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.95) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.94**
+
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.94) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.93**
+
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.93) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.92**
+
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.92) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.91**
+
+## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.91) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.90**
+
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.90) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.89**
+
+## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.89) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.88**
+
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.88) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.87**
+
+## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.87) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.86**
+
+## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.86) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.85**
+
+## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.85) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.84**
+
+## [0.0.84](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.84) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.83**
+
+## [0.0.83](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.83) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.82**
+
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.82) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.81**
+
+## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.81) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.80**
+
 ## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.80) (11/18/2026)
 
 ### Updated Dependencies

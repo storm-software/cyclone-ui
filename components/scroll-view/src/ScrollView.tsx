@@ -32,13 +32,17 @@ export const SCROLL_VIEW_CLASS_NAME = "cyclone-scroll-view";
 // the scroll view's outer edge without adding padding around the content.
 // The inner (padding-box) radius is the outer radius minus the border width,
 // so the border-side radii add `lg` back to keep the visible 6px thumb fully
-// rounded instead of clipped flat on that side.
+// rounded instead of clipped flat on that side. Matching `lg` track margins
+// keep both ends of the thumb the same distance from the scroll view's edges.
+// Touch screens can't hover, so they always show the thumb.
 export const SCROLL_VIEW_STYLES = `
 @property --cyclone-scroll-view-thumb { syntax: "<color>"; inherits: true; initial-value: transparent; }
 .${SCROLL_VIEW_CLASS_NAME} { --cyclone-scroll-view-thumb: transparent; transition: --cyclone-scroll-view-thumb 200ms ease-out, scrollbar-color 200ms ease-out; }
-.${SCROLL_VIEW_CLASS_NAME}:hover { --cyclone-scroll-view-thumb: var(--subtle); }
+.${SCROLL_VIEW_CLASS_NAME}:hover { --cyclone-scroll-view-thumb: color-mix(in srgb, var(--subtle) 70%, black); }
 .${SCROLL_VIEW_CLASS_NAME}::-webkit-scrollbar { width: calc(6px + var(--t-space-lg)); height: calc(6px + var(--t-space-lg)); background: transparent; }
 .${SCROLL_VIEW_CLASS_NAME}::-webkit-scrollbar-track { background: transparent; }
+.${SCROLL_VIEW_CLASS_NAME}::-webkit-scrollbar-track:vertical { margin-block: var(--t-space-lg); }
+.${SCROLL_VIEW_CLASS_NAME}::-webkit-scrollbar-track:horizontal { margin-inline: var(--t-space-lg); }
 .${SCROLL_VIEW_CLASS_NAME}:hover::-webkit-scrollbar, .${SCROLL_VIEW_CLASS_NAME}:hover::-webkit-scrollbar-track { background: color-mix(in srgb, var(--sunken) 0%, transparent); }
 .${SCROLL_VIEW_CLASS_NAME}::-webkit-scrollbar-thumb { background-color: var(--cyclone-scroll-view-thumb); background-clip: padding-box; border: 0 solid transparent; }
 .${SCROLL_VIEW_CLASS_NAME}::-webkit-scrollbar-thumb:vertical { border-right-width: var(--t-space-lg); border-radius: 3px calc(3px + var(--t-space-lg)) calc(3px + var(--t-space-lg)) 3px / 3px; }
@@ -50,6 +54,12 @@ export const SCROLL_VIEW_STYLES = `
   .${SCROLL_VIEW_CLASS_NAME} { scrollbar-color: transparent transparent; }
   .${SCROLL_VIEW_CLASS_NAME}:hover { scrollbar-color: var(--subtle-hovered) transparent; }
 }
+@media (hover: none), (any-pointer: coarse) {
+  .${SCROLL_VIEW_CLASS_NAME} { --cyclone-scroll-view-thumb: color-mix(in srgb, var(--subtle) 70%, black); }
+  @supports not selector(::-webkit-scrollbar) {
+    .${SCROLL_VIEW_CLASS_NAME} { scrollbar-color: color-mix(in srgb, var(--subtle) 70%, black) transparent; }
+  }
+}
 `;
 
 // Built on Tamagui's `ScrollView` (a DOM `WebScrollView` on web) rather than
@@ -59,11 +69,9 @@ const ScrollViewFrame = styled(
   TamaguiScrollView,
   {
     displayName: "ScrollView",
+    // No `scrollbar-gutter`: with `overflow: auto`, the scrollbar only takes
+    // space once the content overflows, so content that fits stays centered.
     scrollEnabled: true,
-    // Reserve the native scrollbar gutter even when `overflowY: "auto"`
-    // hides its inactive scrollbar. `style` passes this web-only CSS property
-    // through React Native Web instead of treating it as a Tamagui style prop.
-    style: { scrollbarGutter: "stable" } as any,
 
     variants: {
       size: {

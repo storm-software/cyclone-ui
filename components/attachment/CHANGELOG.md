@@ -1,0 +1,43 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Attachment
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.4) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+- Updated **button** to **v0.6.121**
+- Updated **bytes-text** to **v0.5.112**
+- Updated **file-viewer-dialog** to **v0.0.15**
+- Updated **helpers** to **v0.3.114**
+- Updated **icons** to **v0.0.115**
+- Updated **state** to **v0.0.116**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.3) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+- Updated **button** to **v0.6.120**
+- Updated **bytes-text** to **v0.5.111**
+- Updated **file-viewer-dialog** to **v0.0.14**
+- Updated **helpers** to **v0.3.113**
+- Updated **icons** to **v0.0.114**
+- Updated **state** to **v0.0.115**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.2) (12/03/2026)
+
+### Features
+
+- **chat-client:** Initial check-in of the Chat Client component package ([2a5c503bf](https://github.com/storm-software/cyclone-ui/commit/2a5c503bf))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **bytes-text** to **v0.5.110**
+- Updated **file-viewer-dialog** to **v0.0.13**
+- Updated **helpers** to **v0.3.112**
+- Updated **icons** to **v0.0.113**
+- Updated **state** to **v0.0.114**

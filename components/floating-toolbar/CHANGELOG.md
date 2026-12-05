@@ -2,6 +2,324 @@
 
 # Changelog for Cyclone UI - Floating Toolbar
 
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.61) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.112**
+- Updated **button** to **v0.6.121**
+- Updated **circular-progress** to **v0.0.110**
+- Updated **collapsible** to **v0.3.116**
+- Updated **container** to **v0.6.119**
+- Updated **divider** to **v0.0.108**
+- Updated **icons** to **v0.0.115**
+- Updated **table-of-contents** to **v0.0.116**
+- Updated **toggle-group** to **v0.0.109**
+
+## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.60) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.111**
+- Updated **button** to **v0.6.120**
+- Updated **circular-progress** to **v0.0.109**
+- Updated **collapsible** to **v0.3.115**
+- Updated **container** to **v0.6.118**
+- Updated **divider** to **v0.0.107**
+- Updated **icons** to **v0.0.114**
+- Updated **table-of-contents** to **v0.0.115**
+- Updated **toggle-group** to **v0.0.108**
+
+## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.59) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.110**
+- Updated **button** to **v0.6.119**
+- Updated **circular-progress** to **v0.0.108**
+- Updated **collapsible** to **v0.3.114**
+- Updated **container** to **v0.6.117**
+- Updated **divider** to **v0.0.106**
+- Updated **icons** to **v0.0.113**
+- Updated **table-of-contents** to **v0.0.114**
+- Updated **toggle-group** to **v0.0.107**
+
+## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.58) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.109**
+- Updated **button** to **v0.6.118**
+- Updated **circular-progress** to **v0.0.107**
+- Updated **collapsible** to **v0.3.113**
+- Updated **container** to **v0.6.116**
+- Updated **divider** to **v0.0.105**
+- Updated **icons** to **v0.0.112**
+- Updated **table-of-contents** to **v0.0.113**
+- Updated **toggle-group** to **v0.0.106**
+
+## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.57) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.108**
+- Updated **button** to **v0.6.117**
+- Updated **circular-progress** to **v0.0.106**
+- Updated **collapsible** to **v0.3.112**
+- Updated **container** to **v0.6.115**
+- Updated **divider** to **v0.0.104**
+- Updated **icons** to **v0.0.111**
+- Updated **table-of-contents** to **v0.0.112**
+- Updated **toggle-group** to **v0.0.105**
+
+## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.56) (12/03/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.107**
+- Updated **button** to **v0.6.116**
+- Updated **circular-progress** to **v0.0.105**
+- Updated **collapsible** to **v0.3.111**
+- Updated **container** to **v0.6.114**
+- Updated **divider** to **v0.0.103**
+- Updated **icons** to **v0.0.110**
+- Updated **table-of-contents** to **v0.0.111**
+- Updated **toggle-group** to **v0.0.104**
+
+## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.55) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.106**
+- Updated **button** to **v0.6.115**
+- Updated **circular-progress** to **v0.0.104**
+- Updated **collapsible** to **v0.3.110**
+- Updated **container** to **v0.6.113**
+- Updated **divider** to **v0.0.102**
+- Updated **icons** to **v0.0.109**
+- Updated **table-of-contents** to **v0.0.110**
+- Updated **toggle-group** to **v0.0.103**
+
+## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.54) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.105**
+- Updated **button** to **v0.6.114**
+- Updated **circular-progress** to **v0.0.103**
+- Updated **collapsible** to **v0.3.109**
+- Updated **container** to **v0.6.112**
+- Updated **divider** to **v0.0.101**
+- Updated **icons** to **v0.0.108**
+- Updated **table-of-contents** to **v0.0.109**
+- Updated **toggle-group** to **v0.0.102**
+
+## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.53) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.104**
+- Updated **button** to **v0.6.113**
+- Updated **circular-progress** to **v0.0.102**
+- Updated **collapsible** to **v0.3.108**
+- Updated **container** to **v0.6.111**
+- Updated **divider** to **v0.0.100**
+- Updated **icons** to **v0.0.107**
+- Updated **table-of-contents** to **v0.0.108**
+- Updated **toggle-group** to **v0.0.101**
+
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.52) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.103**
+- Updated **button** to **v0.6.112**
+- Updated **circular-progress** to **v0.0.101**
+- Updated **collapsible** to **v0.3.107**
+- Updated **container** to **v0.6.110**
+- Updated **divider** to **v0.0.99**
+- Updated **icons** to **v0.0.106**
+- Updated **table-of-contents** to **v0.0.107**
+- Updated **toggle-group** to **v0.0.100**
+
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.51) (11/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.102**
+- Updated **button** to **v0.6.111**
+- Updated **circular-progress** to **v0.0.100**
+- Updated **collapsible** to **v0.3.106**
+- Updated **container** to **v0.6.109**
+- Updated **divider** to **v0.0.98**
+- Updated **icons** to **v0.0.105**
+- Updated **table-of-contents** to **v0.0.106**
+- Updated **toggle-group** to **v0.0.99**
+
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.50) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.110**
+
+## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.49) (11/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.101**
+- Updated **button** to **v0.6.109**
+- Updated **circular-progress** to **v0.0.99**
+- Updated **collapsible** to **v0.3.105**
+- Updated **container** to **v0.6.108**
+- Updated **divider** to **v0.0.97**
+- Updated **icons** to **v0.0.104**
+- Updated **table-of-contents** to **v0.0.105**
+- Updated **toggle-group** to **v0.0.98**
+
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.48) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.100**
+- Updated **button** to **v0.6.108**
+- Updated **circular-progress** to **v0.0.98**
+- Updated **collapsible** to **v0.3.104**
+- Updated **container** to **v0.6.107**
+- Updated **divider** to **v0.0.96**
+- Updated **icons** to **v0.0.103**
+- Updated **table-of-contents** to **v0.0.104**
+- Updated **toggle-group** to **v0.0.97**
+
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.47) (11/26/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.99**
+- Updated **button** to **v0.6.107**
+- Updated **circular-progress** to **v0.0.97**
+- Updated **collapsible** to **v0.3.103**
+- Updated **container** to **v0.6.106**
+- Updated **divider** to **v0.0.95**
+- Updated **icons** to **v0.0.102**
+- Updated **table-of-contents** to **v0.0.103**
+- Updated **toggle-group** to **v0.0.96**
+
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.46) (11/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.98**
+- Updated **button** to **v0.6.106**
+- Updated **circular-progress** to **v0.0.96**
+- Updated **collapsible** to **v0.3.102**
+- Updated **container** to **v0.6.105**
+- Updated **divider** to **v0.0.94**
+- Updated **icons** to **v0.0.101**
+- Updated **table-of-contents** to **v0.0.102**
+- Updated **toggle-group** to **v0.0.95**
+
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.45) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.97**
+- Updated **button** to **v0.6.105**
+- Updated **circular-progress** to **v0.0.95**
+- Updated **collapsible** to **v0.3.101**
+- Updated **container** to **v0.6.104**
+- Updated **divider** to **v0.0.93**
+- Updated **icons** to **v0.0.100**
+- Updated **table-of-contents** to **v0.0.101**
+- Updated **toggle-group** to **v0.0.94**
+
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.44) (11/24/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.96**
+- Updated **button** to **v0.6.104**
+- Updated **circular-progress** to **v0.0.94**
+- Updated **collapsible** to **v0.3.100**
+- Updated **container** to **v0.6.103**
+- Updated **divider** to **v0.0.92**
+- Updated **icons** to **v0.0.99**
+- Updated **table-of-contents** to **v0.0.100**
+- Updated **toggle-group** to **v0.0.93**
+
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.43) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.95**
+- Updated **button** to **v0.6.103**
+- Updated **circular-progress** to **v0.0.93**
+- Updated **collapsible** to **v0.3.99**
+- Updated **container** to **v0.6.102**
+- Updated **divider** to **v0.0.91**
+- Updated **icons** to **v0.0.98**
+- Updated **table-of-contents** to **v0.0.99**
+- Updated **toggle-group** to **v0.0.92**
+
+## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.42) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.94**
+- Updated **button** to **v0.6.102**
+- Updated **circular-progress** to **v0.0.92**
+- Updated **collapsible** to **v0.3.98**
+- Updated **container** to **v0.6.101**
+- Updated **divider** to **v0.0.90**
+- Updated **icons** to **v0.0.97**
+- Updated **table-of-contents** to **v0.0.98**
+- Updated **toggle-group** to **v0.0.91**
+
+## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.41) (11/19/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.93**
+- Updated **button** to **v0.6.101**
+- Updated **circular-progress** to **v0.0.91**
+- Updated **collapsible** to **v0.3.97**
+- Updated **container** to **v0.6.100**
+- Updated **divider** to **v0.0.89**
+- Updated **icons** to **v0.0.96**
+- Updated **table-of-contents** to **v0.0.97**
+- Updated **toggle-group** to **v0.0.90**
+
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.40) (11/19/2026)
+
+### Bug Fixes
+
+- **field:** Clean up the display of the `above` label variant ([7102d4423](https://github.com/storm-software/cyclone-ui/commit/7102d4423))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.92**
+- Updated **button** to **v0.6.100**
+- Updated **circular-progress** to **v0.0.90**
+- Updated **collapsible** to **v0.3.96**
+- Updated **container** to **v0.6.99**
+- Updated **divider** to **v0.0.88**
+- Updated **icons** to **v0.0.95**
+- Updated **table-of-contents** to **v0.0.96**
+- Updated **toggle-group** to **v0.0.89**
+
+## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.39) (11/18/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.91**
+- Updated **button** to **v0.6.99**
+- Updated **circular-progress** to **v0.0.89**
+- Updated **collapsible** to **v0.3.95**
+- Updated **container** to **v0.6.98**
+- Updated **divider** to **v0.0.87**
+- Updated **icons** to **v0.0.94**
+- Updated **table-of-contents** to **v0.0.95**
+- Updated **toggle-group** to **v0.0.88**
+
 ## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.38) (11/18/2026)
 
 ### Updated Dependencies

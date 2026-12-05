@@ -170,23 +170,27 @@ const ToggleIndicator = styled(View, {
   paddingHorizontal: "2xl",
   borderRadius: "tab",
   borderWidth: 1,
-  borderColor: "transparent",
-  backgroundColor: "transparent",
+  // Off: the `-inactive` shades, as a variant's indicator uses.
+  borderColor: "hairline-inactive",
+  backgroundColor: "surface-inactive group-hover/toggle:surface-hovered",
   boxShadow: "none",
 
   variants: {
+    // On: the `-active` shades.
     active: {
       true: {
-        backgroundColor: "surface group-hover/toggle:surface-hovered",
+        backgroundColor: "surface-active",
         boxShadow: "sm",
         borderWidth: 1,
-        borderColor: "hairline"
+        borderColor: "hairline-active"
       }
     },
 
+    // No chrome until pressed (see `pressedBackgroundColor`) or hovered.
     borderless: {
       true: {
-        borderColor: "transparent group-hover/toggle:transparent"
+        borderColor: "transparent group-hover/toggle:transparent",
+        backgroundColor: "transparent"
       }
     },
 
@@ -217,7 +221,7 @@ export const ToggleText = styled(Text, {
   transition: "200ms",
   userSelect: "none",
   whiteSpace: "nowrap",
-  color: "subtle group-hover/toggle:ink",
+  color: "ink-inactive group-hover/toggle:ink",
 
   variants: {
     textSize: styled.dynamic<FormControlSize>(
@@ -240,7 +244,7 @@ export const ToggleText = styled(Text, {
 
     active: {
       true: {
-        color: "emphasis"
+        color: "emphasis-active"
       }
     }
   } as const,
@@ -249,6 +253,24 @@ export const ToggleText = styled(Text, {
     textSize: "md",
     active: false
   }
+});
+
+/** Which side's corners to square off: the start, the end, or both. */
+export type ToggleSquareCorners = "start" | "end" | "both";
+
+/**
+ * Corner radii that square off a toggle's `start` or `end` corners (or both),
+ * such as where it meets its neighbors in a `ToggleGroup`.
+ */
+export const getSquareCornerStyle = (corners?: ToggleSquareCorners) => ({
+  ...((corners === "start" || corners === "both") && {
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0
+  }),
+  ...((corners === "end" || corners === "both") && {
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0
+  })
 });
 
 export interface ToggleProps extends Omit<
@@ -282,7 +304,7 @@ export interface ToggleProps extends Omit<
   children?: ReactNode | ((pressed: boolean) => ReactNode);
   /**
    * The indicator color while pressed and `borderless` without a `variant`.
-   * Defaults to `subtle`.
+   * Defaults to `surface-active`.
    */
   pressedBackgroundColor?: string;
   /**
@@ -290,6 +312,12 @@ export interface ToggleProps extends Omit<
    * `variant`. Defaults to none.
    */
   hoveredBackgroundColor?: string;
+  /**
+   * Square off the frame's and indicator's corners on one side (`start`,
+   * `end`) or `both`, where the toggle meets its neighbors. `ToggleGroup`
+   * sets it on its items.
+   */
+  squareCorners?: ToggleSquareCorners;
 }
 
 /**
@@ -311,8 +339,9 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
       borderless = false,
       circular = false,
       rounded = false,
-      pressedBackgroundColor = "subtle",
+      pressedBackgroundColor = "surface-active",
       hoveredBackgroundColor,
+      squareCorners,
       children,
       ...props
     },
@@ -367,6 +396,7 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
           alignSelf: "auto",
           flexGrow: 0
         })}
+        {...getSquareCornerStyle(squareCorners)}
         aria-pressed={pressed}
         aria-readonly={readOnly || undefined}
         aria-invalid={invalid || undefined}
@@ -397,7 +427,8 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
           {...(shadowStyle === "flat" &&
             !variant && {
               borderColor: "transparent group-hover/toggle:transparent"
-            })}>
+            })}
+          {...getSquareCornerStyle(squareCorners)}>
           {variant && (
             <ContainerBackground
               variant={variant}

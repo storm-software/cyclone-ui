@@ -7,7 +7,7 @@ component:
   name: article-page
   package: "@cyclone-ui/article-page"
   stories:
-    - title: Layouts/ArticlePage
+    - title: Blocks/ArticlePage
       file: components/article-page/src/ArticlePage.stories.tsx
 ---
 
@@ -171,4 +171,4 @@ See [Table of contents](./table-of-contents.md) for `TableOfContentsItem`.
 ## Source
 
 - [`components/article-page/src/ArticlePage.tsx`](../../../components/article-page/src/ArticlePage.tsx)
-- [`components/article-page/src/ArticlePage.stories.tsx`](../../../components/article-page/src/ArticlePage.stories.tsx) (title: `Layouts/ArticlePage`)
+- [`components/article-page/src/ArticlePage.stories.tsx`](../../../components/article-page/src/ArticlePage.stories.tsx) (title: `Blocks/ArticlePage`)

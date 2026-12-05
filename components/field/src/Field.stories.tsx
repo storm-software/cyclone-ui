@@ -276,9 +276,22 @@ export const FloatingWithDetails: Story = {
   render: renderWithDetails("floating"),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const control = canvas.getByTestId("field-message-state");
+    const gapBelowControl = (message: HTMLElement) => {
+      const translation = new DOMMatrix(getComputedStyle(message).transform);
+
+      return (
+        message.getBoundingClientRect().top -
+        translation.m42 -
+        control.getBoundingClientRect().bottom
+      );
+    };
 
     await waitFor(async () =>
       expect(canvas.getByText("Supporting details text")).toBeVisible()
+    );
+    const detailsGap = gapBelowControl(
+      canvas.getByText("Supporting details text")
     );
     await userEvent.click(
       canvas.getByRole("button", { name: "Validate field" })
@@ -289,5 +302,11 @@ export const FloatingWithDetails: Story = {
         canvas.queryByText("Supporting details text")
       ).not.toBeInTheDocument()
     );
+    await waitFor(async () => {
+      const message = canvas.getByText("This is an example validation message");
+      await expect(
+        Math.abs(gapBelowControl(message) - detailsGap)
+      ).toBeLessThan(0.5);
+    });
   }
 };

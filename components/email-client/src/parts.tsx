@@ -1,0 +1,640 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { AlertDialog } from "@cyclone-ui/alert-dialog";
+import { BodyText } from "@cyclone-ui/body-text";
+import type { ButtonProps } from "@cyclone-ui/button";
+import { Button } from "@cyclone-ui/button";
+import type { IconProps } from "@cyclone-ui/icons";
+import type { ToggleProps } from "@cyclone-ui/toggle";
+import { Toggle, ToggleText } from "@cyclone-ui/toggle";
+import type { ToggleGroupItemProps } from "@cyclone-ui/toggle-group";
+import { ToggleGroup } from "@cyclone-ui/toggle-group";
+import { Tooltip } from "@cyclone-ui/tooltip";
+import type { ViewProps } from "@tamagui/core";
+import { Text, useMedia, View } from "@tamagui/core";
+import type {
+  ComponentType,
+  KeyboardEvent,
+  PointerEvent,
+  ReactNode
+} from "react";
+import {
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useRef,
+  useState
+} from "react";
+import { flushSync } from "react-dom";
+import type { EmailClientPanel } from "./panels";
+import { EMAIL_CLIENT_PANEL_WIDTHS } from "./panels";
+
+/** How long the pointer rests on an icon button before its tooltip shows. */
+const TOOLTIP_DELAY = { open: 600 };
+
+export interface EmailClientIconButtonProps extends ButtonProps {
+  /** The tooltip and accessible name. */
+  label: string;
+}
+
+/**
+ * A small ghost icon button with a tooltip. Its child is the icon, which
+ * `Button.Icon` sizes and colors.
+ */
+export const EmailClientIconButton = ({
+  label,
+  color,
+  children,
+  ...props
+}: EmailClientIconButtonProps) => (
+  <Button
+    variant="ghost"
+    size="sm"
+    circular={true}
+    flexGrow={0}
+    tooltip={label}
+    aria-label={label}
+    {...props}>
+    <Button.Icon>
+      {color && isValidElement<IconProps>(children) ? (
+        // `Button.Icon` keeps its own color, so a `Text` around the icon sets
+        // this one at rest; the button's hover and press still brighten it.
+        <Text
+          display="flex"
+          color={
+            `${color} group-hover/button:primary group-press/button:primary` as never
+          }>
+          {/* The icon takes the wrapper's color, as `Button.Icon` would pass
+              it its own. */}
+          {/* eslint-disable-next-line react/no-clone-element */}
+          {cloneElement(children, { size: 16, color: "currentColor" })}
+        </Text>
+      ) : (
+        children
+      )}
+    </Button.Icon>
+  </Button>
+);
+
+export interface EmailClientIconToggleProps extends Omit<
+  ToggleProps,
+  "children"
+> {
+  /** The tooltip and accessible name. */
+  label: string;
+  /** The icon, drawn at 16px like `Button.Icon`. */
+  icon: ComponentType<IconProps>;
+}
+
+/**
+ * A small icon button that stays pressed, such as Bold or the agent panel
+ * button: a borderless, round `Toggle` with a tooltip. The icon is subtle,
+ * turns to ink on hover, and to its `filled` variant in `emphasis` on a filled
+ * circle while pressed.
+ */
+export const EmailClientIconToggle = ({
+  label,
+  pressed,
+  icon: Icon,
+  ...props
+}: EmailClientIconToggleProps) => (
+  <Tooltip delay={TOOLTIP_DELAY} placement="top">
+    <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
+      <Toggle
+        aria-label={label}
+        size="sm"
+        borderless={true}
+        circular={true}
+        hoveredBackgroundColor="surface-hovered"
+        pressed={pressed}
+        {...props}>
+        <ToggleText display="flex" active={pressed}>
+          <Icon
+            aria-hidden={true}
+            size={16}
+            color="currentColor"
+            variant={pressed ? "filled" : "regular"}
+          />
+        </ToggleText>
+      </Toggle>
+    </Tooltip.Trigger>
+    <Tooltip.Content>
+      <View paddingVertical="2xl" paddingHorizontal="3xl">
+        <BodyText>{label}</BodyText>
+      </View>
+    </Tooltip.Content>
+  </Tooltip>
+);
+
+export interface EmailClientToggleItemProps extends Omit<
+  ToggleGroupItemProps,
+  "children"
+> {
+  /** The tooltip and accessible name. */
+  label: string;
+  /** The icon, drawn at 16px. */
+  icon: ComponentType<IconProps>;
+  /** Text after the icon. Without it, the item is icon only. */
+  text?: string;
+}
+
+/**
+ * A `ToggleGroup.Item` with an icon (and optional text) that follows the
+ * pressed state: subtle, ink on hover, `emphasis` while pressed. Icon-only
+ * items show their label in a tooltip.
+ */
+export const EmailClientToggleItem = ({
+  label,
+  icon: Icon,
+  text,
+  ...props
+}: EmailClientToggleItemProps) => {
+  const item = (
+    <ToggleGroup.Item aria-label={text ? undefined : label} {...props}>
+      {(pressed: boolean) => (
+        <>
+          <ToggleText display="flex" active={pressed}>
+            <Icon aria-hidden={true} size={16} color="currentColor" />
+          </ToggleText>
+          {text ? (
+            <ToggleText textSize="sm" active={pressed}>
+              {text}
+            </ToggleText>
+          ) : null}
+        </>
+      )}
+    </ToggleGroup.Item>
+  );
+
+  return text ? (
+    item
+  ) : (
+    <Tooltip delay={TOOLTIP_DELAY} placement="top">
+      <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
+        {item}
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        <View paddingVertical="2xl" paddingHorizontal="3xl">
+          <BodyText>{label}</BodyText>
+        </View>
+      </Tooltip.Content>
+    </Tooltip>
+  );
+};
+
+/**
+ * Focuses the first text field of the dialog it is rendered in. A dialog
+ * focuses its own frame when it opens, so `autoFocus` has no effect; this
+ * passive effect runs after that.
+ */
+export const EmailClientFocusFirstField = () => {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    ref.current
+      ?.closest('[role="dialog"], dialog')
+      ?.querySelector<HTMLElement>("input:not([disabled]), textarea")
+      ?.focus();
+  }, []);
+
+  return <View ref={ref as never} display="none" />;
+};
+
+export interface EmailClientChromeProps {
+  /**
+   * The color of the chrome: in the client, the sidebar, the header, the
+   * list's page bar, the compose footer, and the agent panel's tabs and prompt
+   * footer around the panes; on the mailboxes page, the page around the list.
+   * A color token or a CSS color.
+   *
+   * @defaultValue "sunken"
+   */
+  chromeColor?: string;
+  /**
+   * Drawn behind the chrome, over `chromeColor`, such as a
+   * `<TopographicBackground />` or an SVG. It fills the client (or the
+   * mailboxes page), so one pattern runs through every chrome region; the
+   * panes cover the rest.
+   */
+  chromeBackground?: ReactNode;
+}
+
+/**
+ * Draws a `chromeBackground` over its parent, which must be positioned and a
+ * stacking context (`zIndex={0}`), so it paints under the parent's content.
+ */
+export const EmailClientChromeBackground = ({
+  children
+}: {
+  children?: ReactNode;
+}) =>
+  children ? (
+    <View
+      aria-hidden={true}
+      position="absolute"
+      inset={0}
+      zIndex={-1}
+      overflow="hidden"
+      pointerEvents="none">
+      {children}
+    </View>
+  ) : null;
+
+/** A bar of controls along the top of a pane, over a hairline. */
+export const EmailClientBar = (props: ViewProps) => (
+  <View
+    flexDirection="row"
+    alignItems="center"
+    gap="lg"
+    flexShrink={0}
+    minHeight={60}
+    paddingHorizontal="4xl"
+    paddingVertical="lg"
+    // A pane's own bar, over the client's chrome.
+    backgroundColor="canvas"
+    borderBottomWidth={1}
+    borderBottomColor="hairline"
+    {...props}
+  />
+);
+
+/** A thin vertical line between groups of buttons in a bar. */
+export const EmailClientBarDivider = () => (
+  <View
+    aria-hidden={true}
+    width={1}
+    height={20}
+    marginHorizontal="lg"
+    alignSelf="center"
+    backgroundColor="hairline"
+  />
+);
+
+/**
+ * A small rounded label, such as a thread's message count or "Draft", with
+ * an optional icon before the text.
+ */
+export const EmailClientPill = ({
+  icon: Icon,
+  children,
+  ...props
+}: ViewProps & { icon?: ComponentType<IconProps> }) => (
+  <View
+    flexShrink={0}
+    minWidth={20}
+    flexDirection="row"
+    alignItems="center"
+    justifyContent="center"
+    gap="lg"
+    paddingHorizontal="xl"
+    paddingVertical="xs"
+    borderRadius="tag"
+    backgroundColor="hairline"
+    {...props}>
+    {Icon ? (
+      <Text display="flex" color="ink">
+        <Icon aria-hidden={true} size={12} color="currentColor" />
+      </Text>
+    ) : null}
+    <BodyText size="xs" color="ink" fontWeight="500">
+      {children}
+    </BodyText>
+  </View>
+);
+
+/** An uppercase label over a group, such as "Folders". */
+export const EmailClientOverline = ({
+  children,
+  ...props
+}: Omit<ViewProps, "children"> & { children: string }) => (
+  <View {...props}>
+    <BodyText
+      size="xs"
+      color="subtle"
+      fontWeight="600"
+      textTransform="uppercase"
+      letterSpacing={1}>
+      {children}
+    </BodyText>
+  </View>
+);
+
+export interface EmailClientEmptyStateProps extends ViewProps {
+  /** An icon component, drawn at 48px in the `subtle` color. */
+  icon?: ComponentType<IconProps>;
+  title: string;
+  description?: ReactNode;
+  /** A button under the description, such as Compose. */
+  action?: ReactNode;
+}
+
+/** A centered icon, title, description and action for an empty pane. */
+export const EmailClientEmptyState = ({
+  icon: Icon,
+  title,
+  description,
+  action,
+  children,
+  ...props
+}: EmailClientEmptyStateProps) => (
+  <View
+    alignItems="center"
+    justifyContent="center"
+    gap="2xl"
+    paddingVertical="13xl"
+    paddingHorizontal="7xl"
+    {...props}>
+    {Icon ? (
+      <Text display="flex" color="subtle" marginBottom="xl">
+        <Icon aria-hidden={true} size={48} color="currentColor" />
+      </Text>
+    ) : null}
+    <BodyText
+      render="h3"
+      size="md"
+      color="emphasis"
+      fontWeight="600"
+      textAlign="center">
+      {title}
+    </BodyText>
+    {description ? (
+      <BodyText size="sm" color="subtle" textAlign="center" maxWidth={340}>
+        {description}
+      </BodyText>
+    ) : null}
+    {children}
+    {action ? <View marginTop="2xl">{action}</View> : null}
+  </View>
+);
+
+const RESIZE_STEP = 16;
+
+const clamp = (width: number, min: number, max: number) =>
+  Math.round(Math.min(Math.max(width, min), Math.max(min, max)));
+
+/**
+ * The widest the panel can get: its maximum, or less where its flexible
+ * neighbors (the main column, or the thread beside the list) would get
+ * narrower than their own minimum width.
+ */
+const getMaxWidth = (panel: HTMLElement, max: number) => {
+  let room = 0;
+  for (const sibling of panel.parentElement?.children ?? []) {
+    const style = getComputedStyle(sibling);
+    if (sibling !== panel && Number(style.flexGrow) > 0) {
+      room +=
+        (sibling as HTMLElement).offsetWidth -
+        (Number.parseFloat(style.minWidth) || 0);
+    }
+  }
+
+  return Math.min(max, panel.offsetWidth + Math.max(0, room));
+};
+
+interface EmailClientSplitterDrag {
+  pointerId: number;
+  panel: HTMLElement;
+  startX: number;
+  startWidth: number;
+  max: number;
+  width: number;
+}
+
+export interface EmailClientSplitterProps {
+  panel: EmailClientPanel;
+  /**
+   * The panel edge it sits on: on the `end` edge dragging right widens the
+   * panel, on the `start` edge dragging left does.
+   */
+  edge: "start" | "end";
+  /** The accessible name, such as "Resize sidebar". */
+  label: string;
+  width: number;
+  onWidthChange: (width: number) => void;
+}
+
+/**
+ * The handle on a panel's edge that resizes it by dragging, or with the arrow
+ * keys, Home and End. Render it in the panel, which must be positioned. While
+ * dragging, it sets the panel's width itself, so the panel's content doesn't
+ * re-render on every move; the width is committed on release.
+ */
+export const EmailClientSplitter = ({
+  panel,
+  edge,
+  label,
+  width,
+  onWidthChange
+}: EmailClientSplitterProps) => {
+  const { min, max } = EMAIL_CLIENT_PANEL_WIDTHS[panel];
+  const dragRef = useRef<EmailClientSplitterDrag | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
+  const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
+    const element = event.currentTarget;
+    const frame = element.parentElement;
+    if (event.button !== 0 || !frame) {
+      return;
+    }
+    // Stops the drag from selecting text.
+    event.preventDefault();
+    element.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      pointerId: event.pointerId,
+      panel: frame,
+      startX: event.clientX,
+      // What it shows, which is less than `width` where the window squeezed it.
+      startWidth: frame.offsetWidth,
+      max: getMaxWidth(frame, max),
+      width: frame.offsetWidth
+    };
+    setDragging(true);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    const drag = dragRef.current;
+    if (drag?.pointerId !== event.pointerId) {
+      return;
+    }
+    const delta = event.clientX - drag.startX;
+    drag.width = clamp(
+      drag.startWidth + (edge === "end" ? delta : -delta),
+      min,
+      drag.max
+    );
+    drag.panel.style.width = `${drag.width}px`;
+  };
+
+  const handlePointerEnd = (event: PointerEvent<HTMLElement>) => {
+    const drag = dragRef.current;
+    if (drag?.pointerId !== event.pointerId) {
+      return;
+    }
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    dragRef.current = null;
+    // A drag that didn't move the panel (such as one squeezed to its minimum)
+    // keeps the width it comes back to when there's room again.
+    if (drag.width !== drag.startWidth) {
+      // The new width must be rendered before the panel's style is handed
+      // back to React, or it would flash back to its old width.
+      // eslint-disable-next-line react-dom/no-flush-sync
+      flushSync(() => onWidthChange(drag.width));
+    }
+    drag.panel.style.width = "";
+    setDragging(false);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    const frame = event.currentTarget.parentElement;
+    if (!frame) {
+      return;
+    }
+    const current = frame.offsetWidth;
+    const grow = edge === "end" ? "ArrowRight" : "ArrowLeft";
+    const shrink = edge === "end" ? "ArrowLeft" : "ArrowRight";
+    const next =
+      event.key === grow
+        ? current + RESIZE_STEP
+        : event.key === shrink
+          ? current - RESIZE_STEP
+          : event.key === "Home"
+            ? min
+            : event.key === "End"
+              ? max
+              : undefined;
+    if (next === undefined) {
+      return;
+    }
+    event.preventDefault();
+    onWidthChange(clamp(next, min, getMaxWidth(frame, max)));
+  };
+
+  return (
+    <View
+      role="separator"
+      aria-label={label}
+      aria-orientation="vertical"
+      aria-valuenow={width}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      tabIndex={0}
+      position="absolute"
+      top={0}
+      bottom={0}
+      // Its line covers the panel's border; the rest of it reaches away from
+      // the thread, so it never covers the thread's scrollbar.
+      // (Offsets count from inside the panel's 1px border.)
+      {...(edge === "end" ? { right: -9 } : { left: -2 })}
+      zIndex={10}
+      width={9}
+      alignItems="flex-start"
+      cursor="ew-resize"
+      outlineWidth={0}
+      style={{ touchAction: "none" }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onKeyDown={handleKeyDown}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}>
+      <View
+        width={2}
+        height="100%"
+        backgroundColor={
+          hovered || focused || dragging ? "primary" : "transparent"
+        }
+      />
+    </View>
+  );
+};
+
+export interface EmailClientConfirmProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** The heading, such as "Delete Email". */
+  title: string;
+  /** What will happen, under the heading. */
+  description: ReactNode;
+  /** The confirm button's text, such as "Delete". */
+  action: string;
+  onConfirm: () => void | Promise<void>;
+}
+
+/**
+ * A `danger` confirmation before something is deleted, discarded or cleared.
+ * On large screens it is about 30% of the screen wide; on smaller ones it
+ * spans the screen, inside a small margin.
+ */
+export const EmailClientConfirm = ({
+  open,
+  onOpenChange,
+  title,
+  description,
+  action,
+  onConfirm
+}: EmailClientConfirmProps) => {
+  const wide = !(useMedia()["max-lg"] ?? false);
+
+  return (
+    <AlertDialog theme="danger" open={open} onOpenChange={onOpenChange}>
+      <AlertDialog.Container maxWidth={wide ? "30vw" : undefined}>
+        <AlertDialog.Container.Icon />
+        <AlertDialog.Container.Content>
+          <AlertDialog.Container.Content.Heading>
+            {title}
+          </AlertDialog.Container.Content.Heading>
+          <AlertDialog.Container.Content.Body>
+            {description}
+          </AlertDialog.Container.Content.Body>
+          <View
+            flexDirection="row"
+            // The buttons stack on small screens, where each spans the row.
+            flexWrap="wrap"
+            justifyContent="flex-end"
+            gap="xl"
+            marginTop="xl"
+            width="100%">
+            <AlertDialog.Container.Close>
+              <AlertDialog.Container.Close.Text>
+                Cancel
+              </AlertDialog.Container.Close.Text>
+            </AlertDialog.Container.Close>
+            <AlertDialog.Container.Action
+              onPress={async () => {
+                await onConfirm();
+                onOpenChange(false);
+              }}>
+              <AlertDialog.Container.Action.Text>
+                {action}
+              </AlertDialog.Container.Action.Text>
+            </AlertDialog.Container.Action>
+          </View>
+        </AlertDialog.Container.Content>
+      </AlertDialog.Container>
+    </AlertDialog>
+  );
+};

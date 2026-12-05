@@ -268,7 +268,9 @@ const TabsFrameImpl = createStyledHOC(
     const tabStyle =
       tabStyleProp === "fluid" && !isWeb ? "floating" : tabStyleProp;
     const [state, setState] = useState<TabsState>({
-      ...initialState
+      ...initialState,
+      // Seeds the selected tab, so the server render shows its content.
+      currentTab: rest.value ?? rest.defaultValue ?? ""
     });
     const { steps, currentTab } = state;
 
@@ -685,6 +687,19 @@ const TabsHeaderItemHeading = styled(HeadingSmallText, {
   }
 });
 
+// Centers each label on its capitals instead of its line box. Where the line
+// box puts the letters depends on how the browser rounds the font's metrics:
+// at exactly 2x, the inactive (smaller) label sat 1.5px high. The trimmed box
+// is centered in a box one line tall, so tabs keep their height, and browsers
+// without `text-box` keep the line box as before.
+const TABS_HEADING_STYLE = isWeb
+  ? ({
+      textBox: "trim-both cap alphabetic",
+      alignContent: "center",
+      minHeight: "calc(1lh + 2 * var(--t-space-xl))"
+    } as const)
+  : undefined;
+
 const TabsHeaderItem = styled(TamaguiTabs.Tab, {
   displayName: "TabsHeading",
   context: TabsContext,
@@ -792,7 +807,8 @@ const TabsHeaderItemImpl = createStyledHOC(
       <TabsHeaderItemHeading
         size={size}
         color={foreground ?? "group-hover:primary-active"}
-        selected={selected}>
+        selected={selected}
+        style={TABS_HEADING_STYLE}>
         {children}
       </TabsHeaderItemHeading>
     );
@@ -829,7 +845,7 @@ const TabsHeaderItemImpl = createStyledHOC(
               bottom={0}
               left={0}
               pointerEvents="none"
-              style={{ clipPath: "inset(100%)" }}>
+              style={{ ...TABS_HEADING_STYLE, clipPath: "inset(100%)" }}>
               {children}
             </TabsHeaderItemHeading>
           </View>

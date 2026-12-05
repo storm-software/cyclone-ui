@@ -1,8 +1,8 @@
 {
   "name": "@cyclone-ui/avatar",
-  "version": "0.0.27",
+  "version": "0.0.51",
   "private": false,
-  "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
+  "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
@@ -25,6 +25,10 @@
       "import": "./dist/AvatarCropModal.mjs",
       "require": "./dist/AvatarCropModal.cjs"
     },
+    "./AvatarDetailsCard": {
+      "import": "./dist/AvatarDetailsCard.mjs",
+      "require": "./dist/AvatarDetailsCard.cjs"
+    },
     "./utilities": {
       "import": "./dist/utilities.mjs",
       "require": "./dist/utilities.cjs"
@@ -43,12 +47,15 @@
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/popover": "workspace:*",
     "@cyclone-ui/slider": "workspace:*",
     "@cyclone-ui/spinner": "workspace:*",
     "@tamagui/avatar": "catalog:",
-    "@tamagui/core": "catalog:"
+    "@tamagui/core": "catalog:",
+    "@tamagui/popper": "catalog:"
   },
   "devDependencies": {
+    "@cyclone-ui/link": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

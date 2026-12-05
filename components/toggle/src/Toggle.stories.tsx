@@ -60,7 +60,8 @@ const meta: Meta<typeof Toggle> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const iconColor = (pressed: boolean) => (pressed ? "emphasis" : "subtle");
+const iconColor = (pressed: boolean) =>
+  pressed ? "emphasis-active" : "ink-inactive";
 
 export const Base: Story = {
   play: async ({ canvasElement }) => {
