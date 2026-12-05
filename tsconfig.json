@@ -511,7 +511,7 @@
       "path": "./components/trace"
     },
     {
-      "path": "./components/chat"
+      "path": "./components/ai-chat"
     },
     {
       "path": "./components/plan"
@@ -542,6 +542,9 @@
     },
     {
       "path": "./components/markdown-editor"
+    },
+    {
+      "path": "./components/api-key-table"
     }
   ],
   "files": []

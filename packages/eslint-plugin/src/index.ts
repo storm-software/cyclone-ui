@@ -4166,6 +4166,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/ai-chat",
+      jsx: ["AiChat"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/ai-usage-list",
       jsx: ["AiUsageList"],
       roles: []
@@ -4184,6 +4189,11 @@ export const manifest: DesignSystemManifest = {
       name: "@cyclone-ui/anchor",
       jsx: ["Anchor"],
       roles: ["link"]
+    },
+    {
+      name: "@cyclone-ui/api-key-table",
+      jsx: ["ApiKeyTable"],
+      roles: []
     },
     {
       name: "@cyclone-ui/area-chart",
@@ -4268,11 +4278,6 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/chart",
       jsx: ["Chart"],
-      roles: []
-    },
-    {
-      name: "@cyclone-ui/chat",
-      jsx: ["Chat"],
       roles: []
     },
     {

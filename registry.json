@@ -131,6 +131,31 @@
       ]
     },
     {
+      "name": "@cyclone-ui/ai-chat",
+      "type": "registry:component",
+      "title": "@cyclone-ui/ai-chat",
+      "description": "AIChat, the thread of a conversation with an agent. AIChat.Content is the scrolling transcript, a log of AIChat.Item rows: it opens at the start of the last turn, scrolls a new turn (an AIChat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. AIChat.ScrollButton returns to the end, AIChat.EmptyState fills an empty thread and AIChat.Download saves it as Markdown with messagesToMarkdown.",
+      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view"
+      ],
+      "files": [
+        {
+          "path": "components/ai-chat/src/AIChat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/ai-usage-list",
       "type": "registry:component",
       "title": "@cyclone-ui/ai-usage-list",
@@ -241,6 +266,42 @@
         {
           "path": "components/anchor/src/Anchor.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/api-key-table",
+      "type": "registry:component",
+      "title": "@cyclone-ui/api-key-table",
+      "description": "A table for managing API keys built on the Cyclone UI DataTable. Each row shows the key's name and environment, its masked value with buttons to reveal and copy it, its scope, when it was created and when it was last used, and an actions menu with Rotate and Revoke. Service key rows keep their key masked, with no reveal or copy button, so their full value never needs to reach the browser. The header has a Create key button, and the footer counts the keys. The key cells (APIKeyNameCell, APIKeyValueCell) work in any DataTable.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2",
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/data-table",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/table"
+      ],
+      "files": [
+        {
+          "path": "components/api-key-table/src/APIKeyTable.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/api-key-table/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/api-key-table/src/utils.ts"
         }
       ]
     },
@@ -759,31 +820,6 @@
       ]
     },
     {
-      "name": "@cyclone-ui/chat",
-      "type": "registry:component",
-      "title": "@cyclone-ui/chat",
-      "description": "Chat, the thread of a conversation with an agent. Chat.Content is the scrolling transcript, a log of Chat.Item rows: it opens at the start of the last turn, scrolls a new turn (a Chat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. Chat.ScrollButton returns to the end, Chat.EmptyState fills an empty thread and Chat.Download saves it as Markdown with messagesToMarkdown.",
-      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
-      "devDependencies": [
-        "@storybook/react-vite@^10.6.7",
-        "react@^19.3.1",
-        "react-dom@^19.3.1",
-        "react-native@^0.87.1"
-      ],
-      "registryDependencies": [
-        "@cyclone-ui/body-text",
-        "@cyclone-ui/button",
-        "@cyclone-ui/icons",
-        "@cyclone-ui/scroll-view"
-      ],
-      "files": [
-        {
-          "path": "components/chat/src/Chat.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "@cyclone-ui/chat-client",
       "type": "registry:component",
       "title": "@cyclone-ui/chat-client",
@@ -800,12 +836,12 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/ai-chat",
         "@cyclone-ui/alert-dialog",
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
-        "@cyclone-ui/chat",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/field",
         "@cyclone-ui/form",
@@ -1534,13 +1570,13 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/ai-chat",
         "@cyclone-ui/alert",
         "@cyclone-ui/alert-dialog",
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
-        "@cyclone-ui/chat",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
         "@cyclone-ui/field",
@@ -1550,6 +1586,7 @@
         "@cyclone-ui/modal",
         "@cyclone-ui/navigation-sidebar",
         "@cyclone-ui/pagination",
+        "@cyclone-ui/popover",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
         "@cyclone-ui/scroll-view",
@@ -1578,6 +1615,10 @@
         },
         {
           "path": "components/email-client/src/EmailClient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/Filters.tsx",
           "type": "registry:component"
         },
         {
@@ -2182,6 +2223,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/DeviceIcon.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/FileExtensionIcon.tsx",
           "type": "registry:component"
         },
@@ -2783,6 +2828,10 @@
         },
         {
           "path": "components/icons/src/icons/BriefcaseRemove.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Bruno.tsx",
           "type": "registry:component"
         },
         {
@@ -3498,6 +3547,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Deno.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Dependabot.tsx",
           "type": "registry:component"
         },
@@ -4042,6 +4095,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/FlyIo.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Folder.tsx",
           "type": "registry:component"
         },
@@ -4454,11 +4511,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Jsdelivr.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Json.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/JsonWebTokens.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Jsr.tsx",
           "type": "registry:component"
         },
         {
@@ -4503,6 +4568,10 @@
         },
         {
           "path": "components/icons/src/icons/Kubernetes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Kubespray.tsx",
           "type": "registry:component"
         },
         {
@@ -4662,11 +4731,55 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Leptos.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/LetterSpacing.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Library.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Libreoffice.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LibreofficeBase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LibreofficeCalc.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LibreofficeDraw.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LibreofficeImpress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LibreofficeMath.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/LibreofficeWriter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Libretranslate.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Libretube.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Librewolf.tsx",
           "type": "registry:component"
         },
         {
@@ -4683,6 +4796,10 @@
         },
         {
           "path": "components/icons/src/icons/LightDark.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Lighthouse.tsx",
           "type": "registry:component"
         },
         {
@@ -4786,6 +4903,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Manjaro.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MapMarker.tsx",
           "type": "registry:component"
         },
@@ -4851,6 +4972,10 @@
         },
         {
           "path": "components/icons/src/icons/Mdbook.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Mdx.tsx",
           "type": "registry:component"
         },
         {
@@ -4922,7 +5047,31 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/MicrosoftExcel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftOffice.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftPowerpoint.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftSqlServer.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MicrosoftStore.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftTeams.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MicrosoftWord.tsx",
           "type": "registry:component"
         },
         {
@@ -5083,6 +5232,10 @@
         },
         {
           "path": "components/icons/src/icons/Nixos.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Nodejs.tsx",
           "type": "registry:component"
         },
         {
@@ -5394,7 +5547,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Postcss.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Postgresql.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Postman.tsx",
           "type": "registry:component"
         },
         {
@@ -5450,11 +5611,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Puppet.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Puppeteer.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/icons/src/icons/Puzzle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Pwa.tsx",
           "type": "registry:component"
         },
         {
@@ -5811,6 +5980,10 @@
         },
         {
           "path": "components/icons/src/icons/Spotify.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sqlite.tsx",
           "type": "registry:component"
         },
         {
@@ -6307,6 +6480,10 @@
         },
         {
           "path": "components/icons/src/icons/ViteVariant.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Vlt.tsx",
           "type": "registry:component"
         },
         {

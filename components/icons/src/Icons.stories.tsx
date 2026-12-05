@@ -21,6 +21,7 @@ import { Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { allIcons } from "./all";
+import { DeviceIcon } from "./DeviceIcon";
 import { ArrowRight } from "./icons/ArrowRight";
 import { Bell } from "./icons/Bell";
 import { Heart } from "./icons/Heart";
@@ -218,4 +219,42 @@ export const Gallery: Story = {
       </View>
     );
   }
+};
+
+const DEVICES = [
+  "Windows",
+  "Mac OS",
+  "iOS",
+  "Android",
+  "Ubuntu",
+  "Fedora",
+  "Debian",
+  "Arch",
+  "Manjaro",
+  "Linux",
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)",
+  "Chrome OS"
+];
+
+/**
+ * `DeviceIcon` picks an icon from an operating system name or a whole user-agent string. Unrecognized systems get `Computer`.
+ */
+export const Devices: Story = {
+  render: ({ size, color, animated }) => (
+    <View flexDirection="row" flexWrap="wrap" gap="md">
+      {DEVICES.map(os => (
+        <View key={os} width={120} alignItems="center" gap="xs">
+          <DeviceIcon os={os} size={size} color={color} animated={animated} />
+          <Text
+            width="100%"
+            fontSize={10}
+            color="color"
+            textAlign="center"
+            overflowWrap="anywhere">
+            {os}
+          </Text>
+        </View>
+      ))}
+    </View>
+  )
 };

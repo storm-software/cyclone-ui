@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **Files:** `EmailClient.tsx`, `Agent.tsx`, `Compose.tsx`, `EmailBody.tsx`, `List.tsx`, `Mailboxes.tsx`, `parts.tsx`, `RichTextEditor.tsx`, `Settings.tsx`, `Thread.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/email-client/`.
-- **Also copies:** the components it builds on, such as [Navigation Sidebar](./navigation-sidebar.md), [Chat](./chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md), [Trace](./trace.md), [Modal](./modal.md), [Alert Dialog](./alert-dialog.md), [Context Menu](./context-menu.md), [Attachment](./attachment.md) (with its [File Viewer Dialog](./file-viewer-dialog.md)), [Form](./form.md), [Field](./field.md), [Input](./input.md), [Select](./select.md), [Text Area](./text-area.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), [Tooltip](./tooltip.md), [Pagination](./pagination.md), [Avatar](./avatar.md) and [Skeleton](./skeleton.md).
+- **Also copies:** the components it builds on, such as [Navigation Sidebar](./navigation-sidebar.md), [AI Chat](./ai-chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md), [Trace](./trace.md), [Modal](./modal.md), [Alert Dialog](./alert-dialog.md), [Context Menu](./context-menu.md), [Attachment](./attachment.md) (with its [File Viewer Dialog](./file-viewer-dialog.md)), [Form](./form.md), [Field](./field.md), [Input](./input.md), [Select](./select.md), [Text Area](./text-area.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), [Tooltip](./tooltip.md), [Pagination](./pagination.md), [Avatar](./avatar.md) and [Skeleton](./skeleton.md).
 - **Adds to `package.json`:** `@tamagui/core`, `dompurify`, and the packages of the copied components.
 
 ## Import
@@ -144,7 +144,7 @@ import { EmailClient, getComposeValues } from "@cyclone-ui/email-client"
 | `EmailClient.Compose`       | A panel or a [`Modal`](./modal.md) with a `Form`                    | To (CC and BCC behind a button), Subject, a rich text editor, and Discard, Save as Draft and Send.                                                                                                                                                                                                                 |
 | `EmailClient.Body`          | A sandboxed `iframe`                                                | An email's HTML, sanitized. An email that sets no colors of its own takes the theme's `floating` background and `emphasis` text; one that does keeps a light sheet. See [Security](#security).                                                                                                                     |
 | `EmailClient.Editor`        | A toolbar over a `contentEditable` area                             | `ToggleGroup`s for bold, italic, underline and strikethrough, for the two lists, and for blockquote and link, then horizontal rule, undo and redo.                                                                                                                                                                 |
-| `EmailClient.Agent`         | An `<aside>` 380 px column, hidden below the `lg` breakpoint        | The email agent's chat ([`Chat`](./chat.md), [`PromptMessage`](./prompt-message.md), [`Trace`](./trace.md) and [`PromptInput`](./prompt-input.md)) and, with `mcpUrl`, Agent and MCP tabs; the MCP tab shows the server URL and its tools.                                                                         |
+| `EmailClient.Agent`         | An `<aside>` 380 px column, hidden below the `lg` breakpoint        | The email agent's chat ([`AIChat`](./ai-chat.md), [`PromptMessage`](./prompt-message.md), [`Trace`](./trace.md) and [`PromptInput`](./prompt-input.md)) and, with `mcpUrl`, Agent and MCP tabs; the MCP tab shows the server URL and its tools.                                                                         |
 | `EmailClient.Settings`      | A `ScrollView` with a `Form`                                        | The display name, the address (read only) and the agent's system prompt, with a Default / Custom `ToggleGroup` (Default clears it).                                                                                                                                                                                |
 | `EmailClient.Mailboxes`     | A page                                                              | The mailboxes to open, with a New Mailbox dialog (address on one of `domains`, display name) and a delete confirmation.                                                                                                                                                                                            |
 
@@ -328,7 +328,7 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 ## Related
 
 - [Navigation Sidebar](./navigation-sidebar.md)
-- [Chat](./chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md) and [Trace](./trace.md)
+- [AI Chat](./ai-chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md) and [Trace](./trace.md)
 - [Attachment](./attachment.md) and [File Viewer Dialog](./file-viewer-dialog.md)
 - [Form](./form.md)
 

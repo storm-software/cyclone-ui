@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
+		<path d="M16.063 12.813h-0.813v-0.813h0.813zm0 0.812h-0.813v0.813h0.813zm0 1.625h-0.813v0.813h0.813zm-0.488 -13h-1.137l5.687 5.688v-5.688zm-2.762 0l7.312 7.313v9.75c0 1.35 -1.087 2.437 -2.437 2.437h-11.375c-1.351 0 -2.438 -1.087 -2.438 -2.437v-14.625c0 -1.351 1.087 -2.438 2.438 -2.438zm-5.688 8.938c0 0.448 1.091 0.812 2.438 0.812s2.437 -0.364 2.437 -0.812v-0.813c0 -0.448 -1.091 -0.812 -2.437 -0.812s-2.438 0.364 -2.438 0.812zm0 1.625c0 0.448 1.091 0.812 2.438 0.812s2.437 -0.364 2.437 -0.812v-0.813c0 0.449 -1.091 0.813 -2.437 0.813s-2.438 -0.364 -2.438 -0.813zm0 1.625c0 0.448 1.091 0.812 2.438 0.812s2.437 -0.364 2.437 -0.812v-0.813c0 0.449 -1.091 0.813 -2.437 0.813s-2.438 -0.364 -2.438 -0.813zm0 1.625c0 0.448 1.091 0.812 2.438 0.812s2.437 -0.364 2.437 -0.812v-0.813c0 0.449 -1.091 0.813 -2.437 0.813s-2.438 -0.364 -2.438 -0.813zm9.75 -4.875h-4.062v5.687h4.062zm-2.437 0.812h-0.813v0.813h0.813zm0 3.25h-0.813v0.813h0.813zm0 -1.625h-0.813v0.813h0.813z" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="65">
+			<animate attributeName="stroke-dashoffset" dur="0.6s" fill="freeze" values="65;0" />
+			<animate attributeName="fill-opacity" begin="0.6s" dur="0.4s" fill="freeze" to="1" />
+			<animate attributeName="stroke-width" begin="0.6s" dur="0.4s" fill="freeze" values="1;0" />
+		</path>
+	</g>
+</svg>

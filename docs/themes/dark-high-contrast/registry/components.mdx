@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark High Contrast)."
 
 # Components
 
-162 `component` items in the component registry.
+163 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -16,9 +16,9 @@ A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.
 
 ### Dependencies
 
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
 - `@stryke/type-checks@^0.6.50`
 - `@tamagui/accordion@3.3.2`
 - `@tamagui/collapsible@3.3.2`
@@ -67,11 +67,11 @@ An address search field: a SearchInput whose suggestions come from an address se
 
 ### Dependencies
 
-- `@cyclone-ui/address-map@0.0.20`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/search-input@0.1.126`
+- `@cyclone-ui/address-map@0.0.22`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/search-input@0.1.128`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -97,9 +97,9 @@ A map of an address: vector tiles (a Protomaps-schema TileJSON, drawn by MapLibr
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/spinner@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/spinner@0.5.114`
 - `@tamagui/core@3.3.2`
 - `@tamagui/image@3.3.2`
 - `maplibre-gl@^5.24.1`
@@ -131,9 +131,9 @@ A layout compound component for an admin page with Banner, TopNav (Start, Middle
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
@@ -219,6 +219,52 @@ A layout compound component for an admin page with Banner, TopNav (Start, Middle
 | `label`         | `string`         | `"Panel"` | No       | Accessible name of the complementary landmark.                              |
 | `skipLinkLabel` | `string`         | —         | No       | Defaults to `label`.                                                        |
 
+## @cyclone-ui/ai-chat
+
+AIChat, the thread of a conversation with an agent. AIChat.Content is the scrolling transcript, a log of AIChat.Item rows: it opens at the start of the last turn, scrolls a new turn (an AIChat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. AIChat.ScrollButton returns to the end, AIChat.EmptyState fills an empty thread and AIChat.Download saves it as Markdown with messagesToMarkdown.
+
+- **Name:** `@cyclone-ui/ai-chat`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@tamagui/constants@3.3.2`
+- `@tamagui/core@3.3.2`
+
+### Files
+
+| Path                                | Type        | Target |
+| ----------------------------------- | ----------- | ------ |
+| `components/ai-chat/src/AIChat.tsx` | `component` | —      |
+
+### Props
+
+#### `AIChatItemProps`
+
+| Prop           | Type      | Default | Required | Description                                                                                                                           |
+| -------------- | --------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `scrollAnchor` | `boolean` | —       | No       | Starts a turn: when it is added, the view scrolls it near the top and the reply streams in below it. Set it on the person's messages. |
+
+#### `AIChatEmptyStateProps`
+
+| Prop          | Type        | Default                                       | Required | Description                                          |
+| ------------- | ----------- | --------------------------------------------- | -------- | ---------------------------------------------------- |
+| `title`       | `string`    | `"No messages yet"`                           | No       | The title.                                           |
+| `description` | `string`    | `"Start a conversation to see messages here"` | No       | The line under the title.                            |
+| `icon`        | `ReactNode` | —                                             | No       | An icon above the title. Set its `size`, such as 32. |
+
+#### `AIChatDownloadProps`
+
+| Prop            | Type                                                | Default             | Required | Description                                       |
+| --------------- | --------------------------------------------------- | ------------------- | -------- | ------------------------------------------------- |
+| `messages`      | `readonly AIChatMessage[]`                          | —                   | Yes      | The messages to save.                             |
+| `filename`      | `string`                                            | `"conversation.md"` | No       | The file's name.                                  |
+| `formatMessage` | `(message: AIChatMessage, index: number) => string` | —                   | No       | Formats each message, as in `messagesToMarkdown`. |
+
 ## @cyclone-ui/ai-usage-list
 
 A log of AI API requests built on the Cyclone UI DataTable. Each row shows the request's time, a status icon (completed, truncated at max tokens, or failed), the endpoint, model (with an optional logo), total tokens, latency and cost, and expands (one at a time) to show the request ID, model, status, input and output tokens and exact latency. The header counts the shown requests and totals their cost, and All, Capped and Errors filters narrow the list. On small screens the time and model move under the endpoint, and the model, tokens and latency columns hide. AIUsageLimits is a compact plan usage card for one or more AI providers, with optional provider and model logos: tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows with meters that turn amber from 90% and red past the limit.
@@ -228,13 +274,13 @@ A log of AI API requests built on the Cyclone UI DataTable. Each row shows the r
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/data-table@0.6.126`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/progress@0.5.112`
-- `@cyclone-ui/table@0.4.116`
-- `@cyclone-ui/toggle@0.0.109`
-- `@cyclone-ui/toggle-group@0.0.109`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/data-table@0.6.128`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/progress@0.5.114`
+- `@cyclone-ui/table@0.4.118`
+- `@cyclone-ui/toggle@0.0.111`
+- `@cyclone-ui/toggle-group@0.0.111`
 - `@tamagui/core@3.3.2`
 - `@tanstack/react-table@^8.21.3`
 
@@ -272,12 +318,12 @@ An inline alert banner with compound parts (Alert.Icon, Alert.Content.Heading, A
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/collapsible@0.3.116`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/collapsible@0.3.118`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -323,9 +369,9 @@ A modal alert dialog built on the Cyclone UI Dialog, with an overlay, a theme-ba
 
 ### Dependencies
 
-- `@cyclone-ui/dialog@0.3.122`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/dialog@0.3.124`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 - `@tamagui/web@3.3.2`
@@ -345,7 +391,7 @@ A heading wrapper that renders its children next to a permalink icon. The icon s
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -365,6 +411,56 @@ A heading wrapper that renders its children next to a permalink icon. The icon s
 | `permalinkLabel` | `string`             | —       | No       | —           |
 | `icon`           | `"link" \| "anchor"` | —       | No       | —           |
 
+## @cyclone-ui/api-key-table
+
+A table for managing API keys built on the Cyclone UI DataTable. Each row shows the key's name and environment, its masked value with buttons to reveal and copy it, its scope, when it was created and when it was last used, and an actions menu with Rotate and Revoke. Service key rows keep their key masked, with no reveal or copy button, so their full value never needs to reach the browser. The header has a Create key button, and the footer counts the keys. The key cells (APIKeyNameCell, APIKeyValueCell) work in any DataTable.
+
+- **Name:** `@cyclone-ui/api-key-table`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/data-table@0.6.128`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/table@0.4.118`
+- `@tamagui/core@3.3.2`
+- `@tamagui/use-controllable-state@3.3.2`
+- `@tanstack/react-table@^8.21.3`
+
+### Files
+
+| Path                                           | Type        | Target |
+| ---------------------------------------------- | ----------- | ------ |
+| `components/api-key-table/src/APIKeyTable.tsx` | `component` | —      |
+| `components/api-key-table/src/utils.ts`        | `file`      | —      |
+
+### Props
+
+#### `APIKeyTableProps`
+
+| Prop          | Type                                     | Default      | Required | Description                                                                                                                                                                               |
+| ------------- | ---------------------------------------- | ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `keys`        | `APIKey[]`                               | —            | Yes      | —                                                                                                                                                                                         |
+| `title`       | `string`                                 | `"API keys"` | No       | —                                                                                                                                                                                         |
+| `description` | `ReactNode`                              | —            | No       | Shown under the title.                                                                                                                                                                    |
+| `onCreate`    | `() => void`                             | —            | No       | Shows a Create key button in the header.                                                                                                                                                  |
+| `onRotate`    | `(key: APIKey) => void \| Promise<void>` | —            | No       | Adds Rotate to each row's actions menu. Once it resolves (with `keys` holding the new value), an API key's row reveals it.                                                                |
+| `onRevoke`    | `(key: APIKey) => void`                  | —            | No       | Adds Revoke to each row's actions menu.                                                                                                                                                   |
+| `scopeThemes` | `Record<string, ThemeName>`              | —            | No       | Color themes for the scope tags, by scope. Other scopes are colored by what they allow: `danger` for admin, `warning` for write and `info` for read; the rest keep the surrounding theme. |
+
+#### `APIKeyValueCellProps`
+
+| Prop               | Type                          | Default | Required | Description                                                                                                      |
+| ------------------ | ----------------------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `value`            | `string`                      | —       | Yes      | The key, or for a key that can't be revealed, a preview of it.                                                   |
+| `revealable`       | `boolean`                     | `true`  | No       | Whether the key can be revealed and copied. Without it the key stays masked, with a lock instead of the buttons. |
+| `revealed`         | `boolean`                     | —       | No       | Shows the full key. Makes the cell controlled.                                                                   |
+| `defaultRevealed`  | `boolean`                     | `false` | No       | —                                                                                                                |
+| `onRevealedChange` | `(revealed: boolean) => void` | —       | No       | —                                                                                                                |
+
 ## @cyclone-ui/area-chart
 
 A composable area chart built on Recharts and the shared Cyclone chart parts. Areas can overlap, stack or expand to 100%, use gradient, solid, dotted, lines or hatched fills, and take dashed or animated strokes, point markers and a reveal animation. It also supports a zoom brush, legend selection and a loading skeleton. Use it to show how values change over time and how series add up.
@@ -374,7 +470,7 @@ A composable area chart built on Recharts and the shared Cyclone chart parts. Ar
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `motion@^11.18.2`
 - `recharts@3.8.0`
 
@@ -451,10 +547,10 @@ An ArticlePage layout compound component for blog posts and documentation articl
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/table-of-contents@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/table-of-contents@0.0.118`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -488,8 +584,8 @@ A sticky, horizontally scrolling strip of an article's section links, like a doc
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/table-of-contents@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/table-of-contents@0.0.118`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -513,13 +609,13 @@ A compact chip for a file attachment, as in a chat composer or message: an image
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/bytes-text@0.5.112`
-- `@cyclone-ui/file-viewer-dialog@0.0.15`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/bytes-text@0.5.114`
+- `@cyclone-ui/file-viewer-dialog@0.0.17`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 - `@tamagui/image@3.3.2`
 
@@ -547,14 +643,14 @@ An Avatar that shows an image at a fixed size, round or with rounded corners, an
 
 ### Dependencies
 
-- `@cyclone-ui/badge@0.3.121`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/modal@0.0.88`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/slider@0.0.120`
-- `@cyclone-ui/spinner@0.5.112`
+- `@cyclone-ui/badge@0.3.123`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/modal@0.0.90`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/slider@0.0.122`
+- `@cyclone-ui/spinner@0.5.114`
 - `@tamagui/avatar@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/popper@3.3.2`
@@ -613,7 +709,7 @@ A Badge that wraps an element and pins a small count or dot to one of its corner
 
 ### Dependencies
 
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -648,7 +744,7 @@ A composable bar chart built on Recharts and the shared Cyclone chart parts. Bar
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `motion@^11.18.2`
 - `recharts@3.8.0`
 
@@ -740,11 +836,11 @@ A breadcrumb trail of Breadcrumb.Item links followed by the current page name. I
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/link-text@0.5.114`
-- `@cyclone-ui/popover@0.5.123`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/link-text@0.5.116`
+- `@cyclone-ui/popover@0.5.125`
 - `@tamagui/core@3.3.2`
 - `@tamagui/group@3.3.2`
 - `@tamagui/helpers@3.3.2`
@@ -787,12 +883,12 @@ A pressable button with Button.Text and Button.Icon subcomponents and the Contai
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/ripple-animation@0.0.89`
-- `@cyclone-ui/tooltip@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/ripple-animation@0.0.91`
+- `@cyclone-ui/tooltip@0.5.122`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -830,7 +926,7 @@ A BodyText-based text component that renders a numeric byte count as a human-rea
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
 - `@stryke/string-format@^0.17.59`
 - `@tamagui/core@3.3.2`
 
@@ -849,10 +945,10 @@ A stand-alone calendar with day, month and year views that selects a single date
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
 - `@rehookify/datepicker@^6.6.8`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
@@ -887,12 +983,12 @@ A highlighted content panel with a theme-colored gradient and diagonal pattern b
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 - `@tamagui/linear-gradient@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -919,8 +1015,8 @@ A candlestick chart for open, high, low and close (OHLC) price data, built on Re
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/chart@0.0.86`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 - `motion@^11.18.2`
@@ -990,14 +1086,14 @@ A themed card container with a gradient background and an optional accent color.
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/tag@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/tag@0.0.117`
 - `@tamagui/core@3.3.2`
 - `@tamagui/get-font-sized@3.3.2`
 - `@tamagui/helpers@3.3.2`
@@ -1026,11 +1122,11 @@ ChainOfThought, the Cyclone UI AI component for the steps behind an agent's answ
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/tag@0.0.115`
-- `@cyclone-ui/task@0.0.14`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/tag@0.0.117`
+- `@cyclone-ui/task@0.0.16`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -1066,9 +1162,9 @@ Shared building blocks for the Cyclone UI chart packages, built on Recharts. It 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/number-text@0.5.112`
-- `@cyclone-ui/spinner@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/number-text@0.5.114`
+- `@cyclone-ui/spinner@0.5.114`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 - `motion@^11.18.2`
@@ -1175,52 +1271,6 @@ Shared building blocks for the Cyclone UI chart packages, built on Recharts. It 
 | `roundness`     | `TooltipRoundness`            | —       | No       | Corner radius; defaults to the `tooltip` radius token. |
 | `variant`       | `TooltipVariant`              | —       | No       | —                                                      |
 
-## @cyclone-ui/chat
-
-Chat, the thread of a conversation with an agent. Chat.Content is the scrolling transcript, a log of Chat.Item rows: it opens at the start of the last turn, scrolls a new turn (a Chat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. Chat.ScrollButton returns to the end, Chat.EmptyState fills an empty thread and Chat.Download saves it as Markdown with messagesToMarkdown.
-
-- **Name:** `@cyclone-ui/chat`
-- **Type:** `component`
-
-### Dependencies
-
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@tamagui/constants@3.3.2`
-- `@tamagui/core@3.3.2`
-
-### Files
-
-| Path                           | Type        | Target |
-| ------------------------------ | ----------- | ------ |
-| `components/chat/src/Chat.tsx` | `component` | —      |
-
-### Props
-
-#### `ChatItemProps`
-
-| Prop           | Type      | Default | Required | Description                                                                                                                           |
-| -------------- | --------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `scrollAnchor` | `boolean` | —       | No       | Starts a turn: when it is added, the view scrolls it near the top and the reply streams in below it. Set it on the person's messages. |
-
-#### `ChatEmptyStateProps`
-
-| Prop          | Type        | Default                                       | Required | Description                                          |
-| ------------- | ----------- | --------------------------------------------- | -------- | ---------------------------------------------------- |
-| `title`       | `string`    | `"No messages yet"`                           | No       | The title.                                           |
-| `description` | `string`    | `"Start a conversation to see messages here"` | No       | The line under the title.                            |
-| `icon`        | `ReactNode` | —                                             | No       | An icon above the title. Set its `size`, such as 32. |
-
-#### `ChatDownloadProps`
-
-| Prop            | Type                                              | Default             | Required | Description                                       |
-| --------------- | ------------------------------------------------- | ------------------- | -------- | ------------------------------------------------- |
-| `messages`      | `readonly ChatMessage[]`                          | —                   | Yes      | The messages to save.                             |
-| `filename`      | `string`                                          | `"conversation.md"` | No       | The file's name.                                  |
-| `formatMessage` | `(message: ChatMessage, index: number) => string` | —                   | No       | Formats each message, as in `messagesToMarkdown`. |
-
 ## @cyclone-ui/chat-client
 
 A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a Matrix client needs. A sidebar lists channels and direct conversations in sections (invitations first) with a search box, unread and mention counts, muted and private channels, presence on direct conversations, and Add channel (picture, name, topic, description, private), Browse channels and New message buttons. The open channel's header shows its name, topic and encryption, with call, search, pinned messages and members buttons and a menu to mute, edit the channel (where the user moderates it), open settings or leave. A channel's picture replaces its #, and its description shows while it is empty and on its invitation. Messages are grouped under day labels and by author, with a New line after the last read message, event lines, notices and emotes. Each message shows what it replies to, its files (Attachment chips that open in a viewer), link previews, reactions, thread replies and read receipts, and whether it is pinned, edited, deleted or mentions the user, and an @-mention of someone opens the card about them (their Avatar details); its hover actions react, reply, open its thread beside the messages, edit, pin, delete (after a confirmation) and report. The composer sends text, emoji and files with Enter, replies to or edits a message, reports typing, and keeps a draft per channel and thread. Invitations show Join and Decline, read-only channels a note in place of the composer, and earlier messages load on request. Channels, the open channel and messages are controlled or uncontrolled. The chrome (chromeColor, chromeBackground) shows around the canvas messages, and on small screens the sidebar and threads open over the page.
@@ -1230,25 +1280,25 @@ A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a 
 
 ### Dependencies
 
-- `@cyclone-ui/alert-dialog@0.4.123`
-- `@cyclone-ui/attachment@0.0.4`
-- `@cyclone-ui/avatar@0.0.51`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/chat@0.0.15`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/modal@0.0.88`
-- `@cyclone-ui/navigation-sidebar@0.0.57`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/prompt-input@0.0.15`
-- `@cyclone-ui/prompt-message@0.0.15`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/switch@0.5.124`
-- `@cyclone-ui/text-area@0.1.125`
+- `@cyclone-ui/ai-chat@0.0.17`
+- `@cyclone-ui/alert-dialog@0.4.125`
+- `@cyclone-ui/attachment@0.0.6`
+- `@cyclone-ui/avatar@0.0.53`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/modal@0.0.90`
+- `@cyclone-ui/navigation-sidebar@0.0.59`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/prompt-input@0.0.17`
+- `@cyclone-ui/prompt-message@0.0.17`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/switch@0.5.126`
+- `@cyclone-ui/text-area@0.1.127`
 - `@tamagui/core@3.3.2`
 - `@tamagui/image@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
@@ -1308,8 +1358,8 @@ A themed checkbox built on the Tamagui Checkbox, showing a check or a minus indi
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/checkbox@3.3.2`
 - `@tamagui/checkbox-headless@3.3.2`
 - `@tamagui/core@3.3.2`
@@ -1331,10 +1381,10 @@ Checkpoint, a point in an AI conversation that the person can return to: a separ
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/divider@0.0.108`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/divider@0.0.110`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers-tamagui@3.3.2`
 
@@ -1388,10 +1438,10 @@ A figure that displays Shiki-highlighted code, with an optional title and icon, 
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/core@3.3.2`
 - `@tamagui/create-context@3.3.2`
 - `@tamagui/group@3.3.2`
@@ -1448,7 +1498,7 @@ A single disclosure panel built on Accordion, with Collapsible.Header and Collap
 
 ### Dependencies
 
-- `@cyclone-ui/accordion@0.3.120`
+- `@cyclone-ui/accordion@0.3.122`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers@3.3.2`
 
@@ -1529,12 +1579,12 @@ A color input with a swatch trigger that opens a popover to pick the color from 
 
 ### Dependencies
 
-- `@cyclone-ui/color-area@0.0.97`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/toggle-group@0.0.109`
+- `@cyclone-ui/color-area@0.0.99`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/toggle-group@0.0.111`
 - `@react-stately/color@^3.10.1`
 - `@tamagui/core@3.3.2`
 
@@ -1589,9 +1639,9 @@ A color token swatch that shows the token's color, its name and description in a
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/tooltip@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/tooltip@0.5.122`
 - `@tamagui/core@3.3.2`
 - `chroma-js@^2.6.0`
 
@@ -1620,7 +1670,7 @@ A composable chart that draws bars and lines on the same axes, built on Recharts
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `motion@^11.18.2`
 - `recharts@3.8.0`
 
@@ -1734,9 +1784,9 @@ Confirmation, the Cyclone UI AI component that asks the person to approve or den
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/container@0.6.119`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/container@0.6.121`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers-tamagui@3.3.2`
 
@@ -1789,8 +1839,8 @@ A themed surface Container that wraps content in a padded, rounded box. Variants
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -1818,11 +1868,11 @@ Context, a meter of how much of the model's context window an AI conversation ha
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/circular-progress@0.0.110`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/progress@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/circular-progress@0.0.112`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/progress@0.5.114`
 - `@tamagui/core@3.3.2`
 - `@tamagui/popper@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
@@ -1855,12 +1905,12 @@ A ContextMenu that shows a list of actions in a popover on large screens and a b
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/tooltip@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/tooltip@0.5.122`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -1900,11 +1950,11 @@ A reusable clipboard button with a temporary check icon, a success tooltip on no
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/toast@0.0.33`
-- `@cyclone-ui/tooltip@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/toast@0.0.35`
+- `@cyclone-ui/tooltip@0.5.122`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -1931,11 +1981,11 @@ A docs "Copy page" DropdownButton: the main button copies the page's Markdown so
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/dropdown-button@0.0.64`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/dropdown-button@0.0.66`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -1959,11 +2009,11 @@ Credit card fields (card number, expiry date, security code and name on card) bu
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/password-input@0.0.123`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/eyebrow-text@0.5.112`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/password-input@0.0.125`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/eyebrow-text@0.5.114`
 - `@maskito/core@^3.11.1`
 - `@maskito/kit@^3.11.1`
 - `@maskito/react@^3.11.1`
@@ -2001,23 +2051,23 @@ A data grid built on TanStack Table and the Cyclone UI Table that takes table op
 
 ### Dependencies
 
-- `@cyclone-ui/avatar@0.0.51`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/checkbox@0.5.124`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/pagination@0.8.121`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/search-input@0.1.126`
-- `@cyclone-ui/select@0.6.126`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/table@0.4.116`
+- `@cyclone-ui/avatar@0.0.53`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/checkbox@0.5.126`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/pagination@0.8.123`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/search-input@0.1.128`
+- `@cyclone-ui/select@0.6.128`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/table@0.4.118`
 - `@stryke/helpers@^0.10.57`
 - `@stryke/string-format@^0.17.59`
 - `@stryke/type-checks@^0.6.50`
@@ -2121,13 +2171,13 @@ A date input with a masked text box and a calendar popover that has day, month a
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/calendar@0.0.107`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/popover@0.5.123`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/calendar@0.0.109`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/popover@0.5.125`
 - `@maskito/core@^3.11.1`
 - `@maskito/kit@^3.11.1`
 - `@stryke/date@^0.0.29`
@@ -2172,11 +2222,11 @@ A modal Dialog compound component built on Tamagui's dialog, with Trigger, Porta
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/overlay@0.0.99`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/overlay@0.0.101`
 - `@tamagui/core@3.3.2`
 - `@tamagui/dialog@3.3.2`
 - `@tamagui/dismissable@3.3.2`
@@ -2231,8 +2281,8 @@ A DocsPage layout compound component for documentation and long-form reading, bu
 
 ### Dependencies
 
-- `@cyclone-ui/admin-page@0.0.11`
-- `@cyclone-ui/table-of-contents@0.0.116`
+- `@cyclone-ui/admin-page@0.0.13`
+- `@cyclone-ui/table-of-contents@0.0.118`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -2256,10 +2306,10 @@ A side panel built on the Cyclone UI Sheet that slides in from the right by defa
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/sheet@0.0.122`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/sheet@0.0.124`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -2296,9 +2346,9 @@ A split Button: a main action joined to a chevron Button that opens a ContextMen
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -2327,35 +2377,36 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 
 ### Dependencies
 
-- `@cyclone-ui/alert@0.4.122`
-- `@cyclone-ui/alert-dialog@0.4.123`
-- `@cyclone-ui/attachment@0.0.4`
-- `@cyclone-ui/avatar@0.0.51`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/chat@0.0.15`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/modal@0.0.88`
-- `@cyclone-ui/navigation-sidebar@0.0.57`
-- `@cyclone-ui/pagination@0.8.121`
-- `@cyclone-ui/prompt-input@0.0.15`
-- `@cyclone-ui/prompt-message@0.0.15`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/select@0.6.126`
-- `@cyclone-ui/skeleton@0.0.96`
-- `@cyclone-ui/spinner@0.5.112`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/suggestion@0.0.15`
-- `@cyclone-ui/text-area@0.1.125`
-- `@cyclone-ui/toggle@0.0.109`
-- `@cyclone-ui/toggle-group@0.0.109`
-- `@cyclone-ui/tooltip@0.5.120`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/ai-chat@0.0.17`
+- `@cyclone-ui/alert@0.4.124`
+- `@cyclone-ui/alert-dialog@0.4.125`
+- `@cyclone-ui/attachment@0.0.6`
+- `@cyclone-ui/avatar@0.0.53`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/modal@0.0.90`
+- `@cyclone-ui/navigation-sidebar@0.0.59`
+- `@cyclone-ui/pagination@0.8.123`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/prompt-input@0.0.17`
+- `@cyclone-ui/prompt-message@0.0.17`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/select@0.6.128`
+- `@cyclone-ui/skeleton@0.0.98`
+- `@cyclone-ui/spinner@0.5.114`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/suggestion@0.0.17`
+- `@cyclone-ui/text-area@0.1.127`
+- `@cyclone-ui/toggle@0.0.111`
+- `@cyclone-ui/toggle-group@0.0.111`
+- `@cyclone-ui/tooltip@0.5.122`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 - `dompurify@^3.4.18`
 
@@ -2367,6 +2418,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 | `components/email-client/src/Compose.tsx`        | `component` | —      |
 | `components/email-client/src/EmailBody.tsx`      | `component` | —      |
 | `components/email-client/src/EmailClient.tsx`    | `component` | —      |
+| `components/email-client/src/Filters.tsx`        | `component` | —      |
 | `components/email-client/src/List.tsx`           | `component` | —      |
 | `components/email-client/src/Mailboxes.tsx`      | `component` | —      |
 | `components/email-client/src/panels.ts`          | `file`      | —      |
@@ -2428,32 +2480,48 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 
 #### `EmailClientSidebarProps`
 
-| Prop             | Type                                      | Default | Required | Description                                                                                                                                                       |
-| ---------------- | ----------------------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mailbox`        | `{ name: string; email: string }`         | —       | Yes      | The mailbox's display name and address, shown at the top.                                                                                                         |
-| `folders`        | `EmailClientFolder[]`                     | —       | No       | The folders' unread counts and the custom folders. The system folders (inbox, sent, draft, archive and trash) are always listed; any other id is a custom folder. |
-| `folder`         | `string`                                  | —       | No       | The open folder's id.                                                                                                                                             |
-| `onFolderChange` | `(folder: string) => void`                | —       | No       | —                                                                                                                                                                 |
-| `onCompose`      | `() => void`                              | —       | No       | —                                                                                                                                                                 |
-| `onBack`         | `() => void`                              | —       | No       | Shows a "Mailboxes" back button, to the list of mailboxes.                                                                                                        |
-| `onCreateFolder` | `(name: string) => void \| Promise<void>` | —       | No       | Shows a button that opens a dialog to create a folder.                                                                                                            |
+| Prop             | Type                                                      | Default | Required | Description                                                                                                                                                       |
+| ---------------- | --------------------------------------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mailbox`        | `{ name: string; email: string }`                         | —       | Yes      | The mailbox's display name and address, shown at the top.                                                                                                         |
+| `folders`        | `EmailClientFolder[]`                                     | —       | No       | The folders' unread counts and the custom folders. The system folders (inbox, sent, draft, archive and trash) are always listed; any other id is a custom folder. |
+| `folder`         | `string`                                                  | —       | No       | The open folder's id.                                                                                                                                             |
+| `onFolderChange` | `(folder: string) => void`                                | —       | No       | —                                                                                                                                                                 |
+| `onCompose`      | `() => void`                                              | —       | No       | —                                                                                                                                                                 |
+| `onBack`         | `() => void`                                              | —       | No       | Shows a "Mailboxes" back button, to the list of mailboxes.                                                                                                        |
+| `onCreateFolder` | `(name: string, color?: string) => void \| Promise<void>` | —       | No       | Shows a button that opens a dialog to create a folder, with its name and an optional icon color (a theme key such as `data-blue-emphasis`).                       |
 
 #### `EmailClientHeaderProps`
 
-| Prop                | Type                      | Default | Required | Description                                                                                     |
-| ------------------- | ------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------- |
-| `defaultQuery`      | `string`                  | —       | No       | The search box's starting text, such as the current search.                                     |
-| `onSearch`          | `(query: string) => void` | —       | No       | Called with the query when a search is submitted, and with `""` when the search box is cleared. |
-| `agentOpen`         | `boolean`                 | —       | No       | Whether the agent panel is open.                                                                |
-| `onAgentOpenChange` | `(open: boolean) => void` | —       | No       | Shows a button that toggles the agent panel (on large screens).                                 |
-| `settingsActive`    | `boolean`                 | —       | No       | Whether the settings view is open.                                                              |
-| `onSettings`        | `() => void`              | —       | No       | Shows a settings button.                                                                        |
+| Prop                | Type                        | Default | Required | Description                                                                                                                                                                                   |
+| ------------------- | --------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultQuery`      | `string`                    | —       | No       | The search box's starting text, such as the current search.                                                                                                                                   |
+| `onSearch`          | `(query: string) => void`   | —       | No       | Called with the query when a search is submitted, and with `""` when the search box is cleared.                                                                                               |
+| `agentOpen`         | `boolean`                   | —       | No       | Whether the agent panel is open.                                                                                                                                                              |
+| `onAgentOpenChange` | `(open: boolean) => void`   | —       | No       | Shows a button that toggles the agent panel (on large screens).                                                                                                                               |
+| `settingsActive`    | `boolean`                   | —       | No       | Whether the settings view is open.                                                                                                                                                            |
+| `onSettings`        | `() => void`                | —       | No       | Shows a settings button.                                                                                                                                                                      |
+| `filterable`        | `boolean`                   | —       | No       | Shows the filters below the search box: views, an Add filter button and a chip per filter. A `List` (and `SearchResults`) shows the emails that match; see `EmailClient`'s `onFiltersChange`. |
+| `filterPresets`     | `EmailClientFilterPreset[]` | —       | No       | The views under the search box. Defaults to All mail, Unread, Starred and Needs reply.                                                                                                        |
 
 #### `EmailClientSplitViewProps`
 
 | Prop    | Type        | Default | Required | Description                                      |
 | ------- | ----------- | ------- | -------- | ------------------------------------------------ |
 | `panel` | `ReactNode` | —       | No       | The open email or compose form, beside the list. |
+
+#### `EmailClientFiltersProps`
+
+| Prop              | Type                                     | Default | Required | Description                                                                                              |
+| ----------------- | ---------------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `filters`         | `EmailClientFilter[]`                    | —       | No       | The list's filters. Makes them controlled.                                                               |
+| `defaultFilters`  | `EmailClientFilter[]`                    | —       | No       | The initial filters when uncontrolled.                                                                   |
+| `onFiltersChange` | `(filters: EmailClientFilter[]) => void` | —       | No       | Called when the filters change. A list paged elsewhere should filter before paging, with `filterEmails`. |
+
+#### `EmailClientFilterBarProps`
+
+| Prop      | Type                        | Default | Required | Description                                    |
+| --------- | --------------------------- | ------- | -------- | ---------------------------------------------- |
+| `presets` | `EmailClientFilterPreset[]` | —       | No       | The views shown first. Pass `[]` to hide them. |
 
 #### `EmailClientListProps`
 
@@ -2598,11 +2666,11 @@ A full-width error page block for an HTTP status code. The code is set in giant 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/illustrations@0.0.41`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/illustrations@0.0.43`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -2656,16 +2724,16 @@ A Feedback control that pairs a like toggle with a dislike toggle. Pressing disl
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/divider@0.0.108`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/like-button@0.0.109`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/text-area@0.1.125`
-- `@cyclone-ui/toggle@0.0.109`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/divider@0.0.110`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/like-button@0.0.111`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/text-area@0.1.127`
+- `@cyclone-ui/toggle@0.0.111`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -2696,15 +2764,15 @@ A form field wrapper that connects a control to Cyclone UI form state and provid
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/spinner@0.5.112`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/tooltip@0.5.120`
-- `@cyclone-ui/validation-text@0.5.119`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/spinner@0.5.114`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/tooltip@0.5.122`
+- `@cyclone-ui/validation-text@0.5.121`
 - `@stryke/types@^0.12.45`
 - `@tamagui/core@3.3.2`
 - `@tamagui/get-font-sized@3.3.2`
@@ -2734,19 +2802,19 @@ A file card that shows a file's name, size, modified date and MIME type over an 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/bytes-text@0.5.112`
-- `@cyclone-ui/file-viewer@0.0.13`
-- `@cyclone-ui/file-viewer-dialog@0.0.15`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/number-text@0.5.112`
-- `@cyclone-ui/pdf-document-display@0.5.119`
-- `@cyclone-ui/progress@0.5.112`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/bytes-text@0.5.114`
+- `@cyclone-ui/file-viewer@0.0.15`
+- `@cyclone-ui/file-viewer-dialog@0.0.17`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/number-text@0.5.114`
+- `@cyclone-ui/pdf-document-display@0.5.121`
+- `@cyclone-ui/progress@0.5.114`
+- `@cyclone-ui/state@0.0.118`
 - `@stryke/date@^0.0.29`
 - `@tamagui/core@3.3.2`
 - `@tamagui/image@3.3.2`
@@ -2781,25 +2849,25 @@ A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sideb
 
 ### Dependencies
 
-- `@cyclone-ui/alert@0.4.122`
-- `@cyclone-ui/alert-dialog@0.4.123`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/breadcrumb@0.4.125`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/data-table@0.6.126`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/file-picker@0.5.125`
-- `@cyclone-ui/file-viewer-dialog@0.0.15`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/modal@0.0.88`
-- `@cyclone-ui/navigation-sidebar@0.0.57`
-- `@cyclone-ui/progress@0.5.112`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/spinner@0.5.112`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/table@0.4.116`
+- `@cyclone-ui/alert@0.4.124`
+- `@cyclone-ui/alert-dialog@0.4.125`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/breadcrumb@0.4.127`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/data-table@0.6.128`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/file-picker@0.5.127`
+- `@cyclone-ui/file-viewer-dialog@0.0.17`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/modal@0.0.90`
+- `@cyclone-ui/navigation-sidebar@0.0.59`
+- `@cyclone-ui/progress@0.5.114`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/spinner@0.5.114`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/table@0.4.118`
 - `@stryke/string-format@^0.17.59`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
@@ -2862,11 +2930,11 @@ A file and image picker with a dashed drop zone that supports drag and drop on t
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/file@0.0.73`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/file@0.0.75`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/state@0.0.118`
 - `@stryke/hooks@^0.4.134`
 - `@stryke/types@^0.12.45`
 - `@tamagui/animate-presence@3.3.2`
@@ -2926,7 +2994,7 @@ A FileTree component that renders a hierarchical file structure using File leave
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -2942,10 +3010,10 @@ A FileTree component that renders a hierarchical file structure using File leave
 
 #### `FileProps`
 
-| Prop   | Type        | Default | Required | Description                  |
-| ------ | ----------- | ------- | -------- | ---------------------------- |
-| `name` | `ReactNode` | —       | Yes      | File name displayed in tree. |
-| `icon` | `ReactNode` | —       | No       | Replaces default file icon.  |
+| Prop   | Type        | Default | Required | Description                                                                       |
+| ------ | ----------- | ------- | -------- | --------------------------------------------------------------------------------- |
+| `name` | `ReactNode` | —       | Yes      | File name displayed in tree.                                                      |
+| `icon` | `ReactNode` | —       | No       | Replaces the icon picked from `name` (`package.json`, `vite.config.ts`, `*.tsx`). |
 
 #### `FolderProps`
 
@@ -2989,12 +3057,12 @@ A Modal that previews a file, with its name, MIME type and size in the header an
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/file-viewer@0.0.13`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/modal@0.0.88`
-- `@cyclone-ui/pdf-document-display@0.5.119`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/file-viewer@0.0.15`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/modal@0.0.90`
+- `@cyclone-ui/pdf-document-display@0.5.121`
 - `@stryke/string-format@^0.17.59`
 - `@tamagui/core@3.3.2`
 - `@tamagui/image@3.3.2`
@@ -3026,13 +3094,13 @@ A pill-shaped toolbar fixed to the bottom of the viewport for page-level control
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/circular-progress@0.0.110`
-- `@cyclone-ui/collapsible@0.3.116`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/divider@0.0.108`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/table-of-contents@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/circular-progress@0.0.112`
+- `@cyclone-ui/collapsible@0.3.118`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/divider@0.0.110`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/table-of-contents@0.0.118`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -3070,13 +3138,13 @@ A font specimen that shows each weight and style of a font from the Tamagui conf
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/select@0.6.126`
-- `@cyclone-ui/slider@0.0.120`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/select@0.6.128`
+- `@cyclone-ui/slider@0.0.122`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 
@@ -3105,10 +3173,10 @@ A responsive site footer layout with compound parts for an introduction, action,
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/link@0.5.121`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/link@0.5.123`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -3126,7 +3194,7 @@ A form root that renders a native form element and provides Cyclone UI form stat
 
 ### Dependencies
 
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers@3.3.2`
 
@@ -3192,7 +3260,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
+- `@cyclone-ui/helpers@0.3.116`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers@3.3.2`
 - `@tamagui/helpers-icon@3.3.2`
@@ -3207,6 +3275,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/all.ts`                               | `file`      | —      |
 | `components/icons/src/animate.ts`                           | `file`      | —      |
 | `components/icons/src/create-icon.tsx`                      | `component` | —      |
+| `components/icons/src/DeviceIcon.tsx`                       | `component` | —      |
 | `components/icons/src/FileExtensionIcon.tsx`                | `component` | —      |
 | `components/icons/src/FileIcon.tsx`                         | `component` | —      |
 | `components/icons/src/icons/Account.tsx`                    | `component` | —      |
@@ -3358,6 +3427,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/BriefcaseMinus.tsx`             | `component` | —      |
 | `components/icons/src/icons/BriefcasePlus.tsx`              | `component` | —      |
 | `components/icons/src/icons/BriefcaseRemove.tsx`            | `component` | —      |
+| `components/icons/src/icons/Bruno.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Btc.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Bug.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Bun.tsx`                        | `component` | —      |
@@ -3536,6 +3606,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Dbt.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Debian.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Deepseek.tsx`                   | `component` | —      |
+| `components/icons/src/icons/Deno.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Dependabot.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Dice5.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Dices.tsx`                      | `component` | —      |
@@ -3672,6 +3743,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/FlipToBack.tsx`                 | `component` | —      |
 | `components/icons/src/icons/FlipToFront.tsx`                | `component` | —      |
 | `components/icons/src/icons/FlipVertical.tsx`               | `component` | —      |
+| `components/icons/src/icons/FlyIo.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Folder.tsx`                     | `component` | —      |
 | `components/icons/src/icons/FolderArrowDown.tsx`            | `component` | —      |
 | `components/icons/src/icons/FolderArrowLeft.tsx`            | `component` | —      |
@@ -3775,8 +3847,10 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Jest.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Jinja.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Jpeg.tsx`                       | `component` | —      |
+| `components/icons/src/icons/Jsdelivr.tsx`                   | `component` | —      |
 | `components/icons/src/icons/Json.tsx`                       | `component` | —      |
 | `components/icons/src/icons/JsonWebTokens.tsx`              | `component` | —      |
+| `components/icons/src/icons/Jsr.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Jupyter.tsx`                    | `component` | —      |
 | `components/icons/src/icons/KaliLinux.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Kde.tsx`                        | `component` | —      |
@@ -3788,6 +3862,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/KeySquare.tsx`                  | `component` | —      |
 | `components/icons/src/icons/KeyVariant.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Kubernetes.tsx`                 | `component` | —      |
+| `components/icons/src/icons/Kubespray.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Kx.tsx`                         | `component` | —      |
 | `components/icons/src/icons/LangchainCorporate.tsx`         | `component` | —      |
 | `components/icons/src/icons/Langflow.tsx`                   | `component` | —      |
@@ -3827,12 +3902,24 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/LayoutSidebarRightExpand.tsx`   | `component` | —      |
 | `components/icons/src/icons/LayoutTop2.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Lefthook.tsx`                   | `component` | —      |
+| `components/icons/src/icons/Leptos.tsx`                     | `component` | —      |
 | `components/icons/src/icons/LetterSpacing.tsx`              | `component` | —      |
 | `components/icons/src/icons/Library.tsx`                    | `component` | —      |
+| `components/icons/src/icons/Libreoffice.tsx`                | `component` | —      |
+| `components/icons/src/icons/LibreofficeBase.tsx`            | `component` | —      |
+| `components/icons/src/icons/LibreofficeCalc.tsx`            | `component` | —      |
+| `components/icons/src/icons/LibreofficeDraw.tsx`            | `component` | —      |
+| `components/icons/src/icons/LibreofficeImpress.tsx`         | `component` | —      |
+| `components/icons/src/icons/LibreofficeMath.tsx`            | `component` | —      |
+| `components/icons/src/icons/LibreofficeWriter.tsx`          | `component` | —      |
+| `components/icons/src/icons/Libretranslate.tsx`             | `component` | —      |
+| `components/icons/src/icons/Libretube.tsx`                  | `component` | —      |
+| `components/icons/src/icons/Librewolf.tsx`                  | `component` | —      |
 | `components/icons/src/icons/License.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Lightbulb.tsx`                  | `component` | —      |
 | `components/icons/src/icons/LightbulbOff.tsx`               | `component` | —      |
 | `components/icons/src/icons/LightDark.tsx`                  | `component` | —      |
+| `components/icons/src/icons/Lighthouse.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Lightning.tsx`                  | `component` | —      |
 | `components/icons/src/icons/LineHeight.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Link.tsx`                       | `component` | —      |
@@ -3858,6 +3945,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Magnify.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Mailbox.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Make.tsx`                       | `component` | —      |
+| `components/icons/src/icons/Manjaro.tsx`                    | `component` | —      |
 | `components/icons/src/icons/MapMarker.tsx`                  | `component` | —      |
 | `components/icons/src/icons/MapMarkerAlt.tsx`               | `component` | —      |
 | `components/icons/src/icons/MapMarkerAltOff.tsx`            | `component` | —      |
@@ -3875,6 +3963,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Mastodon.tsx`                   | `component` | —      |
 | `components/icons/src/icons/Matrix.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Mdbook.tsx`                     | `component` | —      |
+| `components/icons/src/icons/Mdx.tsx`                        | `component` | —      |
 | `components/icons/src/icons/MedicalServices.tsx`            | `component` | —      |
 | `components/icons/src/icons/Medium.tsx`                     | `component` | —      |
 | `components/icons/src/icons/MediumAlt.tsx`                  | `component` | —      |
@@ -3892,7 +3981,13 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Microphone.tsx`                 | `component` | —      |
 | `components/icons/src/icons/MicrophoneOff.tsx`              | `component` | —      |
 | `components/icons/src/icons/Microsoft.tsx`                  | `component` | —      |
+| `components/icons/src/icons/MicrosoftExcel.tsx`             | `component` | —      |
+| `components/icons/src/icons/MicrosoftOffice.tsx`            | `component` | —      |
+| `components/icons/src/icons/MicrosoftPowerpoint.tsx`        | `component` | —      |
+| `components/icons/src/icons/MicrosoftSqlServer.tsx`         | `component` | —      |
 | `components/icons/src/icons/MicrosoftStore.tsx`             | `component` | —      |
+| `components/icons/src/icons/MicrosoftTeams.tsx`             | `component` | —      |
+| `components/icons/src/icons/MicrosoftWord.tsx`              | `component` | —      |
 | `components/icons/src/icons/MindMap.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Minus.tsx`                      | `component` | —      |
 | `components/icons/src/icons/MinusCircle.tsx`                | `component` | —      |
@@ -3933,6 +4028,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Nextjs.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Nix.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Nixos.tsx`                      | `component` | —      |
+| `components/icons/src/icons/Nodejs.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Notebook.tsx`                   | `component` | —      |
 | `components/icons/src/icons/NotepadPlusPlus.tsx`            | `component` | —      |
 | `components/icons/src/icons/Notion.tsx`                     | `component` | —      |
@@ -4010,7 +4106,9 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Pnpm.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Podcast.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Polars.tsx`                     | `component` | —      |
+| `components/icons/src/icons/Postcss.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Postgresql.tsx`                 | `component` | —      |
+| `components/icons/src/icons/Postman.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Power.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Powershell.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Prettier.tsx`                   | `component` | —      |
@@ -4024,8 +4122,10 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/ProtonMail.tsx`                 | `component` | —      |
 | `components/icons/src/icons/ProtonVpn.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Pulumi.tsx`                     | `component` | —      |
+| `components/icons/src/icons/Puppet.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Puppeteer.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Puzzle.tsx`                     | `component` | —      |
+| `components/icons/src/icons/Pwa.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Pydantic.tsx`                   | `component` | —      |
 | `components/icons/src/icons/Pypi.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Pypy.tsx`                       | `component` | —      |
@@ -4115,6 +4215,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Speedometer.tsx`                | `component` | —      |
 | `components/icons/src/icons/SpellCheck.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Spotify.tsx`                    | `component` | —      |
+| `components/icons/src/icons/Sqlite.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Square.tsx`                     | `component` | —      |
 | `components/icons/src/icons/StackOverflow.tsx`              | `component` | —      |
 | `components/icons/src/icons/Star.tsx`                       | `component` | —      |
@@ -4239,6 +4340,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Vite.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Vitest.tsx`                     | `component` | —      |
 | `components/icons/src/icons/ViteVariant.tsx`                | `component` | —      |
+| `components/icons/src/icons/Vlt.tsx`                        | `component` | —      |
 | `components/icons/src/icons/VoiceAi.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Voicemail.tsx`                  | `component` | —      |
 | `components/icons/src/icons/VolumeHigh.tsx`                 | `component` | —      |
@@ -4484,11 +4586,11 @@ InlineCitation, a source marker inside a sentence of an AI reply. InlineCitation
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/popover@0.5.123`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/popover@0.5.125`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 - `@tamagui/popper@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
@@ -4553,8 +4655,8 @@ A composable text input with Input.TextBox, Input.TextBox.Value, Input.Separator
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/helpers@0.3.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/helpers@0.3.116`
 - `@tamagui/core@3.3.2`
 - `@tamagui/focusable@3.3.2`
 - `@tamagui/group@3.3.2`
@@ -4637,9 +4739,9 @@ A toggle button with a thumbs-up icon that can be controlled (liked, onLikedChan
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/toggle@0.0.109`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/toggle@0.0.111`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -4666,7 +4768,7 @@ A composable line chart built on Recharts and the shared Cyclone chart parts. Li
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `motion@^11.18.2`
 - `recharts@3.8.0`
 
@@ -4743,8 +4845,8 @@ A themed text link that renders an anchor with href and target on web and opens 
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/link-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/link-text@0.5.116`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
 
@@ -4763,7 +4865,7 @@ A LinkText component that renders styled, interactive link text. It has base, mi
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
 - `@tamagui/core@3.3.2`
 - `@tamagui/get-font-sized@3.3.2`
 - `@tamagui/text@3.3.2`
@@ -4796,12 +4898,12 @@ Address fields for entering an address by hand inside a Form: country, address l
 
 ### Dependencies
 
-- `@cyclone-ui/address-map@0.0.20`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/select@0.6.126`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/address-map@0.0.22`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/select@0.6.128`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -4844,19 +4946,19 @@ A Markdown editor with Write, Split and Preview views: a monospace source text b
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/checkbox@0.5.124`
-- `@cyclone-ui/code-block@0.6.123`
-- `@cyclone-ui/divider@0.0.108`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/inline-code-text@0.5.111`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/table@0.4.116`
-- `@cyclone-ui/toggle@0.0.109`
-- `@cyclone-ui/toggle-group@0.0.109`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/checkbox@0.5.126`
+- `@cyclone-ui/code-block@0.6.125`
+- `@cyclone-ui/divider@0.0.110`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/inline-code-text@0.5.113`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/table@0.4.118`
+- `@cyclone-ui/toggle@0.0.111`
+- `@cyclone-ui/toggle-group@0.0.111`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 - `marked@^15.0.12`
@@ -4900,11 +5002,11 @@ A toast notification container built on Tamagui Toast that renders each queued t
 
 ### Dependencies
 
-- `@cyclone-ui/alert@0.4.122`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/toast@0.0.33`
+- `@cyclone-ui/alert@0.4.124`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/toast@0.0.35`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 - `@tamagui/toast@3.3.2`
@@ -4924,11 +5026,11 @@ A centered modal built on the Cyclone UI Dialog, with the same parts as the Draw
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/dialog@0.3.122`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/dialog@0.3.124`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/core@3.3.2`
 - `@tamagui/dialog@3.3.2`
 - `@tamagui/helpers@3.3.2`
@@ -4964,10 +5066,10 @@ ModelSelector, a menu that picks one option for an AI agent, such as the model i
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -5016,19 +5118,19 @@ A responsive site header made of Logo, Navigation, Actions, Account and MenuButt
 
 ### Dependencies
 
-- `@cyclone-ui/avatar@0.0.51`
-- `@cyclone-ui/badge@0.3.121`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/notifications@0.0.9`
-- `@cyclone-ui/redacted-animation@0.0.110`
-- `@cyclone-ui/search-dialog@0.0.102`
-- `@cyclone-ui/theme-toggler@0.0.47`
+- `@cyclone-ui/avatar@0.0.53`
+- `@cyclone-ui/badge@0.3.123`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/notifications@0.0.11`
+- `@cyclone-ui/redacted-animation@0.0.112`
+- `@cyclone-ui/search-dialog@0.0.104`
+- `@cyclone-ui/theme-toggler@0.0.49`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -5129,11 +5231,11 @@ A NavigationSidebar block for app and docs navigation. A Header holds a workspac
 
 ### Dependencies
 
-- `@cyclone-ui/avatar@0.0.51`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/kbd@0.0.68`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/avatar@0.0.53`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/kbd@0.0.70`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -5204,8 +5306,8 @@ A Button preset labeled "Next" by default, with a right-arrow icon that animates
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
 - `@stryke/hooks@^0.4.134`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -5232,12 +5334,12 @@ A notification center that shows the user's notifications grouped under Today, Y
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/toggle@0.0.109`
-- `@cyclone-ui/toggle-group@0.0.109`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/toggle@0.0.111`
+- `@cyclone-ui/toggle-group@0.0.111`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -5267,10 +5369,10 @@ A NumberInput built on Input that renders a type=number text box with decrease (
 
 ### Dependencies
 
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -5315,12 +5417,12 @@ An OAuth consent screen that asks the user to let an app access their account. I
 
 ### Dependencies
 
-- `@cyclone-ui/avatar@0.0.51`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/submit-button@0.0.54`
+- `@cyclone-ui/avatar@0.0.53`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/submit-button@0.0.56`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -5355,12 +5457,12 @@ An Onboarding block that walks new users through an application in a few steps. 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/eyebrow-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/next-button@0.5.121`
-- `@cyclone-ui/previous-button@0.5.121`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/eyebrow-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/next-button@0.5.123`
+- `@cyclone-ui/previous-button@0.5.123`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -5451,8 +5553,8 @@ A one-time passcode input that renders one numeric input per digit (4 by default
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -5506,8 +5608,8 @@ A tabbed code block that shows the equivalent npm, pnpm, yarn and bun command fo
 
 ### Dependencies
 
-- `@cyclone-ui/code-block@0.6.123`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/code-block@0.6.125`
+- `@cyclone-ui/icons@0.0.117`
 
 ### Files
 
@@ -5534,11 +5636,11 @@ A Page layout compound component for the content of an application page. A Heade
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/breadcrumb@0.4.125`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/tabs@0.3.119`
-- `@cyclone-ui/tag@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/breadcrumb@0.4.127`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/tabs@0.3.121`
+- `@cyclone-ui/tag@0.0.117`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -5562,10 +5664,10 @@ A page navigation bar with previous and next buttons, first and last page button
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/next-button@0.5.121`
-- `@cyclone-ui/previous-button@0.5.121`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/next-button@0.5.123`
+- `@cyclone-ui/previous-button@0.5.123`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 - `react-native-svg@^15.16.1`
@@ -5585,11 +5687,11 @@ A password input with a show/hide toggle and a caps-lock warning. A strength met
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 
@@ -5617,9 +5719,9 @@ Renders one page of a PDF from a URL or FileResult using react-pdf, with a spinn
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/spinner@0.5.112`
-- `@cyclone-ui/visually-hidden@0.5.112`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/spinner@0.5.114`
+- `@cyclone-ui/visually-hidden@0.5.114`
 - `@stryke/type-checks@^0.6.50`
 - `@stryke/types@^0.12.45`
 - `@tamagui/core@3.3.2`
@@ -5641,10 +5743,10 @@ A headless phone number input built on Input that adds a searchable country-code
 
 ### Dependencies
 
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/search-input@0.1.126`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/search-input@0.1.128`
 - `@maskito/core@^3.11.1`
 - `@maskito/phone@3.11.1`
 - `@tamagui/core@3.3.2`
@@ -5674,7 +5776,7 @@ A composable pie and donut chart built on Recharts and the shared Cyclone chart 
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `motion@^11.18.2`
 - `recharts@3.8.0`
 
@@ -5755,8 +5857,8 @@ Plan, the Cyclone UI AI component for the steps an agent decides on before it st
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -5788,9 +5890,9 @@ A floating popover built on Tamagui Popover, with Popover.Trigger, Popover.Ancho
 
 ### Dependencies
 
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/sheet@0.0.122`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/sheet@0.0.124`
 - `@tamagui/adapt@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/floating@3.3.2`
@@ -5833,9 +5935,9 @@ A Link with a dotted underline that shows a Tooltip with more details when hover
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/link@0.5.121`
-- `@cyclone-ui/tooltip@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/link@0.5.123`
+- `@cyclone-ui/tooltip@0.5.122`
 - `@tamagui/tooltip@3.3.2`
 
 ### Files
@@ -5860,8 +5962,8 @@ A button with an animated left-arrow icon and a default "Previous" label. The la
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
 - `@stryke/hooks@^0.4.134`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -5888,14 +5990,14 @@ A "Your Privacy Choices" link, marked with the California privacy options icon, 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/dialog@0.3.122`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/switch@0.5.124`
-- `@cyclone-ui/tabs@0.3.119`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/dialog@0.3.124`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/switch@0.5.126`
+- `@cyclone-ui/tabs@0.3.121`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 - `react-native-svg@^15.16.1`
@@ -5956,10 +6058,10 @@ PromptInput, the field a person types a message to an AI agent in: a form with A
 
 ### Dependencies
 
-- `@cyclone-ui/attachment@0.0.4`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
+- `@cyclone-ui/attachment@0.0.6`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -6003,11 +6105,11 @@ PromptMessage, one turn of an AI conversation: from="user" sets the person's mes
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -6056,9 +6158,9 @@ Queue, the Cyclone UI AI component for an agent's todo list: Trace lines split i
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6099,7 +6201,7 @@ A composable radar chart built on Recharts and the shared Cyclone chart parts. S
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `recharts@3.8.0`
 
 ### Files
@@ -6168,7 +6270,7 @@ A composable radial bar chart built on Recharts and the shared Cyclone chart par
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `recharts@3.8.0`
 
 ### Files
@@ -6234,10 +6336,10 @@ A RadioGroup compound component (RadioGroup.Item) built on Tamagui's radio group
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
 - `@stryke/types@^0.12.45`
 - `@tamagui/core@3.3.2`
 - `@tamagui/label@3.3.2`
@@ -6280,9 +6382,9 @@ A row of icons, stars by default, for displaying or selecting a rating. It can b
 
 ### Dependencies
 
-- `@cyclone-ui/confetti-burst@0.0.102`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/confetti-burst@0.0.104`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6322,8 +6424,8 @@ Reasoning, the Cyclone UI AI component for a model's thinking: a Trace line that
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6357,7 +6459,7 @@ A RedactedAnimation wrapper that briefly covers its children with an accent-colo
 
 ### Dependencies
 
-- `@cyclone-ui/heading-text@0.5.113`
+- `@cyclone-ui/heading-text@0.5.115`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6405,13 +6507,13 @@ RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/tabs@0.3.119`
-- `@cyclone-ui/toggle@0.0.109`
-- `@cyclone-ui/toggle-group@0.0.109`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/tabs@0.3.121`
+- `@cyclone-ui/toggle@0.0.111`
+- `@cyclone-ui/toggle-group@0.0.111`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6442,7 +6544,7 @@ A composable Sankey diagram built on Recharts and the shared Cyclone chart parts
 
 ### Dependencies
 
-- `@cyclone-ui/chart@0.0.84`
+- `@cyclone-ui/chart@0.0.86`
 - `motion@^11.18.2`
 - `recharts@3.8.0`
 
@@ -6514,24 +6616,24 @@ A large week calendar with an hour rail. Events are blocks sized to their times,
 
 ### Dependencies
 
-- `@cyclone-ui/alert-dialog@0.4.123`
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/date-picker@0.5.126`
-- `@cyclone-ui/drawer@0.1.123`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/file-picker@0.5.125`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/modal@0.0.88`
-- `@cyclone-ui/scroll-view@0.5.120`
-- `@cyclone-ui/state@0.0.116`
-- `@cyclone-ui/tag-picker@0.0.120`
-- `@cyclone-ui/text-area@0.1.125`
-- `@cyclone-ui/time-picker@0.0.111`
-- `@cyclone-ui/toggle@0.0.109`
-- `@cyclone-ui/toggle-group@0.0.109`
+- `@cyclone-ui/alert-dialog@0.4.125`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/date-picker@0.5.128`
+- `@cyclone-ui/drawer@0.1.125`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/file-picker@0.5.127`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/modal@0.0.90`
+- `@cyclone-ui/scroll-view@0.5.122`
+- `@cyclone-ui/state@0.0.118`
+- `@cyclone-ui/tag-picker@0.0.122`
+- `@cyclone-ui/text-area@0.1.127`
+- `@cyclone-ui/time-picker@0.0.113`
+- `@cyclone-ui/toggle@0.0.111`
+- `@cyclone-ui/toggle-group@0.0.111`
 - `@tamagui/core@3.3.2`
 - `@tamagui/use-controllable-state@3.3.2`
 
@@ -6598,7 +6700,7 @@ A ScrambleAnimation wrapper that decodes its children's text from random charact
 
 ### Dependencies
 
-- `@cyclone-ui/heading-text@0.5.113`
+- `@cyclone-ui/heading-text@0.5.115`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6645,14 +6747,14 @@ A search icon Button that opens a Dialog for searching the application, like the
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/dialog@0.3.122`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/kbd@0.0.68`
-- `@cyclone-ui/toggle-group@0.0.109`
-- `@cyclone-ui/visually-hidden@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/dialog@0.3.124`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/kbd@0.0.70`
+- `@cyclone-ui/toggle-group@0.0.111`
+- `@cyclone-ui/visually-hidden@0.5.114`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6692,11 +6794,11 @@ A headless search text input with a magnifying-glass icon. It shows a ContextMen
 
 ### Dependencies
 
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6724,14 +6826,14 @@ A dropdown select with Select.TextBox, Select.TextBox.Value and Select.Items sub
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/context-menu@0.0.113`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/search-input@0.1.126`
-- `@cyclone-ui/tooltip@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/context-menu@0.0.115`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/search-input@0.1.128`
+- `@cyclone-ui/tooltip@0.5.122`
 - `@stryke/types@^0.12.45`
 - `@tamagui/core@3.3.2`
 - `@tamagui/group@3.3.2`
@@ -6768,10 +6870,10 @@ A modal panel that slides in from the top, right, bottom or left edge. It uses a
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/dialog@3.3.2`
@@ -6829,7 +6931,7 @@ A Material-style slider, built on the Tamagui Slider, for choosing a single valu
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
+- `@cyclone-ui/helpers@0.3.116`
 - `@tamagui/core@3.3.2`
 - `@tamagui/slider@3.3.2`
 
@@ -6866,8 +6968,8 @@ Sources, the links an AI agent used for a reply, built on Trace: a collapsible l
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6924,10 +7026,10 @@ StackTrace, a failed tool call and its stack frames, built on Trace. It parses a
 
 ### Dependencies
 
-- `@cyclone-ui/code-block@0.6.123`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/code-block@0.6.125`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -6961,11 +7063,11 @@ A multi-step wizard built on Tamagui Tabs with a vertical or horizontal header l
 
 ### Dependencies
 
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/next-button@0.5.121`
-- `@cyclone-ui/number-text@0.5.112`
-- `@cyclone-ui/previous-button@0.5.121`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/next-button@0.5.123`
+- `@cyclone-ui/number-text@0.5.114`
+- `@cyclone-ui/previous-button@0.5.123`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/shapes@3.3.2`
@@ -6989,18 +7091,18 @@ A documentation block that displays a component with controls to change its prop
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/form@0.9.116`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/number-input@0.0.125`
-- `@cyclone-ui/select@0.6.126`
-- `@cyclone-ui/skeleton@0.0.96`
-- `@cyclone-ui/switch@0.5.124`
-- `@cyclone-ui/theme-select@0.0.27`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/form@0.9.118`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/number-input@0.0.127`
+- `@cyclone-ui/select@0.6.128`
+- `@cyclone-ui/skeleton@0.0.98`
+- `@cyclone-ui/switch@0.5.126`
+- `@cyclone-ui/theme-select@0.0.29`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 
@@ -7035,10 +7137,10 @@ Subagent, the Cyclone UI AI component for work the agent hands to a subagent: a 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/tag@0.0.115`
-- `@cyclone-ui/tool@0.0.14`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/tag@0.0.117`
+- `@cyclone-ui/tool@0.0.16`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7102,8 +7204,8 @@ A Button preset labeled "Submit" by default, with a right-arrow icon that animat
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
 - `@stryke/hooks@^0.4.134`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -7137,8 +7239,8 @@ Suggestions, a row of prompts the person can send to an AI agent without typing.
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
 
@@ -7164,8 +7266,8 @@ A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled stat
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 - `@tamagui/get-token@3.3.2`
 - `@tamagui/react-native-types@3.3.2`
@@ -7199,10 +7301,10 @@ A Table compound component with Header, Body, Row, Cell, HeaderCell and Footer p
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/progress@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/progress@0.5.114`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 - `react-native-svg@^15.16.1`
@@ -7288,8 +7390,8 @@ A page navigation list built from an array of heading items, each with a title, 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
 
@@ -7316,9 +7418,9 @@ A tabbed interface with Header.Item triggers and Content.Item panels. It offers 
 
 ### Dependencies
 
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/heading-text@0.5.113`
-- `@cyclone-ui/helpers@0.3.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/heading-text@0.5.115`
+- `@cyclone-ui/helpers@0.3.116`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
@@ -7366,9 +7468,9 @@ A compact label chip with Tag.Text and Tag.Icon subcomponents. It has the Contai
 
 ### Dependencies
 
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/ripple-animation@0.0.89`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/ripple-animation@0.0.91`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/font-size@3.3.2`
@@ -7422,9 +7524,9 @@ A TagPicker input that turns typed text into removable tags. Enter adds a trimme
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/tag@0.0.115`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/tag@0.0.117`
 - `@tamagui/animate-presence@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`
@@ -7463,9 +7565,9 @@ Task, the Cyclone UI AI component for a piece of work an agent is doing: a Trace
 
 ### Dependencies
 
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/inline-code-text@0.5.111`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/inline-code-text@0.5.113`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
 
@@ -7505,11 +7607,11 @@ Terminal, the Cyclone UI AI component for a shell command the agent runs: a Trac
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/code-block@0.6.123`
-- `@cyclone-ui/copy-button@0.0.33`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/code-block@0.6.125`
+- `@cyclone-ui/copy-button@0.0.35`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7553,8 +7655,8 @@ A site footer block built on the Cyclone UI Footer that draws a wireframe terrai
 
 ### Dependencies
 
-- `@cyclone-ui/footer@0.0.120`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/footer@0.0.122`
+- `@cyclone-ui/icons@0.0.117`
 - `@tamagui/core@3.3.2`
 - `react-native-svg@^15.16.1`
 
@@ -7581,12 +7683,12 @@ TestResults, a test run by an AI agent, built on Trace: a summary line that coun
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/code-block@0.6.123`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/progress@0.5.112`
-- `@cyclone-ui/trace@0.0.14`
-- `@cyclone-ui/visually-hidden@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/code-block@0.6.125`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/progress@0.5.114`
+- `@cyclone-ui/trace@0.0.16`
+- `@cyclone-ui/visually-hidden@0.5.114`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7635,9 +7737,9 @@ A multiline text input that renders a textarea with 3 rows by default and uses t
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/scroll-view@0.5.120`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/scroll-view@0.5.122`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
 
@@ -7656,7 +7758,7 @@ A Select preloaded with an option for each color theme in the Tamagui config (ba
 
 ### Dependencies
 
-- `@cyclone-ui/select@0.6.126`
+- `@cyclone-ui/select@0.6.128`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7674,9 +7776,9 @@ A button that switches between the light and dark color modes. On the web, the n
 
 ### Dependencies
 
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/state@0.0.116`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/state@0.0.118`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7704,7 +7806,7 @@ A ThemeableGradient component that renders a diagonal LinearGradient. Its color 
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
+- `@cyclone-ui/helpers@0.3.116`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers-tamagui@3.3.2`
 - `@tamagui/linear-gradient@3.3.2`
@@ -7730,13 +7832,13 @@ A time input with a masked text box and a clock popover whose hand can be presse
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/field@0.5.124`
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/input@0.6.124`
-- `@cyclone-ui/popover@0.5.123`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/field@0.5.126`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/input@0.6.126`
+- `@cyclone-ui/popover@0.5.125`
 - `@maskito/core@^3.11.1`
 - `@maskito/kit@^3.11.1`
 - `@tamagui/core@3.3.2`
@@ -7795,10 +7897,10 @@ A small floating pill for short status messages, shown with `toast.success()`, `
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/button@0.6.121`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/visually-hidden@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/button@0.6.123`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/visually-hidden@0.5.114`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7827,8 +7929,8 @@ A clickable toggle component that exists in either an "on" or "off" state, with 
 
 ### Dependencies
 
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/helpers@0.3.114`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/helpers@0.3.116`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7862,8 +7964,8 @@ A clickable group of toggle components that exists in either an "on" or "off" st
 
 ### Dependencies
 
-- `@cyclone-ui/helpers@0.3.114`
-- `@cyclone-ui/toggle@0.0.109`
+- `@cyclone-ui/helpers@0.3.116`
+- `@cyclone-ui/toggle@0.0.111`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7908,11 +8010,11 @@ Tool, the Cyclone UI AI component for a tool call the agent makes: a Trace line 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/code-block@0.6.123`
-- `@cyclone-ui/confirmation@0.0.14`
-- `@cyclone-ui/icons@0.0.115`
-- `@cyclone-ui/trace@0.0.14`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/code-block@0.6.125`
+- `@cyclone-ui/confirmation@0.0.16`
+- `@cyclone-ui/icons@0.0.117`
+- `@cyclone-ui/trace@0.0.16`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -7955,8 +8057,8 @@ A tooltip built on the Tamagui Tooltip with Trigger and Content parts. The conte
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/container@0.6.119`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/container@0.6.121`
 - `@tamagui/core@3.3.2`
 - `@tamagui/popover@3.3.2`
 - `@tamagui/popper@3.3.2`
@@ -8012,9 +8114,9 @@ Trace, the building block of the Cyclone UI AI components: a list of lines that 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/collapsible@0.3.116`
-- `@cyclone-ui/visually-hidden@0.5.112`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/collapsible@0.3.118`
+- `@cyclone-ui/visually-hidden@0.5.114`
 - `@tamagui/constants@3.3.2`
 - `@tamagui/core@3.3.2`
 - `@tamagui/helpers-tamagui@3.3.2`
@@ -8063,11 +8165,11 @@ A documentation table that lists properties with their types. Each row expands t
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/collapsible@0.3.116`
-- `@cyclone-ui/container@0.6.119`
-- `@cyclone-ui/inline-code-text@0.5.111`
-- `@cyclone-ui/link@0.5.121`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/collapsible@0.3.118`
+- `@cyclone-ui/container@0.6.121`
+- `@cyclone-ui/inline-code-text@0.5.113`
+- `@cyclone-ui/link@0.5.123`
 - `@tamagui/core@3.3.2`
 
 ### Files
@@ -8092,8 +8194,8 @@ A ValidationText component that shows field validation messages in caption text 
 
 ### Dependencies
 
-- `@cyclone-ui/body-text@0.5.112`
-- `@cyclone-ui/icons@0.0.115`
+- `@cyclone-ui/body-text@0.5.114`
+- `@cyclone-ui/icons@0.0.117`
 - `@stryke/types@^0.12.45`
 - `@tamagui/core@3.3.2`
 - `@tamagui/stacks@3.3.2`

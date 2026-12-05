@@ -1,22 +1,35 @@
 import { expect, it } from "vitest";
 import { getFileIcon } from "./FileIcon";
+import { Bruno } from "./icons/Bruno";
+import { Deno } from "./icons/Deno";
 import { Docker } from "./icons/Docker";
 import { Dotenv } from "./icons/Dotenv";
 import { Eslint } from "./icons/Eslint";
 import { File } from "./icons/File";
+import { FlyIo } from "./icons/FlyIo";
 import { Git } from "./icons/Git";
 import { Helm } from "./icons/Helm";
 import { Json } from "./icons/Json";
 import { LanguagePython } from "./icons/LanguagePython";
 import { LanguageRust } from "./icons/LanguageRust";
 import { LanguageTypescript } from "./icons/LanguageTypescript";
+import { LibreofficeCalc } from "./icons/LibreofficeCalc";
 import { License } from "./icons/License";
+import { Mdx } from "./icons/Mdx";
+import { MicrosoftWord } from "./icons/MicrosoftWord";
+import { Nodejs } from "./icons/Nodejs";
 import { Npmjs } from "./icons/Npmjs";
 import { Opentofu } from "./icons/Opentofu";
 import { Pnpm } from "./icons/Pnpm";
+import { Postcss } from "./icons/Postcss";
+import { Postman } from "./icons/Postman";
+import { Puppet } from "./icons/Puppet";
+import { Pwa } from "./icons/Pwa";
+import { Sqlite } from "./icons/Sqlite";
 import { Storybook } from "./icons/Storybook";
 import { Terraform } from "./icons/Terraform";
 import { Vite } from "./icons/Vite";
+import { Vlt } from "./icons/Vlt";
 
 it("maps file names, then extensions, to icons", () => {
   expect(getFileIcon("package.json")).toBe(Npmjs);
@@ -49,4 +62,20 @@ it("matches `*` patterns against the whole file name", () => {
   expect(getFileIcon("stories.tsx")).not.toBe(Storybook);
   expect(getFileIcon("Makefile.am")).not.toBe(File);
   expect(getFileIcon("")).toBe(File);
+});
+
+it("maps runtime, document, and database files to their brand icons", () => {
+  expect(getFileIcon("deno.jsonc")).toBe(Deno);
+  expect(getFileIcon("vlt-lock.json")).toBe(Vlt);
+  expect(getFileIcon(".nvmrc")).toBe(Nodejs);
+  expect(getFileIcon("postcss.config.mjs")).toBe(Postcss);
+  expect(getFileIcon("site.webmanifest")).toBe(Pwa);
+  expect(getFileIcon("docs/intro.mdx")).toBe(Mdx);
+  expect(getFileIcon("fly.toml")).toBe(FlyIo);
+  expect(getFileIcon("users/Get user.bru")).toBe(Bruno);
+  expect(getFileIcon("API.postman_collection.json")).toBe(Postman);
+  expect(getFileIcon("Report.DOCX")).toBe(MicrosoftWord);
+  expect(getFileIcon("budget.ods")).toBe(LibreofficeCalc);
+  expect(getFileIcon("app.sqlite3")).toBe(Sqlite);
+  expect(getFileIcon("manifests/init.pp")).toBe(Puppet);
 });

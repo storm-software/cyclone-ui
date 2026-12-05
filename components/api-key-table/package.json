@@ -1,0 +1,59 @@
+{
+  "name": "@cyclone-ui/api-key-table",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A table for managing API keys built on the Cyclone UI DataTable. Each row shows the key's name and environment, its masked value with buttons to reveal and copy it, its scope, when it was created and when it was last used, and an actions menu with Rotate and Revoke. Service key rows keep their key masked, with no reveal or copy button, so their full value never needs to reach the browser. The header has a Create key button, and the footer counts the keys. The key cells (APIKeyNameCell, APIKeyValueCell) work in any DataTable.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/api-key-table"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/copy-button": "workspace:*",
+    "@cyclone-ui/data-table": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/table": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/use-controllable-state": "catalog:",
+    "@tanstack/react-table": "^8.21.3"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./APIKeyTable": {
+      "import": "./dist/APIKeyTable.mjs",
+      "require": "./dist/APIKeyTable.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

@@ -167,6 +167,7 @@ import { BriefcaseCheck } from "./icons/BriefcaseCheck";
 import { BriefcaseMinus } from "./icons/BriefcaseMinus";
 import { BriefcasePlus } from "./icons/BriefcasePlus";
 import { BriefcaseRemove } from "./icons/BriefcaseRemove";
+import { Bruno } from "./icons/Bruno";
 import { Btc } from "./icons/Btc";
 import { Bug } from "./icons/Bug";
 import { Bun } from "./icons/Bun";
@@ -345,6 +346,7 @@ import { DateFns } from "./icons/DateFns";
 import { Dbt } from "./icons/Dbt";
 import { Debian } from "./icons/Debian";
 import { Deepseek } from "./icons/Deepseek";
+import { Deno } from "./icons/Deno";
 import { Dependabot } from "./icons/Dependabot";
 import { Dice5 } from "./icons/Dice5";
 import { Dices } from "./icons/Dices";
@@ -481,6 +483,7 @@ import { FlipHorizontal } from "./icons/FlipHorizontal";
 import { FlipToBack } from "./icons/FlipToBack";
 import { FlipToFront } from "./icons/FlipToFront";
 import { FlipVertical } from "./icons/FlipVertical";
+import { FlyIo } from "./icons/FlyIo";
 import { Folder } from "./icons/Folder";
 import { FolderArrowDown } from "./icons/FolderArrowDown";
 import { FolderArrowLeft } from "./icons/FolderArrowLeft";
@@ -584,8 +587,10 @@ import { Italic } from "./icons/Italic";
 import { Jest } from "./icons/Jest";
 import { Jinja } from "./icons/Jinja";
 import { Jpeg } from "./icons/Jpeg";
+import { Jsdelivr } from "./icons/Jsdelivr";
 import { Json } from "./icons/Json";
 import { JsonWebTokens } from "./icons/JsonWebTokens";
+import { Jsr } from "./icons/Jsr";
 import { Jupyter } from "./icons/Jupyter";
 import { KaliLinux } from "./icons/KaliLinux";
 import { Kde } from "./icons/Kde";
@@ -597,6 +602,7 @@ import { KeyRound } from "./icons/KeyRound";
 import { KeySquare } from "./icons/KeySquare";
 import { KeyVariant } from "./icons/KeyVariant";
 import { Kubernetes } from "./icons/Kubernetes";
+import { Kubespray } from "./icons/Kubespray";
 import { Kx } from "./icons/Kx";
 import { LangchainCorporate } from "./icons/LangchainCorporate";
 import { Langflow } from "./icons/Langflow";
@@ -636,12 +642,24 @@ import { LayoutSidebarRightCollapse } from "./icons/LayoutSidebarRightCollapse";
 import { LayoutSidebarRightExpand } from "./icons/LayoutSidebarRightExpand";
 import { LayoutTop2 } from "./icons/LayoutTop2";
 import { Lefthook } from "./icons/Lefthook";
+import { Leptos } from "./icons/Leptos";
 import { LetterSpacing } from "./icons/LetterSpacing";
 import { Library } from "./icons/Library";
+import { Libreoffice } from "./icons/Libreoffice";
+import { LibreofficeBase } from "./icons/LibreofficeBase";
+import { LibreofficeCalc } from "./icons/LibreofficeCalc";
+import { LibreofficeDraw } from "./icons/LibreofficeDraw";
+import { LibreofficeImpress } from "./icons/LibreofficeImpress";
+import { LibreofficeMath } from "./icons/LibreofficeMath";
+import { LibreofficeWriter } from "./icons/LibreofficeWriter";
+import { Libretranslate } from "./icons/Libretranslate";
+import { Libretube } from "./icons/Libretube";
+import { Librewolf } from "./icons/Librewolf";
 import { License } from "./icons/License";
 import { Lightbulb } from "./icons/Lightbulb";
 import { LightbulbOff } from "./icons/LightbulbOff";
 import { LightDark } from "./icons/LightDark";
+import { Lighthouse } from "./icons/Lighthouse";
 import { Lightning } from "./icons/Lightning";
 import { LineHeight } from "./icons/LineHeight";
 import { Link } from "./icons/Link";
@@ -667,6 +685,7 @@ import { Macos } from "./icons/Macos";
 import { Magnify } from "./icons/Magnify";
 import { Mailbox } from "./icons/Mailbox";
 import { Make } from "./icons/Make";
+import { Manjaro } from "./icons/Manjaro";
 import { MapMarker } from "./icons/MapMarker";
 import { MapMarkerAlt } from "./icons/MapMarkerAlt";
 import { MapMarkerAltOff } from "./icons/MapMarkerAltOff";
@@ -684,6 +703,7 @@ import { Marker } from "./icons/Marker";
 import { Mastodon } from "./icons/Mastodon";
 import { Matrix } from "./icons/Matrix";
 import { Mdbook } from "./icons/Mdbook";
+import { Mdx } from "./icons/Mdx";
 import { MedicalServices } from "./icons/MedicalServices";
 import { Medium } from "./icons/Medium";
 import { MediumAlt } from "./icons/MediumAlt";
@@ -701,7 +721,13 @@ import { Microfrontends } from "./icons/Microfrontends";
 import { Microphone } from "./icons/Microphone";
 import { MicrophoneOff } from "./icons/MicrophoneOff";
 import { Microsoft } from "./icons/Microsoft";
+import { MicrosoftExcel } from "./icons/MicrosoftExcel";
+import { MicrosoftOffice } from "./icons/MicrosoftOffice";
+import { MicrosoftPowerpoint } from "./icons/MicrosoftPowerpoint";
+import { MicrosoftSqlServer } from "./icons/MicrosoftSqlServer";
 import { MicrosoftStore } from "./icons/MicrosoftStore";
+import { MicrosoftTeams } from "./icons/MicrosoftTeams";
+import { MicrosoftWord } from "./icons/MicrosoftWord";
 import { MindMap } from "./icons/MindMap";
 import { Minus } from "./icons/Minus";
 import { MinusCircle } from "./icons/MinusCircle";
@@ -742,6 +768,7 @@ import { NewspaperVariant } from "./icons/NewspaperVariant";
 import { Nextjs } from "./icons/Nextjs";
 import { Nix } from "./icons/Nix";
 import { Nixos } from "./icons/Nixos";
+import { Nodejs } from "./icons/Nodejs";
 import { Notebook } from "./icons/Notebook";
 import { NotepadPlusPlus } from "./icons/NotepadPlusPlus";
 import { Notion } from "./icons/Notion";
@@ -819,7 +846,9 @@ import { PlusSquare } from "./icons/PlusSquare";
 import { Pnpm } from "./icons/Pnpm";
 import { Podcast } from "./icons/Podcast";
 import { Polars } from "./icons/Polars";
+import { Postcss } from "./icons/Postcss";
 import { Postgresql } from "./icons/Postgresql";
+import { Postman } from "./icons/Postman";
 import { Power } from "./icons/Power";
 import { Powershell } from "./icons/Powershell";
 import { Prettier } from "./icons/Prettier";
@@ -833,8 +862,10 @@ import { ProtonDrive } from "./icons/ProtonDrive";
 import { ProtonMail } from "./icons/ProtonMail";
 import { ProtonVpn } from "./icons/ProtonVpn";
 import { Pulumi } from "./icons/Pulumi";
+import { Puppet } from "./icons/Puppet";
 import { Puppeteer } from "./icons/Puppeteer";
 import { Puzzle } from "./icons/Puzzle";
+import { Pwa } from "./icons/Pwa";
 import { Pydantic } from "./icons/Pydantic";
 import { Pypi } from "./icons/Pypi";
 import { Pypy } from "./icons/Pypy";
@@ -924,6 +955,7 @@ import { Speed } from "./icons/Speed";
 import { Speedometer } from "./icons/Speedometer";
 import { SpellCheck } from "./icons/SpellCheck";
 import { Spotify } from "./icons/Spotify";
+import { Sqlite } from "./icons/Sqlite";
 import { Square } from "./icons/Square";
 import { StackOverflow } from "./icons/StackOverflow";
 import { Star } from "./icons/Star";
@@ -1048,6 +1080,7 @@ import { Visx } from "./icons/Visx";
 import { Vite } from "./icons/Vite";
 import { Vitest } from "./icons/Vitest";
 import { ViteVariant } from "./icons/ViteVariant";
+import { Vlt } from "./icons/Vlt";
 import { VoiceAi } from "./icons/VoiceAi";
 import { Voicemail } from "./icons/Voicemail";
 import { VolumeHigh } from "./icons/VolumeHigh";
@@ -1239,6 +1272,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   BriefcaseMinus,
   BriefcasePlus,
   BriefcaseRemove,
+  Bruno,
   Btc,
   Bug,
   Bun,
@@ -1417,6 +1451,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Dbt,
   Debian,
   Deepseek,
+  Deno,
   Dependabot,
   Dice5,
   Dices,
@@ -1553,6 +1588,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   FlipToBack,
   FlipToFront,
   FlipVertical,
+  FlyIo,
   Folder,
   FolderArrowDown,
   FolderArrowLeft,
@@ -1656,8 +1692,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   Jest,
   Jinja,
   Jpeg,
+  Jsdelivr,
   Json,
   JsonWebTokens,
+  Jsr,
   Jupyter,
   KaliLinux,
   Kde,
@@ -1669,6 +1707,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   KeySquare,
   KeyVariant,
   Kubernetes,
+  Kubespray,
   Kx,
   LangchainCorporate,
   Langflow,
@@ -1708,12 +1747,24 @@ export const allIcons: { [component: string]: IconComponent } = {
   LayoutSidebarRightExpand,
   LayoutTop2,
   Lefthook,
+  Leptos,
   LetterSpacing,
   Library,
+  Libreoffice,
+  LibreofficeBase,
+  LibreofficeCalc,
+  LibreofficeDraw,
+  LibreofficeImpress,
+  LibreofficeMath,
+  LibreofficeWriter,
+  Libretranslate,
+  Libretube,
+  Librewolf,
   License,
   Lightbulb,
   LightbulbOff,
   LightDark,
+  Lighthouse,
   Lightning,
   LineHeight,
   Link,
@@ -1739,6 +1790,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Magnify,
   Mailbox,
   Make,
+  Manjaro,
   MapMarker,
   MapMarkerAlt,
   MapMarkerAltOff,
@@ -1756,6 +1808,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Mastodon,
   Matrix,
   Mdbook,
+  Mdx,
   MedicalServices,
   Medium,
   MediumAlt,
@@ -1773,7 +1826,13 @@ export const allIcons: { [component: string]: IconComponent } = {
   Microphone,
   MicrophoneOff,
   Microsoft,
+  MicrosoftExcel,
+  MicrosoftOffice,
+  MicrosoftPowerpoint,
+  MicrosoftSqlServer,
   MicrosoftStore,
+  MicrosoftTeams,
+  MicrosoftWord,
   MindMap,
   Minus,
   MinusCircle,
@@ -1814,6 +1873,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Nextjs,
   Nix,
   Nixos,
+  Nodejs,
   Notebook,
   NotepadPlusPlus,
   Notion,
@@ -1891,7 +1951,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   Pnpm,
   Podcast,
   Polars,
+  Postcss,
   Postgresql,
+  Postman,
   Power,
   Powershell,
   Prettier,
@@ -1905,8 +1967,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   ProtonMail,
   ProtonVpn,
   Pulumi,
+  Puppet,
   Puppeteer,
   Puzzle,
+  Pwa,
   Pydantic,
   Pypi,
   Pypy,
@@ -1996,6 +2060,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Speedometer,
   SpellCheck,
   Spotify,
+  Sqlite,
   Square,
   StackOverflow,
   Star,
@@ -2120,6 +2185,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Vite,
   Vitest,
   ViteVariant,
+  Vlt,
   VoiceAi,
   Voicemail,
   VolumeHigh,
