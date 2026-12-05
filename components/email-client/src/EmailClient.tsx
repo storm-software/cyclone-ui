@@ -40,6 +40,7 @@ import {
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
+import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
@@ -82,7 +83,6 @@ import {
   EmailClientOverline,
   EmailClientSplitter
 } from "./parts";
-import { RichTextEditor } from "./RichTextEditor";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
 import type { EmailClientFilterPreset, EmailClientFolder } from "./types";

@@ -4729,6 +4729,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/rich-text-editor",
+      jsx: ["RichTextEditor"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/ripple-animation",
       jsx: ["RippleAnimation"],
       roles: []
@@ -4959,14 +4964,7 @@ export const manifest: DesignSystemManifest = {
       roles: ["visually-hidden"]
     }
   ],
-  fonts: [
-    {
-      family: "Storm Sans"
-    },
-    {
-      family: "Storm Serif"
-    }
-  ],
+  fonts: [],
   tailwind: {
     name: "cyclone-ui",
     version: "0.0.0",

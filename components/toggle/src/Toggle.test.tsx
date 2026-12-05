@@ -24,6 +24,10 @@ describe("Toggle", () => {
     expect(html).toContain(">Toggle<");
   });
 
+  it("does not submit a form it sits in", () => {
+    expect(renderToggle()).toContain('type="button"');
+  });
+
   it("reflects the pressed state", () => {
     expect(renderToggle({ defaultPressed: true })).toContain(
       'aria-pressed="true"'

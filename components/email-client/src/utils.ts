@@ -279,7 +279,7 @@ export const getComposeValues = (
     return {
       ...empty,
       subject: prefixSubject(original.subject, "Fwd"),
-      body: `<p><br></p><blockquote><strong>Forwarded message:</strong><br><strong>From:</strong> ${escapeHtml(original.sender)}<br><strong>Date:</strong> ${formatQuotedDate(original.date)}<br><strong>Subject:</strong> ${escapeHtml(original.subject)}<br><br>${quoteBody(original.body)}</blockquote>`
+      body: `<p></p><blockquote><strong>Forwarded message:</strong><br><strong>From:</strong> ${escapeHtml(original.sender)}<br><strong>Date:</strong> ${formatQuotedDate(original.date)}<br><strong>Subject:</strong> ${escapeHtml(original.subject)}<br><br>${quoteBody(original.body)}</blockquote>`
     };
   }
 
@@ -304,7 +304,7 @@ export const getComposeValues = (
     to: to.join(", "),
     cc: cc.join(", "),
     subject: prefixSubject(original.subject, "Re"),
-    body: `<p><br></p><blockquote>On ${formatQuotedDate(original.date)}, ${escapeHtml(original.sender)} wrote:<br><br>${quoteBody(original.body)}</blockquote>`
+    body: `<p></p><blockquote>On ${formatQuotedDate(original.date)}, ${escapeHtml(original.sender)} wrote:<br><br>${quoteBody(original.body)}</blockquote>`
   };
 };
 

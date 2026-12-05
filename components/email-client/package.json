@@ -37,6 +37,7 @@
     "@cyclone-ui/popover": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
     "@cyclone-ui/prompt-message": "workspace:*",
+    "@cyclone-ui/rich-text-editor": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/select": "workspace:*",
     "@cyclone-ui/skeleton": "workspace:*",
@@ -105,10 +106,6 @@
     "./parts": {
       "import": "./dist/parts.mjs",
       "require": "./dist/parts.cjs"
-    },
-    "./RichTextEditor": {
-      "import": "./dist/RichTextEditor.mjs",
-      "require": "./dist/RichTextEditor.cjs"
     },
     "./Settings": {
       "import": "./dist/Settings.mjs",

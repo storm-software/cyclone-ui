@@ -126,4 +126,4 @@ The examples are the stories in [`MarkdownEditor.stories.tsx`](../../../componen
 
 - [Text Area](./text-area.md) for a plain multiline field in a form.
 - [Code Block](./code-block.md) for showing highlighted code.
-- [Email Client](./email-client.md) for a rich text editor.
+- [Rich Text Editor](./rich-text-editor.md) for editing formatted text.

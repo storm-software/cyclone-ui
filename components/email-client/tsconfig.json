@@ -75,6 +75,9 @@
       "path": "../prompt-message"
     },
     {
+      "path": "../rich-text-editor"
+    },
+    {
       "path": "../scroll-view"
     },
     {

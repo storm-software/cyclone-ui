@@ -15,7 +15,7 @@ component:
 
 `EmailClient` is an email client block, ported from the UI of Cloudflare's [Agentic Inbox](https://github.com/cloudflare/agentic-inbox) onto Cyclone UI components. It has a sidebar of folders, a header with search, a list of conversations beside the open thread or compose form, a mailbox's settings, a page of mailboxes, and an AI agent panel with an MCP tab.
 
-The block is presentational. It holds only view state, such as which messages of a thread are open, and calls your handlers for everything else (opening a folder, sending, starring, moving). Wire the handlers to your mail API. `EmailClient` is web-first: the email body and the rich text editor use the browser's `iframe` and `contentEditable`.
+The block is presentational. It holds only view state, such as which messages of a thread are open, and calls your handlers for everything else (opening a folder, sending, starring, moving). Wire the handlers to your mail API. `EmailClient` is web-first: the email body uses the browser's `iframe`, and the compose form's editor is the [Rich Text Editor](./rich-text-editor.md), built on Tiptap.
 
 ## Installation
 
@@ -26,8 +26,8 @@ pnpm exec cyclone-ui add email-client
 pnpm install
 ```
 
-- **Files:** `EmailClient.tsx`, `Agent.tsx`, `Compose.tsx`, `EmailBody.tsx`, `List.tsx`, `Mailboxes.tsx`, `parts.tsx`, `RichTextEditor.tsx`, `Settings.tsx`, `Thread.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/email-client/`.
-- **Also copies:** the components it builds on, such as [Navigation Sidebar](./navigation-sidebar.md), [AI Chat](./ai-chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md), [Trace](./trace.md), [Modal](./modal.md), [Alert Dialog](./alert-dialog.md), [Context Menu](./context-menu.md), [Attachment](./attachment.md) (with its [File Viewer Dialog](./file-viewer-dialog.md)), [Form](./form.md), [Field](./field.md), [Input](./input.md), [Select](./select.md), [Text Area](./text-area.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), [Tooltip](./tooltip.md), [Pagination](./pagination.md), [Avatar](./avatar.md) and [Skeleton](./skeleton.md).
+- **Files:** `EmailClient.tsx`, `Agent.tsx`, `Compose.tsx`, `EmailBody.tsx`, `List.tsx`, `Mailboxes.tsx`, `parts.tsx`, `Settings.tsx`, `Thread.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/email-client/`.
+- **Also copies:** the components it builds on, such as [Navigation Sidebar](./navigation-sidebar.md), [AI Chat](./ai-chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md), [Rich Text Editor](./rich-text-editor.md), [Trace](./trace.md), [Modal](./modal.md), [Alert Dialog](./alert-dialog.md), [Context Menu](./context-menu.md), [Attachment](./attachment.md) (with its [File Viewer Dialog](./file-viewer-dialog.md)), [Form](./form.md), [Field](./field.md), [Input](./input.md), [Select](./select.md), [Text Area](./text-area.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), [Tooltip](./tooltip.md), [Pagination](./pagination.md), [Avatar](./avatar.md) and [Skeleton](./skeleton.md).
 - **Adds to `package.json`:** `@tamagui/core`, `dompurify`, and the packages of the copied components.
 
 ## Import
@@ -143,7 +143,7 @@ import { EmailClient, getComposeValues } from "@cyclone-ui/email-client"
 | `EmailClient.Thread`        | A toolbar, a subject bar and a `ScrollView`                         | The open email or conversation: reply, reply all, forward, star, mark read, move to folder, view source, delete and close (send and edit in Drafts). Messages show newest first, the newest open. Drafts have Send, Edit and Discard buttons. Attachments are [`Attachment`](./attachment.md) chips: pressing one opens it in a `FileViewerDialog`, and one with a `url` has a download button. |
 | `EmailClient.Compose`       | A panel or a [`Modal`](./modal.md) with a `Form`                    | To (CC and BCC behind a button), Subject, a rich text editor, and Discard, Save as Draft and Send.                                                                                                                                                                                                                 |
 | `EmailClient.Body`          | A sandboxed `iframe`                                                | An email's HTML, sanitized. An email that sets no colors of its own takes the theme's `floating` background and `emphasis` text; one that does keeps a light sheet. See [Security](#security).                                                                                                                     |
-| `EmailClient.Editor`        | A toolbar over a `contentEditable` area                             | `ToggleGroup`s for bold, italic, underline and strikethrough, for the two lists, and for blockquote and link, then horizontal rule, undo and redo.                                                                                                                                                                 |
+| `EmailClient.Editor`        | The [Rich Text Editor](./rich-text-editor.md)                       | A block menu (paragraph, headings, quote and lists), bold, italic, strikethrough, code and link toggles, undo and redo, over the message, with word and character counts below. In `Compose` it is named "Message".
 | `EmailClient.Agent`         | An `<aside>` 380 px column, hidden below the `lg` breakpoint        | The email agent's chat ([`AIChat`](./ai-chat.md), [`PromptMessage`](./prompt-message.md), [`Trace`](./trace.md) and [`PromptInput`](./prompt-input.md)) and, with `mcpUrl`, Agent and MCP tabs; the MCP tab shows the server URL and its tools.                                                                         |
 | `EmailClient.Settings`      | A `ScrollView` with a `Form`                                        | The display name, the address (read only) and the agent's system prompt, with a Default / Custom `ToggleGroup` (Default clears it).                                                                                                                                                                                |
 | `EmailClient.Mailboxes`     | A page                                                              | The mailboxes to open, with a New Mailbox dialog (address on one of `domains`, display name) and a delete confirmation.                                                                                                                                                                                            |
@@ -160,7 +160,7 @@ Drag the edge of the sidebar, the list (beside an open email) or the agent panel
 
 The minimums fit all four side by side at 1024 px, where the agent panel appears. `EMAIL_CLIENT_PANEL_WIDTHS` holds these values.
 
-The parts are also exported by name (`EmailClientSidebar`, `List`, `Thread`, `Compose`, `Agent`, `AgentChat`, `McpPanel`, `Settings`, `Mailboxes`, `EmailBody`, `RichTextEditor`, …), with helpers: `getComposeValues` (recipients, `Re:`/`Fwd:` subject and an escaped quote for a reply, reply all or forward), `formatListDate`, `formatParticipants`, `getSnippetText`, `splitHighlights` and `getSourceHeaders`.
+The parts are also exported by name (`EmailClientSidebar`, `List`, `Thread`, `Compose`, `Agent`, `AgentChat`, `McpPanel`, `Settings`, `Mailboxes`, `EmailBody`, …), with helpers: `getComposeValues` (recipients, `Re:`/`Fwd:` subject and an escaped quote for a reply, reply all or forward), `formatListDate`, `formatParticipants`, `getSnippetText`, `splitHighlights` and `getSourceHeaders`.
 
 ## Examples
 
@@ -311,7 +311,7 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 - A Content Security Policy blocks remote scripts, frames, fonts and stylesheets. Remote images still load.
 - Links open in a new tab with `rel="noopener noreferrer"`.
 
-`EmailClient.Editor` sanitizes the HTML it is given before it shows it, and refuses link URLs with schemes other than `http`, `https` and `mailto`. `getComposeValues` escapes the quoted text of replies and forwards.
+`EmailClient.Editor` is the [Rich Text Editor](./rich-text-editor.md#security): it keeps only the formats it supports from the HTML it is given, and refuses links that would run script. `getComposeValues` escapes the quoted text of replies and forwards.
 
 ## Accessibility
 

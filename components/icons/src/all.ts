@@ -294,6 +294,7 @@ import { CloudUp } from "./icons/CloudUp";
 import { Cmake } from "./icons/Cmake";
 import { Cncf } from "./icons/Cncf";
 import { Cocoapods } from "./icons/Cocoapods";
+import { Code } from "./icons/Code";
 import { Codepen } from "./icons/Codepen";
 import { Codesandbox } from "./icons/Codesandbox";
 import { Coffee } from "./icons/Coffee";
@@ -672,6 +673,7 @@ import { List3 } from "./icons/List3";
 import { ListBox } from "./icons/ListBox";
 import { ListIndented } from "./icons/ListIndented";
 import { ListIndentedReversed } from "./icons/ListIndentedReversed";
+import { ListNumbered } from "./icons/ListNumbered";
 import { Llvm } from "./icons/Llvm";
 import { Loading } from "./icons/Loading";
 import { LoadingAlt } from "./icons/LoadingAlt";
@@ -1399,6 +1401,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Cmake,
   Cncf,
   Cocoapods,
+  Code,
   Codepen,
   Codesandbox,
   Coffee,
@@ -1777,6 +1780,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ListBox,
   ListIndented,
   ListIndentedReversed,
+  ListNumbered,
   Llvm,
   Loading,
   LoadingAlt,
