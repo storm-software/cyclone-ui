@@ -4214,6 +4214,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/banner",
+      jsx: ["Banner"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/bar-chart",
       jsx: ["BarChart"],
       roles: []

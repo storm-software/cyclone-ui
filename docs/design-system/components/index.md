@@ -83,6 +83,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | Component | Purpose |
 | --- | --- |
 | [Alert](./alert.md) | An inline alert banner with compound parts (Alert.Icon, Alert.Content.Heading, Alert.Content.Body, Alert.Close). |
+| [Banner](./banner.md) | A dismissible, full-width announcement bar with a message, an optional link, and a close button, colored by its `type`. |
 | [Alert Dialog](./alert-dialog.md) | A modal alert dialog built on the Cyclone UI Dialog, with an overlay, a theme-based status icon, and compound Trigger, Container, Icon, Content (Heading, Body), Action and Close parts. |
 | [Callout](./callout.md) | A highlighted content panel with a theme-colored gradient and diagonal pattern background. |
 | [Message](./message.md) | A toast notification container built on Tamagui Toast that renders each queued toast as a dismissible Alert in the bottom-right corner. |

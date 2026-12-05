@@ -406,6 +406,37 @@
       ]
     },
     {
+      "name": "@cyclone-ui/banner",
+      "type": "registry:component",
+      "title": "@cyclone-ui/banner",
+      "description": "A dismissible, full-width announcement bar with compound parts (Banner.Icon, Banner.Message, Banner.Message.Title, Banner.Link, Banner.Close). Its type prop (base, brand, danger, warning, info, success, discovery) sets the color theme and default icon. Use it at the top of a page to announce a release, an event, or a status change.",
+      "dependencies": [
+        "@tamagui/animate-presence@3.3.2",
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "@tamagui/get-font-sized@3.3.2",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/container",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/link"
+      ],
+      "files": [
+        {
+          "path": "components/banner/src/Banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/bar-chart",
       "type": "registry:component",
       "title": "@cyclone-ui/bar-chart",
