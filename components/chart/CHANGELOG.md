@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Chart
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.90) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **number-text** to **v0.5.118**
+- Updated **spinner** to **v0.5.118**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.89) (12/05/2026)
 
 ### Updated Dependencies

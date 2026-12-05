@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Theme Toggler
 
+## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.53) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **state** to **v0.0.122**
+- Updated **tokens** to **v0.3.107**
+
 ## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.52) (12/05/2026)
 
 ### Updated Dependencies

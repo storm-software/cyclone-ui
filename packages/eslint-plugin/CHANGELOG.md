@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.108) (12/05/2026)
+
+### Miscellaneous
+
+- **monorepo:** Merge changes for rich text editor into main branch ([932b475bf](https://github.com/storm-software/cyclone-ui/commit/932b475bf))
+
 ## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.107) (12/05/2026)
 
 ### Features
