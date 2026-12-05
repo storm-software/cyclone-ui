@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/markdown-editor",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
   "description": "A Markdown editor with Write, Split and Preview views: a monospace source text box, the rendered page, or both side by side (stacked on small screens). The header shows the document's title, a live word count and the view picker. MarkdownPreview renders Markdown (with GitHub tables, task lists and strikethrough) using Cyclone UI text, list, code block and table components, never raw HTML, and drops links that would run script.",
   "repository": {

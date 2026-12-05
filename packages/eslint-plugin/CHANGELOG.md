@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.106) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
 ## [0.0.104](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.104) (12/05/2026)
 
 ### Features

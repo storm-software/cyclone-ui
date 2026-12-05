@@ -1,5 +1,27 @@
 ![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
 
+# Changelog for Cyclone UI - AI Chat
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.18) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.8**
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **prompt-input** to **v0.0.19**
+- Updated **prompt-message** to **v0.0.19**
+- Updated **scroll-view** to **v0.5.124**
+- Updated **suggestion** to **v0.0.19**
+- Updated **trace** to **v0.0.18**
+
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
 # Changelog for Cyclone UI - Chat
 
 ## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.17) (12/05/2026)
