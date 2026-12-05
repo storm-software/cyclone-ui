@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cyclone-ui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "--legacy-peer-deps", "@cyclone-ui/cli", "mcp"],
+      "env": {
+        "FORCE_COLOR": "0"
+      }
+    }
+  }
+}

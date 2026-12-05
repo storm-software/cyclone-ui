@@ -1,6 +1,6 @@
 ---
 name: cyclone-ui-setup
-description: Set up Cyclone UI in a React and Tamagui workspace and install copied source components from the Cyclone registry. Use when someone asks to adopt or initialize Cyclone UI, add or update its components, choose a registry or output folder, or connect copied components to Cyclone tokens and themes.
+description: Set up Cyclone UI in a React and Tamagui workspace, install copied source components from the Cyclone registry, and install the Cyclone UI agent plugins (these skills and the CLI's MCP server). Use when someone asks to adopt or initialize Cyclone UI, add or update its components, choose a registry or output folder, connect copied components to Cyclone tokens and themes, or set up Cyclone UI's agent plugins or MCP server in Claude Code, Cursor, Codex, or another agent tool.
 ---
 
 # Set up Cyclone UI in a workspace
@@ -11,7 +11,7 @@ The [adoption guide](https://github.com/storm-software/cyclone-ui/blob/main/docs
 
 ## Protect installed components
 
-Do not change installed or added Cyclone UI component files unless the user specifically instructs you to do so. Read `components.json` to identify the configured component path and installed files; copied source is not permission to edit it. This includes fixes, refactors, formatting, renaming, deleting, and registry updates or overwrites (`add --overwrite`, `update-components`, or forced initialization).
+Do not change installed or added Cyclone UI component files unless the user specifically instructs you to do so. Read `components.json` to identify the configured component path and installed files; copied source is not permission to edit it. This includes fixes, refactors, formatting, renaming, deleting, and registry updates or overwrites (`add --overwrite`, `update-components`, or forced initialization). The same rules apply to the Cyclone MCP server, whose tools run these commands: its `add`, `update-components`, and `gc` tools write or delete component files, and `init` can replace `components.json`.
 
 A request to build a feature, style a page, fix an application, or wire up a framework does not authorize component changes. Prefer supported props, composition, application-owned wrappers, and theme configuration outside the installed components. If a component change is necessary, explain why and ask for specific instructions before changing it. An explicit request to add or change a component authorizes only that scope; preserve unrelated installed files and local edits, including when resolving internal dependencies.
 
@@ -65,6 +65,23 @@ In a Next.js or Vite app, don't hand-write this provider: follow the **cyclone-u
 
 Put the provider in a client boundary when the framework requires one. Use a matching `light_base` theme for light mode. Add component-specific providers only when the chosen components need them. The token package already supplies the generated Tamagui config; a custom `razorwind.config.ts` and `cyclone-ui build` are for a requested custom-token workflow, not baseline component installation.
 
+## Install the agent plugins
+
+The Cyclone UI agent plugins add these skills (the `cyclone-ui` plugin) and the CLI's MCP server (the `cyclone-ui-mcp` plugin, which runs `cyclone-ui mcp`) to the user's agent tools. Install them with [`plugins`](https://www.npmjs.com/package/plugins) after adding `@cyclone-ui/cli` to the app, so the MCP server runs the app's CLI instead of downloading one:
+
+```bash
+npx plugins targets
+npx plugins add storm-software/cyclone-ui --target claude-code -y
+```
+
+- `plugins` installs for the user, not the app: it changes each agent tool's own configuration (for example `~/.claude/plugins`). Without `--target`, it installs into every tool that `plugins targets` detects. Unless the user named the tools, confirm which ones to set up. `--target` takes one tool (`claude-code`, `cursor`, `codex`, `grok`, `kimi`, `github-copilot`, or `vscode`), so run `add` once per tool.
+- Pass `-y`. Agent shells aren't interactive, and without it `add` exits without installing anything.
+- Don't add a Cyclone server to the app's `.mcp.json` or a tool's MCP settings by hand. The plugin registers it.
+- If the skills were installed with `npx skills add storm-software/cyclone-ui`, the plugin adds a second copy of each one. Ask which copy to keep. `npx skills remove storm-software/cyclone-ui` removes the `skills` copies (add `-g` if they were installed globally).
+- To update the plugins, rerun the same `add` command.
+
 ## Verify the consumer workspace
 
 Run `pnpm exec cyclone-ui info` (or the package-manager equivalent), inspect the recorded components and copied files, and run the app's relevant typecheck/build or rendering check. For a newly copied component, render a small usage example using its actual exports; do not assume every component has the same API as Button. Report which commands and app checks ran, and distinguish source inspection from a live registry install if network access is unavailable.
+
+If you installed the plugins, tell the user to restart each agent tool to load them. In Claude Code, `claude mcp list` then shows `plugin:cyclone-ui-mcp:cyclone-ui` as connected. If the app doesn't have `@cyclone-ui/cli` installed, the server's first start downloads the CLI (about a minute) and can exceed the tool's MCP startup timeout; it connects on the next start.

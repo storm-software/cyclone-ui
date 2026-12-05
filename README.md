@@ -146,6 +146,20 @@ export function App() {
 
 The [quick start](./docs/quick-start.md) and the [adoption guide](./docs/design-system/guides/adopt-cyclone-ui.md) explain each step. For Next.js or Vite, use [`@cyclone-ui/nextjs`](./docs/packages/nextjs.md) or [`@cyclone-ui/vite`](./docs/packages/vite.md) instead of wiring the providers by hand.
 
+## Agent Skills and Plugins
+
+Install the Cyclone UI agent skills in [`skills/`](./skills) with [`skills`](https://www.npmjs.com/package/skills):
+
+```bash
+npx skills add storm-software/cyclone-ui
+```
+
+To install the same skills as agent plugins with [`plugins`](https://www.npmjs.com/package/plugins), run the command below. It also installs [`cyclone-ui-mcp`](./plugins/cyclone-ui-mcp/README.md), which registers the CLI's MCP server (`cyclone-ui mcp`).
+
+```bash
+npx plugins add storm-software/cyclone-ui
+```
+
 <div align="right">[ <a href="#table-of-contents">Back to top ▲</a> ]</div>
 <br />
 

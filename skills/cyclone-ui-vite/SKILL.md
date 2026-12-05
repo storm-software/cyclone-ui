@@ -12,7 +12,7 @@ description: Set up Cyclone UI and Tamagui in a Vite + React app with the @cyclo
 - runs the Tamagui compiler with the `@cyclone-ui/tokens/tamagui` config
 - defines `process.env.TAMAGUI_TARGET = "web"`, which Cyclone components read to render web-only styles
 
-To copy Cyclone components into the app (`cyclone-ui init`/`add`), use the **cyclone-ui-setup** skill. This skill covers only the framework wiring. It targets client-rendered Vite + React apps. The plugin does nothing to collect styles during server rendering, so treat an SSR framework built on Vite as unverified.
+To copy Cyclone components into the app (`cyclone-ui init`/`add`) or install the Cyclone UI agent plugins (these skills and the CLI's MCP server), use the **cyclone-ui-setup** skill. This skill covers only the framework wiring. It targets client-rendered Vite + React apps. The plugin does nothing to collect styles during server rendering, so treat an SSR framework built on Vite as unverified.
 
 ## Protect installed components
 
