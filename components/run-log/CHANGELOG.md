@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Run Log
 
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.9) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **scroll-view** to **v0.5.122**
+- Updated **tabs** to **v0.3.121**
+- Updated **toggle** to **v0.0.111**
+- Updated **toggle-group** to **v0.0.111**
+
 ## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.8) (12/05/2026)
 
 ### Updated Dependencies

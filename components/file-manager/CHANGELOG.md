@@ -2,6 +2,31 @@
 
 # Changelog for Cyclone UI - File Manager
 
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.8) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.124**
+- Updated **alert-dialog** to **v0.4.125**
+- Updated **body-text** to **v0.5.114**
+- Updated **breadcrumb** to **v0.4.127**
+- Updated **button** to **v0.6.123**
+- Updated **data-table** to **v0.6.128**
+- Updated **field** to **v0.5.126**
+- Updated **file-picker** to **v0.5.127**
+- Updated **file-viewer-dialog** to **v0.0.17**
+- Updated **form** to **v0.9.118**
+- Updated **icons** to **v0.0.117**
+- Updated **input** to **v0.6.126**
+- Updated **modal** to **v0.0.90**
+- Updated **navigation-sidebar** to **v0.0.59**
+- Updated **progress** to **v0.5.114**
+- Updated **scroll-view** to **v0.5.122**
+- Updated **spinner** to **v0.5.114**
+- Updated **state** to **v0.0.118**
+- Updated **table** to **v0.4.118**
+- Updated **topographic-background** to **v0.0.45**
+
 ## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.7) (12/05/2026)
 
 ### Updated Dependencies

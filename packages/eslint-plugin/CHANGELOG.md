@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.104](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.104) (12/05/2026)
+
+### Features
+
+- **markdown-editor:** Initial check-in of the MarkdownEditor component package ([e09e62576](https://github.com/storm-software/cyclone-ui/commit/e09e62576))
+
 ## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.101) (12/03/2026)
 
 ### Features

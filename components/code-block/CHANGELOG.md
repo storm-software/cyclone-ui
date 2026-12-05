@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.125](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.125) (12/05/2026)
+
+### Features
+
+- **markdown-editor:** Initial check-in of the MarkdownEditor component package ([e09e62576](https://github.com/storm-software/cyclone-ui/commit/e09e62576))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.123**
+- Updated **copy-button** to **v0.0.35**
+- Updated **icons** to **v0.0.117**
+- Updated **scroll-view** to **v0.5.122**
+
 ## [0.6.124](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.124) (12/05/2026)
 
 ### Updated Dependencies

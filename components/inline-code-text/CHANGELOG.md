@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Inline Code Text
 
+## [0.5.113](https://github.com/storm-software/cyclone-ui/releases/tag/inline-code-text%400.5.113) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+
 ## [0.5.112](https://github.com/storm-software/cyclone-ui/releases/tag/inline-code-text%400.5.112) (12/05/2026)
 
 ### Updated Dependencies

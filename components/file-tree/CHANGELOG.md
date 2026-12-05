@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - File Tree
 
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.119) (12/05/2026)
+
+### Features
+
+- **markdown-editor:** Initial check-in of the MarkdownEditor component package ([e09e62576](https://github.com/storm-software/cyclone-ui/commit/e09e62576))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.117**
+
 ## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.118) (12/05/2026)
 
 ### Updated Dependencies
