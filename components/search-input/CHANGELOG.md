@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Search Input
 
+## [0.1.133](https://github.com/storm-software/cyclone-ui/releases/tag/search-input%400.1.133) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **context-menu** to **v0.0.120**
+- Updated **field** to **v0.5.131**
+- Updated **form** to **v0.9.123**
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+- Updated **input** to **v0.6.131**
+
 ## [0.1.132](https://github.com/storm-software/cyclone-ui/releases/tag/search-input%400.1.132) (12/05/2026)
 
 ### Updated Dependencies

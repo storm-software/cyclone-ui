@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Copy Page Dropdown Button
 
+## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.70) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.128**
+- Updated **context-menu** to **v0.0.120**
+- Updated **copy-button** to **v0.0.40**
+- Updated **dropdown-button** to **v0.0.71**
+- Updated **icons** to **v0.0.122**
+
 ## [0.0.69](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.69) (12/05/2026)
 
 ### Updated Dependencies

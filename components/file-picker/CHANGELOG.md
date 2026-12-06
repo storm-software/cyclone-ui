@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - File Picker
 
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/file-picker%400.5.132) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.128**
+- Updated **field** to **v0.5.131**
+- Updated **file** to **v0.0.80**
+- Updated **form** to **v0.9.123**
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+- Updated **state** to **v0.0.123**
+
 ## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/file-picker%400.5.131) (12/05/2026)
 
 ### Updated Dependencies

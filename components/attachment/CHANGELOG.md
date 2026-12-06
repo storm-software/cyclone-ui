@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Attachment
 
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.11) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **bytes-text** to **v0.5.119**
+- Updated **file-viewer-dialog** to **v0.0.22**
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+- Updated **state** to **v0.0.123**
+
 ## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.10) (12/05/2026)
 
 ### Updated Dependencies

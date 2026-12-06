@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Like Button
 
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.116) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+- Updated **toggle** to **v0.0.116**
+- Updated **tokens** to **v0.3.108**
+
 ## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/like-button%400.0.115) (12/05/2026)
 
 ### Updated Dependencies

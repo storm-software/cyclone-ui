@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Circular Progress
 
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.117) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
 ## [0.0.105](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.105) (12/03/2026)
 
 ### Features

@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - OTP Input
 
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.132) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.131**
+- Updated **form** to **v0.9.123**
+- Updated **helpers** to **v0.3.121**
+- Updated **input** to **v0.6.131**
+
 ## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.131) (12/05/2026)
 
 ### Updated Dependencies
