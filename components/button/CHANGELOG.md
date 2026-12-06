@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.129](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.129) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **container** to **v0.6.127**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **ripple-animation** to **v0.0.97**
+- Updated **tooltip** to **v0.5.128**
+
 ## [0.6.128](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.128) (12/05/2026)
 
 ### Features

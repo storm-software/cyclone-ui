@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Feedback
 
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/feedback%400.0.124) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **divider** to **v0.0.116**
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **like-button** to **v0.0.117**
+- Updated **popover** to **v0.5.131**
+- Updated **text-area** to **v0.1.133**
+- Updated **toggle** to **v0.0.117**
+
 ## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/feedback%400.0.123) (12/05/2026)
 
 ### Features

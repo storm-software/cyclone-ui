@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Kbd
 
+## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/kbd%400.0.76) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+
 ## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/kbd%400.0.75) (12/05/2026)
 
 ### Features

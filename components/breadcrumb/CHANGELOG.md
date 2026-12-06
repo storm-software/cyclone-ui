@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Breadcrumb
 
+## [0.4.133](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.133) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **link** to **v0.5.129**
+- Updated **link-text** to **v0.5.122**
+- Updated **popover** to **v0.5.131**
+
 ## [0.4.132](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.132) (12/05/2026)
 
 ### Features

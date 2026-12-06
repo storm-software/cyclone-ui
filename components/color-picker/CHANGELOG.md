@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Color Picker
 
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/color-picker%400.0.118) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **color-area** to **v0.0.105**
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **input** to **v0.6.132**
+- Updated **popover** to **v0.5.131**
+- Updated **toggle-group** to **v0.0.117**
+
 ## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/color-picker%400.0.117) (12/05/2026)
 
 ### Features

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Collapsible
 
+## [0.3.124](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.124) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **accordion** to **v0.3.128**
+- Updated **body-text** to **v0.5.120**
+
 ## [0.3.123](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.123) (12/05/2026)
 
 ### Features

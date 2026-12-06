@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Accordion
 
+## [0.3.128](https://github.com/storm-software/cyclone-ui/releases/tag/accordion%400.3.128) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **container** to **v0.6.127**
+- Updated **heading-text** to **v0.5.121**
+- Updated **icons** to **v0.0.123**
+
 ## [0.3.127](https://github.com/storm-software/cyclone-ui/releases/tag/accordion%400.3.127) (12/05/2026)
 
 ### Features

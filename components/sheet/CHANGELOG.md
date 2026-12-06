@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.130) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **container** to **v0.6.127**
+- Updated **heading-text** to **v0.5.121**
+- Updated **scroll-view** to **v0.5.128**
+
 ## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.129) (12/05/2026)
 
 ### Features

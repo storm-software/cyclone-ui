@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.123) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.122**
+
 ## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.122) (12/05/2026)
 
 ### Features

@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Calendar
 
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.115) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **heading-text** to **v0.5.121**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+
 ## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.114) (12/05/2026)
 
 ### Features

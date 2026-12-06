@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Date Picker
 
+## [0.5.134](https://github.com/storm-software/cyclone-ui/releases/tag/date-picker%400.5.134) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **calendar** to **v0.0.115**
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **input** to **v0.6.132**
+- Updated **popover** to **v0.5.131**
+
 ## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/date-picker%400.5.133) (12/05/2026)
 
 ### Features

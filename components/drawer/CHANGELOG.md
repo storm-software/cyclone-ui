@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.131](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.131) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **sheet** to **v0.0.130**
+
 ## [0.1.130](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.130) (12/05/2026)
 
 ### Features

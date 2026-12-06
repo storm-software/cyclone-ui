@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.5) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **context-menu** to **v0.0.121**
+- Updated **icons** to **v0.0.123**
+- Updated **input** to **v0.6.132**
+- Updated **popover** to **v0.5.131**
+- Updated **scroll-view** to **v0.5.128**
+- Updated **toggle** to **v0.0.117**
+- Updated **tooltip** to **v0.5.128**
+
 ## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.4) (12/05/2026)
 
 ### Features

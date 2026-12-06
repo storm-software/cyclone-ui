@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.122](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.122) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
 ## [0.3.121](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.121) (12/05/2026)
 
 ### Features

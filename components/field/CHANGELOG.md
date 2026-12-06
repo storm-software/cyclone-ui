@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Field
 
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.132) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **link** to **v0.5.129**
+- Updated **spinner** to **v0.5.120**
+- Updated **state** to **v0.0.124**
+- Updated **tooltip** to **v0.5.128**
+- Updated **validation-text** to **v0.5.127**
+
 ## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.131) (12/05/2026)
 
 ### Features

@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Address Input
 
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.118) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.28**
+- Updated **context-menu** to **v0.0.121**
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **search-input** to **v0.1.134**
+
 ## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.117) (12/05/2026)
 
 ### Features

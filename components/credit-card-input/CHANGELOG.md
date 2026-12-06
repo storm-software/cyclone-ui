@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Credit Card Input
 
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.116) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.120**
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **heading-text** to **v0.5.121**
+- Updated **helpers** to **v0.3.122**
+- Updated **input** to **v0.6.132**
+- Updated **password-input** to **v0.0.131**
+
 ## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.115) (12/05/2026)
 
 ### Features

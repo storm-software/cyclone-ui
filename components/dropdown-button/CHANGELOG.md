@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Dropdown Button
 
+## [0.0.72](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.72) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **context-menu** to **v0.0.121**
+- Updated **icons** to **v0.0.123**
+
 ## [0.0.71](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.71) (12/05/2026)
 
 ### Features

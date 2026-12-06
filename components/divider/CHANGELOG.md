@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Divider
 
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/divider%400.0.116) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.109**
+
 ## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/divider%400.0.115) (12/05/2026)
 
 ### Features

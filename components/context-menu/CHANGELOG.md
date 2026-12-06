@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.121) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **container** to **v0.6.127**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **popover** to **v0.5.131**
+- Updated **tooltip** to **v0.5.128**
+
 ## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.120) (12/05/2026)
 
 ### Features

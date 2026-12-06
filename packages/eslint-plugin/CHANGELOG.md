@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.110) (12/05/2026)
+
+### Features
+
+- **empty:** Initial check-in of the Empty component package ([#397](https://github.com/storm-software/cyclone-ui/pull/397))
+
 ## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.108) (12/05/2026)
 
 ### Miscellaneous

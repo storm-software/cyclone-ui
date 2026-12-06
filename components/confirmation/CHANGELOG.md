@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Confirmation
 
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.22) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **container** to **v0.6.127**
+- Updated **icons** to **v0.0.123**
+
 ## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.21) (12/05/2026)
 
 ### Updated Dependencies
