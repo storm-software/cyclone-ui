@@ -107,7 +107,7 @@ The examples are the stories in [`Avatar.stories.tsx`](../../../components/avata
 | ------------- | ------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src`         | `string \| null`                                        | -       | The image URL. The fallback shows while it loads, and when it is missing or fails. A new `src` replaces the image of an earlier upload.                                          |
 | `name`        | `string`                                                | -       | The name of the person. It is the alt text of the image, and the source of the initials (the first letters of the first and last words).                                          |
-| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`        | `"md"`  | The size of the avatar. See [Sizes](#sizes).                                                                                                                                     |
+| `size`        | `"2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"md"`  | The size of the avatar. See [Sizes](#sizes).                                                                                                                                     |
 | `circular`    | `boolean`                                               | `true`  | Makes the avatar, and its crop window, round. `false` gives rounded corners.                                                                                                    |
 | `fallback`    | `ReactNode`                                             | -       | Replaces the default fallback (the initials, or a person icon).                                                                                                                 |
 | `status`      | `BadgeColor`                                            | -       | Shows a status dot in this [Badge](./badge.md) color, such as `"success"` for online, on the bottom-right edge.                                                                   |
@@ -154,6 +154,7 @@ import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar"
 
 | Size  | Frame  | Status dot |
 | ----- | ------ | ---------- |
+| `2xs` | 18 px  | 8 px       |
 | `xs`  | 24 px  | 8 px       |
 | `sm`  | 32 px  | 10 px      |
 | `md`  | 42 px  | 12 px      |

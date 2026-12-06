@@ -179,6 +179,7 @@ export const Settings = ({
           <Form
             name={formName}
             initialValues={{ displayName, email: mailbox.email, agentPrompt }}
+            resetOnSubmit={false}
             onSubmit={async ({ get, atoms }) => {
               const values = get(atoms.values);
               setSaving(true);

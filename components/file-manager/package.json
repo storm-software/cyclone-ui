@@ -24,6 +24,7 @@
     "@cyclone-ui/breadcrumb": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/data-table": "workspace:*",
+    "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/field": "workspace:*",
     "@cyclone-ui/file-picker": "workspace:*",
     "@cyclone-ui/file-viewer-dialog": "workspace:*",

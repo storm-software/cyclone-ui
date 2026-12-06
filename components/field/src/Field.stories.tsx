@@ -162,7 +162,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };
@@ -227,7 +227,7 @@ const renderWithDetails =
   (props: any, { id }: { id: string }) => (
     <Form name={`formName-${id}`} initialValues={{ fieldName: "" }}>
       <Field
-        showErrorsBeforeBlur={true}
+        showErrorsBeforeSubmit={true}
         validate={validation("danger")}
         {...props}
         name="fieldName">

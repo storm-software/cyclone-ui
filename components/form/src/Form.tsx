@@ -18,8 +18,13 @@
 
 "use client";
 
-import type { FormProviderOptions } from "@cyclone-ui/state/form";
-import { FormApi, FormProvider, useFormActions } from "@cyclone-ui/state/form";
+import type { FormErrors, FormProviderOptions } from "@cyclone-ui/state/form";
+import {
+  FormApi,
+  FormProvider,
+  hasServerErrors,
+  useFormActions
+} from "@cyclone-ui/state/form";
 import type { GetProps, TamaguiElement, ViewProps } from "@tamagui/core";
 import {
   createStyledHOC,
@@ -61,19 +66,27 @@ const INVALID_CONTROL_SELECTOR = [
 const FormImpl = createStyledHOC(
   FormFrame,
   (
-    { children, action, noValidate, ...props }: FormFrameProps,
+    {
+      children,
+      action,
+      noValidate,
+      errors,
+      ...props
+    }: FormFrameProps & { errors?: FormErrors },
     forwardedRef
   ) => {
     const form = FormApi.use();
     const name = form.name.get();
     const disabled = form.disabled.get();
     const setSubmitAttempts = form.submitAttempts.set();
-    const { submit, reset, validateFields, isSubmittable } = useFormActions();
+    const { submit, reset, resetAfterSubmit, validateFields, isSubmittable } =
+      useFormActions();
     const formRef = useRef<TamaguiElement>(null);
-    // React calls `form.reset()` once a function `action` settles. The fields
-    // keep their values (as React's controlled inputs do), so that a server
-    // action's errors still refer to what the user entered.
-    const skipActionResetRef = useRef(false);
+    // React calls `form.reset()` once a function `action` settles, in the
+    // same commit as the `errors` it returned. The form resets as after any
+    // successful submit, unless there are errors: then the fields keep their
+    // values, so the errors still refer to what the user entered.
+    const actionPendingRef = useRef(false);
     const ref = useComposedRefs(forwardedRef, formRef);
 
     // Until JavaScript loads, the browser enforces the controls' native
@@ -91,7 +104,7 @@ const FormImpl = createStyledHOC(
     const handleSubmit = useCallback(
       (event: FormEvent<HTMLFormElement>) => {
         const element = event.currentTarget;
-        skipActionResetRef.current = false;
+        actionPendingRef.current = false;
         // Stores every field's synchronous results before reading them.
         void validateFields();
         const valid =
@@ -104,8 +117,9 @@ const FormImpl = createStyledHOC(
         }
 
         if (valid) {
-          skipActionResetRef.current = typeof action === "function";
-          void submit();
+          actionPendingRef.current = typeof action === "function";
+          // A function action's result decides the reset (see `handleReset`).
+          void submit(!actionPendingRef.current);
           return;
         }
 
@@ -130,14 +144,17 @@ const FormImpl = createStyledHOC(
     const handleReset = useCallback(
       (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (skipActionResetRef.current) {
-          skipActionResetRef.current = false;
+        if (actionPendingRef.current) {
+          actionPendingRef.current = false;
+          if (!hasServerErrors(errors)) {
+            resetAfterSubmit();
+          }
           return;
         }
 
         reset();
       },
-      [reset]
+      [errors, reset, resetAfterSubmit]
     );
 
     return (
@@ -174,7 +191,8 @@ const PROVIDER_OPTIONS = new Set<string>([
   "defaultFieldOptions",
   "onInitialize",
   "onChange",
-  "onSubmit"
+  "onSubmit",
+  "resetOnSubmit"
 ] satisfies (keyof FormProviderOptions)[]);
 
 const FormGroup = ({
@@ -195,7 +213,9 @@ const FormGroup = ({
     <FormProvider
       name={name}
       {...(options as Omit<FormProviderOptions, "name">)}>
-      <FormImpl {...frameProps}>{children}</FormImpl>
+      <FormImpl {...frameProps} errors={options.errors as FormErrors}>
+        {children}
+      </FormImpl>
     </FormProvider>
   );
 };

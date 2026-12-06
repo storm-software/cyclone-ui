@@ -144,7 +144,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org) and [Flowbite](https://flowbite.com/icons/) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1095, `bold` 1095, `loop` 86, `filled` 441, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1103 icons. 652 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org) and [Flowbite](https://flowbite.com/icons/) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1094, `bold` 1094, `loop` 86, `filled` 441, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -206,6 +206,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `ArrowDown`                    |     ✓     |   ✓    |        |          |               |
 | `ArrowDownCircle`              |     ✓     |   ✓    |        |          |               |
 | `ArrowDownSquare`              |     ✓     |   ✓    |        |          |               |
+| `ArrowInsert` *                |     ✓     |   ✓    |        |          |               |
 | `ArrowLeft`                    |     ✓     |   ✓    |        |          |               |
 | `ArrowLeftCircle`              |     ✓     |   ✓    |        |          |               |
 | `ArrowLeftSquare`              |     ✓     |   ✓    |        |          |               |
@@ -213,6 +214,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `ArrowOpenLeft`                |     ✓     |   ✓    |        |          |               |
 | `ArrowOpenRight`               |     ✓     |   ✓    |        |          |               |
 | `ArrowOpenUp`                  |     ✓     |   ✓    |        |          |               |
+| `ArrowOutward` *               |     ✓     |   ✓    |        |          |               |
 | `ArrowRight`                   |     ✓     |   ✓    |        |          |               |
 | `ArrowRightCircle`             |     ✓     |   ✓    |        |          |               |
 | `ArrowRightSquare`             |     ✓     |   ✓    |        |          |               |
@@ -482,8 +484,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Dice5` *                      |     ✓     |   ✓    |        |          |               |
 | `Dices` *                      |     ✓     |   ✓    |        |          |               |
 | `Diff` *                       |     ✓     |   ✓    |        |          |               |
-| `Discord`                      |     ✓     |   ✓    |        |          |               |
-| `DiscordAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Discord` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Dlthub` *                     |     ✓     |   ✓    |        |          |               |
 | `Dns` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Docker` *                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -839,7 +840,6 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `MedicalServices`              |     ✓     |   ✓    |        |    ✓     |               |
 | `Medium` *                     |     ✓     |   ✓    |        |          |               |
 | `MediumAlt` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `MediumVariant` *              |     ✓     |   ✓    |        |          |               |
 | `Menu`                         |     ✓     |   ✓    |        |          |               |
 | `MenuFoldLeft`                 |     ✓     |   ✓    |        |          |               |
 | `MenuFoldRight`                |     ✓     |   ✓    |        |          |               |
@@ -988,7 +988,6 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Prettier` *                   |     ✓     |   ✓    |        |          |               |
 | `Prisma` *                     |     ✓     |   ✓    |        |          |               |
 | `ProductHunt` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `ProductHuntVariant` *         |     ✓     |   ✓    |        |          |               |
 | `Prometheus` *                 |     ✓     |   ✓    |        |          |               |
 | `Proton` *                     |     ✓     |   ✓    |        |          |               |
 | `ProtonCalendar` *             |     ✓     |   ✓    |        |          |               |

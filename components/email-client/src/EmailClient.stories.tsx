@@ -32,6 +32,7 @@ import { EmailClient } from "./EmailClient";
 import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
+  EmailClientContact,
   EmailClientEmail,
   EmailClientFilter,
   EmailClientFolder,
@@ -40,13 +41,14 @@ import type {
 } from "./types";
 import {
   filterEmails,
+  formatListDateTime,
   getComposeValues,
   getFolderName,
   sortPinnedFirst,
   splitHighlights
 } from "./utils";
 
-// cspell:ignore Priya kwame amara
+// cspell:ignore Priya Raman kwame amara
 
 const minutesAgo = (minutes: number) =>
   new Date(Date.now() - minutes * 60_000).toISOString();
@@ -54,6 +56,26 @@ const minutesAgo = (minutes: number) =>
 const SELF = "dana@northwind.example";
 
 const PRIYA = "Priya Raman <priya@vendorco.example>";
+
+// The people Compose suggests in its To field.
+const CONTACTS: EmailClientContact[] = [
+  {
+    name: "Priya Raman",
+    email: "priya@vendorco.example",
+    details: {
+      statusEmoji: "🌴",
+      statusMessage: "Out of office until Monday",
+      description: "Account manager at VendorCo."
+    }
+  },
+  {
+    name: "Marcus Chen",
+    email: "marcus@northwind.example",
+    details: { description: "Finance lead at Northwind." }
+  },
+  { name: "Jordan Lee", email: "jordan@northwind.example" },
+  { name: "Amara Okafor", email: "amara@northwind.example" }
+];
 
 const MAILBOX: EmailClientMailbox = {
   id: SELF,
@@ -560,11 +582,24 @@ const Demo = (props: DemoProps) => {
         ids.includes(email.id) ? { ...email, ...patch } : email
       )
     );
-  // Sent emails wait in the Outbox until the (simulated) server delivers them.
-  const deliver = (id: string) =>
+  // Sent emails wait in the Outbox until the (simulated) server delivers
+  // them, at their scheduled time if they have one.
+  const deliver = (id: string, scheduledAt?: string) =>
     setTimeout(
-      () => update([id], { folder: "sent", date: new Date().toISOString() }),
-      DELIVERY_DELAY
+      () =>
+        update([id], {
+          folder: "sent",
+          date: new Date().toISOString(),
+          scheduledAt: null
+        }),
+      // ponytail: capped at setTimeout's ~24.8 day max, past which it fires at once.
+      Math.min(
+        Math.max(
+          scheduledAt ? Date.parse(scheduledAt) - Date.now() : 0,
+          DELIVERY_DELAY
+        ),
+        2 ** 31 - 1
+      )
     );
   const remove = (id: string) =>
     setEmails(list => list.filter(email => email.id !== id));
@@ -600,7 +635,8 @@ const Demo = (props: DemoProps) => {
             subject: draft.subject,
             body: draft.body ?? "",
             template: draft.template ?? undefined,
-            templateProps: draft.templateProps ?? undefined
+            templateProps: draft.templateProps ?? undefined,
+            scheduledAt: draft.scheduledAt ?? undefined
           }
         : getComposeValues(mode, original, SELF)
     });
@@ -648,6 +684,7 @@ const Demo = (props: DemoProps) => {
       title={compose.title}
       initialValues={compose.values}
       templates={TEMPLATES}
+      contacts={CONTACTS}
       onDiscard={() => setCompose(null)}
       onSaveDraft={async values => {
         await delay(400);
@@ -666,6 +703,7 @@ const Demo = (props: DemoProps) => {
             body: values.body,
             template: values.template,
             templateProps: values.templateProps,
+            scheduledAt: values.scheduledAt,
             date: new Date().toISOString(),
             read: true,
             starred: false
@@ -689,12 +727,13 @@ const Demo = (props: DemoProps) => {
             recipient: values.to,
             subject: values.subject,
             body: values.body,
-            date: new Date().toISOString(),
+            scheduledAt: values.scheduledAt,
+            date: values.scheduledAt ?? new Date().toISOString(),
             read: true,
             starred: false
           }
         ]);
-        deliver(id);
+        deliver(id, values.scheduledAt);
         setCompose(null);
       }}
     />
@@ -729,9 +768,11 @@ const Demo = (props: DemoProps) => {
       onSendDraft={async draft => {
         // Long enough for the play to see "Sending..." on a busy machine.
         await delay(1500);
+        // The draft's Send sends it now, even if it was saved scheduled.
         update([draft.id], {
           folder: "outbox",
-          date: new Date().toISOString()
+          date: new Date().toISOString(),
+          scheduledAt: null
         });
         deliver(draft.id);
       }}
@@ -970,7 +1011,10 @@ export const Base: Story = {
     await expect(
       await canvas.findByRole("heading", { name: "Reply" })
     ).toBeVisible();
-    await expect(canvas.getByDisplayValue(PRIYA)).toBeVisible();
+    // The recipient is a pill.
+    await expect(
+      canvas.getByRole("button", { name: `Remove ${PRIYA}` })
+    ).toBeVisible();
     await expect(
       canvas.getByDisplayValue("Re: Q3 vendor renewal")
     ).toBeVisible();
@@ -1225,6 +1269,55 @@ export const Outbox: Story = {
     // Once delivered, it leaves the Outbox.
     await expect(
       await canvas.findByText("Outbox is empty", {}, { timeout: 10_000 })
+    ).toBeVisible();
+  }
+};
+
+/**
+ * Send later, here on a reply: pick the day and time, and Schedule puts the
+ * email in the Outbox, marked Scheduled, with when it goes out.
+ */
+export const ScheduledSend: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      within(canvas.getByRole("list", { name: "Inbox" })).getByRole("button", {
+        name: /Q3 vendor renewal/
+      })
+    );
+    await userEvent.click(await canvas.findByRole("button", { name: "Reply" }));
+    await expect(
+      await canvas.findByRole("heading", { name: "Reply" })
+    ).toBeVisible();
+
+    // Send later shows the day and time, tomorrow at 8:00 AM to start.
+    await userEvent.click(canvas.getByRole("switch", { name: /Send later/ }));
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(8, 0, 0, 0);
+    await expect(await canvas.findByLabelText("Date")).toBeVisible();
+    await expect(canvas.getByLabelText("Time")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Schedule" }));
+    await waitFor(
+      async () =>
+        expect(canvas.queryByRole("heading", { name: "Reply" })).toBeNull(),
+      { timeout: 5000 }
+    );
+
+    await userEvent.click(canvas.getByRole("button", { name: /^Outbox/ }));
+    await userEvent.click(
+      within(await canvas.findByRole("list", { name: "Outbox" })).getByRole(
+        "button",
+        { name: /Q3 vendor renewal/ }
+      )
+    );
+    // The open email is marked, with when it goes out.
+    const pill = await canvas.findByText("Scheduled");
+    await expect(pill).toBeVisible();
+    const sent = within(pill.closest<HTMLElement>('[role="group"]')!);
+    await expect(sent.getByText("You")).toBeVisible();
+    await expect(
+      sent.getByText(formatListDateTime(tomorrow.toISOString()))
     ).toBeVisible();
   }
 };
@@ -1560,7 +1653,7 @@ export const ComposeModal: Story = {
     // Once it could send, the editor's toolbar formats the message without
     // sending it.
     await userEvent.type(
-      body.getByRole("textbox", { name: /^To/ }),
+      body.getByRole("combobox", { name: /^To/ }),
       "ana@example.com"
     );
     await userEvent.type(body.getByRole("textbox", { name: /^Subject/ }), "Hi");
@@ -1574,6 +1667,116 @@ export const ComposeModal: Story = {
     await userEvent.click(body.getByRole("button", { name: "Send" }));
     await waitFor(async () =>
       expect(canvas.getByText("Sent to ana@example.com")).toBeVisible()
+    );
+  }
+};
+
+/**
+ * With `contacts`, To suggests people by name or address. Each recipient is a
+ * pill; a contact's shows their avatar, which opens a card about them on
+ * hover. Commas split typed or pasted lists, and text left in the field is
+ * sent too.
+ */
+export const ComposeContacts: Story = {
+  render: () => {
+    const [open, setOpen] = useState(true);
+    const [sent, setSent] = useState<EmailClientComposeValues>();
+
+    return (
+      <View padding="4xl" gap="xl">
+        <BodyText>{sent ? `Sent to ${sent.to}` : "Not sent"}</BodyText>
+        <EmailClient.Compose
+          variant="modal"
+          open={open}
+          mode="reply"
+          initialValues={{ to: PRIYA, subject: "Re: Order form" }}
+          contacts={CONTACTS}
+          onDiscard={() => setOpen(false)}
+          onSend={async values => {
+            await delay(300);
+            setSent(values);
+            setOpen(false);
+          }}
+        />
+      </View>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const canvas = within(canvasElement);
+    const to = await body.findByRole("combobox", { name: /^To/ });
+    // Menus, pills and the card animate in, slowly in a software-rendered
+    // browser.
+    const animated = { timeout: 5000 };
+
+    // A reply's `Name <address>` recipient is a contact too. The modal can
+    // still be opening.
+    await waitFor(
+      async () =>
+        expect(body.getByRole("button", { name: "Priya Raman" })).toBeVisible(),
+      animated
+    );
+
+    // A name finds the contact's address.
+    await userEvent.type(to, "chen");
+    await waitFor(
+      async () =>
+        expect(body.getByRole("option", { name: /Marcus Chen/ })).toBeVisible(),
+      animated
+    );
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    // The pill springs in.
+    await waitFor(
+      async () =>
+        expect(
+          body.getByRole("button", { name: "Remove marcus@northwind.example" })
+        ).toBeVisible(),
+      animated
+    );
+
+    // A contact who is already a recipient isn't suggested again.
+    await userEvent.type(to, "pri");
+    // The menu the pick closed can still be leaving.
+    await waitFor(
+      async () => expect(body.queryByRole("option")).not.toBeInTheDocument(),
+      animated
+    );
+    await userEvent.clear(to);
+
+    // Hovering a contact's avatar opens their card.
+    const avatar = body.getByRole("button", { name: "Marcus Chen" });
+    await userEvent.hover(avatar);
+    await waitFor(
+      async () =>
+        expect(body.getByText("Finance lead at Northwind.")).toBeVisible(),
+      animated
+    );
+    await expect(avatar).toHaveAttribute("aria-expanded", "true");
+    // Moves the pointer off the avatar within the modal: the body is inert.
+    await userEvent.hover(to);
+
+    // Commas split a typed (or pasted) list, and the text left over is sent.
+    await userEvent.type(
+      to,
+      "jordan@northwind.example, someone@elsewhere.org, late@example.com"
+    );
+    await waitFor(async () => {
+      await expect(
+        body.getByRole("button", { name: "Jordan Lee" })
+      ).toBeVisible();
+      await expect(
+        body.getByRole("button", { name: "Remove someone@elsewhere.org" })
+      ).toBeVisible();
+    }, animated);
+    await userEvent.click(body.getByRole("button", { name: "Send" }));
+    await waitFor(
+      async () =>
+        expect(
+          canvas.getByText(
+            "Sent to Priya Raman <priya@vendorco.example>, marcus@northwind.example, jordan@northwind.example, someone@elsewhere.org, late@example.com"
+          )
+        ).toBeVisible(),
+      animated
     );
   }
 };
@@ -1641,7 +1844,7 @@ export const ComposeTemplate: Story = {
     };
 
     await userEvent.type(
-      await body.findByRole("textbox", { name: /^To/ }),
+      await body.findByRole("combobox", { name: /^To/ }),
       "ana@example.com"
     );
     await userEvent.type(

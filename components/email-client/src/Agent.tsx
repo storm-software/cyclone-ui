@@ -23,6 +23,7 @@ import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { CopyButton } from "@cyclone-ui/copy-button";
+import { Empty } from "@cyclone-ui/empty";
 import {
   AiGenerate2Alt,
   ConfirmCircle,
@@ -218,36 +219,25 @@ export const AgentChat = ({
       <AIChat backgroundColor="canvas">
         {messages.length === 0 ? (
           <AIChat.EmptyState>
-            <View width="100%" alignItems="center" gap="3xl">
-              <View
-                theme="discovery"
-                width={48}
-                height={48}
-                alignItems="center"
-                justifyContent="center"
-                borderRadius="xl"
-                backgroundColor="primary/10">
-                <Stormie aria-hidden={true} size={24} color="primary" />
-              </View>
-              <BodyText
-                size="xs"
-                color="subtle"
-                textAlign="center"
-                maxWidth={240}>
+            <Empty.Header>
+              <Empty.Media variant="icon" theme="discovery">
+                <Stormie color="primary" />
+              </Empty.Media>
+              <Empty.Description>
                 I can read emails, search conversations, and draft replies.
-              </BodyText>
-              <View width="100%" gap="lg" marginTop="lg">
-                {suggestions.map(suggestion => (
-                  <Suggestion
-                    key={suggestion}
-                    suggestion={suggestion}
-                    justifyContent="flex-start"
-                    disabled={busy}
-                    onClick={text => void onSend(text)}
-                  />
-                ))}
-              </View>
-            </View>
+              </Empty.Description>
+            </Empty.Header>
+            <Empty.Content alignItems="stretch" gap="lg">
+              {suggestions.map(suggestion => (
+                <Suggestion
+                  key={suggestion}
+                  suggestion={suggestion}
+                  justifyContent="flex-start"
+                  disabled={busy}
+                  onClick={text => void onSend(text)}
+                />
+              ))}
+            </Empty.Content>
           </AIChat.EmptyState>
         ) : (
           <AIChat.Content aria-busy={busy}>
@@ -386,7 +376,7 @@ export const McpPanel = ({
               />
             </View>
             <View>
-              <BodyText render="h3" size="sm" color="emphasis" fontWeight="600">
+              <BodyText render="h3" size="sm" color="emphasis" fontWeight="medium">
                 Connect via MCP
               </BodyText>
               <BodyText size="xs" color="subtle">
@@ -401,7 +391,7 @@ export const McpPanel = ({
           </BodyText>
         </View>
         <View gap="lg">
-          <BodyText size="xs" color="ink" fontWeight="500">
+          <BodyText size="xs" color="ink" fontWeight="normal">
             Server URL
           </BodyText>
           <View
@@ -418,7 +408,7 @@ export const McpPanel = ({
             <BodyText
               size="xs"
               fontFamily="code"
-              fontWeight="400"
+              fontWeight="normal"
               color="emphasis"
               flex={1}
               wordBreak="break-all">
@@ -432,7 +422,7 @@ export const McpPanel = ({
             render="h4"
             size="xs"
             color="subtle"
-            fontWeight="600"
+            fontWeight="medium"
             textTransform="uppercase"
             letterSpacing={1}>
             Available Tools
@@ -465,7 +455,7 @@ export const McpPanel = ({
                   size="xs"
                   fontFamily="code"
                   color="emphasis"
-                  fontWeight="500"
+                  fontWeight="medium"
                   flex={1}>
                   {tool.name}
                 </BodyText>

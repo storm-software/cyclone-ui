@@ -307,6 +307,10 @@
       "import": "./dist/icons/ArrowDownSquare.mjs",
       "require": "./dist/icons/ArrowDownSquare.cjs"
     },
+    "./icons/ArrowInsert": {
+      "import": "./dist/icons/ArrowInsert.mjs",
+      "require": "./dist/icons/ArrowInsert.cjs"
+    },
     "./icons/ArrowLeft": {
       "import": "./dist/icons/ArrowLeft.mjs",
       "require": "./dist/icons/ArrowLeft.cjs"
@@ -334,6 +338,10 @@
     "./icons/ArrowOpenUp": {
       "import": "./dist/icons/ArrowOpenUp.mjs",
       "require": "./dist/icons/ArrowOpenUp.cjs"
+    },
+    "./icons/ArrowOutward": {
+      "import": "./dist/icons/ArrowOutward.mjs",
+      "require": "./dist/icons/ArrowOutward.cjs"
     },
     "./icons/ArrowRight": {
       "import": "./dist/icons/ArrowRight.mjs",
@@ -1414,10 +1422,6 @@
     "./icons/Discord": {
       "import": "./dist/icons/Discord.mjs",
       "require": "./dist/icons/Discord.cjs"
-    },
-    "./icons/DiscordAlt": {
-      "import": "./dist/icons/DiscordAlt.mjs",
-      "require": "./dist/icons/DiscordAlt.cjs"
     },
     "./icons/Dlthub": {
       "import": "./dist/icons/Dlthub.mjs",
@@ -2839,10 +2843,6 @@
       "import": "./dist/icons/MediumAlt.mjs",
       "require": "./dist/icons/MediumAlt.cjs"
     },
-    "./icons/MediumVariant": {
-      "import": "./dist/icons/MediumVariant.mjs",
-      "require": "./dist/icons/MediumVariant.cjs"
-    },
     "./icons/Menu": {
       "import": "./dist/icons/Menu.mjs",
       "require": "./dist/icons/Menu.cjs"
@@ -3434,10 +3434,6 @@
     "./icons/ProductHunt": {
       "import": "./dist/icons/ProductHunt.mjs",
       "require": "./dist/icons/ProductHunt.cjs"
-    },
-    "./icons/ProductHuntVariant": {
-      "import": "./dist/icons/ProductHuntVariant.mjs",
-      "require": "./dist/icons/ProductHuntVariant.cjs"
     },
     "./icons/Prometheus": {
       "import": "./dist/icons/Prometheus.mjs",

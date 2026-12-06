@@ -20,6 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { Empty } from "@cyclone-ui/empty";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
   At,
@@ -478,26 +479,15 @@ export const Notifications = ({
       <ScrollView size="lg" flexShrink={1} minHeight={0}>
         <View gap="4xl" paddingHorizontal="4xl" paddingVertical="4xl">
           {visible.length === 0 ? (
-            <View
-              alignItems="center"
-              gap="xl"
-              paddingVertical="10xl"
-              paddingHorizontal="7xl">
-              <Text display="flex" color="subtle" marginBottom="lg">
-                <Bell aria-hidden={true} size={32} color="currentColor" />
-              </Text>
-              <BodyText
-                render="h3"
-                size="md"
-                color="emphasis"
-                fontWeight="medium"
-                textAlign="center">
-                You're all caught up
-              </BodyText>
-              <BodyText size="sm" color="subtle" textAlign="center">
-                {active.empty}
-              </BodyText>
-            </View>
+            <Empty>
+              <Empty.Header>
+                <Empty.Media variant="icon">
+                  <Bell />
+                </Empty.Media>
+                <Empty.Title>You're all caught up</Empty.Title>
+                <Empty.Description>{active.empty}</Empty.Description>
+              </Empty.Header>
+            </Empty>
           ) : (
             DAYS.map(day => {
               const items = visible.filter(

@@ -26,6 +26,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
+import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import {
@@ -428,9 +429,21 @@ const ChannelIcon = ({
       />
     </View>
   ) : channel.private ? (
-    <Lock aria-hidden={true} size={large ? 32 : 16} color="currentColor" />
+    <Lock aria-hidden={true} size={16} color="currentColor" />
   ) : (
-    <Hash aria-hidden={true} size={large ? 32 : 16} color="currentColor" />
+    <Hash aria-hidden={true} size={16} color="currentColor" />
+  );
+
+/** A channel's avatar, or its icon on a tile, above an empty thread's title. */
+const ChannelMedia = ({ channel }: { channel: ChatClientChannel }) =>
+  channel.direct || channel.avatar ? (
+    <Empty.Media>
+      <ChannelIcon channel={channel} large={true} />
+    </Empty.Media>
+  ) : (
+    <Empty.Media variant="icon">
+      {channel.private ? <Lock /> : <Hash />}
+    </Empty.Media>
   );
 
 interface IconButtonProps extends ButtonProps {
@@ -2614,33 +2627,23 @@ export const ChatClient = ({
             overflow="hidden">
             {active?.invite ? (
               <AIChat.EmptyState>
-                <Text display="flex" color="subtle" marginBottom="xl">
-                  <ChannelIcon channel={active} large={true} />
-                </Text>
-                <BodyText
-                  size="sm"
-                  color="emphasis"
-                  fontWeight="semibold"
-                  textAlign="center">
-                  {active.direct
-                    ? `${active.invite.from?.name ?? active.name} wants to message you`
-                    : active.invite.from
-                      ? `${active.invite.from.name} invited you to #${active.name}`
-                      : `You're invited to #${active.name}`}
-                </BodyText>
-                {[active.topic, active.description].map(text =>
-                  text ? (
-                    <BodyText
-                      key={text}
-                      size="sm"
-                      color="subtle"
-                      textAlign="center">
-                      {text}
-                    </BodyText>
-                  ) : null
-                )}
+                <Empty.Header>
+                  <ChannelMedia channel={active} />
+                  <Empty.Title>
+                    {active.direct
+                      ? `${active.invite.from?.name ?? active.name} wants to message you`
+                      : active.invite.from
+                        ? `${active.invite.from.name} invited you to #${active.name}`
+                        : `You're invited to #${active.name}`}
+                  </Empty.Title>
+                  {[active.topic, active.description].map(text =>
+                    text ? (
+                      <Empty.Description key={text}>{text}</Empty.Description>
+                    ) : null
+                  )}
+                </Empty.Header>
                 {onInviteResponse ? (
-                  <View flexDirection="row" gap="xl" marginTop="xl">
+                  <Empty.Content flexDirection="row" justifyContent="center">
                     <Button
                       variant="quaternary"
                       onPress={() => respond(active, false)}>
@@ -2651,30 +2654,32 @@ export const ChatClient = ({
                       onPress={() => respond(active, true)}>
                       <Button.Text>Join</Button.Text>
                     </Button>
-                  </View>
+                  </Empty.Content>
                 ) : null}
               </AIChat.EmptyState>
             ) : timeline.length === 0 && !active?.hasMore ? (
-              <AIChat.EmptyState
-                icon={
-                  active ? (
-                    <ChannelIcon channel={active} large={true} />
+              <AIChat.EmptyState>
+                <Empty.Header>
+                  {active ? (
+                    <ChannelMedia channel={active} />
                   ) : (
-                    <Hash aria-hidden={true} size={32} color="currentColor" />
-                  )
-                }
-                title={
-                  active
-                    ? `Welcome to ${channelTitle(active)}`
-                    : "No channels yet"
-                }
-                description={
-                  active
-                    ? (active.description ??
-                      "This is the start of the channel. Say hello!")
-                    : "Add a channel to start talking."
-                }
-              />
+                    <Empty.Media variant="icon">
+                      <Hash />
+                    </Empty.Media>
+                  )}
+                  <Empty.Title>
+                    {active
+                      ? `Welcome to ${channelTitle(active)}`
+                      : "No channels yet"}
+                  </Empty.Title>
+                  <Empty.Description>
+                    {active
+                      ? (active.description ??
+                        "This is the start of the channel. Say hello!")
+                      : "Add a channel to start talking."}
+                  </Empty.Description>
+                </Empty.Header>
+              </AIChat.EmptyState>
             ) : (
               <AIChat.Content
                 // A channel opens at its latest messages.

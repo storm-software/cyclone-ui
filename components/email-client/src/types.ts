@@ -16,6 +16,8 @@
 
  ------------------------------------------------------------------- */
 
+import type { AvatarDetails } from "@cyclone-ui/avatar";
+
 /** A file attached to an email. */
 export interface EmailClientAttachment {
   id: string;
@@ -77,6 +79,11 @@ export interface EmailClientEmail {
   needsReply?: boolean;
   /** The conversation has an unsent reply. */
   hasDraft?: boolean;
+  /**
+   * When a scheduled email goes out, as an ISO date string. An Outbox email
+   * with one shows it; a draft keeps it for Compose's Send later.
+   */
+  scheduledAt?: string | null;
 }
 
 /** A folder in the sidebar. */
@@ -89,6 +96,19 @@ export interface EmailClientFolder {
    * CSS color. Uncolored folders use the sidebar's text color.
    */
   color?: string | null;
+}
+
+/** A person Compose suggests as a recipient. */
+export interface EmailClientContact {
+  name: string;
+  email: string;
+  /** The contact's avatar image URL. The initials of `name` show without one. */
+  avatar?: string;
+  /**
+   * More about the contact, in the card that opens over their avatar in a
+   * recipient. The card always lists their address.
+   */
+  details?: AvatarDetails;
 }
 
 /** A mailbox (an email address the client sends and receives for). */
@@ -111,6 +131,8 @@ export interface EmailClientComposeValues {
   template?: string;
   /** The props the picked template was rendered with, from its fields. */
   templateProps?: Record<string, unknown>;
+  /** When to send the email, as an ISO date string, if Send later is on. */
+  scheduledAt?: string;
 }
 
 /**

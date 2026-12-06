@@ -41,13 +41,23 @@ export type {
 // For other triggers of the same card, such as an @-mention of the person.
 export { AvatarDetailsCard } from "./AvatarDetailsCard";
 
-export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+export type AvatarSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
-// Per size: the frame's `size` token (24, 32, 42, 62, 92 and 132px), its
+// Per size: the frame's `size` token (18, 24, 32, 42, 62, 92 and 132px), its
 // corner radius when not circular, the initials' font size, the fallback and
-// upload icons' `size` tokens, the status dot's `size` token (8, 10, 12, 16,
-// 20 and 26px), and the transparent ring around the dot, in pixels.
+// upload icons' `size` tokens, the status dot's `size` token (8, 8, 10, 12,
+// 16, 20 and 26px), and the transparent ring around the dot, in pixels.
 const AVATAR_SIZES = {
+  // Fits a pill in a small form control, such as a `MultiInput`'s.
+  "2xs": {
+    frame: "3xl",
+    radius: "sm",
+    text: "xxxs",
+    icon: "lg",
+    upload: "md",
+    dot: "sm",
+    ring: 1
+  },
   xs: {
     frame: "6xl",
     radius: "sm",

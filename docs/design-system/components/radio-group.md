@@ -92,7 +92,7 @@ The examples are the stories in [`RadioGroup.stories.tsx`](../../../components/r
 | `Description`                                      | A long `Field.Details` text below the group.                                                                                                         |
 | `DisabledItem`                                     | A disabled `Blackberry` item. Its play function confirms that a press on the text of an item selects only that item, and that the disabled item cannot be selected. |
 | `WithIcons`                                        | An icon on each item, with `color="currentColor"`.                                                                                                   |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before blur (`showErrorsBeforeBlur`).                                                   |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before submit (`showErrorsBeforeSubmit`).                                                   |
 | `SmallSize`, `MediumSize`, `LargeSize`             | The `sm`, `md`, and `lg` sizes.                                                                                                                      |
 
 ## Props

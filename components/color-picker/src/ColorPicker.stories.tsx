@@ -38,7 +38,7 @@ type ColorPickerStoryArgs = GetProps<typeof ColorPicker> & {
   description?: string;
   required?: boolean;
   validate?: ColorPickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
 };
 
 const CUSTOM_SWATCHES = [
@@ -262,7 +262,7 @@ export const Disabled: Story = {
 };
 
 export const Error: Story = {
-  args: { showErrorsBeforeBlur: true, validate: validation("danger") }
+  args: { showErrorsBeforeSubmit: true, validate: validation("danger") }
 };
 
 export const Warning: Story = {

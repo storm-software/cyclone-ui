@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/toggle": "workspace:*",

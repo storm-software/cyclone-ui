@@ -250,6 +250,8 @@ export const Mailboxes = ({
                   domain: domains[0] ?? "",
                   name: ""
                 }}
+                // A failed create is caught and shown, and keeps the values.
+                resetOnSubmit={false}
                 onSubmit={async ({ get, atoms }) => {
                   const values = get(atoms.values);
                   const prefix = String(values.prefix).trim();

@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `Notifications.tsx` and `utils.ts`. The CLI writes them to `<path>/notifications/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Empty](./empty.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core` and `@tamagui/use-controllable-state`.
 
 ## Import

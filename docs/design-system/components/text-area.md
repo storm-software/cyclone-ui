@@ -82,7 +82,7 @@ The examples are the stories in [`TextArea.stories.tsx`](../../../components/tex
 | `OutlinedFloating`, `UnderlinedFloating`, `InlinedFloating`, `OutlinedAbove`, `UnderlinedAbove`, `InlinedAbove` | Each variant with a floating label and with a label above the text area. |
 | `Description` | A long `Field.Details` description under a label above the text area. |
 | `Disabled`, `Required`, `DefaultValue` | A disabled text area, a required field (no `(Optional)` text), and an initial value. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | Each validation message type. `Error` shows its message before blur. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | Each validation message type. `Error` shows its message before submit. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 | `WithButton` | A `Field.Button` child in outlined, underlined, and inlined text areas with a long value. The button floats over the bottom end corner with a 4px inset. |
 

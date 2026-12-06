@@ -92,7 +92,7 @@ The examples are the stories in [`PasswordInput.stories.tsx`](../../../component
 | `Required`, `Description`, `Disabled` | A required field (no `(Optional)` text), a long `Field.Details` description, and a disabled input. |
 | `Floating`, `OutlinedFloating`, `UnderlinedFloating`, `InlinedFloating`, `OutlinedAbove`, `UnderlinedAbove`, `InlinedAbove` | A floating label centered on the input, then each variant with a floating label and with a label above the input. |
 | `DefaultValue`, `VeryWeak`, `Weak`, `Good` | Initial values that rate `Strong`, `Very weak`, `Weak`, and `Good`. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | Each validation message type. `Error` shows its message before blur. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | Each validation message type. `Error` shows its message before submit. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

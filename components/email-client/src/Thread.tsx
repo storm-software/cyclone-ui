@@ -27,6 +27,7 @@ import {
   ArrowLeft,
   ChevronDown,
   ChevronUp,
+  Clock,
   Close,
   DocumentCode,
   Email,
@@ -66,6 +67,7 @@ import type {
 } from "./types";
 import {
   formatDetailDate,
+  formatListDateTime,
   formatRecipients,
   formatShortDate,
   getDisplayName,
@@ -152,6 +154,8 @@ const Message = ({
   const [discarding, setDiscarding] = useState(false);
   const mine = isSameAddress(email.sender, self);
   const attached = hasAttachments(email);
+  // An Outbox email waiting for its scheduled time.
+  const scheduledAt = email.folder === "outbox" ? email.scheduledAt : null;
   const label = draft
     ? "Draft reply"
     : mine
@@ -196,9 +200,24 @@ const Message = ({
                   {label}
                 </BodyText>
                 {draft ? (
-                  <EmailClientPill theme="warning">Draft</EmailClientPill>
+                  <EmailClientPill theme="warning" iconVariant="filled" color="primary">
+                    Draft
+                  </EmailClientPill>
+                ) : scheduledAt ? (
+                  <EmailClientPill
+                    icon={Clock}
+                    backgroundColor="secondary"
+                    borderWidth={1}
+                    borderColor="hairline">
+                    Scheduled
+                  </EmailClientPill>
                 ) : email.folder === "outbox" ? (
-                  <EmailClientPill>Outbox</EmailClientPill>
+                  <EmailClientPill
+                    backgroundColor="secondary"
+                    borderWidth={1}
+                    borderColor="hairline">
+                    Outbox
+                  </EmailClientPill>
                 ) : null}
               </View>
               <BodyText size="xs" color="subtle" numberOfLines={1}>
@@ -211,7 +230,9 @@ const Message = ({
               gap="lg"
               flexShrink={0}>
               <BodyText size="xs" color="subtle" marginRight="lg">
-                {formatShortDate(email.date)}
+                {scheduledAt
+                  ? formatListDateTime(scheduledAt)
+                  : formatShortDate(email.date)}
               </BodyText>
               {/* Quieter than the toolbar; they brighten on hover. */}
               <EmailClientIconButton
@@ -240,14 +261,14 @@ const Message = ({
                     disabled={sending}
                     onPress={onSendDraft}>
                     <Button.Icon>
-                      <Send />
+                      <Send variant="filled" />
                     </Button.Icon>
                     <Button.Text>{sending ? "Sending..." : "Send"}</Button.Text>
                   </Button>
                 ) : null}
                 {onEditDraft ? (
                   <Button
-                    variant="outlined"
+                    variant="ghost"
                     size="sm"
                     flexGrow={0}
                     disabled={sending}
@@ -513,14 +534,14 @@ export const Thread = ({
                 disabled={sendingId !== null}
                 onPress={() => void sendDraft(email)}>
                 <Button.Icon>
-                  <Send />
+                  <Send variant="filled" />
                 </Button.Icon>
                 <Button.Text>{sendingId ? "Sending..." : "Send"}</Button.Text>
               </Button>
             ) : null}
             {onEditDraft ? (
               <Button
-                variant="outlined"
+                variant="ghost"
                 size="sm"
                 flexGrow={0}
                 onPress={() => onEditDraft(email)}>
@@ -583,9 +604,9 @@ export const Thread = ({
             label={email.pinned ? "Unpin" : "Pin"}
             onPress={() => onTogglePin(email)}>
             {email.pinned ? (
-              <PinOff variant="filled" />
+              <PinOff variant="regular" />
             ) : (
-              <Pin variant="filled" />
+              <Pin variant="regular" />
             )}
           </EmailClientIconButton>
         ) : null}

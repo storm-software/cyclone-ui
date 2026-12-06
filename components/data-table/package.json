@@ -40,6 +40,7 @@
     "@cyclone-ui/checkbox": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/copy-button": "workspace:*",
+    "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/field": "workspace:*",
     "@cyclone-ui/form": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",

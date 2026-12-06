@@ -304,6 +304,9 @@
       "path": "./components/tag-picker"
     },
     {
+      "path": "./components/multi-input"
+    },
+    {
       "path": "./components/overlay"
     },
     {

@@ -31,7 +31,7 @@ pnpm install
 ```
 
 - **Files:** `ChatClient.tsx` and `utils.ts`. The CLI writes them to `<path>/chat-client/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [AI Chat](./ai-chat.md), [Context Menu](./context-menu.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Switch](./switch.md), and [Text Area](./text-area.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [AI Chat](./ai-chat.md), [Context Menu](./context-menu.md), [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Switch](./switch.md), and [Text Area](./text-area.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/image`, and `@tamagui/use-controllable-state`.
 
 ## Import

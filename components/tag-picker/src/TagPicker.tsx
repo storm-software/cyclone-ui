@@ -39,7 +39,7 @@ import {
   useFieldVariant,
   useFormControl
 } from "@cyclone-ui/helpers";
-import type { InputVariant } from "@cyclone-ui/input";
+import type { InputValueProps, InputVariant } from "@cyclone-ui/input";
 import {
   ControlUnderline,
   getInputSize,
@@ -48,7 +48,7 @@ import {
 } from "@cyclone-ui/input";
 import type { TagVariant } from "@cyclone-ui/tag";
 import { Tag } from "@cyclone-ui/tag";
-import { AnimatePresence } from "@tamagui/animate-presence";
+import { AnimatePresence, PresenceContext } from "@tamagui/animate-presence";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
@@ -58,8 +58,8 @@ import {
   View
 } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
-import type { Ref } from "react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import type { ReactNode, Ref } from "react";
+import { use, useCallback, useMemo, useRef, useState } from "react";
 import {
   appendTag,
   getTagRemoveButtonLabel,
@@ -214,7 +214,7 @@ const TagPickerItemFrame = styled(View, {
   opacity: "1 exit:0",
   scale: "1 exit:0.6",
   variants: {
-    // Only tags added from the text box spring in; the tags a select mounts
+    // Only tags added after the select mounts spring in; the tags it mounts
     // with are already in place.
     pop: {
       true: {
@@ -230,7 +230,7 @@ const TagPickerItemFrame = styled(View, {
 
 interface TagPickerItemProps {
   tag: string;
-  pop: boolean;
+  start: ReactNode;
   disabled: boolean;
   readOnly: boolean;
   tagVariant: TagVariant;
@@ -242,7 +242,7 @@ interface TagPickerItemProps {
 
 const TagPickerItem = ({
   tag,
-  pop,
+  start,
   disabled,
   readOnly,
   tagVariant,
@@ -251,7 +251,8 @@ const TagPickerItem = ({
   onRemove,
   onEdit
 }: TagPickerItemProps) => (
-  <TagPickerItemFrame pop={pop}>
+  // `AnimatePresence initial={false}` marks the pills it mounts with.
+  <TagPickerItemFrame pop={use(PresenceContext)?.initial !== false}>
     <Tag
       variant={tagVariant}
       removable={!disabled && !readOnly}
@@ -271,6 +272,18 @@ const TagPickerItem = ({
       paddingVertical={0}
       paddingHorizontal={geometry.tagPaddingHorizontal}
       opacity={disabled ? 0.6 : undefined}>
+      {start ? (
+        // Pulled toward the pill's edge, as `Tag`'s remove button is on the
+        // other side: an `xs` avatar sits as far from the edge as from the
+        // top and bottom.
+        <View
+          marginLeft={
+            (geometry.tagHeight - 24) / 2 - geometry.tagPaddingHorizontal
+          }
+          marginRight={geometry.tagPaddingHorizontal / 2}>
+          {start}
+        </View>
+      ) : null}
       <Tag.Text
         fontSize={geometry.fontSize}
         lineHeight={1.2}
@@ -358,6 +371,44 @@ export interface TagPickerOwnProps {
    * A ref to the text box's `<input>` element
    */
   inputRef?: Ref<HTMLInputElement>;
+
+  /**
+   * Draws content at the start of a tag's pill, before its text, such as an
+   * `Avatar` for an address that matches a contact. Return `null` for a plain
+   * pill. An `xs` avatar fits `md` and `lg` selects.
+   */
+  renderTagStart?: (tag: string) => ReactNode;
+
+  /**
+   * Text that ends a tag, such as `/[,;]/` for email addresses: typing it adds
+   * the text before it as a tag, and pasted text is split on it
+   */
+  separator?: string | RegExp;
+
+  /**
+   * Add the typed text as a tag when focus leaves the select, so it isn't
+   * lost when the form is submitted without pressing Enter
+   *
+   * @defaultValue false
+   */
+  addOnBlur?: boolean;
+
+  /**
+   * The text typed into the text box, for a controlled text box
+   */
+  inputValue?: string;
+
+  /**
+   * Called with the text box's text as it is typed, and with `""` once it is
+   * added as a tag
+   */
+  onInputValueChange?: (text: string) => void;
+
+  /**
+   * Extra props for the text box, such as ARIA attributes. Its `onKeyDown`
+   * runs first: call `preventDefault` to skip the select's own key handling.
+   */
+  inputProps?: Omit<InputValueProps, "ref" | "value" | "onChange">;
 }
 
 export type TagPickerProps = Omit<
@@ -395,6 +446,12 @@ const TagPickerImpl = createStyledHOC(
       tagVariant = "secondary",
       removeButtonLabel = getTagRemoveButtonLabel,
       inputRef: inputRefProp,
+      renderTagStart,
+      separator,
+      addOnBlur = false,
+      inputValue,
+      onInputValueChange,
+      inputProps,
       onFocus = formControl?.onFocus,
       onBlur = formControl?.onBlur,
       onMouseDown,
@@ -418,10 +475,14 @@ const TagPickerImpl = createStyledHOC(
       () => defaultValue ?? []
     );
     const tags = value ?? uncontrolledTags;
-    const [draft, setDraft] = useState("");
-    // Tags added from the text box, which spring in as they mount.
-    const [addedTags, setAddedTags] = useState<ReadonlySet<string>>(
-      () => new Set()
+    const [uncontrolledDraft, setUncontrolledDraft] = useState("");
+    const draft = inputValue ?? uncontrolledDraft;
+    const setDraft = useCallback(
+      (next: string) => {
+        setUncontrolledDraft(next);
+        onInputValueChange?.(next);
+      },
+      [onInputValueChange]
     );
     const [focusWithin, setFocusWithin] = useState(false);
 
@@ -474,15 +535,29 @@ const TagPickerImpl = createStyledHOC(
 
     const handleInput = useCallback(
       (event: CustomEvent<string>) => {
-        if (!readOnly) setDraft(event.detail);
+        if (readOnly) return;
+        const parts = separator ? event.detail.split(separator) : [];
+        if (parts.length > 1) {
+          // Every part but the last is finished; the last is still typed.
+          const draft = parts.pop()!;
+          const next = parts.reduce<readonly string[]>(appendTag, tags);
+          if (next !== tags) {
+            commit(next);
+          }
+
+          setDraft(draft.trimStart());
+        } else {
+          setDraft(event.detail);
+        }
       },
-      [readOnly]
+      [commit, readOnly, separator, setDraft, tags]
     );
 
     // Tamagui v3 types `onKeyDown` as an intersection of the web and native
     // handlers; this handler reads the web keyboard event.
     const handleKeyDown = useCallback(
       (event: any) => {
+        inputProps?.onKeyDown?.(event);
         if (
           disabled ||
           readOnly ||
@@ -502,7 +577,6 @@ const TagPickerImpl = createStyledHOC(
           event.preventDefault();
           const next = appendTag(tags, tag);
           if (next !== tags) {
-            setAddedTags(current => new Set(current).add(tag));
             commit(next);
           }
 
@@ -519,7 +593,7 @@ const TagPickerImpl = createStyledHOC(
           commit(tags.slice(0, -1));
         }
       },
-      [commit, disabled, readOnly, draft, tags]
+      [commit, disabled, readOnly, draft, inputProps, setDraft, tags]
     );
 
     // Focus moving between the text box and the remove buttons stays inside
@@ -537,10 +611,20 @@ const TagPickerImpl = createStyledHOC(
       (event: any) => {
         if (!event?.currentTarget?.contains?.(event.relatedTarget)) {
           setFocusWithin(false);
+          // Before the field's blur, which validates the tags.
+          if (addOnBlur && !disabled && normalizeTag(draft)) {
+            const next = appendTag(tags, draft);
+            if (next !== tags) {
+              commit(next);
+            }
+
+            setDraft("");
+          }
+
           onBlur?.(event);
         }
       },
-      [onBlur]
+      [addOnBlur, commit, disabled, draft, onBlur, setDraft, tags]
     );
 
     // Pressing the frame's padding, gaps or pills focuses the text box, as in
@@ -619,12 +703,12 @@ const TagPickerImpl = createStyledHOC(
                 ? 6 * getFormSizeScale(size)
                 : 0)
             }>
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {tags.map(tag => (
                 <TagPickerItem
                   key={getTagKey(tag)}
                   tag={tag}
-                  pop={addedTags.has(tag)}
+                  start={renderTagStart?.(tag)}
                   disabled={disabled}
                   readOnly={readOnly}
                   tagVariant={tagVariant}
@@ -641,7 +725,14 @@ const TagPickerImpl = createStyledHOC(
               minWidth={geometry.inputMinWidth}
               height={geometry.tagHeight}>
               <Input.TextBox.Value
+                {...inputProps}
                 ref={inputRef}
+                // The tags are the value, not the typed text: an empty text
+                // box mustn't fail the form's native check, which would block
+                // submitting a required field that has tags. The field checks
+                // for tags itself, and screen readers still hear it's required.
+                required={false}
+                aria-required={formControl?.required ? true : undefined}
                 value={draft}
                 placeholder={tags.length === 0 ? placeholder : undefined}
                 enterKeyHint="enter"

@@ -143,8 +143,8 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/empty",
         "@cyclone-ui/icons",
         "@cyclone-ui/scroll-view"
       ],
@@ -843,6 +843,7 @@
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/context-menu",
+        "@cyclone-ui/empty",
         "@cyclone-ui/field",
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
@@ -1370,6 +1371,7 @@
         "@cyclone-ui/checkbox",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
+        "@cyclone-ui/empty",
         "@cyclone-ui/field",
         "@cyclone-ui/form",
         "@cyclone-ui/heading-text",
@@ -1561,7 +1563,7 @@
       "name": "@cyclone-ui/email-client",
       "type": "registry:component",
       "title": "@cyclone-ui/email-client",
-      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (participants, message count, draft, needs-reply, attachment, pin and star markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject, a Template picker for pre-configured emails such as React Email templates, with fields for the picked one's parameters from its Standard JSON Schema and a preview, and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
+      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (participants, message count, draft, needs-reply, attachment, pin and star markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject, a Template picker for pre-configured emails such as React Email templates, with fields for the picked one's parameters from its Standard JSON Schema and a preview, a rich text editor, and Send later with the date and time to send it, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
       "dependencies": ["@tamagui/core@3.3.2", "dompurify@^3.4.18"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.7",
@@ -1579,13 +1581,17 @@
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/collapsible",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
+        "@cyclone-ui/date-picker",
+        "@cyclone-ui/empty",
         "@cyclone-ui/field",
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
         "@cyclone-ui/modal",
+        "@cyclone-ui/multi-input",
         "@cyclone-ui/navigation-sidebar",
         "@cyclone-ui/pagination",
         "@cyclone-ui/popover",
@@ -1597,7 +1603,9 @@
         "@cyclone-ui/skeleton",
         "@cyclone-ui/spinner",
         "@cyclone-ui/suggestion",
+        "@cyclone-ui/switch",
         "@cyclone-ui/text-area",
+        "@cyclone-ui/time-picker",
         "@cyclone-ui/toggle",
         "@cyclone-ui/toggle-group",
         "@cyclone-ui/tooltip",
@@ -1876,6 +1884,7 @@
         "@cyclone-ui/breadcrumb",
         "@cyclone-ui/button",
         "@cyclone-ui/data-table",
+        "@cyclone-ui/empty",
         "@cyclone-ui/field",
         "@cyclone-ui/file-picker",
         "@cyclone-ui/file-viewer-dialog",
@@ -2495,6 +2504,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ArrowInsert.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/ArrowLeft.tsx",
           "type": "registry:component"
         },
@@ -2520,6 +2533,10 @@
         },
         {
           "path": "components/icons/src/icons/ArrowOpenUp.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/ArrowOutward.tsx",
           "type": "registry:component"
         },
         {
@@ -3600,10 +3617,6 @@
         },
         {
           "path": "components/icons/src/icons/Discord.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/icons/src/icons/DiscordAlt.tsx",
           "type": "registry:component"
         },
         {
@@ -5027,10 +5040,6 @@
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/MediumVariant.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "components/icons/src/icons/Menu.tsx",
           "type": "registry:component"
         },
@@ -5620,10 +5629,6 @@
         },
         {
           "path": "components/icons/src/icons/ProductHunt.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/icons/src/icons/ProductHuntVariant.tsx",
           "type": "registry:component"
         },
         {
@@ -7329,6 +7334,30 @@
       ]
     },
     {
+      "name": "@cyclone-ui/multi-input",
+      "type": "registry:component",
+      "title": "@cyclone-ui/multi-input",
+      "description": "A free-form MultiInput that collects several values as removable pills, with an autocomplete popover of suggestions (the same menu as SearchInput). Type any value and press Enter, or narrow the suggestions as you type and choose one with the arrow keys and Enter or a click. Chosen suggestions leave the list, and ArrowDown in an empty text box shows them all. It can be controlled or uncontrolled (value, defaultValue, onChange) and takes the TagPicker's size, variant, tagVariant and disabled props. Wrapped in a Field, it connects to the form. Use it for recipients, keywords or any list of values with known options.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/search-input",
+        "@cyclone-ui/tag-picker"
+      ],
+      "files": [
+        {
+          "path": "components/multi-input/src/MultiInput.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/navigation-header",
       "type": "registry:component",
       "title": "@cyclone-ui/navigation-header",
@@ -7438,6 +7467,7 @@
       "registryDependencies": [
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/empty",
         "@cyclone-ui/icons",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/toggle",
@@ -8390,6 +8420,7 @@
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/dialog",
+        "@cyclone-ui/empty",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
         "@cyclone-ui/kbd",

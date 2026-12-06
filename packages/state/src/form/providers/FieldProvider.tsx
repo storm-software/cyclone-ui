@@ -223,13 +223,13 @@ function FieldStateManager<TFieldValue = any>(
           const promises = [] as Promise<void>[];
           promises.push(validate(value, ValidationCause.CHANGE));
 
-          const blurred = get(field.blurred);
-          if (blurred) {
+          // Once a submit has been attempted, every change is checked by all
+          // of the validators, so its errors update while the user fixes them.
+          const submitted = get(form.submitAttempts) > 0;
+          if (submitted || get(field.blurred)) {
             promises.push(validate(value, ValidationCause.BLUR));
           }
-
-          const submitAttempts = get(form.submitAttempts);
-          if (submitAttempts > 0) {
+          if (submitted) {
             promises.push(validate(value, ValidationCause.SUBMIT));
           }
 

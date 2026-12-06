@@ -18,8 +18,8 @@
     "react-native": "catalog:"
   },
   "dependencies": {
-    "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@tamagui/constants": "catalog:",
@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@cyclone-ui/attachment": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
     "@cyclone-ui/prompt-message": "workspace:*",
     "@cyclone-ui/suggestion": "workspace:*",

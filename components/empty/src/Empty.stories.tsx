@@ -55,7 +55,7 @@ export const Default: Story = {
           <Button size="sm">
             <Button.Text>Create Project</Button.Text>
           </Button>
-          <Button variant="outlined" size="sm">
+          <Button variant="primary" size="sm">
             <Button.Text>Import Project</Button.Text>
           </Button>
         </XStack>
@@ -107,7 +107,7 @@ export const Outline: Story = {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <Button variant="outlined" size="sm">
+        <Button variant="primary" size="sm">
           <Button.Text>Upload Files</Button.Text>
         </Button>
       </Empty.Content>
@@ -133,7 +133,7 @@ export const Background: Story = {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <Button variant="outlined" size="sm">
+        <Button variant="primary" size="sm">
           <Button.Icon>
             <Update />
           </Button.Icon>

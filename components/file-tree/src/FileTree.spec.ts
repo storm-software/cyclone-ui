@@ -53,9 +53,10 @@ describe("FileTree Storybook validation", () => {
     expect(storiesSource).not.toContain(".closest(");
   });
 
-  it("adapts the browser keyboard handler at the Tamagui boundary", () => {
-    expect(source).toContain(
-      "onKeyDown(event as unknown as KeyboardEvent<HTMLElement>)"
-    );
+  // Tamagui's `onKeyDown` takes the browser event's type directly, so no cast
+  // is needed (removed in c694f50b4); folders must still get their key events.
+  it("toggles folders from the keyboard with Enter and Space", () => {
+    expect(source).toContain("onKeyDown={event => onKeyDown(event)}");
+    expect(source).toContain('event.key === "Enter" || event.key === " "');
   });
 });

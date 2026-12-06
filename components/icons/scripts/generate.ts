@@ -51,7 +51,7 @@ const STROKE_SCALE = 0.75;
 const BOLD_STROKE_SCALE: Record<string, number> = {
   confirm: 2,
   minus: 2,
-  plus: 2
+  plus: 1.5
 };
 
 /**

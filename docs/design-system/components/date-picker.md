@@ -148,7 +148,7 @@ The examples are the stories in [`DatePicker.stories.tsx`](../../../components/d
 | `Dot`, `Slash` | `separator="."` and `separator="/"`. |
 | `Range` | A standalone range picker outside a field. It controls `focused`, `selectedDates`, and `onDatesChange`, and shows the two dates in a read-only text box. |
 | `Required`, `Disabled` | A required field and a disabled field. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows its message before blur (`showErrorsBeforeBlur`). |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows its message before submit (`showErrorsBeforeSubmit`). |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

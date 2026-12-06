@@ -18,7 +18,7 @@
 
 "use client";
 
-import { ExternalLink, ThemeableIcon } from "@cyclone-ui/icons";
+import { ArrowOutward, ThemeableIcon } from "@cyclone-ui/icons";
 import { LinkText } from "@cyclone-ui/link-text";
 import { isWeb } from "@tamagui/constants";
 import type { GetProps } from "@tamagui/core";
@@ -124,11 +124,11 @@ export const Link = createStyledHOC(
 
         {external && !(isWeb && hasRenderElement) && (
           <ExternalIconFrame style={{ verticalAlign: "middle" }}>
-            <ThemeableIcon render="span" size="4xl">
+            <ThemeableIcon render="span" size="3xl">
               {/* Set `color` on the icon (whose props win in `getIcon`) so the
                   SVG fills with the link's computed text color and follows
                   every variant and hover / press state. */}
-              <ExternalLink color="currentColor" />
+              <ArrowOutward color="currentColor" />
             </ThemeableIcon>
           </ExternalIconFrame>
         )}

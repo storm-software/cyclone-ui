@@ -50,7 +50,7 @@ const meta: Meta<TagPickerStoryArgs> = {
       size,
       tagVariant,
       theme,
-      showErrorsBeforeBlur,
+      showErrorsBeforeSubmit,
       validate,
       variant,
       ...control
@@ -67,7 +67,7 @@ const meta: Meta<TagPickerStoryArgs> = {
           required={required}
           size={size}
           theme={theme}
-          showErrorsBeforeBlur={showErrorsBeforeBlur}
+          showErrorsBeforeSubmit={showErrorsBeforeSubmit}
           validate={validate}
           variant={variant}>
           <Field.Label variant={labelVariant}>Topics</Field.Label>
@@ -371,7 +371,7 @@ export const Description: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger"),
     defaultValue: ["Design"]
   },
@@ -387,7 +387,7 @@ export const Error: Story = {
 
 export const ErrorFloating: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger"),
     labelVariant: "floating",
     defaultValue: ["Design"]

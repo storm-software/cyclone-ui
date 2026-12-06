@@ -141,7 +141,7 @@ import { EmailClient, getComposeValues } from "@cyclone-ui/email-client"
 | `EmailClient.List`          | A header bar, a `ScrollView` list and a pager                       | A folder's conversations: participants, message count, draft, needs-reply, attachment, pin and star markers, date, subject and snippet, with read, pin, star and delete buttons on hover or focus. It shows placeholders while loading and an empty state per system folder.                                                                                                                    |
 | `EmailClient.SearchResults` | Like `List`                                                         | Search results, with the matched words highlighted and each email's folder.                                                                                                                                                                                                                                                                                                                     |
 | `EmailClient.Thread`        | A toolbar, a subject bar and a `ScrollView`                         | The open email or conversation: reply, reply all, forward, star, mark read, move to folder, view source, delete and close (send and edit in Drafts). Messages show newest first, the newest open. Drafts have Send, Edit and Discard buttons. Attachments are [`Attachment`](./attachment.md) chips: pressing one opens it in a `FileViewerDialog`, and one with a `url` has a download button. |
-| `EmailClient.Compose`       | A panel or a [`Modal`](./modal.md) with a `Form`                    | To (CC and BCC in a collapsible), Subject, a Template field with `templates`, a rich text editor (or the picked template's preview), and Discard, Save as Draft and Send.                                                                                                                                                                                                                       |
+| `EmailClient.Compose`       | A panel or a [`Modal`](./modal.md) with a `Form`                    | To (a [`MultiInput`](./multi-input.md) of recipient pills, with CC and BCC in a collapsible), Subject, a Template field with `templates`, a rich text editor (or the picked template's preview), a Send later switch with Date and Time pickers (Send becomes Schedule and `onSend` gets `scheduledAt`), and Discard, Save as Draft and Send.                                                                                                               |
 | `EmailClient.Body`          | A sandboxed `iframe`                                                | An email's HTML, sanitized. An email that sets no colors of its own takes the theme's `floating` background and `emphasis` text; one that does keeps a light sheet. See [Security](#security).                                                                                                                                                                                                  |
 | `EmailClient.Editor`        | The [Rich Text Editor](./rich-text-editor.md)                       | A block menu (paragraph, headings, quote and lists), bold, italic, strikethrough, code and link toggles, undo and redo, over the message, with word and character counts below. In `Compose` it is named "Message".                                                                                                                                                                             |
 | `EmailClient.Agent`         | An `<aside>` 380 px column, hidden below the `lg` breakpoint        | The email agent's chat ([`AIChat`](./ai-chat.md), [`PromptMessage`](./prompt-message.md), [`Trace`](./trace.md) and [`PromptInput`](./prompt-input.md)) and, with `mcpUrl`, Agent and MCP tabs; the MCP tab shows the server URL and its tools.                                                                                                                                                 |
@@ -159,6 +159,21 @@ Drag the edge of the sidebar, the list (beside an open email) or the agent panel
 | Agent panel | 380 px    | 280 – 640 px |
 
 The minimums fit all four side by side at 1024 px, where the agent panel appears. `EMAIL_CLIENT_PANEL_WIDTHS` holds these values.
+
+### Recipients
+
+The To field holds one pill per recipient. Commas and semicolons split a typed or pasted list, and an address left in the text box is added when focus leaves it, so Send never drops it. `onSend` still gets `to` as a comma-separated string.
+
+Give `Compose` your `contacts` (`{ name, email, avatar?, details? }`) and To suggests them as the user types part of a name or address, with each one's avatar, name and address. A contact who is already a recipient isn't suggested again. A recipient that is a contact's address, picked or typed in full (or `Name <address>`, as a reply fills in), shows the contact's [`Avatar`](./avatar.md) in its pill. Hovering, focusing or pressing that avatar opens a card with the contact's address and their `details`.
+
+```tsx
+<EmailClient.Compose
+  contacts={[
+    { name: "Priya Raman", email: "priya@vendorco.example", details: { description: "Account manager at VendorCo." } }
+  ]}
+  onSend={send}
+/>
+```
 
 ### Templates
 
@@ -224,6 +239,7 @@ The examples are the stories in [`EmailClient.stories.tsx`](../../../components/
 | `Agent`                      | The play asks the agent a question, waits for the reply and opens the MCP tab.           |
 | `Mobile`                     | The sidebar overlay and the full-screen thread on a phone.                               |
 | `ComposeModal`               | The compose form as a modal. Send checks the required fields.                            |
+| `ComposeContacts`            | A reply with `contacts`: To suggests Marcus Chen by name, his pill's avatar opens his card on hover, a typed list splits on commas, and the address left in the text box is sent. |
 | `ComposeTemplate`            | The play fills in templates' fields, checks their previews and sends one with its props. |
 | `Loading`                    | The list and thread placeholders.                                                        |
 | `Editor`                     | The rich text editor on its own.                                                         |
@@ -302,6 +318,7 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 | `onSaveDraft`   | `(values) => void \| Promise<void>`            | -           | Shows Save as Draft.                                                                                                                                    |
 | `onDiscard`     | `() => void`                                   | -           | Discard (after a confirmation), the close button and closing the modal.                                                                                 |
 | `initialValues` | `Partial<EmailClientComposeValues>`            | -           | `to`, `cc`, `bcc`, `subject`, `body` (HTML), `template` and `templateProps`, such as from `getComposeValues`. Read on mount: set a `key` to start over. |
+| `contacts`      | `EmailClientContact[]`                         | -           | People To suggests by name or address. A contact's recipient pill shows their avatar, which opens a card about them. See [Recipients](#recipients).   |
 | `templates`     | `EmailClientTemplate[]`                        | -           | Shows a Template field. A picked one adds its `schema`'s fields and replaces the editor with its preview. See [Templates](#templates).                  |
 | `mode`          | `"new" \| "reply" \| "reply-all" \| "forward"` | `"new"`     | Picks the title.                                                                                                                                        |
 | `title`         | `string`                                       | From `mode` | Such as "Edit Draft".                                                                                                                                   |
@@ -364,6 +381,7 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 - **Toggle groups.** The editor's formats and the Default / Custom prompt choice are `role="group"` [`ToggleGroup`](./toggle-group.md)s of `aria-pressed` toggles.
 - **Tabs.** The Agent and MCP tabs are a `tablist` with `aria-selected` and `aria-controls`.
 - **Resizing.** Each panel's edge is a focusable `separator` ("Resize sidebar", "Resize list", "Resize agent panel") with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. The arrow keys resize it 16 px at a time; Home and End take it to its minimum and maximum.
+- **Recipients.** To is a `combobox` with a `listbox` of suggestions (arrow keys, Enter and Escape). Each pill has a "Remove" button, and a contact's avatar is a button named after them that opens their card.
 - **Dialogs.** The create folder, create mailbox and compose dialogs focus their first field when they open.
 - **Confirmations.** Deleting an email or mailbox, discarding a draft or an email being written, and clearing the agent chat ask first, in a `danger` [`AlertDialog`](./alert-dialog.md) with Cancel and the action. On large screens it is about 30% of the screen wide; on smaller ones it spans the screen inside a small margin.
 
@@ -373,6 +391,7 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 - [AI Chat](./ai-chat.md), [Prompt Message](./prompt-message.md), [Prompt Input](./prompt-input.md) and [Trace](./trace.md)
 - [Attachment](./attachment.md) and [File Viewer Dialog](./file-viewer-dialog.md)
 - [Form](./form.md)
+- [Multi Input](./multi-input.md) and [Avatar](./avatar.md)
 
 ## Source
 

@@ -74,7 +74,7 @@ The examples are the stories in [`Rating.stories.tsx`](../../../components/ratin
 | `HighlightSelectedOnly`                               | Only the icon that matches the value is filled.                                                                                                              |
 | `MinimumRating`                                       | A field validator that requires 3 or more stars. The play function sets 2 and shows that the error appears only after the rating loses focus.               |
 | `WarningTheme`                                        | A rating in the `warning` theme without a field.                                                                                                             |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success`    | A field validation message of each type. `Error` sets `showErrorsBeforeBlur`.                                                                                |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success`    | A field validation message of each type. `Error` sets `showErrorsBeforeSubmit`.                                                                                |
 
 ## Props
 

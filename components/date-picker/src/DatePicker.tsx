@@ -39,7 +39,6 @@ import type { GetProps } from "@tamagui/core";
 import {
   createStyledContext,
   createStyledHOC,
-  styled,
   useComposedRefs,
   withStaticProperties
 } from "@tamagui/core";
@@ -338,15 +337,6 @@ const DatePickerTrigger = createStyledHOC(
   },
   { displayName: "DatePickerTrigger" }
 );
-
-const DatePickerPopoverContent = styled(Popover.Content, {
-  displayName: "DatePickerPopover",
-  context: DatePickerContext,
-
-  flexBasis: "auto",
-  flexGrow: 0,
-  flexShrink: 0
-});
 
 // Date pickers float their field label by default.
 const FLOATING_LABEL = { variant: "floating" } as const;
@@ -649,7 +639,14 @@ const DatePickerControlImpl = createStyledHOC(
               </Input>
             </Popover.Trigger>
 
-            <DatePickerPopoverContent disableFocusScope={true}>
+            {/* Props, not a `styled()` wrapper: `styled` over the HOC turns
+                `borderColor` into a class that never reaches the surface. */}
+            <Popover.Content
+              disableFocusScope={true}
+              flexBasis="auto"
+              flexGrow={0}
+              flexShrink={0}
+              borderColor="hairline">
               <Calendar
                 mode={mode}
                 size={size}
@@ -658,7 +655,7 @@ const DatePickerControlImpl = createStyledHOC(
                 onChange={onChange}
                 onDatesChange={onDatesChange}
               />
-            </DatePickerPopoverContent>
+            </Popover.Content>
           </Popover>
         </DatePickerContext.Provider>
       </DatePickerFieldContext>

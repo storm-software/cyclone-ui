@@ -35,7 +35,7 @@ type FilePickerStoryArgs = GetProps<typeof FilePicker> & {
   defaultValue?: unknown;
   required?: boolean;
   validate?: FilePickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
   description?: string;
 };
 
@@ -166,7 +166,7 @@ export const SimpleDisabled: Story = {
 export const SimpleError: Story = {
   args: {
     variant: "simple",
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };
@@ -241,7 +241,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

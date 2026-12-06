@@ -37,7 +37,7 @@ type TimePickerStoryArgs = GetProps<typeof TimePicker> & {
   description?: string;
   required?: boolean;
   validate?: TimePickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
 };
 
 const meta: Meta<TimePickerStoryArgs> = {
@@ -312,7 +312,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

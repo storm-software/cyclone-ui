@@ -90,6 +90,13 @@ const getFormFontStyle = (
   };
 };
 
+// Not a bare `SizableText`: its default `color: "color"` isn't a Cyclone theme
+// value, so Tamagui warns `unknown color "color"` whenever one renders.
+const FileLabel = styled(SizableText, {
+  displayName: "FileLabel",
+  color: "on-primary"
+});
+
 const FileNameText = styled(HeadingSmallText, {
   variants: {
     controlSize: formSizeVariants((size, env) =>
@@ -179,8 +186,7 @@ const FileViewLink = ({
   }
 
   return (
-    <SizableText
-      color="on-primary"
+    <FileLabel
       display="block"
       width="100%"
       textAlign="center"
@@ -191,7 +197,7 @@ const FileViewLink = ({
       <FileNameText controlSize={size} color="on-primary">
         {children}
       </FileNameText>
-    </SizableText>
+    </FileLabel>
   );
 };
 

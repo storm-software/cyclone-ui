@@ -216,6 +216,14 @@ export const MissingCriteria: Story = {
     // Past the show-password button, which is still inside the field.
     await userEvent.tab();
     await userEvent.tab();
+    // Errors show once the form is submitted.
+    await new Promise(resolve => {
+      setTimeout(resolve, 300);
+    });
+    await expect(
+      canvas.queryByText("Use at least 8 characters")
+    ).not.toBeInTheDocument();
+    canvasElement.querySelector("form")!.requestSubmit();
     await waitFor(async () => {
       await expect(
         canvas.getByText("Use at least 8 characters")
@@ -391,7 +399,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

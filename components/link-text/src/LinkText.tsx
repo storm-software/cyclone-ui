@@ -84,6 +84,9 @@ export interface LinkTextExtraProps {
 
 const LinkTextFrame = styled(SizableText, {
   displayName: "LinkText",
+  // Replaces SizableText's `color: "color"`, which isn't a Cyclone theme value
+  // (Tamagui warns `unknown color "color"`). Rendering sets the state colors.
+  color: "link",
   transition: "200ms",
   cursor: "pointer",
 

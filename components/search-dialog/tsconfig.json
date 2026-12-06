@@ -27,6 +27,9 @@
       "path": "../dialog"
     },
     {
+      "path": "../empty"
+    },
+    {
       "path": "../icons"
     },
     {

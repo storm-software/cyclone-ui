@@ -4576,6 +4576,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/multi-input",
+      jsx: ["MultiInput"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/navigation-header",
       jsx: ["NavigationHeader"],
       roles: []

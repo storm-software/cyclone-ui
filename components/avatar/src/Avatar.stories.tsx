@@ -32,7 +32,7 @@ import type { AvatarDetails, AvatarProps, AvatarSize } from "./Avatar";
 import { Avatar } from "./Avatar";
 
 const PHOTO = "https://i.pravatar.cc/300?img=47";
-const SIZES: AvatarSize[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
+const SIZES: AvatarSize[] = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"];
 
 const Row = ({ children }: { children: React.ReactNode }) => (
   <View flexDirection="row" flexWrap="wrap" alignItems="center" gap="6xl">

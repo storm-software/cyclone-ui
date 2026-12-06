@@ -30,7 +30,7 @@ import { Slider } from "./Slider";
 type SliderStoryArgs = SliderProps &
   Pick<
     FieldProps<SliderValue>,
-    "required" | "theme" | "validate" | "showErrorsBeforeBlur"
+    "required" | "theme" | "validate" | "showErrorsBeforeSubmit"
   > & {
     /** Rendered as the `Field.Details`. */
     description?: string;
@@ -85,7 +85,7 @@ const meta: Meta<SliderStoryArgs> = {
       required,
       size,
       theme,
-      showErrorsBeforeBlur,
+      showErrorsBeforeSubmit,
       validate,
       description,
       ...control
@@ -100,7 +100,7 @@ const meta: Meta<SliderStoryArgs> = {
         required={required}
         size={size}
         theme={theme}
-        showErrorsBeforeBlur={showErrorsBeforeBlur}
+        showErrorsBeforeSubmit={showErrorsBeforeSubmit}
         validate={validate}>
         <Field.Label>Label Text</Field.Label>
         <Slider {...control} />
@@ -418,7 +418,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

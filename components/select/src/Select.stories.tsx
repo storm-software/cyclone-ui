@@ -458,14 +458,14 @@ export const LongValue: Story = {
 export const Discovery: Story = {
   args: {
     defaultValue: "Blueberry",
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("discovery")
   }
 };
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

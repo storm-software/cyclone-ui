@@ -295,11 +295,12 @@ const BlockMenu = ({
       size="sm"
       separator={false}
       value={block}
-      onValueChange={(next: RichTextEditorBlock) => {
+      onValueChange={(next: string) => {
         pickedRef.current = true;
         setOpen(false);
         if (editor) {
-          setBlock(editor, next);
+          // The menu's items are `BLOCKS`' values.
+          setBlock(editor, next as RichTextEditorBlock);
         }
       }}>
       <ContextMenu.Trigger asChild={true}>

@@ -36,6 +36,18 @@
       "path": "../button"
     },
     {
+      "path": "../date-picker"
+    },
+    {
+      "path": "../empty"
+    },
+    {
+      "path": "../switch"
+    },
+    {
+      "path": "../time-picker"
+    },
+    {
       "path": "../ai-chat"
     },
     {
@@ -61,6 +73,9 @@
     },
     {
       "path": "../modal"
+    },
+    {
+      "path": "../multi-input"
     },
     {
       "path": "../navigation-sidebar"

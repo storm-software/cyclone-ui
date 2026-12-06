@@ -77,6 +77,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Color Area](./color-area.md) | A 2D color picker, built on the React Stately color model, for selecting two channels of a color from a gradient area by dragging a thumb or using the keyboard. |
 | [File Picker](./file-picker.md) | A file and image picker with a dashed drop zone that supports drag and drop on the web and the native document picker on mobile. |
 | [Tag Picker](./tag-picker.md) | A TagPicker input that turns typed text into removable tags. |
+| [Multi Input](./multi-input.md) | A free-form input for several values, shown as removable pills, with autocomplete suggestions. |
 | [Rating](./rating.md) | A row of icons, stars by default, for displaying or selecting a rating. |
 | [Manual Address Input](./manual-address-input.md) | A set of form fields for entering a postal address by hand that adapts to the selected country. |
 

@@ -22,21 +22,17 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
+import type {
+  Inbox2} from "@cyclone-ui/icons";
 import {
-  Archive,
   ChevronLeft,
   Cog,
-  File,
   Folder,
-  Inbox2,
   Menu,
-  Outbox,
   Pencil,
   Plus,
   Search,
-  Send,
-  Stormie,
-  Trash
+  Stormie
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
@@ -82,7 +78,8 @@ import {
   EmailClientIconButton,
   EmailClientIconToggle,
   EmailClientOverline,
-  EmailClientSplitter
+  EmailClientSplitter,
+  getFolderIcon
 } from "./parts";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
@@ -187,15 +184,6 @@ const EmailClientMain = (props: ViewProps) => {
 };
 
 const NO_FOLDERS: EmailClientFolder[] = [];
-
-const FOLDER_ICONS: Record<string, typeof Inbox2> = {
-  inbox: Inbox2,
-  sent: Send,
-  draft: File,
-  outbox: Outbox,
-  archive: Archive,
-  trash: Trash
-};
 
 /** The colors offered for a new folder (theme keys, light and dark aware). */
 const FOLDER_COLORS = [
@@ -356,6 +344,7 @@ const EmailClientSidebar = ({
             {onCompose ? (
               <Button
                 variant="primary"
+                size="sm"
                 onPress={() => {
                   onCompose();
                   setSidebarOpen(false);
@@ -370,7 +359,7 @@ const EmailClientSidebar = ({
           <NavigationSidebar.Body>
             <NavigationSidebar.Group>
               {EMAIL_CLIENT_SYSTEM_FOLDERS.map(system =>
-                item(system.id, system.name, FOLDER_ICONS[system.id]!)
+                item(system.id, system.name, getFolderIcon(system.id))
               )}
             </NavigationSidebar.Group>
             {custom.length > 0 || onCreateFolder ? (
@@ -560,6 +549,7 @@ const EmailClientHeader = ({
               name={formName}
               {...({ role: "search" } as object)}
               initialValues={{ query: defaultQuery }}
+              resetOnSubmit={false}
               onSubmit={({ get, atoms }) =>
                 onSearch(String(get(atoms.values).query ?? "").trim())
               }>
@@ -652,7 +642,6 @@ const EmailClientSplitView = ({
       <View
         display={panel ? "flex max-md:none" : "flex"}
         flexDirection="column"
-        minWidth={0}
         {...(panel
           ? {
               // Positions its splitter.
@@ -664,7 +653,7 @@ const EmailClientSplitView = ({
               borderRightWidth: 1,
               borderRightColor: "hairline"
             }
-          : { flex: 1 })}>
+          : { flex: 1, minWidth: 0 })}>
         {children}
         {panel ? (
           <EmailClientSplitter

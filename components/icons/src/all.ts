@@ -76,6 +76,7 @@ import { ArrowCloseUp } from "./icons/ArrowCloseUp";
 import { ArrowDown } from "./icons/ArrowDown";
 import { ArrowDownCircle } from "./icons/ArrowDownCircle";
 import { ArrowDownSquare } from "./icons/ArrowDownSquare";
+import { ArrowInsert } from "./icons/ArrowInsert";
 import { ArrowLeft } from "./icons/ArrowLeft";
 import { ArrowLeftCircle } from "./icons/ArrowLeftCircle";
 import { ArrowLeftSquare } from "./icons/ArrowLeftSquare";
@@ -83,6 +84,7 @@ import { ArrowOpenDown } from "./icons/ArrowOpenDown";
 import { ArrowOpenLeft } from "./icons/ArrowOpenLeft";
 import { ArrowOpenRight } from "./icons/ArrowOpenRight";
 import { ArrowOpenUp } from "./icons/ArrowOpenUp";
+import { ArrowOutward } from "./icons/ArrowOutward";
 import { ArrowRight } from "./icons/ArrowRight";
 import { ArrowRightCircle } from "./icons/ArrowRightCircle";
 import { ArrowRightSquare } from "./icons/ArrowRightSquare";
@@ -353,7 +355,6 @@ import { Dice5 } from "./icons/Dice5";
 import { Dices } from "./icons/Dices";
 import { Diff } from "./icons/Diff";
 import { Discord } from "./icons/Discord";
-import { DiscordAlt } from "./icons/DiscordAlt";
 import { Dlthub } from "./icons/Dlthub";
 import { Dns } from "./icons/Dns";
 import { Docker } from "./icons/Docker";
@@ -709,7 +710,6 @@ import { Mdx } from "./icons/Mdx";
 import { MedicalServices } from "./icons/MedicalServices";
 import { Medium } from "./icons/Medium";
 import { MediumAlt } from "./icons/MediumAlt";
-import { MediumVariant } from "./icons/MediumVariant";
 import { Menu } from "./icons/Menu";
 import { MenuFoldLeft } from "./icons/MenuFoldLeft";
 import { MenuFoldRight } from "./icons/MenuFoldRight";
@@ -858,7 +858,6 @@ import { Powershell } from "./icons/Powershell";
 import { Prettier } from "./icons/Prettier";
 import { Prisma } from "./icons/Prisma";
 import { ProductHunt } from "./icons/ProductHunt";
-import { ProductHuntVariant } from "./icons/ProductHuntVariant";
 import { Prometheus } from "./icons/Prometheus";
 import { Proton } from "./icons/Proton";
 import { ProtonCalendar } from "./icons/ProtonCalendar";
@@ -1186,6 +1185,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowDown,
   ArrowDownCircle,
   ArrowDownSquare,
+  ArrowInsert,
   ArrowLeft,
   ArrowLeftCircle,
   ArrowLeftSquare,
@@ -1193,6 +1193,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowOpenLeft,
   ArrowOpenRight,
   ArrowOpenUp,
+  ArrowOutward,
   ArrowRight,
   ArrowRightCircle,
   ArrowRightSquare,
@@ -1463,7 +1464,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Dices,
   Diff,
   Discord,
-  DiscordAlt,
   Dlthub,
   Dns,
   Docker,
@@ -1819,7 +1819,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   MedicalServices,
   Medium,
   MediumAlt,
-  MediumVariant,
   Menu,
   MenuFoldLeft,
   MenuFoldRight,
@@ -1968,7 +1967,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Prettier,
   Prisma,
   ProductHunt,
-  ProductHuntVariant,
   Prometheus,
   Proton,
   ProtonCalendar,

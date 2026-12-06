@@ -44,6 +44,20 @@ interface RegistryProject {
   component: boolean;
 }
 
+/**
+ * Whether `source` imports `dependency` (or one of its subpaths) in an
+ * `import`, `export … from`, dynamic `import()` or `require()`. A string that
+ * merely starts with the name, such as `"prettier.config"` or
+ * `"react-native-svg"` for `react-native`, doesn't count.
+ */
+export function importsPackage(source: string, dependency: string): boolean {
+  const name = dependency.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  return new RegExp(
+    `(?:\\bfrom|\\bimport|\\brequire)\\s*\\(?\\s*(["'])${name}(?:/[^"'\\s]*)?\\1`
+  ).test(source);
+}
+
 export function registrySegment(value: string): string {
   if (!/^[a-z0-9][\w.-]*$/i.test(value))
     throw new Error(`Invalid registry name or version: ${value}`);
@@ -198,8 +212,7 @@ export async function buildComponentRegistry(
   for (const [dependency, version] of Object.entries(
     manifest.devDependencies ?? {}
   )) {
-    if (source.includes(`"${dependency}`) || source.includes(`'${dependency}`))
-      runtime[dependency] ??= version;
+    if (importsPackage(source, dependency)) runtime[dependency] ??= version;
   }
   const dependencies: string[] = [];
   const registryDependencies: string[] = [];

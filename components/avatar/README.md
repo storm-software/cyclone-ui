@@ -68,7 +68,7 @@ A package containing the Avatar component used by Storm Software
 ## Quick Features
 
 - Shows an image at a fixed size. While it loads, or when it is missing or fails, the initials of `name` or a person icon show instead. `fallback` replaces both.
-- Six sizes: `xs`, `sm`, `md` (default), `lg`, `xl` and `2xl`.
+- Seven sizes: `2xs`, `xs`, `sm`, `md` (default), `lg`, `xl` and `2xl`. `2xs` fits a pill in a small form control, such as a `MultiInput`'s.
 - Round by default. `circular={false}` gives rounded corners.
 - `colored` fills the fallback with a color from the topography palette, picked from `name`, so the same name always gets the same color.
 - `status` adds a presence dot in any `Badge` color. `statusLabel` describes it to screen readers.

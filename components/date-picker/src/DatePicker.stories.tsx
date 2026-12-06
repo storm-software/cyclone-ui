@@ -36,7 +36,7 @@ type DatePickerStoryArgs = GetProps<typeof DatePicker> & {
   description?: string;
   required?: boolean;
   validate?: DatePickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
 };
 
 const meta: Meta<DatePickerStoryArgs> = {
@@ -222,7 +222,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

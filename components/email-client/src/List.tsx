@@ -25,12 +25,12 @@ import {
   Archive,
   ArrowLeft,
   BackupRestore,
+  ChatRound,
   Email,
   EmailOpened,
   File,
   FilterOff,
   Inbox2,
-  Message,
   Outbox,
   Paperclip,
   Pencil,
@@ -52,10 +52,12 @@ import { use, useState } from "react";
 import { EmailClientFiltersContext } from "./Filters";
 import {
   EmailClientBar,
+  EmailClientBarTitle,
   EmailClientConfirm,
   EmailClientEmptyState,
   EmailClientIconButton,
-  EmailClientPill
+  EmailClientPill,
+  getFolderIcon
 } from "./parts";
 import type { EmailClientEmail } from "./types";
 import {
@@ -215,7 +217,13 @@ const Row = ({
             <Highlighted text={sender} query={query} />
           </BodyText>
           {count > 1 ? (
-            <EmailClientPill icon={Message} aria-label={`${count} messages`}>
+            <EmailClientPill
+              icon={ChatRound}
+              iconVariant="filled"
+              backgroundColor="secondary"
+              borderWidth={1}
+              borderColor="hairline"
+              aria-label={`${count} messages`}>
               {count}
             </EmailClientPill>
           ) : null}
@@ -631,14 +639,9 @@ export const List = ({
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
       <EmailClientBar gap="2xl" justifyContent="space-between">
-        <BodyText
-          render="h1"
-          size="lg"
-          color="emphasis"
-          fontWeight="600"
-          numberOfLines={1}>
+        <EmailClientBarTitle icon={getFolderIcon(folder)}>
           {name}
-        </BodyText>
+        </EmailClientBarTitle>
         <View flexDirection="row" alignItems="center" gap="lg" flexShrink={0}>
           {count > 0 ? (
             <BodyText
@@ -780,14 +783,9 @@ export const SearchResults = ({
           </EmailClientIconButton>
         ) : null}
         <View flex={1} minWidth={0} gap="xs">
-          <BodyText
-            render="h1"
-            size="lg"
-            color="emphasis"
-            fontWeight="600"
-            numberOfLines={1}>
+          <EmailClientBarTitle icon={Search}>
             Search Results
-          </BodyText>
+          </EmailClientBarTitle>
           {loading ? null : (
             <BodyText size="xs" color="subtle" numberOfLines={1}>
               {count} result{count === 1 ? "" : "s"}

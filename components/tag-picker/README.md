@@ -156,6 +156,12 @@ Pass `value` and `onChange` together for a controlled tag select. Tags are trimm
 | `tagVariant`        | `"primary" \| "secondary"`            | `"secondary"`      | The [`Tag`](../tag) variant the pills use.                               |
 | `removeButtonLabel` | `(tag: string) => string`             | `` tag => `Remove ${tag}` `` | The accessible label of each pill's remove button.             |
 | `inputRef`          | `Ref<HTMLInputElement>`               |                    | A ref to the text box's `<input>` element.                               |
+| `renderTagStart`    | `(tag: string) => ReactNode`          |                    | Content at the start of a pill, before its text, such as an avatar.      |
+| `separator`         | `string \| RegExp`                    |                    | Text that ends a tag, such as `/[,;]/`: typed or pasted lists split on it. |
+| `addOnBlur`         | `boolean`                             | `false`            | Adds the typed text as a tag when focus leaves the picker.               |
+| `inputValue`        | `string`                              |                    | The text in the text box, for a controlled text box.                     |
+| `onInputValueChange` | `(text: string) => void`             |                    | Called with the text as it is typed, and with `""` once it becomes a tag. |
+| `inputProps`        | text box props                        |                    | Extra text box props (ARIA attributes, `onKeyDown` that runs first).     |
 
 ## Reduced Package Size
 

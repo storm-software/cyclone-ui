@@ -325,7 +325,7 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
       <AIChat>
         {messages.length === 0 ? (
           <AIChat.EmptyState
-            icon={<AiGenerate2 size={62} color="hairline" />}
+            icon={<AiGenerate2 />}
             title="What should we build?"
             description="The agent can read your code, run commands and make changes."
           />

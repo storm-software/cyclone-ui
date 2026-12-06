@@ -34,7 +34,7 @@ pnpm install
 ```
 
 - **Files:** `FileManager.tsx`, `FileManagerSidebar.tsx`, `FileManagerTable.tsx`, `types.ts`, `useBucketListings.ts`, and `utils.ts`. The CLI writes them to `<path>/file-manager/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Body Text](./body-text.md), [Breadcrumb](./breadcrumb.md), [Button](./button.md), [Data Table](./data-table.md), [Field](./field.md), [File Picker](./file-picker.md), [File Viewer Dialog](./file-viewer-dialog.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Progress](./progress.md), [Scroll View](./scroll-view.md), [Spinner](./spinner.md), and [Table](./table.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Body Text](./body-text.md), [Breadcrumb](./breadcrumb.md), [Button](./button.md), [Data Table](./data-table.md), [Empty](./empty.md), [Field](./field.md), [File Picker](./file-picker.md), [File Viewer Dialog](./file-viewer-dialog.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Progress](./progress.md), [Scroll View](./scroll-view.md), [Spinner](./spinner.md), and [Table](./table.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@stryke/string-format`, `@tamagui/core`, `@tamagui/use-controllable-state`, and `@tanstack/react-table`.
 
 ## Import
