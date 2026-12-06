@@ -33,8 +33,9 @@ export interface EmailClientAttachment {
 export interface EmailClientEmail {
   id: string;
   subject: string;
+  /** An address, or a name and address such as `Ada Lovelace <ada@example.com>`. */
   sender: string;
-  /** Comma-separated addresses. */
+  /** Comma-separated addresses (each may have a name, as `sender`). */
   recipient: string;
   cc?: string;
   bcc?: string;
@@ -42,10 +43,16 @@ export interface EmailClientEmail {
   date: string;
   read: boolean;
   starred: boolean;
+  /** Pinned emails show at the top of the list, with a pin marker. */
+  pinned?: boolean;
   /** The email's HTML. */
   body?: string | null;
   /** A short preview of the body, which may contain HTML. */
   snippet?: string | null;
+  /**
+   * The email's files. In a threaded list, give the conversation's files so
+   * its row shows the attachment indicator.
+   */
   attachments?: EmailClientAttachment[];
   /** The folder the email is in, such as `inbox` or `draft`. */
   folder?: string | null;
@@ -62,6 +69,10 @@ export interface EmailClientEmail {
   threadUnreadCount?: number;
   /** Comma-separated addresses of everyone in the conversation. */
   participants?: string;
+  /** The id of the template a draft was written with, to reopen it on it. */
+  template?: string | null;
+  /** The template's props a draft was written with. */
+  templateProps?: Record<string, unknown> | null;
   /** The last email in the conversation was received and not answered. */
   needsReply?: boolean;
   /** The conversation has an unsent reply. */
@@ -94,8 +105,72 @@ export interface EmailClientComposeValues {
   cc: string;
   bcc: string;
   subject: string;
-  /** The message's HTML. */
+  /** The message's HTML, or the picked template's. */
   body: string;
+  /** The id of the picked template, if any. */
+  template?: string;
+  /** The props the picked template was rendered with, from its fields. */
+  templateProps?: Record<string, unknown>;
+}
+
+/**
+ * A [Standard JSON Schema](https://standardschema.dev/json-schema), such as a
+ * Zod (4.2 or later) or ArkType schema, or a Valibot schema through
+ * `toStandardJsonSchema`. This is the part of the interface Compose reads.
+ */
+export interface EmailClientTemplateSchema<Props = Record<string, any>> {
+  readonly "~standard": {
+    readonly types?: { readonly input: Props } | undefined;
+    readonly jsonSchema: {
+      readonly input: (options: {
+        readonly target: string;
+      }) => Record<string, unknown>;
+    };
+  };
+}
+
+/**
+ * A pre-configured email the compose form can send in place of a written
+ * message, such as a React Email template.
+ */
+// Each template has its own props, so a list of them takes any.
+export interface EmailClientTemplate<Props = any> {
+  id: string;
+  /** The name in the Template field, such as "Welcome". */
+  label: string;
+  /**
+   * The template's props, as an object schema. Picking the template adds a
+   * field for each string, number, boolean or enum property (its `title`, or
+   * the property's name, is the label and its `description` the details);
+   * `required` properties are required and `default`s fill the fields.
+   */
+  schema?: EmailClientTemplateSchema<Props>;
+  /**
+   * Returns the email's HTML from the fields' values, such as React Email's
+   * `props => render(<WelcomeEmail {...props} />)` or a request to a server
+   * that renders it. Empty fields are left out of `props`. Its result is the
+   * preview, and it runs again on Send for the body that's sent.
+   */
+  render: (props: Props) => string | Promise<string>;
+}
+
+/** A field Compose adds for a property of a template's `schema`. */
+export interface EmailClientTemplateField {
+  /** The property's name. */
+  key: string;
+  /** The form field's name. */
+  name: string;
+  label: string;
+  description?: string;
+  required: boolean;
+  /** What the field's text becomes in the template's props. */
+  type: "string" | "number" | "boolean";
+  /** The text input's type, from the property's `type` or `format`. */
+  inputType?: "email" | "url" | "number";
+  /** A select's options: the property's `enum`, or Yes and No for a boolean. */
+  options?: Array<{ value: string; label: string }>;
+  /** The property's `default`, as the field's text. */
+  defaultValue?: string;
 }
 
 export type EmailClientComposeMode = "new" | "reply" | "reply-all" | "forward";

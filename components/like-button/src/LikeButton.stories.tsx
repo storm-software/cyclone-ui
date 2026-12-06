@@ -35,7 +35,7 @@ const meta: Meta<typeof LikeButton> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     }
   },
   // Leave room for the confetti burst.

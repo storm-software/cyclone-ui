@@ -21,8 +21,11 @@ import type { ChatStatus } from "@cyclone-ui/prompt-input";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
+import type { ReactNode } from "react";
 import { useState } from "react";
+import * as Email from "react-email";
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
+import { z } from "zod";
 import type { EmailClientAgentMessage } from "./Agent";
 import type { EmailClientProps } from "./EmailClient";
 import { EmailClient } from "./EmailClient";
@@ -32,12 +35,14 @@ import type {
   EmailClientEmail,
   EmailClientFilter,
   EmailClientFolder,
-  EmailClientMailbox
+  EmailClientMailbox,
+  EmailClientTemplate
 } from "./types";
 import {
   filterEmails,
   getComposeValues,
   getFolderName,
+  sortPinnedFirst,
   splitHighlights
 } from "./utils";
 
@@ -47,6 +52,8 @@ const minutesAgo = (minutes: number) =>
   new Date(Date.now() - minutes * 60_000).toISOString();
 
 const SELF = "dana@northwind.example";
+
+const PRIYA = "Priya Raman <priya@vendorco.example>";
 
 const MAILBOX: EmailClientMailbox = {
   id: SELF,
@@ -89,7 +96,7 @@ const request = (id: string, name: string, minutes: number, read: boolean) => ({
   threadId: id,
   folder: "inbox",
   subject: "Requesting access to the Email Service beta",
-  sender: `${name}@appsinprogress.example`,
+  sender: `${name.charAt(0).toUpperCase()}${name.slice(1)} <${name}@appsinprogress.example>`,
   recipient: SELF,
   date: minutesAgo(minutes),
   read,
@@ -129,7 +136,7 @@ const EMAILS: EmailClientEmail[] = [
     threadId: "t2",
     folder: "inbox",
     subject: "Q3 vendor renewal",
-    sender: "priya@vendorco.example",
+    sender: PRIYA,
     recipient: SELF,
     cc: "finance@northwind.example",
     date: minutesAgo(300),
@@ -162,7 +169,7 @@ const EMAILS: EmailClientEmail[] = [
     folder: "sent",
     subject: "Re: Q3 vendor renewal",
     sender: SELF,
-    recipient: "priya@vendorco.example",
+    recipient: PRIYA,
     date: minutesAgo(240),
     read: true,
     starred: false,
@@ -173,7 +180,7 @@ const EMAILS: EmailClientEmail[] = [
     threadId: "t2",
     folder: "inbox",
     subject: "Re: Q3 vendor renewal",
-    sender: "priya@vendorco.example",
+    sender: PRIYA,
     recipient: SELF,
     date: minutesAgo(60),
     read: false,
@@ -285,6 +292,8 @@ const toConversations = (emails: EmailClientEmail[], folder: string) => {
         participants: [...new Set(visible.map(email => email.sender))].join(
           ", "
         ),
+        attachments: visible.flatMap(email => email.attachments ?? []),
+        pinned: thread.some(email => email.pinned),
         hasDraft:
           folder !== "draft" && sorted.some(email => email.folder === "draft")
       };
@@ -292,10 +301,186 @@ const toConversations = (emails: EmailClientEmail[], folder: string) => {
     .toSorted((a, b) => b.date.localeCompare(a.date));
 };
 
+/** A folder's rows, pinned first (before paging, as a server would). */
+const toListRows = (
+  emails: EmailClientEmail[],
+  folder: string,
+  filters: EmailClientFilter[]
+) => sortPinnedFirst(filterEmails(toConversations(emails, folder), filters));
+
 const delay = (ms: number) =>
   new Promise<void>(resolve => {
     setTimeout(resolve, ms);
   });
+
+const paragraph = { margin: "0 0 12px", fontSize: 15, lineHeight: "24px" };
+
+/** A React Email template's layout: a heading, the copy and a button. */
+const TemplateEmail = ({
+  preview,
+  heading,
+  action,
+  children
+}: {
+  preview: string;
+  heading: string;
+  action?: { label: string; href: string };
+  children: ReactNode;
+}) => (
+  <Email.Html>
+    <Email.Head />
+    <Email.Preview>{preview}</Email.Preview>
+    <Email.Body
+      style={{
+        margin: 0,
+        backgroundColor: "#f4f4f5",
+        color: "#27272a",
+        fontFamily: '-apple-system, "Segoe UI", Roboto, sans-serif'
+      }}>
+      <Email.Container
+        style={{
+          maxWidth: 560,
+          margin: "32px auto",
+          padding: 32,
+          borderRadius: 12,
+          border: "1px solid #e4e4e7",
+          backgroundColor: "#ffffff"
+        }}>
+        <Email.Heading
+          style={{ margin: "0 0 16px", fontSize: 24, color: "#18181b" }}>
+          {heading}
+        </Email.Heading>
+        {children}
+        {action ? (
+          <Email.Button
+            href={action.href}
+            style={{
+              marginTop: 12,
+              padding: "12px 20px",
+              borderRadius: 8,
+              backgroundColor: "#18181b",
+              color: "#ffffff",
+              fontWeight: 600
+            }}>
+            {action.label}
+          </Email.Button>
+        ) : null}
+        <Email.Hr style={{ margin: "32px 0 16px", borderColor: "#e4e4e7" }} />
+        <Email.Text style={{ margin: 0, fontSize: 12, color: "#71717a" }}>
+          Storm Software, 123 Market Street, Tech City, CA 94102
+        </Email.Text>
+      </Email.Container>
+    </Email.Body>
+  </Email.Html>
+);
+
+const welcomeSchema = z.object({
+  name: z.string().meta({ title: "Recipient name" }),
+  workspaceUrl: z
+    .url()
+    .default("https://stormsoftware.com")
+    .describe("Where the button goes.")
+});
+
+const followUpSchema = z.object({
+  name: z.string().meta({ title: "Recipient name" }),
+  topic: z.string().default("our roadmap"),
+  bookFollowUp: z
+    .boolean()
+    .default(true)
+    .meta({ title: "Book a follow-up" })
+    .describe("Adds a button to pick a time.")
+});
+
+const invoiceSchema = z.object({
+  invoiceNumber: z.string().default("INV-1042"),
+  amount: z.number().positive().meta({ title: "Amount due" }),
+  currency: z.enum(["USD", "EUR", "GBP"]).default("USD"),
+  dueDate: z.string().default("December 15").meta({ title: "Due date" })
+});
+
+/**
+ * Pre-configured React Email templates, rendered in the browser. Each
+ * `schema` (Zod, a Standard JSON Schema) adds Compose fields for its props.
+ */
+const TEMPLATES: EmailClientTemplate[] = [
+  {
+    id: "welcome",
+    label: "Welcome",
+    schema: welcomeSchema,
+    render: async ({ name, workspaceUrl }: z.input<typeof welcomeSchema>) =>
+      Email.render(
+        <TemplateEmail
+          preview="Your Storm Software workspace is ready"
+          heading={`Welcome aboard, ${name}`}
+          action={{ label: "Set up your workspace", href: workspaceUrl ?? "" }}>
+          <Email.Text style={paragraph}>
+            Thanks for signing up. Your workspace is ready: set it up, then
+            invite your team when you are.
+          </Email.Text>
+        </TemplateEmail>
+      )
+  },
+  {
+    id: "meeting-follow-up",
+    label: "Meeting follow-up",
+    schema: followUpSchema,
+    render: async ({
+      name,
+      topic,
+      bookFollowUp
+    }: z.input<typeof followUpSchema>) =>
+      Email.render(
+        <TemplateEmail
+          preview={`Notes and next steps on ${topic}`}
+          heading={`Thanks for meeting with us, ${name}`}
+          action={
+            bookFollowUp
+              ? {
+                  label: "Book a follow-up",
+                  href: "https://stormsoftware.com/contact"
+                }
+              : undefined
+          }>
+          <Email.Text style={paragraph}>
+            Thanks for your time today talking about {topic}. The notes and next
+            steps are in the shared folder.
+          </Email.Text>
+        </TemplateEmail>
+      )
+  },
+  {
+    id: "invoice-reminder",
+    label: "Invoice reminder",
+    schema: invoiceSchema,
+    render: async ({
+      invoiceNumber,
+      amount,
+      currency = "USD",
+      dueDate
+    }: z.input<typeof invoiceSchema>) => {
+      const total = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency
+      }).format(amount);
+
+      return Email.render(
+        <TemplateEmail
+          preview={`Invoice ${invoiceNumber} is due on ${dueDate}`}
+          heading={`Invoice ${invoiceNumber} is due soon`}
+          action={{
+            label: "View invoice",
+            href: "https://stormsoftware.com/billing"
+          }}>
+          <Email.Text style={paragraph}>
+            A friendly reminder that invoice {invoiceNumber} for {total} is due
+            on {dueDate}. If you've already paid it, you can ignore this email.
+          </Email.Text>
+        </TemplateEmail>
+      );
+    }
+  }
+];
 
 const OPERATOR = /\b(from|is|has):(\S+)/gi;
 
@@ -345,6 +530,9 @@ interface DemoProps extends Pick<
 const MCP_URL = "https://inbox.northwind.example/mcp";
 
 /** The whole client, wired to in-memory sample data. */
+/** How long a sent email waits in the Outbox before it is delivered. */
+const DELIVERY_DELAY = 4000;
+
 const Demo = (props: DemoProps) => {
   const [screen, setScreen] = useState(props.screen ?? "mailbox");
   const [mailboxes, setMailboxes] = useState(MAILBOXES);
@@ -371,6 +559,12 @@ const Demo = (props: DemoProps) => {
       list.map(email =>
         ids.includes(email.id) ? { ...email, ...patch } : email
       )
+    );
+  // Sent emails wait in the Outbox until the (simulated) server delivers them.
+  const deliver = (id: string) =>
+    setTimeout(
+      () => update([id], { folder: "sent", date: new Date().toISOString() }),
+      DELIVERY_DELAY
     );
   const remove = (id: string) =>
     setEmails(list => list.filter(email => email.id !== id));
@@ -404,7 +598,9 @@ const Demo = (props: DemoProps) => {
             cc: draft.cc,
             bcc: draft.bcc,
             subject: draft.subject,
-            body: draft.body ?? ""
+            body: draft.body ?? "",
+            template: draft.template ?? undefined,
+            templateProps: draft.templateProps ?? undefined
           }
         : getComposeValues(mode, original, SELF)
     });
@@ -412,12 +608,12 @@ const Demo = (props: DemoProps) => {
   const unreadIn = (id: string) =>
     emails.filter(email => email.folder === id && !email.read).length;
   const allFolders: EmailClientFolder[] = [
-    ...["inbox", "sent", "draft", "archive", "trash"].map(id => ({
+    ...["inbox", "sent", "draft", "outbox", "archive", "trash"].map(id => ({
       id,
       name: getFolderName(id),
       unreadCount:
-        id === "draft"
-          ? emails.filter(email => email.folder === "draft").length
+        id === "draft" || id === "outbox"
+          ? emails.filter(email => email.folder === id).length
           : unreadIn(id)
     })),
     ...folders.map(item => ({ ...item, unreadCount: unreadIn(item.id) }))
@@ -451,6 +647,7 @@ const Demo = (props: DemoProps) => {
       mode={compose.mode}
       title={compose.title}
       initialValues={compose.values}
+      templates={TEMPLATES}
       onDiscard={() => setCompose(null)}
       onSaveDraft={async values => {
         await delay(400);
@@ -467,6 +664,8 @@ const Demo = (props: DemoProps) => {
             bcc: values.bcc,
             subject: values.subject,
             body: values.body,
+            template: values.template,
+            templateProps: values.templateProps,
             date: new Date().toISOString(),
             read: true,
             starred: false
@@ -479,12 +678,13 @@ const Demo = (props: DemoProps) => {
         if (values.to.includes("fail")) {
           throw new Error("Couldn't reach the mail server. Try again.");
         }
+        const id = `sent-${Date.now()}`;
         setEmails(list => [
           ...list.filter(email => email.id !== compose.draftId),
           {
-            id: `sent-${Date.now()}`,
-            threadId: compose.threadId ?? `sent-${Date.now()}`,
-            folder: "sent",
+            id,
+            threadId: compose.threadId ?? id,
+            folder: "outbox",
             sender: SELF,
             recipient: values.to,
             subject: values.subject,
@@ -494,6 +694,7 @@ const Demo = (props: DemoProps) => {
             starred: false
           }
         ]);
+        deliver(id);
         setCompose(null);
       }}
     />
@@ -510,6 +711,12 @@ const Demo = (props: DemoProps) => {
       onForward={email => startCompose("forward", email)}
       onToggleStar={email => update([email.id], { starred: !email.starred })}
       onToggleRead={email => update([email.id], { read: !email.read })}
+      onTogglePin={email =>
+        update(
+          threadOf(email).map(item => item.id),
+          { pinned: !email.pinned }
+        )
+      }
       onMove={(email, target) => {
         update([email.id], { folder: target });
         close();
@@ -522,7 +729,11 @@ const Demo = (props: DemoProps) => {
       onSendDraft={async draft => {
         // Long enough for the play to see "Sending..." on a busy machine.
         await delay(1500);
-        update([draft.id], { folder: "sent", date: new Date().toISOString() });
+        update([draft.id], {
+          folder: "outbox",
+          date: new Date().toISOString()
+        });
+        deliver(draft.id);
       }}
       onEditDraft={draft =>
         startCompose(
@@ -562,13 +773,11 @@ const Demo = (props: DemoProps) => {
           folder={folder}
           title={allFolders.find(item => item.id === folder)?.name}
           // Filtered before paging, as a server would.
-          emails={filterEmails(toConversations(emails, folder), filters).slice(
+          emails={toListRows(emails, folder, filters).slice(
             pageIndex * 8,
             pageIndex * 8 + 8
           )}
-          totalCount={
-            filterEmails(toConversations(emails, folder), filters).length
-          }
+          totalCount={toListRows(emails, folder, filters).length}
           pageIndex={pageIndex}
           pageSize={8}
           onPageChange={setPageIndex}
@@ -594,6 +803,12 @@ const Demo = (props: DemoProps) => {
             update(
               threadOf(email).map(item => item.id),
               { read: !email.read }
+            )
+          }
+          onTogglePin={email =>
+            update(
+              threadOf(email).map(item => item.id),
+              { pinned: !email.pinned }
             )
           }
           onDelete={email => update([email.id], { folder: "trash" })}
@@ -653,6 +868,7 @@ const Demo = (props: DemoProps) => {
       {agentOpen ? (
         <EmailClient.Agent
           messages={messages}
+          user={`${profile.displayName} <${MAILBOX.email}>`}
           status={status}
           mcpUrl={MCP_URL}
           onClear={() => setMessages([])}
@@ -730,7 +946,7 @@ export const Base: Story = {
     const canvas = within(canvasElement);
 
     // Opening a conversation shows its messages, newest (the draft) first.
-    await userEvent.click(canvas.getByRole("button", { name: /^priya, dana/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Priya, dana/ }));
     await expect(
       await canvas.findByRole("heading", { name: "Re: Q3 vendor renewal" })
     ).toBeVisible();
@@ -754,9 +970,7 @@ export const Base: Story = {
     await expect(
       await canvas.findByRole("heading", { name: "Reply" })
     ).toBeVisible();
-    await expect(
-      canvas.getByDisplayValue("priya@vendorco.example")
-    ).toBeVisible();
+    await expect(canvas.getByDisplayValue(PRIYA)).toBeVisible();
     await expect(
       canvas.getByDisplayValue("Re: Q3 vendor renewal")
     ).toBeVisible();
@@ -783,6 +997,54 @@ export const TopographicChrome: Story = {
  * Deleting, discarding and clearing ask first, in a `danger` dialog about 30%
  * of the screen wide. Cancel keeps the email; Delete moves it to the trash.
  */
+/**
+ * Pin an email from its row's hover buttons or the open email's toolbar: it
+ * lists first, on the first page, with a pin marker, until it's unpinned.
+ */
+export const Pinning: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = () => canvas.getByRole("list", { name: "Inbox" });
+    const firstRow = () => within(list()).getAllByRole("listitem")[0]!;
+
+    // Sofia is on the second page.
+    await userEvent.click(canvas.getByRole("button", { name: "2" }));
+    const sofia = (await canvas.findByText("Sofia")).closest(
+      '[role="listitem"]'
+    ) as HTMLElement;
+    await userEvent.click(within(sofia).getByRole("button", { name: "Pin" }));
+    // A click leaves no focus in the row.
+    await expect(
+      sofia.contains(canvasElement.ownerDocument.activeElement)
+    ).toBe(false);
+
+    await userEvent.click(canvas.getByRole("button", { name: "1" }));
+    await waitFor(() =>
+      expect(within(firstRow()).getByText("Sofia")).toBeVisible()
+    );
+    await expect(
+      within(firstRow()).getByRole("img", { name: "Pinned" })
+    ).toBeInTheDocument();
+
+    // Unpin from the open email's toolbar (after the list, whose row has
+    // its own Unpin).
+    await userEvent.click(
+      within(firstRow()).getByRole("button", { name: /^Sofia/ })
+    );
+    await canvas.findByRole("heading", {
+      level: 2,
+      name: /Email Service beta/
+    });
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Unpin" }).at(-1)!
+    );
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: "Unpin" })).toBeNull()
+    );
+    await expect(canvas.queryByRole("img", { name: "Pinned" })).toBeNull();
+  }
+};
+
 export const DeleteConfirmation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -894,7 +1156,7 @@ export const ResizePanels: Story = {
 
     // The list widens only as far as the open email's 300px minimum allows.
     await userEvent.keyboard("{Escape}");
-    await userEvent.click(canvas.getByRole("button", { name: /^priya, dana/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Priya, dana/ }));
     const list = await canvas.findByRole("separator", { name: "Resize list" });
     list.focus();
     await userEvent.keyboard("{End}");
@@ -915,7 +1177,7 @@ export const ResizePanels: Story = {
 export const DraftReply: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /^john/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /^John/ }));
     const draft = within(
       await canvas.findByRole("group", { name: "Draft reply" })
     );
@@ -929,6 +1191,41 @@ export const DraftReply: Story = {
         expect(canvas.queryByRole("group", { name: "Draft reply" })).toBeNull(),
       { timeout: 10_000 }
     );
+  }
+};
+
+/** A sent email waits in the Outbox until it is delivered, then moves to Sent. */
+export const Outbox: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^John/ }));
+    const draft = within(
+      await canvas.findByRole("group", { name: "Draft reply" })
+    );
+    await userEvent.click(draft.getByRole("button", { name: "Send" }));
+    await waitFor(
+      async () =>
+        expect(canvas.queryByRole("group", { name: "Draft reply" })).toBeNull(),
+      { timeout: 10_000 }
+    );
+
+    await userEvent.click(canvas.getByRole("button", { name: /^Outbox/ }));
+    await expect(
+      await canvas.findByRole("heading", { name: "Outbox" })
+    ).toBeVisible();
+    await userEvent.click(
+      await canvas.findByRole("button", { name: /^dana, John/ })
+    );
+    // The pending message is marked in the open conversation.
+    await expect(
+      within(await canvas.findByRole("group", { name: "You" })).getByText(
+        "Outbox"
+      )
+    ).toBeVisible();
+    // Once delivered, it leaves the Outbox.
+    await expect(
+      await canvas.findByText("Outbox is empty", {}, { timeout: 10_000 })
+    ).toBeVisible();
   }
 };
 
@@ -1151,13 +1448,28 @@ export const Attachments: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
 
-    await userEvent.click(canvas.getByRole("button", { name: /^priya, dana/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Priya, dana/ }));
     // The first message, which has the attachments, starts collapsed.
     const first = (
-      await canvas.findAllByRole("group", { name: "priya@vendorco.example" })
+      await canvas.findAllByRole("group", { name: "Priya Raman" })
     ).at(-1)!;
+    await expect(
+      within(first).getByRole("img", { name: "Has attachments" })
+    ).toBeVisible();
+    // The sender's avatar shows their address in a details card.
+    await userEvent.hover(
+      within(first).getByRole("button", { name: "Priya Raman" })
+    );
+    await waitFor(
+      () => expect(body.getByText("priya@vendorco.example")).toBeVisible(),
+      { timeout: 5000 }
+    );
+    await userEvent.unhover(
+      within(first).getByRole("button", { name: "Priya Raman" })
+    );
     await userEvent.click(
-      within(first).getByRole("button", { expanded: false })
+      // The avatar is a (details card) button too.
+      within(first).getByRole("button", { expanded: false, name: /renews/ })
     );
     await userEvent.click(
       await canvas.findByRole("button", { name: "Open pricing.png" })
@@ -1263,6 +1575,137 @@ export const ComposeModal: Story = {
     await waitFor(async () =>
       expect(canvas.getByText("Sent to ana@example.com")).toBeVisible()
     );
+  }
+};
+
+/**
+ * With `templates`, a Template field adds the picked template's fields (from
+ * its Zod schema) and swaps the message for its preview; Send passes its HTML
+ * as the body, with its id and props.
+ */
+export const ComposeTemplate: Story = {
+  render: () => {
+    const [open, setOpen] = useState(true);
+    const [sent, setSent] = useState<EmailClientComposeValues>();
+
+    return (
+      <View padding="4xl" gap="xl" maxWidth={720}>
+        <BodyText>
+          {sent
+            ? `Sent ${sent.template ?? "a message"} to ${sent.to}`
+            : "Not sent"}
+        </BodyText>
+        {sent ? (
+          <>
+            <BodyText render="pre" size="xs" data-testid="props">
+              {JSON.stringify(sent.templateProps)}
+            </BodyText>
+            <EmailClient.Body html={sent.body} title="Sent email" />
+          </>
+        ) : null}
+        <EmailClient.Compose
+          variant="modal"
+          open={open}
+          templates={TEMPLATES}
+          onDiscard={() => setOpen(false)}
+          onSend={async values => {
+            await delay(300);
+            setSent(values);
+            setOpen(false);
+          }}
+        />
+      </View>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const canvas = within(canvasElement);
+    const frameText = (frame: HTMLElement) =>
+      (frame as HTMLIFrameElement).contentDocument?.body.textContent ?? "";
+    // A frame shows its email once its `srcdoc` loads, after the preview's
+    // debounce.
+    const frameTimeout = { timeout: 5000 };
+    const expectFrame = async (title: string, text: string) =>
+      waitFor(
+        async () => expect(frameText(body.getByTitle(title))).toContain(text),
+        frameTimeout
+      );
+    const pick = async (label: RegExp, name: string) => {
+      await userEvent.click(body.getByRole("combobox", { name: label }));
+      await userEvent.click(await body.findByRole("option", { name }));
+      await waitFor(async () =>
+        expect(body.queryByRole("listbox")).not.toBeInTheDocument()
+      );
+    };
+
+    await userEvent.type(
+      await body.findByRole("textbox", { name: /^To/ }),
+      "ana@example.com"
+    );
+    await userEvent.type(
+      body.getByRole("textbox", { name: /^Subject/ }),
+      "Welcome"
+    );
+    await userEvent.type(
+      body.getByRole("textbox", { name: "Message" }),
+      "Hello Ana"
+    );
+
+    // The template's fields come with their defaults, and the preview waits
+    // for the required ones.
+    await pick(/^Template/, "Welcome");
+    await expect(
+      await body.findByRole("textbox", { name: /^Workspace url/ })
+    ).toHaveValue("https://stormsoftware.com");
+    await expect(
+      body.queryByRole("textbox", { name: "Message" })
+    ).not.toBeInTheDocument();
+    await expect(
+      body.getByText("Fill in Recipient name to see the preview.")
+    ).toBeVisible();
+    await userEvent.type(
+      body.getByRole("textbox", { name: /^Recipient name/ }),
+      "Ana"
+    );
+    await expectFrame("Welcome preview", "Welcome aboard, Ana");
+
+    // Numbers and enums reach the template converted.
+    await pick(/^Template/, "Invoice reminder");
+    const amount = await body.findByRole("spinbutton", {
+      name: /^Amount due/
+    });
+    await expect(
+      body.queryByRole("textbox", { name: /^Recipient name/ })
+    ).not.toBeInTheDocument();
+    await userEvent.type(amount, "1280");
+    await expectFrame("Invoice reminder preview", "$1,280.00");
+    await pick(/^Currency/, "EUR");
+    await expectFrame("Invoice reminder preview", "€1,280.00");
+    // Another template's empty required field doesn't hold up Send.
+    await userEvent.clear(amount);
+    await expect(
+      await body.findByText("Fill in Amount due to see the preview.")
+    ).toBeVisible();
+
+    // None brings the message back; a template keeps its fields' values.
+    await pick(/^Template/, "None");
+    await expect(
+      await body.findByRole("textbox", { name: "Message" })
+    ).toHaveTextContent("Hello Ana");
+    await pick(/^Template/, "Welcome");
+    await expect(
+      await body.findByRole("textbox", { name: /^Recipient name/ })
+    ).toHaveValue("Ana");
+    await expectFrame("Welcome preview", "Welcome aboard, Ana");
+
+    await userEvent.click(body.getByRole("button", { name: "Send" }));
+    await waitFor(async () =>
+      expect(canvas.getByText("Sent welcome to ana@example.com")).toBeVisible()
+    );
+    await expect(canvas.getByTestId("props")).toHaveTextContent(
+      JSON.stringify({ name: "Ana", workspaceUrl: "https://stormsoftware.com" })
+    );
+    await expectFrame("Sent email", "Welcome aboard, Ana");
   }
 };
 

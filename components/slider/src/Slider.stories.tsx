@@ -55,7 +55,7 @@ const meta: Meta<SliderStoryArgs> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     orientation: {
       control: "inline-radio",
@@ -440,6 +440,8 @@ export const Success: Story = {
     validate: validation("success")
   }
 };
+
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
 
 export const SmallSize: Story = { args: { size: "sm" } };
 

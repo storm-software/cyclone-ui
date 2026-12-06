@@ -28,7 +28,7 @@ import { View } from "@tamagui/core";
 import { createElement, forwardRef } from "react";
 
 export type DividerDirection = "horizontal" | "vertical";
-export type DividerSize = "sm" | "md" | "lg";
+export type DividerSize = "xs" | "sm" | "md" | "lg";
 export type DividerColor = ColorTokens | ThemeTokens | (string & {});
 
 // Other view props (e.g. margins) are forwarded to the line.
@@ -38,13 +38,14 @@ export interface DividerProps extends Omit<
 > {
   /** The direction in which the divider extends. */
   direction?: DividerDirection;
-  /** The divider thickness: 1px, 2px, or 3px. */
+  /** The divider thickness: 0.5px, 1px, 2px, or 3px. */
   size?: DividerSize;
   /** The divider color. Defaults to the theme's border color. */
   color?: DividerColor;
 }
 
 const dividerThickness = {
+  xs: 0.5,
   sm: 1,
   md: 2,
   lg: 3
@@ -63,9 +64,7 @@ export const Divider = forwardRef<TamaguiElement, DividerProps>(
       ...props,
       ref: forwardedRef,
       alignSelf: horizontal ? undefined : "stretch",
-      backgroundColor:
-        color ||
-        (size === "sm" ? "hairline" : size === "md" ? "hairline" : "border"),
+      backgroundColor: color || (size === "lg" ? "border" : "hairline"),
       flexShrink: 0,
       height: horizontal ? thickness : "100%",
       width: horizontal ? "100%" : thickness

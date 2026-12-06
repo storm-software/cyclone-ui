@@ -29,10 +29,15 @@ import {
   FormatQuoteOpen,
   Heading1,
   Heading2,
+  Heading3,
+  Heading4,
+  Heading5,
+  Heading6,
   Italic,
   Link,
   List,
   ListNumbered,
+  Paragraph,
   Strikethrough,
   Undo2
 } from "@cyclone-ui/icons";
@@ -109,6 +114,10 @@ export type RichTextEditorBlock =
   | "paragraph"
   | "heading-1"
   | "heading-2"
+  | "heading-3"
+  | "heading-4"
+  | "heading-5"
+  | "heading-6"
   | "quote"
   | "bulleted-list"
   | "numbered-list";
@@ -116,11 +125,15 @@ export type RichTextEditorBlock =
 const BLOCKS: {
   value: RichTextEditorBlock;
   label: string;
-  icon?: ComponentType<IconProps>;
+  icon: ComponentType<IconProps>;
 }[] = [
-  { value: "paragraph", label: "Paragraph" },
+  { value: "paragraph", label: "Paragraph", icon: Paragraph },
   { value: "heading-1", label: "Heading 1", icon: Heading1 },
   { value: "heading-2", label: "Heading 2", icon: Heading2 },
+  { value: "heading-3", label: "Heading 3", icon: Heading3 },
+  { value: "heading-4", label: "Heading 4", icon: Heading4 },
+  { value: "heading-5", label: "Heading 5", icon: Heading5 },
+  { value: "heading-6", label: "Heading 6", icon: Heading6 },
   { value: "quote", label: "Quote", icon: FormatQuoteOpen },
   { value: "bulleted-list", label: "Bulleted list", icon: List },
   { value: "numbered-list", label: "Numbered list", icon: ListNumbered }
@@ -226,6 +239,7 @@ const ToolbarToggle = ({
 }: Omit<ToggleProps, "children"> & {
   label: string;
   icon: ComponentType<IconProps>;
+
 }) => (
   <Tooltip delay={TOOLTIP_DELAY} placement="top">
     <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
@@ -241,7 +255,7 @@ const ToolbarToggle = ({
           display="flex"
           active={pressed}
           {...(!pressed && { color: "primary" })}>
-          <Icon aria-hidden={true} size={16} color="currentColor" />
+          <Icon aria-hidden={true} size={16} color="currentColor" variant={pressed ? "bold" : "regular"} />
         </ToggleText>
       </Toggle>
     </Tooltip.Trigger>
@@ -252,6 +266,10 @@ const ToolbarToggle = ({
     </Tooltip.Content>
   </Tooltip>
 );
+
+// A call rather than a component, so the icon picked during render isn't a
+// component created during render.
+const renderIcon = (Icon: ComponentType<IconProps>) => <Icon />;
 
 /** The block menu: the selection's kind of block, and the others. */
 const BlockMenu = ({
@@ -267,6 +285,8 @@ const BlockMenu = ({
   // Set by a pick, so the menu hands focus back to the text rather than to
   // its button (as it does when dismissed).
   const pickedRef = useRef(false);
+  const { label, icon } =
+    BLOCKS.find(option => option.value === block) ?? BLOCKS[0]!;
 
   return (
     <ContextMenu
@@ -275,19 +295,22 @@ const BlockMenu = ({
       size="sm"
       separator={false}
       value={block}
-      onValueChange={next => {
+      onValueChange={(next: RichTextEditorBlock) => {
         pickedRef.current = true;
         setOpen(false);
         if (editor) {
-          setBlock(editor, next as RichTextEditorBlock);
+          setBlock(editor, next);
         }
       }}>
       <ContextMenu.Trigger asChild={true}>
-        <Button variant="quaternary" size="sm" flexGrow={0} disabled={disabled}>
-          {/* As wide as the longest kind, so the toolbar doesn't shift. */}
-          <Button.Text minWidth={100} textAlign="left" fontWeight="normal">
-            {BLOCKS.find(option => option.value === block)?.label}
-          </Button.Text>
+        <Button
+          aria-label={label}
+          tooltip={label}
+          variant="ghost"
+          size="sm"
+          flexGrow={0}
+          disabled={disabled}>
+          <Button.Icon>{renderIcon(icon)}</Button.Icon>
           <Button.Icon>
             <ChevronDown />
           </Button.Icon>
@@ -301,17 +324,26 @@ const BlockMenu = ({
             editor?.commands.focus();
           }
         }}>
-        {BLOCKS.map(({ value, label, icon: Icon }) => (
-          <ContextMenu.Item key={value} value={value}>
-            <ContextMenu.Item.Icon>
-              {Icon ? (
-                <Icon size={16} color="currentColor" />
-              ) : (
-                <View width={16} height={16} />
-              )}
-            </ContextMenu.Item.Icon>
-            <ContextMenu.Item.Text>{label}</ContextMenu.Item.Text>
-          </ContextMenu.Item>
+        {/* Icons only; the name shows on hover. */}
+        {BLOCKS.map(({ value, label: name, icon: OptionIcon }) => (
+          <Tooltip
+            key={value}
+            groupId="rich-text-editor-block"
+            delay={TOOLTIP_DELAY}
+            placement="right">
+            <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
+              <ContextMenu.Item aria-label={name} value={value}>
+                <ContextMenu.Item.Icon marginRight={0}>
+                  <OptionIcon size={16} color="currentColor" />
+                </ContextMenu.Item.Icon>
+              </ContextMenu.Item>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+              <View paddingVertical="2xl" paddingHorizontal="3xl">
+                <BodyText>{name}</BodyText>
+              </View>
+            </Tooltip.Content>
+          </Tooltip>
         ))}
       </ContextMenu.Content>
     </ContextMenu>
@@ -618,7 +650,8 @@ export interface RichTextEditorProps extends Omit<ViewProps, "children"> {
 
 /**
  * A rich text editor built on Tiptap. The toolbar holds a menu that turns
- * the selected blocks into a paragraph, heading, quote or list; bold, italic,
+ * the selected blocks into a paragraph, heading, quote or list, shown as
+ * icons named on hover; bold, italic,
  * strikethrough, code and link toggles; undo and redo; and the `status`. The
  * page is a centered column under an optional `header`, and the footer shows
  * the word and character counts and reading time. Markdown shortcuts (such as

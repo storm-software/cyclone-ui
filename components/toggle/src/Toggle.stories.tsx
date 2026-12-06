@@ -48,7 +48,7 @@ const meta: Meta<typeof Toggle> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     variant: {
       control: "inline-radio",

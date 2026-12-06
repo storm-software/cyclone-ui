@@ -812,6 +812,9 @@ const ContextMenuItemIcon = (props: GetProps<typeof BodyText>): JSX.Element => {
       aria-hidden={true}
       transition="200ms"
       {...(color && { color })}
+      // Centers an SVG in the line box, rather than on the text baseline.
+      display="flex"
+      alignItems="center"
       flexShrink={0}
       minWidth="2xl"
       marginRight="lg"

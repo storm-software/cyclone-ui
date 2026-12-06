@@ -51,6 +51,12 @@ export const Brand: Story = {
   }
 };
 
+export const ExtraSmall: Story = {
+  args: {
+    size: "xs"
+  }
+};
+
 export const Small: Story = {
   args: {
     size: "sm"

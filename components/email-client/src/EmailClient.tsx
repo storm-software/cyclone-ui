@@ -30,6 +30,7 @@ import {
   Folder,
   Inbox2,
   Menu,
+  Outbox,
   Pencil,
   Plus,
   Search,
@@ -191,6 +192,7 @@ const FOLDER_ICONS: Record<string, typeof Inbox2> = {
   inbox: Inbox2,
   sent: Send,
   draft: File,
+  outbox: Outbox,
   archive: Archive,
   trash: Trash
 };
@@ -211,7 +213,7 @@ export interface EmailClientSidebarProps extends ViewProps {
   mailbox: { name: string; email: string };
   /**
    * The folders' unread counts and the custom folders. The system folders
-   * (inbox, sent, draft, archive and trash) are always listed; any other id
+   * (inbox, sent, draft, outbox, archive and trash) are always listed; any other id
    * is a custom folder.
    */
   folders?: EmailClientFolder[];

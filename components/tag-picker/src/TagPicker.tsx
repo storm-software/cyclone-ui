@@ -77,7 +77,7 @@ const NO_TAGS: string[] = [];
 const FLOATING_LABEL = { variant: "floating" } as const;
 
 const isFormControlSize = (value: unknown): value is FormControlSize =>
-  value === "sm" || value === "md" || value === "lg";
+  value === "xs" || value === "sm" || value === "md" || value === "lg";
 
 /**
  * The pill, padding and text sizes for a form control size. One row of pills

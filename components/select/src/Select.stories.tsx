@@ -427,6 +427,13 @@ export const DefaultValue: Story = {
   }
 };
 
+export const ExtraSmall: Story = {
+  args: {
+    size: "xs",
+    defaultValue: "Blackberry"
+  }
+};
+
 export const Small: Story = {
   args: {
     size: "sm",
@@ -481,6 +488,8 @@ export const Success: Story = {
   }
 };
 
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
+
 export const SmallSize: Story = { args: { size: "sm" } };
 
 export const MediumSize: Story = { args: { size: "md" } };
@@ -498,7 +507,7 @@ export const TruncatedValue: Story = {
         lg: "Armed Forces Americas"
       }}>
       <div style={{ width: 180, display: "grid", gap: 24 }}>
-        {(["sm", "md", "lg"] as const).map(size => (
+        {(["xs", "sm", "md", "lg"] as const).map(size => (
           <div key={size} data-size={size} style={{ minWidth: 0 }}>
             <Field name={size} size={size}>
               <Field.Label>State</Field.Label>
@@ -532,7 +541,7 @@ export const TruncatedValue: Story = {
     </Form>
   ),
   play: async ({ canvasElement }) => {
-    for (const size of ["sm", "md", "lg"]) {
+    for (const size of ["xs", "sm", "md", "lg"]) {
       const row = canvasElement.querySelector(`[data-size="${size}"]`)!;
       const text = row.querySelector("[data-select-trigger] .is_Text")!;
       // The text input, not the select's hidden form input.

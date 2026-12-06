@@ -3192,6 +3192,9 @@ importers:
       '@cyclone-ui/button':
         specifier: workspace:*
         version: link:../button
+      '@cyclone-ui/collapsible':
+        specifier: workspace:*
+        version: link:../collapsible
       '@cyclone-ui/context-menu':
         specifier: workspace:*
         version: link:../context-menu
@@ -3283,9 +3286,15 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      react-email:
+        specifier: 'catalog:'
+        version: 6.11.18(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-native:
         specifier: 'catalog:'
         version: 0.87.1(@babel/core@8.1.4)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@types/react@19.3.3)(react@19.3.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   components/error-page:
     dependencies:

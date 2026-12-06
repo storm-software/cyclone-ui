@@ -68,7 +68,7 @@ import {
 // by `type`/`single`, and values are normalized for it before Tamagui sees them.
 type BaseAccordionProps = Omit<
   Partial<AccordionSingleProps>,
-  "direction" | "type" | "value" | "defaultValue" | "onValueChange"
+  "direction" | "type" | "value" | "defaultValue" | "onValueChange" | "size"
 > & {
   type?: "single" | "multiple";
   value?: string | string[];
@@ -83,6 +83,51 @@ export type AccordionVariant = ContainerVariant | "ghost";
 export type AccordionIcon = "toggle" | "chevron";
 export type AccordionIconDirection = "left" | "right";
 export type AccordionDirection = "up" | "down";
+export type AccordionSize = "xs" | "sm" | "md" | "lg";
+
+/**
+ * Token steps per size, scaled like the form controls (about 0.57x / 0.76x /
+ * 1.24x of `md`, with text two steps down / one down / one up). `md` matches
+ * the base styles.
+ */
+const ACCORDION_SIZES = {
+  xs: {
+    paddingY: "lg",
+    paddingX: "2xl",
+    groupPaddingX: "3xl",
+    groupPaddingY: "sm",
+    fontSize: "sm max-sm:xs",
+    iconSize: "2xl",
+    gap: "3xl"
+  },
+  sm: {
+    paddingY: "xl",
+    paddingX: "3xl",
+    groupPaddingX: "4xl",
+    groupPaddingY: "md",
+    fontSize: "md max-sm:sm",
+    iconSize: "3xl",
+    gap: "4xl"
+  },
+  md: {
+    paddingY: "2xl",
+    paddingX: "4xl",
+    groupPaddingX: "6xl",
+    groupPaddingY: "lg",
+    fontSize: "lg max-sm:md",
+    iconSize: "6xl",
+    gap: "6xl"
+  },
+  lg: {
+    paddingY: "3xl",
+    paddingX: "6xl",
+    groupPaddingX: "7xl",
+    groupPaddingY: "xl",
+    fontSize: "xl max-sm:lg",
+    iconSize: "8xl",
+    gap: "7xl"
+  }
+} as const;
 
 /**
  * The `Container` layer that draws the surface of the group or, when
@@ -129,8 +174,10 @@ const getOpenValues = (value?: string | string[]) =>
 const getSingleValue = (value?: string | string[]) =>
   isString(value) ? value : value?.[0];
 
-export interface AccordionContextProps
-  extends Omit<ContainerSurfaceProps, "variant"> {
+export interface AccordionContextProps extends Omit<
+  ContainerSurfaceProps,
+  "variant"
+> {
   open: string[];
   setOpen: (open: string[]) => void;
   variant: AccordionVariant;
@@ -141,6 +188,7 @@ export interface AccordionContextProps
   icon: AccordionIcon;
   iconDirection: AccordionIconDirection;
   direction: AccordionDirection;
+  size: AccordionSize;
 }
 
 export const AccordionContext = createStyledContext<
@@ -155,6 +203,7 @@ export const AccordionContext = createStyledContext<
   | "icon"
   | "iconDirection"
   | "direction"
+  | "size"
   | "shadowStyle"
   | "glass"
   | "noise"
@@ -170,7 +219,8 @@ export const AccordionContext = createStyledContext<
     numbered: false,
     icon: "toggle",
     iconDirection: "right",
-    direction: "down"
+    direction: "down",
+    size: "md"
   } as AccordionContextProps,
   {
     // Only the keys that styled consumers declare as variants; v3 forwards every
@@ -228,15 +278,17 @@ const AccordionFrameImpl = forwardRef<
   TamaguiElement,
   BaseAccordionProps &
     Omit<ContainerSurfaceProps, "variant"> & {
-    variant?: AccordionVariant;
-    bordered?: boolean;
-    separated?: boolean;
-    single?: boolean;
-    numbered?: boolean;
-    icon?: AccordionIcon;
-    iconDirection?: AccordionIconDirection;
-    direction?: AccordionDirection;
-  }
+      variant?: AccordionVariant;
+      bordered?: boolean;
+      separated?: boolean;
+      single?: boolean;
+      numbered?: boolean;
+      icon?: AccordionIcon;
+      iconDirection?: AccordionIconDirection;
+      direction?: AccordionDirection;
+      /** The header, content and icon size. Defaults to `md`. */
+      size?: AccordionSize;
+    }
 >(
   (
     {
@@ -250,6 +302,7 @@ const AccordionFrameImpl = forwardRef<
       icon = "toggle",
       iconDirection = "right",
       direction = "down",
+      size = "md",
       shadowStyle,
       glass,
       noise,
@@ -301,6 +354,7 @@ const AccordionFrameImpl = forwardRef<
         icon={icon}
         iconDirection={iconDirection}
         direction={direction}
+        size={size}
         shadowStyle={shadowStyle}
         glass={glass}
         noise={noise}
@@ -346,6 +400,11 @@ const AccordionFrameImpl = forwardRef<
             variant={variant}
             bordered={bordered}
             separated={separated}
+            {...(!separated &&
+              variant !== "ghost" && {
+                paddingHorizontal: ACCORDION_SIZES[size].groupPaddingX,
+                paddingVertical: ACCORDION_SIZES[size].groupPaddingY
+              })}
             {...(!separated &&
               shadowStyle && { boxShadow: containerShadows[shadowStyle] })}>
             {
@@ -547,7 +606,7 @@ const AccordionItemHeaderImpl = createStyledHOC(
   (
     {
       children,
-      iconSize = "6xl",
+      iconSize: iconSizeProp,
       iconColor,
       ...props
     }: GetProps<typeof AccordionItemHeader> & {
@@ -568,10 +627,13 @@ const AccordionItemHeaderImpl = createStyledHOC(
       iconDirection,
       separated,
       variant,
-      glass
+      glass,
+      size
     } = AccordionContext.useStyledContext();
     const { index, open } = AccordionItemContext.useStyledContext();
     const foreground = useForeground(variant);
+    const sized = ACCORDION_SIZES[size];
+    const iconSize = iconSizeProp ?? sized.iconSize;
 
     return (
       <AccordionItemHeader
@@ -580,13 +642,17 @@ const AccordionItemHeaderImpl = createStyledHOC(
         flexDirection={iconDirection === "left" ? "row-reverse" : "row"}
         justifyContent="space-between"
         alignItems="center"
+        paddingVertical={sized.paddingY}
+        // A bare <button> in a form is a submit button.
+        {...({ type: "button" } as object)}
         {...(separated &&
           variant !== "ghost" && {
+            paddingHorizontal: sized.paddingX,
             backgroundColor: getHeaderBackground(variant, glass)
           })}
         {...props}>
         {numbered ? (
-          <XStack alignItems="center" flex={1} gap="6xl">
+          <XStack alignItems="center" flex={1} gap={sized.gap}>
             <Text color={foreground ?? "ink"} fontFamily="code">
               {String(index + 1).padStart(2, "0")}
             </Text>
@@ -644,13 +710,14 @@ const AccordionItemHeaderImpl = createStyledHOC(
 const AccordionItemHeaderHeading = createStyledHOC(
   HeadingSmallText,
   ({ children, ...props }, forwardedRef) => {
-    const { variant } = AccordionContext.useStyledContext();
+    const { variant, size } = AccordionContext.useStyledContext();
     const foreground = useForeground(variant);
 
     return (
       <HeadingSmallText
         ref={forwardedRef}
         transition="250ms"
+        fontSize={ACCORDION_SIZES[size].fontSize}
         color={foreground ?? "primary group-hover/accordion:primary-hovered"}
         cursor="group-hover/accordion:pointer"
         {...props}>
@@ -712,12 +779,21 @@ const AccordionItemContent = styled(TamaguiAccordion.Content, {
 const AccordionItemContentImpl = createStyledHOC(
   AccordionItemContent,
   ({ children, ...props }, forwardedRef) => {
+    const { direction, separated, variant, size } =
+      AccordionContext.useStyledContext();
+    const sized = ACCORDION_SIZES[size];
+
     return (
       <TamaguiAccordion.HeightAnimator transition="250ms">
         <AccordionItemContent
           ref={forwardedRef}
           transition="250ms"
           opacity="exit:0"
+          {...(variant !== "ghost" && {
+            [direction === "up" ? "paddingTop" : "paddingBottom"]:
+              sized.paddingY,
+            ...(separated && { paddingHorizontal: sized.paddingX })
+          })}
           {...props}>
           {children}
         </AccordionItemContent>

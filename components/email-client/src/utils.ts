@@ -22,7 +22,9 @@ import type {
   EmailClientEmail,
   EmailClientFilter,
   EmailClientFilterField,
-  EmailClientFilterPreset
+  EmailClientFilterPreset,
+  EmailClientTemplate,
+  EmailClientTemplateField
 } from "./types";
 
 /** The ids of the folders every mailbox has, in sidebar order. */
@@ -30,6 +32,7 @@ export const EMAIL_CLIENT_SYSTEM_FOLDERS = [
   { id: "inbox", name: "Inbox" },
   { id: "sent", name: "Sent" },
   { id: "draft", name: "Drafts" },
+  { id: "outbox", name: "Outbox" },
   { id: "archive", name: "Archive" },
   { id: "trash", name: "Trash" }
 ] as const;
@@ -63,6 +66,30 @@ export const formatListDate = (value: string, now = new Date()) => {
     day: "numeric",
     year: date.getFullYear() === now.getFullYear() ? undefined : "numeric"
   });
+};
+
+/**
+ * For wide list rows: `Today, 3:42 PM`, `Apr 15, 3:42 PM` this year, else
+ * `Apr 15, 2024, 3:42 PM`.
+ */
+export const formatListDateTime = (value: string, now = new Date()) => {
+  const date = parseDate(value);
+  if (!date) {
+    return value;
+  }
+  const time = date.toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+  if (date.toDateString() === now.toDateString()) {
+    return `Today, ${time}`;
+  }
+
+  return `${date.toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: date.getFullYear() === now.getFullYear() ? undefined : "numeric"
+  })}, ${time}`;
 };
 
 /** For message headers: `Tue, Apr 15, 3:42 PM`. */
@@ -161,22 +188,77 @@ export const getSnippetText = (html?: string | null, maxLength = 100) => {
   return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
 };
 
-/** The local part of an address: `john` for `john@example.com`. */
-export const getLocalPart = (address: string) =>
-  address.split("@")[0]?.trim() ?? address;
+const NAME_ADDR = /^([^<]*)<([^>]*)>\s*$/;
 
 /**
- * A list row's sender line: the conversation's participants by local part,
- * such as `john, thomas`, or `john, thomas +2` past three.
+ * Split a mailbox such as `Ada Lovelace <ada@example.com>` into its display
+ * name (if any) and address. A bare address has no name.
+ */
+export const parseAddress = (
+  value: string
+): {
+  name?: string;
+  address: string;
+} => {
+  const match = NAME_ADDR.exec(value);
+
+  return match
+    ? {
+        name: match[1]!.trim().replace(/^"(.*)"$/, "$1") || undefined,
+        address: match[2]!.trim()
+      }
+    : { address: value.trim() };
+};
+
+/** Whether two mailboxes have the same address (names and case aside). */
+export const isSameAddress = (a?: string | null, b?: string | null) =>
+  Boolean(a && b) &&
+  parseAddress(a!).address.toLowerCase() ===
+    parseAddress(b!).address.toLowerCase();
+
+/** The local part of an address: `john` for `john@example.com`. */
+export const getLocalPart = (value: string) => {
+  const { address } = parseAddress(value);
+
+  return address.split("@")[0]?.trim() ?? address;
+};
+
+/** A mailbox's display name, or its address's local part without one. */
+export const getDisplayName = (value: string) =>
+  parseAddress(value).name ?? getLocalPart(value);
+
+/** A comma-separated address list by display name: `Ada Lovelace, john`. */
+export const formatRecipients = (value?: string | null) =>
+  splitEmailList(value).map(getDisplayName).join(", ");
+
+/** Pinned emails first, otherwise in the same order. */
+export const sortPinnedFirst = <
+  TEmail extends Pick<EmailClientEmail, "pinned">
+>(
+  emails: TEmail[]
+) =>
+  emails.toSorted(
+    (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))
+  );
+
+/** Whether an email has files that aren't shown inline in its body. */
+export const hasAttachments = (email: Pick<EmailClientEmail, "attachments">) =>
+  (email.attachments ?? []).some(file => file.disposition !== "inline");
+
+/**
+ * A list row's sender line: the sender's name, or the conversation's
+ * participants by first name (or local part), such as `John, thomas`, or
+ * `John, thomas +2` past three.
  */
 export const formatParticipants = (
   email: Pick<EmailClientEmail, "participants" | "sender">
 ) => {
-  if (!email.participants) {
-    return getLocalPart(email.sender);
+  const list = splitEmailList(email.participants);
+  if (list.length <= 1) {
+    return getDisplayName(list[0] ?? email.sender);
   }
   const names = [
-    ...new Set(splitEmailList(email.participants).map(getLocalPart))
+    ...new Set(list.map(entry => getDisplayName(entry).split(" ")[0]!))
   ];
 
   return names.length <= 3
@@ -283,10 +365,10 @@ export const getComposeValues = (
     };
   }
 
-  const exclude = new Set([self?.toLowerCase()]);
+  const exclude = new Set([self && parseAddress(self).address.toLowerCase()]);
   const unique = (addresses: string[]) =>
     addresses.filter(address => {
-      const key = address.toLowerCase();
+      const key = parseAddress(address).address.toLowerCase();
       if (exclude.has(key)) {
         return false;
       }
@@ -409,8 +491,7 @@ const STATUS: Record<string, (email: EmailClientEmail) => boolean> = {
   starred: email => email.starred,
   "needs-reply": email => Boolean(email.needsReply),
   draft: email => Boolean(email.hasDraft),
-  attachments: email =>
-    (email.attachments ?? []).some(file => file.disposition !== "inline")
+  attachments: hasAttachments
 };
 
 const DAY = 86_400_000;
@@ -489,3 +570,123 @@ export const EMAIL_CLIENT_FILTER_PRESETS: EmailClientFilterPreset[] = [
     filters: [{ field: "status" as const, operator: "is", value }]
   }))
 ];
+
+interface JsonSchemaProperty {
+  type?: string | string[];
+  title?: string;
+  description?: string;
+  format?: string;
+  enum?: unknown[];
+  default?: unknown;
+}
+
+const YES_NO = [
+  { value: "true", label: "Yes" },
+  { value: "false", label: "No" }
+];
+
+/** "firstName" or "first_name" as "First name". */
+const toLabel = (key: string) => {
+  const words = key
+    .replace(/([a-z\d])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .trim()
+    .toLowerCase();
+
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+/**
+ * The fields for a template's `schema`: one per string, number, boolean or
+ * enum property, in the schema's order. Throws if the schema can't be
+ * converted to JSON Schema.
+ *
+ * @remarks
+ * ponytail: flat properties only. Objects, arrays and `anyOf` unions get no
+ * field (and no prop); add nested fields when a template needs them.
+ */
+export const getTemplateFields = (
+  template: EmailClientTemplate
+): EmailClientTemplateField[] => {
+  if (!template.schema) {
+    return [];
+  }
+  const json = template.schema["~standard"].jsonSchema.input({
+    target: "draft-2020-12"
+  }) as {
+    properties?: Record<string, JsonSchemaProperty>;
+    required?: string[];
+  };
+  const required = new Set(json.required);
+
+  return Object.entries(json.properties ?? {}).flatMap(([key, property]) => {
+    const types = [property.type ?? typeof property.enum?.[0]].flat();
+    const type = types.find(item => item !== "null");
+    if (
+      type !== "string" &&
+      type !== "number" &&
+      type !== "integer" &&
+      type !== "boolean"
+    ) {
+      return [];
+    }
+
+    return [
+      {
+        key,
+        // `.` and brackets would make a nested form path.
+        name: `template-${template.id}-${key.replace(/[.[\]]/g, "_")}`,
+        label: property.title ?? toLabel(key),
+        description: property.description,
+        required: required.has(key),
+        type: type === "integer" ? "number" : type,
+        inputType:
+          type === "number" || type === "integer"
+            ? "number"
+            : property.format === "email"
+              ? "email"
+              : property.format === "uri"
+                ? "url"
+                : undefined,
+        options: property.enum
+          ? property.enum.map(value => ({
+              value: String(value),
+              label: String(value)
+            }))
+          : type === "boolean"
+            ? YES_NO
+            : undefined,
+        defaultValue:
+          property.default === undefined ? undefined : String(property.default)
+      } satisfies EmailClientTemplateField
+    ];
+  });
+};
+
+/**
+ * A template's props from its fields' values (as text, by field name). Empty
+ * fields are left out, numbers and booleans are converted.
+ */
+export const getTemplateProps = (
+  fields: EmailClientTemplateField[],
+  values: Record<string, unknown>
+): Record<string, unknown> => {
+  const props: Record<string, unknown> = {};
+  for (const field of fields) {
+    const value = values[field.name];
+    if (value === undefined || value === null || value === "") {
+      continue;
+    }
+    if (field.type === "number") {
+      if (!Number.isNaN(Number(value))) {
+        props[field.key] = Number(value);
+      }
+    } else if (field.type === "boolean") {
+      props[field.key] = value === true || value === "true";
+    } else {
+      props[field.key] = String(value);
+    }
+  }
+
+  return props;
+};

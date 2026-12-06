@@ -19,10 +19,13 @@
 "use client";
 
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
+import type { AvatarProps } from "@cyclone-ui/avatar";
+import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
 import type { IconProps } from "@cyclone-ui/icons";
+import { Email } from "@cyclone-ui/icons";
 import type { ToggleProps } from "@cyclone-ui/toggle";
 import { Toggle, ToggleText } from "@cyclone-ui/toggle";
 import type { ToggleGroupItemProps } from "@cyclone-ui/toggle-group";
@@ -46,6 +49,7 @@ import {
 import { flushSync } from "react-dom";
 import type { EmailClientPanel } from "./panels";
 import { EMAIL_CLIENT_PANEL_WIDTHS } from "./panels";
+import { getLocalPart, parseAddress } from "./utils";
 
 /** How long the pointer rests on an icon button before its tooltip shows. */
 const TOOLTIP_DELAY = { open: 600 };
@@ -636,5 +640,32 @@ export const EmailClientConfirm = ({
         </AlertDialog.Container.Content>
       </AlertDialog.Container>
     </AlertDialog>
+  );
+};
+
+export interface EmailClientAvatarProps extends Omit<
+  AvatarProps,
+  "name" | "details"
+> {
+  /** A mailbox, such as `Ada Lovelace <ada@example.com>` or a bare address. */
+  mailbox: string;
+}
+
+/**
+ * A person's avatar from their mailbox: initials of the display name (or the
+ * address's local part), and a details card with the address on hover.
+ */
+export const EmailClientAvatar = ({
+  mailbox,
+  ...props
+}: EmailClientAvatarProps) => {
+  const { name, address } = parseAddress(mailbox);
+
+  return (
+    <Avatar
+      name={name ?? getLocalPart(address)}
+      details={{ items: [{ icon: Email, label: address }] }}
+      {...props}
+    />
   );
 };

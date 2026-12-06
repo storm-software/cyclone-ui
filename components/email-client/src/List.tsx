@@ -31,7 +31,11 @@ import {
   FilterOff,
   Inbox2,
   Message,
+  Outbox,
+  Paperclip,
   Pencil,
+  Pin,
+  PinOff,
   Reply,
   Search,
   Send,
@@ -57,11 +61,14 @@ import type { EmailClientEmail } from "./types";
 import {
   filterEmails,
   formatListDate,
+  formatListDateTime,
   formatParticipants,
+  getDisplayName,
   getFolderName,
-  getLocalPart,
   getSnippetText,
+  hasAttachments,
   hasUnread,
+  sortPinnedFirst,
   splitHighlights
 } from "./utils";
 
@@ -92,6 +99,12 @@ const EMPTY_STATES: Record<
     title: "No drafts",
     description: "Emails you're still working on will be saved here.",
     compose: true
+  },
+  outbox: {
+    icon: Outbox,
+    title: "Outbox is empty",
+    description:
+      "Emails waiting to be delivered are held here until they are sent."
   },
   archive: {
     icon: Archive,
@@ -135,6 +148,7 @@ interface RowProps {
   onSelect?: (email: EmailClientEmail) => void;
   onToggleStar?: (email: EmailClientEmail) => void;
   onToggleRead?: (email: EmailClientEmail) => void;
+  onTogglePin?: (email: EmailClientEmail) => void;
   onDelete?: (email: EmailClientEmail) => void;
 }
 
@@ -145,6 +159,7 @@ const Row = ({
   onSelect,
   onToggleStar,
   onToggleRead,
+  onTogglePin,
   onDelete
 }: RowProps) => {
   const unread = hasUnread(email);
@@ -152,46 +167,24 @@ const Row = ({
   const snippet = getSnippetText(email.snippet, search ? 120 : 100);
   const count = email.threadCount ?? 1;
   const sender = search
-    ? getLocalPart(email.sender)
+    ? getDisplayName(email.sender)
     : formatParticipants(email);
+  const attached = hasAttachments(email);
 
   return (
     <View
       role="listitem"
+      className="cyclone-email-row"
       group="row"
       position="relative"
       flexDirection="row"
       alignItems="center"
-      gap="lg"
-      paddingLeft="2xl"
       borderBottomWidth={1}
       borderBottomColor="hairline"
       backgroundColor={selected ? "primary/10" : "transparent hover:primary/5"}>
-      <View width={8} alignItems="center" flexShrink={0}>
-        {unread ? (
-          <View
-            aria-hidden={true}
-            width={8}
-            height={8}
-            borderRadius="full"
-            backgroundColor="primary"
-          />
-        ) : null}
-      </View>
-      {onToggleStar ? (
-        <View theme={email.starred ? "warning" : undefined}>
-          <EmailClientIconButton
-            label={email.starred ? "Remove star" : "Star"}
-            aria-pressed={email.starred}
-            color={email.starred ? "primary" : "subtle"}
-            onPress={() => onToggleStar(email)}>
-            <Star
-              variant={email.starred ? "filled" : "regular"}
-              animated={false}
-            />
-          </EmailClientIconButton>
-        </View>
-      ) : null}
+      <style href="cyclone-email-row" precedence="cyclone-ui">
+        {ROW_STYLES}
+      </style>
       <View
         render="button"
         role="button"
@@ -200,7 +193,7 @@ const Row = ({
         flexDirection="column"
         gap="lg"
         paddingVertical="3xl"
-        paddingLeft={onToggleStar ? 0 : "md"}
+        paddingLeft="4xl"
         paddingRight="4xl"
         cursor="pointer"
         backgroundColor="transparent"
@@ -252,15 +245,63 @@ const Row = ({
               />
             </Text>
           ) : null}
+          {attached ? (
+            <Text
+              display="flex"
+              color="subtle"
+              marginLeft="auto"
+              role="img"
+              aria-label="Has attachments">
+              <Paperclip aria-hidden={true} size={14} color="currentColor" />
+            </Text>
+          ) : null}
+          {email.pinned ? (
+            <Text
+              display="flex"
+              color="subtle"
+              marginLeft={attached ? undefined : "auto"}
+              role="img"
+              aria-label="Pinned">
+              <Pin
+                aria-hidden={true}
+                size={14}
+                color="currentColor"
+                variant="filled"
+              />
+            </Text>
+          ) : null}
+          {email.starred ? (
+            <Text
+              theme="warning"
+              display="flex"
+              color="primary"
+              marginLeft={attached || email.pinned ? undefined : "auto"}
+              role="img"
+              aria-label="Starred">
+              <Star
+                aria-hidden={true}
+                size={14}
+                color="currentColor"
+                variant="filled"
+              />
+            </Text>
+          ) : null}
           <BodyText
             size="xs"
             color={unread ? "emphasis" : "subtle"}
             fontWeight={unread ? "600" : undefined}
             flexShrink={0}
-            marginLeft="auto"
+            marginLeft={
+              attached || email.pinned || email.starred ? undefined : "auto"
+            }
             paddingLeft="lg"
             fontVariant={["tabular-nums"]}>
-            {formatListDate(email.date)}
+            <Text render="span" className="cyclone-email-date-short">
+              {formatListDate(email.date)}
+            </Text>
+            <Text render="span" className="cyclone-email-date-long">
+              {formatListDateTime(email.date)}
+            </Text>
           </BodyText>
         </View>
         {search ? (
@@ -296,7 +337,7 @@ const Row = ({
           </BodyText>
         )}
       </View>
-      {onToggleRead || onDelete ? (
+      {onToggleRead || onTogglePin || onToggleStar || onDelete ? (
         <View
           position="absolute"
           right={0}
@@ -324,6 +365,41 @@ const Row = ({
               {email.read ? <Email /> : <EmailOpened />}
             </EmailClientIconButton>
           ) : null}
+          {onTogglePin ? (
+            <EmailClientIconButton
+              label={email.pinned ? "Unpin" : "Pin"}
+              onPress={event => {
+                // The row moves to (or from) the top; a click shouldn't
+                // leave it focused there with its buttons showing. A keyboard
+                // press (no pointer, `detail` 0) keeps focus.
+                if ((event as unknown as { detail?: number }).detail !== 0) {
+                  (
+                    event.currentTarget as unknown as { blur?: () => void }
+                  ).blur?.();
+                }
+                onTogglePin(email);
+              }}>
+              {email.pinned ? (
+                <PinOff variant="regular" />
+              ) : (
+                <Pin variant="regular" />
+              )}
+            </EmailClientIconButton>
+          ) : null}
+          {onToggleStar ? (
+            <View theme={email.starred ? "warning" : undefined}>
+              <EmailClientIconButton
+                label={email.starred ? "Remove star" : "Star"}
+                aria-pressed={email.starred}
+                color={email.starred ? "primary" : undefined}
+                onPress={() => onToggleStar(email)}>
+                <Star
+                  variant={email.starred ? "filled" : "regular"}
+                  animated={false}
+                />
+              </EmailClientIconButton>
+            </View>
+          ) : null}
           {onDelete ? (
             <EmailClientIconButton
               label="Delete"
@@ -337,6 +413,17 @@ const Row = ({
     </View>
   );
 };
+
+// The date gains its time (and `Today`) once the row has room: the list
+// panel resizes, so this follows the row's width, not the viewport's.
+const ROW_STYLES = `
+.cyclone-email-row { container-type: inline-size; }
+.cyclone-email-date-long { display: none !important; }
+@container (min-width: 480px) {
+  .cyclone-email-date-short { display: none !important; }
+  .cyclone-email-date-long { display: inline !important; }
+}
+`;
 
 // The arrow turns counter-clockwise, as it points: once per press, and on a
 // loop while refreshing. Off for reduced motion.
@@ -403,7 +490,6 @@ const ListSkeleton = () => (
         paddingVertical="3xl"
         borderBottomWidth={1}
         borderBottomColor="hairline">
-        <Skeleton shape="circle" size={16} />
         <View flex={1} gap="xl">
           <View flexDirection="row" gap="xl">
             <Skeleton width={96} height={12} />
@@ -482,10 +568,15 @@ export interface EmailClientListProps
   refreshing?: boolean;
   /** Shows a refresh button. */
   onRefresh?: () => void;
-  /** Shows a star button on each row. */
+  /** Shows a star or remove-star button on hover. */
   onToggleStar?: (email: EmailClientEmail) => void;
   /** Shows a mark read or unread button on hover. */
   onToggleRead?: (email: EmailClientEmail) => void;
+  /**
+   * Shows a pin or unpin button on hover. Pinned emails list first (on a
+   * page; a paged consumer should sort them first before paging).
+   */
+  onTogglePin?: (email: EmailClientEmail) => void;
   /** Shows a delete button on hover, which asks to confirm. */
   onDelete?: (email: EmailClientEmail) => void;
   /** Shows a Compose button in the inbox, sent and drafts empty states. */
@@ -497,9 +588,10 @@ export interface EmailClientListProps
 /**
  * A folder's emails: a header with the folder's name, conversation count and
  * a refresh button, a row per email or conversation that matches the
- * client's filters (see the `Header`'s `filterable`) (unread dot, star,
- * participants, message count, draft and needs-reply markers, date, subject
- * and snippet, with read and delete buttons on hover), placeholders while it
+ * client's filters (see the `Header`'s `filterable`) (participants,
+ * message count, draft, needs-reply, attachment, pin and star markers, date,
+ * subject and snippet, with read, pin, star and delete buttons on hover; pinned emails
+ * first), placeholders while it
  * loads, an empty state for each system folder and page buttons.
  */
 export const List = ({
@@ -514,6 +606,7 @@ export const List = ({
   onSelect,
   onToggleStar,
   onToggleRead,
+  onTogglePin,
   onDelete,
   onCompose,
   empty,
@@ -529,7 +622,7 @@ export const List = ({
     description: "This folder is empty."
   };
   const { filters, setFilters } = use(EmailClientFiltersContext);
-  const shown = filterEmails(emails, filters);
+  const shown = sortPinnedFirst(filterEmails(emails, filters));
   const count = totalCount ?? emails.length;
   // Kept after the dialog closes, so its text doesn't change as it fades.
   const [deleting, setDeleting] = useState<EmailClientEmail | null>(null);
@@ -575,6 +668,7 @@ export const List = ({
                 onSelect={onSelect}
                 onToggleStar={onToggleStar}
                 onToggleRead={onToggleRead}
+                onTogglePin={onTogglePin}
                 onDelete={
                   onDelete
                     ? item => {

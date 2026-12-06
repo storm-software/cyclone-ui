@@ -80,6 +80,7 @@ interface SliderGeometry {
 
 /** Pixel geometry per size; `md` matches the Material UI medium slider. */
 const SLIDER_GEOMETRY: Record<SliderSize, SliderGeometry> = {
+  xs: { track: 2, thumb: 10, hit: 20 },
   sm: { track: 2, thumb: 12, hit: 24 },
   md: { track: 4, thumb: 20, hit: 30 },
   lg: { track: 6, thumb: 24, hit: 34 }
@@ -583,7 +584,7 @@ export const Slider = forwardRef<TamaguiElement, SliderProps>(
                 transition="200ms"
                 boxShadow={
                   showRing
-                    ? size === "sm"
+                    ? size === "xs" || size === "sm"
                       ? "ring-subtle-offset"
                       : "ring-offset"
                     : "none"

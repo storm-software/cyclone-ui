@@ -28,7 +28,8 @@ const meta = {
   args: {
     variant: "surface",
     bordered: true,
-    separated: false
+    separated: false,
+    size: "md"
   },
   render: (args: any) => (
     <Collapsible {...args}>
@@ -197,5 +198,44 @@ export const Accented: Story = {
 export const Flat: Story = {
   args: {
     shadowStyle: "flat"
+  }
+};
+
+export const ExtraSmall: Story = {
+  args: {
+    size: "xs"
+  }
+};
+
+export const Small: Story = {
+  args: {
+    size: "sm"
+  }
+};
+
+export const Large: Story = {
+  args: {
+    size: "lg"
+  }
+};
+
+export const SeparatedExtraSmall: Story = {
+  args: {
+    separated: true,
+    size: "xs"
+  }
+};
+
+export const SeparatedSmall: Story = {
+  args: {
+    separated: true,
+    size: "sm"
+  }
+};
+
+export const SeparatedLarge: Story = {
+  args: {
+    separated: true,
+    size: "lg"
   }
 };

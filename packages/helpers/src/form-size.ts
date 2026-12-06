@@ -21,10 +21,10 @@ import { getFontSized } from "./get-font-sized";
 import type { StyleEnv } from "./types";
 
 /** The public size contract shared by form controls and field state. */
-export type FormControlSize = "sm" | "md" | "lg";
+export type FormControlSize = "xs" | "sm" | "md" | "lg";
 
-const controlTokens = { sm: "8xl", md: "10xl", lg: "12xl" } as const;
-const compactTokens = { sm: "4xl", md: "6xl", lg: "7xl" } as const;
+const controlTokens = { xs: "6xl", sm: "8xl", md: "10xl", lg: "12xl" } as const;
+const compactTokens = { xs: "2xl", sm: "4xl", md: "6xl", lg: "7xl" } as const;
 
 export const getFormSizeToken = (
   size: FormControlSize = "md",
@@ -33,11 +33,11 @@ export const getFormSizeToken = (
 
 /** Scale supplementary geometry without changing the medium baseline. */
 export const getFormSizeScale = (size: FormControlSize = "md") =>
-  ({ sm: 32 / 42, md: 1, lg: 52 / 42 })[size];
+  ({ xs: 24 / 42, sm: 32 / 42, md: 1, lg: 52 / 42 })[size];
 
 /** Text scales more gently than control height to keep labels readable. */
 export const getFormFontScale = (size: FormControlSize = "md") =>
-  ({ sm: 0.875, md: 1, lg: 1.125 })[size];
+  ({ xs: 0.75, sm: 0.875, md: 1, lg: 1.125 })[size];
 
 /**
  * Scale a font size step of the current typography role to the control size.
@@ -87,7 +87,7 @@ export const formSizeVariants = (
   style: (size: FormControlSize, env: StyleEnv) => object | null | undefined
 ): FormSizeVariant =>
   styled.dynamic<FormControlSize>((size, env) =>
-    size === "sm" || size === "md" || size === "lg"
+    size === "xs" || size === "sm" || size === "md" || size === "lg"
       ? style(size, env)
       : undefined
   );

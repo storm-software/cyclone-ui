@@ -79,7 +79,7 @@ export interface LinkTextExtraProps {
    *
    * @defaultValue "md"
    */
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
 }
 
 const LinkTextFrame = styled(SizableText, {
@@ -116,6 +116,12 @@ const LinkTextFrame = styled(SizableText, {
     },
 
     size: {
+      xs: {
+        fontFamily: "body",
+        fontSize: "xs",
+        lineHeight: "xs",
+        fontWeight: "medium"
+      },
       sm: {
         fontFamily: "body",
         fontSize: "sm",

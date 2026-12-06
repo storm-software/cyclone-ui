@@ -51,6 +51,7 @@ const indicatorTransition: object = {
 };
 
 const CIRCULAR_PROGRESS_SIZES = {
+  xs: "8xl",
   sm: "10xl",
   md: "14xl",
   lg: "18xl",

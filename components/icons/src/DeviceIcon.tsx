@@ -21,7 +21,7 @@
 import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, View } from "@tamagui/core";
 import { AlpineLinux } from "./icons/AlpineLinux";
-import { Android } from "./icons/Android";
+import { AndroidVariant } from "./icons/AndroidVariant";
 import { ArchLinux } from "./icons/ArchLinux";
 import { Cachyos } from "./icons/Cachyos";
 import { Centos } from "./icons/Centos";
@@ -33,7 +33,7 @@ import { Ios } from "./icons/Ios";
 import { KaliLinux } from "./icons/KaliLinux";
 import { Linux } from "./icons/Linux";
 import { LinuxMint } from "./icons/LinuxMint";
-import { Macos } from "./icons/Macos";
+import { Apple } from "./icons/Apple";
 import { Manjaro } from "./icons/Manjaro";
 import { Nixos } from "./icons/Nixos";
 import { Openbsd } from "./icons/Openbsd";
@@ -47,42 +47,44 @@ import type { IconComponent, IconProps } from "./types";
 /**
  * Operating systems, tested in order against the lower-case name. iOS and Android come first, because their user agents also say `like Mac OS X` and `Linux`, and the distributions come before `Linux`.
  */
-const OPERATING_SYSTEMS: [IconComponent, RegExp][] = [
-  [Ios, /\b(?:ios|ipados|iphone|ipad|ipod)\b/],
-  [Android, /\bandroid\b/],
-  [Windows, /\bwin(?:dows|32|64|nt)\b/],
-  [Macos, /\bmac ?os\b|\bmacintosh\b|\bdarwin\b/],
-  [Ubuntu, /ubuntu/],
-  [Debian, /\bdebian\b/],
-  [Fedora, /\bfedora\b/],
-  [ArchLinux, /\barch(?:linux|\b)/],
-  [Manjaro, /\bmanjaro\b/],
-  [Cachyos, /\bcachyos\b/],
-  [LinuxMint, /\bmint\b/],
-  [Centos, /\bcentos\b/],
-  [RedHat, /\bred ?hat\b|\brhel\b/],
-  [Opensuse, /\bopensuse\b/],
-  [Suse, /\bsuse\b|\bsles\b/],
-  [AlpineLinux, /\balpine\b/],
-  [KaliLinux, /\bkali\b/],
-  [Nixos, /\bnixos\b/],
-  [Freebsd, /\bfreebsd\b/],
-  [Openbsd, /\bopenbsd\b/],
-  [Linux, /\blinux\b/]
+const OPERATING_SYSTEMS: [IconComponent, RegExp, "filled" | "regular"][] = [
+  [Ios, /\b(?:ios|ipados|iphone|ipad|ipod)\b/, "filled"],
+  [AndroidVariant, /\bandroid\b/, "filled"],
+  [Windows, /\bwin(?:dows|32|64|nt)\b/, "filled"],
+  [Apple, /\bmac ?os\b|\bmacintosh\b|\bdarwin\b/, "filled"],
+  [Ubuntu, /ubuntu/, "filled"],
+  [Debian, /\bdebian\b/, "filled"],
+  [Fedora, /\bfedora\b/, "filled"],
+  [ArchLinux, /\barch(?:linux|\b)/, "filled"],
+  [Manjaro, /\bmanjaro\b/, "filled"],
+  [Cachyos, /\bcachyos\b/, "filled"],
+  [LinuxMint, /\bmint\b/, "filled"],
+  [Centos, /\bcentos\b/, "filled" ],
+  [RedHat, /\bred ?hat\b|\brhel\b/, "filled"],
+  [Opensuse, /\bopensuse\b/, "filled"],
+  [Suse, /\bsuse\b|\bsles\b/, "filled"],
+  [AlpineLinux, /\balpine\b/, "filled"],
+  [KaliLinux, /\bkali\b/, "filled"],
+  [Nixos, /\bnixos\b/, "filled"],
+  [Freebsd, /\bfreebsd\b/, "filled"],
+  [Openbsd, /\bopenbsd\b/, "filled"],
+  [Linux, /\blinux\b/, "filled"]
 ];
+
+const matchOperatingSystem = (os: string) => {
+  const name = os.trim().toLowerCase();
+
+  return OPERATING_SYSTEMS.find(([, pattern]) => pattern.test(name));
+};
 
 /**
  * Get the icon that represents a device's operating system.
  *
  * @param os - An operating system name, as a user-agent parser reports it (`"Mac OS"`, `"iOS"`, `"Ubuntu"`), or a whole user-agent string.
- * @returns The icon for the operating system (`Macos` for `"Mac OS"`), or the generic `Computer` icon when it is not recognized.
+ * @returns The icon for the operating system (`Apple` for `"Mac OS"`), or the generic `Computer` icon when it is not recognized.
  */
 export const getDeviceIcon = (os: string): IconComponent => {
-  const name = os.trim().toLowerCase();
-
-  return (
-    OPERATING_SYSTEMS.find(([, pattern]) => pattern.test(name))?.[0] ?? Computer
-  );
+  return matchOperatingSystem(os)?.[0] ?? Computer;
 };
 
 const DeviceIconFrame = styled(View, {
@@ -105,15 +107,17 @@ type DeviceIconRenderProps = GetProps<typeof DeviceIconFrame> &
 
 export const getIconByDevice = ({
   os,
+  variant,
   ...props
 }: IconProps & DeviceIconExtraProps) => {
-  const Icon = getDeviceIcon(os);
+  const match = matchOperatingSystem(os);
+  const Icon = match?.[0] ?? Computer;
 
-  return <Icon {...props} />;
+  return <Icon variant={variant ?? match?.[2] ?? "regular"} {...props} />;
 };
 
 /**
- * An icon for a device's operating system, from its name or a user-agent string (`"iOS"`, `"Mozilla/5.0 (Windows NT 10.0; Win64; x64) …"`). Unrecognized systems get the generic `Computer` icon.
+ * An icon for a device's operating system, from its name or a user-agent string (`"iOS"`, `"Mozilla/5.0 (Windows NT 10.0; Win64; x64) …"`). A recognized system uses the `filled` or `regular` variant listed for it. Unrecognized systems get the generic `Computer` icon.
  */
 export const DeviceIcon = createStyledHOC(
   DeviceIconFrame,
@@ -122,7 +126,7 @@ export const DeviceIcon = createStyledHOC(
       os,
       color,
       size,
-      variant = "regular",
+      variant,
       animated = false,
       mirrored = false,
       ...props

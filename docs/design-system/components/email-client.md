@@ -131,22 +131,22 @@ import { EmailClient, getComposeValues } from "@cyclone-ui/email-client"
 <EmailClient.Mailboxes />
 ```
 
-| Part                        | Renders                                                             | Purpose                                                                                                                                                                                                                                                                                                            |
-| --------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `EmailClient`               | A Tamagui `View` row that fills its container                       | The frame. It holds the sidebar's open state for small screens and the resized panels' widths.                                                                                                                                                                                                                     |
-| `EmailClient.Sidebar`       | A [`NavigationSidebar`](./navigation-sidebar.md) in a 256 px column | A full-width Mailboxes back item, the mailbox's name and address, Compose, the system folders (Inbox, Sent, Drafts, Archive, Trash) with unread counts, and custom folders with a New folder dialog. On small screens it opens over the page from the header's menu button.                                        |
-| `EmailClient.Main`          | A Tamagui `View` column                                             | The column beside the sidebar, at least 540 px wide.                                                                                                                                                                                                                                                               |
-| `EmailClient.Header`        | A `<header>` row                                                    | A menu button on small screens, the search box (its magnifier and Enter submit; its clear button clears), and the agent and settings toggles.                                                                                                                                                                      |
-| `EmailClient.SplitView`     | A Tamagui `View` row                                                | The list beside `panel`. With a panel, the list narrows to 380 px, the panel keeps at least 300 px, and on small screens only the panel shows.                                                                                                                                                                     |
-| `EmailClient.List`          | A header bar, a `ScrollView` list and a pager                       | A folder's conversations: unread dot, star, participants, message count, draft and needs-reply markers, date, subject and snippet, with mark read and delete buttons on hover or focus. It shows placeholders while loading and an empty state per system folder.                                                  |
-| `EmailClient.SearchResults` | Like `List`                                                         | Search results, with the matched words highlighted and each email's folder.                                                                                                                                                                                                                                        |
+| Part                        | Renders                                                             | Purpose                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EmailClient`               | A Tamagui `View` row that fills its container                       | The frame. It holds the sidebar's open state for small screens and the resized panels' widths.                                                                                                                                                                                                                                                                                                  |
+| `EmailClient.Sidebar`       | A [`NavigationSidebar`](./navigation-sidebar.md) in a 256 px column | A full-width Mailboxes back item, the mailbox's name and address, Compose, the system folders (Inbox, Sent, Drafts, Outbox, Archive, Trash) with unread counts (Drafts and Outbox show their totals; Outbox holds sent emails pending delivery), and custom folders with a New folder dialog. On small screens it opens over the page from the header's menu button.                            |
+| `EmailClient.Main`          | A Tamagui `View` column                                             | The column beside the sidebar, at least 540 px wide.                                                                                                                                                                                                                                                                                                                                            |
+| `EmailClient.Header`        | A `<header>` row                                                    | A menu button on small screens, the search box (its magnifier and Enter submit; its clear button clears), and the agent and settings toggles.                                                                                                                                                                                                                                                   |
+| `EmailClient.SplitView`     | A Tamagui `View` row                                                | The list beside `panel`. With a panel, the list narrows to 380 px, the panel keeps at least 300 px, and on small screens only the panel shows.                                                                                                                                                                                                                                                  |
+| `EmailClient.List`          | A header bar, a `ScrollView` list and a pager                       | A folder's conversations: participants, message count, draft, needs-reply, attachment, pin and star markers, date, subject and snippet, with read, pin, star and delete buttons on hover or focus. It shows placeholders while loading and an empty state per system folder.                                                                                                                    |
+| `EmailClient.SearchResults` | Like `List`                                                         | Search results, with the matched words highlighted and each email's folder.                                                                                                                                                                                                                                                                                                                     |
 | `EmailClient.Thread`        | A toolbar, a subject bar and a `ScrollView`                         | The open email or conversation: reply, reply all, forward, star, mark read, move to folder, view source, delete and close (send and edit in Drafts). Messages show newest first, the newest open. Drafts have Send, Edit and Discard buttons. Attachments are [`Attachment`](./attachment.md) chips: pressing one opens it in a `FileViewerDialog`, and one with a `url` has a download button. |
-| `EmailClient.Compose`       | A panel or a [`Modal`](./modal.md) with a `Form`                    | To (CC and BCC behind a button), Subject, a rich text editor, and Discard, Save as Draft and Send.                                                                                                                                                                                                                 |
-| `EmailClient.Body`          | A sandboxed `iframe`                                                | An email's HTML, sanitized. An email that sets no colors of its own takes the theme's `floating` background and `emphasis` text; one that does keeps a light sheet. See [Security](#security).                                                                                                                     |
-| `EmailClient.Editor`        | The [Rich Text Editor](./rich-text-editor.md)                       | A block menu (paragraph, headings, quote and lists), bold, italic, strikethrough, code and link toggles, undo and redo, over the message, with word and character counts below. In `Compose` it is named "Message".
-| `EmailClient.Agent`         | An `<aside>` 380 px column, hidden below the `lg` breakpoint        | The email agent's chat ([`AIChat`](./ai-chat.md), [`PromptMessage`](./prompt-message.md), [`Trace`](./trace.md) and [`PromptInput`](./prompt-input.md)) and, with `mcpUrl`, Agent and MCP tabs; the MCP tab shows the server URL and its tools.                                                                         |
-| `EmailClient.Settings`      | A `ScrollView` with a `Form`                                        | The display name, the address (read only) and the agent's system prompt, with a Default / Custom `ToggleGroup` (Default clears it).                                                                                                                                                                                |
-| `EmailClient.Mailboxes`     | A page                                                              | The mailboxes to open, with a New Mailbox dialog (address on one of `domains`, display name) and a delete confirmation.                                                                                                                                                                                            |
+| `EmailClient.Compose`       | A panel or a [`Modal`](./modal.md) with a `Form`                    | To (CC and BCC in a collapsible), Subject, a Template field with `templates`, a rich text editor (or the picked template's preview), and Discard, Save as Draft and Send.                                                                                                                                                                                                                       |
+| `EmailClient.Body`          | A sandboxed `iframe`                                                | An email's HTML, sanitized. An email that sets no colors of its own takes the theme's `floating` background and `emphasis` text; one that does keeps a light sheet. See [Security](#security).                                                                                                                                                                                                  |
+| `EmailClient.Editor`        | The [Rich Text Editor](./rich-text-editor.md)                       | A block menu (paragraph, headings, quote and lists), bold, italic, strikethrough, code and link toggles, undo and redo, over the message, with word and character counts below. In `Compose` it is named "Message".                                                                                                                                                                             |
+| `EmailClient.Agent`         | An `<aside>` 380 px column, hidden below the `lg` breakpoint        | The email agent's chat ([`AIChat`](./ai-chat.md), [`PromptMessage`](./prompt-message.md), [`Trace`](./trace.md) and [`PromptInput`](./prompt-input.md)) and, with `mcpUrl`, Agent and MCP tabs; the MCP tab shows the server URL and its tools.                                                                                                                                                 |
+| `EmailClient.Settings`      | A `ScrollView` with a `Form`                                        | The display name, the address (read only) and the agent's system prompt, with a Default / Custom `ToggleGroup` (Default clears it).                                                                                                                                                                                                                                                             |
+| `EmailClient.Mailboxes`     | A page                                                              | The mailboxes to open, with a New Mailbox dialog (address on one of `domains`, display name) and a delete confirmation.                                                                                                                                                                                                                                                                         |
 
 ### Resizing
 
@@ -160,33 +160,74 @@ Drag the edge of the sidebar, the list (beside an open email) or the agent panel
 
 The minimums fit all four side by side at 1024 px, where the agent panel appears. `EMAIL_CLIENT_PANEL_WIDTHS` holds these values.
 
+### Templates
+
+Give `Compose` pre-configured emails, such as [React Email](https://react.email) templates, and it shows a Template field under Subject. A picked template adds a field for each of its parameters and takes the editor's place: its HTML, rendered from the fields, shows as a preview in `EmailClient.Body`. Send renders it again from the submitted values and passes that HTML as `body`, with the template's id as `template` and its props as `templateProps`. "None" brings the editor back with the message as it was, and each template keeps its fields' values while another is picked. The client doesn't depend on React Email: each template's `render` returns its HTML, in the browser or from a server.
+
+A template's `schema` describes its props as a [Standard JSON Schema](https://standardschema.dev/json-schema), such as a Zod 4.2+ or ArkType schema (or Valibot through `toStandardJsonSchema`). Compose reads its input JSON Schema and adds a field per property:
+
+| Property                           | Field                                       | Prop              |
+| ---------------------------------- | ------------------------------------------- | ----------------- |
+| `string`                           | A text input (`email` or `url` by `format`) | The text          |
+| `number`, `integer`                | A number input                              | A number          |
+| `boolean`                          | A Yes / No select                           | `true` or `false` |
+| `enum`                             | A select of the values                      | The value         |
+| Objects, arrays and `anyOf` unions | None                                        | Left out          |
+
+The label is the property's `title` (or its name, as "Workspace url" for `workspaceUrl`), `description` shows under the field, `required` properties are required, and `default`s fill the fields. Empty fields are left out of the props. The preview waits until the required fields are filled, so `render` always gets them.
+
+```tsx
+import { render } from "react-email"
+import { z } from "zod"
+
+const welcomeSchema = z.object({
+  name: z.string().meta({ title: "Recipient name" }),
+  workspaceUrl: z.url().default("https://example.com")
+})
+
+const templates: EmailClientTemplate[] = [
+  {
+    id: "welcome",
+    label: "Welcome",
+    schema: welcomeSchema,
+    render: (props: z.input<typeof welcomeSchema>) =>
+      render(<WelcomeEmail {...props} />)
+  }
+]
+
+<EmailClient.Compose templates={templates} onSend={values => send(values)} />
+```
+
+`getTemplateFields` and `getTemplateProps` are exported for building the same fields elsewhere.
+
 The parts are also exported by name (`EmailClientSidebar`, `List`, `Thread`, `Compose`, `Agent`, `AgentChat`, `McpPanel`, `Settings`, `Mailboxes`, `EmailBody`, …), with helpers: `getComposeValues` (recipients, `Re:`/`Fwd:` subject and an escaped quote for a reply, reply all or forward), `formatListDate`, `formatParticipants`, `getSnippetText`, `splitHighlights` and `getSourceHeaders`.
 
 ## Examples
 
 The examples are the stories in [`EmailClient.stories.tsx`](../../../components/email-client/src/EmailClient.stories.tsx). Most render the whole client wired to in-memory sample data.
 
-| Stories                      | What they show                                                                          |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| `Base`                       | The inbox beside the agent. The play opens a conversation, stars it and replies.        |
-| `TopographicChrome`          | The chrome over one `TopographicBackground`.                                            |
-| `MailboxesTopographicChrome` | The mailboxes page on the same `TopographicBackground`.                                 |
-| `CustomChromeColor`          | `chromeColor="elevated"`.                                                               |
-| `ResizePanels`               | The play resizes the sidebar, list and agent panel with keys and a drag.                |
-| `DraftReply`                 | A thread with a draft reply, which the play sends.                                      |
-| `DeleteConfirmation`         | The play deletes an email from the list: Cancel keeps it, Delete moves it to the trash. |
-| `Search`                     | Results for "renewal", highlighted, with folder labels.                                 |
-| `EmptyFolder`                | The Trash empty state.                                                                  |
-| `Settings`                   | The settings view. The play chooses Custom, writes a prompt and chooses Default.        |
-| `Mailboxes`                  | The mailboxes page. The play creates and deletes a mailbox.                             |
-| `Folders`                    | The play creates a folder and moves an email into it.                                   |
-| `Attachments`                | The play opens an image attachment in the preview dialog.                               |
-| `Agent`                      | The play asks the agent a question, waits for the reply and opens the MCP tab.          |
-| `Mobile`                     | The sidebar overlay and the full-screen thread on a phone.                              |
-| `ComposeModal`               | The compose form as a modal. Send checks the required fields.                           |
-| `Loading`                    | The list and thread placeholders.                                                       |
-| `Editor`                     | The rich text editor on its own.                                                        |
-| `SanitizedBody`              | An email with a script and an `onerror` handler, shown without them.                    |
+| Stories                      | What they show                                                                           |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `Base`                       | The inbox beside the agent. The play opens a conversation, stars it and replies.         |
+| `TopographicChrome`          | The chrome over one `TopographicBackground`.                                             |
+| `MailboxesTopographicChrome` | The mailboxes page on the same `TopographicBackground`.                                  |
+| `CustomChromeColor`          | `chromeColor="elevated"`.                                                                |
+| `ResizePanels`               | The play resizes the sidebar, list and agent panel with keys and a drag.                 |
+| `DraftReply`                 | A thread with a draft reply, which the play sends.                                       |
+| `DeleteConfirmation`         | The play deletes an email from the list: Cancel keeps it, Delete moves it to the trash.  |
+| `Search`                     | Results for "renewal", highlighted, with folder labels.                                  |
+| `EmptyFolder`                | The Trash empty state.                                                                   |
+| `Settings`                   | The settings view. The play chooses Custom, writes a prompt and chooses Default.         |
+| `Mailboxes`                  | The mailboxes page. The play creates and deletes a mailbox.                              |
+| `Folders`                    | The play creates a folder and moves an email into it.                                    |
+| `Attachments`                | The play opens an image attachment in the preview dialog.                                |
+| `Agent`                      | The play asks the agent a question, waits for the reply and opens the MCP tab.           |
+| `Mobile`                     | The sidebar overlay and the full-screen thread on a phone.                               |
+| `ComposeModal`               | The compose form as a modal. Send checks the required fields.                            |
+| `ComposeTemplate`            | The play fills in templates' fields, checks their previews and sends one with its props. |
+| `Loading`                    | The list and thread placeholders.                                                        |
+| `Editor`                     | The rich text editor on its own.                                                         |
+| `SanitizedBody`              | An email with a script and an `onerror` handler, shown without them.                     |
 
 ## Props
 
@@ -255,15 +296,16 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 
 ### `EmailClient.Compose`
 
-| Prop            | Type                                           | Default     | Description                                                                                                                |
-| --------------- | ---------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `onSend`        | `(values) => void \| Promise<void>`            | -           | Required. "Sending..." shows until the promise settles. A rejection's message shows above the form.                        |
-| `onSaveDraft`   | `(values) => void \| Promise<void>`            | -           | Shows Save as Draft.                                                                                                       |
-| `onDiscard`     | `() => void`                                   | -           | Discard (after a confirmation), the close button and closing the modal.                                                    |
-| `initialValues` | `Partial<EmailClientComposeValues>`            | -           | `to`, `cc`, `bcc`, `subject` and `body` (HTML), such as from `getComposeValues`. Read on mount: set a `key` to start over. |
-| `mode`          | `"new" \| "reply" \| "reply-all" \| "forward"` | `"new"`     | Picks the title.                                                                                                           |
-| `title`         | `string`                                       | From `mode` | Such as "Edit Draft".                                                                                                      |
-| `variant`       | `"panel" \| "modal"`                           | `"panel"`   | `modal` shows the form in a `Modal` while `open`.                                                                          |
+| Prop            | Type                                           | Default     | Description                                                                                                                                             |
+| --------------- | ---------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onSend`        | `(values) => void \| Promise<void>`            | -           | Required. "Sending..." shows until the promise settles. A rejection's message shows above the form.                                                     |
+| `onSaveDraft`   | `(values) => void \| Promise<void>`            | -           | Shows Save as Draft.                                                                                                                                    |
+| `onDiscard`     | `() => void`                                   | -           | Discard (after a confirmation), the close button and closing the modal.                                                                                 |
+| `initialValues` | `Partial<EmailClientComposeValues>`            | -           | `to`, `cc`, `bcc`, `subject`, `body` (HTML), `template` and `templateProps`, such as from `getComposeValues`. Read on mount: set a `key` to start over. |
+| `templates`     | `EmailClientTemplate[]`                        | -           | Shows a Template field. A picked one adds its `schema`'s fields and replaces the editor with its preview. See [Templates](#templates).                  |
+| `mode`          | `"new" \| "reply" \| "reply-all" \| "forward"` | `"new"`     | Picks the title.                                                                                                                                        |
+| `title`         | `string`                                       | From `mode` | Such as "Edit Draft".                                                                                                                                   |
+| `variant`       | `"panel" \| "modal"`                           | `"panel"`   | `modal` shows the form in a `Modal` while `open`.                                                                                                       |
 
 ### `EmailClient.Agent`
 

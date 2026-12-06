@@ -190,7 +190,13 @@ const FilePickerGroupFrame = styled(View, {
   }
 }).resolve(props => {
   const size: FormControlSize =
-    props.size === "sm" ? "sm" : props.size === "lg" ? "lg" : "md";
+    props.size === "xs"
+      ? "xs"
+      : props.size === "sm"
+        ? "sm"
+        : props.size === "lg"
+          ? "lg"
+          : "md";
 
   if (props.variant === "simple") {
     const height = getSized(getFormSizeToken(size));

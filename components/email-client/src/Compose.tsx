@@ -21,6 +21,7 @@
 import { Alert } from "@cyclone-ui/alert";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { Collapsible } from "@cyclone-ui/collapsible";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { Close, Save, Send, Trash } from "@cyclone-ui/icons";
@@ -28,16 +29,28 @@ import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import { ScrollView } from "@cyclone-ui/scroll-view";
+import { Select } from "@cyclone-ui/select";
+import { Skeleton } from "@cyclone-ui/skeleton";
 import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { EmailBody } from "./EmailBody";
 import {
   EmailClientBar,
   EmailClientConfirm,
   EmailClientFocusFirstField,
   EmailClientIconButton
 } from "./parts";
-import type { EmailClientComposeMode, EmailClientComposeValues } from "./types";
+import type {
+  EmailClientComposeMode,
+  EmailClientComposeValues,
+  EmailClientTemplate,
+  EmailClientTemplateField
+} from "./types";
+import { getTemplateFields, getTemplateProps } from "./utils";
+
+/** The form-control focus ring's reach (ring-offset), in px. */
+const RING_INSET = 7;
 
 const TITLES: Record<EmailClientComposeMode, string> = {
   new: "New Message",
@@ -46,29 +59,98 @@ const TITLES: Record<EmailClientComposeMode, string> = {
   forward: "Forward"
 };
 
+/** How long the preview waits for typing to stop before rendering, in ms. */
+const PREVIEW_DELAY = 300;
+
 const errorMessage = (error: unknown, fallback: string) =>
   (error instanceof Error && error.message) || fallback;
+
+const readTemplateFields = (
+  template: EmailClientTemplate
+): { fields: EmailClientTemplateField[]; error?: string } => {
+  try {
+    return { fields: getTemplateFields(template) };
+  } catch (caught) {
+    return {
+      fields: [],
+      error: errorMessage(
+        caught,
+        `Couldn't read the ${template.label} template's fields.`
+      )
+    };
+  }
+};
+
+interface ComposeFieldProps {
+  name: string;
+  label: string;
+  required?: boolean;
+  /** Shown under the field. */
+  details?: string;
+}
 
 const TextField = ({
   name,
   label,
   placeholder,
-  required = false
-}: {
-  name: keyof EmailClientComposeValues;
-  label: string;
+  type,
+  required = false,
+  details
+}: ComposeFieldProps & {
   placeholder?: string;
-  required?: boolean;
+  type?: EmailClientTemplateField["inputType"];
 }) => (
   <Field name={name} size="sm" required={required}>
     <Field.Label>{label}</Field.Label>
     <Input>
       <Input.TextBox>
-        <Input.TextBox.Value placeholder={placeholder} />
+        <Input.TextBox.Value placeholder={placeholder} type={type} />
       </Input.TextBox>
     </Input>
+    {details ? <Field.Details>{details}</Field.Details> : null}
   </Field>
 );
+
+const SelectField = ({
+  name,
+  label,
+  options,
+  required = false,
+  details
+}: ComposeFieldProps & {
+  options: Array<{ value: string; label: string }>;
+}) => (
+  <Field name={name} size="sm" required={required}>
+    <Field.Label>{label}</Field.Label>
+    <Select>
+      <Select.TextBox>
+        <Select.TextBox.Value />
+      </Select.TextBox>
+      <Select.Items>
+        {options.map((option, index) => (
+          <Select.Items.Item
+            key={option.value}
+            index={index}
+            value={option.value}
+            selected={false}>
+            {option.label}
+          </Select.Items.Item>
+        ))}
+      </Select.Items>
+    </Select>
+    {details ? <Field.Details>{details}</Field.Details> : null}
+  </Field>
+);
+
+const NONE = { value: "", label: "None" };
+
+/** The template fields' values (named `template-…`), as JSON. */
+const toTemplateValues = (values: Record<string, unknown>) =>
+  JSON.stringify(
+    Object.fromEntries(
+      Object.entries(values).filter(([key]) => key.startsWith("template-"))
+    )
+  );
 
 export interface EmailClientComposeProps extends ViewProps {
   /**
@@ -87,6 +169,14 @@ export interface EmailClientComposeProps extends ViewProps {
   /** The starting values, such as from `getComposeValues` or a draft. */
   initialValues?: Partial<EmailClientComposeValues>;
   /**
+   * Emails to pick from a Template field. A picked template adds a field for
+   * each property of its `schema` and takes the message's place: its HTML,
+   * rendered from the fields, shows as a preview, and Send passes it as the
+   * `body`, with the template's id and props. Keep the array stable, as a new
+   * one renders the picked template again.
+   */
+  templates?: EmailClientTemplate[];
+  /**
    * Sends the email. Return a promise to show "Sending..." until it settles;
    * a rejection's message shows above the form.
    */
@@ -98,7 +188,7 @@ export interface EmailClientComposeProps extends ViewProps {
 }
 
 /**
- * A form to write an email: To (with CC and BCC behind a button) and Subject
+ * A form to write an email: To (with CC and BCC in a collapsible) and Subject
  * fields, a rich text editor for the message, and Discard, Save as Draft and
  * Send buttons. It sits in the split view's panel or opens as a modal.
  */
@@ -108,27 +198,103 @@ export const Compose = ({
   mode = "new",
   title = TITLES[mode],
   initialValues,
+  templates,
   onSend,
   onSaveDraft,
   onDiscard,
   ...props
 }: EmailClientComposeProps) => {
   const formName = `email-client-compose-${useId()}`;
-  const [body, setBody] = useState(initialValues?.body ?? "");
-  const [showCopies, setShowCopies] = useState(
-    Boolean(initialValues?.cc || initialValues?.bcc)
+  // A templated draft's body is the template's HTML, not a written message.
+  const [body, setBody] = useState(
+    initialValues?.template ? "" : (initialValues?.body ?? "")
   );
   const [pending, setPending] = useState<"send" | "draft" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
-  const [initial] = useState(() => ({
-    to: initialValues?.to ?? "",
-    cc: initialValues?.cc ?? "",
-    bcc: initialValues?.bcc ?? "",
-    subject: initialValues?.subject ?? ""
-  }));
+  const [initial] = useState(() => {
+    const values: Record<string, string> = {
+      to: initialValues?.to ?? "",
+      cc: initialValues?.cc ?? "",
+      bcc: initialValues?.bcc ?? "",
+      subject: initialValues?.subject ?? "",
+      template: initialValues?.template ?? ""
+    };
+    // Every template's fields start at their defaults, or a draft's props.
+    for (const item of templates ?? []) {
+      const props =
+        item.id === initialValues?.template
+          ? initialValues.templateProps
+          : undefined;
+      for (const field of readTemplateFields(item).fields) {
+        const value = props?.[field.key];
+        values[field.name] =
+          value === undefined || value === null
+            ? (field.defaultValue ?? "")
+            : String(value);
+      }
+    }
+
+    return values;
+  });
   // The latest field values, for Save as Draft.
-  const fieldsRef = useRef({ ...initial });
+  const fieldsRef = useRef<Record<string, unknown>>({ ...initial });
+  const [templateId, setTemplateId] = useState(initial.template);
+  const template = templates?.find(item => item.id === templateId);
+  const { fields, error: fieldsError } = useMemo(
+    () => (template ? readTemplateFields(template) : { fields: [] }),
+    [template]
+  );
+  // The template fields' values, as JSON so an unchanged value doesn't
+  // render again.
+  const [templateValues, setTemplateValues] = useState(() =>
+    toTemplateValues(initial)
+  );
+  const templateProps = useMemo(
+    () =>
+      getTemplateProps(
+        fields,
+        JSON.parse(templateValues) as Record<string, unknown>
+      ),
+    [fields, templateValues]
+  );
+  // The preview waits for the required fields, so `render` always gets them.
+  const missing = fields.filter(
+    field => field.required && !(field.key in templateProps)
+  );
+  const [rendered, setRendered] = useState<{
+    id: string;
+    html?: string;
+    error?: string;
+  }>();
+  // The last preview stays up while the next one renders.
+  const preview = template && rendered?.id === template.id ? rendered : null;
+  const html = preview?.html ?? null;
+
+  useEffect(() => {
+    if (!template || fieldsError || missing.length > 0) {
+      return;
+    }
+    let current = true;
+    const timer = setTimeout(() => {
+      void Promise.resolve()
+        .then(() => template.render(templateProps))
+        .then(
+          next => current && setRendered({ id: template.id, html: next }),
+          (caught: unknown) =>
+            current &&
+            setRendered({
+              id: template.id,
+              error: errorMessage(caught, "Failed to render the template.")
+            })
+        );
+    }, PREVIEW_DELAY);
+
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [template, fieldsError, missing.length, templateProps]);
 
   const run = async (
     kind: "send" | "draft",
@@ -138,13 +304,39 @@ export const Compose = ({
     setPending(kind);
     setError(null);
     try {
-      await action({ ...fieldsRef.current, body });
+      if (fieldsError) {
+        throw new Error(fieldsError);
+      }
+      const values = fieldsRef.current;
+      // Rendered again from the submitted values, which can be newer than
+      // the preview's.
+      const props = getTemplateProps(fields, values);
+      // Send checks the required fields first; a draft can leave them out,
+      // and is saved without a body until they're filled.
+      const complete = fields.every(
+        field => !field.required || field.key in props
+      );
+      await action({
+        to: String(values.to ?? ""),
+        cc: String(values.cc ?? ""),
+        bcc: String(values.bcc ?? ""),
+        subject: String(values.subject ?? ""),
+        body: template ? (complete ? await template.render(props) : "") : body,
+        template: template?.id,
+        templateProps: template ? props : undefined
+      });
     } catch (caught) {
       setError(errorMessage(caught, fallback));
     } finally {
       setPending(null);
     }
   };
+  // `Form` keeps the `onSubmit` it mounted with, so it sends through this,
+  // which always holds the latest message, template and `onSend`.
+  const sendRef = useRef<() => Promise<void>>(undefined);
+  useEffect(() => {
+    sendRef.current = () => run("send", onSend, "Failed to send email.");
+  });
 
   const form = (
     <Form
@@ -152,12 +344,15 @@ export const Compose = ({
       initialValues={initial}
       onChange={context => {
         if ("atoms" in context) {
-          Object.assign(fieldsRef.current, context.get(context.atoms.values));
+          const values = context.get(context.atoms.values);
+          Object.assign(fieldsRef.current, values);
+          setTemplateId(String(values.template ?? ""));
+          setTemplateValues(toTemplateValues(values));
         }
       }}
       onSubmit={async ({ get, atoms }) => {
         Object.assign(fieldsRef.current, get(atoms.values));
-        await run("send", onSend, "Failed to send email.");
+        await sendRef.current?.();
       }}>
       <View gap="4xl" width="100%">
         {error ? (
@@ -174,48 +369,114 @@ export const Compose = ({
             placeholder="recipient@example.com, another@example.com"
             required={true}
           />
-          {showCopies ? null : (
-            <Button
-              variant="link"
-              size="sm"
-              tight={true}
-              alignSelf="flex-end"
-              flexGrow={0}
-              onPress={() => setShowCopies(true)}>
-              <Button.Text>CC / BCC</Button.Text>
-            </Button>
-          )}
+          {/* The item clips overflow, so the header and fields sit inset by
+              the focus ring's width and the wrapper takes it back. */}
+          <View margin={-RING_INSET}>
+            <Collapsible
+              variant="ghost"
+              bordered={false}
+              size="xs"
+              direction="up"
+              defaultValue={Boolean(initialValues?.cc || initialValues?.bcc)}>
+              <Collapsible.Header margin={RING_INSET} iconSize="2xl">
+                <Collapsible.Header.Heading fontSize="xxs" lineHeight="none" fontWeight="medium" >
+                  CC / BCC
+                </Collapsible.Header.Heading>
+              </Collapsible.Header>
+              <Collapsible.Content padding={RING_INSET} paddingBottom="md">
+                <View gap="4xl">
+                  <TextField
+                    name="cc"
+                    label="CC"
+                    placeholder="Separate multiple addresses with commas"
+                  />
+                  <TextField
+                    name="bcc"
+                    label="BCC"
+                    placeholder="Separate multiple addresses with commas"
+                  />
+                </View>
+              </Collapsible.Content>
+            </Collapsible>
+          </View>
         </View>
-        {showCopies ? (
-          <>
-            <TextField
-              name="cc"
-              label="CC"
-              placeholder="Separate multiple addresses with commas"
-            />
-            <TextField
-              name="bcc"
-              label="BCC"
-              placeholder="Separate multiple addresses with commas"
-            />
-          </>
-        ) : null}
         <TextField
           name="subject"
           label="Subject"
           placeholder="Email subject"
           required={true}
         />
+        {templates?.length ? (
+          <SelectField
+            name="template"
+            label="Template"
+            options={[
+              NONE,
+              ...templates.map(item => ({ value: item.id, label: item.label }))
+            ]}
+          />
+        ) : null}
+        {fieldsError ? (
+          <Alert type="danger">
+            <Alert.Content>
+              <Alert.Content.Body>{fieldsError}</Alert.Content.Body>
+            </Alert.Content>
+          </Alert>
+        ) : null}
+        {fields.map(field =>
+          field.options ? (
+            <SelectField
+              key={field.name}
+              name={field.name}
+              label={field.label}
+              required={field.required}
+              details={field.description}
+              options={
+                field.required ? field.options : [NONE, ...field.options]
+              }
+            />
+          ) : (
+            <TextField
+              key={field.name}
+              name={field.name}
+              label={field.label}
+              type={field.inputType}
+              required={field.required}
+              details={field.description}
+            />
+          )
+        )}
         <View gap="xl">
           <BodyText size="sm" color="emphasis" fontWeight="500">
-            Message
+            {template ? "Preview" : "Message"}
           </BodyText>
-          <RichTextEditor
-            label="Message"
-            placeholder="Write your message…"
-            defaultValue={initialValues?.body}
-            onValueChange={setBody}
-          />
+          {!template ? (
+            <RichTextEditor
+              label="Message"
+              placeholder="Write your message…"
+              defaultValue={body}
+              onValueChange={setBody}
+            />
+          ) : missing.length > 0 ? (
+            <BodyText size="sm" color="subtle">
+              Fill in {missing.map(field => field.label).join(", ")} to see the
+              preview.
+            </BodyText>
+          ) : preview?.error ? (
+            <Alert type="danger">
+              <Alert.Content>
+                <Alert.Content.Body>{preview.error}</Alert.Content.Body>
+              </Alert.Content>
+            </Alert>
+          ) : html === null ? (
+            <Skeleton
+              aria-label={`Rendering ${template.label}`}
+              height={240}
+              borderRadius="lg"
+            />
+          ) : (
+            <EmailBody html={html} title={`${template.label} preview`} />
+          )}
         </View>
       </View>
     </Form>

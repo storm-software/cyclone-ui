@@ -58,7 +58,7 @@ import {
 import { PanResponder, Platform } from "react-native";
 
 export type SheetDirection = "top" | "right" | "bottom" | "left";
-export type SheetSize = "sm" | "md" | "lg";
+export type SheetSize = "xs" | "sm" | "md" | "lg";
 export type SheetVariant = ContainerVariant;
 
 const sheetSizeStyles: Record<
@@ -66,21 +66,25 @@ const sheetSizeStyles: Record<
   Record<SheetSize, Record<string, string>>
 > = {
   top: {
+    xs: { height: "20vw" },
     sm: { height: "30vw" },
     md: { height: "60vw" },
     lg: { height: "90vw" }
   },
   right: {
+    xs: { width: "20vw" },
     sm: { width: "30vw" },
     md: { width: "60vw" },
     lg: { width: "90vw" }
   },
   bottom: {
+    xs: { height: "20vw" },
     sm: { height: "30vw" },
     md: { height: "60vw" },
     lg: { height: "90vw" }
   },
   left: {
+    xs: { width: "20vw" },
     sm: { width: "30vw" },
     md: { width: "60vw" },
     lg: { width: "90vw" }

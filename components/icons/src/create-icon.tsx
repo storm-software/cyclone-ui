@@ -138,6 +138,11 @@ function renderElements(
 }
 
 /**
+ * The playback rate of every icon animation, relative to the line-md timings: 1.6× plays each one in ~62% of its authored duration (~38% shorter).
+ */
+const ANIMATION_SPEED = 1.6;
+
+/**
  * The animation time, in seconds, of an icon's elements, or `Infinity` (the final frame) when not animating.
  *
  * @remarks
@@ -166,7 +171,7 @@ function useAnimationTime(elements: IconElement[], animated: boolean) {
     // ponytail: one requestAnimationFrame loop and re-render per icon; share a ticker or move to native-driven animations if many loops run at once
     const tick = (now: number) => {
       start ??= now;
-      const elapsed = (now - start) / 1000;
+      const elapsed = ((now - start) / 1000) * ANIMATION_SPEED;
       if (elapsed >= duration) {
         setTime(Infinity);
         return;

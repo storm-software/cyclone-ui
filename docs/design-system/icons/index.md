@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1101 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1104 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -144,7 +144,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com) and [Simple Icons](https://simpleicons.org) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1092, `bold` 1092, `loop` 86, `filled` 439, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org) and [Flowbite](https://flowbite.com/icons/) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1095, `bold` 1095, `loop` 86, `filled` 441, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -395,12 +395,12 @@ The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in t
 | `ClaudeCode` *                 |     ✓     |   ✓    |        |          |               |
 | `Clickhouse` *                 |     ✓     |   ✓    |        |          |               |
 | `Clipboard` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `ClipboardArrow`               |     ✓     |   ✓    |        |          |               |
-| `ClipboardCheck`               |     ✓     |   ✓    |        |          |               |
-| `ClipboardList`                |     ✓     |   ✓    |        |          |               |
-| `ClipboardMinus`               |     ✓     |   ✓    |        |          |               |
-| `ClipboardPlus`                |     ✓     |   ✓    |        |          |               |
-| `ClipboardRemove`              |     ✓     |   ✓    |        |          |               |
+| `ClipboardArrow` *             |     ✓     |   ✓    |        |          |               |
+| `ClipboardCheck` *             |     ✓     |   ✓    |        |          |               |
+| `ClipboardList` *              |     ✓     |   ✓    |        |          |               |
+| `ClipboardMinus` *             |     ✓     |   ✓    |        |          |               |
+| `ClipboardPlus` *              |     ✓     |   ✓    |        |          |               |
+| `ClipboardRemove` *            |     ✓     |   ✓    |        |          |               |
 | `ClipboardText` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `Clock` *                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
 | `Close`                        |     ✓     |   ✓    |        |          |               |
@@ -938,6 +938,7 @@ The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in t
 | `PaletteSwatchVariant` *       |     ✓     |   ✓    |        |    ✓     |               |
 | `Pandas` *                     |     ✓     |   ✓    |        |          |               |
 | `Paperclip` *                  |     ✓     |   ✓    |        |          |               |
+| `Paragraph` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `Patreon`                      |     ✓     |   ✓    |        |          |               |
 | `PatreonAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |
 | `Pause`                        |     ✓     |   ✓    |        |          |               |
@@ -963,6 +964,7 @@ The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in t
 | `Pi` *                         |     ✓     |   ✓    |        |          |               |
 | `Pin` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Pino` *                       |     ✓     |   ✓    |        |          |               |
+| `PinOff` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Pixelfed`                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Pizza`                        |     ✓     |   ✓    |        |    ✓     |               |
 | `PizzaOff`                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -1151,6 +1153,7 @@ The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in t
 | `Thunderbird` *                |     ✓     |   ✓    |        |          |               |
 | `Tiktok`                       |     ✓     |   ✓    |        |          |               |
 | `Timeline` *                   |     ✓     |   ✓    |        |          |               |
+| `Title` *                      |     ✓     |   ✓    |        |          |               |
 | `Tor` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `TorBrowser` *                 |     ✓     |   ✓    |        |          |               |
 | `TorProject` *                 |     ✓     |   ✓    |        |          |               |
@@ -1262,4 +1265,4 @@ The catalog has 1101 icons. 649 of them (marked *) are drawn for Cyclone UI in t
 
 The line-md icon artwork is © Vjacheslav Trushkin. It is licensed under the [MIT License](https://github.com/cyberalien/line-md/blob/main/license.txt).
 
-The icons drawn after other sets keep their shapes: [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC, © Lucide Contributors), [Tabler Icons](https://github.com/tabler/tabler-icons/blob/master/LICENSE) (MIT, © Paweł Kuna), [Solar](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0, © 480 Design; `Contrast`) and [Remix Icon](https://github.com/Remix-Design/RemixIcon/blob/master/License) (Remix Icon License v1.0, © Remix Design).
+The icons drawn after other sets keep their shapes: [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC, © Lucide Contributors), [Tabler Icons](https://github.com/tabler/tabler-icons/blob/master/LICENSE) (MIT, © Paweł Kuna), [Solar](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0, © 480 Design; `Contrast`), [Remix Icon](https://github.com/Remix-Design/RemixIcon/blob/master/License) (Remix Icon License v1.0, © Remix Design) and [Flowbite Icons](https://github.com/themesberg/flowbite-icons/blob/main/LICENSE) (MIT, © Themesberg; `Paragraph`).

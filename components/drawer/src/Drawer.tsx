@@ -51,7 +51,7 @@ import {
 } from "react";
 
 export type DrawerDirection = NonNullable<SheetProps["direction"]>;
-export type DrawerSize = "sm" | "md" | "lg";
+export type DrawerSize = "xs" | "sm" | "md" | "lg";
 // Not `variant`: `Drawer.Frame` owns its surface and inset-panel layout.
 export type DrawerProps = Omit<SheetProps, "size" | "variant"> & {
   size?: DrawerSize;
@@ -93,6 +93,7 @@ const DrawerContext = createContext<{
 // Mirrors Sheet's own size styles, which a media clause on the same prop would
 // otherwise replace.
 const drawerSizeExtents: Record<DrawerSize, string> = {
+  xs: "20vw",
   sm: "30vw",
   md: "60vw",
   lg: "90vw"

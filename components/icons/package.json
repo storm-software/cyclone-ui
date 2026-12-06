@@ -3235,6 +3235,10 @@
       "import": "./dist/icons/Paperclip.mjs",
       "require": "./dist/icons/Paperclip.cjs"
     },
+    "./icons/Paragraph": {
+      "import": "./dist/icons/Paragraph.mjs",
+      "require": "./dist/icons/Paragraph.cjs"
+    },
     "./icons/Patreon": {
       "import": "./dist/icons/Patreon.mjs",
       "require": "./dist/icons/Patreon.cjs"
@@ -3334,6 +3338,10 @@
     "./icons/Pino": {
       "import": "./dist/icons/Pino.mjs",
       "require": "./dist/icons/Pino.cjs"
+    },
+    "./icons/PinOff": {
+      "import": "./dist/icons/PinOff.mjs",
+      "require": "./dist/icons/PinOff.cjs"
     },
     "./icons/Pixelfed": {
       "import": "./dist/icons/Pixelfed.mjs",
@@ -4086,6 +4094,10 @@
     "./icons/Timeline": {
       "import": "./dist/icons/Timeline.mjs",
       "require": "./dist/icons/Timeline.cjs"
+    },
+    "./icons/Title": {
+      "import": "./dist/icons/Title.mjs",
+      "require": "./dist/icons/Title.cjs"
     },
     "./icons/Tor": {
       "import": "./dist/icons/Tor.mjs",

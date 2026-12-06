@@ -25,11 +25,11 @@ import { Button } from "@cyclone-ui/button";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import {
   AiGenerate2Alt,
-  ModelContextProtocol,
   ConfirmCircle,
   Email,
   Loading,
   Magnify,
+  ModelContextProtocol,
   Pencil,
   Search,
   Send,
@@ -49,6 +49,7 @@ import { Text, View } from "@tamagui/core";
 import { useId, useState } from "react";
 import { EMAIL_CLIENT_PANEL_WIDTHS, useEmailClientPanelWidth } from "./panels";
 import {
+  EmailClientAvatar,
   EmailClientBar,
   EmailClientConfirm,
   EmailClientIconButton,
@@ -119,7 +120,7 @@ const SUGGESTIONS = [
   "Draft a response to the latest email"
 ];
 
-const UserAvatar = <Avatar size="xs" aria-hidden={true} />;
+const ANONYMOUS = <Avatar size="xs" aria-hidden={true} />;
 
 const AgentAvatar = (
   <Avatar
@@ -149,6 +150,11 @@ export interface EmailClientAgentChatProps extends ViewProps {
   onEditDraft?: (message: EmailClientAgentMessage) => void;
   /** Prompts offered before the first message. */
   suggestions?: string[];
+  /**
+   * The person chatting, such as `Ada Lovelace <ada@example.com>`: their
+   * messages' avatar shows their initials and address on hover.
+   */
+  user?: string;
 }
 
 /**
@@ -164,8 +170,14 @@ export const AgentChat = ({
   onClear,
   onEditDraft,
   suggestions = SUGGESTIONS,
+  user: mailbox,
   ...props
 }: EmailClientAgentChatProps) => {
+  const userAvatar = mailbox ? (
+    <EmailClientAvatar mailbox={mailbox} size="xs" />
+  ) : (
+    ANONYMOUS
+  );
   const [clearing, setClearing] = useState(false);
   const busy = status === "submitted" || status === "streaming";
   const last = messages.at(-1);
@@ -249,7 +261,7 @@ export const AgentChat = ({
                 <AIChat.Item key={message.id} scrollAnchor={user}>
                   <PromptMessage
                     from={user ? "user" : "assistant"}
-                    avatar={user ? UserAvatar : AgentAvatar}>
+                    avatar={user ? userAvatar : AgentAvatar}>
                     {message.parts.map((part, index) => {
                       const key = `${message.id}-${index}`;
                       const tool = toolName(part);
@@ -360,14 +372,18 @@ export const McpPanel = ({
         <View gap="2xl">
           <View flexDirection="row" alignItems="center" gap="2xl">
             <View
-              theme="info"
+              theme="discovery"
               width={40}
               height={40}
               alignItems="center"
               justifyContent="center"
               borderRadius="xl"
               backgroundColor="primary/10">
-              <ModelContextProtocol aria-hidden={true} size={20} color="primary" />
+              <ModelContextProtocol
+                aria-hidden={true}
+                size={20}
+                color="primary"
+              />
             </View>
             <View>
               <BodyText render="h3" size="sm" color="emphasis" fontWeight="600">
@@ -437,7 +453,7 @@ export const McpPanel = ({
                 paddingVertical="xl"
                 borderTopWidth={index === 0 ? 0 : 1}
                 borderTopColor="hairline">
-                <View theme="info">
+                <View theme="discovery">
                   <Wrench
                     aria-hidden={true}
                     size={12}

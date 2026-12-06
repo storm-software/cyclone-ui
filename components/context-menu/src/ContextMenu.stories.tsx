@@ -43,7 +43,7 @@ const meta: Meta<typeof ContextMenu> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     variant: {
       control: "select",
@@ -168,6 +168,8 @@ export const WithoutSeparators: Story = {
     await expect(highlight.width).toBeCloseTo(row.width, 0);
   }
 };
+
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
 
 export const SmallSize: Story = { args: { size: "sm" } };
 

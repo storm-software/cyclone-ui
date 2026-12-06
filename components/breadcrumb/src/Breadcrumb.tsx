@@ -134,6 +134,7 @@ const BreadcrumbFrame = styled(XStack, {
 
   variants: {
     size: {
+      xs: { gap: "2xl" },
       sm: { gap: "3xl" },
       md: { gap: "4xl" },
       lg: { gap: "7xl" }
@@ -154,6 +155,11 @@ const BreadcrumbCurrent = styled(Text, {
 
   variants: {
     size: {
+      xs: {
+        fontSize: "xs",
+        lineHeight: "xs",
+        fontWeight: "medium"
+      },
       sm: {
         fontSize: "sm",
         lineHeight: "sm",
@@ -208,10 +214,14 @@ const BreadcrumbSeparator = () => {
       <SizableText
         color="border"
         fontFamily="body"
-        fontSize={size === "lg" ? "md" : "sm"}
+        fontSize={size === "lg" ? "md" : size === "xs" ? "xs" : "sm"}
         lineHeight="sm"
         fontWeight={
-          size === "sm" ? "medium" : size === "lg" ? "black" : "bold"
+          size === "xs" || size === "sm"
+            ? "medium"
+            : size === "lg"
+              ? "black"
+              : "bold"
         }>
         /
       </SizableText>
@@ -356,12 +366,14 @@ const BreadcrumbItemImpl = createStyledHOC(
       BreadcrumbContext.useStyledContext();
     const closeMenu = use(BreadcrumbMenuContext);
 
-    // LinkText only sets its font family for `sm` / `md`; any other size (the
+    // LinkText only sets its font family for its own sizes; any other size (the
     // context default is `true`) leaves SizableText's `body` family, which is
     // not a configured font, so the browser falls back to its default serif.
     const resolvedSize = sizeProp ?? size;
     const linkSize =
-      resolvedSize === "lg" || resolvedSize === "md" ? resolvedSize : "sm";
+      resolvedSize === "xs" || resolvedSize === "md" || resolvedSize === "lg"
+        ? resolvedSize
+        : "sm";
 
     if (closeMenu) {
       return (

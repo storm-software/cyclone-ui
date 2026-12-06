@@ -185,7 +185,7 @@ type BorderRadiusSizeTokens =
 export type ButtonSize = FormControlSize | SizeTokens;
 
 const isFormControlSize = (value: unknown): value is FormControlSize =>
-  value === "sm" || value === "md" || value === "lg";
+  value === "xs" || value === "sm" || value === "md" || value === "lg";
 
 /** Map a named `sm` / `md` / `lg` size onto its control size token. */
 const resolveSizeToken = (size: ButtonSize | undefined) =>

@@ -312,6 +312,8 @@ export const Underlined: Story = { args: { variant: "underlined" } };
 
 export const Disabled: Story = { args: { disabled: true } };
 
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
+
 export const SmallSize: Story = { args: { size: "sm" } };
 
 export const LargeSize: Story = { args: { size: "lg" } };

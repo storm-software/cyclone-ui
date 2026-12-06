@@ -1676,7 +1676,7 @@ A split Button: a main action joined to a chevron Button that opens a ContextMen
 
 ## @cyclone-ui/email-client
 
-An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (unread dot, star, participants, message count, draft and needs-reply markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.
+An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (participants, message count, draft, needs-reply, attachment, pin and star markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject, a Template picker for pre-configured emails such as React Email templates, with fields for the picked one's parameters from its Standard JSON Schema and a preview, and a rich text editor, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.
 
 - **Name:** `@cyclone-ui/email-client`
 - **Type:** `component`
@@ -1724,7 +1724,9 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@storybook/react-vite`: `catalog:`
 - `react`: `catalog:`
 - `react-dom`: `catalog:`
+- `react-email`: `catalog:`
 - `react-native`: `catalog:`
+- `zod`: `^4.6.7`
 
 ### Files
 | Path | Type | Target |
@@ -3107,6 +3109,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/PaletteSwatchVariant.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pandas.tsx` | `component` |  |
 | `../../components/icons/src/icons/Paperclip.tsx` | `component` |  |
+| `../../components/icons/src/icons/Paragraph.tsx` | `component` |  |
 | `../../components/icons/src/icons/Patreon.tsx` | `component` |  |
 | `../../components/icons/src/icons/PatreonAlt.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pause.tsx` | `component` |  |
@@ -3132,6 +3135,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Pi.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pin.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pino.tsx` | `component` |  |
+| `../../components/icons/src/icons/PinOff.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pixelfed.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pizza.tsx` | `component` |  |
 | `../../components/icons/src/icons/PizzaOff.tsx` | `component` |  |
@@ -3320,6 +3324,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Thunderbird.tsx` | `component` |  |
 | `../../components/icons/src/icons/Tiktok.tsx` | `component` |  |
 | `../../components/icons/src/icons/Timeline.tsx` | `component` |  |
+| `../../components/icons/src/icons/Title.tsx` | `component` |  |
 | `../../components/icons/src/icons/Tor.tsx` | `component` |  |
 | `../../components/icons/src/icons/TorBrowser.tsx` | `component` |  |
 | `../../components/icons/src/icons/TorProject.tsx` | `component` |  |

@@ -41,6 +41,11 @@ const KbdFrame = styled(View, {
 
   variants: {
     size: {
+      xs: {
+        height: "xl",
+        minWidth: "xl",
+        paddingHorizontal: "sm"
+      },
       sm: {
         height: "2xl",
         minWidth: "2xl",
@@ -79,6 +84,7 @@ const KbdText = styled(Text, {
 
   variants: {
     size: {
+      xs: { fontSize: "xxxs" },
       sm: { fontSize: "xxxs" },
       md: { fontSize: "xxs" },
       lg: { fontSize: "xs" }

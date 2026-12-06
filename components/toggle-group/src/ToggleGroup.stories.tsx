@@ -45,7 +45,7 @@ const meta: Meta<typeof ToggleGroup> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     variant: {
       control: "inline-radio",
@@ -192,7 +192,7 @@ export const Controlled: Story = {
 export const Sizes: Story = {
   render: args => (
     <View alignItems="flex-start" gap="md">
-      {(["sm", "md", "lg"] as const).map(size => (
+      {(["xs", "sm", "md", "lg"] as const).map(size => (
         <ToggleGroup key={size} {...args} size={size} defaultValue="left">
           <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
           <ToggleGroup.Item value="center">Center</ToggleGroup.Item>

@@ -123,7 +123,7 @@ export const DropdownButton = ({
       <ContextMenu
         open={open}
         onOpenChange={setOpen}
-        size={size === "sm" || size === "lg" ? size : "md"}
+        size={size === "xs" || size === "sm" || size === "lg" ? size : "md"}
         placement="bottom-end"
         value={value}
         onValueChange={(selected: string) => {

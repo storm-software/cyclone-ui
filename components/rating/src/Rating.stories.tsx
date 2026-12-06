@@ -52,7 +52,7 @@ const meta: Meta<RatingStoryArgs> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     precision: {
       control: "inline-radio",

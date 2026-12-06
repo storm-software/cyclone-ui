@@ -35,6 +35,8 @@ import {
   Message as MessageIcon,
   Paperclip,
   Pencil,
+  Pin,
+  PinOff,
   Reply,
   ReplyAll,
   Send,
@@ -50,6 +52,7 @@ import { Text, View } from "@tamagui/core";
 import { useMemo, useState } from "react";
 import { EmailBody } from "./EmailBody";
 import {
+  EmailClientAvatar,
   EmailClientBar,
   EmailClientBarDivider,
   EmailClientConfirm,
@@ -63,9 +66,13 @@ import type {
 } from "./types";
 import {
   formatDetailDate,
+  formatRecipients,
   formatShortDate,
+  getDisplayName,
   getSnippetText,
-  getSourceHeaders
+  getSourceHeaders,
+  hasAttachments,
+  isSameAddress
 } from "./utils";
 
 const NO_ATTACHMENTS: EmailClientAttachment[] = [];
@@ -143,9 +150,18 @@ const Message = ({
   onDiscardDraft
 }: MessageProps) => {
   const [discarding, setDiscarding] = useState(false);
-  const mine = email.sender === self;
-  const label = draft ? "Draft reply" : mine ? "You" : email.sender;
-  const avatar = <Avatar name={draft ? "Draft" : email.sender} size="sm" />;
+  const mine = isSameAddress(email.sender, self);
+  const attached = hasAttachments(email);
+  const label = draft
+    ? "Draft reply"
+    : mine
+      ? "You"
+      : getDisplayName(email.sender);
+  const avatar = draft ? (
+    <Avatar name="Draft" size="sm" />
+  ) : (
+    <EmailClientAvatar mailbox={email.sender} size="sm" />
+  );
 
   return (
     <View
@@ -168,20 +184,7 @@ const Message = ({
       {expanded ? (
         <View paddingHorizontal="4xl" paddingVertical="4xl" gap="3xl">
           <View flexDirection="row" alignItems="center" gap="2xl">
-            <View
-              render="button"
-              aria-label="Collapse message"
-              borderRadius="full"
-              cursor="pointer"
-              backgroundColor="transparent"
-              borderWidth={0}
-              padding={0}
-              boxShadow="focus-visible:ring-offset"
-              outlineWidth={0}
-              {...({ type: "button" } as object)}
-              onPress={onToggle}>
-              {avatar}
-            </View>
+            {avatar}
             <View flex={1} minWidth={0} gap="xs">
               <View flexDirection="row" alignItems="center" gap="xl">
                 <BodyText
@@ -194,10 +197,12 @@ const Message = ({
                 </BodyText>
                 {draft ? (
                   <EmailClientPill theme="warning">Draft</EmailClientPill>
+                ) : email.folder === "outbox" ? (
+                  <EmailClientPill>Outbox</EmailClientPill>
                 ) : null}
               </View>
               <BodyText size="xs" color="subtle" numberOfLines={1}>
-                To: {email.recipient}
+                To: {formatRecipients(email.recipient)}
               </BodyText>
             </View>
             <View
@@ -301,7 +306,9 @@ const Message = ({
           outlineWidth="0px focus-visible:2px"
           {...({ type: "button" } as object)}
           onPress={onToggle}>
-          {avatar}
+          {/* The avatar is a button of its own (its details card), so it
+              sits over this space rather than inside the row's button. */}
+          <View width={32} height={32} flexShrink={0} />
           <View flex={1} minWidth={0} gap="xs">
             <View flexDirection="row" alignItems="center" gap="xl">
               <BodyText
@@ -312,10 +319,24 @@ const Message = ({
                 flexShrink={1}>
                 {label}
               </BodyText>
+              {attached ? (
+                <Text
+                  display="flex"
+                  color="subtle"
+                  marginLeft="auto"
+                  role="img"
+                  aria-label="Has attachments">
+                  <Paperclip
+                    aria-hidden={true}
+                    size={14}
+                    color="currentColor"
+                  />
+                </Text>
+              ) : null}
               <BodyText
                 size="xs"
                 color="subtle"
-                marginLeft="auto"
+                marginLeft={attached ? undefined : "auto"}
                 flexShrink={0}>
                 {formatDetailDate(email.date)}
               </BodyText>
@@ -334,6 +355,16 @@ const Message = ({
             paddingLeft="lg">
             <ChevronDown aria-hidden={true} size={16} color="currentColor" />
           </Text>
+        </View>
+      )}
+      {expanded ? null : (
+        <View
+          position="absolute"
+          left="4xl"
+          top={0}
+          bottom={0}
+          justifyContent="center">
+          {avatar}
         </View>
       )}
     </View>
@@ -379,6 +410,8 @@ export interface EmailClientThreadProps extends ViewProps {
   onForward?: (email: EmailClientEmail) => void;
   onToggleStar?: (email: EmailClientEmail) => void;
   onToggleRead?: (email: EmailClientEmail) => void;
+  /** Shows a pin or unpin button, beside mark read. */
+  onTogglePin?: (email: EmailClientEmail) => void;
   onMove?: (email: EmailClientEmail, folder: string) => void;
   onDelete?: (email: EmailClientEmail) => void;
   /** Sends a draft (an email in the `draft` folder). Return a promise to show "Sending...". */
@@ -406,6 +439,7 @@ export const Thread = ({
   onForward,
   onToggleStar,
   onToggleRead,
+  onTogglePin,
   onMove,
   onDelete,
   onSendDraft,
@@ -438,7 +472,9 @@ export const Thread = ({
     message.folder === "draft" || (draftFolder && message.id === email.id);
   const received = sorted.filter(message => !isDraft(message));
   const replyTo =
-    received.find(message => message.sender !== self) ?? received[0] ?? email;
+    received.find(message => !isSameAddress(message.sender, self)) ??
+    received[0] ??
+    email;
   const thread = sorted.length > 1;
   const sendDraft = onSendDraft
     ? async (draft: EmailClientEmail) => {
@@ -540,6 +576,17 @@ export const Thread = ({
             label={email.read ? "Mark as unread" : "Mark as read"}
             onPress={() => onToggleRead(email)}>
             {email.read ? <Email /> : <EmailOpened />}
+          </EmailClientIconButton>
+        ) : null}
+        {onTogglePin ? (
+          <EmailClientIconButton
+            label={email.pinned ? "Unpin" : "Pin"}
+            onPress={() => onTogglePin(email)}>
+            {email.pinned ? (
+              <PinOff variant="filled" />
+            ) : (
+              <Pin variant="filled" />
+            )}
           </EmailClientIconButton>
         ) : null}
         {onMove && moveTargets.length > 0 ? (
@@ -655,17 +702,19 @@ export const Thread = ({
         ) : (
           <View padding="4xl" gap="4xl">
             <View flexDirection="row" alignItems="center" gap="2xl">
-              <Avatar name={email.sender} size="sm" />
+              <EmailClientAvatar mailbox={email.sender} size="sm" />
               <View flex={1} minWidth={0} gap="xs">
                 <BodyText
                   size="sm"
                   color="emphasis"
                   fontWeight="600"
                   numberOfLines={1}>
-                  {email.sender}
+                  {isSameAddress(email.sender, self)
+                    ? "You"
+                    : getDisplayName(email.sender)}
                 </BodyText>
                 <BodyText size="xs" color="subtle" numberOfLines={1}>
-                  To: {email.recipient}
+                  To: {formatRecipients(email.recipient)}
                 </BodyText>
               </View>
               <BodyText size="xs" color="subtle" flexShrink={0}>

@@ -22,12 +22,18 @@ import {
   describeFilter,
   EMAIL_CLIENT_FILTER_PRESETS,
   filterEmails,
+  formatListDateTime,
   formatParticipants,
   getComposeValues,
+  getDisplayName,
   getSnippetText,
   getSourceHeaders,
+  getTemplateFields,
+  getTemplateProps,
   hasOwnColors,
+  isSameAddress,
   isSameFilters,
+  parseAddress,
   splitHighlights
 } from "./utils";
 
@@ -44,6 +50,25 @@ const original = {
 };
 
 describe("email client utils", () => {
+  it("formats wide list dates with the time, and today as Today", () => {
+    const now = new Date(2026, 3, 15, 18, 0);
+    const time = (date: Date) =>
+      date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    const today = new Date(2026, 3, 15, 9, 5);
+    const earlier = new Date(2026, 0, 2, 9, 5);
+    const lastYear = new Date(2025, 0, 2, 9, 5);
+
+    expect(formatListDateTime(today.toISOString(), now)).toBe(
+      `Today, ${time(today)}`
+    );
+    expect(formatListDateTime(earlier.toISOString(), now)).toMatch(
+      new RegExp(`2.*, ${time(earlier)}$`)
+    );
+    expect(formatListDateTime(earlier.toISOString(), now)).not.toMatch(/2026/);
+    expect(formatListDateTime(lastYear.toISOString(), now)).toMatch(/2025/);
+    expect(formatListDateTime("not a date", now)).toBe("not a date");
+  });
+
   it("lists participants by local part", () => {
     expect(formatParticipants({ sender: "a@x.io" })).toBe("a");
     expect(
@@ -52,6 +77,37 @@ describe("email client utils", () => {
         participants: "a@x.io, b@x.io, a@y.io, c@x.io, d@x.io"
       })
     ).toBe("a, b +2");
+    expect(formatParticipants({ sender: '"Priya Raman" <priya@x.io>' })).toBe(
+      "Priya Raman"
+    );
+    expect(
+      formatParticipants({
+        sender: "a@x.io",
+        participants: "Priya Raman <priya@x.io>, dana@x.io"
+      })
+    ).toBe("Priya, dana");
+  });
+
+  it("parses display names and compares addresses", () => {
+    expect(parseAddress("Priya Raman <Priya@x.io>")).toEqual({
+      name: "Priya Raman",
+      address: "Priya@x.io"
+    });
+    expect(parseAddress(" a@x.io ")).toEqual({ address: "a@x.io" });
+    expect(getDisplayName("a@x.io")).toBe("a");
+    expect(isSameAddress("Dana <dana@x.io>", "DANA@x.io")).toBe(true);
+    expect(isSameAddress("dana@x.io", undefined)).toBe(false);
+    expect(
+      getComposeValues(
+        "reply-all",
+        {
+          ...original,
+          sender: "Priya <p@x.io>",
+          recipient: "Dana <d@x.io>, e@x.io"
+        },
+        "d@x.io"
+      ).to
+    ).toBe("Priya <p@x.io>, e@x.io");
   });
 
   it("strips tags and decodes entities in snippets", () => {
@@ -193,5 +249,64 @@ describe("email client filters", () => {
         { field: "status", operator: "is", value: "unread" }
       ])
     ).toBe(true);
+  });
+
+  it("adds a field per flat template prop and converts the values", () => {
+    const template = {
+      id: "invoice",
+      label: "Invoice",
+      render: () => "",
+      schema: {
+        "~standard": {
+          jsonSchema: {
+            input: () => ({
+              type: "object",
+              properties: {
+                invoiceNumber: { type: "string", default: "INV-1" },
+                amount: { type: "number", title: "Amount due" },
+                currency: { type: "string", enum: ["USD", "EUR"] },
+                paid: { type: "boolean", description: "Already paid" },
+                link: { type: ["string", "null"], format: "uri" },
+                "a.b": { type: "integer" },
+                lines: { type: "array", items: { type: "string" } }
+              },
+              required: ["amount"]
+            })
+          }
+        }
+      }
+    };
+    const fields = getTemplateFields(template);
+
+    expect(fields.map(field => [field.key, field.name, field.label])).toEqual([
+      ["invoiceNumber", "template-invoice-invoiceNumber", "Invoice number"],
+      ["amount", "template-invoice-amount", "Amount due"],
+      ["currency", "template-invoice-currency", "Currency"],
+      ["paid", "template-invoice-paid", "Paid"],
+      ["link", "template-invoice-link", "Link"],
+      ["a.b", "template-invoice-a_b", "A.b"]
+    ]);
+    expect(fields[0]).toMatchObject({ required: false, defaultValue: "INV-1" });
+    expect(fields[1]).toMatchObject({ required: true, inputType: "number" });
+    expect(fields[2]?.options?.map(option => option.value)).toEqual([
+      "USD",
+      "EUR"
+    ]);
+    expect(fields[3]).toMatchObject({
+      type: "boolean",
+      description: "Already paid"
+    });
+    expect(fields[4]?.inputType).toBe("url");
+    expect(
+      getTemplateProps(fields, {
+        "template-invoice-invoiceNumber": "INV-7",
+        "template-invoice-amount": "12.5",
+        "template-invoice-currency": "",
+        "template-invoice-paid": "false",
+        "template-invoice-a_b": "nope",
+        to: "ana@example.com"
+      })
+    ).toEqual({ invoiceNumber: "INV-7", amount: 12.5, paid: false });
+    expect(getTemplateFields({ ...template, schema: undefined })).toEqual([]);
   });
 });

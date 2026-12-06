@@ -808,6 +808,7 @@ import { Palette } from "./icons/Palette";
 import { PaletteSwatchVariant } from "./icons/PaletteSwatchVariant";
 import { Pandas } from "./icons/Pandas";
 import { Paperclip } from "./icons/Paperclip";
+import { Paragraph } from "./icons/Paragraph";
 import { Patreon } from "./icons/Patreon";
 import { PatreonAlt } from "./icons/PatreonAlt";
 import { Pause } from "./icons/Pause";
@@ -833,6 +834,7 @@ import { PhoneRemove } from "./icons/PhoneRemove";
 import { Pi } from "./icons/Pi";
 import { Pin } from "./icons/Pin";
 import { Pino } from "./icons/Pino";
+import { PinOff } from "./icons/PinOff";
 import { Pixelfed } from "./icons/Pixelfed";
 import { Pizza } from "./icons/Pizza";
 import { PizzaOff } from "./icons/PizzaOff";
@@ -1021,6 +1023,7 @@ import { ThumbsUp } from "./icons/ThumbsUp";
 import { Thunderbird } from "./icons/Thunderbird";
 import { Tiktok } from "./icons/Tiktok";
 import { Timeline } from "./icons/Timeline";
+import { Title } from "./icons/Title";
 import { Tor } from "./icons/Tor";
 import { TorBrowser } from "./icons/TorBrowser";
 import { TorProject } from "./icons/TorProject";
@@ -1915,6 +1918,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   PaletteSwatchVariant,
   Pandas,
   Paperclip,
+  Paragraph,
   Patreon,
   PatreonAlt,
   Pause,
@@ -1940,6 +1944,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Pi,
   Pin,
   Pino,
+  PinOff,
   Pixelfed,
   Pizza,
   PizzaOff,
@@ -2128,6 +2133,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Thunderbird,
   Tiktok,
   Timeline,
+  Title,
   Tor,
   TorBrowser,
   TorProject,

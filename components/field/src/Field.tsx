@@ -283,7 +283,7 @@ const formSizeDynamic = (
   style: (size: FormControlSize, env: StyleEnv) => object | null | undefined
 ) =>
   styled.dynamic<FormControlSize>((size, env) =>
-    size === "sm" || size === "md" || size === "lg"
+    size === "xs" || size === "sm" || size === "md" || size === "lg"
       ? (style(size, env) as Record<string, any> | null | undefined)
       : undefined
   );

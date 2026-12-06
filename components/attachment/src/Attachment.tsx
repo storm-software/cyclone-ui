@@ -55,8 +55,8 @@ export type AttachmentProps = Omit<ViewProps, "children"> &
     onCancel?: () => void;
   };
 
-const TITLE_SIZE = { sm: "xs", md: "sm", lg: "md" } as const;
-const DESCRIPTION_SIZE = { sm: "xs", md: "xs", lg: "sm" } as const;
+const TITLE_SIZE = { xs: "xxs", sm: "xs", md: "sm", lg: "md" } as const;
+const DESCRIPTION_SIZE = { xs: "xxs", sm: "xs", md: "xs", lg: "sm" } as const;
 
 // A `File` (such as one just picked) has no URL until one is made for it.
 const useObjectUrl = (file?: File) => {

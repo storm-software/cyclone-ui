@@ -581,6 +581,8 @@ export const SuccessUnderlined: Story = {
   }
 };
 
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
+
 export const SmallSize: Story = { args: { size: "sm" } };
 
 export const MediumSize: Story = { args: { size: "md" } };
