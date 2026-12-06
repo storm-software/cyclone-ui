@@ -1633,8 +1633,10 @@ export const ComposeTemplate: Story = {
     const pick = async (label: RegExp, name: string) => {
       await userEvent.click(body.getByRole("combobox", { name: label }));
       await userEvent.click(await body.findByRole("option", { name }));
-      await waitFor(async () =>
-        expect(body.queryByRole("listbox")).not.toBeInTheDocument()
+      // On small screens the menu unmounts after the sheet slides out.
+      await waitFor(
+        async () => expect(body.queryByRole("listbox")).not.toBeInTheDocument(),
+        { timeout: 3000 }
       );
     };
 
