@@ -93,6 +93,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Progress](./progress.md) | A themed progress bar built on the Tamagui Progress, with an animated indicator. |
 | [Circular Progress](./circular-progress.md) | A circular progress indicator drawn with SVG on top of Tamagui's Progress primitive. |
 | [Skeleton](./skeleton.md) | A skeleton component for loading states. |
+| [Empty](./empty.md) | An empty state with an icon or avatar, a title, a description, and the actions that fill it. |
 | [Spinner](./spinner.md) | A Spinner component that renders the React Native ActivityIndicator inside a Tamagui YStack. |
 
 ## Overlays
