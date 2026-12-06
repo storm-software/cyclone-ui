@@ -4416,6 +4416,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/empty",
+      jsx: ["Empty"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/error-page",
       jsx: ["ErrorPage"],
       roles: []

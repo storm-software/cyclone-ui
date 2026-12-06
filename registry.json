@@ -1662,6 +1662,35 @@
       ]
     },
     {
+      "name": "@cyclone-ui/empty",
+      "type": "registry:component",
+      "title": "@cyclone-ui/empty",
+      "description": "An empty state with compound parts (Empty.Header, Empty.Media, Empty.Title, Empty.Description, Empty.Content). Empty.Media shows an icon on a tile (variant icon), or an avatar or image as is (variant default). Use it in place of content that isn't there yet, such as an empty list, folder or search, with a title, a description and the actions to fill it.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "@tamagui/web@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.7",
+        "@tamagui/get-font-sized@3.3.2",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/empty/src/Empty.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/error-page",
       "type": "registry:component",
       "title": "@cyclone-ui/error-page",
