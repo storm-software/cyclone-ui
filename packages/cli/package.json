@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/cli",
-  "version": "0.6.115",
+  "version": "0.6.116",
   "type": "module",
   "description": "🌀 Tamagui based design components used by Storm Software. Like shadcn/ui, the components are copied into other repositories via the Cyclone CLI.",
   "repository": {
@@ -110,6 +110,7 @@
     "./search-fonts": "./dist/search-fonts.mjs",
     "./search-icons": "./dist/search-icons.mjs",
     "./search-tokens": "./dist/search-tokens.mjs",
+    "./skills": "./dist/skills.mjs",
     "./update": "./dist/update.mjs",
     "./update-components": "./dist/update-components.mjs",
     "./view": "./dist/view.mjs"

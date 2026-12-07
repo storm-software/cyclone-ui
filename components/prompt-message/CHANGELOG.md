@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Prompt Message
 
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.27) (12/07/2026)
+
+### Bug Fixes
+
+- **chat-widget:** Added AI chats to the widget ([5cc65d8ad](https://github.com/storm-software/cyclone-ui/commit/5cc65d8ad))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.63**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **code-block** to **v0.6.135**
+- Updated **container** to **v0.6.131**
+- Updated **copy-button** to **v0.0.45**
+- Updated **icons** to **v0.0.127**
+
 ## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.26) (12/07/2026)
 
 ### Updated Dependencies

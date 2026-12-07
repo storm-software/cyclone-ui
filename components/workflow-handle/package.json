@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-handle",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "description": "WorkflowHandle, a React Flow connection handle for workflow nodes in the Cyclone theme's colors, plus WorkflowHandle.Labeled, a handle with a label beside it inside the node (such as a field or a table column), and WorkflowHandle.Button, a handle with a button at the end of a short line out of it (such as a + that adds the next step). The Cyclone UI version of React Flow UI's Base Handle, Labeled Handle and Button Handle. Web only.",
   "repository": {

@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Error Page
 
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/error-page%400.0.52) (12/07/2026)
+
+### Bug Fixes
+
+- **avatar:** Added the "agent" property to `Avatar` component ([2ead82e49](https://github.com/storm-software/cyclone-ui/commit/2ead82e49))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **eyebrow-text** to **v0.5.124**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **illustrations** to **v0.0.53**
+- Updated **link** to **v0.5.133**
+
 ## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/error-page%400.0.51) (12/07/2026)
 
 ### Updated Dependencies

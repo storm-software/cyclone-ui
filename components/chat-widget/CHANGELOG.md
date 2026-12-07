@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Chat Widget
 
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.3) (12/07/2026)
+
+### Bug Fixes
+
+- **chat-widget:** Added AI chats to the widget ([5cc65d8ad](https://github.com/storm-software/cyclone-ui/commit/5cc65d8ad))
+- **avatar:** Added the "agent" property to `Avatar` component ([2ead82e49](https://github.com/storm-software/cyclone-ui/commit/2ead82e49))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.16**
+- Updated **avatar** to **v0.0.63**
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **chat** to **v0.0.19**
+- Updated **container** to **v0.6.131**
+- Updated **context-menu** to **v0.0.125**
+- Updated **icons** to **v0.0.127**
+- Updated **prompt-input** to **v0.0.27**
+- Updated **prompt-message** to **v0.0.27**
+- Updated **suggestion** to **v0.0.27**
+- Updated **trace** to **v0.0.26**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.2) (12/07/2026)
 
 ### Features

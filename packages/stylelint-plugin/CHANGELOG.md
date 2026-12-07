@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.114) (12/07/2026)
+
+### Bug Fixes
+
+- **chat-widget:** Added AI chats to the widget ([5cc65d8ad](https://github.com/storm-software/cyclone-ui/commit/5cc65d8ad))
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
 ## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.113) (12/07/2026)
 
 ### Features

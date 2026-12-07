@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.63) (12/07/2026)
+
+### Bug Fixes
+
+- **avatar:** Added the "agent" property to `Avatar` component ([2ead82e49](https://github.com/storm-software/cyclone-ui/commit/2ead82e49))
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **link** to **v0.5.133**
+- Updated **modal** to **v0.0.100**
+- Updated **popover** to **v0.5.135**
+- Updated **slider** to **v0.0.132**
+- Updated **spinner** to **v0.5.124**
+
 ## [0.0.62](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.62) (12/07/2026)
 
 ### Features

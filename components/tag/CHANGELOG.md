@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Tag
 
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.127) (12/07/2026)
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **container** to **v0.6.131**
+- Updated **icons** to **v0.0.127**
+- Updated **ripple-animation** to **v0.0.101**
+
 ## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.126) (12/07/2026)
 
 ### Updated Dependencies

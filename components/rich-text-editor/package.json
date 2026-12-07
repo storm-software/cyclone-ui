@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/rich-text-editor",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "type": "module",
   "description": "A rich text editor built on Tiptap: a toolbar with a block menu (paragraph, headings, quote, bulleted and numbered lists), bold, italic, strikethrough, inline code and link toggles, undo, redo and a save status, over a centered page with an optional header (such as a title and byline), and a footer with the word and character counts and reading time. Markdown shortcuts (such as `# `, `- ` and `**bold**`) format as you type. The value is HTML; links that would run script are refused.",
   "repository": {

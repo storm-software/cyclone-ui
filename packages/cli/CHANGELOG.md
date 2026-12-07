@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.116](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.116) (12/07/2026)
+
+### Bug Fixes
+
+- **avatar:** Added the "agent" property to `Avatar` component ([2ead82e49](https://github.com/storm-software/cyclone-ui/commit/2ead82e49))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.124**
+- Updated **theme-builder** to **v0.0.114**
+
 ## [0.6.115](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.115) (12/07/2026)
 
 ### Features
