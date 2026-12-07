@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Test Results
 
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/test-results%400.0.25) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **code-block** to **v0.6.134**
+- Updated **icons** to **v0.0.126**
+- Updated **progress** to **v0.5.123**
+- Updated **trace** to **v0.0.25**
+- Updated **visually-hidden** to **v0.5.123**
+
 ## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/test-results%400.0.24) (12/07/2026)
 
 ### Updated Dependencies

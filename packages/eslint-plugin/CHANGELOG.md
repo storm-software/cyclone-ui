@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.113) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
 ## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.112) (12/07/2026)
 
 ### Features

@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Text Area
 
+## [0.1.136](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **input** to **v0.6.135**
+- Updated **scroll-view** to **v0.5.131**
+
 ## [0.1.135](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.135) (12/07/2026)
 
 ### Updated Dependencies

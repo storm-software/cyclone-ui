@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Empty
 
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.5) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.62**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **link** to **v0.5.132**
+- Updated **search-input** to **v0.1.137**
+
 ## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.4) (12/07/2026)
 
 ### Features

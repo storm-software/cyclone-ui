@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/empty",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "type": "module",
   "description": "An empty state with compound parts (Empty.Header, Empty.Media, Empty.Title, Empty.Description, Empty.Content). Empty.Media shows an icon on a tile (variant icon), or an avatar or image as is (variant default). Use it in place of content that isn't there yet, such as an empty list, folder or search, with a title, a description and the actions to fill it.",
   "repository": {

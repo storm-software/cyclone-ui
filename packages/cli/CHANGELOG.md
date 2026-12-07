@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.115](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.115) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.123**
+- Updated **theme-builder** to **v0.0.113**
+
 ## [0.6.114](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.114) (12/07/2026)
 
 ### Updated Dependencies

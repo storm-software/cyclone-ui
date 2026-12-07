@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.132](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.132) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **container** to **v0.6.130**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **ripple-animation** to **v0.0.100**
+- Updated **tooltip** to **v0.5.131**
+
 ## [0.6.131](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.131) (12/07/2026)
 
 ### Features
