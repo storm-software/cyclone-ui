@@ -4499,6 +4499,16 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/heartbeat-chart",
+      jsx: ["HeartbeatChart"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/heatmap-chart",
+      jsx: ["HeatmapChart"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/icons",
       jsx: ["Icons"],
       roles: []

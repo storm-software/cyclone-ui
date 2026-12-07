@@ -158,24 +158,28 @@ export const NavigationHeaderAccountMenu = ({
               </BodyText>
             ) : null}
           </View>
-          {notificationsProps && (
-            <ContextMenu.Item
-              aria-label={`${notificationsTitle}, ${unread} unread`}
-              onPress={() => setShowNotifications(true)}>
-              <ContextMenu.Item.Icon display="flex" alignItems="center">
-                <Bell size="2xl" color="currentColor" />
-              </ContextMenu.Item.Icon>
-              <ContextMenu.Item.Label>
-                {notificationsTitle}
-              </ContextMenu.Item.Label>
-              {unread > 0 && (
-                <ContextMenu.Item.Text fontVariant={["tabular-nums"]}>
-                  {unread}
-                </ContextMenu.Item.Text>
-              )}
-            </ContextMenu.Item>
-          )}
-          {children}
+          {/* One list: the content's \`gap\` would space the Notifications
+              item apart from \`children\`. */}
+          <ContextMenu.Content.ScrollView>
+            {notificationsProps && (
+              <ContextMenu.Item
+                aria-label={`${notificationsTitle}, ${unread} unread`}
+                onPress={() => setShowNotifications(true)}>
+                <ContextMenu.Item.Icon display="flex" alignItems="center">
+                  <Bell size="2xl" color="currentColor" />
+                </ContextMenu.Item.Icon>
+                <ContextMenu.Item.Label>
+                  {notificationsTitle}
+                </ContextMenu.Item.Label>
+                {unread > 0 && (
+                  <ContextMenu.Item.Text fontVariant={["tabular-nums"]}>
+                    {unread}
+                  </ContextMenu.Item.Text>
+                )}
+              </ContextMenu.Item>
+            )}
+            {children}
+          </ContextMenu.Content.ScrollView>
         </ContextMenu.Content>
       )}
     </ContextMenu>

@@ -150,7 +150,7 @@ export const WithAvatar: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media>
-          <Avatar name="Lena Ruiz" colored={true} size="md" />
+          <Avatar name="Lena Ruiz" size="md" />
         </Empty.Media>
         <Empty.Title>User Offline</Empty.Title>
         <Empty.Description>
@@ -183,7 +183,7 @@ export const WithAvatarGroup: Story = {
                 borderRadius="full"
                 borderWidth={2}
                 borderColor="canvas">
-                <Avatar name={name} colored={true} size="md" />
+                <Avatar name={name} size="md" />
               </View>
             ))}
           </XStack>

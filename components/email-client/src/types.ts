@@ -81,7 +81,7 @@ export interface EmailClientEmail {
   hasDraft?: boolean;
   /**
    * When a scheduled email goes out, as an ISO date string. An Outbox email
-   * with one shows it; a draft keeps it for Compose's Send later.
+   * with one shows it; Compose's Schedule Send dialog starts at it.
    */
   scheduledAt?: string | null;
 }
@@ -131,7 +131,7 @@ export interface EmailClientComposeValues {
   template?: string;
   /** The props the picked template was rendered with, from its fields. */
   templateProps?: Record<string, unknown>;
-  /** When to send the email, as an ISO date string, if Send later is on. */
+  /** When to send the email, as an ISO date string, from Schedule Send. */
   scheduledAt?: string;
 }
 

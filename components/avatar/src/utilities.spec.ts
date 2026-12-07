@@ -20,7 +20,8 @@ import {
   clampAvatarCrop,
   getAvatarColor,
   getAvatarCropRect,
-  getAvatarInitials
+  getAvatarInitials,
+  getAvatarTextColor
 } from "./utilities";
 
 describe("avatar crop", () => {
@@ -74,14 +75,20 @@ describe("avatar color", () => {
     );
   });
 
-  it("spreads names over every palette color except the brown", () => {
+  it("spreads names over every non-grey palette color", () => {
     const colors = new Set(
       Array.from(
         { length: 500 },
         (_, i) => getAvatarColor(`user-${i}`).background
       )
     );
-    expect(colors.size).toBe(15);
-    expect(colors.has("#B49259")).toBe(false);
+    expect(colors.size).toBe(24);
+    expect(colors.has("#A29DA0")).toBe(false);
+  });
+
+  it("gives palette colors a contrasting text color, in any case", () => {
+    expect(getAvatarTextColor("#6e5ea6")).toBe("white");
+    expect(getAvatarTextColor("#80C8C1")).toBe("black");
+    expect(getAvatarTextColor("#123456")).toBeUndefined();
   });
 });

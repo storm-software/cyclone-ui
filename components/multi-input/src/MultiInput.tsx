@@ -65,8 +65,7 @@ export interface MultiInputOwnProps {
       ) => boolean);
 
   /**
-   * Draws a suggestion's row in the popover. `query` is the typed text, for
-   * highlighting matches (see `highlightMatches`).
+   * Draws a suggestion's row in the popover. `query` is the typed text, for highlighting matches (see `highlightMatches`).
    *
    * @defaultValue the suggestion on one line, with the typed words highlighted
    */
@@ -226,6 +225,7 @@ const MultiInputImpl = createStyledHOC(
         <ContextMenu.Anchor asChild={true}>
           <TagPicker
             ref={forwardedRef}
+            tagVariant="ghost"
             {...props}
             value={values}
             onChange={handleChange}

@@ -1011,10 +1011,11 @@ export const Base: Story = {
     await expect(
       await canvas.findByRole("heading", { name: "Reply" })
     ).toBeVisible();
-    // The recipient is a pill.
+    // The recipient is a pill. Its ghost remove button stays hidden until
+    // hover, so it is in the document but not visible.
     await expect(
       canvas.getByRole("button", { name: `Remove ${PRIYA}` })
-    ).toBeVisible();
+    ).toBeInTheDocument();
     await expect(
       canvas.getByDisplayValue("Re: Q3 vendor renewal")
     ).toBeVisible();
@@ -1274,8 +1275,9 @@ export const Outbox: Story = {
 };
 
 /**
- * Send later, here on a reply: pick the day and time, and Schedule puts the
- * email in the Outbox, marked Scheduled, with when it goes out.
+ * Schedule Send, from the Send button's menu, here on a reply: pick the day
+ * and time in its dialog, and Schedule puts the email in the Outbox, marked
+ * Scheduled, with when it goes out.
  */
 export const ScheduledSend: Story = {
   play: async ({ canvasElement }) => {
@@ -1290,14 +1292,29 @@ export const ScheduledSend: Story = {
       await canvas.findByRole("heading", { name: "Reply" })
     ).toBeVisible();
 
-    // Send later shows the day and time, tomorrow at 8:00 AM to start.
-    await userEvent.click(canvas.getByRole("switch", { name: /Send later/ }));
+    // The dialog asks for the day and time, tomorrow at 8:00 AM to start.
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "More send options" })
+    );
+    await userEvent.click(
+      await body.findByRole("button", { name: "Schedule Send" })
+    );
+    const dialog = within(
+      await body.findByRole("dialog", { name: "Schedule Send" })
+    );
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     tomorrow.setHours(8, 0, 0, 0);
-    await expect(await canvas.findByLabelText("Date")).toBeVisible();
-    await expect(canvas.getByLabelText("Time")).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Schedule" }));
+    // Waits for the dialog to fade in.
+    await waitFor(
+      async () => {
+        await expect(dialog.getByLabelText("Date")).toBeVisible();
+        await expect(dialog.getByLabelText("Time")).toBeVisible();
+      },
+      { timeout: 5000 }
+    );
+    await userEvent.click(dialog.getByRole("button", { name: "Schedule" }));
     await waitFor(
       async () =>
         expect(canvas.queryByRole("heading", { name: "Reply" })).toBeNull(),
@@ -1730,7 +1747,7 @@ export const ComposeContacts: Story = {
       async () =>
         expect(
           body.getByRole("button", { name: "Remove marcus@northwind.example" })
-        ).toBeVisible(),
+        ).toBeInTheDocument(),
       animated
     );
 
@@ -1766,7 +1783,7 @@ export const ComposeContacts: Story = {
       ).toBeVisible();
       await expect(
         body.getByRole("button", { name: "Remove someone@elsewhere.org" })
-      ).toBeVisible();
+      ).toBeInTheDocument();
     }, animated);
     await userEvent.click(body.getByRole("button", { name: "Send" }));
     await waitFor(

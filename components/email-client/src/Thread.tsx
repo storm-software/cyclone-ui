@@ -261,7 +261,7 @@ const Message = ({
                     disabled={sending}
                     onPress={onSendDraft}>
                     <Button.Icon>
-                      <Send variant="filled" />
+                      <Send variant="regular" />
                     </Button.Icon>
                     <Button.Text>{sending ? "Sending..." : "Send"}</Button.Text>
                   </Button>
@@ -534,7 +534,7 @@ export const Thread = ({
                 disabled={sendingId !== null}
                 onPress={() => void sendDraft(email)}>
                 <Button.Icon>
-                  <Send variant="filled" />
+                  <Send variant="regular" />
                 </Button.Icon>
                 <Button.Text>{sendingId ? "Sending..." : "Send"}</Button.Text>
               </Button>

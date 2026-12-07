@@ -29,7 +29,7 @@ import {
   useFieldVariant,
   useFormControl
 } from "@cyclone-ui/helpers";
-import { Calendar as CalendarIcon } from "@cyclone-ui/icons";
+import { CalendarVariant as CalendarIcon } from "@cyclone-ui/icons";
 import type { InputContextProps } from "@cyclone-ui/input";
 import { Input } from "@cyclone-ui/input";
 import { Popover } from "@cyclone-ui/popover";

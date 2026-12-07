@@ -73,8 +73,14 @@ const CONTEXT_MENU_STYLES = `
   outline: none;
 }
 
+/* A \`<button>\` item would otherwise center its text, unlike a link item. */
+[data-context-menu-item] {
+  text-align: start;
+}
+
 [data-context-menu-narrow]:not(:has([data-context-menu-item-adorned])) [data-context-menu-item-group] {
   justify-content: center;
+  text-align: center;
 }
 `;
 

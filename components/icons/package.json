@@ -711,6 +711,10 @@
       "import": "./dist/icons/Calendar.mjs",
       "require": "./dist/icons/Calendar.cjs"
     },
+    "./icons/CalendarVariant": {
+      "import": "./dist/icons/CalendarVariant.mjs",
+      "require": "./dist/icons/CalendarVariant.cjs"
+    },
     "./icons/Camera": {
       "import": "./dist/icons/Camera.mjs",
       "require": "./dist/icons/Camera.cjs"

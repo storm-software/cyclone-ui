@@ -289,7 +289,9 @@ export const ScheduleEventModal = ({
               </Field>
               <Field name="attendees">
                 <Field.Label>Attendees</Field.Label>
-                <TagPicker placeholder="Add someone" />
+                {/* Ghost pills, like the email client's recipients: the
+                    remove X shows on hover. */}
+                <TagPicker placeholder="Add someone" tagVariant="ghost" />
               </Field>
               <Field name="date" required={true}>
                 <Field.Label>Date</Field.Label>

@@ -1028,7 +1028,7 @@ const ButtonHoverBackground = styled(YStack, {
         bottom: 0,
         left: 0,
         opacity: 0,
-        backgroundColor: "secondary"
+        backgroundColor: "secondary-active"
       },
 
       cascade: {
@@ -1330,9 +1330,9 @@ const ButtonContainerImpl = createStyledHOC(
         {(variant === "ghost" || variant === "quaternary") && (
           <ButtonHoverBackground
             effect="ghost"
-            // `quaternary` hovers in the base theme's ghost shade, whatever the
-            // button's theme; its content keeps the button theme's colors.
-            theme={variant === "quaternary" ? "base" : undefined}
+            // Hovers in the base theme's ghost shade, whatever the button's
+            // theme; its content keeps the button theme's colors.
+            theme="base"
             circular={circular}
             rounded={rounded}
             position="absolute"

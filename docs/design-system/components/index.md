@@ -154,6 +154,8 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Radar Chart](./radar-chart.md) | A composable radar chart built on Recharts and the shared Cyclone chart parts. |
 | [Radial Chart](./radial-chart.md) | A composable radial bar chart built on Recharts and the shared Cyclone chart parts. |
 | [Sankey Chart](./sankey-chart.md) | A composable Sankey diagram built on Recharts and the shared Cyclone chart parts. |
+| [Heartbeat Chart](./heartbeat-chart.md) | A row of uptime bars colored by a monitored service's health, with a details card for each bar. |
+| [Heatmap Chart](./heatmap-chart.md) | A GitHub-style calendar heatmap built on Recharts, with one square per day colored by its value. |
 
 ## Text
 

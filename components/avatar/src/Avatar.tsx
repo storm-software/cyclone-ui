@@ -31,7 +31,11 @@ import { useEffect, useRef, useState } from "react";
 import { AvatarCropModal } from "./AvatarCropModal";
 import type { AvatarDetails } from "./AvatarDetailsCard";
 import { AvatarDetailsCard } from "./AvatarDetailsCard";
-import { getAvatarColor, getAvatarInitials } from "./utilities";
+import {
+  getAvatarColor,
+  getAvatarInitials,
+  getAvatarTextColor
+} from "./utilities";
 
 export type {
   AvatarDetails,
@@ -159,7 +163,7 @@ const AvatarUploadButton = styled(View, {
 
 export interface AvatarProps extends Omit<
   GetProps<typeof TamaguiAvatar>,
-  "size" | "children"
+  "size" | "children" | "color"
 > {
   /** The image URL. The fallback shows while it loads, and when it is missing or fails. */
   src?: string | null;
@@ -185,11 +189,11 @@ export interface AvatarProps extends Omit<
   fallback?: ReactNode;
 
   /**
-   * Fills the fallback with a color from the topography palette, picked from `name`, so the same name always gets the same color. Has no effect without a `name`.
+   * The fallback's background. `true` picks a color from the topography palette by `name`, so the same name always gets the same color (without a `name` the fallback is `surface-active`). `false` gives `surface-active`. A color value, such as `"#80C8C1"` or a color token, is used as is (a palette color also gets its contrasting text color).
    *
-   * @defaultValue false
+   * @defaultValue true
    */
-  colored?: boolean;
+  color?: boolean | GetProps<typeof View>["backgroundColor"];
 
   /**
    * Shows a status dot (a `Badge` in this color, such as `"success"` for online) on the bottom-right edge, cut out of the avatar by a transparent ring.
@@ -226,7 +230,7 @@ export const Avatar = ({
   size = "md",
   circular = true,
   fallback,
-  colored = true,
+  color: colorProp = true,
   status,
   statusLabel,
   editable = false,
@@ -269,7 +273,22 @@ export const Avatar = ({
   const imageSrc = preview ?? src ?? undefined;
   const sizes = AVATAR_SIZES[size];
   const initials = name ? getAvatarInitials(name) : "";
-  const color = colored && name ? getAvatarColor(name) : undefined;
+  const color =
+    colorProp === true
+      ? name
+        ? getAvatarColor(name)
+        : undefined
+      : colorProp
+        ? {
+            background: colorProp,
+            // Palette colors get their contrasting text. Others keep the
+            // themed text; pass `fallback` if it doesn't contrast.
+            color:
+              typeof colorProp === "string"
+                ? getAvatarTextColor(colorProp)
+                : undefined
+          }
+        : undefined;
   const label = [name, status && statusLabel].filter(Boolean).join(", ");
   // An editable avatar's hover reveals its upload button instead.
   const card = editable ? undefined : details;
@@ -325,7 +344,7 @@ export const Avatar = ({
         {...layer}
         alignItems="center"
         justifyContent="center"
-        backgroundColor={color?.background ?? "sunken"}
+        backgroundColor={color?.background ?? "surface-active"}
         {...(label
           ? { role: "img", "aria-label": label }
           : { "aria-hidden": true })}>
@@ -420,7 +439,7 @@ export const Avatar = ({
           size="xl"
           circular={circular}
           fallback={fallback}
-          colored={colored}
+          color={colorProp}
           status={status}
           statusLabel={statusLabel}
         />

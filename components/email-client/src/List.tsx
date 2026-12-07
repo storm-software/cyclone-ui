@@ -463,7 +463,7 @@ const RefreshButton = ({
         disabled={refreshing}
         // Muted at rest; full color on hover, press, and while it spins or
         // refreshes (over the disabled color).
-        color={spinning || refreshing ? "primary" : "ink-inactive"}
+        color={spinning || refreshing ? "primary" : "emphasis"}
         className={
           refreshing
             ? "cyclone-email-refresh-loop"
@@ -542,7 +542,7 @@ const Pager = ({
       paddingVertical="2xl"
       borderTopWidth={1}
       borderTopColor="hairline">
-      <BodyText size="sm" color="subtle" fontVariant={["tabular-nums"]}>
+      <BodyText size="sm" color="emphasis" fontVariant={["tabular-nums"]}>
         Showing {pageIndex * pageSize + 1}–
         {Math.min(totalCount, (pageIndex + 1) * pageSize)} of {totalCount}
       </BodyText>
@@ -646,7 +646,7 @@ export const List = ({
           {count > 0 ? (
             <BodyText
               size="sm"
-              color="subtle"
+              color="emphasis"
               display="flex max-sm:none"
               fontVariant={["tabular-nums"]}>
               {filters.length > 0 && totalCount === undefined

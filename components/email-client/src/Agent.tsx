@@ -127,8 +127,9 @@ const AgentAvatar = (
   <Avatar
     size="xs"
     aria-hidden={true}
+    color="transparent"
     fallback={
-      <Text display="flex" color="ink">
+      <Text display="flex" color="emphasis">
         <Stormie size={24} color="currentColor" variant="filled" />
       </Text>
     }
@@ -188,13 +189,13 @@ export const AgentChat = ({
       <EmailClientBar minHeight={52} gap="xl">
         <View
           theme="discovery"
-          paddingHorizontal="xl"
-          paddingVertical="xs"
+          paddingHorizontal="lg"
+          paddingVertical="md"
           borderRadius="tag"
           backgroundColor="primary/15">
           <AiGenerate2Alt aria-hidden={true} size={16} color="primary" />
         </View>
-        <BodyText size="sm" color="ink" fontWeight="500" flex={1}>
+        <BodyText size="sm" color="emphasis" fontWeight="medium" flex={1}>
           Email Agent
         </BodyText>
         {onClear && messages.length > 0 ? (
@@ -252,57 +253,61 @@ export const AgentChat = ({
                   <PromptMessage
                     from={user ? "user" : "assistant"}
                     avatar={user ? userAvatar : AgentAvatar}>
-                    {message.parts.map((part, index) => {
-                      const key = `${message.id}-${index}`;
-                      const tool = toolName(part);
-                      if (tool) {
-                        const info = TOOLS[tool] ?? {
-                          label: tool,
-                          icon: Wrench
-                        };
-                        const done = DONE.has(part.state ?? "");
+                    <View flexDirection="column" gap="4xl">
+                      <View flexDirection="column" gap="xs">
+                        {message.parts.map((part, index) => {
+                          const key = `${message.id}-${index}`;
+                          const tool = toolName(part);
+                          if (tool) {
+                            const info = TOOLS[tool] ?? {
+                              label: tool,
+                              icon: Wrench
+                            };
+                            const done = DONE.has(part.state ?? "");
 
-                        return (
-                          <Trace.Line
-                            key={key}
-                            status={done ? undefined : "running"}>
-                            <Trace.Icon>
-                              <info.icon />
-                            </Trace.Icon>
-                            <Trace.Title>{info.label}</Trace.Title>
-                            {done ? (
-                              <View theme="success">
-                                <ConfirmCircle
-                                  aria-label="Done"
-                                  size={14}
-                                  color="primary"
-                                />
-                              </View>
-                            ) : null}
-                          </Trace.Line>
-                        );
-                      }
+                            return (
+                              <Trace.Line
+                                key={key}
+                                status={done ? undefined : "running"}>
+                                <Trace.Icon>
+                                  <info.icon />
+                                </Trace.Icon>
+                                <Trace.Title>{info.label}</Trace.Title>
+                                {done ? (
+                                  <View theme="success">
+                                    <ConfirmCircle
+                                      aria-label="Done"
+                                      size={14}
+                                      color="primary"
+                                    />
+                                  </View>
+                                ) : null}
+                              </Trace.Line>
+                            );
+                          }
 
-                      return part.type === "text" && part.text?.trim() ? (
-                        <PromptMessage.Content key={key}>
-                          {part.text}
-                        </PromptMessage.Content>
-                      ) : null;
-                    })}
-                    {!user && drafted && onEditDraft ? (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        flexGrow={0}
-                        alignSelf="flex-start"
-                        disabled={busy && message === last}
-                        onPress={() => onEditDraft(message)}>
-                        <Button.Icon>
-                          <Pencil />
-                        </Button.Icon>
-                        <Button.Text>Edit & send in composer</Button.Text>
-                      </Button>
-                    ) : null}
+                          return part.type === "text" && part.text?.trim() ? (
+                            <PromptMessage.Content key={key}>
+                              {part.text}
+                            </PromptMessage.Content>
+                          ) : null;
+                        })}
+                      </View>
+                      {!user && drafted && onEditDraft ? (
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          flexGrow={0}
+                          alignSelf="flex-start"
+                          disabled={busy && message === last}
+                          onPress={() => onEditDraft(message)}>
+                          <Button.Icon>
+                            <Pencil />
+                          </Button.Icon>
+                          <Button.Text>Edit & send in composer</Button.Text>
+                        </Button>
+                      ) : null}
+                    </View>
                   </PromptMessage>
                 </AIChat.Item>
               );
@@ -376,7 +381,11 @@ export const McpPanel = ({
               />
             </View>
             <View>
-              <BodyText render="h3" size="sm" color="emphasis" fontWeight="medium">
+              <BodyText
+                render="h3"
+                size="sm"
+                color="emphasis"
+                fontWeight="medium">
                 Connect via MCP
               </BodyText>
               <BodyText size="xs" color="subtle">

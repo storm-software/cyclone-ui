@@ -91,10 +91,10 @@ const PromptCard = ({ placeholder }: { placeholder: string }) => {
     <Card
       title={
         <>
-          <Text display="flex" color="subtle">
-            <Stormie aria-hidden={true} size={16} color="currentColor" />
+          <Text display="flex" color="emphasis">
+            <Stormie aria-hidden={true} size={24} color="currentColor" variant="filled" />
           </Text>
-          <BodyText render="h2" size="sm" color="emphasis" fontWeight="500">
+          <BodyText render="h2" size="md" color="emphasis" fontWeight="medium">
             AI Agent Prompt
           </BodyText>
         </>

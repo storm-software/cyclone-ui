@@ -177,6 +177,7 @@ import { BuyMeACoffee } from "./icons/BuyMeACoffee";
 import { Cachyos } from "./icons/Cachyos";
 import { Cake } from "./icons/Cake";
 import { Calendar } from "./icons/Calendar";
+import { CalendarVariant } from "./icons/CalendarVariant";
 import { Camera } from "./icons/Camera";
 import { Cancel } from "./icons/Cancel";
 import { CardAccountDetails } from "./icons/CardAccountDetails";
@@ -1286,6 +1287,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Cachyos,
   Cake,
   Calendar,
+  CalendarVariant,
   Camera,
   Cancel,
   CardAccountDetails,

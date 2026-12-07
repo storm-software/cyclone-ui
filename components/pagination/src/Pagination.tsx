@@ -127,7 +127,7 @@ export const Pagination = createStyledHOC(
         )}
 
         <Button
-          variant={currentPage === 1 ? "outlined" : "ghost"}
+          variant={currentPage === 1 ? "quaternary" : "ghost"}
           theme={theme}
           size={size}
           paddingHorizontal="zero"
@@ -143,7 +143,7 @@ export const Pagination = createStyledHOC(
 
         {pageCount > 1 && (
           <Button
-            variant={currentPage === 2 ? "outlined" : "ghost"}
+            variant={currentPage === 2 ? "quaternary" : "ghost"}
             theme={theme}
             size={size}
             paddingHorizontal="zero"
@@ -165,7 +165,7 @@ export const Pagination = createStyledHOC(
             variant={
               currentPage === 3 ||
               (currentPage > 3 && currentPage < pageCount - 1 && pageCount > 5)
-                ? "outlined"
+                ? "quaternary"
                 : "ghost"
             }
             theme={theme}
@@ -189,7 +189,7 @@ export const Pagination = createStyledHOC(
             variant={
               (currentPage === 4 && pageCount < 5) ||
               currentPage === pageCount - 1
-                ? "outlined"
+                ? "quaternary"
                 : "ghost"
             }
             theme={theme}
@@ -214,7 +214,7 @@ export const Pagination = createStyledHOC(
 
         {pageCount > 4 && (
           <Button
-            variant={currentPage === pageCount ? "outlined" : "ghost"}
+            variant={currentPage === pageCount ? "quaternary" : "ghost"}
             theme={theme}
             {...props}
             size={size}

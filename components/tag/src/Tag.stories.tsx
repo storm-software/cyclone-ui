@@ -109,6 +109,39 @@ export const PressableTertiary: Story = {
   }
 };
 
+export const Ghost: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "ghost"
+  }
+};
+
+export const PressableGhost: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "ghost",
+    pressable: true
+  }
+};
+
+export const PressableErrorGhost: Story = {
+  args: {
+    children: "Tag Text",
+    theme: "danger",
+    variant: "ghost",
+    pressable: true
+  }
+};
+
+export const RemovableGhost: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "ghost",
+    removable: true,
+    removeButtonLabel: "Remove Tag Text"
+  }
+};
+
 export const Pressable: Story = {
   args: {
     children: "Tag Text",

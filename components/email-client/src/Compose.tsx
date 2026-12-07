@@ -25,6 +25,7 @@ import { Button } from "@cyclone-ui/button";
 import { Collapsible } from "@cyclone-ui/collapsible";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { DatePicker, parse as parseDate } from "@cyclone-ui/date-picker";
+import { DropdownButton } from "@cyclone-ui/dropdown-button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import type { IconProps } from "@cyclone-ui/icons";
@@ -48,7 +49,6 @@ import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Select } from "@cyclone-ui/select";
 import { Skeleton } from "@cyclone-ui/skeleton";
 import { FormApi } from "@cyclone-ui/state/form";
-import { Switch } from "@cyclone-ui/switch";
 import { parse as parseTime, TimePicker } from "@cyclone-ui/time-picker";
 import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
@@ -93,6 +93,12 @@ const ICONS: Record<EmailClientComposeMode, ComponentType<IconProps>> = {
   "reply-all": ReplyAll,
   forward: Share
 };
+
+const PENDING_LABELS = {
+  send: "Sending...",
+  schedule: "Scheduling...",
+  draft: "Saving..."
+} as const;
 
 /** How long the preview waits for typing to stop before rendering, in ms. */
 const PREVIEW_DELAY = 300;
@@ -352,12 +358,12 @@ export interface EmailClientComposeProps extends ViewProps {
    */
   templates?: EmailClientTemplate[];
   /**
-   * Sends the email, or schedules it for its `scheduledAt` when Send later is
-   * on. Return a promise to show "Sending..." until it settles; a rejection's
-   * message shows above the form.
+   * Sends the email, or schedules it for its `scheduledAt` when it comes from
+   * Schedule Send. Return a promise to show "Sending..." until it settles; a
+   * rejection's message shows above the form.
    */
   onSend: (values: EmailClientComposeValues) => void | Promise<void>;
-  /** Shows a Save as Draft button. */
+  /** Adds Save as Draft to the Send button's menu. */
   onSaveDraft?: (values: EmailClientComposeValues) => void | Promise<void>;
   /** Closes the form, from Discard, the close button or the modal. */
   onDiscard?: () => void;
@@ -371,9 +377,9 @@ export interface EmailClientComposeProps extends ViewProps {
 
 /**
  * A form to write an email: To (with CC and BCC in a collapsible) and Subject
- * fields, a rich text editor for the message, a Send later switch with the
- * day and time to send it, and Discard, Save as Draft and Send (or Schedule)
- * buttons. It sits in the split view's panel or opens as a modal.
+ * fields, a rich text editor for the message, Discard, and a Send button whose
+ * menu has Save as Draft and Schedule Send (a dialog with the day and time to
+ * send it). It sits in the split view's panel or opens as a modal.
  */
 export const Compose = ({
   variant = "panel",
@@ -393,26 +399,38 @@ export const Compose = ({
   const [body, setBody] = useState(
     initialValues?.template ? "" : (initialValues?.body ?? "")
   );
-  const [pending, setPending] = useState<"send" | "draft" | null>(null);
+  const [pending, setPending] = useState<"send" | "schedule" | "draft" | null>(
+    null
+  );
+  const sending = pending === "send" || pending === "schedule";
   const [error, setError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
-  const [initial] = useState(() => {
+  // Schedule Send's dialog, opened once the email itself is valid.
+  const [scheduling, setScheduling] = useState(false);
+  const scheduleIntentRef = useRef(false);
+  // The menu's last pick, read once as it closes.
+  const pickRef = useRef<string | null>(null);
+  const [schedule] = useState(() => {
     const scheduled = initialValues?.scheduledAt
       ? new Date(initialValues.scheduledAt)
       : null;
-    // Send later starts at tomorrow, 8:00 AM.
+    // Starts at tomorrow, 8:00 AM.
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
+
+    return {
+      sendDate: scheduled ?? tomorrow,
+      sendTime: (scheduled && parseTime(scheduled)) ?? "08:00"
+    };
+  });
+  const [initial] = useState(() => {
     const values: Record<string, unknown> = {
       // One recipient per pill.
       to: splitEmailList(initialValues?.to),
       cc: initialValues?.cc ?? "",
       bcc: initialValues?.bcc ?? "",
       subject: initialValues?.subject ?? "",
-      template: initialValues?.template ?? "",
-      sendLater: Boolean(scheduled),
-      sendDate: scheduled ?? tomorrow,
-      sendTime: (scheduled && parseTime(scheduled)) ?? "08:00"
+      template: initialValues?.template ?? ""
     };
     // Every template's fields start at their defaults, or a draft's props.
     for (const item of templates ?? []) {
@@ -434,7 +452,6 @@ export const Compose = ({
   // The latest field values, for Save as Draft.
   const fieldsRef = useRef<Record<string, unknown>>({ ...initial });
   const [templateId, setTemplateId] = useState(String(initial.template));
-  const [later, setLater] = useState(Boolean(initial.sendLater));
   const template = templates?.find(item => item.id === templateId);
   const { fields, error: fieldsError } = useMemo(
     () => (template ? readTemplateFields(template) : { fields: [] }),
@@ -492,9 +509,10 @@ export const Compose = ({
   }, [template, fieldsError, missing.length, templateProps]);
 
   const run = async (
-    kind: "send" | "draft",
+    kind: "send" | "schedule" | "draft",
     action: (values: EmailClientComposeValues) => void | Promise<void>,
-    fallback: string
+    fallback: string,
+    sendAt?: Date | null
   ) => {
     setPending(kind);
     setError(null);
@@ -503,11 +521,8 @@ export const Compose = ({
         throw new Error(fieldsError);
       }
       const values = fieldsRef.current;
-      const sendAt = values.sendLater
-        ? getSendAt(values.sendDate, values.sendTime)
-        : null;
-      // The time can pass while the email is written.
-      if (kind === "send" && sendAt && sendAt.getTime() <= Date.now()) {
+      // The time can pass while the dialog is open.
+      if (kind === "schedule" && (sendAt?.getTime() ?? 0) <= Date.now()) {
         throw new Error("Pick a time in the future to schedule the email.");
       }
       // Rendered again from the submitted values, which can be newer than
@@ -536,9 +551,12 @@ export const Compose = ({
   };
   // `Form` keeps the `onSubmit` it mounted with, so it sends through this,
   // which always holds the latest message, template and `onSend`.
-  const sendRef = useRef<() => Promise<void>>(undefined);
+  const sendRef = useRef<(sendAt?: Date | null) => Promise<void>>(undefined);
   useEffect(() => {
-    sendRef.current = () => run("send", onSend, "Failed to send email.");
+    sendRef.current = sendAt =>
+      sendAt === undefined
+        ? run("send", onSend, "Failed to send email.")
+        : run("schedule", onSend, "Failed to schedule email.", sendAt);
   });
 
   const form = (
@@ -552,12 +570,17 @@ export const Compose = ({
           const values = context.get(context.atoms.values);
           Object.assign(fieldsRef.current, values);
           setTemplateId(String(values.template ?? ""));
-          setLater(Boolean(values.sendLater));
           setTemplateValues(toTemplateValues(values));
         }
       }}
       onSubmit={async ({ get, atoms }) => {
         Object.assign(fieldsRef.current, get(atoms.values));
+        // Schedule Send submits first, so the dialog opens on a valid email.
+        if (scheduleIntentRef.current) {
+          scheduleIntentRef.current = false;
+          setScheduling(true);
+          return;
+        }
         await sendRef.current?.();
       }}>
       <View gap="4xl" width="100%">
@@ -657,7 +680,7 @@ export const Compose = ({
           )
         )}
         <View gap="xl">
-          <BodyText size="sm" color="emphasis" fontWeight="500">
+          <BodyText size="sm" color="emphasis" fontWeight="medium" paddingBottom="lg" paddingHorizontal="2xl">
             {template ? "Preview" : "Message"}
           </BodyText>
           {!template ? (
@@ -688,17 +711,31 @@ export const Compose = ({
             <EmailBody html={html} title={`${template.label} preview`} />
           )}
         </View>
-        <View gap="4xl">
-          <Field name="sendLater" size="sm">
-            <View flexDirection="row" alignItems="flex-start" gap="xl">
-              <Switch size="sm" />
-              <View flex={1} minWidth={0}>
-                <Field.Label paddingBottom={0}>Send later</Field.Label>
-                <Field.Details>Pick the day and time it goes out</Field.Details>
-              </View>
-            </View>
-          </Field>
-          {later ? (
+      </View>
+    </Form>
+  );
+
+  const scheduleName = `${formName}-schedule`;
+  const scheduleDialog = (
+    <Modal open={scheduling} onOpenChange={setScheduling}>
+      <Modal.Frame>
+        <Modal.Content>
+          <Modal.Header closable={true}>
+            <Modal.Title>Schedule Send</Modal.Title>
+          </Modal.Header>
+          <EmailClientFocusFirstField />
+          <Form
+            name={scheduleName}
+            initialValues={schedule}
+            // Keeps the pick if scheduling fails.
+            resetOnSubmit={false}
+            onSubmit={({ get, atoms }) => {
+              const values = get(atoms.values);
+              setScheduling(false);
+              void sendRef.current?.(
+                getSendAt(values.sendDate, values.sendTime)
+              );
+            }}>
             <View flexDirection="row" alignItems="flex-start" gap="4xl">
               <View flex={1} minWidth={0}>
                 <Field name="sendDate" size="sm" required={true}>
@@ -710,10 +747,28 @@ export const Compose = ({
                 <SendTimeField />
               </View>
             </View>
-          ) : null}
-        </View>
-      </View>
-    </Form>
+          </Form>
+        </Modal.Content>
+        <Modal.Footer>
+          <Modal.Footer.Actions.Secondary>
+            <Button variant="quaternary" onPress={() => setScheduling(false)}>
+              <Button.Text>Cancel</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Secondary>
+          <Modal.Footer.Actions.Primary>
+            <Button
+              variant="primary"
+              type="submit"
+              {...({ form: scheduleName } as object)}>
+              <Button.Icon>
+                <Clock />
+              </Button.Icon>
+              <Button.Text>Schedule</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Primary>
+        </Modal.Footer>
+      </Modal.Frame>
+    </Modal>
   );
 
   // Buttons grow to fill a modal's footer groups, not the panel's bar.
@@ -721,10 +776,10 @@ export const Compose = ({
   const discard = (
     <Button
       theme="danger"
-      variant={variant === "modal" ? "secondary" : "ghost"}
+      variant="ghost"
       size="sm"
       flexGrow={grow}
-      disabled={pending === "send"}
+      disabled={sending}
       onPress={() => setDiscarding(true)}>
       <Button.Icon>
         <Trash />
@@ -743,41 +798,58 @@ export const Compose = ({
     />
   );
   const actions = (
-    <>
-      {onSaveDraft ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          flexGrow={grow}
-          disabled={pending !== null}
-          onPress={() => run("draft", onSaveDraft, "Failed to save draft.")}>
-          <Button.Icon>
-            <Save />
-          </Button.Icon>
-          <Button.Text>
-            {pending === "draft" ? "Saving..." : "Save as Draft"}
-          </Button.Text>
-        </Button>
-      ) : null}
-      <Button
-        variant="primary"
-        size="sm"
-        flexGrow={grow}
-        type="submit"
-        disabled={pending !== null}
-        {...({ form: formName } as object)}>
-        <Button.Icon>{later ? <Clock /> : <Send variant="filled" />}</Button.Icon>
-        <Button.Text>
-          {later
-            ? pending === "send"
-              ? "Scheduling..."
-              : "Schedule"
-            : pending === "send"
-              ? "Sending..."
-              : "Send"}
-        </Button.Text>
-      </Button>
-    </>
+    <DropdownButton
+      variant="primary"
+      size="sm"
+      flexGrow={grow}
+      type="submit"
+      disabled={pending !== null}
+      menuLabel="More send options"
+      {...({ form: formName } as object)}
+      // A Schedule Send the form rejected mustn't turn Send into one.
+      onPress={() => {
+        scheduleIntentRef.current = false;
+      }}
+      // Schedule Send submits once the menu is gone, so focus can move to
+      // the first invalid field or the dialog instead of the chevron (which
+      // could close the dialog).
+      onCloseAutoFocus={event => {
+        if (pickRef.current === "schedule") {
+          event.cancel();
+          scheduleIntentRef.current = true;
+          (
+            document.getElementById(formName) as HTMLFormElement | null
+          )?.requestSubmit();
+        }
+        pickRef.current = null;
+      }}
+      onValueChange={value => {
+        pickRef.current = value;
+        if (value === "draft" && onSaveDraft) {
+          void run("draft", onSaveDraft, "Failed to save draft.");
+        }
+      }}
+      items={[
+        onSaveDraft ? (
+          <ContextMenu.Item key="draft" value="draft">
+            <ContextMenu.Item.Icon display="flex" alignItems="center">
+              <Save size="2xl" color="currentColor" />
+            </ContextMenu.Item.Icon>
+            <ContextMenu.Item.Label>Save as Draft</ContextMenu.Item.Label>
+          </ContextMenu.Item>
+        ) : null,
+        <ContextMenu.Item key="schedule" value="schedule">
+          <ContextMenu.Item.Icon display="flex" alignItems="center">
+            <Clock size="2xl" color="currentColor" />
+          </ContextMenu.Item.Icon>
+          <ContextMenu.Item.Label>Schedule Send</ContextMenu.Item.Label>
+        </ContextMenu.Item>
+      ]}>
+      <Button.Icon>
+        <Send variant="regular" />
+      </Button.Icon>
+      <Button.Text>{pending ? PENDING_LABELS[pending] : "Send"}</Button.Text>
+    </DropdownButton>
   );
 
   if (variant === "modal") {
@@ -785,7 +857,7 @@ export const Compose = ({
       <Modal
         open={open}
         onOpenChange={next => {
-          if (!next && pending !== "send") {
+          if (!next && !sending) {
             onDiscard?.();
           }
         }}>
@@ -807,6 +879,7 @@ export const Compose = ({
           </Modal.Footer>
         </Modal.Frame>
         {discardConfirm}
+        {scheduleDialog}
       </Modal>
     );
   }
@@ -820,7 +893,7 @@ export const Compose = ({
         {onDiscard ? (
           <EmailClientIconButton
             label="Close compose"
-            disabled={pending === "send"}
+            disabled={sending}
             onPress={onDiscard}>
             <Close />
           </EmailClientIconButton>
@@ -848,6 +921,7 @@ export const Compose = ({
         {actions}
       </View>
       {onDiscard ? discardConfirm : null}
+      {scheduleDialog}
     </View>
   );
 };

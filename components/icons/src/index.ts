@@ -185,6 +185,7 @@ export { BuyMeACoffee } from "./icons/BuyMeACoffee";
 export { Cachyos } from "./icons/Cachyos";
 export { Cake } from "./icons/Cake";
 export { Calendar } from "./icons/Calendar";
+export { CalendarVariant } from "./icons/CalendarVariant";
 export { Camera } from "./icons/Camera";
 export { Cancel } from "./icons/Cancel";
 export { CardAccountDetails } from "./icons/CardAccountDetails";

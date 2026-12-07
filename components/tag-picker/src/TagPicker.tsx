@@ -273,13 +273,15 @@ const TagPickerItem = ({
       paddingHorizontal={geometry.tagPaddingHorizontal}
       opacity={disabled ? 0.6 : undefined}>
       {start ? (
-        // Pulled toward the pill's edge, as `Tag`'s remove button is on the
-        // other side: an `xs` avatar sits as far from the edge as from the
-        // top and bottom.
+        // A pill-height square at the pill's edge, as `Tag`'s remove button is
+        // pulled toward the other side: content of any size (an `xs` or `2xs`
+        // avatar) sits as far from the edge as from the top and bottom. A
+        // fixed 24px offset pulled smaller avatars past the clipped edge.
         <View
-          marginLeft={
-            (geometry.tagHeight - 24) / 2 - geometry.tagPaddingHorizontal
-          }
+          width={geometry.tagHeight}
+          alignItems="center"
+          justifyContent="center"
+          marginLeft={-geometry.tagPaddingHorizontal}
           marginRight={geometry.tagPaddingHorizontal / 2}>
           {start}
         </View>

@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import {
   Briefcase,
@@ -30,6 +31,7 @@ import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import type { AvatarDetails, AvatarProps, AvatarSize } from "./Avatar";
 import { Avatar } from "./Avatar";
+import { AVATAR_COLORS } from "./utilities";
 
 const PHOTO = "https://i.pravatar.cc/300?img=47";
 const SIZES: AvatarSize[] = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"];
@@ -81,7 +83,7 @@ const NAMES = [
 
 /** Each name always gets the same color from the topography palette. */
 export const Colored: Story = {
-  args: { src: undefined, colored: true },
+  args: { src: undefined, color: true },
   render: (args: AvatarProps) => (
     <Row>
       {NAMES.map(name => (
@@ -89,6 +91,28 @@ export const Colored: Story = {
       ))}
     </Row>
   )
+};
+
+/** Every color `color={true}` can pick from a name, with its hex value. */
+export const AllColors: Story = {
+  args: { src: undefined },
+  render: (args: AvatarProps) => (
+    <Row>
+      {AVATAR_COLORS.map(color => (
+        <View key={color} alignItems="center" gap="md">
+          <Avatar {...args} color={color} />
+          <BodyText size="xs" color="subtle">
+            {color}
+          </BodyText>
+        </View>
+      ))}
+    </Row>
+  )
+};
+
+/** A `color` value replaces the palette pick. */
+export const CustomColor: Story = {
+  args: { src: undefined, color: "#80C8C1" }
 };
 
 export const Icon: Story = {

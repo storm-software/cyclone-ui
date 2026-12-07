@@ -32,7 +32,7 @@ import {
   Pencil,
   Plus,
   Search,
-  Stormie
+  Ai
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
@@ -600,7 +600,7 @@ const EmailClientHeader = ({
               <EmailClientIconToggle
                 label={agentOpen ? "Hide agent panel" : "Show agent panel"}
                 pressed={agentOpen}
-                icon={Stormie}
+                icon={Ai}
                 onPressedChange={onAgentOpenChange}
               />
             </View>

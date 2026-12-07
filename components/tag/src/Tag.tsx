@@ -62,7 +62,11 @@ import type { ViewStyle } from "react-native";
 
 export type TagSize = SizeTokens | number;
 
-export type TagVariant = ContainerVariant;
+/**
+ * A `Container` variant, or `ghost`: no fill or border, with a `secondary`
+ * wash on hover when pressable (like `Button`'s `ghost`).
+ */
+export type TagVariant = ContainerVariant | "ghost";
 
 /**
  * The `Container` props that style the tag's surface; `noise` is too fine to
@@ -93,7 +97,8 @@ export interface TagContextProps {
   /**
    * The tag's surface, drawn by a `Container` of the variant (see `Button`):
    * the text is `on-primary` on `primary`, `on-secondary` on `secondary`, and
-   * `primary` on the others
+   * `primary` on the others. `ghost` draws no surface, only a hover wash when
+   * pressable
    *
    * @defaultValue "primary"
    */
@@ -173,7 +178,10 @@ const getTextColor = (
 ) =>
   isOutlined(variant, outlined)
     ? getOutlineColor(variant)
-    : (getContainerForeground(variant ?? "primary", themeName) ?? "primary");
+    : ((variant === "ghost"
+        ? undefined
+        : getContainerForeground(variant ?? "primary", themeName)) ??
+      "primary");
 
 // The hovered counterpart of a variant color; the `on*` text colors have none.
 const getHoveredColor = (color: string) =>
@@ -351,7 +359,9 @@ const TagText = createStyledHOC(
       useThemeName()
     );
     const baseColor = color ?? themeColor;
-    const hoveredColor = getHoveredColor(themeColor);
+    // A ghost tag keeps its text color on hover, like a ghost `Button`.
+    const hoveredColor =
+      context.variant === "ghost" ? undefined : getHoveredColor(themeColor);
     const textSize = (size ?? context.size) as FontSizeTokens | number | true;
 
     // Only plain text can be edited.
@@ -733,17 +743,35 @@ const TagFrameImpl = createStyledHOC(
               pressable={pressable}
               size={size}
               variant={variant}>
-              <ContainerBackground
-                variant={outline ? "outlined" : variant}
-                shadowStyle={props.shadowStyle}
-                transition="200ms"
-                glass={glass}
-                accented={accented}
-                hoverGroup={pressable ? "tag" : undefined}
-                {...(outline && {
-                  borderColor: withHover(getOutlineColor(variant))
-                })}
-              />
+              {variant === "ghost" && !outline ? (
+                // `Button`'s ghost hover layer: a `secondary` wash in the base
+                // theme, whatever the tag's theme, shown only on a pressable
+                // tag.
+                <View
+                  theme="base"
+                  position="absolute"
+                  inset={0}
+                  zIndex={-1}
+                  pointerEvents="none"
+                  borderRadius="inherit"
+                  aria-hidden={true}
+                  transition="500ms"
+                  backgroundColor="secondary"
+                  opacity={pressable ? "0 group-hover/tag:0.75" : 0}
+                />
+              ) : (
+                <ContainerBackground
+                  variant={outline ? "outlined" : variant}
+                  shadowStyle={props.shadowStyle}
+                  transition="200ms"
+                  glass={glass}
+                  accented={accented}
+                  hoverGroup={pressable ? "tag" : undefined}
+                  {...(outline && {
+                    borderColor: withHover(getOutlineColor(variant))
+                  })}
+                />
+              )}
               {pressable && ripple.ripples}
               <TagEditContext.Provider
                 value={
@@ -769,6 +797,16 @@ const TagFrameImpl = createStyledHOC(
                   onMouseLeave={() => setRemoveHovered(false)}
                   onFocus={() => setRemoveFocused(true)}
                   onBlur={() => setRemoveFocused(false)}
+                  {...(variant === "ghost" && {
+                    // A ghost tag shows its remove button only on hover (like
+                    // `Anchor`'s permalink), on focus, and always on touch
+                    // screens. Focus comes from state: the `danger` theme swap
+                    // on focus drops a `focus:` pseudo style.
+                    opacity: removeFocused
+                      ? 1
+                      : "0 group-hover/tag:1 touchable:1",
+                    transition: "opacity 200ms ease-out"
+                  })}
                 />
               )}
             </TagFrame>

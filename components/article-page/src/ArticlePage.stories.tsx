@@ -201,7 +201,6 @@ const StoryHeader = () => (
         <Avatar
           size="lg"
           name={storyArticle.author}
-          colored={true}
           details={{
             username: "mreyes",
             description: "Design systems lead at Storm Software."
