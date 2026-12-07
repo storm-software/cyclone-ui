@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Light High Contrast)."
 
 # Components
 
-178 `component` items in the component registry.
+179 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -8461,6 +8461,50 @@ Trace, the building block of the Cyclone UI AI components: a list of lines that 
 | Prop       | Type        | Default | Required | Description |
 | ---------- | ----------- | ------- | -------- | ----------- |
 | `children` | `ReactNode` | —       | No       | —           |
+
+## @cyclone-ui/trading-view-chart
+
+A TradingView Lightweight Charts chart drawn in the Cyclone chart style: theme-token text, dashed hairline grid, primary crosshair and series colors from the shared chart config. It takes any Lightweight Charts series type (candlestick, bar, line, area, baseline, histogram or custom), several panes and overlay price scales, plus a hover tooltip and a loading state. Use it for interactive financial charts that pan and zoom, such as stock prices with volume.
+
+- **Name:** `@cyclone-ui/trading-view-chart`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/chart@0.0.95`
+- `@tamagui/core@3.3.2`
+- `@tamagui/stacks@3.3.2`
+- `lightweight-charts@^5.3.0`
+
+### Files
+
+| Path                                                     | Type        | Target |
+| -------------------------------------------------------- | ----------- | ------ |
+| `components/trading-view-chart/src/TradingViewChart.tsx` | `component` | —      |
+
+### Props
+
+#### `TradingViewChartProps`
+
+| Prop        | Type                        | Default | Required | Description                                                                                                               |
+| ----------- | --------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `config`    | `ChartConfig`               | —       | No       | Series colors and labels, merged over the default `up`/`down` colors and price labels. A `key/NN` color sets its opacity. |
+| `options`   | `DeepPartial<ChartOptions>` | —       | No       | Lightweight Charts chart options, applied over the Cyclone theme. Keep the object stable between renders.                 |
+| `isLoading` | `boolean`                   | —       | No       | Hides the series behind a loading indicator.                                                                              |
+| `children`  | `ReactNode`                 | —       | No       | The composed parts: `<Series />`, `<Tooltip />` and your own `useTradingViewChart` parts.                                 |
+
+#### `TradingViewChartSeriesProps`
+
+| Prop         | Type                             | Default | Required | Description                                                                                            |
+| ------------ | -------------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| `type`       | `SeriesDefinition<T>`            | —       | Yes      | A Lightweight Charts series type, such as `CandlestickSeries`.                                         |
+| `data`       | `SeriesDataItemTypeMap[T][]`     | —       | Yes      | Rows in ascending time order. Keep the array stable between renders; setting it refits the time scale. |
+| `dataKey`    | `string`                         | —       | No       | The `config` key that colors and labels the series.                                                    |
+| `options`    | `SeriesPartialOptionsMap[T]`     | —       | No       | Lightweight Charts series options, applied over the theme colors.                                      |
+| `priceScale` | `DeepPartial<PriceScaleOptions>` | —       | No       | Options of the series' price scale, such as `scaleMargins`.                                            |
+| `paneIndex`  | `number`                         | —       | No       | The pane to draw in; a new index adds a pane below.                                                    |
+| `ref`        | `Ref<ISeriesApi<T> \| null>`     | —       | No       | The series API, for markers, price lines and live `update` calls.                                      |
 
 ## @cyclone-ui/type-table
 

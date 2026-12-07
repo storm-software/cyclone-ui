@@ -4976,6 +4976,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/trading-view-chart",
+      jsx: ["TradingViewChart"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/type-table",
       jsx: ["TypeTable"],
       roles: []

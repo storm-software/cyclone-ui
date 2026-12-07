@@ -6398,6 +6398,34 @@ Trace, the building block of the Cyclone UI AI components: a list of lines that 
 | --- | --- | --- |
 | `../../components/trace/src/Trace.tsx` | `component` |  |
 
+## @cyclone-ui/trading-view-chart
+
+A TradingView Lightweight Charts chart drawn in the Cyclone chart style: theme-token text, dashed hairline grid, primary crosshair and series colors from the shared chart config. It takes any Lightweight Charts series type (candlestick, bar, line, area, baseline, histogram or custom), several panes and overlay price scales, plus a hover tooltip and a loading state. Use it for interactive financial charts that pan and zoom, such as stock prices with volume.
+
+- **Name:** `@cyclone-ui/trading-view-chart`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/chart`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/stacks`: `catalog:`
+- `lightweight-charts`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/trading-view-chart/src/TradingViewChart.tsx` | `component` |  |
+
 ## @cyclone-ui/type-table
 
 A documentation table that lists properties with their types. Each row expands to show the description, default, parameters and return value, and can link to a type description. Required and deprecated items are marked. Rows can be deep-linked through the URL hash.

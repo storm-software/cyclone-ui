@@ -9534,6 +9534,30 @@
       ]
     },
     {
+      "name": "@cyclone-ui/trading-view-chart",
+      "type": "registry:component",
+      "title": "@cyclone-ui/trading-view-chart",
+      "description": "A TradingView Lightweight Charts chart drawn in the Cyclone chart style: theme-token text, dashed hairline grid, primary crosshair and series colors from the shared chart config. It takes any Lightweight Charts series type (candlestick, bar, line, area, baseline, histogram or custom), several panes and overlay price scales, plus a hover tooltip and a loading state. Use it for interactive financial charts that pan and zoom, such as stock prices with volume.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "lightweight-charts@^5.3.0"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/body-text", "@cyclone-ui/chart"],
+      "files": [
+        {
+          "path": "components/trading-view-chart/src/TradingViewChart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/type-table",
       "type": "registry:component",
       "title": "@cyclone-ui/type-table",

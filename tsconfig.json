@@ -590,6 +590,9 @@
     },
     {
       "path": "./components/workflow"
+    },
+    {
+      "path": "./components/trading-view-chart"
     }
   ],
   "files": []
