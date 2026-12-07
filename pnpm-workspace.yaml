@@ -17,18 +17,18 @@ catalog:
   "@file-viewer/renderer-pptx": 3.3.6
   "@file-viewer/renderer-spreadsheet": 3.3.6
   "@file-viewer/renderer-word": 3.3.6
-  "@powerlines/nx": ^0.13.259
-  "@powerlines/tsconfig": ^0.4.262
-  "@powerlines/tsdoc": ^0.2.210
-  "@powerlines/plugin-tsdown": ^0.1.620
-  "@powerlines/plugin-env": ^0.16.428
+  "@powerlines/nx": ^0.13.260
+  "@powerlines/tsconfig": ^0.4.263
+  "@powerlines/tsdoc": ^0.2.211
+  "@powerlines/plugin-tsdown": ^0.1.621
+  "@powerlines/plugin-env": ^0.16.429
   "@razorwind/color-variants": ^0.0.89
   "@react-stately/color": ^3.10.1
   "@rehookify/datepicker": ^6.6.8
-  "@shell-shock/core": ^0.17.36
-  "@shell-shock/eslint-plugin": ^0.0.100
-  "@shell-shock/nx": ^0.0.109
-  "@shell-shock/preset-cli": ^0.9.48
+  "@shell-shock/core": ^0.17.37
+  "@shell-shock/eslint-plugin": ^0.0.101
+  "@shell-shock/nx": ^0.0.110
+  "@shell-shock/preset-cli": ^0.9.49
   "@storm-software/eslint-plugin-pnpm": ^0.0.123
   "@storybook/addon-docs": ^10.6.10
   "@storybook/addon-vitest": ^10.6.10
@@ -168,7 +168,7 @@ catalog:
   marked: ^15.0.12
   nx: 24.0.3
   optics-ts: ^2.4.1
-  powerlines: ^0.47.219
+  powerlines: ^0.47.220
   prettier: ^3.10.2
   jsonc-eslint-parser: ^2.4.2
   raf: ^3.4.1
@@ -214,8 +214,8 @@ catalog:
   ui-ux-pro-max-cli: ^2.15.0
   "@power-plant/core": ^0.0.98
   line-md: ^3.0.5
-  "@shell-shock/plugin-mcp": ^0.1.14
-  "@shell-shock/plugin-skills": ^0.0.27
+  "@shell-shock/plugin-mcp": ^0.1.15
+  "@shell-shock/plugin-skills": ^0.0.28
   "@razorwind/eslint": ^0.0.40
   "@razorwind/stylelint": ^0.0.40
   "@sourcebook/config": ^0.0.16

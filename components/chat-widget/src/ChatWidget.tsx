@@ -408,13 +408,17 @@ export const ChatWidget = ({
             <AvatarGroup
               role="group"
               aria-label="Chats"
+              group="chatWidgetDock"
               size="md"
               // Tight, and spread out while hovered or focused.
               spacing="sm"
               spacingOnHover="md"
               // The avatars' rings match the taskbar.
-              ringColor="elevated"
+              // (`group-hover` styles descendants only, so the dock itself uses `hover`.)
+              ringColor="floating group-hover/chatWidgetDock:floating-hovered"
               {...SURFACE}
+              borderWidth={0}
+              backgroundColor="floating hover:floating-hovered"
               // A pill: the `full` radius token is 100%, which draws an ellipse.
               borderRadius={1000}
               // Room for the open chat's 3px ring.

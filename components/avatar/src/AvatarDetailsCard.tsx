@@ -20,6 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import type { IconProps } from "@cyclone-ui/icons";
+import { AiGenerate2Alt } from "@cyclone-ui/icons";
 import { Popover } from "@cyclone-ui/popover";
 import type { TamaguiElement } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
@@ -107,6 +108,10 @@ export interface AvatarDetailsCardProps {
    * mention of the person, such as `@name` in a message.
    */
   children: ReactElement;
+  /** Shows an AI icon in the top right corner: the person is an AI agent. */
+  agent?: boolean;
+
+  group?: string | true;
 }
 
 /**
@@ -119,7 +124,9 @@ export const AvatarDetailsCard = ({
   details,
   name,
   avatar,
-  children
+  children,
+  agent = false,
+  group
 }: AvatarDetailsCardProps) => {
   const { statusEmoji, statusMessage, username, description, action, items } =
     details;
@@ -136,6 +143,7 @@ export const AvatarDetailsCard = ({
   return (
     <Popover
       hoverable={HOVER}
+      group={group}
       placement="bottom-start"
       // A small card fits a phone.
       shouldAdapt={false}
@@ -222,7 +230,19 @@ export const AvatarDetailsCard = ({
               justifyContent="space-between"
               gap="xl">
               {avatar}
-              {action}
+              <View flexDirection="row" alignItems="center" gap="lg">
+                {agent && (
+                  <View theme="discovery" role="img" aria-label="AI agent">
+                    <AiGenerate2Alt
+                      aria-hidden={true}
+                      size={46}
+                      color="primary"
+                      animated={false}
+                    />
+                  </View>
+                )}
+                {action}
+              </View>
             </View>
             {title && (
               <BodyText>

@@ -248,6 +248,13 @@ export interface AvatarProps extends Omit<
    * Shows a card of details about the person (a status message, username, bio, facts and an action) when the avatar is hovered, focused or pressed. The avatar becomes a button that opens it, and `aria-hidden` is ignored. Not on an `editable` avatar, whose hover reveals the upload button.
    */
   details?: AvatarDetails;
+
+  /**
+   * Marks the avatar as an AI agent's: a `discovery` status dot (unless `status` is set, with "AI agent" as its `statusLabel`), and an AI icon in the top right corner of the `details` card.
+   *
+   * @defaultValue false
+   */
+  agent?: boolean;
 }
 
 /**
@@ -260,14 +267,18 @@ export const Avatar = ({
   circular: circularProp,
   fallback,
   color: colorProp = true,
-  status,
-  statusLabel,
+  status: statusProp,
+  statusLabel: statusLabelProp,
   editable = false,
   onUpload,
   details,
+  agent = false,
   ...props
 }: AvatarProps) => {
   const group = use(AvatarGroupContext);
+  const status = statusProp ?? (agent ? "discovery" : undefined);
+  const statusLabel =
+    statusLabelProp ?? (agent && !statusProp ? "AI agent" : undefined);
   const size = sizeProp ?? group?.size ?? "md";
   const circular = circularProp ?? group?.circular ?? true;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -465,6 +476,7 @@ export const Avatar = ({
     <AvatarDetailsCard
       details={card}
       name={name}
+      agent={agent}
       avatar={
         // The name follows it in the card.
         <Avatar
@@ -477,6 +489,7 @@ export const Avatar = ({
           color={colorProp}
           status={status}
           statusLabel={statusLabel}
+          agent={agent}
         />
       }>
       {avatar}

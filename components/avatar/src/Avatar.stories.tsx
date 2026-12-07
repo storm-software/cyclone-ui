@@ -550,3 +550,42 @@ export const DetailsMinimal: Story = {
   args: { src: undefined, size: "sm", details: { username: "ada" } },
   render: Details.render
 };
+
+/**
+ * An AI agent's avatar: a `discovery` status dot, and an AI icon in the
+ * top right corner of its details card.
+ */
+export const Agent: Story = {
+  args: {
+    src: undefined,
+    name: "Stormie",
+    agent: true,
+    details: {
+      username: "stormie",
+      description:
+        "Reads your inbox, searches conversations and drafts replies."
+    }
+  },
+  render: (args: AvatarProps) => (
+    <View minHeight={320} gap="6xl">
+      <Row>
+        {SIZES.map(size => (
+          <Avatar key={size} {...args} size={size} details={undefined} />
+        ))}
+      </Row>
+      <Row>
+        <Avatar {...args} />
+        <Avatar {...args} src={PHOTO} name="Ada Lovelace" details={undefined} />
+      </Row>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.hover(
+      canvas.getByRole("button", { name: "Stormie, AI agent" })
+    );
+    await waitFor(async () =>
+      expect(screen.getByRole("img", { name: "AI agent" })).toBeVisible()
+    );
+  }
+};
