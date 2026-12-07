@@ -40,29 +40,29 @@ export const EmailUnread = createIcon("EmailUnread", {
         {
           type: "path",
           props: {
-            d: "M16.1 3a5 5 0 0 0 0 2H4.511l7.55 6.662l5.049 -4.52c0.426 0.527 0.958 0.966 1.563 1.285l-6.601 5.911L4 7.216V19h16V8.9a5 5 0 0 0 2 0V20a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1zM21 1a3 3 0 1 1 0 6a3 3 0 0 1 0 -6",
+            d: "M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L14.1 4Q14 4.5 14 5Q14 5.5 14.1 6L4 6L12 11L15.65 8.725Q16 9.05 16.413 9.288Q16.826 9.526 17.275 9.7L12 13L4 8L4 18L20 18L20 9.9Q20.575 9.775 21.075 9.55Q21.575 9.325 22 9L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20ZM16.875 7.125Q16 6.25 16 5Q16 3.75 16.875 2.875Q17.75 2 19 2Q20.25 2 21.125 2.875Q22 3.75 22 5Q22 6.25 21.125 7.125Q20.25 8 19 8Q17.75 8 16.875 7.125",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 155
+            strokeDasharray: 137
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [155, 0],
+              dur: 0.6,
+              values: [137, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [0.75, 0],
               freeze: true
@@ -86,29 +86,29 @@ export const EmailUnread = createIcon("EmailUnread", {
         {
           type: "path",
           props: {
-            d: "M16.1 3a5 5 0 0 0 0 2H4.511l7.55 6.662l5.049 -4.52c0.426 0.527 0.958 0.966 1.563 1.285l-6.601 5.911L4 7.216V19h16V8.9a5 5 0 0 0 2 0V20a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1zM21 1a3 3 0 1 1 0 6a3 3 0 0 1 0 -6",
+            d: "M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L14.1 4Q14 4.5 14 5Q14 5.5 14.1 6L4 6L12 11L15.65 8.725Q16 9.05 16.413 9.288Q16.826 9.526 17.275 9.7L12 13L4 8L4 18L20 18L20 9.9Q20.575 9.775 21.075 9.55Q21.575 9.325 22 9L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20ZM16.875 7.125Q16 6.25 16 5Q16 3.75 16.875 2.875Q17.75 2 19 2Q20.25 2 21.125 2.875Q22 3.75 22 5Q22 6.25 21.125 7.125Q20.25 8 19 8Q17.75 8 16.875 7.125",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 155
+            strokeDasharray: 137
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [155, 0],
+              dur: 0.6,
+              values: [137, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1, 0],
               freeze: true
@@ -132,29 +132,29 @@ export const EmailUnread = createIcon("EmailUnread", {
         {
           type: "path",
           props: {
-            d: "M18.803 8.493A5.02 5.02 0 0 0 22 8.9V20a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h13.1q-0.1 0.486 -0.1 1a4.98 4.98 0 0 0 1.193 3.241l-5.132 4.442l-6.414 -5.445l-1.294 1.524l7.72 6.555zM21 7a3 3 0 1 1 0 -6a3 3 0 0 1 0 6",
+            d: "M16.875 7.125Q16 6.25 16 5Q16 3.75 16.875 2.875Q17.75 2 19 2Q20.25 2 21.125 2.875Q22 3.75 22 5Q22 6.25 21.125 7.125Q20.25 8 19 8Q17.75 8 16.875 7.125M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L14.1 4Q14 4.5 14 5Q14 5.5 14.1 6Q14.275 6.8 14.675 7.488Q15.075 8.176 15.65 8.7L12 11L4 6L4 8L12 13L17.275 9.7Q17.7 9.85 18.125 9.925Q18.55 10 19 10Q19.8 10 20.575 9.75Q21.35 9.5 22 9L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 107
+            strokeDasharray: 99
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [107, 0],
+              dur: 0.6,
+              values: [99, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [0.75, 0],
               freeze: true

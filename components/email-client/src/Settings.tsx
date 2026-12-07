@@ -22,14 +22,14 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Stormie } from "@cyclone-ui/icons";
+import { AiGenerate2Alt, Save } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { FormApi } from "@cyclone-ui/state/form";
 import { TextArea } from "@cyclone-ui/text-area";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
-import { Text, View } from "@tamagui/core";
+import { Text, View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useId, useRef, useState } from "react";
 import type { EmailClientMailbox } from "./types";
@@ -44,17 +44,23 @@ export interface EmailClientSettingsValues {
   displayName: string;
   /** The agent's system prompt; empty to use the default. */
   agentPrompt: string;
+  /** The values of custom fields passed as `children`, by field name. */
+  [name: string]: unknown;
 }
 
-const Card = ({
+export interface EmailClientSettingsCardProps {
+  title: ReactNode;
+  /** Shown at the end of the title row, such as a toggle. */
+  end?: ReactNode;
+  children: ReactNode;
+}
+
+/** A bordered settings section, for grouping custom fields like the built-in ones. */
+export const SettingsCard = ({
   title,
   end,
   children
-}: {
-  title: ReactNode;
-  end?: ReactNode;
-  children: ReactNode;
-}) => (
+}: EmailClientSettingsCardProps) => (
   <View
     render="section"
     gap="4xl"
@@ -69,7 +75,13 @@ const Card = ({
       flexWrap="wrap"
       gap="xl">
       <View flexDirection="row" alignItems="center" gap="xl">
-        {title}
+        {typeof title === "string" ? (
+          <BodyText render="h2" size="sm" color="emphasis" fontWeight="500">
+            {title}
+          </BodyText>
+        ) : (
+          title
+        )}
       </View>
       {end}
     </View>
@@ -88,11 +100,11 @@ const PromptCard = ({ placeholder }: { placeholder: string }) => {
   const custom = chosen || prompt.trim().length > 0;
 
   return (
-    <Card
+    <SettingsCard
       title={
         <>
-          <Text display="flex" color="emphasis">
-            <Stormie aria-hidden={true} size={24} color="currentColor" variant="filled" />
+          <Text theme="discovery" display="flex" color="primary">
+            <AiGenerate2Alt aria-hidden={true} size={24} color="currentColor" />
           </Text>
           <BodyText render="h2" size="md" color="emphasis" fontWeight="medium">
             AI Agent Prompt
@@ -138,7 +150,7 @@ const PromptCard = ({ placeholder }: { placeholder: string }) => {
           </Field.Details>
         </Field>
       </View>
-    </Card>
+    </SettingsCard>
   );
 };
 
@@ -150,19 +162,31 @@ export interface EmailClientSettingsProps extends ViewProps {
   agentPrompt?: string;
   /** Shown in the empty prompt box, such as a summary of the default. */
   promptPlaceholder?: string;
+  /**
+   * The starting values of custom fields passed as `children`, by field name.
+   */
+  initialValues?: Record<string, unknown>;
+  /**
+   * Custom fields (`Field`s, usually in a `Settings.Card`), shown after the
+   * built-in sections. Their values are passed to `onSave` by field name.
+   */
+  children?: ReactNode;
   /** Saves the settings. Return a promise to show "Saving..." until it settles. */
   onSave: (values: EmailClientSettingsValues) => void | Promise<void>;
 }
 
 /**
  * A mailbox's settings: its display name (the address can't change) and the
- * AI agent's system prompt, marked Custom or Default, with a reset button.
+ * AI agent's system prompt, marked Custom or Default, with a reset button,
+ * followed by any custom fields passed as `children`.
  */
-export const Settings = ({
+const SettingsRoot = ({
   mailbox,
   displayName = mailbox.name,
   agentPrompt = "",
   promptPlaceholder = PROMPT_PLACEHOLDER,
+  initialValues,
+  children,
   onSave,
   ...props
 }: EmailClientSettingsProps) => {
@@ -178,13 +202,20 @@ export const Settings = ({
           </BodyText>
           <Form
             name={formName}
-            initialValues={{ displayName, email: mailbox.email, agentPrompt }}
+            initialValues={{
+              ...initialValues,
+              displayName,
+              email: mailbox.email,
+              agentPrompt
+            }}
             resetOnSubmit={false}
             onSubmit={async ({ get, atoms }) => {
-              const values = get(atoms.values);
+              // The address is shown read only, not saved.
+              const { email: _email, ...values } = get(atoms.values);
               setSaving(true);
               try {
                 await onSave({
+                  ...values,
                   displayName: String(values.displayName ?? "").trim(),
                   agentPrompt: String(values.agentPrompt ?? "").trim()
                 });
@@ -193,16 +224,7 @@ export const Settings = ({
               }
             }}>
             <View gap="6xl" width="100%">
-              <Card
-                title={
-                  <BodyText
-                    render="h2"
-                    size="sm"
-                    color="emphasis"
-                    fontWeight="500">
-                    Account
-                  </BodyText>
-                }>
+              <SettingsCard title="Account">
                 <Field name="displayName" size="sm">
                   <Field.Label>Display Name</Field.Label>
                   <Input>
@@ -219,11 +241,19 @@ export const Settings = ({
                     </Input.TextBox>
                   </Input>
                 </Field>
-              </Card>
+              </SettingsCard>
               <PromptCard placeholder={promptPlaceholder} />
+              {children}
               <View alignItems="flex-end">
                 <Form.Submit asChild={true}>
-                  <Button variant="primary" flexGrow={0} disabled={saving}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    flexGrow={0}
+                    disabled={saving}>
+                    <Button.Icon>
+                      <Save />
+                    </Button.Icon>
                     <Button.Text>
                       {saving ? "Saving..." : "Save Changes"}
                     </Button.Text>
@@ -237,3 +267,7 @@ export const Settings = ({
     </View>
   );
 };
+
+export const Settings = withStaticProperties(SettingsRoot, {
+  Card: SettingsCard
+});

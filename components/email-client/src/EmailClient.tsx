@@ -23,16 +23,16 @@ import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import type {
-  Inbox2} from "@cyclone-ui/icons";
+  Inbox} from "@cyclone-ui/icons";
 import {
+  Ai,
   ChevronLeft,
   Cog,
   Folder,
   Menu,
   Pencil,
   Plus,
-  Search,
-  Ai
+  Search
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
@@ -262,7 +262,7 @@ const EmailClientSidebar = ({
   const item = (
     id: string,
     name: string,
-    Icon: typeof Inbox2,
+    Icon: typeof Inbox,
     variant: "filled" | "regular" = "regular",
     color?: string | null
   ) => (
@@ -601,6 +601,7 @@ const EmailClientHeader = ({
                 label={agentOpen ? "Hide agent panel" : "Show agent panel"}
                 pressed={agentOpen}
                 icon={Ai}
+                iconVariant="filled"
                 onPressedChange={onAgentOpenChange}
               />
             </View>

@@ -394,3 +394,7 @@ export const MediumSize: Story = {
 export const LargeSize: Story = {
   args: { size: "lg", defaultValue: ["Apple", "Mango"] }
 };
+
+export const LargeTags: Story = {
+  args: { tagSize: "lg", defaultValue: ["Apple", "Mango"] }
+};

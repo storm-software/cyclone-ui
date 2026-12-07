@@ -25,15 +25,15 @@ import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import {
   ArrowLeft,
+  ChatRound,
   ChevronDown,
   ChevronUp,
   Clock,
   Close,
   DocumentCode,
   Email,
-  EmailOpened,
+  EmailOpenMultiple,
   FolderArrowRight,
-  Message as MessageIcon,
   Paperclip,
   Pencil,
   Pin,
@@ -200,7 +200,10 @@ const Message = ({
                   {label}
                 </BodyText>
                 {draft ? (
-                  <EmailClientPill theme="warning" iconVariant="filled" color="primary">
+                  <EmailClientPill
+                    theme="warning"
+                    iconVariant="filled"
+                    color="primary">
                     Draft
                   </EmailClientPill>
                 ) : scheduledAt ? (
@@ -596,7 +599,7 @@ export const Thread = ({
           <EmailClientIconButton
             label={email.read ? "Mark as unread" : "Mark as read"}
             onPress={() => onToggleRead(email)}>
-            {email.read ? <Email /> : <EmailOpened />}
+            {email.read ? <Email /> : <EmailOpenMultiple />}
           </EmailClientIconButton>
         ) : null}
         {onTogglePin ? (
@@ -679,7 +682,7 @@ export const Thread = ({
         {thread ? (
           <View flexDirection="row" alignItems="center" gap="lg">
             <Text display="flex" color="subtle">
-              <MessageIcon aria-hidden={true} size={14} color="currentColor" />
+              <ChatRound aria-hidden={true} size={14} color="currentColor" variant="filled" />
             </Text>
             <BodyText size="xs" color="subtle">
               {sorted.length} messages in this thread

@@ -161,7 +161,8 @@ const RECIPIENT_SEPARATOR = /[,;]/;
 // their address.
 const RecipientAvatar = ({ contact }: { contact: EmailClientContact }) => (
   <Avatar
-    size="2xs"
+    // Fills the `lg` pill (34px in a `sm` field) with a 5px inset.
+    size="xs"
     name={contact.name}
     src={contact.avatar}
     details={{
@@ -245,6 +246,11 @@ const RecipientField = ({
 
           return contact ? <RecipientAvatar contact={contact} /> : null;
         }}
+        // Just the name when the address doesn't fit.
+        shortTagText={value =>
+          findContact(value)?.name ?? parseAddress(value).name
+        }
+        tagSize="lg"
       />
     </Field>
   );
@@ -427,8 +433,8 @@ export const Compose = ({
     const values: Record<string, unknown> = {
       // One recipient per pill.
       to: splitEmailList(initialValues?.to),
-      cc: initialValues?.cc ?? "",
-      bcc: initialValues?.bcc ?? "",
+      cc: splitEmailList(initialValues?.cc),
+      bcc: splitEmailList(initialValues?.bcc),
       subject: initialValues?.subject ?? "",
       template: initialValues?.template ?? ""
     };
@@ -535,8 +541,8 @@ export const Compose = ({
       );
       await action({
         to: ((values.to as string[] | undefined) ?? []).join(", "),
-        cc: String(values.cc ?? ""),
-        bcc: String(values.bcc ?? ""),
+        cc: ((values.cc as string[] | undefined) ?? []).join(", "),
+        bcc: ((values.bcc as string[] | undefined) ?? []).join(", "),
         subject: String(values.subject ?? ""),
         body: template ? (complete ? await template.render(props) : "") : body,
         template: template?.id,
@@ -618,15 +624,15 @@ export const Compose = ({
               </Collapsible.Header>
               <Collapsible.Content padding={RING_INSET} paddingBottom="md">
                 <View gap="4xl">
-                  <TextField
+                  <RecipientField
                     name="cc"
                     label="CC"
-                    placeholder="Separate multiple addresses with commas"
+                    contacts={contacts}
                   />
-                  <TextField
+                  <RecipientField
                     name="bcc"
                     label="BCC"
-                    placeholder="Separate multiple addresses with commas"
+                    contacts={contacts}
                   />
                 </View>
               </Collapsible.Content>
@@ -722,6 +728,7 @@ export const Compose = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>Schedule Send</Modal.Title>
+            <Modal.Description>Schedule your email to be sent at a later time.</Modal.Description>
           </Modal.Header>
           <EmailClientFocusFirstField />
           <Form
@@ -751,13 +758,14 @@ export const Compose = ({
         </Modal.Content>
         <Modal.Footer>
           <Modal.Footer.Actions.Secondary>
-            <Button variant="quaternary" onPress={() => setScheduling(false)}>
+            <Button variant="quaternary" size="sm" onPress={() => setScheduling(false)}>
               <Button.Text>Cancel</Button.Text>
             </Button>
           </Modal.Footer.Actions.Secondary>
           <Modal.Footer.Actions.Primary>
             <Button
               variant="primary"
+              size="sm"
               type="submit"
               {...({ form: scheduleName } as object)}>
               <Button.Icon>

@@ -40,29 +40,29 @@ export const EmailSend = createIcon("EmailSend", {
         {
           type: "path",
           props: {
-            d: "M21 3a1 1 0 0 1 1 1v16.007a1 1 0 0 1 -0.992 0.993H2.992A0.993 0.993 0 0 1 2 20.007V19h18V7.3l-8 7.2l-10 -9V4a1 1 0 0 1 1 -1zM8 15v2H0v-2zM5 10v2H0v-2zM19.566 5H4.434L12 11.81z",
+            d: "M18 20L16.6 18.6L18.175 17L14 17L14 15L18.175 15L16.6 13.4L18 12L22 16ZM4 17Q3.175 17 2.588 16.413Q2.001 15.826 2 15L2 5Q2 4.175 2.588 3.588Q3.176 3.001 4 3L17 3Q17.825 3 18.413 3.588Q19.001 4.176 19 5L19 10.1Q18.75 10.05 18.5 10.025Q18.25 10 18 10Q17.75 10 17.5 10.013Q17.25 10.026 17 10.075L17 6.4L10.4 11L4 6.425L4 15L12.075 15Q12.025 15.25 12.013 15.5Q12.001 15.75 12 16Q11.999 16.25 12.025 16.5Q12.051 16.75 12.1 17ZM5.45 5L10.4 8.55L15.5 5Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 115
+            strokeDasharray: 86
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [115, 0],
+              dur: 0.6,
+              values: [86, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [0.75, 0],
               freeze: true
@@ -86,29 +86,29 @@ export const EmailSend = createIcon("EmailSend", {
         {
           type: "path",
           props: {
-            d: "M21 3a1 1 0 0 1 1 1v16.007a1 1 0 0 1 -0.992 0.993H2.992A0.993 0.993 0 0 1 2 20.007V19h18V7.3l-8 7.2l-10 -9V4a1 1 0 0 1 1 -1zM8 15v2H0v-2zM5 10v2H0v-2zM19.566 5H4.434L12 11.81z",
+            d: "M18 20L16.6 18.6L18.175 17L14 17L14 15L18.175 15L16.6 13.4L18 12L22 16ZM4 17Q3.175 17 2.588 16.413Q2.001 15.826 2 15L2 5Q2 4.175 2.588 3.588Q3.176 3.001 4 3L17 3Q17.825 3 18.413 3.588Q19.001 4.176 19 5L19 10.1Q18.75 10.05 18.5 10.025Q18.25 10 18 10Q17.75 10 17.5 10.013Q17.25 10.026 17 10.075L17 6.4L10.4 11L4 6.425L4 15L12.075 15Q12.025 15.25 12.013 15.5Q12.001 15.75 12 16Q11.999 16.25 12.025 16.5Q12.051 16.75 12.1 17ZM5.45 5L10.4 8.55L15.5 5Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 115
+            strokeDasharray: 86
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [115, 0],
+              dur: 0.6,
+              values: [86, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1, 0],
               freeze: true
@@ -132,29 +132,29 @@ export const EmailSend = createIcon("EmailSend", {
         {
           type: "path",
           props: {
-            d: "M2 5.5V3.993A1 1 0 0 1 2.992 3h18.016c0.548 0 0.992 0.445 0.992 0.993v16.014a1 1 0 0 1 -0.992 0.993H2.992A0.993 0.993 0 0 1 2 20.007V19h18V7.3l-8 7.2zM0 10h5v2H0zM0 15h8v2H0z",
+            d: "M18 20L16.6 18.6L18.175 17L14 17L14 15L18.175 15L16.6 13.4L18 12L22 16ZM10.4 11L17 7.15L17 5L16.75 5L10.4 8.675L4.225 5L4 5L4 7.2ZM3.875 17Q3.1 17 2.55 16.45Q2 15.9 2 15.125L2 4.875Q2 4.1 2.55 3.55Q3.1 3 3.875 3L17.125 3Q17.9 3 18.45 3.55Q19 4.1 19 4.875L19 10.1Q18.75 10.05 18.5 10.025Q18.25 10 18 10Q15.55 10 13.775 11.763Q12 13.526 12 16Q12 16.25 12.025 16.5Q12.05 16.75 12.1 17Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 115
+            strokeDasharray: 58
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [115, 0],
+              dur: 0.6,
+              values: [58, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [0.75, 0],
               freeze: true

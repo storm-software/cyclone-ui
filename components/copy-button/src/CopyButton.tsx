@@ -21,7 +21,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import { ClipboardList, ClipboardCheck } from "@cyclone-ui/icons";
+import { ClipboardList, Confirm } from "@cyclone-ui/icons";
 import { toast } from "@cyclone-ui/toast";
 import { Tooltip } from "@cyclone-ui/tooltip";
 import type { TamaguiElement } from "@tamagui/core";
@@ -188,7 +188,7 @@ export const CopyButton = forwardRef<TamaguiElement, CopyButtonProps>(
               animateLabels(content, copied, animateLabel)
             ) : (
               <Button.Icon>
-                {copied ? <ClipboardCheck strokeWidth={3} /> : <ClipboardList />}
+                {copied ? <Confirm strokeWidth={3} /> : <ClipboardList />}
               </Button.Icon>
             )}
           </Button>

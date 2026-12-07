@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark)."
 
 # Components
 
-170 `component` items in the component registry.
+178 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -2641,10 +2641,11 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 
 #### `EmailClientIconToggleProps`
 
-| Prop    | Type                       | Default | Required | Description                                 |
-| ------- | -------------------------- | ------- | -------- | ------------------------------------------- |
-| `label` | `string`                   | —       | Yes      | The tooltip and accessible name.            |
-| `icon`  | `ComponentType<IconProps>` | —       | Yes      | The icon, drawn at 16px like `Button.Icon`. |
+| Prop          | Type                              | Default | Required | Description                                             |
+| ------------- | --------------------------------- | ------- | -------- | ------------------------------------------------------- |
+| `label`       | `string`                          | —       | Yes      | The tooltip and accessible name.                        |
+| `icon`        | `ComponentType<IconProps>`        | —       | Yes      | The icon, drawn at 16px like `Button.Icon`.             |
+| `iconVariant` | `"filled" \| "regular" \| "bold"` | —       | No       | The variant of the icon, such as "filled" or "regular". |
 
 #### `EmailClientToggleItemProps`
 
@@ -3864,7 +3865,6 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Elastic.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Element.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Email.tsx`                      | `component` | —      |
-| `components/icons/src/icons/EmailAdd.tsx`                   | `component` | —      |
 | `components/icons/src/icons/EmailAi.tsx`                    | `component` | —      |
 | `components/icons/src/icons/EmailAlert.tsx`                 | `component` | —      |
 | `components/icons/src/icons/EmailAlt.tsx`                   | `component` | —      |
@@ -3872,21 +3872,24 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/EmailArrowLeft.tsx`             | `component` | —      |
 | `components/icons/src/icons/EmailArrowRight.tsx`            | `component` | —      |
 | `components/icons/src/icons/EmailArrowUp.tsx`               | `component` | —      |
+| `components/icons/src/icons/EmailAsterisk.tsx`              | `component` | —      |
+| `components/icons/src/icons/EmailAttachment.tsx`            | `component` | —      |
 | `components/icons/src/icons/EmailCheck.tsx`                 | `component` | —      |
-| `components/icons/src/icons/EmailClose.tsx`                 | `component` | —      |
-| `components/icons/src/icons/EmailDownload.tsx`              | `component` | —      |
+| `components/icons/src/icons/EmailContact.tsx`               | `component` | —      |
 | `components/icons/src/icons/EmailForbid.tsx`                | `component` | —      |
 | `components/icons/src/icons/EmailLock.tsx`                  | `component` | —      |
 | `components/icons/src/icons/EmailMinus.tsx`                 | `component` | —      |
 | `components/icons/src/icons/EmailMultiple.tsx`              | `component` | —      |
+| `components/icons/src/icons/EmailOff.tsx`                   | `component` | —      |
 | `components/icons/src/icons/EmailOpen.tsx`                  | `component` | —      |
-| `components/icons/src/icons/EmailOpened.tsx`                | `component` | —      |
-| `components/icons/src/icons/EmailOpenedAlt.tsx`             | `component` | —      |
-| `components/icons/src/icons/EmailOpenedMultiple.tsx`        | `component` | —      |
+| `components/icons/src/icons/EmailOpenMultiple.tsx`          | `component` | —      |
+| `components/icons/src/icons/EmailOpenMultipleAlt.tsx`       | `component` | —      |
+| `components/icons/src/icons/EmailPerson.tsx`                | `component` | —      |
 | `components/icons/src/icons/EmailPlus.tsx`                  | `component` | —      |
 | `components/icons/src/icons/EmailRemove.tsx`                | `component` | —      |
 | `components/icons/src/icons/EmailSend.tsx`                  | `component` | —      |
 | `components/icons/src/icons/EmailSettings.tsx`              | `component` | —      |
+| `components/icons/src/icons/EmailShield.tsx`                | `component` | —      |
 | `components/icons/src/icons/EmailStar.tsx`                  | `component` | —      |
 | `components/icons/src/icons/EmailUnread.tsx`                | `component` | —      |
 | `components/icons/src/icons/EmojiAngry.tsx`                 | `component` | —      |
@@ -4050,7 +4053,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Iconify2.tsx`                   | `component` | —      |
 | `components/icons/src/icons/Iconify2Static.tsx`             | `component` | —      |
 | `components/icons/src/icons/Image.tsx`                      | `component` | —      |
-| `components/icons/src/icons/Inbox2.tsx`                     | `component` | —      |
+| `components/icons/src/icons/Inbox.tsx`                      | `component` | —      |
 | `components/icons/src/icons/IndentDecrease.tsx`             | `component` | —      |
 | `components/icons/src/icons/IndentIncrease.tsx`             | `component` | —      |
 | `components/icons/src/icons/InformationSlabCircle.tsx`      | `component` | —      |
@@ -4160,7 +4163,9 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/LogOut2.tsx`                    | `component` | —      |
 | `components/icons/src/icons/Macos.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Magnify.tsx`                    | `component` | —      |
+| `components/icons/src/icons/Mail.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Mailbox.tsx`                    | `component` | —      |
+| `components/icons/src/icons/MailboxUnread.tsx`              | `component` | —      |
 | `components/icons/src/icons/Make.tsx`                       | `component` | —      |
 | `components/icons/src/icons/Manjaro.tsx`                    | `component` | —      |
 | `components/icons/src/icons/MapMarker.tsx`                  | `component` | —      |
@@ -7784,7 +7789,7 @@ A compact label chip with Tag.Text and Tag.Icon subcomponents. It has the Contai
 
 | Prop           | Type         | Default     | Required | Description                                                                                                                                                                                                                            |
 | -------------- | ------------ | ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`         | `TagSize`    | `true`      | Yes      | The size of the tag                                                                                                                                                                                                                    |
+| `size`         | `TagSize`    | `"sm"`      | Yes      | The size of the tag: `lg` is about 60% larger than `sm`                                                                                                                                                                                |
 | ~~`outlined`~~ | `boolean`    | `false`     | Yes      | **Deprecated.** Should the tag have an outlined style, drawn in the `primary` or `secondary` variant's color                                                                                                                           |
 | `variant`      | `TagVariant` | `"primary"` | Yes      | The tag's surface, drawn by a `Container` of the variant (see `Button`): the text is `on-primary` on `primary`, `on-secondary` on `secondary`, and `primary` on the others. `ghost` draws no surface, only a hover wash when pressable |
 | `circular`     | `boolean`    | `false`     | Yes      | Should the tag have a circular shape                                                                                                                                                                                                   |
@@ -7833,27 +7838,29 @@ A TagPicker input that turns typed text into removable tags. Enter adds a trimme
 
 ### Props
 
-| Prop                 | Type                                                    | Default                                   | Required | Description                                                                                                                                                                                        |
-| -------------------- | ------------------------------------------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`              | `string[]`                                              | —                                         | No       | The tags, for a controlled tag select                                                                                                                                                              |
-| `defaultValue`       | `string[]`                                              | `[]`                                      | No       | The tags an uncontrolled tag select starts with                                                                                                                                                    |
-| `onChange`           | `(tags: string[]) => void`                              | —                                         | No       | Called with the new tags whenever a tag is added or removed                                                                                                                                        |
-| `name`               | `string`                                                | —                                         | No       | The name of the text box, also used as its `id` so a label can target it                                                                                                                           |
-| `placeholder`        | `string`                                                | —                                         | No       | The text box's placeholder, shown while there are no tags                                                                                                                                          |
-| `size`               | `FormControlSize`                                       | `"md"`                                    | No       | The form control size                                                                                                                                                                              |
-| `variant`            | `InputVariant`                                          | `"outlined"`                              | No       | The frame's display style                                                                                                                                                                          |
-| `disabled`           | `boolean`                                               | `false`                                   | No       | Should the tag select be disabled                                                                                                                                                                  |
-| `readOnly`           | `boolean`                                               | —                                         | No       | Prevent editing tags without applying disabled colors.                                                                                                                                             |
-| `focused`            | `boolean`                                               | `false`                                   | No       | Should the frame show its focus highlight even while focus is outside it                                                                                                                           |
-| `tagVariant`         | `TagVariant`                                            | `"secondary"`                             | No       | The variant style of the tags                                                                                                                                                                      |
-| `removeButtonLabel`  | `(tag: string) => string`                               | ``A function returning `Remove ${tag}`.`` | No       | Get the accessible label of a tag's remove button                                                                                                                                                  |
-| `inputRef`           | `Ref<HTMLInputElement>`                                 | —                                         | No       | A ref to the text box's `\<input>` element                                                                                                                                                         |
-| `renderTagStart`     | `(tag: string) => ReactNode`                            | —                                         | No       | Draws content at the start of a tag's pill, before its text, such as an `Avatar` for an address that matches a contact. Return `null` for a plain pill. An `xs` avatar fits `md` and `lg` selects. |
-| `separator`          | `string \| RegExp`                                      | —                                         | No       | Text that ends a tag, such as `/[,;]/` for email addresses: typing it adds the text before it as a tag, and pasted text is split on it                                                             |
-| `addOnBlur`          | `boolean`                                               | `false`                                   | No       | Add the typed text as a tag when focus leaves the select, so it isn't lost when the form is submitted without pressing Enter                                                                       |
-| `inputValue`         | `string`                                                | —                                         | No       | The text typed into the text box, for a controlled text box                                                                                                                                        |
-| `onInputValueChange` | `(text: string) => void`                                | —                                         | No       | Called with the text box's text as it is typed, and with `""` once it is added as a tag                                                                                                            |
-| `inputProps`         | `Omit<InputValueProps, "ref" \| "value" \| "onChange">` | —                                         | No       | Extra props for the text box, such as ARIA attributes. Its `onKeyDown` runs first: call `preventDefault` to skip the select's own key handling.                                                    |
+| Prop                 | Type                                                    | Default                                   | Required | Description                                                                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `value`              | `string[]`                                              | —                                         | No       | The tags, for a controlled tag select                                                                                                                                                                              |
+| `defaultValue`       | `string[]`                                              | `[]`                                      | No       | The tags an uncontrolled tag select starts with                                                                                                                                                                    |
+| `onChange`           | `(tags: string[]) => void`                              | —                                         | No       | Called with the new tags whenever a tag is added or removed                                                                                                                                                        |
+| `name`               | `string`                                                | —                                         | No       | The name of the text box, also used as its `id` so a label can target it                                                                                                                                           |
+| `placeholder`        | `string`                                                | —                                         | No       | The text box's placeholder, shown while there are no tags                                                                                                                                                          |
+| `size`               | `FormControlSize`                                       | `"md"`                                    | No       | The form control size                                                                                                                                                                                              |
+| `variant`            | `InputVariant`                                          | `"outlined"`                              | No       | The frame's display style                                                                                                                                                                                          |
+| `disabled`           | `boolean`                                               | `false`                                   | No       | Should the tag select be disabled                                                                                                                                                                                  |
+| `readOnly`           | `boolean`                                               | —                                         | No       | Prevent editing tags without applying disabled colors.                                                                                                                                                             |
+| `focused`            | `boolean`                                               | `false`                                   | No       | Should the frame show its focus highlight even while focus is outside it                                                                                                                                           |
+| `tagVariant`         | `TagVariant`                                            | `"secondary"`                             | No       | The variant style of the tags                                                                                                                                                                                      |
+| `tagSize`            | `TagSize`                                               | `"sm"`                                    | No       | The size of the tags: `lg` pills are about 60% larger, which makes each row of the select taller                                                                                                                   |
+| `removeButtonLabel`  | `(tag: string) => string`                               | ``A function returning `Remove ${tag}`.`` | No       | Get the accessible label of a tag's remove button                                                                                                                                                                  |
+| `inputRef`           | `Ref<HTMLInputElement>`                                 | —                                         | No       | A ref to the text box's `\<input>` element                                                                                                                                                                         |
+| `renderTagStart`     | `(tag: string) => ReactNode`                            | —                                         | No       | Draws content at the start of a tag's pill, before its text, such as an `Avatar` for an address that matches a contact. Return `null` for a plain pill. An `xs` avatar fits `md` and `lg` selects.                 |
+| `shortTagText`       | `(tag: string) => string \| undefined`                  | —                                         | No       | Shorter text for a tag's pill when its full text doesn't fit on a row, such as the name in `Name \<address>`. Return `undefined` to keep the full text. Text that still doesn't fit is truncated with an ellipsis. |
+| `separator`          | `string \| RegExp`                                      | —                                         | No       | Text that ends a tag, such as `/[,;]/` for email addresses: typing it adds the text before it as a tag, and pasted text is split on it                                                                             |
+| `addOnBlur`          | `boolean`                                               | `false`                                   | No       | Add the typed text as a tag when focus leaves the select, so it isn't lost when the form is submitted without pressing Enter                                                                                       |
+| `inputValue`         | `string`                                                | —                                         | No       | The text typed into the text box, for a controlled text box                                                                                                                                                        |
+| `onInputValueChange` | `(text: string) => void`                                | —                                         | No       | Called with the text box's text as it is typed, and with `""` once it is added as a tag                                                                                                                            |
+| `inputProps`         | `Omit<InputValueProps, "ref" \| "value" \| "onChange">` | —                                         | No       | Extra props for the text box, such as ARIA attributes. Its `onKeyDown` runs first: call `preventDefault` to skip the select's own key handling.                                                                    |
 
 ## @cyclone-ui/task
 
@@ -8569,3 +8576,295 @@ A wrapper that hides its content visually but keeps it available to screen reade
 | Path                                                | Type        | Target |
 | --------------------------------------------------- | ----------- | ------ |
 | `components/visually-hidden/src/VisuallyHidden.tsx` | `component` | —      |
+
+## @cyclone-ui/workflow
+
+Workflow, the Cyclone UI canvas for workflow builders: a React Flow (`@xyflow/react`) canvas whose background, edges, handles, selection box, controls, minimap and edge labels take their colors from the active Cyclone theme through React Flow's `--xy-*` variables, in light and dark mode. Edges default to rounded smoothstep paths that end in an arrow in the edge's color, and take the hairline `-hovered` color under the pointer and the `-active` color while selected or focused. Workflow.Background draws a dot grid; Workflow.Controls, Workflow.MiniMap and Workflow.Panel are React Flow's, restyled. Web only.
+
+- **Name:** `@cyclone-ui/workflow`
+- **Type:** `component`
+
+### Dependencies
+
+- `@tamagui/core@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                   | Type        | Target |
+| -------------------------------------- | ----------- | ------ |
+| `components/workflow/src/Workflow.tsx` | `component` | —      |
+
+## @cyclone-ui/workflow-controls
+
+Canvas controls for React Flow workflow builders, each in a panel: WorkflowNodeSearch (a SearchInput that finds nodes by label, then selects the chosen node and moves the view to it), WorkflowZoomSlider (zoom out and in buttons, a Slider between the canvas's min and max zoom, the zoom level that resets to 100%, and fit view, horizontal or vertical) and WorkflowZoomSelect (a Select of Best fit and zoom levels). The Cyclone UI version of React Flow UI's Node Search, Zoom Slider and Zoom Select. Web only.
+
+- **Name:** `@cyclone-ui/workflow-controls`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/button@0.6.132`
+- `@cyclone-ui/context-menu@0.0.124`
+- `@cyclone-ui/icons@0.0.126`
+- `@cyclone-ui/search-input@0.1.137`
+- `@cyclone-ui/select@0.6.137`
+- `@cyclone-ui/slider@0.0.131`
+- `@tamagui/core@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                                    | Type        | Target |
+| ------------------------------------------------------- | ----------- | ------ |
+| `components/workflow-controls/src/WorkflowControls.tsx` | `component` | —      |
+
+### Props
+
+#### `WorkflowNodeSearchProps`
+
+| Prop           | Type                        | Default                                                       | Required | Description                                  |
+| -------------- | --------------------------- | ------------------------------------------------------------- | -------- | -------------------------------------------- |
+| `onSearch`     | `(query: string) => Node[]` | ``nodes whose `data.label` contains the text, ignoring case`` | No       | Returns the nodes that match the typed text. |
+| `onSelectNode` | `(node: Node) => void`      | `selects the node and fits the view to it`                    | No       | Called with the chosen node.                 |
+| `placeholder`  | `string`                    | `"Search nodes..."`                                           | No       | —                                            |
+
+#### `WorkflowZoomSliderProps`
+
+| Prop          | Type                         | Default        | Required | Description |
+| ------------- | ---------------------------- | -------------- | -------- | ----------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | No       | —           |
+
+## @cyclone-ui/workflow-devtools
+
+WorkflowDevTools, debugging tools for a React Flow workflow canvas, each turned on from a ToggleGroup: a node inspector that prints each node's id, type, selection, position, size and data under it, a change logger that lists the latest node changes while still passing them to the app's onNodesChange, and a viewport logger with the pan offset and zoom. Also exports WorkflowNodeInspector, WorkflowChangeLogger and WorkflowViewportLogger on their own. The Cyclone UI version of React Flow UI's DevTools. Web only.
+
+- **Name:** `@cyclone-ui/workflow-devtools`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/toggle-group@0.0.120`
+- `@tamagui/core@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                                    | Type        | Target |
+| ------------------------------------------------------- | ----------- | ------ |
+| `components/workflow-devtools/src/WorkflowDevTools.tsx` | `component` | —      |
+
+### Props
+
+#### `WorkflowChangeLoggerProps`
+
+| Prop    | Type     | Default | Required | Description                                  |
+| ------- | -------- | ------- | -------- | -------------------------------------------- |
+| `limit` | `number` | `20`    | No       | How many of the latest node changes to keep. |
+
+#### `WorkflowDevToolsProps`
+
+| Prop       | Type            | Default      | Required | Description                               |
+| ---------- | --------------- | ------------ | -------- | ----------------------------------------- |
+| `position` | `PanelPosition` | `"top-left"` | No       | Where the tool toggles sit on the canvas. |
+
+## @cyclone-ui/workflow-edge
+
+Custom React Flow edges for workflow builders in the Cyclone theme's colors: WorkflowButtonEdge (a button, such as remove, at the edge's midpoint), WorkflowDataEdge (a label that shows a value from the source node's data and follows it) and WorkflowAnimatedSvgEdge (a dot or a package that moves along the edge, forward, backward or back and forth). Their labels follow the edge's hovered and active colors (their text, and the animated shapes, its active colors) and stay above a selected edge. Each takes bezier, smoothstep, step or straight paths; getWorkflowEdgePath picks one. The Cyclone UI version of React Flow UI's Edge with Button, Edge with Node Data and Animated SVG Edge. Web only.
+
+- **Name:** `@cyclone-ui/workflow-edge`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@tamagui/core@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                            | Type        | Target |
+| ----------------------------------------------- | ----------- | ------ |
+| `components/workflow-edge/src/WorkflowEdge.tsx` | `component` | —      |
+
+### Props
+
+| Prop       | Type        | Default | Required | Description                                                            |
+| ---------- | ----------- | ------- | -------- | ---------------------------------------------------------------------- |
+| `children` | `ReactNode` | —       | No       | The button at the edge's midpoint, such as a `Button` that removes it. |
+
+## @cyclone-ui/workflow-group-node
+
+WorkflowGroupNode, a React Flow group node for workflow builders: a tinted area with a border that fills the node's size, for a sub-flow, with a label (and an optional icon) in a corner or along an edge. Its colors follow its `theme`'s `primary` or `secondary` color (`variant`, secondary by default) or a `color`, such as a `data-*-emphasis` data color or any CSS color, which sets the border, the 10% background tint and the label, with black or white label text picked for contrast. The group takes the color's `-hovered` variant under the pointer and its `-active` variant while selected, focused or pressed. The Cyclone UI version of React Flow UI's Labeled Group Node. Web only.
+
+- **Name:** `@cyclone-ui/workflow-group-node`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/heading-text@0.5.124`
+- `@tamagui/core@3.3.2`
+- `@tamagui/helpers-tamagui@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                                       | Type        | Target |
+| ---------------------------------------------------------- | ----------- | ------ |
+| `components/workflow-group-node/src/WorkflowGroupNode.tsx` | `component` | —      |
+
+### Props
+
+#### `WorkflowGroupNodeLabelProps`
+
+| Prop       | Type                     | Default      | Required | Description                                   |
+| ---------- | ------------------------ | ------------ | -------- | --------------------------------------------- |
+| `position` | `PanelPosition`          | `"top-left"` | No       | The group's corner or edge the label sits in. |
+| `icon`     | `ReactNode`              | —            | No       | A 16 px icon before the label.                |
+| `color`    | `WorkflowGroupNodeColor` | —            | No       | The label's color, in place of the group's.   |
+
+#### `WorkflowGroupNodeProps`
+
+| Prop       | Type                       | Default       | Required | Description                                                                                                                                                                                     |
+| ---------- | -------------------------- | ------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`    | `ReactNode`                | —             | No       | The group's name, in a corner (see `position`).                                                                                                                                                 |
+| `icon`     | `ReactNode`                | —             | No       | A 16 px icon before the label.                                                                                                                                                                  |
+| `position` | `PanelPosition`            | `"top-left"`  | No       | The group's corner or edge the label sits in.                                                                                                                                                   |
+| `variant`  | `WorkflowGroupNodeVariant` | `"secondary"` | No       | Which of the theme's colors draws the border, background tint and label: `primary` or `secondary`, and their `-active` variants while pressed.                                                  |
+| `color`    | `WorkflowGroupNodeColor`   | —             | No       | The border, background tint and label color in place of the `variant`'s, such as a `data-*-emphasis` data color or any CSS color. The label's text turns black or white, whichever reads on it. |
+
+## @cyclone-ui/workflow-handle
+
+WorkflowHandle, a React Flow connection handle for workflow nodes in the Cyclone theme's colors, plus WorkflowHandle.Labeled, a handle with a label beside it inside the node (such as a field or a table column), and WorkflowHandle.Button, a handle with a button at the end of a short line out of it (such as a + that adds the next step). The Cyclone UI version of React Flow UI's Base Handle, Labeled Handle and Button Handle. Web only.
+
+- **Name:** `@cyclone-ui/workflow-handle`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@tamagui/core@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                                | Type        | Target |
+| --------------------------------------------------- | ----------- | ------ |
+| `components/workflow-handle/src/WorkflowHandle.tsx` | `component` | —      |
+
+### Props
+
+#### `WorkflowLabeledHandleProps`
+
+| Prop          | Type                                           | Default | Required | Description                                          |
+| ------------- | ---------------------------------------------- | ------- | -------- | ---------------------------------------------------- |
+| `title`       | `string`                                       | —       | Yes      | The label beside the handle, such as a field's name. |
+| `handleProps` | `Omit<WorkflowHandleProps, keyof HandleProps>` | —       | No       | Props of the handle itself.                          |
+
+#### `WorkflowButtonHandleProps`
+
+| Prop         | Type        | Default | Required | Description                                                   |
+| ------------ | ----------- | ------- | -------- | ------------------------------------------------------------- |
+| `showButton` | `boolean`   | `true`  | No       | Show the button at the end of a short line out of the handle. |
+| `children`   | `ReactNode` | —       | No       | The button, such as a `Button` that adds the next node.       |
+
+## @cyclone-ui/workflow-node
+
+WorkflowNode, a card for React Flow custom nodes in a workflow builder: a WorkflowNode.Tag tab on its top edge that names the node's kind (such as LLM or Output) in a theme color, a WorkflowNode.Header with Icon, Heading, an optional Tag and an Actions dots menu, a `description`, a WorkflowNode.Body inset panel with a Header label and Content (such as a prompt), WorkflowNode.Chip values (such as a model), a WorkflowNode.Footer of run statistics and a WorkflowNode.Appendix card beside it. The node's surface and border, and those of its tab, tags, body and chips, take the `-hovered` colors under the pointer and the `-active` colors while selected, focused or pressed; its text and icons take their `-active` colors only. `WorkflowNode.Body` takes a `horizontalMargin`, which at 0 spans the node's full width. A `status` draws a spinning, success or error ring around the node, and WorkflowNodeTooltip shows a tooltip that keeps its size as the canvas zooms. The Cyclone UI version of React Flow UI's Base Node, Node Status Indicator, Node Appendix and Node Tooltip. Web only.
+
+- **Name:** `@cyclone-ui/workflow-node`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/button@0.6.132`
+- `@cyclone-ui/context-menu@0.0.124`
+- `@cyclone-ui/eyebrow-text@0.5.123`
+- `@cyclone-ui/icons@0.0.126`
+- `@cyclone-ui/heading-text@0.5.124`
+- `@tamagui/core@3.3.2`
+- `@tamagui/helpers-tamagui@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                            | Type        | Target |
+| ----------------------------------------------- | ----------- | ------ |
+| `components/workflow-node/src/WorkflowNode.tsx` | `component` | —      |
+
+### Props
+
+#### `WorkflowNodeProps`
+
+| Prop            | Type                        | Default     | Required | Description                                                                 |
+| --------------- | --------------------------- | ----------- | -------- | --------------------------------------------------------------------------- |
+| `description`   | `ReactNode`                 | —           | No       | What the node does, under its header.                                       |
+| `status`        | `WorkflowNodeStatus`        | `"initial"` | No       | The node's run state, drawn as a ring around it (see `WorkflowNodeStatus`). |
+| `statusVariant` | `WorkflowNodeStatusVariant` | `"border"`  | No       | How a `loading` node shows its state.                                       |
+
+#### `WorkflowNodeTagProps`
+
+| Prop   | Type        | Default | Required | Description               |
+| ------ | ----------- | ------- | -------- | ------------------------- |
+| `icon` | `ReactNode` | —       | No       | An icon before the label. |
+
+#### `WorkflowNodeHeaderActionsProps`
+
+| Prop       | Type                            | Default          | Required | Description                                            |
+| ---------- | ------------------------------- | ---------------- | -------- | ------------------------------------------------------ |
+| `actions`  | `readonly WorkflowNodeAction[]` | —                | Yes      | The menu's items. Nothing renders when there are none. |
+| `onAction` | `(value: string) => void`       | —                | No       | Called with the chosen item's `value`.                 |
+| `label`    | `string`                        | `"Node actions"` | No       | The menu button's accessible label.                    |
+
+#### `WorkflowNodeBodyProps`
+
+| Prop               | Type         | Default                         | Required | Description                                                                                                                                                                                                                              |
+| ------------------ | ------------ | ------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `horizontalMargin` | `SpaceValue` | `the node's horizontal padding` | No       | The space between the body and the node's sides, as a space token or pixels. `0` makes the body span the node's full width, with no side padding, side borders or rounded corners, such as for a list whose rows reach the node's edges. |
+
+#### `WorkflowNodeChipProps`
+
+| Prop   | Type        | Default | Required | Description               |
+| ------ | ----------- | ------- | -------- | ------------------------- |
+| `icon` | `ReactNode` | —       | No       | An icon before the label. |
+
+#### `WorkflowNodeFooterItemProps`
+
+| Prop   | Type        | Default | Required | Description               |
+| ------ | ----------- | ------- | -------- | ------------------------- |
+| `icon` | `ReactNode` | —       | No       | An icon before the value. |
+
+#### `WorkflowNodeAppendixProps`
+
+| Prop       | Type                           | Default | Required | Description                      |
+| ---------- | ------------------------------ | ------- | -------- | -------------------------------- |
+| `position` | `WorkflowNodeAppendixPosition` | `"top"` | No       | The side of the node it sits on. |
+
+## @cyclone-ui/workflow-nodes
+
+Ready-made React Flow nodes for workflow builders, built on WorkflowNode: WorkflowDatabaseSchemaNode (a table: its name over a full-width WorkflowNode.Body.Content with a row per column and labeled handles on the node's edges to connect columns) and WorkflowPlaceholderNode (a dashed stand-in that turns into a node when pressed). The Cyclone UI version of React Flow UI's Database Schema and Placeholder nodes; the Labeled Group node is @cyclone-ui/workflow-group-node. Web only.
+
+- **Name:** `@cyclone-ui/workflow-nodes`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/workflow-node@0.0.1`
+- `@tamagui/core@3.3.2`
+- `@xyflow/react@13.0.3`
+
+### Files
+
+| Path                                              | Type        | Target |
+| ------------------------------------------------- | ----------- | ------ |
+| `components/workflow-nodes/src/WorkflowNodes.tsx` | `component` | —      |
+
+### Props
+
+| Prop      | Type                       | Default | Required | Description                                                                                                                                                       |
+| --------- | -------------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onPress` | `(nodeId: string) => void` | —       | No       | Called when the placeholder is pressed, in place of the default: turning it into a `default` node labeled "Node" and stopping the animation of the edges into it. |

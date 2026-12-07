@@ -27,10 +27,10 @@ import {
   BackupRestore,
   ChatRound,
   Email,
-  EmailOpened,
+  EmailOpenMultiple,
   File,
   FilterOff,
-  Inbox2,
+  Inbox,
   Outbox,
   Paperclip,
   Pencil,
@@ -84,7 +84,7 @@ const EMPTY_STATES: Record<
   }
 > = {
   inbox: {
-    icon: Inbox2,
+    icon: Inbox,
     title: "Your inbox is empty",
     description:
       "New emails will appear here when they arrive. Send an email to get the conversation started.",
@@ -370,7 +370,7 @@ const Row = ({
             <EmailClientIconButton
               label={email.read ? "Mark unread" : "Mark read"}
               onPress={() => onToggleRead(email)}>
-              {email.read ? <Email /> : <EmailOpened />}
+              {email.read ? <Email /> : <EmailOpenMultiple />}
             </EmailClientIconButton>
           ) : null}
           {onTogglePin ? (

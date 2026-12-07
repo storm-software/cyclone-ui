@@ -391,7 +391,6 @@ import { Eject } from "./icons/Eject";
 import { Elastic } from "./icons/Elastic";
 import { Element } from "./icons/Element";
 import { Email } from "./icons/Email";
-import { EmailAdd } from "./icons/EmailAdd";
 import { EmailAi } from "./icons/EmailAi";
 import { EmailAlert } from "./icons/EmailAlert";
 import { EmailAlt } from "./icons/EmailAlt";
@@ -399,21 +398,24 @@ import { EmailArrowDown } from "./icons/EmailArrowDown";
 import { EmailArrowLeft } from "./icons/EmailArrowLeft";
 import { EmailArrowRight } from "./icons/EmailArrowRight";
 import { EmailArrowUp } from "./icons/EmailArrowUp";
+import { EmailAsterisk } from "./icons/EmailAsterisk";
+import { EmailAttachment } from "./icons/EmailAttachment";
 import { EmailCheck } from "./icons/EmailCheck";
-import { EmailClose } from "./icons/EmailClose";
-import { EmailDownload } from "./icons/EmailDownload";
+import { EmailContact } from "./icons/EmailContact";
 import { EmailForbid } from "./icons/EmailForbid";
 import { EmailLock } from "./icons/EmailLock";
 import { EmailMinus } from "./icons/EmailMinus";
 import { EmailMultiple } from "./icons/EmailMultiple";
+import { EmailOff } from "./icons/EmailOff";
 import { EmailOpen } from "./icons/EmailOpen";
-import { EmailOpened } from "./icons/EmailOpened";
-import { EmailOpenedAlt } from "./icons/EmailOpenedAlt";
-import { EmailOpenedMultiple } from "./icons/EmailOpenedMultiple";
+import { EmailOpenMultiple } from "./icons/EmailOpenMultiple";
+import { EmailOpenMultipleAlt } from "./icons/EmailOpenMultipleAlt";
+import { EmailPerson } from "./icons/EmailPerson";
 import { EmailPlus } from "./icons/EmailPlus";
 import { EmailRemove } from "./icons/EmailRemove";
 import { EmailSend } from "./icons/EmailSend";
 import { EmailSettings } from "./icons/EmailSettings";
+import { EmailShield } from "./icons/EmailShield";
 import { EmailStar } from "./icons/EmailStar";
 import { EmailUnread } from "./icons/EmailUnread";
 import { EmojiAngry } from "./icons/EmojiAngry";
@@ -577,7 +579,7 @@ import { Iconify1 } from "./icons/Iconify1";
 import { Iconify2 } from "./icons/Iconify2";
 import { Iconify2Static } from "./icons/Iconify2Static";
 import { Image } from "./icons/Image";
-import { Inbox2 } from "./icons/Inbox2";
+import { Inbox } from "./icons/Inbox";
 import { IndentDecrease } from "./icons/IndentDecrease";
 import { IndentIncrease } from "./icons/IndentIncrease";
 import { InformationSlabCircle } from "./icons/InformationSlabCircle";
@@ -687,7 +689,9 @@ import { Logout } from "./icons/Logout";
 import { LogOut2 } from "./icons/LogOut2";
 import { Macos } from "./icons/Macos";
 import { Magnify } from "./icons/Magnify";
+import { Mail } from "./icons/Mail";
 import { Mailbox } from "./icons/Mailbox";
+import { MailboxUnread } from "./icons/MailboxUnread";
 import { Make } from "./icons/Make";
 import { Manjaro } from "./icons/Manjaro";
 import { MapMarker } from "./icons/MapMarker";
@@ -1501,7 +1505,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Elastic,
   Element,
   Email,
-  EmailAdd,
   EmailAi,
   EmailAlert,
   EmailAlt,
@@ -1509,21 +1512,24 @@ export const allIcons: { [component: string]: IconComponent } = {
   EmailArrowLeft,
   EmailArrowRight,
   EmailArrowUp,
+  EmailAsterisk,
+  EmailAttachment,
   EmailCheck,
-  EmailClose,
-  EmailDownload,
+  EmailContact,
   EmailForbid,
   EmailLock,
   EmailMinus,
   EmailMultiple,
+  EmailOff,
   EmailOpen,
-  EmailOpened,
-  EmailOpenedAlt,
-  EmailOpenedMultiple,
+  EmailOpenMultiple,
+  EmailOpenMultipleAlt,
+  EmailPerson,
   EmailPlus,
   EmailRemove,
   EmailSend,
   EmailSettings,
+  EmailShield,
   EmailStar,
   EmailUnread,
   EmojiAngry,
@@ -1687,7 +1693,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Iconify2,
   Iconify2Static,
   Image,
-  Inbox2,
+  Inbox,
   IndentDecrease,
   IndentIncrease,
   InformationSlabCircle,
@@ -1797,7 +1803,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   LogOut2,
   Macos,
   Magnify,
+  Mail,
   Mailbox,
+  MailboxUnread,
   Make,
   Manjaro,
   MapMarker,

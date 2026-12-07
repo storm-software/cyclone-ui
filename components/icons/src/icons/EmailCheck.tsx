@@ -40,29 +40,29 @@ export const EmailCheck = createIcon("EmailCheck", {
         {
           type: "path",
           props: {
-            d: "M22 14h-2V7.238l-7.928 7.1L4 7.216V19h10v2H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1zM4.511 5l7.55 6.662L19.502 5zM19 22l-3.536 -3.535l1.415 -1.415L19 19.172l3.535 -3.536l1.415 1.414z",
+            d: "M15.95 22L11.7 17.75L13.1 16.35L15.95 19.2L21.6 13.55L23 14.95ZM12 11L20 6L4 6ZM12 13L4 8L4 18L9.15 18L11.15 20L4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 10.35L20 12.35L20 8Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 114
+            strokeDasharray: 93
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [114, 0],
+              dur: 0.6,
+              values: [93, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [0.75, 0],
               freeze: true
@@ -86,29 +86,29 @@ export const EmailCheck = createIcon("EmailCheck", {
         {
           type: "path",
           props: {
-            d: "M22 14h-2V7.238l-7.928 7.1L4 7.216V19h10v2H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1zM4.511 5l7.55 6.662L19.502 5zM19 22l-3.536 -3.535l1.415 -1.415L19 19.172l3.535 -3.536l1.415 1.414z",
+            d: "M15.95 22L11.7 17.75L13.1 16.35L15.95 19.2L21.6 13.55L23 14.95ZM12 11L20 6L4 6ZM12 13L4 8L4 18L9.15 18L11.15 20L4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 10.35L20 12.35L20 8Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 114
+            strokeDasharray: 93
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.8,
-              values: [114, 0],
+              dur: 0.6,
+              values: [93, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
               freeze: true
             },
             {
               prop: "strokeWidth",
-              begin: 0.8,
+              begin: 0.6,
               dur: 0.4,
               values: [1, 0],
               freeze: true
@@ -132,17 +132,17 @@ export const EmailCheck = createIcon("EmailCheck", {
         {
           type: "path",
           props: {
-            d: "M22 13.341A6 6 0 0 0 14.341 21H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1zM12.06 11.683L5.648 6.238L4.353 7.762l7.72 6.555l7.581 -6.56l-1.308 -1.513zM19 22l-3.536 -3.535l1.415 -1.415L19 19.172l3.535 -3.536l1.415 1.414z",
+            d: "M15.95 22L11.7 17.75L13.1 16.35L15.95 19.2L21.6 13.55L23 14.95ZM4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 10.35L15.975 16.375L13.1 13.5L8.875 17.725L11.15 20ZM12 13L20 8L20 6L12 11L4 6L4 8Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 73
+            strokeDasharray: 71
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [73, 0],
+              values: [71, 0],
               freeze: true
             },
             {

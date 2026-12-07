@@ -211,14 +211,18 @@ export const AvatarDetailsCard = ({
               gap="lg"
               paddingHorizontal="3xl"
               paddingVertical="xl"
-              borderBottomWidth={1}
-              borderColor="hairline">
+              borderWidth={1}
+              borderColor="hairline"
+              borderTopLeftRadius="popover"
+              borderTopRightRadius="popover"
+              backgroundColor="floating-hovered"
+              transition="200ms">
               {statusEmoji && (
                 <BodyText render="span" size="md" aria-hidden={true}>
                   {statusEmoji}
                 </BodyText>
               )}
-              <BodyText size="sm" flexShrink={1}>
+              <BodyText size="sm" color="emphasis" flexShrink={1}>
                 {statusMessage}
               </BodyText>
             </View>

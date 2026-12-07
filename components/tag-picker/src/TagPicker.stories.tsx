@@ -319,6 +319,42 @@ export const PrimaryTags: Story = {
   }
 };
 
+export const LargeTags: Story = {
+  args: {
+    defaultValue: ["Design", "Engineering", "Research"],
+    tagSize: "lg"
+  }
+};
+
+/**
+ * With `shortTagText`, a pill whose full text doesn't fit on a row shows the
+ * shorter text: here, the name in `Name <address>`.
+ */
+export const ShortTagText: Story = {
+  args: {
+    defaultValue: [
+      "Priya Raman <priya@vendorco.example>",
+      "Marcus Chen <marcus@northwind.example>"
+    ],
+    tagSize: "lg",
+    shortTagText: (tag: string) => /^(.+?)\s*</.exec(tag)?.[1]
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(canvas.getByText("Priya Raman")).toBeVisible();
+    await expect(
+      canvas.queryByText("Priya Raman <priya@vendorco.example>")
+    ).toBeNull();
+    // The remove button still names the whole tag.
+    await expect(
+      canvas.getByRole("button", {
+        name: "Remove Priya Raman <priya@vendorco.example>"
+      })
+    ).toBeInTheDocument();
+  }
+};
+
 export const OutlinedFloating: Story = {
   args: {
     variant: "outlined",

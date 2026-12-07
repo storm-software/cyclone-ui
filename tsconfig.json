@@ -566,6 +566,30 @@
     },
     {
       "path": "./components/chat-widget"
+    },
+    {
+      "path": "./components/workflow-controls"
+    },
+    {
+      "path": "./components/workflow-devtools"
+    },
+    {
+      "path": "./components/workflow-group-node"
+    },
+    {
+      "path": "./components/workflow-handle"
+    },
+    {
+      "path": "./components/workflow-nodes"
+    },
+    {
+      "path": "./components/workflow-edge"
+    },
+    {
+      "path": "./components/workflow-node"
+    },
+    {
+      "path": "./components/workflow"
     }
   ],
   "files": []

@@ -159,6 +159,19 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Heartbeat Chart](./heartbeat-chart.md) | A row of uptime bars colored by a monitored service's health, with a details card for each bar. |
 | [Heatmap Chart](./heatmap-chart.md) | A GitHub-style calendar heatmap built on Recharts, with one square per day colored by its value. |
 
+## Workflow
+
+| Component | Purpose |
+| --- | --- |
+| [Workflow](./workflow.md) | A React Flow canvas in the active Cyclone theme for building workflow editors, with a dot grid, controls, and a minimap. |
+| [Workflow Node](./workflow-node.md) | A card for React Flow custom nodes: a kind tab, a header with icon, heading, tag, and actions menu, a description, a body panel, chips, footer stats, a run status ring, an appendix, and a tooltip. |
+| [Workflow Handle](./workflow-handle.md) | A React Flow connection point, with a labeled variant and a variant with a button at the end of a line. |
+| [Workflow Nodes](./workflow-nodes.md) | Ready-made nodes built on Workflow Node: a database schema node and a placeholder node. |
+| [Workflow Group Node](./workflow-group-node.md) | A group node for a sub-flow, with a label and optional icon in a corner, colored by a theme or a data color. |
+| [Workflow Edge](./workflow-edge.md) | Custom React Flow edges: an edge with a button, an edge that shows a value from its source node, and an animated SVG edge. |
+| [Workflow Controls](./workflow-controls.md) | Canvas controls: a node search box, a zoom slider, and a zoom select. |
+| [Workflow DevTools](./workflow-devtools.md) | A node inspector, change logger, and viewport logger for debugging a workflow canvas. |
+
 ## Text
 
 | Component | Purpose |

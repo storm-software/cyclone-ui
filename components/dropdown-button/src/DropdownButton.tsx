@@ -132,7 +132,11 @@ export const DropdownButton = ({
       <ContextMenu
         open={open}
         onOpenChange={setOpen}
-        size={size === "xs" || size === "sm" || size === "lg" ? size : "md"}
+        // `size` may be any string, which `===` doesn't narrow away.
+        size={
+          (["xs", "sm", "lg"] as const).find(menuSize => menuSize === size) ??
+          "md"
+        }
         placement="bottom-end"
         value={value}
         onValueChange={(selected: string) => {

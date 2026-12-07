@@ -80,7 +80,7 @@ An `EmailClient` block, a port of the UI of Cloudflare's [Agentic Inbox](https:/
 - Drag the edge of the sidebar, the list or the agent panel to resize it (or use the arrow keys on it); each keeps a minimum width, and so do the main column and the open email.
 - The chrome around the panes (sidebar, header, footers, agent tabs) is `sunken` by default; set `chromeColor`, or draw a `chromeBackground` such as a `<TopographicBackground />` behind it. `EmailClient.Mailboxes` takes the same two props for the page around its list.
 - Deleting, discarding and clearing ask first, in a `danger` `AlertDialog`.
-- `EmailClient.Mailboxes` and `EmailClient.Settings`: the mailboxes page with create and delete dialogs, and the display name and agent prompt.
+- `EmailClient.Mailboxes` and `EmailClient.Settings`: the mailboxes page with create and delete dialogs, and the display name and agent prompt, plus any custom fields you pass as children (grouped in `EmailClient.Settings.Card`; `onSave` gets their values by name).
 
 ## Installation
 

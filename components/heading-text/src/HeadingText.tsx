@@ -108,6 +108,15 @@ export const HeadingExtraSmallText = styled(BaseHeadingText, {
   fontWeight: "semibold"
 });
 
+export const HeadingExtraExtraSmallText = styled(BaseHeadingText, {
+  displayName: "HeadingExtraExtraSmallText",
+  render: "h6",
+  color: "emphasis",
+  fontSize: "sm max-sm:xs",
+  lineHeight: "xs",
+  fontWeight: "medium"
+});
+
 export type HeadingTextProps = GetProps<typeof BaseHeadingText>;
 
 export const HeadingText = createStyledHOC(
@@ -119,7 +128,20 @@ export const HeadingText = createStyledHOC(
       variant = "base",
       ...props
     }: GetProps<typeof BaseHeadingText> & {
-      level?: 1 | 2 | 3 | 4 | 5 | "hero" | "title" | "lg" | "md" | "sm" | "xs";
+      level?:
+        | 1
+        | 2
+        | 3
+        | 4
+        | 5
+        | 6
+        | "hero"
+        | "title"
+        | "lg"
+        | "md"
+        | "sm"
+        | "xs"
+        | "xxs";
     },
     forwardedRef
   ) => {
@@ -159,6 +181,15 @@ export const HeadingText = createStyledHOC(
           {children}
         </HeadingExtraSmallText>
       );
+    } else if (level === 6 || level === "xxs") {
+      return (
+        <HeadingExtraExtraSmallText
+          ref={forwardedRef}
+          variant={variant}
+          {...props}>
+          {children}
+        </HeadingExtraExtraSmallText>
+      );
     }
 
     return (
@@ -169,3 +200,10 @@ export const HeadingText = createStyledHOC(
   },
   { displayName: "HeadingText" }
 );
+
+export const Heading1Text = HeadingTitleText;
+export const Heading2Text = HeadingLargeText;
+export const Heading3Text = HeadingMediumText;
+export const Heading4Text = HeadingSmallText;
+export const Heading5Text = HeadingExtraSmallText;
+export const Heading6Text = HeadingExtraExtraSmallText;

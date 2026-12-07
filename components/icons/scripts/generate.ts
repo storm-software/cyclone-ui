@@ -95,6 +95,15 @@ interface IconsSpec {
   icons: IconSpec[];
 }
 
+/**
+ * line-md icons left out of the package, because an `assets/` icon under another name replaced them.
+ */
+const EXCLUDED = new Set([
+  "email-opened",
+  "email-opened-alt",
+  "email-opened-multiple"
+]);
+
 // Identifiers exported by the hand-written modules
 const RESERVED = new Set([
   "DeviceIcon",
@@ -778,7 +787,9 @@ export const generator = defineGenerator<IconsSpec, IconsOptions, string[]>({
       const icons = [
         ...(
           await readIcons(join(dirname(packagePath), "svg"), "line-md")
-        ).filter(icon => !overridden.has(icon.name)),
+        ).filter(
+          icon => !overridden.has(icon.name) && !EXCLUDED.has(icon.name)
+        ),
         ...assets
       ];
 

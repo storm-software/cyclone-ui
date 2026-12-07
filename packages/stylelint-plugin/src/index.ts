@@ -4992,6 +4992,46 @@ export const manifest: DesignSystemManifest = {
       name: "@cyclone-ui/visually-hidden",
       jsx: ["VisuallyHidden"],
       roles: ["visually-hidden"]
+    },
+    {
+      name: "@cyclone-ui/workflow",
+      jsx: ["Workflow"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-controls",
+      jsx: ["WorkflowControls"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-devtools",
+      jsx: ["WorkflowDevtools"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-edge",
+      jsx: ["WorkflowEdge"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-group-node",
+      jsx: ["WorkflowGroupNode"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-handle",
+      jsx: ["WorkflowHandle"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-node",
+      jsx: ["WorkflowNode"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-nodes",
+      jsx: ["WorkflowNodes"],
+      roles: []
     }
   ],
   fonts: [

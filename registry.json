@@ -3863,10 +3863,6 @@
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/EmailAdd.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "components/icons/src/icons/EmailAi.tsx",
           "type": "registry:component"
         },
@@ -3895,15 +3891,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/EmailAsterisk.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailAttachment.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/EmailCheck.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/EmailClose.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/icons/src/icons/EmailDownload.tsx",
+          "path": "components/icons/src/icons/EmailContact.tsx",
           "type": "registry:component"
         },
         {
@@ -3923,19 +3923,23 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/EmailOff.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/EmailOpen.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/EmailOpened.tsx",
+          "path": "components/icons/src/icons/EmailOpenMultiple.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/EmailOpenedAlt.tsx",
+          "path": "components/icons/src/icons/EmailOpenMultipleAlt.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/EmailOpenedMultiple.tsx",
+          "path": "components/icons/src/icons/EmailPerson.tsx",
           "type": "registry:component"
         },
         {
@@ -3952,6 +3956,10 @@
         },
         {
           "path": "components/icons/src/icons/EmailSettings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/EmailShield.tsx",
           "type": "registry:component"
         },
         {
@@ -4607,7 +4615,7 @@
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/Inbox2.tsx",
+          "path": "components/icons/src/icons/Inbox.tsx",
           "type": "registry:component"
         },
         {
@@ -5047,7 +5055,15 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Mail.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Mailbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/MailboxUnread.tsx",
           "type": "registry:component"
         },
         {
@@ -9621,6 +9637,194 @@
       "files": [
         {
           "path": "components/visually-hidden/src/VisuallyHidden.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow",
+      "description": "Workflow, the Cyclone UI canvas for workflow builders: a React Flow (`@xyflow/react`) canvas whose background, edges, handles, selection box, controls, minimap and edge labels take their colors from the active Cyclone theme through React Flow's `--xy-*` variables, in light and dark mode. Edges default to rounded smoothstep paths that end in an arrow in the edge's color, and take the hairline `-hovered` color under the pointer and the `-active` color while selected or focused. Workflow.Background draws a dot grid; Workflow.Controls, Workflow.MiniMap and Workflow.Panel are React Flow's, restyled. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "files": [
+        {
+          "path": "components/workflow/src/Workflow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-controls",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-controls",
+      "description": "Canvas controls for React Flow workflow builders, each in a panel: WorkflowNodeSearch (a SearchInput that finds nodes by label, then selects the chosen node and moves the view to it), WorkflowZoomSlider (zoom out and in buttons, a Slider between the canvas's min and max zoom, the zoom level that resets to 100%, and fit view, horizontal or vertical) and WorkflowZoomSelect (a Select of Best fit and zoom levels). The Cyclone UI version of React Flow UI's Node Search, Zoom Slider and Zoom Select. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/search-input",
+        "@cyclone-ui/select",
+        "@cyclone-ui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/workflow-controls/src/WorkflowControls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-devtools",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-devtools",
+      "description": "WorkflowDevTools, debugging tools for a React Flow workflow canvas, each turned on from a ToggleGroup: a node inspector that prints each node's id, type, selection, position, size and data under it, a change logger that lists the latest node changes while still passing them to the app's onNodesChange, and a viewport logger with the pan offset and zoom. Also exports WorkflowNodeInspector, WorkflowChangeLogger and WorkflowViewportLogger on their own. The Cyclone UI version of React Flow UI's DevTools. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/workflow-devtools/src/WorkflowDevTools.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-edge",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-edge",
+      "description": "Custom React Flow edges for workflow builders in the Cyclone theme's colors: WorkflowButtonEdge (a button, such as remove, at the edge's midpoint), WorkflowDataEdge (a label that shows a value from the source node's data and follows it) and WorkflowAnimatedSvgEdge (a dot or a package that moves along the edge, forward, backward or back and forth). Their labels follow the edge's hovered and active colors (their text, and the animated shapes, its active colors) and stay above a selected edge. Each takes bezier, smoothstep, step or straight paths; getWorkflowEdgePath picks one. The Cyclone UI version of React Flow UI's Edge with Button, Edge with Node Data and Animated SVG Edge. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/body-text"],
+      "files": [
+        {
+          "path": "components/workflow-edge/src/WorkflowEdge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-group-node",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-group-node",
+      "description": "WorkflowGroupNode, a React Flow group node for workflow builders: a tinted area with a border that fills the node's size, for a sub-flow, with a label (and an optional icon) in a corner or along an edge. Its colors follow its `theme`'s `primary` or `secondary` color (`variant`, secondary by default) or a `color`, such as a `data-*-emphasis` data color or any CSS color, which sets the border, the 10% background tint and the label, with black or white label text picked for contrast. The group takes the color's `-hovered` variant under the pointer and its `-active` variant while selected, focused or pressed. The Cyclone UI version of React Flow UI's Labeled Group Node. Web only.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/helpers-tamagui@3.3.2",
+        "@xyflow/react@13.0.3"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/heading-text"],
+      "files": [
+        {
+          "path": "components/workflow-group-node/src/WorkflowGroupNode.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-handle",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-handle",
+      "description": "WorkflowHandle, a React Flow connection handle for workflow nodes in the Cyclone theme's colors, plus WorkflowHandle.Labeled, a handle with a label beside it inside the node (such as a field or a table column), and WorkflowHandle.Button, a handle with a button at the end of a short line out of it (such as a + that adds the next step). The Cyclone UI version of React Flow UI's Base Handle, Labeled Handle and Button Handle. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": ["@cyclone-ui/body-text"],
+      "files": [
+        {
+          "path": "components/workflow-handle/src/WorkflowHandle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-node",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-node",
+      "description": "WorkflowNode, a card for React Flow custom nodes in a workflow builder: a WorkflowNode.Tag tab on its top edge that names the node's kind (such as LLM or Output) in a theme color, a WorkflowNode.Header with Icon, Heading, an optional Tag and an Actions dots menu, a `description`, a WorkflowNode.Body inset panel with a Header label and Content (such as a prompt), WorkflowNode.Chip values (such as a model), a WorkflowNode.Footer of run statistics and a WorkflowNode.Appendix card beside it. The node's surface and border, and those of its tab, tags, body and chips, take the `-hovered` colors under the pointer and the `-active` colors while selected, focused or pressed; its text and icons take their `-active` colors only. `WorkflowNode.Body` takes a `horizontalMargin`, which at 0 spans the node's full width. A `status` draws a spinning, success or error ring around the node, and WorkflowNodeTooltip shows a tooltip that keeps its size as the canvas zooms. The Cyclone UI version of React Flow UI's Base Node, Node Status Indicator, Node Appendix and Node Tooltip. Web only.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/helpers-tamagui@3.3.2",
+        "@xyflow/react@13.0.3"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/eyebrow-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/heading-text"
+      ],
+      "files": [
+        {
+          "path": "components/workflow-node/src/WorkflowNode.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-nodes",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-nodes",
+      "description": "Ready-made React Flow nodes for workflow builders, built on WorkflowNode: WorkflowDatabaseSchemaNode (a table: its name over a full-width WorkflowNode.Body.Content with a row per column and labeled handles on the node's edges to connect columns) and WorkflowPlaceholderNode (a dashed stand-in that turns into a node when pressed). The Cyclone UI version of React Flow UI's Database Schema and Placeholder nodes; the Labeled Group node is @cyclone-ui/workflow-group-node. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/workflow-node"
+      ],
+      "files": [
+        {
+          "path": "components/workflow-nodes/src/WorkflowNodes.tsx",
           "type": "registry:component"
         }
       ]

@@ -40,17 +40,17 @@ export const Email = createIcon("Email", {
         {
           type: "path",
           props: {
-            d: "M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1M20 7.238l-7.928 7.1L4 7.216V19h16zM4.511 5l7.55 6.662L19.502 5z",
+            d: "M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20ZM12 13L4 8L4 18L20 18L20 8ZM12 11L20 6L4 6Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 75
+            strokeDasharray: 69
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [75, 0],
+              values: [69, 0],
               freeze: true
             },
             {
@@ -86,17 +86,17 @@ export const Email = createIcon("Email", {
         {
           type: "path",
           props: {
-            d: "M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1M20 7.238l-7.928 7.1L4 7.216V19h16zM4.511 5l7.55 6.662L19.502 5z",
+            d: "M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20ZM12 13L4 8L4 18L20 18L20 8ZM12 11L20 6L4 6Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 75
+            strokeDasharray: 69
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [75, 0],
+              values: [69, 0],
               freeze: true
             },
             {
@@ -132,17 +132,17 @@ export const Email = createIcon("Email", {
         {
           type: "path",
           props: {
-            d: "M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1M12.06 11.683L5.648 6.238L4.353 7.762l7.72 6.555l7.581 -6.56l-1.308 -1.513z",
+            d: "M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20ZM12 13L20 8L20 6L12 11L4 6L4 8Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 75
+            strokeDasharray: 69
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [75, 0],
+              values: [69, 0],
               freeze: true
             },
             {

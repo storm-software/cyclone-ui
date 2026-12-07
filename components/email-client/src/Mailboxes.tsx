@@ -89,7 +89,7 @@ export const Mailboxes = ({
   const create = onCreate ? (
     <Button variant="primary" flexGrow={0} onPress={() => setCreating(true)}>
       <Button.Icon>
-        <Plus />
+        <Plus variant="filled" />
       </Button.Icon>
       <Button.Text>New Mailbox</Button.Text>
     </Button>

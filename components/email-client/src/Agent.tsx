@@ -34,7 +34,6 @@ import {
   Pencil,
   Search,
   Send,
-  Stormie,
   Trash,
   Undo2,
   Wrench
@@ -130,7 +129,7 @@ const AgentAvatar = (
     color="transparent"
     fallback={
       <Text display="flex" color="emphasis">
-        <Stormie size={24} color="currentColor" variant="filled" />
+        <AiGenerate2Alt size={24} color="currentColor" variant="filled" />
       </Text>
     }
   />
@@ -187,14 +186,9 @@ export const AgentChat = ({
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
       <EmailClientBar minHeight={52} gap="xl">
-        <View
-          theme="discovery"
-          paddingHorizontal="lg"
-          paddingVertical="md"
-          borderRadius="tag"
-          backgroundColor="primary/15">
-          <AiGenerate2Alt aria-hidden={true} size={16} color="primary" />
-        </View>
+        <Text theme="discovery" display="flex" color="primary">
+          <AiGenerate2Alt aria-hidden={true} size={26} color="currentColor" />
+        </Text>
         <BodyText size="sm" color="emphasis" fontWeight="medium" flex={1}>
           Email Agent
         </BodyText>
@@ -222,7 +216,7 @@ export const AgentChat = ({
           <Chat.EmptyState>
             <Empty.Header>
               <Empty.Media variant="icon" theme="discovery">
-                <Stormie color="primary" />
+                <AiGenerate2Alt color="primary" />
               </Empty.Media>
               <Empty.Description>
                 I can read emails, search conversations, and draft replies.
@@ -507,7 +501,7 @@ export const Agent = ({
   const [tab, setTab] = useState<"agent" | "mcp">("agent");
   const id = useId();
   const tabs = [
-    { value: "agent", label: "Agent", icon: Stormie },
+    { value: "agent", label: "Agent", icon: AiGenerate2Alt },
     { value: "mcp", label: "MCP", icon: ModelContextProtocol }
   ] as const;
 

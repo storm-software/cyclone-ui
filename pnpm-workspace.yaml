@@ -139,8 +139,8 @@ catalog:
   "@swc-node/register": 1.11.1
   "@swc/core": 1.15.41
   "@swc/helpers": 0.5.23
-  "@trpc/client": ^11.36.5
-  "@trpc/server": ^11.36.5
+  "@trpc/client": ^11.36.6
+  "@trpc/server": ^11.36.6
   "@types/chroma-js": ^2.4.5
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
@@ -220,6 +220,7 @@ catalog:
   "@razorwind/stylelint": ^0.0.40
   "@sourcebook/config": ^0.0.16
   "@tanstack/react-virtual": ^3.14.32
+  "@xyflow/react": 13.0.3
   "@nx/maven": 24.0.3
   tsx: ^4.23.15
   "@nx/docker": 24.0.3

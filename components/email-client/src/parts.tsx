@@ -32,7 +32,7 @@ import {
   Email,
   File,
   Folder,
-  Inbox2,
+  Inbox,
   Outbox,
   Send,
   Trash
@@ -118,6 +118,8 @@ export interface EmailClientIconToggleProps extends Omit<
   label: string;
   /** The icon, drawn at 16px like `Button.Icon`. */
   icon: ComponentType<IconProps>;
+  /** The variant of the icon, such as "filled" or "regular". */
+  iconVariant?: "filled" | "regular" | "bold";
 }
 
 /**
@@ -130,6 +132,7 @@ export const EmailClientIconToggle = ({
   label,
   pressed,
   icon: Icon,
+  iconVariant,
   ...props
 }: EmailClientIconToggleProps) => (
   <Tooltip delay={TOOLTIP_DELAY} placement="top">
@@ -147,7 +150,7 @@ export const EmailClientIconToggle = ({
             aria-hidden={true}
             size={16}
             color="currentColor"
-            variant={pressed ? "filled" : "regular"}
+            variant={iconVariant ?? pressed ? "filled" : "regular"}
           />
         </ToggleText>
       </Toggle>
@@ -292,7 +295,7 @@ export const EmailClientBar = (props: ViewProps) => (
 );
 
 const FOLDER_ICONS: Record<string, typeof Folder> = {
-  inbox: Inbox2,
+  inbox: Inbox,
   sent: Send,
   draft: File,
   outbox: Outbox,

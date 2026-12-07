@@ -17,7 +17,9 @@
  ------------------------------------------------------------------- */
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { Field } from "@cyclone-ui/field";
 import type { ChatStatus } from "@cyclone-ui/prompt-input";
+import { TextArea } from "@cyclone-ui/text-area";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -567,7 +569,8 @@ const Demo = (props: DemoProps) => {
   const [settings, setSettings] = useState(props.settings ?? false);
   const [profile, setProfile] = useState({
     displayName: MAILBOX.name,
-    agentPrompt: ""
+    agentPrompt: "",
+    signature: ""
   });
   const [agentOpen, setAgentOpen] = useState(true);
   const [messages, setMessages] = useState(AGENT_MESSAGES);
@@ -792,11 +795,26 @@ const Demo = (props: DemoProps) => {
       mailbox={MAILBOX}
       displayName={profile.displayName}
       agentPrompt={profile.agentPrompt}
+      initialValues={{ signature: profile.signature }}
       onSave={async values => {
         await delay(400);
-        setProfile(values);
-      }}
-    />
+        setProfile({
+          displayName: values.displayName,
+          agentPrompt: values.agentPrompt,
+          signature: String(values.signature ?? "")
+        });
+      }}>
+      {/* A custom field: its value reaches onSave as `signature`. */}
+      <EmailClient.Settings.Card title="Signature">
+        <Field name="signature" size="sm">
+          <Field.Label>Signature</Field.Label>
+          <TextArea rows={4} minHeight={96} />
+          <Field.Details>
+            Added to the end of the emails you send.
+          </Field.Details>
+        </Field>
+      </EmailClient.Settings.Card>
+    </EmailClient.Settings>
   ) : (
     <EmailClient.SplitView panel={panel}>
       {query ? (
@@ -1451,7 +1469,10 @@ export const EmptyFolder: Story = {
   }
 };
 
-/** The mailbox's settings: display name and the agent's prompt. */
+/**
+ * The mailbox's settings: display name, the agent's prompt and a custom
+ * Signature field passed as children.
+ */
 export const Settings: Story = {
   render: () => <Demo settings={true} />,
   play: async ({ canvasElement }) => {
@@ -1472,6 +1493,26 @@ export const Settings: Story = {
     await userEvent.click(defaultPrompt);
     await expect(defaultPrompt).toHaveAttribute("aria-pressed", "true");
     await waitFor(async () => expect(prompt).toHaveValue(""));
+
+    // The custom field is saved with the rest: reopening Settings restores it.
+    await userEvent.click(canvas.getByRole("textbox", { name: /Signature/ }));
+    await userEvent.keyboard("Ana");
+    await userEvent.click(canvas.getByRole("button", { name: "Save Changes" }));
+    await canvas.findByRole("button", { name: "Saving..." });
+    await canvas.findByRole(
+      "button",
+      { name: "Save Changes" },
+      { timeout: 3000 }
+    );
+    const toggle = canvas.getByRole("button", { name: "Settings" });
+    await userEvent.click(toggle);
+    await waitFor(async () =>
+      expect(canvas.queryByRole("textbox", { name: /Signature/ })).toBeNull()
+    );
+    await userEvent.click(toggle);
+    await expect(
+      await canvas.findByRole("textbox", { name: /Signature/ })
+    ).toHaveValue("Ana");
   }
 };
 
