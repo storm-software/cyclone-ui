@@ -2,6 +2,53 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.21) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **ai-chat** to **v0.0.23**
+- Updated **alert** to **v0.4.131**
+- Updated **alert-dialog** to **v0.4.132**
+- Updated **attachment** to **v0.0.13**
+- Updated **avatar** to **v0.0.60**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **collapsible** to **v0.3.125**
+- Updated **context-menu** to **v0.0.122**
+- Updated **copy-button** to **v0.0.42**
+- Updated **date-picker** to **v0.5.135**
+- Updated **empty** to **v0.0.3**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **icons** to **v0.0.124**
+- Updated **input** to **v0.6.133**
+- Updated **modal** to **v0.0.97**
+- Updated **multi-input** to **v0.0.2**
+- Updated **navigation-sidebar** to **v0.0.66**
+- Updated **pagination** to **v0.8.130**
+- Updated **popover** to **v0.5.132**
+- Updated **prompt-input** to **v0.0.24**
+- Updated **prompt-message** to **v0.0.24**
+- Updated **rich-text-editor** to **v0.0.6**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **select** to **v0.6.135**
+- Updated **skeleton** to **v0.0.105**
+- Updated **spinner** to **v0.5.121**
+- Updated **state** to **v0.0.125**
+- Updated **suggestion** to **v0.0.24**
+- Updated **switch** to **v0.5.133**
+- Updated **text-area** to **v0.1.134**
+- Updated **time-picker** to **v0.0.120**
+- Updated **toggle** to **v0.0.118**
+- Updated **toggle-group** to **v0.0.118**
+- Updated **tooltip** to **v0.5.129**
+- Updated **topographic-background** to **v0.0.52**
+- Updated **trace** to **v0.0.23**
+
 ## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.20) (12/05/2026)
 
 ### Bug Fixes

@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.133](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.133) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **submit-button** to **v0.0.63**
+
 ## [0.6.132](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.132) (12/05/2026)
 
 ### Features

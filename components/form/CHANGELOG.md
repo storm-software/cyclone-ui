@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.125](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.125) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.125**
+- Updated **tokens** to **v0.3.110**
+
 ## [0.9.124](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.124) (12/05/2026)
 
 ### Updated Dependencies

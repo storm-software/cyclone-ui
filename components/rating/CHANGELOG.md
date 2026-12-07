@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Rating
 
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.129) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.111**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **tokens** to **v0.3.110**
+
 ## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.128) (12/05/2026)
 
 ### Features

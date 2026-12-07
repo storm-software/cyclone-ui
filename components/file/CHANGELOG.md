@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - File
 
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/file%400.0.82) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **bytes-text** to **v0.5.121**
+- Updated **file-viewer** to **v0.0.22**
+- Updated **file-viewer-dialog** to **v0.0.24**
+- Updated **heading-text** to **v0.5.122**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+- Updated **number-text** to **v0.5.121**
+- Updated **pdf-document-display** to **v0.5.128**
+- Updated **progress** to **v0.5.121**
+- Updated **state** to **v0.0.125**
+
 ## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/file%400.0.81) (12/05/2026)
 
 ### Updated Dependencies

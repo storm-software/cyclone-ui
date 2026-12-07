@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Empty
 
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.3) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.60**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+- Updated **search-input** to **v0.1.135**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.2) (12/05/2026)
 
 ### Features

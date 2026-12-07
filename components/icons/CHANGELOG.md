@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.124) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.123**
+
 ## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.123) (12/05/2026)
 
 ### Features

@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Breadcrumb
 
+## [0.4.134](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.134) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+- Updated **link-text** to **v0.5.123**
+- Updated **popover** to **v0.5.132**
+
 ## [0.4.133](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.133) (12/05/2026)
 
 ### Features
