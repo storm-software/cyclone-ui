@@ -1,0 +1,66 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/out-tsc/components/chat-widget/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "lib": ["ESNext", "DOM"],
+    "ignoreDeprecations": "6.0",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "@nx/react/typings/cssmodule.d.ts",
+      "@nx/react/typings/image.d.ts"
+    ],
+    "outDir": "../../dist/out-tsc/components/chat-widget"
+  },
+  "references": [
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../ai-chat"
+    },
+    {
+      "path": "../attachment"
+    },
+    {
+      "path": "../avatar"
+    },
+    {
+      "path": "../badge"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../container"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../prompt-input"
+    },
+    {
+      "path": "../prompt-message"
+    },
+    {
+      "path": "../suggestion"
+    }
+  ],
+  "files": [],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": [
+    "vitest.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.spec.tsx",
+    "src/**/*.test.tsx"
+  ]
+}

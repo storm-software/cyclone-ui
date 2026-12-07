@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { Avatar } from "@cyclone-ui/avatar";
+import { Avatar, AvatarGroup } from "@cyclone-ui/avatar";
 import { Button } from "@cyclone-ui/button";
 import { Bell, CloudUp, Folder, Plus, Update } from "@cyclone-ui/icons";
 import { Link } from "@cyclone-ui/link";
@@ -175,18 +175,11 @@ export const WithAvatarGroup: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media>
-          <XStack>
-            {team.map((name, index) => (
-              <View
-                key={name}
-                marginLeft={index === 0 ? 0 : -8}
-                borderRadius="full"
-                borderWidth={2}
-                borderColor="canvas">
-                <Avatar name={name} size="md" />
-              </View>
+          <AvatarGroup>
+            {team.map(name => (
+              <Avatar key={name} name={name} />
             ))}
-          </XStack>
+          </AvatarGroup>
         </Empty.Media>
         <Empty.Title>No Team Members</Empty.Title>
         <Empty.Description>

@@ -404,7 +404,7 @@
       "name": "@cyclone-ui/avatar",
       "type": "registry:component",
       "title": "@cyclone-ui/avatar",
-      "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.",
+      "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload. An AvatarGroup overlaps avatars in a row, each ringed in the color behind the group, closer or farther apart (spacing, which can change on hover), and ends with a +N count of the people left out, its own or past max.",
       "dependencies": [
         "@tamagui/avatar@3.3.2",
         "@tamagui/core@3.3.2",
@@ -869,6 +869,48 @@
       ]
     },
     {
+      "name": "@cyclone-ui/chat-widget",
+      "type": "registry:component",
+      "title": "@cyclone-ui/chat-widget",
+      "description": "A ChatWidget block: chats in the bottom-right corner of the page. Minimized, they are a taskbar of avatars with unread counts in badges, up to four, or else the three most recent first and the rest in a menu; a new message from the other side counts as unread and moves its chat to the front. Pressing an avatar expands its chat above the taskbar: a header with the avatar, name and a line such as its status, minimize and close buttons, the messages with their files and quick replies, and a composer that sends text and files.",
+      "dependencies": [
+        "@tamagui/animate-presence@3.3.2",
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/ai-chat",
+        "@cyclone-ui/attachment",
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/badge",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/container",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/prompt-message",
+        "@cyclone-ui/suggestion"
+      ],
+      "files": [
+        {
+          "path": "components/chat-widget/src/ChatWidget.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/chat-widget/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/chat-widget/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/checkbox",
       "type": "registry:component",
       "title": "@cyclone-ui/checkbox",
@@ -1224,7 +1266,7 @@
       "name": "@cyclone-ui/context-menu",
       "type": "registry:component",
       "title": "@cyclone-ui/context-menu",
-      "description": "A ContextMenu that shows a list of actions in a popover on large screens and a bottom sheet on small screens. It has Trigger, Anchor, Content, Content.ScrollView, Item and Item.Text parts, a sm, md or lg size, and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with the popover's shadow, glass, noise and accented options. Items show a check mark when their value matches the menu's value and a lock when disabled; an Item can also be shown as highlighted while focus stays elsewhere (a combobox's active option), take a `theme` that colors its text and icons with that theme's primary tokens, and list child `items` in a submenu behind a right chevron (expanded inline in the small-screen sheet). Use it for dropdown menus and pickers such as the country selector in PhoneNumberInputField.",
+      "description": "A ContextMenu that shows a list of actions in a popover on large screens and a bottom sheet on small screens. It has Trigger, Anchor, Content, Content.ScrollView, Item, Item.Text and Item.Badge (a count, such as unread items, in a Badge at the end of the item) parts, a sm, md or lg size, and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with the popover's shadow, glass, noise and accented options. Items show a check mark when their value matches the menu's value and a lock when disabled; an Item can also be shown as highlighted while focus stays elsewhere (a combobox's active option), take a `theme` that colors its text and icons with that theme's primary tokens, and list child `items` in a submenu behind a right chevron (expanded inline in the small-screen sheet). Use it for dropdown menus and pickers such as the country selector in PhoneNumberInputField.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
@@ -1233,6 +1275,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/badge",
         "@cyclone-ui/body-text",
         "@cyclone-ui/container",
         "@cyclone-ui/icons",
@@ -9501,6 +9544,42 @@
         {
           "path": "components/type-table/src/TypeTableItemDetails.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/user-profile",
+      "type": "registry:component",
+      "title": "@cyclone-ui/user-profile",
+      "description": "A profile card for a person: a cover image with an optional message button, a large avatar, follower counts and actions such as Follow, their name with a role badge, a headline, username and join date. Below, an About section, location, social links, skills (the first few, with a button that shows the rest) and work experience with each role's dates and tenure. Extra tabs, such as Posts or Images, sit beside Profile when given.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/tabs",
+        "@cyclone-ui/tag"
+      ],
+      "files": [
+        {
+          "path": "components/user-profile/src/UserProfile.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/user-profile/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/user-profile/src/utils.ts"
         }
       ]
     },

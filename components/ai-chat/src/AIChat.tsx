@@ -436,10 +436,9 @@ const AIChatDownload = forwardRef<TamaguiElement, AIChatDownloadProps>(
     isWeb ? (
       <Button
         ref={forwardedRef}
-        circular={true}
-        size="sm"
-        variant="floating"
-        shadowStyle="raised"
+        size="md"
+        flexGrow={0}
+        variant="ghost"
         tooltip="Download conversation"
         {...props}
         onPress={event => {

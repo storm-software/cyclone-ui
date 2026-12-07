@@ -587,7 +587,8 @@ const ButtonFrame = styled(View, {
       props.circular || props.rounded ? undefined : sized?.borderRadius,
     // A circle keeps its square box instead of growing along the parent's
     // main axis.
-    flexGrow: props.circular ? 0 : undefined,
+    flexGrow: props.flexGrow ?? (props.circular ? 0 : undefined),
+
     ...(props.disabled && {
       cursor: "not-allowed",
       pointerEvents: "none",

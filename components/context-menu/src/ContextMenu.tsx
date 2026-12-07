@@ -18,7 +18,11 @@
 
 "use client";
 
+import type { BadgeProps } from "@cyclone-ui/badge";
+import { Badge } from "@cyclone-ui/badge";
 import { BodyText } from "@cyclone-ui/body-text";
+import type { ContainerVariant } from "@cyclone-ui/container";
+import { getContainerForeground } from "@cyclone-ui/container";
 import type { FormControlSize } from "@cyclone-ui/helpers";
 import {
   formSizeVariants,
@@ -27,8 +31,6 @@ import {
   getSpaced
 } from "@cyclone-ui/helpers";
 import { ChevronRight, Confirm, Lock } from "@cyclone-ui/icons";
-import type { ContainerVariant } from "@cyclone-ui/container";
-import { getContainerForeground } from "@cyclone-ui/container";
 import { Popover } from "@cyclone-ui/popover";
 import { Tooltip } from "@cyclone-ui/tooltip";
 import type { GetProps, ThemeName } from "@tamagui/core";
@@ -224,7 +226,8 @@ const ContextMenuContent = ({
   ...props
 }: ContextMenuContentProps): JSX.Element => {
   const { size, separator } = ContextMenuContext.useStyledContext();
-  const { contentHorizontalPadding, contentVerticalPadding, contentGap } = getContextMenuSize(size);
+  const { contentHorizontalPadding, contentVerticalPadding, contentGap } =
+    getContextMenuSize(size);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const [narrow, setNarrow] = useState(false);
 
@@ -338,7 +341,9 @@ const wrapItems = (children: ReactNode): ReactNode[] => {
   const flush = () => {
     if (items.length > 0) {
       result.push(
-        <ContextMenuScrollView key={result.length}>{items}</ContextMenuScrollView>
+        <ContextMenuScrollView key={result.length}>
+          {items}
+        </ContextMenuScrollView>
       );
       items = [];
     }
@@ -831,6 +836,38 @@ const ContextMenuItemIcon = (props: GetProps<typeof BodyText>): JSX.Element => {
   );
 };
 
+// A count at the end of the item, such as unread messages: a `Badge` in the
+// row rather than over a corner (the `slotProps` override a standalone badge
+// takes). Like any `Badge`, it hides a zero count, but keeps its width: render
+// it only while there is something to count.
+const ContextMenuItemBadge = ({
+  slotProps,
+  ...props
+}: BadgeProps): JSX.Element => {
+  const { size } = ContextMenuContext.useStyledContext();
+  const { itemTextPaddingHorizontal } = getContextMenuSize(size);
+
+  return (
+    <Badge
+      alignSelf="center"
+      marginLeft="lg"
+      marginRight={itemTextPaddingHorizontal}
+      {...props}
+      slotProps={{
+        ...slotProps,
+        badge: {
+          position: "relative",
+          top: 0,
+          right: 0,
+          x: 0,
+          y: 0,
+          ...slotProps?.badge
+        }
+      }}
+    />
+  );
+};
+
 // The item's main text, filling the space before any trailing text.
 const ContextMenuItemLabel = (
   props: GetProps<typeof BodyText>
@@ -845,7 +882,8 @@ export const ContextMenu = withStaticProperties(ContextMenuFrame, {
   Item: withStaticProperties(ContextMenuItem, {
     Text: ContextMenuItemText,
     Icon: ContextMenuItemIcon,
-    Label: ContextMenuItemLabel
+    Label: ContextMenuItemLabel,
+    Badge: ContextMenuItemBadge
   })
 });
 
@@ -856,6 +894,7 @@ export const ContextMenu = withStaticProperties(ContextMenuFrame, {
 export {
   ContextMenuContent,
   ContextMenuItem,
+  ContextMenuItemBadge,
   ContextMenuItemIcon,
   ContextMenuItemLabel,
   ContextMenuItemText,

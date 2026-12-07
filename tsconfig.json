@@ -560,6 +560,12 @@
     },
     {
       "path": "./components/heatmap-chart"
+    },
+    {
+      "path": "./components/user-profile"
+    },
+    {
+      "path": "./components/chat-widget"
     }
   ],
   "files": []

@@ -263,3 +263,75 @@ export const ThemedAndChildItems: Story = {
     await expect(canvas.getByRole("button", { name: "Slack" })).toBeVisible();
   }
 };
+
+const INBOXES = [
+  { name: "Inbox", unread: 12 },
+  { name: "Mentions", unread: 3 },
+  { name: "Drafts", unread: 0 },
+  { name: "Archive", unread: 120 }
+];
+
+/**
+ * A count at the end of each item with `ContextMenu.Item.Badge`, a `Badge`
+ * in the row. Render it only while there is something to count, and put the
+ * count in the item's `aria-label`: the badge is hidden from screen readers.
+ */
+export const Badges: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <ContextMenu
+        {...args}
+        open={open}
+        onOpenChange={setOpen}
+        onValueChange={() => setOpen(false)}>
+        <ContextMenu.Trigger asChild={true}>
+          <Button>
+            <Button.Text>Folders</Button.Text>
+          </Button>
+        </ContextMenu.Trigger>
+        <ContextMenu.Content width={320}>
+          <ContextMenu.Content.ScrollView>
+            {INBOXES.map(({ name, unread }) => (
+              <ContextMenu.Item
+                key={name}
+                aria-label={unread > 0 ? `${name}, ${unread} unread` : name}
+                value={name}>
+                <ContextMenu.Item.Label>{name}</ContextMenu.Item.Label>
+                {unread > 0 ? (
+                  <ContextMenu.Item.Badge badgeContent={unread} color="error" />
+                ) : null}
+              </ContextMenu.Item>
+            ))}
+          </ContextMenu.Content.ScrollView>
+        </ContextMenu.Content>
+      </ContextMenu>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const document = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Folders" }));
+    const inbox = await document.findByRole("button", {
+      name: "Inbox, 12 unread"
+    });
+    await waitFor(async () =>
+      expect(within(inbox).getByText("12")).toBeVisible()
+    );
+    // Past the badge's `max`.
+    await expect(
+      within(
+        document.getByRole("button", { name: "Archive, 120 unread" })
+      ).getByText("99+")
+    ).toBeVisible();
+    // In the row, after the label, not over the item's corner.
+    const label = within(inbox).getByText("Inbox").getBoundingClientRect();
+    const badge = within(inbox).getByText("12").getBoundingClientRect();
+    await expect(badge.left).toBeGreaterThan(label.right);
+    await expect(
+      Math.abs((badge.top + badge.bottom) / 2 - (label.top + label.bottom) / 2)
+    ).toBeLessThan(2);
+  }
+};

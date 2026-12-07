@@ -4286,6 +4286,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/chat-widget",
+      jsx: ["ChatWidget"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/checkbox",
       jsx: ["Checkbox"],
       roles: ["checkbox"]
@@ -4973,6 +4978,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/type-table",
       jsx: ["TypeTable"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/user-profile",
+      jsx: ["UserProfile"],
       roles: []
     },
     {

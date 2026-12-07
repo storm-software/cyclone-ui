@@ -24,10 +24,19 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Account, Camera } from "@cyclone-ui/icons";
 import { Spinner } from "@cyclone-ui/spinner";
 import { Avatar as TamaguiAvatar } from "@tamagui/avatar";
-import type { GetProps } from "@tamagui/core";
-import { styled, View } from "@tamagui/core";
+import type { GetProps, ViewProps } from "@tamagui/core";
+import { styled, View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 import { AvatarCropModal } from "./AvatarCropModal";
 import type { AvatarDetails } from "./AvatarDetailsCard";
 import { AvatarDetailsCard } from "./AvatarDetailsCard";
@@ -50,7 +59,9 @@ export type AvatarSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 // Per size: the frame's `size` token (18, 24, 32, 42, 62, 92 and 132px), its
 // corner radius when not circular, the initials' font size, the fallback and
 // upload icons' `size` tokens, the status dot's `size` token (8, 8, 10, 12,
-// 16, 20 and 26px), and the transparent ring around the dot, in pixels.
+// 16, 20 and 26px), the transparent ring around the dot and an `AvatarGroup`'s
+// ring, in pixels, and the frame's width in pixels, which an `AvatarGroup`'s
+// spacing is a fraction of.
 const AVATAR_SIZES = {
   // Fits a pill in a small form control, such as a `MultiInput`'s.
   "2xs": {
@@ -60,7 +71,8 @@ const AVATAR_SIZES = {
     icon: "lg",
     upload: "md",
     dot: "sm",
-    ring: 1
+    ring: 1,
+    px: 18
   },
   xs: {
     frame: "6xl",
@@ -69,7 +81,8 @@ const AVATAR_SIZES = {
     icon: "2xl",
     upload: "lg",
     dot: "sm",
-    ring: 2
+    ring: 2,
+    px: 24
   },
   sm: {
     frame: "8xl",
@@ -78,7 +91,8 @@ const AVATAR_SIZES = {
     icon: "4xl",
     upload: "2xl",
     dot: "md",
-    ring: 2
+    ring: 2,
+    px: 32
   },
   md: {
     frame: "10xl",
@@ -87,7 +101,8 @@ const AVATAR_SIZES = {
     icon: "7xl",
     upload: "4xl",
     dot: "lg",
-    ring: 2
+    ring: 2,
+    px: 42
   },
   lg: {
     frame: "13xl",
@@ -96,7 +111,8 @@ const AVATAR_SIZES = {
     icon: "9xl",
     upload: "6xl",
     dot: "2xl",
-    ring: 3
+    ring: 3,
+    px: 62
   },
   xl: {
     frame: "16xl",
@@ -105,7 +121,8 @@ const AVATAR_SIZES = {
     icon: "12xl",
     upload: "8xl",
     dot: "4xl",
-    ring: 4
+    ring: 4,
+    px: 92
   },
   "2xl": {
     frame: "20xl",
@@ -114,9 +131,21 @@ const AVATAR_SIZES = {
     icon: "14xl",
     upload: "10xl",
     dot: "7xl",
-    ring: 5
+    ring: 5,
+    px: 132
   }
 } as const;
+
+// How much of an avatar the next one in an `AvatarGroup` covers.
+const AVATAR_GROUP_OVERLAP = { sm: 0.35, md: 0.2, lg: 0.1 } as const;
+
+export type AvatarGroupSpacing = keyof typeof AVATAR_GROUP_OVERLAP;
+
+// The size and shape an `AvatarGroup` gives its avatars and count.
+const AvatarGroupContext = createContext<{
+  size: AvatarSize;
+  circular: boolean;
+} | null>(null);
 
 const STATUS_ORIGIN = { vertical: "bottom", horizontal: "right" } as const;
 
@@ -172,14 +201,14 @@ export interface AvatarProps extends Omit<
   name?: string;
 
   /**
-   * The avatar's size.
+   * The avatar's size. In an `AvatarGroup`, the group's size.
    *
    * @defaultValue "md"
    */
   size?: AvatarSize;
 
   /**
-   * Round the avatar (and its crop window). `false` gives rounded corners.
+   * Round the avatar (and its crop window). `false` gives rounded corners. In an `AvatarGroup`, the group's shape.
    *
    * @defaultValue true
    */
@@ -227,8 +256,8 @@ export interface AvatarProps extends Omit<
 export const Avatar = ({
   src,
   name,
-  size = "md",
-  circular = true,
+  size: sizeProp,
+  circular: circularProp,
   fallback,
   color: colorProp = true,
   status,
@@ -238,6 +267,9 @@ export const Avatar = ({
   details,
   ...props
 }: AvatarProps) => {
+  const group = use(AvatarGroupContext);
+  const size = sizeProp ?? group?.size ?? "md";
+  const circular = circularProp ?? group?.circular ?? true;
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -308,6 +340,9 @@ export const Avatar = ({
       // `circular` variant's radius.
       {...(circular ? {} : { borderRadius: sizes.radius })}
       overflow="visible"
+      // Keeps the image's and the status dot's `zIndex` inside the avatar, so
+      // an `AvatarGroup`'s next avatar (and its ring) paints over them.
+      isolation="isolate"
       {...(card
         ? {
             render: "button",
@@ -450,3 +485,182 @@ export const Avatar = ({
     avatar
   );
 };
+
+export interface AvatarGroupProps extends ViewProps {
+  /**
+   * The size of every avatar in the group (unless an avatar sets its own) and of the count.
+   *
+   * @defaultValue "md"
+   */
+  size?: AvatarSize;
+
+  /**
+   * Round the avatars and the count. `false` gives rounded corners.
+   *
+   * @defaultValue true
+   */
+  circular?: boolean;
+
+  /**
+   * The ring around each avatar that separates it from the one it overlaps. Use the color behind the group.
+   *
+   * @defaultValue "canvas"
+   */
+  ringColor?: GetProps<typeof View>["backgroundColor"];
+
+  /**
+   * The most items to show, the count included, as in MUI: past it, the group shows `max - 1` children and an `AvatarGroup.Count` of the rest, such as `+3`. At least 2.
+   */
+  max?: number;
+
+  /**
+   * How far apart the avatars are: `sm` overlaps them more, `lg` less.
+   *
+   * @defaultValue "md"
+   */
+  spacing?: AvatarGroupSpacing;
+
+  /**
+   * The spacing to animate to while the group is hovered or has keyboard focus, such as `"md"` to spread out a `"sm"` group. Without it the spacing doesn't change.
+   */
+  spacingOnHover?: AvatarGroupSpacing;
+}
+
+const AvatarGroupRoot = ({
+  size = "md",
+  circular = true,
+  ringColor = "canvas",
+  max,
+  spacing = "md",
+  spacingOnHover,
+  children,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
+  ...props
+}: AvatarGroupProps) => {
+  const sizes = AVATAR_SIZES[size];
+  const context = useMemo(() => ({ size, circular }), [size, circular]);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const overlap = Math.round(
+    sizes.px *
+      AVATAR_GROUP_OVERLAP[
+        spacingOnHover && (hovered || focused) ? spacingOnHover : spacing
+      ]
+  );
+
+  // eslint-disable-next-line react/no-children-to-array -- drops empty children, which would get a ring
+  const items = Children.toArray(children).filter(isValidElement);
+  // MUI's `max`: the count takes the last place, so it never stands in for
+  // a single avatar.
+  const shown =
+    max === undefined || items.length <= max
+      ? items.length
+      : Math.max(max, 2) - 1;
+  const rest = items.length - shown;
+
+  return (
+    <AvatarGroupContext.Provider value={context}>
+      <View
+        flexDirection="row"
+        alignItems="center"
+        // Keeps the raised `zIndex` below inside the group.
+        isolation="isolate"
+        onMouseEnter={event => {
+          setHovered(true);
+          onMouseEnter?.(event);
+        }}
+        onMouseLeave={event => {
+          setHovered(false);
+          onMouseLeave?.(event);
+        }}
+        // Keyboard focus only, so a clicked avatar doesn't hold it open.
+        onFocus={event => {
+          setFocused(
+            (event.target as unknown as HTMLElement).matches(":focus-visible")
+          );
+          onFocus?.(event);
+        }}
+        onBlur={event => {
+          const group = event.currentTarget as unknown as HTMLElement;
+          if (!group.contains(event.relatedTarget)) {
+            setFocused(false);
+          }
+          onBlur?.(event);
+        }}
+        {...props}>
+        {[
+          ...items.slice(0, shown),
+          ...(rest > 0
+            ? [
+                <AvatarGroupCount
+                  key="avatar-group-rest"
+                  role="img"
+                  aria-label={`${rest} more`}>
+                  {`+${rest}`}
+                </AvatarGroupCount>
+              ]
+            : [])
+        ].map((child, index) => (
+          <View
+            key={child.key}
+            // The ring: a band of `ringColor` around the child, outside its
+            // box, so the group lays out as the avatars alone.
+            position="relative"
+            backgroundColor={ringColor}
+            borderRadius={circular ? "full" : sizes.radius}
+            padding={sizes.ring}
+            marginTop={-sizes.ring}
+            marginBottom={-sizes.ring}
+            marginRight={-sizes.ring}
+            marginLeft={-sizes.ring - (index === 0 ? 0 : overlap)}
+            {...(spacingOnHover ? { transition: "200ms" } : {})}
+            // A focused avatar (such as a button's) rises above the next one,
+            // which would cover its focus ring.
+            zIndex="focus-within:10">
+            {child}
+          </View>
+        ))}
+      </View>
+    </AvatarGroupContext.Provider>
+  );
+};
+
+/**
+ * The last item of an `AvatarGroup`, at its avatars' size: a count of the people left out, such as `+3`, or an icon.
+ */
+const AvatarGroupCount = ({ children, ...props }: ViewProps) => {
+  const group = use(AvatarGroupContext);
+  const sizes = AVATAR_SIZES[group?.size ?? "md"];
+
+  return (
+    <View
+      width={sizes.frame}
+      height={sizes.frame}
+      borderRadius={group?.circular === false ? sizes.radius : "full"}
+      alignItems="center"
+      justifyContent="center"
+      // A muted fill with readable `ink` in light and dark themes, where
+      // `surface-active` is mid-grey in light ones.
+      backgroundColor="floating-hovered"
+      {...props}>
+      {typeof children === "string" || typeof children === "number" ? (
+        <BodyText render="span" size={sizes.text} color="ink">
+          {children}
+        </BodyText>
+      ) : (
+        children
+      )}
+    </View>
+  );
+};
+
+/**
+ * Avatars in a row, each overlapping the one before it with a ring in the color behind the group. End it with an `AvatarGroup.Count`, such as `+3`, for the people left out.
+ */
+// eslint-disable-next-line react-refresh/only-export-components
+export const AvatarGroup = withStaticProperties(AvatarGroupRoot, {
+  Count: AvatarGroupCount
+});

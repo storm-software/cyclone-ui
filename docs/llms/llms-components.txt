@@ -449,7 +449,7 @@ A compact chip for a file attachment, as in a chat composer or message: an image
 
 ## @cyclone-ui/avatar
 
-An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload.
+An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload. An AvatarGroup overlaps avatars in a row, each ringed in the color behind the group, closer or farther apart (spacing, which can change on hover), and ends with a +N count of the people left out, its own or past max.
 
 - **Name:** `@cyclone-ui/avatar`
 - **Type:** `component`
@@ -908,6 +908,45 @@ A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a 
 | `../../components/chat-client/src/ChatClient.tsx` | `component` |  |
 | `../../components/chat-client/src/utils.ts` | `file` |  |
 
+## @cyclone-ui/chat-widget
+
+A ChatWidget block: chats in the bottom-right corner of the page. Minimized, they are a taskbar of avatars with unread counts in badges, up to four, or else the three most recent first and the rest in a menu; a new message from the other side counts as unread and moves its chat to the front. Pressing an avatar expands its chat above the taskbar: a header with the avatar, name and a line such as its status, minimize and close buttons, the messages with their files and quick replies, and a composer that sends text and files.
+
+- **Name:** `@cyclone-ui/chat-widget`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/ai-chat`: `workspace:*`
+- `@cyclone-ui/attachment`: `workspace:*`
+- `@cyclone-ui/avatar`: `workspace:*`
+- `@cyclone-ui/badge`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/container`: `workspace:*`
+- `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/prompt-input`: `workspace:*`
+- `@cyclone-ui/prompt-message`: `workspace:*`
+- `@cyclone-ui/suggestion`: `workspace:*`
+- `@tamagui/animate-presence`: `catalog:`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/use-controllable-state`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/chat-widget/src/ChatWidget.tsx` | `component` |  |
+| `../../components/chat-widget/src/utils.ts` | `file` |  |
+
 ## @cyclone-ui/checkbox
 
 A themed checkbox built on the Tamagui Checkbox, showing a check or a minus indicator for the indeterminate state. It supports form control sizes, circular, focused and disabled states, and validation colors. Wrapped in a Field, it connects to the form: it reads its checked state, size, disabled and focused states from the field and reports changes to it.
@@ -1314,7 +1353,7 @@ Context, a meter of how much of the model's context window an AI conversation ha
 
 ## @cyclone-ui/context-menu
 
-A ContextMenu that shows a list of actions in a popover on large screens and a bottom sheet on small screens. It has Trigger, Anchor, Content, Content.ScrollView, Item and Item.Text parts, a sm, md or lg size, and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with the popover's shadow, glass, noise and accented options. Items show a check mark when their value matches the menu's value and a lock when disabled; an Item can also be shown as highlighted while focus stays elsewhere (a combobox's active option), take a `theme` that colors its text and icons with that theme's primary tokens, and list child `items` in a submenu behind a right chevron (expanded inline in the small-screen sheet). Use it for dropdown menus and pickers such as the country selector in PhoneNumberInputField.
+A ContextMenu that shows a list of actions in a popover on large screens and a bottom sheet on small screens. It has Trigger, Anchor, Content, Content.ScrollView, Item, Item.Text and Item.Badge (a count, such as unread items, in a Badge at the end of the item) parts, a sm, md or lg size, and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with the popover's shadow, glass, noise and accented options. Items show a check mark when their value matches the menu's value and a lock when disabled; an Item can also be shown as highlighted while focus stays elsewhere (a combobox's active option), take a `theme` that colors its text and icons with that theme's primary tokens, and list child `items` in a submenu behind a right chevron (expanded inline in the small-screen sheet). Use it for dropdown menus and pickers such as the country selector in PhoneNumberInputField.
 
 - **Name:** `@cyclone-ui/context-menu`
 - **Type:** `component`
@@ -1322,6 +1361,7 @@ A ContextMenu that shows a list of actions in a popover on large screens and a b
 
 ### Dependencies
 
+- `@cyclone-ui/badge`: `workspace:*`
 - `@cyclone-ui/body-text`: `workspace:*`
 - `@cyclone-ui/container`: `workspace:*`
 - `@cyclone-ui/helpers`: `workspace:*`
@@ -6383,6 +6423,40 @@ A documentation table that lists properties with their types. Each row expands t
 | --- | --- | --- |
 | `../../components/type-table/src/TypeTable.tsx` | `component` |  |
 | `../../components/type-table/src/TypeTableItemDetails.tsx` | `component` |  |
+
+## @cyclone-ui/user-profile
+
+A profile card for a person: a cover image with an optional message button, a large avatar, follower counts and actions such as Follow, their name with a role badge, a headline, username and join date. Below, an About section, location, social links, skills (the first few, with a button that shows the rest) and work experience with each role's dates and tenure. Extra tabs, such as Posts or Images, sit beside Profile when given.
+
+- **Name:** `@cyclone-ui/user-profile`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/avatar`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/heading-text`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/tabs`: `workspace:*`
+- `@cyclone-ui/tag`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/image`: `catalog:`
+
+### Development Dependencies
+
+- `@cyclone-ui/empty`: `workspace:*`
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/user-profile/src/UserProfile.tsx` | `component` |  |
+| `../../components/user-profile/src/utils.ts` | `file` |  |
 
 ## @cyclone-ui/validation-text
 

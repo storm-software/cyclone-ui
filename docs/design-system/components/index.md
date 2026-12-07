@@ -135,6 +135,8 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Chat Client](./chat-client.md) | A team chat block for a Matrix-style server: channels, direct conversations, and invitations with search and unread counts; messages grouped by day and author with reactions, replies, threads, edits, and read receipts; and a composer for text, emoji, and files. |
 | [OAuth Consent](./oauth-consent.md) | An OAuth consent screen that asks the user to let an app access their account, with a workspace picker, the permissions asked for, and Cancel and Authorize buttons. |
 | [API Key Table](./api-key-table.md) | A table for managing API keys, with masked keys that reveal and copy, service keys that never show in full, and a menu to rotate or revoke each key. |
+| [User Profile](./user-profile.md) | A profile card for a person, with a cover image, an avatar, follower counts and actions, their name and job title, and About, Location, Social accounts, Skills, and Experience sections, with optional tabs beside Profile. |
+| [Chat Widget](./chat-widget.md) | Chats in the bottom-right corner of the page: a taskbar of avatars with unread counts (up to four, or the three most recent and the rest in a menu) that expand into a chat panel with messages, files, quick replies, and a composer. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
 | [Accordion](./accordion.md) | A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. |
