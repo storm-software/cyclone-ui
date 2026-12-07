@@ -25,9 +25,11 @@ export interface FontVersion {
   minor: number;
 }
 
-// UFO stores two integers. Reserve two decimal digits of versionMinor for
-// the Nx patch number, leaving one digit for the Nx minor number (0..9).
-const PATCHES_PER_MINOR = 100;
+// UFO stores two integers and fontmake renders versionMinor as three
+// decimal digits ("Version 1.099"). The fonts release independently and are
+// bumped on every monorepo release, so versionMinor carries the Nx patch
+// number (0..999) and the Nx minor number must stay 0.
+// ponytail: 999 patches per major; bump the font major when it runs out.
 const MAX_UFO_MINOR = 999;
 
 export function fontVersionToSemver(version: FontVersion): string {
@@ -36,31 +38,24 @@ export function fontVersionToSemver(version: FontVersion): string {
       `UFO versionMinor ${version.minor} exceeds ${MAX_UFO_MINOR}.`
     );
   }
-  return `${version.major}.${Math.floor(version.minor / PATCHES_PER_MINOR)}.${version.minor % PATCHES_PER_MINOR}`;
+  return `${version.major}.0.${version.minor}`;
 }
 
 export function semverToFontVersion(version: string): FontVersion {
   const match = version.match(/^(\d+)\.(\d+)\.(\d+)$/);
-  if (!match) {
-    throw new Error(
-      `Cannot encode font release version ${version} in UFO metadata.`
-    );
-  }
-  const major = Number(match[1]);
-  const minor = Number(match[2]);
-  const patch = Number(match[3]);
+  const [major, minor, patch] = (match?.slice(1) ?? []).map(Number);
   if (
+    major === undefined ||
     !Number.isSafeInteger(major) ||
-    !Number.isSafeInteger(minor) ||
-    !Number.isSafeInteger(patch) ||
-    minor * PATCHES_PER_MINOR + patch > MAX_UFO_MINOR ||
-    patch >= PATCHES_PER_MINOR
+    minor !== 0 ||
+    patch === undefined ||
+    patch > MAX_UFO_MINOR
   ) {
     throw new Error(
-      `Cannot encode font release version ${version} in UFO metadata.`
+      `Cannot encode font release version ${version} in UFO metadata (expected <major>.0.<0-${MAX_UFO_MINOR}>).`
     );
   }
-  return { major, minor: minor * PATCHES_PER_MINOR + patch };
+  return { major, minor: patch };
 }
 
 interface FontManifest {

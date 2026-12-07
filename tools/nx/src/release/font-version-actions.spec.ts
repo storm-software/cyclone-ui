@@ -93,21 +93,21 @@ describe("font version actions", () => {
     );
   });
 
-  it("packs Nx minor and patch into the UFO minor value", async () => {
+  it("stores the Nx patch in the UFO minor value", async () => {
     const { actions, tree } = setup();
     await actions.init(tree);
 
-    await actions.updateProjectVersion(tree, "1.2.3");
+    await actions.updateProjectVersion(tree, "1.0.100");
 
     for (const root of roots) {
       expect(tree.read(`${root}/fontinfo.plist`, "utf8")).toContain(
-        "<key>versionMinor</key><integer>203</integer>"
+        "<key>versionMinor</key><integer>100</integer>"
       );
     }
     await expect(
       actions.readCurrentVersionFromSourceManifest(tree)
     ).resolves.toMatchObject({
-      currentVersion: "1.2.3"
+      currentVersion: "1.0.100"
     });
   });
 
@@ -115,9 +115,12 @@ describe("font version actions", () => {
     const { actions, tree } = setup();
     await actions.init(tree);
 
-    await expect(actions.updateProjectVersion(tree, "1.10.0")).rejects.toThrow(
+    await expect(actions.updateProjectVersion(tree, "1.1.0")).rejects.toThrow(
       /cannot encode/i
     );
+    await expect(
+      actions.updateProjectVersion(tree, "1.0.1000")
+    ).rejects.toThrow(/cannot encode/i);
     expect(tree.read(`${roots[0]}/fontinfo.plist`, "utf8")).toContain(
       "<key>versionMinor</key><integer>0</integer>"
     );
