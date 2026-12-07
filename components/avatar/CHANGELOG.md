@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.61) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+- Updated **modal** to **v0.0.98**
+- Updated **popover** to **v0.5.133**
+- Updated **slider** to **v0.0.130**
+- Updated **spinner** to **v0.5.122**
+
 ## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.60) (12/06/2026)
 
 ### Bug Fixes

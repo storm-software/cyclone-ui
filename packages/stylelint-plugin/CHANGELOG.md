@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.112) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
 ## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.111) (12/06/2026)
 
 ### Bug Fixes

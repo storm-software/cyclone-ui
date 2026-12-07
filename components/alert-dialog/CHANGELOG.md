@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Alert Dialog
 
+## [0.4.133](https://github.com/storm-software/cyclone-ui/releases/tag/alert-dialog%400.4.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **dialog** to **v0.3.132**
+- Updated **icons** to **v0.0.125**
+- Updated **scroll-view** to **v0.5.130**
+
 ## [0.4.132](https://github.com/storm-software/cyclone-ui/releases/tag/alert-dialog%400.4.132) (12/06/2026)
 
 ### Updated Dependencies

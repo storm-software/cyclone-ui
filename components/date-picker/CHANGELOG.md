@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Date Picker
 
+## [0.5.136](https://github.com/storm-software/cyclone-ui/releases/tag/date-picker%400.5.136) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **calendar** to **v0.0.117**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **input** to **v0.6.134**
+- Updated **popover** to **v0.5.133**
+
 ## [0.5.135](https://github.com/storm-software/cyclone-ui/releases/tag/date-picker%400.5.135) (12/06/2026)
 
 ### Bug Fixes

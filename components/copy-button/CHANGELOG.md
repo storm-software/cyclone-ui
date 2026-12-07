@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Copy Button
 
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.43) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **toast** to **v0.0.43**
+- Updated **tooltip** to **v0.5.130**
+
 ## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.42) (12/06/2026)
 
 ### Updated Dependencies

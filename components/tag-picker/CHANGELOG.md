@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Tag Picker
 
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/tag-picker%400.0.130) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **input** to **v0.6.134**
+- Updated **tag** to **v0.0.125**
+
 ## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/tag-picker%400.0.129) (12/06/2026)
 
 ### Bug Fixes

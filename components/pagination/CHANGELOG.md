@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Pagination
 
+## [0.8.131](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.131) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **next-button** to **v0.5.131**
+- Updated **previous-button** to **v0.5.131**
+
 ## [0.8.130](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.130) (12/06/2026)
 
 ### Updated Dependencies

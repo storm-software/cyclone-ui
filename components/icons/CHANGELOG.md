@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.125) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.124**
+
 ## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.124) (12/06/2026)
 
 ### Bug Fixes

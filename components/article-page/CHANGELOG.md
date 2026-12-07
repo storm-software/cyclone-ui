@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Article Page
 
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.123) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.61**
+- Updated **body-text** to **v0.5.122**
+- Updated **breadcrumb** to **v0.4.135**
+- Updated **button** to **v0.6.131**
+- Updated **card** to **v0.6.132**
+- Updated **copy-page-dropdown-button** to **v0.0.73**
+- Updated **feedback** to **v0.0.126**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **inline-code-text** to **v0.5.121**
+- Updated **link** to **v0.5.131**
+- Updated **table-of-contents** to **v0.0.126**
+- Updated **tag** to **v0.0.125**
+- Updated **terrain-footer** to **v0.0.91**
+
 ## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.122) (12/06/2026)
 
 ### Updated Dependencies

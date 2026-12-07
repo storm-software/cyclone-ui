@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Dropdown Button
 
+## [0.0.74](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.74) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **context-menu** to **v0.0.123**
+- Updated **icons** to **v0.0.125**
+
 ## [0.0.73](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.73) (12/06/2026)
 
 ### Updated Dependencies

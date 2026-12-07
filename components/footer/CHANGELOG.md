@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Footer
 
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.130) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **eyebrow-text** to **v0.5.122**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+
 ## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.129) (12/06/2026)
 
 ### Updated Dependencies

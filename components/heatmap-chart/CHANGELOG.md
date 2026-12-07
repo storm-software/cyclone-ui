@@ -1,0 +1,14 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Heatmap Chart
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.2) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **chart** to **v0.0.94**

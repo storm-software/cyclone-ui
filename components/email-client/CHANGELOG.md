@@ -2,6 +2,53 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.22) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **ai-chat** to **v0.0.24**
+- Updated **alert** to **v0.4.132**
+- Updated **alert-dialog** to **v0.4.133**
+- Updated **attachment** to **v0.0.14**
+- Updated **avatar** to **v0.0.61**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **collapsible** to **v0.3.126**
+- Updated **context-menu** to **v0.0.123**
+- Updated **copy-button** to **v0.0.43**
+- Updated **date-picker** to **v0.5.136**
+- Updated **dropdown-button** to **v0.0.74**
+- Updated **empty** to **v0.0.4**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **icons** to **v0.0.125**
+- Updated **input** to **v0.6.134**
+- Updated **modal** to **v0.0.98**
+- Updated **multi-input** to **v0.0.3**
+- Updated **navigation-sidebar** to **v0.0.67**
+- Updated **pagination** to **v0.8.131**
+- Updated **popover** to **v0.5.133**
+- Updated **prompt-input** to **v0.0.25**
+- Updated **prompt-message** to **v0.0.25**
+- Updated **rich-text-editor** to **v0.0.7**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **select** to **v0.6.136**
+- Updated **skeleton** to **v0.0.106**
+- Updated **spinner** to **v0.5.122**
+- Updated **state** to **v0.0.126**
+- Updated **suggestion** to **v0.0.25**
+- Updated **text-area** to **v0.1.135**
+- Updated **time-picker** to **v0.0.121**
+- Updated **toggle** to **v0.0.119**
+- Updated **toggle-group** to **v0.0.119**
+- Updated **tooltip** to **v0.5.130**
+- Updated **topographic-background** to **v0.0.53**
+- Updated **trace** to **v0.0.24**
+
 ## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.21) (12/06/2026)
 
 ### Bug Fixes

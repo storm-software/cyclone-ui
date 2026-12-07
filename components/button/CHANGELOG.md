@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.131](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.131) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **container** to **v0.6.129**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **ripple-animation** to **v0.0.99**
+- Updated **tooltip** to **v0.5.130**
+
 ## [0.6.130](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.130) (12/06/2026)
 
 ### Updated Dependencies

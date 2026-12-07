@@ -2,6 +2,34 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.16) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.133**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **date-picker** to **v0.5.136**
+- Updated **drawer** to **v0.1.133**
+- Updated **field** to **v0.5.134**
+- Updated **file-picker** to **v0.5.135**
+- Updated **form** to **v0.9.126**
+- Updated **icons** to **v0.0.125**
+- Updated **input** to **v0.6.134**
+- Updated **modal** to **v0.0.98**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **state** to **v0.0.126**
+- Updated **tag-picker** to **v0.0.130**
+- Updated **text-area** to **v0.1.135**
+- Updated **time-picker** to **v0.0.121**
+- Updated **toggle** to **v0.0.119**
+- Updated **toggle-group** to **v0.0.119**
+- Updated **topographic-background** to **v0.0.53**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.15) (12/06/2026)
 
 ### Updated Dependencies

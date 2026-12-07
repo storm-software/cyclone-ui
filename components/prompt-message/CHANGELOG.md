@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Prompt Message
 
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.25) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.61**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **code-block** to **v0.6.133**
+- Updated **container** to **v0.6.129**
+- Updated **copy-button** to **v0.0.43**
+- Updated **icons** to **v0.0.125**
+
 ## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.24) (12/06/2026)
 
 ### Updated Dependencies
