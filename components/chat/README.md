@@ -39,9 +39,9 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 <!-- END header -->
 
-# AI Chat
+# Chat
 
-`AIChat` is the thread of a conversation with an AI agent: a scrolling transcript that keeps the reader's place while a reply streams in. Put [Prompt Message](../prompt-message) turns in it and a [Prompt Input](../prompt-input) under it. It is the Cyclone UI port of the shadcn AI Elements Chat (AI SDK Elements `Conversation`).
+`Chat` is the thread of a conversation with an AI agent: a scrolling transcript that keeps the reader's place while a reply streams in. Put [Prompt Message](../prompt-message) turns in it and a [Prompt Input](../prompt-input) under it. It is the Cyclone UI port of the shadcn AI Elements Chat (AI SDK Elements `Conversation`).
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -69,36 +69,36 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 ## Quick Features
 
-- A new turn (an `AIChat.Item` with `scrollAnchor`, such as the person's message) scrolls near the top, under a peek of the previous turn, and its reply streams into the space below it without moving the view.
-- While the reader stays at the end, the view follows the reply. Scrolling up leaves them where they are; `AIChat.ScrollButton` brings them back and follows again.
+- A new turn (a `Chat.Item` with `scrollAnchor`, such as the person's message) scrolls near the top, under a peek of the previous turn, and its reply streams into the space below it without moving the view.
+- While the reader stays at the end, the view follows the reply. Scrolling up leaves them where they are; `Chat.ScrollButton` brings them back and follows again.
 - A saved thread opens at the start of its last turn.
 - The transcript is a labelled, keyboard-scrollable region with a `role="log"` list, so screen readers announce new rows. Pass `aria-busy` while a reply streams.
-- `AIChat.EmptyState` fills an empty thread, and `AIChat.Download` saves it as Markdown with `messagesToMarkdown`.
+- `Chat.EmptyState` fills an empty thread, and `Chat.Download` saves it as Markdown with `messagesToMarkdown`.
 
 ## Installation
 
 Copy the component into your project with the [Cyclone UI CLI](../../docs/packages/cli.md), then install the packages that it adds:
 
 ```bash
-pnpm exec cyclone-ui add ai-chat
+pnpm exec cyclone-ui add chat
 pnpm install
 ```
 
-The [component reference](../../docs/design-system/components/ai-chat.md) lists the files that the CLI copies and the components it copies with them.
+The [component reference](../../docs/design-system/components/chat.md) lists the files that the CLI copies and the components it copies with them.
 
-The `@cyclone-ui/ai-chat` package is not published to npm yet. After it is published, you can also install it with a package manager:
+The `@cyclone-ui/chat` package is not published to npm yet. After it is published, you can also install it with a package manager:
 
 Using [pnpm](http://pnpm.io):
 
 ```bash
-pnpm add -D @cyclone-ui/ai-chat
+pnpm add -D @cyclone-ui/chat
 ```
 
 <details>
   <summary>Using npm</summary>
 
 ```bash
-npm install -D @cyclone-ui/ai-chat
+npm install -D @cyclone-ui/chat
 ```
 
 </details>
@@ -107,7 +107,7 @@ npm install -D @cyclone-ui/ai-chat
   <summary>Using yarn</summary>
 
 ```bash
-yarn add -D @cyclone-ui/ai-chat
+yarn add -D @cyclone-ui/chat
 ```
 
 </details>
@@ -115,32 +115,32 @@ yarn add -D @cyclone-ui/ai-chat
 ## Usage
 
 ```tsx
-import { AIChat } from "@cyclone-ui/ai-chat";
+import { Chat } from "@cyclone-ui/chat";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 
 export function Thread({ messages, status, send }: ThreadProps) {
   return (
     <View height="100vh">
-      <AIChat>
-        <AIChat.Content aria-busy={status === "streaming"}>
+      <Chat>
+        <Chat.Content aria-busy={status === "streaming"}>
           {messages.map(message => (
-            <AIChat.Item key={message.id} scrollAnchor={message.role === "user"}>
+            <Chat.Item key={message.id} scrollAnchor={message.role === "user"}>
               <PromptMessage from={message.role}>
                 <PromptMessage.Content>{getText(message)}</PromptMessage.Content>
               </PromptMessage>
-            </AIChat.Item>
+            </Chat.Item>
           ))}
-        </AIChat.Content>
-        <AIChat.ScrollButton />
-      </AIChat>
+        </Chat.Content>
+        <Chat.ScrollButton />
+      </Chat>
       <PromptInput status={status} onSubmit={({ text }) => send(text)} />
     </View>
   );
 }
 ```
 
-See the [AI Chat documentation](../../docs/design-system/components/ai-chat.md) for all parts and props.
+See the [Chat documentation](../../docs/design-system/components/chat.md) for all parts and props.
 
 ## Reduced Package Size
 
@@ -154,15 +154,15 @@ To work on the package from a checkout of the monorepo, run `pnpm install` at th
 
 ### Building
 
-Run `nx build ai-chat` to build the library.
+Run `nx build chat` to build the library.
 
 ### Running unit tests
 
-Run `nx test ai-chat` to execute the unit tests via [Vitest](https://vitest.dev).
+Run `nx test chat` to execute the unit tests via [Vitest](https://vitest.dev).
 
 ### Linting
 
-Run `nx lint ai-chat` to run [ESLint](https://eslint.org/) on the package.
+Run `nx lint chat` to run [ESLint](https://eslint.org/) on the package.
 
 <!-- START footer -->
 <!-- prettier-ignore-start -->

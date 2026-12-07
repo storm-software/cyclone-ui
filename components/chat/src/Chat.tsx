@@ -48,7 +48,7 @@ const END_SLOP = 8;
 const scrollBehavior = (): ScrollBehavior =>
   matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
-interface AIChatContextValue {
+interface ChatContextValue {
   viewportRef: RefObject<HTMLElement | null>;
   /** Whether the view follows the reply as it grows. */
   isFollowing: () => boolean;
@@ -58,24 +58,24 @@ interface AIChatContextValue {
 }
 
 // A plain context: a styled context Provider resets its values to defaults.
-const AIChatContext = createContext<AIChatContextValue | null>(null);
+const ChatContext = createContext<ChatContextValue | null>(null);
 
 const useChatContext = () => {
-  const context = use(AIChatContext);
+  const context = use(ChatContext);
   if (!context) {
-    throw new Error("AIChat parts must be rendered inside an <AIChat>.");
+    throw new Error("Chat parts must be rendered inside an <Chat>.");
   }
 
   return context;
 };
 
-export type AIChatProps = ViewProps;
+export type ChatProps = ViewProps;
 
 /**
  * The thread of a conversation. It fills its parent, which must have a
  * height, and holds the scroll state its parts share.
  */
-const AIChatRoot = forwardRef<TamaguiElement, AIChatProps>(
+const ChatRoot = forwardRef<TamaguiElement, ChatProps>(
   ({ children, ...props }, forwardedRef) => {
     const viewportRef = useRef<HTMLElement>(null);
     const followingRef = useRef(true);
@@ -91,7 +91,7 @@ const AIChatRoot = forwardRef<TamaguiElement, AIChatProps>(
     );
 
     return (
-      <AIChatContext value={value}>
+      <ChatContext value={value}>
         <View
           ref={forwardedRef}
           flex={1}
@@ -100,29 +100,29 @@ const AIChatRoot = forwardRef<TamaguiElement, AIChatProps>(
           {...props}>
           {children}
         </View>
-      </AIChatContext>
+      </ChatContext>
     );
   }
 );
 
-AIChatRoot.displayName = "AIChat";
+ChatRoot.displayName = "Chat";
 
-export type AIChatContentProps = ViewProps;
+export type ChatContentProps = ViewProps;
 
 /**
  * The scrolling transcript. Props go to its `role="log"` list of
- * `AIChat.Item`s; pass `aria-busy` while a reply streams so screen readers
+ * `Chat.Item`s; pass `aria-busy` while a reply streams so screen readers
  * announce it once it is done.
  *
- * It opens at the start of the last turn. A new turn (an `AIChat.Item` with
+ * It opens at the start of the last turn. A new turn (a `Chat.Item` with
  * `scrollAnchor`) scrolls up near the top, under a peek of the previous turn,
  * and its reply streams into the space below it. While the reader stays at
  * the end the view follows the reply; scrolling up leaves them where they
- * are until they scroll back down or press `AIChat.ScrollButton`. Without
+ * are until they scroll back down or press `Chat.ScrollButton`. Without
  * `scrollAnchor` rows it opens at the end, like a team chat; pass
  * `flexGrow={1} justifyContent="flex-end"` to keep a short one at the bottom.
  */
-const AIChatContent = forwardRef<TamaguiElement, AIChatContentProps>(
+const ChatContent = forwardRef<TamaguiElement, ChatContentProps>(
   ({ children, ...props }, forwardedRef) => {
     const { viewportRef, isFollowing, setFollowing, setAtEnd } =
       useChatContext();
@@ -246,9 +246,9 @@ const AIChatContent = forwardRef<TamaguiElement, AIChatContentProps>(
   }
 );
 
-AIChatContent.displayName = "AIChatContent";
+ChatContent.displayName = "ChatContent";
 
-export interface AIChatItemProps extends ViewProps {
+export interface ChatItemProps extends ViewProps {
   /**
    * Starts a turn: when it is added, the view scrolls it near the top and the
    * reply streams in below it. Set it on the person's messages.
@@ -261,7 +261,7 @@ export interface AIChatItemProps extends ViewProps {
 // changes once a row paints, which moves the turn the view opened at; add it
 // with an open position that re-aligns until the reader scrolls, if long
 // threads paint slowly.
-const AIChatItem = forwardRef<TamaguiElement, AIChatItemProps>(
+const ChatItem = forwardRef<TamaguiElement, ChatItemProps>(
   ({ scrollAnchor, ...props }, forwardedRef) => (
     <View
       ref={forwardedRef}
@@ -273,16 +273,16 @@ const AIChatItem = forwardRef<TamaguiElement, AIChatItemProps>(
   )
 );
 
-AIChatItem.displayName = "AIChatItem";
+ChatItem.displayName = "ChatItem";
 
-export type AIChatScrollButtonProps = ButtonProps;
+export type ChatScrollButtonProps = ButtonProps;
 
 /**
  * A button over the bottom of the transcript that scrolls to the end and
  * follows the reply again. It shows only when the reader is away from the
  * end.
  */
-const AIChatScrollButton = forwardRef<TamaguiElement, AIChatScrollButtonProps>(
+const ChatScrollButton = forwardRef<TamaguiElement, ChatScrollButtonProps>(
   ({ onPress, ...props }, forwardedRef) => {
     const { viewportRef, setFollowing, atEnd } = useChatContext();
 
@@ -331,9 +331,9 @@ const AIChatScrollButton = forwardRef<TamaguiElement, AIChatScrollButtonProps>(
   }
 );
 
-AIChatScrollButton.displayName = "AIChatScrollButton";
+ChatScrollButton.displayName = "ChatScrollButton";
 
-export interface AIChatEmptyStateProps extends EmptyProps {
+export interface ChatEmptyStateProps extends EmptyProps {
   /**
    * The title.
    *
@@ -352,10 +352,10 @@ export interface AIChatEmptyStateProps extends EmptyProps {
 
 /**
  * What the thread shows before the first message, in place of
- * `AIChat.Content`: an `Empty`. `children` replace the icon, title and
+ * `Chat.Content`: an `Empty`. `children` replace the icon, title and
  * description, so compose them from `Empty`'s parts.
  */
-const AIChatEmptyState = forwardRef<TamaguiElement, AIChatEmptyStateProps>(
+const ChatEmptyState = forwardRef<TamaguiElement, ChatEmptyStateProps>(
   (
     {
       title = "No messages yet",
@@ -380,18 +380,18 @@ const AIChatEmptyState = forwardRef<TamaguiElement, AIChatEmptyStateProps>(
   )
 );
 
-AIChatEmptyState.displayName = "AIChatEmptyState";
+ChatEmptyState.displayName = "ChatEmptyState";
 
 /**
  * The shape of a message `messagesToMarkdown` reads. An AI SDK `UIMessage`
  * fits it.
  */
-export interface AIChatMessage {
+export interface ChatMessage {
   role: "system" | "user" | "assistant";
   parts: readonly { type: string; text?: string }[];
 }
 
-const formatChatMessage = (message: AIChatMessage) =>
+const formatChatMessage = (message: ChatMessage) =>
   `**${message.role[0]!.toUpperCase()}${message.role.slice(1)}:** ${message.parts
     .map(part => (part.type === "text" ? (part.text ?? "") : ""))
     .join("")}`;
@@ -400,14 +400,14 @@ const formatChatMessage = (message: AIChatMessage) =>
  * The messages as Markdown, one paragraph each. By default each one reads
  * `**Role:** text`, from its text parts.
  */
-export const messagesToMarkdown = <TMessage extends AIChatMessage>(
+export const messagesToMarkdown = <TMessage extends ChatMessage>(
   messages: readonly TMessage[],
   formatMessage: (message: TMessage, index: number) => string = formatChatMessage
 ) => messages.map((message, index) => formatMessage(message, index)).join("\n\n");
 
-export interface AIChatDownloadProps extends ButtonProps {
+export interface ChatDownloadProps extends ButtonProps {
   /** The messages to save. */
-  messages: readonly AIChatMessage[];
+  messages: readonly ChatMessage[];
   /**
    * The file's name.
    *
@@ -415,14 +415,14 @@ export interface AIChatDownloadProps extends ButtonProps {
    */
   filename?: string;
   /** Formats each message, as in `messagesToMarkdown`. */
-  formatMessage?: (message: AIChatMessage, index: number) => string;
+  formatMessage?: (message: ChatMessage, index: number) => string;
 }
 
 /**
  * A button that downloads the thread as a Markdown file, such as in a header
  * above it. Web only: it renders nothing on native.
  */
-const AIChatDownload = forwardRef<TamaguiElement, AIChatDownloadProps>(
+const ChatDownload = forwardRef<TamaguiElement, ChatDownloadProps>(
   (
     {
       messages,
@@ -461,18 +461,18 @@ const AIChatDownload = forwardRef<TamaguiElement, AIChatDownloadProps>(
     ) : null
 );
 
-AIChatDownload.displayName = "AIChatDownload";
+ChatDownload.displayName = "ChatDownload";
 
-export const AIChat = withStaticProperties(AIChatRoot, {
-  Content: AIChatContent,
-  Item: AIChatItem,
-  ScrollButton: AIChatScrollButton,
-  EmptyState: AIChatEmptyState,
-  Download: AIChatDownload
+export const Chat = withStaticProperties(ChatRoot, {
+  Content: ChatContent,
+  Item: ChatItem,
+  ScrollButton: ChatScrollButton,
+  EmptyState: ChatEmptyState,
+  Download: ChatDownload
 });
 
 /**
  * Flat named exports for React Server Components, which cannot dot into a
- * client module (`AIChat.Content` is undefined on the server).
+ * client module (`Chat.Content` is undefined on the server).
  */
-export { AIChatContent, AIChatDownload, AIChatEmptyState, AIChatItem, AIChatScrollButton };
+export { ChatContent, ChatDownload, ChatEmptyState, ChatItem, ChatScrollButton };

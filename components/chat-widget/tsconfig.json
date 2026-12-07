@@ -18,7 +18,7 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../ai-chat"
+      "path": "../chat"
     },
     {
       "path": "../attachment"
@@ -52,6 +52,9 @@
     },
     {
       "path": "../suggestion"
+    },
+    {
+      "path": "../trace"
     }
   ],
   "files": [],

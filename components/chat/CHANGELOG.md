@@ -1,6 +1,6 @@
 ![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
 
-# Changelog for Cyclone UI - AI Chat
+# Changelog for Cyclone UI - Chat
 
 ## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.25) (12/07/2026)
 

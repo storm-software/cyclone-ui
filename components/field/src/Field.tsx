@@ -158,6 +158,9 @@ const findChildElement = <TProps,>(children: ReactNode, type: unknown) =>
       isValidElement(child) && child.type === type
   );
 
+const isFieldDetails = (child: ReactNode) =>
+  isValidElement(child) && child.type === FieldDetailsImpl;
+
 const FieldDetailsPlacementContext = createContext<"above" | "below" | null>(
   "below"
 );
@@ -485,6 +488,14 @@ const FieldGroupInnerImpl = createStyledHOC(
       children,
       FieldDetailsImpl
     );
+    // Details under the control render after it wherever they're written:
+    // written between a floating label and its control, they'd push the
+    // label off the control's border.
+    const orderedChildren = detailsElement
+      ? Children.toArray(children).sort(
+          (a, b) => Number(isFieldDetails(a)) - Number(isFieldDetails(b))
+        )
+      : children;
     const [registeredDetails, setDetails] = useState<ReactNode>(null);
     const details = detailsElement
       ? (detailsElement.props.children ?? null)
@@ -667,7 +678,7 @@ const FieldGroupInnerImpl = createStyledHOC(
                       {...rest}
                       disabled={disabled}
                       variant={variant}>
-                      {children}
+                      {orderedChildren}
                     </FieldGroupFrame>
                     <FieldValidationTextImpl
                       showDisabledMessage={showDisabledMessage}

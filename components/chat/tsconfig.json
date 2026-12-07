@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "../../dist/out-tsc/components/ai-chat/tsconfig.tsbuildinfo",
+    "tsBuildInfoFile": "../../dist/out-tsc/components/chat/tsconfig.tsbuildinfo",
     "jsx": "preserve",
     "lib": [
       "ESNext",
@@ -14,7 +14,7 @@
       "@nx/react/typings/cssmodule.d.ts",
       "@nx/react/typings/image.d.ts"
     ],
-    "outDir": "../../dist/out-tsc/components/ai-chat"
+    "outDir": "../../dist/out-tsc/components/chat"
   },
   "references": [
     {

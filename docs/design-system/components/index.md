@@ -195,7 +195,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 
 | Component | Purpose |
 | --- | --- |
-| [AI Chat](./ai-chat.md) | The thread of a conversation with an agent: a scrolling transcript that moves a new turn near the top, lets its reply stream in below, and follows it only while the reader stays at the end. |
+| [Chat](./chat.md) | The thread of a conversation with an agent: a scrolling transcript that moves a new turn near the top, lets its reply stream in below, and follows it only while the reader stays at the end. |
 | [Prompt Message](./prompt-message.md) | One turn of a conversation: the person's message in a bubble or the agent's reply, with an avatar, a header, and copy, feedback and retry actions. |
 | [Prompt Input](./prompt-input.md) | The field a person types a message to an agent in, with attached files, a text box that grows, tools, and a submit button that shows the reply's status. |
 | [Suggestion](./suggestion.md) | A row of prompts that the person can send in one press. It scrolls sideways when the prompts don't fit. |

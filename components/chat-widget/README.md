@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Chat Widget
 
-A `ChatWidget` block: chats in the bottom-right corner of the page, minimized to a taskbar of avatars with unread counts, that expand into a chat panel styled like `AIChat`.
+A `ChatWidget` block: chats in the bottom-right corner of the page, minimized to a taskbar of avatars with unread counts, that expand into a chat panel styled like `Chat`.
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -71,7 +71,8 @@ A `ChatWidget` block: chats in the bottom-right corner of the page, minimized to
 
 - A taskbar of up to four chats, each an avatar with its unread count in a badge; with five or more, the three most recent and a `+N` count that opens a menu of every chat
 - A new message from the other side counts as unread and moves its chat to the front
-- A chat panel like `AIChat`: a header with minimize and close buttons, messages with files, quick replies, and a composer that sends text and files
+- A chat panel like `Chat`: a header with minimize and close buttons, messages with files, quick replies, and a composer that sends text and files
+- Chats with AI agents too: an AI icon by the agent's name, a "Thinking..." line, and replies that stream in under the user's message, with a stop button
 - Controlled or uncontrolled open chat, and focus that moves to the composer and back to the taskbar
 
 ## Installation

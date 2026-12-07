@@ -106,7 +106,7 @@ export type PromptMessageHeaderProps = ViewProps;
 
 /** A row above the content, such as the sender's name and the time. */
 const PromptMessageHeader = forwardRef<TamaguiElement, PromptMessageHeaderProps>(
-  ({ children, ...props }, forwardedRef) => (
+  ({ children, color, ...props }, forwardedRef) => (
     <View
       ref={forwardedRef}
       flexDirection="row"
@@ -114,9 +114,10 @@ const PromptMessageHeader = forwardRef<TamaguiElement, PromptMessageHeaderProps>
       gap="xl"
       maxWidth="100%"
       minWidth={0}
+      color={color}
       {...props}>
       {isText(children) ? (
-        <BodyText size="xs" color="subtle" numberOfLines={1}>
+        <BodyText size="xs" color={color ?? "subtle"} numberOfLines={1}>
           {children}
         </BodyText>
       ) : (

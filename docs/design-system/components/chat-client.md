@@ -31,7 +31,7 @@ pnpm install
 ```
 
 - **Files:** `ChatClient.tsx` and `utils.ts`. The CLI writes them to `<path>/chat-client/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [AI Chat](./ai-chat.md), [Context Menu](./context-menu.md), [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Switch](./switch.md), and [Text Area](./text-area.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Context Menu](./context-menu.md), [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Switch](./switch.md), and [Text Area](./text-area.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/image`, and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -194,7 +194,7 @@ Account settings (devices, keys and backups, passwords, third-party IDs, push ru
 | Search | A search [Form](./form.md) with a clearable [Input](./input.md) named "Search channels" | Filters the channels by name as the user types. |
 | Channel | A sidebar item with a `#`, a lock, the channel's picture, or the person's avatar, and an unread or mention count | Opens the channel. The open channel has `aria-current="page"`. |
 | Header | A `<header>` with an `<h2>` channel name, the topic, icon [Buttons](./button.md), and a [Context Menu](./context-menu.md) named "Channel options" | Names the open channel. On small screens it starts with a menu button that opens the sidebar. |
-| Messages | A [AI Chat](./ai-chat.md) transcript on a `canvas` panel | The day labels and the message groups. It opens at the latest messages, and a short channel sits at the bottom. |
+| Messages | A [Chat](./chat.md) transcript on a `canvas` panel | The day labels and the message groups. It opens at the latest messages, and a short channel sits at the bottom. |
 | Message group | A [Prompt Message](./prompt-message.md) with an [Avatar](./avatar.md), the author's name, and a `<time>` | One author's consecutive messages. Attached files are [Attachments](./attachment.md) that open the file in a viewer and have a download button. |
 | Message actions | A `toolbar` named "Message actions" | Add reaction, Reply, Reply in thread, Edit, Pin, Report, and Delete, on hover or focus. |
 | Thread | An `<aside>` named "Thread" with its messages and a composer named "Reply in thread" | The thread's first message and its replies, beside the messages (over them on small screens). |
@@ -323,6 +323,6 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 
 ## Related
 
-- [AI Chat](./ai-chat.md) and [Prompt Input](./prompt-input.md) for a conversation with an AI agent.
+- [Chat](./chat.md) and [Prompt Input](./prompt-input.md) for a conversation with an AI agent.
 - [Email Client](./email-client.md) for an inbox with the same chrome props.
 - [Notifications](./notifications.md) for a notification center.

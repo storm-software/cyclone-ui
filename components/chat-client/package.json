@@ -18,12 +18,12 @@
     "react-native": "catalog:"
   },
   "dependencies": {
-    "@cyclone-ui/ai-chat": "workspace:*",
     "@cyclone-ui/alert-dialog": "workspace:*",
     "@cyclone-ui/attachment": "workspace:*",
     "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/chat": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/field": "workspace:*",

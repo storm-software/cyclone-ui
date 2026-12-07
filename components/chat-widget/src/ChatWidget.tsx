@@ -18,19 +18,26 @@
 
 "use client";
 
-import { AIChat } from "@cyclone-ui/ai-chat";
 import { Attachment } from "@cyclone-ui/attachment";
 import { Avatar, AvatarGroup } from "@cyclone-ui/avatar";
 import { Badge } from "@cyclone-ui/badge";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { Chat } from "@cyclone-ui/chat";
 import { containerShadows } from "@cyclone-ui/container";
 import { ContextMenu } from "@cyclone-ui/context-menu";
-import { ChatRound, ChevronDown, Close } from "@cyclone-ui/icons";
+import {
+  AiGenerate2Alt,
+  ChatRound,
+  ChevronDown,
+  Close,
+  Loading
+} from "@cyclone-ui/icons";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 import { Suggestion, Suggestions } from "@cyclone-ui/suggestion";
+import { Trace } from "@cyclone-ui/trace";
 import { AnimatePresence } from "@tamagui/animate-presence";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
@@ -50,7 +57,7 @@ const getVisibleCount = (total: number) =>
 // The gap between the widget and the corner of the page, in pixels.
 const INSET = 16;
 
-// An elevated `Container`'s surface, with `AIChat`'s hairline border. Not a `Container`, whose full-width
+// An elevated `Container`'s surface, with `Chat`'s hairline border. Not a `Container`, whose full-width
 // wrapper and default radius don't suit a box that fits its content.
 const SURFACE = {
   backgroundColor: "elevated",
@@ -59,7 +66,7 @@ const SURFACE = {
   boxShadow: containerShadows.elevated
 } as const;
 
-// `AIChat.Download`'s look, for the header's buttons.
+// `Chat.Download`'s look, for the header's buttons.
 const HEADER_BUTTON = {
   size: "sm",
   variant: "ghost",
@@ -74,6 +81,18 @@ const TIME = new Intl.DateTimeFormat(undefined, {
 
 const formatTime = (sentAt: ChatWidgetMessage["sentAt"]) =>
   sentAt === undefined ? "" : TIME.format(new Date(sentAt));
+
+// By an AI agent's name, as on its avatar's details card.
+const AgentIcon = () => (
+  <View theme="discovery" role="img" aria-label="AI agent" flexShrink={0}>
+    <AiGenerate2Alt
+      aria-hidden={true}
+      size={16}
+      color="primary"
+      animated={false}
+    />
+  </View>
+);
 
 const unreadLabel = (name: string, unread: number) =>
   unread > 0
@@ -96,6 +115,11 @@ export interface ChatWidgetProps extends Omit<ViewProps, "children"> {
    */
   onSend: (chatId: string, message: PromptInputMessage) => void | Promise<void>;
   /**
+   * Called with an agent chat's id by the composer's stop button, shown while
+   * the chat's `status` is `submitted` or `streaming`.
+   */
+  onStop?: (chatId: string) => void;
+  /**
    * Called by the close button in a chat's header, and for every chat by the
    * dock's close button (shown while it is hovered or focused): remove the
    * chat from `chats`. Without it there are no close buttons.
@@ -109,6 +133,8 @@ export interface ChatWidgetProps extends Omit<ViewProps, "children"> {
  * recent and a count of the rest that opens a menu of every chat. A new message from the other side counts as unread and moves its chat
  * to the front. Pressing an avatar expands its chat above the taskbar, with
  * a header, the messages (files and quick replies included) and a composer.
+ * A chat with an AI agent (`agent`) marks it with an AI icon and streams its
+ * replies like `Chat`, following the chat's `status`.
  */
 export const ChatWidget = ({
   chats,
@@ -116,6 +142,7 @@ export const ChatWidget = ({
   defaultOpenChatId = null,
   onOpenChatChange,
   onSend,
+  onStop,
   onClose,
   ...props
 }: ChatWidgetProps) => {
@@ -177,7 +204,7 @@ export const ChatWidget = ({
     }
   }, [activeId, focusComposer]);
 
-  // Runs of messages from one sender, each shown as one turn, as in `AIChat`.
+  // Runs of messages from one sender, each shown as one turn, as in `Chat`.
   const turns: ChatWidgetMessage[][] = [];
   for (const message of active?.messages ?? []) {
     const previous = turns.at(-1)?.at(-1);
@@ -191,6 +218,7 @@ export const ChatWidget = ({
   const lastMessage = active?.messages.at(-1);
   const suggestions =
     lastMessage?.from === "user" ? undefined : lastMessage?.suggestions;
+  const thinking = active?.status === "submitted";
 
   return (
     <View
@@ -219,7 +247,7 @@ export const ChatWidget = ({
               role="region"
               aria-label={active.name}
               {...SURFACE}
-              // The transcript sits on the page's canvas, as in `AIChat`.
+              // The transcript sits on the page's canvas, as in `Chat`.
               backgroundColor="canvas"
               borderRadius="container"
               overflow="hidden"
@@ -239,17 +267,22 @@ export const ChatWidget = ({
                 <Avatar
                   src={active.src}
                   name={active.name}
+                  agent={active.agent}
                   size="sm"
                   aria-hidden={true}
                 />
                 <View flex={1} minWidth={0}>
-                  <BodyText
-                    size="sm"
-                    color="emphasis"
-                    fontWeight="semibold"
-                    numberOfLines={1}>
-                    {active.name}
-                  </BodyText>
+                  <View flexDirection="row" alignItems="center" gap="md">
+                    <BodyText
+                      size="sm"
+                      color="emphasis"
+                      fontWeight="semibold"
+                      numberOfLines={1}
+                      flexShrink={1}>
+                      {active.name}
+                    </BodyText>
+                    {active.agent ? <AgentIcon /> : null}
+                  </View>
                   {active.description ? (
                     <BodyText size="xs" color="subtle" numberOfLines={1}>
                       {active.description}
@@ -288,9 +321,10 @@ export const ChatWidget = ({
                 ) : null}
               </View>
 
-              <AIChat>
-                {turns.length > 0 ? (
-                  <AIChat.Content>
+              <Chat>
+                {turns.length > 0 || thinking ? (
+                  <Chat.Content
+                    aria-busy={thinking || active.status === "streaming"}>
                     {turns.map(turn => {
                       const last = turn.at(-1)!;
                       const user = last.from === "user";
@@ -299,7 +333,11 @@ export const ChatWidget = ({
                         last.author ?? (user ? "You" : active.name);
 
                       return (
-                        <AIChat.Item key={turn[0]!.id}>
+                        <Chat.Item
+                          key={turn[0]!.id}
+                          // An agent's reply streams in under the user's
+                          // message, which scrolls near the top.
+                          scrollAnchor={user && active.agent}>
                           <PromptMessage from={user ? "user" : "assistant"}>
                             {turn.map(message => (
                               <Fragment key={message.id}>
@@ -322,28 +360,40 @@ export const ChatWidget = ({
                                   </View>
                                 ) : null}
                                 {message.text ? (
-                                  <PromptMessage.Content>
+                                  <PromptMessage.Content color="emphasis">
                                     {message.text}
                                   </PromptMessage.Content>
                                 ) : null}
                               </Fragment>
                             ))}
-                            <PromptMessage.Header>
+                            <PromptMessage.Header color="subtle">
                               {time ? `${author} · ${time}` : author}
                             </PromptMessage.Header>
                           </PromptMessage>
-                        </AIChat.Item>
+                        </Chat.Item>
                       );
                     })}
-                  </AIChat.Content>
+                    {thinking ? (
+                      <Chat.Item>
+                        <PromptMessage from="assistant">
+                          <Trace.Line status="running">
+                            <Trace.Icon>
+                              <Loading />
+                            </Trace.Icon>
+                            <Trace.Title>Thinking...</Trace.Title>
+                          </Trace.Line>
+                        </PromptMessage>
+                      </Chat.Item>
+                    ) : null}
+                  </Chat.Content>
                 ) : (
-                  <AIChat.EmptyState
+                  <Chat.EmptyState
                     icon={<ChatRound />}
                     description="Send a message to start the conversation"
                   />
                 )}
-                <AIChat.ScrollButton />
-              </AIChat>
+                <Chat.ScrollButton />
+              </Chat>
 
               <View gap="xl" paddingHorizontal="4xl" paddingBottom="4xl">
                 {suggestions?.length ? (
@@ -360,6 +410,8 @@ export const ChatWidget = ({
                   </Suggestions>
                 ) : null}
                 <PromptInput
+                  status={active.status}
+                  onStop={onStop ? () => onStop(active.id) : undefined}
                   onSubmit={(message: PromptInputMessage) =>
                     onSend(active.id, message)
                   }>
@@ -450,6 +502,7 @@ export const ChatWidget = ({
                       <Avatar
                         src={chat.src}
                         name={chat.name}
+                        agent={chat.agent}
                         aria-hidden={true}
                       />
                     </Button>
@@ -508,6 +561,7 @@ export const ChatWidget = ({
                               <Avatar
                                 src={chat.src}
                                 name={chat.name}
+                                agent={chat.agent}
                                 size="xs"
                                 aria-hidden={true}
                               />

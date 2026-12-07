@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import type { PromptInputFile } from "@cyclone-ui/prompt-input";
+import type { ChatStatus, PromptInputFile } from "@cyclone-ui/prompt-input";
 
 /** One message of a chat. */
 export interface ChatWidgetMessage {
@@ -49,6 +49,21 @@ export interface ChatWidgetChat {
   src?: string | null;
   /** A line under the name, such as "Online" or "Replies in a few minutes". */
   description?: string;
+  /**
+   * The other side is an AI agent: an AI icon by its name and on its avatar,
+   * and each of the user's messages scrolls near the top while the agent's
+   * reply (a `contact` message whose text grows) streams in under it.
+   */
+  agent?: boolean;
+  /**
+   * The agent's reply, as the AI SDK's `useChat` reports it. While
+   * `submitted`, a "Thinking..." line shows under the user's message; while
+   * `submitted` or `streaming`, sending is off and the composer's button
+   * calls `onStop`.
+   *
+   * @defaultValue "ready"
+   */
+  status?: ChatStatus;
   messages: ChatWidgetMessage[];
   /**
    * The unread messages when the chat is added. After that the widget counts

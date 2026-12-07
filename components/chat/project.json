@@ -1,8 +1,8 @@
 {
-  "name": "ai-chat",
+  "name": "chat",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
-  "sourceRoot": "components/ai-chat/src",
+  "sourceRoot": "components/chat/src",
   "targets": {
     "nx-release-publish": {
       "executor": "@cyclone-ui/tools-nx:component-publish"

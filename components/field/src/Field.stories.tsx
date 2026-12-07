@@ -312,3 +312,30 @@ export const FloatingWithDetails: Story = {
     });
   }
 };
+
+export const FloatingWithDetailsBeforeControl: Story = {
+  render: (props: any, { id }: { id: string }) => (
+    <Form name={`formName-${id}`} initialValues={{ fieldName: "" }}>
+      <Field {...props} name="fieldName">
+        <Field.Label variant="floating">Label Text</Field.Label>
+        <Field.Details>Supporting details text</Field.Details>
+        <MessageStateProbe />
+      </Field>
+    </Form>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // Written before the control, the details still render after it, so
+    // they can't push the floating label off the control.
+    await waitFor(async () =>
+      expect(canvas.getByText("Supporting details text")).toBeVisible()
+    );
+    await expect(
+      canvas
+        .getByTestId("field-message-state")
+        .compareDocumentPosition(canvas.getByText("Supporting details text")) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  }
+};

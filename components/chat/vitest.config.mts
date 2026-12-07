@@ -6,12 +6,12 @@ export default defineConfig(() => ({
     tsconfigPaths: true
   },
   root: import.meta.dirname,
-  cacheDir: "../../node_modules/.vite/components/ai-chat",
+  cacheDir: "../../node_modules/.vite/components/chat",
   plugins: [componentDistJsx()],
   // tsconfig uses `jsx: preserve`; tests need the JSX transformed.
   oxc: { jsx: { runtime: "automatic" as const } },
   test: {
-    name: "ai-chat",
+    name: "chat",
     watch: false,
     globals: true,
     environment: "node",
@@ -22,7 +22,7 @@ export default defineConfig(() => ({
     ],
     reporters: ["default"],
     coverage: {
-      reportsDirectory: "../../coverage/components/ai-chat",
+      reportsDirectory: "../../coverage/components/chat",
       provider: "v8" as const
     }
   }

@@ -131,31 +131,6 @@
       ]
     },
     {
-      "name": "@cyclone-ui/ai-chat",
-      "type": "registry:component",
-      "title": "@cyclone-ui/ai-chat",
-      "description": "AIChat, the thread of a conversation with an agent. AIChat.Content is the scrolling transcript, a log of AIChat.Item rows: it opens at the start of the last turn, scrolls a new turn (an AIChat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. AIChat.ScrollButton returns to the end, AIChat.EmptyState fills an empty thread and AIChat.Download saves it as Markdown with messagesToMarkdown.",
-      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
-      "devDependencies": [
-        "@storybook/react-vite@^10.6.10",
-        "react@^19.3.1",
-        "react-dom@^19.3.1",
-        "react-native@^0.87.1"
-      ],
-      "registryDependencies": [
-        "@cyclone-ui/button",
-        "@cyclone-ui/empty",
-        "@cyclone-ui/icons",
-        "@cyclone-ui/scroll-view"
-      ],
-      "files": [
-        {
-          "path": "components/ai-chat/src/AIChat.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "@cyclone-ui/ai-usage-list",
       "type": "registry:component",
       "title": "@cyclone-ui/ai-usage-list",
@@ -820,6 +795,31 @@
       ]
     },
     {
+      "name": "@cyclone-ui/chat",
+      "type": "registry:component",
+      "title": "@cyclone-ui/chat",
+      "description": "Chat, the thread of a conversation with an agent. Chat.Content is the scrolling transcript, a log of Chat.Item rows: it opens at the start of the last turn, scrolls a new turn (a Chat.Item with scrollAnchor, such as the person's message) near the top and lets its reply stream in below, follows the reply while the reader stays at the end, and leaves them where they are when they scroll up. Chat.ScrollButton returns to the end, Chat.EmptyState fills an empty thread and Chat.Download saves it as Markdown with messagesToMarkdown.",
+      "dependencies": ["@tamagui/constants@3.3.2", "@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/button",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view"
+      ],
+      "files": [
+        {
+          "path": "components/chat/src/Chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/chat-client",
       "type": "registry:component",
       "title": "@cyclone-ui/chat-client",
@@ -836,12 +836,12 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/ai-chat",
         "@cyclone-ui/alert-dialog",
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/chat",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/empty",
         "@cyclone-ui/field",
@@ -872,7 +872,7 @@
       "name": "@cyclone-ui/chat-widget",
       "type": "registry:component",
       "title": "@cyclone-ui/chat-widget",
-      "description": "A ChatWidget block: chats in the bottom-right corner of the page. Minimized, they are a taskbar of avatars with unread counts in badges, up to four, or else the three most recent first and the rest in a menu; a new message from the other side counts as unread and moves its chat to the front. Pressing an avatar expands its chat above the taskbar: a header with the avatar, name and a line such as its status, minimize and close buttons, the messages with their files and quick replies, and a composer that sends text and files.",
+      "description": "A ChatWidget block: chats in the bottom-right corner of the page. Minimized, they are a taskbar of avatars with unread counts in badges, up to four, or else the three most recent first and the rest in a menu; a new message from the other side counts as unread and moves its chat to the front. Pressing an avatar expands its chat above the taskbar: a header with the avatar, name and a line such as its status, minimize and close buttons, the messages with their files and quick replies, and a composer that sends text and files. A chat can also be with an AI agent: an AI icon follows its name, a Thinking line shows while its reply is submitted, the reply streams in under the user's message, and the composer's button stops it.",
       "dependencies": [
         "@tamagui/animate-presence@3.3.2",
         "@tamagui/core@3.3.2",
@@ -885,18 +885,19 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/ai-chat",
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/badge",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/chat",
         "@cyclone-ui/container",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/icons",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
-        "@cyclone-ui/suggestion"
+        "@cyclone-ui/suggestion",
+        "@cyclone-ui/trace"
       ],
       "files": [
         {
@@ -1617,13 +1618,13 @@
         "zod@^4.6.7"
       ],
       "registryDependencies": [
-        "@cyclone-ui/ai-chat",
         "@cyclone-ui/alert",
         "@cyclone-ui/alert-dialog",
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/chat",
         "@cyclone-ui/collapsible",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
@@ -9552,10 +9553,7 @@
       "type": "registry:component",
       "title": "@cyclone-ui/user-profile",
       "description": "A profile card for a person: a cover image with an optional message button, a large avatar, follower counts and actions such as Follow, their name with a role badge, a headline, username and join date. Below, an About section, location, social links, skills (the first few, with a button that shows the rest) and work experience with each role's dates and tenure. Extra tabs, such as Posts or Images, sit beside Profile when given.",
-      "dependencies": [
-        "@tamagui/core@3.3.2",
-        "@tamagui/image@3.3.2"
-      ],
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/image@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
         "react@^19.3.1",

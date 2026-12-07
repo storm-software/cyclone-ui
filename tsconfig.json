@@ -514,7 +514,7 @@
       "path": "./components/trace"
     },
     {
-      "path": "./components/ai-chat"
+      "path": "./components/chat"
     },
     {
       "path": "./components/plan"

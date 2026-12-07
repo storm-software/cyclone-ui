@@ -31,8 +31,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { memo, useEffect, useState } from "react";
 import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
-import type { AIChatMessage, AIChatProps } from "./AIChat";
-import { AIChat } from "./AIChat";
+import type { ChatMessage, ChatProps } from "./Chat";
+import { Chat } from "./Chat";
 
 type Part =
   | { type: "text"; text: string }
@@ -40,7 +40,7 @@ type Part =
   | { type: "tool-runCommand"; command: string; output?: string }
   | PromptInputFile;
 
-interface Message extends AIChatMessage {
+interface Message extends ChatMessage {
   id: string;
   parts: Part[];
 }
@@ -245,7 +245,7 @@ const Turn = memo(({ message, streaming }: { message: Message; streaming: boolea
 
   if (message.role === "user") {
     return (
-      <AIChat.Item scrollAnchor={true}>
+      <Chat.Item scrollAnchor={true}>
         <PromptMessage from="user">
           {message.parts.some(part => part.type === "file") ? (
             <View flexDirection="row" flexWrap="wrap" justifyContent="flex-end" gap="lg">
@@ -263,12 +263,12 @@ const Turn = memo(({ message, streaming }: { message: Message; streaming: boolea
           ) : null}
           {text ? <PromptMessage.Content>{text}</PromptMessage.Content> : null}
         </PromptMessage>
-      </AIChat.Item>
+      </Chat.Item>
     );
   }
 
   return (
-    <AIChat.Item>
+    <Chat.Item>
       <PromptMessage from="assistant">
         <Trace>
           {message.parts.map(part =>
@@ -290,7 +290,7 @@ const Turn = memo(({ message, streaming }: { message: Message; streaming: boolea
           </PromptMessage.Actions>
         )}
       </PromptMessage>
-    </AIChat.Item>
+    </Chat.Item>
   );
 });
 
@@ -320,17 +320,17 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
             Ask the agent to change your code.
           </BodyText>
         </View>
-        <AIChat.Download messages={messages} disabled={messages.length === 0} />
+        <Chat.Download messages={messages} disabled={messages.length === 0} />
       </View>
-      <AIChat>
+      <Chat>
         {messages.length === 0 ? (
-          <AIChat.EmptyState
+          <Chat.EmptyState
             icon={<AiGenerate2 />}
             title="What should we build?"
             description="The agent can read your code, run commands and make changes."
           />
         ) : (
-          <AIChat.Content aria-busy={busy}>
+          <Chat.Content aria-busy={busy}>
             {messages.map(message => (
               <Turn
                 key={message.id}
@@ -338,10 +338,10 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
                 streaming={message.id === "streaming"}
               />
             ))}
-          </AIChat.Content>
+          </Chat.Content>
         )}
-        <AIChat.ScrollButton />
-      </AIChat>
+        <Chat.ScrollButton />
+      </Chat>
       <View gap="xl" paddingHorizontal="4xl" paddingBottom="4xl">
         {messages.length === 0 ? (
           <Suggestions>
@@ -376,9 +376,9 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
   );
 };
 
-const meta: Meta<AIChatProps> = {
-  title: "AI/AIChat",
-  component: AIChat,
+const meta: Meta<ChatProps> = {
+  title: "AI/Chat",
+  component: Chat,
   tags: ["autodocs"],
   decorators: [
     Story => (
@@ -395,7 +395,7 @@ const meta: Meta<AIChatProps> = {
 };
 
 export default meta;
-type Story = StoryObj<AIChatProps>;
+type Story = StoryObj<ChatProps>;
 
 // The distance from the transcript's top to an element's top.
 const topIn = (scroller: HTMLElement, element: HTMLElement) =>
