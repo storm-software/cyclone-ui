@@ -18,25 +18,76 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../alert"
+      "path": "../trace"
     },
     {
-      "path": "../alert-dialog"
+      "path": "../tooltip"
     },
     {
-      "path": "../attachment"
+      "path": "../toggle-group"
     },
     {
-      "path": "../avatar"
+      "path": "../toggle"
     },
     {
-      "path": "../body-text"
+      "path": "../time-picker"
     },
     {
-      "path": "../button"
+      "path": "../text-area"
     },
     {
-      "path": "../date-picker"
+      "path": "../suggestion"
+    },
+    {
+      "path": "../../packages/state"
+    },
+    {
+      "path": "../spinner"
+    },
+    {
+      "path": "../skeleton"
+    },
+    {
+      "path": "../select"
+    },
+    {
+      "path": "../scroll-view"
+    },
+    {
+      "path": "../rich-text-editor"
+    },
+    {
+      "path": "../prompt-message"
+    },
+    {
+      "path": "../prompt-input"
+    },
+    {
+      "path": "../popover"
+    },
+    {
+      "path": "../pagination"
+    },
+    {
+      "path": "../navigation-sidebar"
+    },
+    {
+      "path": "../multi-input"
+    },
+    {
+      "path": "../modal"
+    },
+    {
+      "path": "../input"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../form"
+    },
+    {
+      "path": "../field"
     },
     {
       "path": "../empty"
@@ -45,88 +96,40 @@
       "path": "../dropdown-button"
     },
     {
-      "path": "../time-picker"
-    },
-    {
-      "path": "../chat"
-    },
-    {
-      "path": "../collapsible"
-    },
-    {
-      "path": "../context-menu"
+      "path": "../date-picker"
     },
     {
       "path": "../copy-button"
     },
     {
-      "path": "../field"
+      "path": "../context-menu"
     },
     {
-      "path": "../form"
+      "path": "../collapsible"
     },
     {
-      "path": "../icons"
+      "path": "../chat"
     },
     {
-      "path": "../input"
+      "path": "../button"
     },
     {
-      "path": "../modal"
+      "path": "../heading-text"
     },
     {
-      "path": "../multi-input"
+      "path": "../body-text"
     },
     {
-      "path": "../navigation-sidebar"
+      "path": "../avatar"
     },
     {
-      "path": "../pagination"
+      "path": "../attachment"
     },
     {
-      "path": "../popover"
+      "path": "../alert-dialog"
     },
     {
-      "path": "../prompt-input"
-    },
-    {
-      "path": "../prompt-message"
-    },
-    {
-      "path": "../rich-text-editor"
-    },
-    {
-      "path": "../scroll-view"
-    },
-    {
-      "path": "../select"
-    },
-    {
-      "path": "../skeleton"
-    },
-    {
-      "path": "../spinner"
-    },
-    {
-      "path": "../../packages/state"
-    },
-    {
-      "path": "../suggestion"
-    },
-    {
-      "path": "../text-area"
-    },
-    {
-      "path": "../toggle"
-    },
-    {
-      "path": "../toggle-group"
-    },
-    {
-      "path": "../tooltip"
-    },
-    {
-      "path": "../trace"
+      "path": "../alert"
     },
     {
       "path": "../topographic-background"
