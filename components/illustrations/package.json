@@ -60,6 +60,10 @@
       "import": "./dist/CabinetIllustration.mjs",
       "require": "./dist/CabinetIllustration.cjs"
     },
+    "./CogIllustration": {
+      "import": "./dist/CogIllustration.mjs",
+      "require": "./dist/CogIllustration.cjs"
+    },
     "./create-illustration": {
       "import": "./dist/create-illustration.mjs",
       "require": "./dist/create-illustration.cjs"
@@ -67,6 +71,10 @@
     "./DishIllustration": {
       "import": "./dist/DishIllustration.mjs",
       "require": "./dist/DishIllustration.cjs"
+    },
+    "./DominoesIllustration": {
+      "import": "./dist/DominoesIllustration.mjs",
+      "require": "./dist/DominoesIllustration.cjs"
     },
     "./DrawerIllustration": {
       "import": "./dist/DrawerIllustration.mjs",
@@ -131,6 +139,10 @@
     "./LoupeIllustration": {
       "import": "./dist/LoupeIllustration.mjs",
       "require": "./dist/LoupeIllustration.cjs"
+    },
+    "./MisfitIllustration": {
+      "import": "./dist/MisfitIllustration.mjs",
+      "require": "./dist/MisfitIllustration.cjs"
     },
     "./MissingIllustration": {
       "import": "./dist/MissingIllustration.mjs",

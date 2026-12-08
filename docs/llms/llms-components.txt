@@ -2377,6 +2377,7 @@ A row of uptime bars, one per tick (such as a day), colored by a monitored servi
 
 ### Dependencies
 
+- `@cyclone-ui/badge`: `workspace:*`
 - `@cyclone-ui/body-text`: `workspace:*`
 - `@cyclone-ui/eyebrow-text`: `workspace:*`
 - `@cyclone-ui/popover`: `workspace:*`
@@ -3661,6 +3662,39 @@ Isometric line illustrations that answer the pointer, built on the Hairline engi
 | `../../components/illustrations/src/TerrainIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/TurntableIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/VaultIllustration.tsx` | `component` |  |
+
+## @cyclone-ui/incident
+
+An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.
+
+- **Name:** `@cyclone-ui/incident`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/avatar`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/progress`: `workspace:*`
+- `@cyclone-ui/prompt-input`: `workspace:*`
+- `@cyclone-ui/timeline`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/incident/src/Incident.tsx` | `component` |  |
+| `../../components/incident/src/utils.ts` | `file` |  |
 
 ## @cyclone-ui/inline-citation
 
@@ -5740,6 +5774,103 @@ A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled stat
 | Path | Type | Target |
 | --- | --- | --- |
 | `../../components/switch/src/Switch.tsx` | `component` |  |
+
+## @cyclone-ui/system-alerts
+
+An inbox of recent system alerts: counts of firing and pending alerts, All, Firing, Pending and Resolved filters and a search over rules and services. Each alert shows its severity, service and rule, a link to its incident when it has one, its latest samples as small bars colored where they cross the threshold, its value and how long it has fired. Pressing an alert shows its details, with Mark resolved and Silence buttons.
+
+- **Name:** `@cyclone-ui/system-alerts`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/empty`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/link`: `workspace:*`
+- `@cyclone-ui/search-input`: `workspace:*`
+- `@cyclone-ui/toggle`: `workspace:*`
+- `@cyclone-ui/toggle-group`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/system-alerts/src/SystemAlerts.tsx` | `component` |  |
+| `../../components/system-alerts/src/utils.ts` | `file` |  |
+
+## @cyclone-ui/system-monitor
+
+A system health dashboard: a header with a Live mark, a choice of window such as 1h, 24h or 7d and a Refresh button, headline metrics with their change from the previous period, a chart of one series such as request throughput beside recent incident activity, where each incident links to its page, and a status page of every service's uptime below.
+
+- **Name:** `@cyclone-ui/system-monitor`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/area-chart`: `workspace:*`
+- `@cyclone-ui/badge`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/button`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/system-status`: `workspace:*`
+- `@cyclone-ui/toggle`: `workspace:*`
+- `@cyclone-ui/toggle-group`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/use-controllable-state`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/system-monitor/src/SystemMonitor.tsx` | `component` |  |
+
+## @cyclone-ui/system-status
+
+A status page for a system's services: a headline for their health right now (such as All systems operational) with the average uptime, a choice of 30, 60 or 90 days of history, and a row per service with its uptime and a heartbeat chart of its days. A day's card links to its incident, and pressing a service lists its degraded and down days with their incident links.
+
+- **Name:** `@cyclone-ui/system-status`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/body-text`: `workspace:*`
+- `@cyclone-ui/heartbeat-chart`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/link`: `workspace:*`
+- `@cyclone-ui/toggle`: `workspace:*`
+- `@cyclone-ui/toggle-group`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+
+### Development Dependencies
+
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/system-status/src/SystemStatus.tsx` | `component` |  |
+| `../../components/system-status/src/utils.ts` | `file` |  |
 
 ## @cyclone-ui/table
 

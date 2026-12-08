@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark Dimmed)."
 
 # Components
 
-179 `component` items in the component registry.
+183 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -3365,6 +3365,7 @@ A row of uptime bars, one per tick (such as a day), colored by a monitored servi
 
 ### Dependencies
 
+- `@cyclone-ui/badge@0.3.132`
 - `@cyclone-ui/body-text@0.5.123`
 - `@cyclone-ui/eyebrow-text@0.5.123`
 - `@cyclone-ui/popover@0.5.134`
@@ -4799,6 +4800,53 @@ Isometric line illustrations that answer the pointer, built on the Hairline engi
 | `onRead`      | `(text: string) => void`              | —       | No       | Hears the read-out: what is under the pointer, or "rest".                                                                                                                             |
 | `strokeWidth` | `number`                              | `0.9`   | No       | The stroke width in pixels. Strokes do not scale with the drawing.                                                                                                                    |
 | `palette`     | `Partial<Record<PaletteKey, string>>` | —       | No       | Overrides one of the palette's five colours with a theme token name (`"surface"`) or a colour. Set `plate` to the surface the illustration sits on, so its solids are filled with it. |
+
+## @cyclone-ui/incident
+
+An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.
+
+- **Name:** `@cyclone-ui/incident`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/avatar@0.0.62`
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/button@0.6.132`
+- `@cyclone-ui/context-menu@0.0.124`
+- `@cyclone-ui/icons@0.0.126`
+- `@cyclone-ui/progress@0.5.123`
+- `@cyclone-ui/prompt-input@0.0.26`
+- `@cyclone-ui/timeline@0.0.123`
+- `@tamagui/core@3.3.2`
+
+### Files
+
+| Path                                   | Type        | Target |
+| -------------------------------------- | ----------- | ------ |
+| `components/incident/src/Incident.tsx` | `component` | —      |
+| `components/incident/src/utils.ts`     | `file`      | —      |
+
+### Props
+
+| Prop                 | Type                                         | Default | Required | Description                                                                                                                                  |
+| -------------------- | -------------------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `incidentId`         | `string`                                     | —       | No       | The incident's reference, such as "INC-2841".                                                                                                |
+| `title`              | `string`                                     | —       | Yes      | The headline, such as "Elevated checkout latency".                                                                                           |
+| `status`             | `IncidentStatus`                             | —       | Yes      | —                                                                                                                                            |
+| `severity`           | `IncidentSeverity`                           | —       | No       | Colors the icon beside the title, and shows after the reference.                                                                             |
+| `team`               | `string`                                     | —       | No       | The team that owns it, such as "payments team".                                                                                              |
+| `detectedAt`         | `DateInput`                                  | —       | Yes      | When it was detected; the duration counts from here.                                                                                         |
+| `acknowledgedAt`     | `DateInput`                                  | —       | No       | —                                                                                                                                            |
+| `mitigatedAt`        | `DateInput`                                  | —       | No       | —                                                                                                                                            |
+| `resolvedAt`         | `DateInput`                                  | —       | No       | Ends the duration. Without it, the duration keeps counting.                                                                                  |
+| `updates`            | `IncidentUpdate[]`                           | —       | No       | The updates, newest first.                                                                                                                   |
+| `affectedComponents` | `IncidentAffectedComponent[]`                | —       | No       | —                                                                                                                                            |
+| `responders`         | `IncidentResponder[]`                        | —       | No       | —                                                                                                                                            |
+| `errorBudget`        | `number`                                     | —       | No       | The share of the monthly error budget this incident spent, 0 to 100.                                                                         |
+| `onStatusChange`     | `(status: IncidentStatus) => void`           | —       | No       | Turns the status into a menu and adds a Resolve button, which calls this with `resolved`.                                                    |
+| `onPostUpdate`       | `(message: string) => void \| Promise<void>` | —       | No       | Adds a box under the updates to post one. The box clears once this returns, or once its promise resolves; a rejected promise keeps the text. |
+| `postUpdateHint`     | `ReactNode`                                  | —       | No       | A note under the box, such as who the update is sent to.                                                                                     |
 
 ## @cyclone-ui/inline-citation
 
@@ -7589,6 +7637,119 @@ A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled stat
 | `required`             | `boolean`         | —       | Yes      | —           |
 | `disabled`             | `boolean`         | —       | Yes      | —           |
 | `hasValidationMessage` | `boolean`         | —       | Yes      | —           |
+
+## @cyclone-ui/system-alerts
+
+An inbox of recent system alerts: counts of firing and pending alerts, All, Firing, Pending and Resolved filters and a search over rules and services. Each alert shows its severity, service and rule, a link to its incident when it has one, its latest samples as small bars colored where they cross the threshold, its value and how long it has fired. Pressing an alert shows its details, with Mark resolved and Silence buttons.
+
+- **Name:** `@cyclone-ui/system-alerts`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/button@0.6.132`
+- `@cyclone-ui/empty@0.0.5`
+- `@cyclone-ui/icons@0.0.126`
+- `@cyclone-ui/link@0.5.132`
+- `@cyclone-ui/search-input@0.1.137`
+- `@cyclone-ui/toggle@0.0.120`
+- `@cyclone-ui/toggle-group@0.0.120`
+- `@tamagui/core@3.3.2`
+
+### Files
+
+| Path                                            | Type        | Target |
+| ----------------------------------------------- | ----------- | ------ |
+| `components/system-alerts/src/SystemAlerts.tsx` | `component` | —      |
+| `components/system-alerts/src/utils.ts`         | `file`      | —      |
+
+### Props
+
+| Prop                 | Type                           | Default    | Required | Description                                                                           |
+| -------------------- | ------------------------------ | ---------- | -------- | ------------------------------------------------------------------------------------- |
+| `alerts`             | `SystemAlert[]`                | —          | Yes      | The alerts, in the order to list them.                                                |
+| `title`              | `string`                       | `"Alerts"` | No       | —                                                                                     |
+| `evaluationInterval` | `string`                       | —          | No       | How often the rules run, such as "30s", shown under the title.                        |
+| `onResolve`          | `(alert: SystemAlert) => void` | —          | No       | Adds a Mark resolved button to expanded pending and firing alerts.                    |
+| `onSilence`          | `(alert: SystemAlert) => void` | —          | No       | Adds a Silence button to expanded pending and firing alerts that aren't silenced yet. |
+| `silenceDuration`    | `string`                       | `"2h"`     | No       | How long `onSilence` silences an alert for, shown on its button.                      |
+| `onSilenceAll`       | `() => void`                   | —          | No       | Adds a Silence firing button to the header.                                           |
+
+## @cyclone-ui/system-monitor
+
+A system health dashboard: a header with a Live mark, a choice of window such as 1h, 24h or 7d and a Refresh button, headline metrics with their change from the previous period, a chart of one series such as request throughput beside recent incident activity, where each incident links to its page, and a status page of every service's uptime below.
+
+- **Name:** `@cyclone-ui/system-monitor`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/area-chart@0.0.97`
+- `@cyclone-ui/badge@0.3.132`
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/button@0.6.132`
+- `@cyclone-ui/icons@0.0.126`
+- `@cyclone-ui/system-status@0.0.0`
+- `@cyclone-ui/toggle@0.0.120`
+- `@cyclone-ui/toggle-group@0.0.120`
+- `@tamagui/core@3.3.2`
+- `@tamagui/use-controllable-state@3.3.2`
+
+### Files
+
+| Path                                              | Type        | Target |
+| ------------------------------------------------- | ----------- | ------ |
+| `components/system-monitor/src/SystemMonitor.tsx` | `component` | —      |
+
+### Props
+
+| Prop            | Type                      | Default             | Required | Description                                                          |
+| --------------- | ------------------------- | ------------------- | -------- | -------------------------------------------------------------------- |
+| `title`         | `string`                  | `"Platform health"` | No       | —                                                                    |
+| `description`   | `ReactNode`               | —                   | No       | —                                                                    |
+| `live`          | `boolean`                 | —                   | No       | Shows a pulsing Live mark beside the title.                          |
+| `ranges`        | `string[]`                | —                   | No       | The windows to pick from, such as `["1h", "24h", "7d"]`.             |
+| `range`         | `string`                  | —                   | No       | The picked window. Makes it controlled; pass `onRangeChange` too.    |
+| `defaultRange`  | `string`                  | —                   | No       | The window picked at first when uncontrolled. Defaults to the first. |
+| `onRangeChange` | `(range: string) => void` | —                   | No       | Called with the window picked, to load its metrics and chart.        |
+| `onRefresh`     | `() => void`              | —                   | No       | Adds a Refresh button.                                               |
+| `metrics`       | `SystemMonitorMetric[]`   | —                   | No       | Headline metrics, such as requests, error rate and latency.          |
+| `chart`         | `SystemMonitorChart`      | —                   | No       | A chart of one series over the window, such as throughput.           |
+| `incidents`     | `SystemMonitorIncident[]` | —                   | No       | Recent incidents, newest first. Each links to its page.              |
+| `services`      | `SystemStatusService[]`   | —                   | No       | The services, shown in a `SystemStatus` below.                       |
+
+## @cyclone-ui/system-status
+
+A status page for a system's services: a headline for their health right now (such as All systems operational) with the average uptime, a choice of 30, 60 or 90 days of history, and a row per service with its uptime and a heartbeat chart of its days. A day's card links to its incident, and pressing a service lists its degraded and down days with their incident links.
+
+- **Name:** `@cyclone-ui/system-status`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.123`
+- `@cyclone-ui/heartbeat-chart@0.0.5`
+- `@cyclone-ui/icons@0.0.126`
+- `@cyclone-ui/link@0.5.132`
+- `@cyclone-ui/toggle@0.0.120`
+- `@cyclone-ui/toggle-group@0.0.120`
+- `@tamagui/core@3.3.2`
+
+### Files
+
+| Path                                            | Type        | Target |
+| ----------------------------------------------- | ----------- | ------ |
+| `components/system-status/src/SystemStatus.tsx` | `component` | —      |
+| `components/system-status/src/utils.ts`         | `file`      | —      |
+
+### Props
+
+| Prop       | Type                    | Default        | Required | Description                                                         |
+| ---------- | ----------------------- | -------------- | -------- | ------------------------------------------------------------------- |
+| `services` | `SystemStatusService[]` | —              | Yes      | —                                                                   |
+| `ranges`   | `number[]`              | `[30, 60, 90]` | No       | The history windows to pick from, in days. The largest shows first. |
+| `title`    | `string`                | —              | No       | Replaces the headline worked out from each service's latest tick.   |
 
 ## @cyclone-ui/table
 

@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **File:** `HeartbeatChart.tsx`. The CLI writes it to `<path>/heartbeat-chart/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Eyebrow Text](./eyebrow-text.md), and [Popover](./popover.md). Imports between copied components become relative paths.
+- **Also copies:** [Badge](./badge.md), [Body Text](./body-text.md), [Eyebrow Text](./eyebrow-text.md), and [Popover](./popover.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -69,8 +69,8 @@ The chart fills its parent's width. Each bar takes an equal share of it, so 90 b
 | Part | Renders | Purpose |
 | ---- | ------- | ------- |
 | `HeartbeatChart` | A Tamagui `View` with `role="group"`, `8xl` (32 px) tall | The row of bars, and the `Popover` they share. Props other than `data` and `statusLabels` go to this row. |
-| Bar | A `Popover.Trigger` with `role="button"` | One per tick. The whole column, gaps included, is the hover target. The visible bar is 60% of the column wide, in the status color: `data-green-emphasis`, `data-yellow-emphasis`, `data-red-emphasis`, or `data-neutral-subtle` for no data. The bar the card shows gets a 2 px ring in the matching `*-subtle` color. |
-| Card | `Popover.Content`, 300 px wide | The status and `label` as an [Eyebrow Text](./eyebrow-text.md) with a status-colored dot, the `title` (semibold), the `description` (`sm`, `subtle`), and the `action` under a hairline divider. Parts that a tick leaves out are skipped. |
+| Bar | A `Popover.Trigger` with `role="button"` | One per tick. The whole column, gaps included, is the hover target. The visible bar is 60% of the column wide, in the status color: `primary` in the `success`, `warning`, or `danger` theme, or `subtle` for no data. The bar the card shows gets a 2 px ring in `data-green-subtle`, `data-yellow-subtle`, `data-red-subtle`, or `data-neutral-emphasis`. |
+| Card | `Popover.Content`, 300 px wide | The status and `label` as an [Eyebrow Text](./eyebrow-text.md) with a status-colored [Badge](./badge.md) dot, the `title` (semibold), the `description` (`sm`, `subtle`), and the `action` under a hairline divider. Parts that a tick leaves out are skipped. |
 
 ## Examples
 
@@ -101,7 +101,7 @@ The examples are the stories in [`HeartbeatChart.stories.tsx`](../../../componen
 | `description` | `ReactNode` | Details under the title, such as how long it lasted and where. |
 | `action` | `ReactNode` | A link or button under a divider. |
 
-The package also exports the `HeartbeatChartProps`, `HeartbeatChartTick`, and `HeartbeatStatus` types.
+The package also exports the `HeartbeatChartProps`, `HeartbeatChartTick`, and `HeartbeatStatus` types, and `HEARTBEAT_STATUS_COLORS`. For each status, it holds the `theme`, the fill `color` in that theme, and the `ring` color of the bar whose card is open. Use it to draw a legend that matches the bars, as [System Status](./system-status.md) does.
 
 ## Accessibility
 
@@ -113,6 +113,7 @@ The package also exports the `HeartbeatChartProps`, `HeartbeatChartTick`, and `H
 ## Related
 
 - [Popover](./popover.md)
+- [System Status](./system-status.md) for a status page with a chart per service.
 - [Bar Chart](./bar-chart.md)
 - [Data Table](./data-table.md)
 

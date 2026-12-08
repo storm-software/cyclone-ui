@@ -593,6 +593,18 @@
     },
     {
       "path": "./components/trading-view-chart"
+    },
+    {
+      "path": "./components/incident"
+    },
+    {
+      "path": "./components/system-alerts"
+    },
+    {
+      "path": "./components/system-status"
+    },
+    {
+      "path": "./components/system-monitor"
     }
   ],
   "files": []

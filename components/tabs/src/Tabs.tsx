@@ -489,6 +489,7 @@ const AnimatedView = styled(View, {
   context: TabsContext,
 
   transition: "100ms",
+  cursor: "pointer",
   flex: 1,
   x: 0,
   opacity: 1,
@@ -655,6 +656,7 @@ const TabsHeaderListImpl = createStyledHOC(
 const TabsHeaderItemHeading = styled(HeadingSmallText, {
   displayName: "TabsHeading",
   transition: "200ms",
+  cursor: "pointer",
   textAlign: "center",
   paddingVertical: "xl",
 

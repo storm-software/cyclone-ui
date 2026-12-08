@@ -79,6 +79,7 @@ The examples are the stories in [`Illustrations.stories.tsx`](../../../component
 | Stories                        | What they show                                                         |
 | ------------------------------ | ---------------------------------------------------------------------- |
 | `Terrain`, `Riffle`, `Keypad`  | Three illustrations at `intensity` 0.5.                                |
+| `Breakers`, `Misfit`, `Dominoes`, `Cog` | Error states for an error boundary, inside the `danger` theme, so the highlight is red. |
 | `Playing`                      | `Riffle` with `play`: an unseen pointer walks the tour until a real one arrives. |
 | `Still`                        | `Terrain` with `animated={false}`: the rest pose, still.               |
 | `SuccessTheme`                 | `Terrain` inside the `success` theme, so the highlight is green.       |
@@ -124,14 +125,17 @@ The SVG has `role="img"` and an `aria-label`. The label is `label`, or the illus
 
 ## Gallery
 
-The package has 34 illustrations. The descriptions are the `means` text of each illustration, which is also its default accessible label.
+The package has 39 illustrations. The descriptions are the `means` text of each illustration, which is also its default accessible label.
 
 | Component                | What it shows                                                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | `BasketIllustration`     | An empty wire basket under a bail handle. The pointer tilts it so the bare floor shows, and the handle swings after it. |
 | `BranchesIllustration`   | A commit graph on a board. The commit under the pointer rises, and its history rises after it.                         |
+| `BreakersIllustration`   | A breaker panel with one breaker tripped. The breaker under the pointer lifts out, and its neighbors follow.          |
 | `CabinetIllustration`    | A rack of twelve blades. The pointer's height pulls the nearest ones out on their rails.                               |
+| `CogIllustration`        | A gear train with its last gear off its pin. The pointer turns the drive gear, and the bare pin stays still.          |
 | `DishIllustration`       | A parabolic dish on a two-axis gimbal. The pointer aims it, and it follows on a spring.                                |
+| `DominoesIllustration`   | A row of dominoes stopped at a gap. The pointer starts the chain, and they fall in turn until one cannot reach.       |
 | `DrawerIllustration`     | A filing cabinet of three drawers. The pointer's height picks one, and it slides out.                                  |
 | `ElevatorIllustration`   | Four floors beside an open shaft. The pointer's height picks a floor, and the car travels there.                       |
 | `ExplodedIllustration`   | An app window taken apart into four layers. Moving across opens the gap. Moving down picks a layer.                    |
@@ -142,6 +146,8 @@ The package has 34 illustrations. The descriptions are the `means` text of each 
 | `LaptopIllustration`     | A thin laptop. The pointer's height sets how far the lid stands open.                                                  |
 | `LockersIllustration`    | A bank of twelve lockers. The locker under the pointer opens, and the one open before it swings shut.                  |
 | `LoupeIllustration`      | A stand loupe over a ruled sheet. The pointer drags it across, and the rules pass enlarged under the glass.            |
+| `MisfitIllustration`     | A jigsaw with its middle piece forced in the wrong way round. The piece under the pointer lifts off the board.        |
+| `MissingIllustration`    | A stand loupe over a ruled sheet holding only a question mark. The pointer drags it across and finds nothing else.    |
 | `PadlockIllustration`    | A padlock. As the pointer nears, the shackle springs up and swings open.                                               |
 | `PatchIllustration`      | A patch panel of twenty-four ports. The cable under the pointer lifts, and its neighbors lean away.                    |
 | `PhoneIllustration`      | A phone in layers: glass, board, battery, shell. Moving across opens the gap. Moving down picks a layer.               |

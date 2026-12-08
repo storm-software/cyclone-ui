@@ -4526,6 +4526,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/incident",
+      jsx: ["Incident"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/inline-citation",
       jsx: ["InlineCitation"],
       roles: []
@@ -4863,6 +4868,21 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/switch",
       jsx: ["Switch"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/system-alerts",
+      jsx: ["SystemAlerts"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/system-monitor",
+      jsx: ["SystemMonitor"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/system-status",
+      jsx: ["SystemStatus"],
       roles: []
     },
     {

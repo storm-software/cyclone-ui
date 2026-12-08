@@ -52,7 +52,12 @@ export interface HeartbeatChartProps extends Omit<ViewProps, "children"> {
   statusLabels?: Partial<Record<HeartbeatStatus, string>>;
 }
 
-const STATUS_COLORS: Record<
+/**
+ * Each status's bar: its `theme`, the `color` it fills with in that theme,
+ * and the `ring` color around the bar whose card is open. Use it to draw a
+ * matching legend.
+ */
+export const HEARTBEAT_STATUS_COLORS: Record<
   HeartbeatStatus,
   { color: ColorTokens; theme: string; ring: ColorTokens }
 > = {
@@ -114,7 +119,7 @@ const HeartbeatBar = memo(
     onActivate,
     onPress
   }: HeartbeatBarProps) => {
-    const { color, theme, ring } = STATUS_COLORS[tick.status];
+    const { color, theme, ring } = HEARTBEAT_STATUS_COLORS[tick.status];
 
     return (
       <Popover.Trigger
@@ -274,13 +279,13 @@ export const HeartbeatChart = ({
             <View padding="3xl" gap="2xl">
               <View flexDirection="row" alignItems="center" gap="3xl">
                 <Badge
-                  theme={STATUS_COLORS[tick.status].theme}
+                  theme={HEARTBEAT_STATUS_COLORS[tick.status].theme}
                   pulse={true}
                   variant="dot"
                 />
 
                 <EyebrowText
-                  theme={STATUS_COLORS[tick.status].theme}
+                  theme={HEARTBEAT_STATUS_COLORS[tick.status].theme}
                   render="p"
                   color="primary"
                   fontFamily="code"

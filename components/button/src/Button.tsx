@@ -590,7 +590,6 @@ const ButtonFrame = styled(View, {
     flexGrow: props.flexGrow ?? (props.circular ? 0 : undefined),
 
     ...(props.disabled && {
-      cursor: "not-allowed",
       pointerEvents: "none",
       // A container variant's colors are on its `Container` layer.
       ...(!isContainerVariant(props.variant as ButtonVariant) &&
@@ -784,7 +783,6 @@ const ButtonTextFrame = styled(Text, {
 
     disabled: {
       true: {
-        cursor: "not-allowed",
         pointerEvents: "none",
         color: "primary-disabled hover:primary-disabled press:primary-disabled",
         textDecoration: "none hover:none press:none"

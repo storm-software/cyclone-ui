@@ -2280,6 +2280,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/badge",
         "@cyclone-ui/body-text",
         "@cyclone-ui/eyebrow-text",
         "@cyclone-ui/popover"
@@ -6926,11 +6927,19 @@
           "type": "registry:component"
         },
         {
+          "path": "components/illustrations/src/CogIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/illustrations/src/create-illustration.tsx",
           "type": "registry:component"
         },
         {
           "path": "components/illustrations/src/DishIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/illustrations/src/DominoesIllustration.tsx",
           "type": "registry:component"
         },
         {
@@ -7001,6 +7010,10 @@
         },
         {
           "path": "components/illustrations/src/LoupeIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/illustrations/src/MisfitIllustration.tsx",
           "type": "registry:component"
         },
         {
@@ -7086,6 +7099,40 @@
         {
           "path": "components/illustrations/src/VaultIllustration.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/incident",
+      "type": "registry:component",
+      "title": "@cyclone-ui/incident",
+      "description": "An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "components/incident/src/Incident.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/incident/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/incident/src/utils.ts"
         }
       ]
     },
@@ -8943,6 +8990,104 @@
         {
           "path": "components/switch/src/Switch.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/system-alerts",
+      "type": "registry:component",
+      "title": "@cyclone-ui/system-alerts",
+      "description": "An inbox of recent system alerts: counts of firing and pending alerts, All, Firing, Pending and Resolved filters and a search over rules and services. Each alert shows its severity, service and rule, a link to its incident when it has one, its latest samples as small bars colored where they cross the threshold, its value and how long it has fired. Pressing an alert shows its details, with Mark resolved and Silence buttons.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/link",
+        "@cyclone-ui/search-input",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/system-alerts/src/SystemAlerts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/system-alerts/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/system-alerts/src/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/system-monitor",
+      "type": "registry:component",
+      "title": "@cyclone-ui/system-monitor",
+      "description": "A system health dashboard: a header with a Live mark, a choice of window such as 1h, 24h or 7d and a Refresh button, headline metrics with their change from the previous period, a chart of one series such as request throughput beside recent incident activity, where each incident links to its page, and a status page of every service's uptime below.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/area-chart",
+        "@cyclone-ui/badge",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/system-status",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/system-monitor/src/SystemMonitor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/system-status",
+      "type": "registry:component",
+      "title": "@cyclone-ui/system-status",
+      "description": "A status page for a system's services: a headline for their health right now (such as All systems operational) with the average uptime, a choice of 30, 60 or 90 days of history, and a row per service with its uptime and a heartbeat chart of its days. A day's card links to its incident, and pressing a service lists its degraded and down days with their incident links.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/heartbeat-chart",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/link",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/system-status/src/SystemStatus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/system-status/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/system-status/src/utils.ts"
         }
       ]
     },
