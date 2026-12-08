@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { Clock, MapMarker } from "@cyclone-ui/icons";
+import { Clock, MapMarker, Share, Video } from "@cyclone-ui/icons";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -365,16 +365,21 @@ const meta: Meta<ChatClientProps> = {
     onLeaveChannel: fn()
   },
   decorators: [
-    Story => (
-      <View
-        padding="xl"
-        maxWidth={1200}
-        width="100%"
-        height={720}
-        alignSelf="center">
-        <Story />
-      </View>
-    )
+    (Story, { args }) =>
+      args.fullScreen ? (
+        <View height="100vh">
+          <Story />
+        </View>
+      ) : (
+        <View
+          padding="xl"
+          maxWidth={1200}
+          width="100%"
+          height={720}
+          alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<ChatClientProps>;
 
@@ -1016,4 +1021,49 @@ export const Channels: Story = {
       expect.objectContaining({ id: "dm-marcus" })
     );
   }
+};
+
+const onVideoCall = fn();
+
+/**
+ * Custom header actions, passed as children, before the channel's menu. Each
+ * `ChatClient.HeaderAction`'s `onPress` receives the open channel.
+ */
+export const HeaderActions: Story = {
+  render: args => (
+    <ChatClient {...args}>
+      <ChatClient.HeaderAction label="Start video call" onPress={onVideoCall}>
+        <Video />
+      </ChatClient.HeaderAction>
+      <ChatClient.HeaderAction label="Share channel">
+        <Share />
+      </ChatClient.HeaderAction>
+    </ChatClient>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const header = within(
+      canvas.getByRole("heading", { name: "launch-room" }).closest("header")!
+    );
+
+    onVideoCall.mockClear();
+    await userEvent.click(
+      header.getByRole("button", { name: "Start video call" })
+    );
+    await expect(onVideoCall).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "launch-room" })
+    );
+    await expect(
+      header.getByRole("button", { name: "Share channel" })
+    ).toBeVisible();
+  }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all chat.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
 };

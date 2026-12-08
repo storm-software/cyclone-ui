@@ -73,6 +73,13 @@ export interface SystemStatusProps extends Omit<ViewProps, "children"> {
   ranges?: number[];
   /** Replaces the headline worked out from each service's latest tick. */
   title?: string;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const STATUS_LABELS: Record<HeartbeatStatus, string> = {
@@ -293,6 +300,7 @@ export const SystemStatus = ({
   services,
   ranges = RANGES,
   title,
+  fullScreen = false,
   ...props
 }: SystemStatusProps) => {
   // Without ranges to pick from, the longest history shows.
@@ -321,8 +329,8 @@ export const SystemStatus = ({
   return (
     <View
       flexDirection="column"
-      borderRadius="container"
-      borderWidth={1}
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
       backgroundColor="elevated"
       overflow="hidden"

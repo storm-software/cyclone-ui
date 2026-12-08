@@ -285,3 +285,12 @@ export const EditableCover: Story = {
     await expect(args.onCoverUpload).toHaveBeenCalledWith(file);
   }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border, rounded corners
+ * and the max width, for a profile page.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
+};

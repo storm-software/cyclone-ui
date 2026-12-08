@@ -146,6 +146,16 @@ When a channel has `hasMore`, its messages start with a Load earlier messages bu
 
 `onCallPress` shows a call button (Join call when the channel has `callActive`), `onSearchPress` a search button, `onPinnedPress` a pinned messages button, and `onMembersPress` a members button with the channel's `memberCount`. Each receives the open channel. `onMutedChange`, `onEditChannel` (where the user is a `moderator`), `onSettingsPress`, and `onLeaveChannel` add Mute (or Unmute), Edit channel, Settings, and Leave to a menu. Leave asks first. A channel with `encrypted` shows a shield after its name.
 
+Add your own buttons as children. `ChatClient.HeaderAction` is a small ghost icon button with a tooltip, named by its `label`, and its `onPress` receives the open channel. In React Server Components, import `ChatClientHeaderAction` instead, because `ChatClient.HeaderAction` is undefined on the server. Children show before the menu, and not for invitations. Any element works, such as a [Context Menu](./context-menu.md). When the buttons don't fit beside the channel's name, they wrap under it.
+
+```tsx
+<ChatClient defaultChannels={channels} defaultMessages={messages}>
+  <ChatClient.HeaderAction label="Start video call" onPress={channel => startVideo(channel.id)}>
+    <Video />
+  </ChatClient.HeaderAction>
+</ChatClient>
+```
+
 A `readOnly` channel shows a note in place of the composer: "You can't send messages in this channel." for `true`, or your own text or element, such as a link to the channel that replaced it.
 
 ### Connecting a Matrix server
@@ -193,7 +203,7 @@ Account settings (devices, keys and backups, passwords, third-party IDs, push ru
 | Sidebar | A [Navigation Sidebar](./navigation-sidebar.md) named "Channels" | The search box, a group for each section (such as "Invites", "Channels", and "Direct messages"), Add channel, Browse channels, and New message. |
 | Search | A search [Form](./form.md) with a clearable [Input](./input.md) named "Search channels" | Filters the channels by name as the user types. |
 | Channel | A sidebar item with a `#`, a lock, the channel's picture, or the person's avatar, and an unread or mention count | Opens the channel. The open channel has `aria-current="page"`. |
-| Header | A `<header>` with an `<h2>` channel name, the topic, icon [Buttons](./button.md), and a [Context Menu](./context-menu.md) named "Channel options" | Names the open channel. On small screens it starts with a menu button that opens the sidebar. |
+| Header | A `<header>` with an `<h2>` channel name, the topic, icon [Buttons](./button.md) (with any `ChatClient.HeaderAction` children), and a [Context Menu](./context-menu.md) named "Channel options" | Names the open channel. On small screens it starts with a menu button that opens the sidebar. The buttons wrap under the name when they don't fit. |
 | Messages | A [Chat](./chat.md) transcript on a `canvas` panel | The day labels and the message groups. It opens at the latest messages, and a short channel sits at the bottom. |
 | Message group | A [Prompt Message](./prompt-message.md) with an [Avatar](./avatar.md), the author's name, and a `<time>` | One author's consecutive messages. Attached files are [Attachments](./attachment.md) that open the file in a viewer and have a download button. |
 | Message actions | A `toolbar` named "Message actions" | Add reaction, Reply, Reply in thread, Edit, Pin, Report, and Delete, on hover or focus. |
@@ -230,6 +240,8 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `ChromeBackground` | The chrome over a [Topographic Background](./topographic-background.md). |
 | `ChromeColor` | The chrome in `sunken`. |
 | `ResizePanels` | The play function resizes the sidebar and the composer with the keyboard and by dragging. |
+| `HeaderActions` | Two `ChatClient.HeaderAction` children. The play function presses Start video call and checks that it receives the open channel. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -271,6 +283,17 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `locale` | `string` | The browser's | The locale for day labels and times. |
 | `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. |
 | `chromeBackground` | `ReactNode` | None | An element drawn behind the chrome, such as a `TopographicBackground`. |
+| `children` | `ReactNode` | None | Custom header actions, such as `ChatClient.HeaderAction`s, before the header's menu. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
+
+### ChatClient.HeaderAction
+
+`ChatClient.HeaderAction` (`ChatClientHeaderAction`) accepts the [Button](./button.md) props, except that `onPress` receives the open channel. Its child is the icon.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | None | Required. The tooltip and accessible name. |
+| `onPress` | `(channel: ChatClientChannel) => void` | None | Called with the open channel. |
 
 ### ChatClientChannel
 

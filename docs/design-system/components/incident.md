@@ -167,6 +167,7 @@ The examples are the stories in [`Incident.stories.tsx`](../../../components/inc
 | --- | --- |
 | `Base` | A critical incident in Monitoring with four updates (one from an AI agent), four affected components, four responders, and 38% of the error budget spent. The play function posts an update and checks that it tops the timeline and the box clears, changes the status from the menu, then presses Resolve, which ends the duration and hides the button. |
 | `Resolved` | A minor incident resolved 11 minutes after it was detected, with no callbacks: the status is plain text, and there is no post box. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -190,6 +191,7 @@ The examples are the stories in [`Incident.stories.tsx`](../../../components/inc
 | `onStatusChange` | `(status: IncidentStatus) => void` | None | Turns the status into a menu and adds a Resolve button, which calls this with `resolved`. |
 | `onPostUpdate` | `(message: string) => void \| Promise<void>` | None | Adds a box under the updates to post one. The box clears once this returns or its promise resolves. A rejected promise keeps the text. |
 | `postUpdateHint` | `ReactNode` | None | A note in the post box's footer, such as who the update is sent to. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### IncidentUpdate
 

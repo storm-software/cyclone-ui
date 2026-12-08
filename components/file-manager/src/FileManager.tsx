@@ -506,6 +506,13 @@ export interface FileManagerProps extends Omit<ViewProps, "children"> {
    * folder covers the rest.
    */
   chromeBackground?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 /**
@@ -529,6 +536,7 @@ export const FileManager = ({
   storage,
   chromeColor = "elevated",
   chromeBackground,
+  fullScreen = false,
   ...props
 }: FileManagerProps) => {
   const [rawPrefix = "", setPrefix] = useControllableState<string>({
@@ -879,6 +887,9 @@ export const FileManager = ({
       flexDirection="row"
       minHeight={0}
       overflow="hidden"
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
+      borderColor="hairline"
       backgroundColor={chromeColor as never}
       {...props}>
       {chromeBackground ? (

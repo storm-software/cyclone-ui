@@ -91,6 +91,13 @@ export interface RunLogProps extends Omit<ViewProps, "children"> {
    * @defaultValue "steps"
    */
   defaultTab?: RunLogTab;
+  /**
+   * Fills the page edge to edge: drops the rounded corners, for a full-screen
+   * layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const RUN_LABELS: Record<RunLogStatus, string> = {
@@ -403,12 +410,13 @@ export const RunLog = ({
   lines = NO_LINES,
   onStop,
   defaultTab = "steps",
+  fullScreen = false,
   ...props
 }: RunLogProps) => (
   <View
     gap="3xl"
     padding="5xl"
-    borderRadius="container"
+    borderRadius={fullScreen ? 0 : "container"}
     backgroundColor="elevated"
     {...props}>
     <View

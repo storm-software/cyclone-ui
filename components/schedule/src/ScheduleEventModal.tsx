@@ -346,7 +346,7 @@ export const ScheduleEventModal = ({
         </Modal.Content>
         <Modal.Footer>
           <Modal.Footer.Actions.Secondary>
-            <Button variant="outlined" size="sm" onPress={() => setOpen(false)}>
+            <Button variant="quaternary" size="sm" onPress={() => setOpen(false)}>
               <Button.Text>Close</Button.Text>
             </Button>
           </Modal.Footer.Actions.Secondary>

@@ -27,6 +27,7 @@ import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import type { ScheduleEvent } from "./Schedule";
 import { ScheduleEventModal } from "./ScheduleEventModal";
+import { Trash } from "@cyclone-ui/icons";
 
 export interface ScheduleEventDrawerProps {
   /** The event to show. */
@@ -174,9 +175,12 @@ export const ScheduleEventDrawer = ({
             <Drawer.Footer.Actions.Secondary>
               <Button
                 theme="danger"
-                variant="outlined"
+                variant="quaternary"
                 size="sm"
                 onPress={() => goTo("remove")}>
+                <Button.Icon>
+                  <Trash color="currentColor" />
+                </Button.Icon>
                 <Button.Text>Remove</Button.Text>
               </Button>
             </Drawer.Footer.Actions.Secondary>

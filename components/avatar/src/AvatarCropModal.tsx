@@ -266,7 +266,7 @@ const AvatarCropper = ({
         )}
       </Modal.Content>
       <Modal.Footer>
-        <Button variant="outlined" size="sm" flexGrow={0} onPress={onCancel}>
+        <Button variant="quaternary" size="sm" flexGrow={0} onPress={onCancel}>
           <Button.Text>Cancel</Button.Text>
         </Button>
         <Button

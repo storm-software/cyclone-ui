@@ -87,6 +87,13 @@ export interface NotificationsProps extends Omit<ViewProps, "children"> {
   onSelect?: (notification: NotificationItem) => void;
   /** @defaultValue "Notifications" */
   title?: string;
+  /**
+   * Fills the page edge to edge: drops the rounded corners, for a full-screen
+   * layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const TYPE_ICONS: Record<NotificationType, ComponentType<IconProps>> = {
@@ -359,6 +366,7 @@ export const Notifications = ({
   onNotificationsChange,
   onSelect,
   title = "Notifications",
+  fullScreen = false,
   ...props
 }: NotificationsProps) => {
   const [notifications = [], setNotifications] = useControllableState<
@@ -390,7 +398,7 @@ export const Notifications = ({
     <View
       flexDirection="column"
       minHeight={0}
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="elevated"
       {...props}>
       <View

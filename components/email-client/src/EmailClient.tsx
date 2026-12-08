@@ -71,7 +71,10 @@ import {
   EmailClientWidthsContext,
   useEmailClientPanelWidth
 } from "./panels";
-import type { EmailClientChromeProps } from "./parts";
+import type {
+  EmailClientChromeProps,
+  EmailClientIconButtonProps
+} from "./parts";
 import {
   EmailClientChromeBackground,
   EmailClientFocusFirstField,
@@ -115,6 +118,7 @@ export interface EmailClientProps
 const EmailClientRoot = ({
   chromeColor = "elevated",
   chromeBackground,
+  fullScreen = false,
   filters,
   defaultFilters,
   onFiltersChange,
@@ -153,6 +157,9 @@ const EmailClientRoot = ({
             flex={1}
             minHeight={0}
             overflow="hidden"
+            borderRadius={fullScreen ? 0 : "container"}
+            borderWidth={fullScreen ? 0 : 1}
+            borderColor="hairline"
             backgroundColor={chromeColor as never}
             {...props}>
             <EmailClientChromeBackground>
@@ -502,6 +509,11 @@ export interface EmailClientHeaderProps extends ViewProps {
   filterable?: boolean;
   /** The views under the search box. Defaults to All mail, Unread, Starred and Needs reply. */
   filterPresets?: EmailClientFilterPreset[];
+  /**
+   * Custom actions, such as `EmailClient.HeaderAction`s, before the agent and
+   * settings buttons.
+   */
+  children?: ReactNode;
 }
 
 /**
@@ -683,7 +695,8 @@ const EmailClientSplitView = ({
  * parts below and wire them to your mail API.
  *
  * - `Sidebar`: the mailbox, Compose and the folders.
- * - `Main`: the `Header` (search, agent and settings buttons) over the open
+ * - `Main`: the `Header` (search, agent and settings buttons, and any
+ *   `HeaderAction`s passed as its children) over the open
  *   view, such as a `SplitView` of a `List` (or `SearchResults`) beside a
  *   `Thread` or `Compose` panel, or `Settings`.
  * - `Agent`: the AI agent's chat and its MCP server details.
@@ -694,6 +707,7 @@ export const EmailClient = withStaticProperties(EmailClientRoot, {
   Sidebar: EmailClientSidebar,
   Main: EmailClientMain,
   Header: EmailClientHeader,
+  HeaderAction: EmailClientIconButton,
   SplitView: EmailClientSplitView,
   List,
   SearchResults,
@@ -712,7 +726,9 @@ export const EmailClient = withStaticProperties(EmailClientRoot, {
  */
 export {
   EmailClientHeader,
+  EmailClientIconButton as EmailClientHeaderAction,
   EmailClientMain,
   EmailClientSidebar,
   EmailClientSplitView
 };
+export type { EmailClientIconButtonProps as EmailClientHeaderActionProps };

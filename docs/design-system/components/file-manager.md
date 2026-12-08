@@ -180,6 +180,7 @@ The examples are the stories in [`FileManager.stories.tsx`](../../../components/
 | `ReadOnly` | A bucket with only `list` and `url`: no Upload, New folder, checkboxes, or storage meter. |
 | `Empty` | An empty bucket. |
 | `LoadError` | The first listing fails, shows the error, and loads with Try again. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -193,6 +194,7 @@ The examples are the stories in [`FileManager.stories.tsx`](../../../components/
 | `defaultPrefix` | `string` | `""` | The folder that opens first when uncontrolled. |
 | `onPrefixChange` | `(prefix: string) => void` | None | Called with the folder that the person opens. |
 | `storage` | `{ used: number; total: number }` | None | Bytes used and the limit. Shows the storage meter. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the border and rounded corners it draws by default. |
 
 ### FileManagerBucket
 

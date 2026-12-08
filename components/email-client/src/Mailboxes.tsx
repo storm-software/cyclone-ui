@@ -73,6 +73,7 @@ export interface EmailClientMailboxesProps
 export const Mailboxes = ({
   chromeColor = "sunken",
   chromeBackground,
+  fullScreen = false,
   mailboxes,
   domains = NO_DOMAINS,
   loading = false,
@@ -105,12 +106,17 @@ export const Mailboxes = ({
       // A stacking context, so the background paints under the page.
       zIndex={0}
       flex={1}
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
+      borderColor="hairline"
       backgroundColor={chromeColor as never}
       alignItems="center"
       paddingHorizontal="4xl"
       paddingVertical="12xl max-md:7xl"
       {...props}>
-      <EmailClientChromeBackground>
+      {/* The page doesn't clip its overflow, so round the background too. */}
+      <EmailClientChromeBackground
+        borderRadius={fullScreen ? 0 : "container"}>
         {chromeBackground}
       </EmailClientChromeBackground>
       <View width="100%" maxWidth={672} gap="7xl">

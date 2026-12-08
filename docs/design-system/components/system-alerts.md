@@ -136,6 +136,7 @@ The examples are the stories in [`SystemAlerts.stories.tsx`](../../../components
 | `Base` | Seven alerts: three firing, two pending, and two resolved, with links to three incidents and two rules that watch for values below their threshold. The play function checks the counts and an incident link, filters to Firing, searches for "invoice", expands an alert and presses Mark resolved, then presses Silence firing, which silences the two firing alerts left and disables the button. |
 | `ReadOnly` | The same alerts without callbacks: alerts expand to their description only, alerts without one don't expand, and the header has no Silence firing button. |
 | `Empty` | No alerts: the empty state. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -150,6 +151,7 @@ The examples are the stories in [`SystemAlerts.stories.tsx`](../../../components
 | `onSilence` | `(alert: SystemAlert) => void` | None | Adds a Silence button to expanded pending and firing alerts that aren't silenced. |
 | `silenceDuration` | `string` | `"2h"` | How long `onSilence` silences an alert for, shown on its button. |
 | `onSilenceAll` | `() => void` | None | Adds a Silence firing button to the header. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### SystemAlert
 

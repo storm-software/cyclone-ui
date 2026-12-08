@@ -106,6 +106,14 @@ export interface UserProfileProps extends Omit<ViewProps, "children"> {
   experience?: UserProfileExperience[];
   /** Tabs after Profile. Without any, the profile shows without a tab list. */
   tabs?: UserProfileTab[];
+  /**
+   * Fills the page edge to edge: drops the outer border, rounded corners and
+   * max width (the cover runs to the edges), for a
+   * full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const NO_SKILLS: string[] = [];
@@ -235,6 +243,7 @@ export const UserProfile = ({
   maxSkills = 4,
   experience,
   tabs,
+  fullScreen = false,
   ...props
 }: UserProfileProps) => {
   // For the tenure of current roles; a render shouldn't read the clock.
@@ -327,19 +336,19 @@ export const UserProfile = ({
   return (
     <View
       width="100%"
-      maxWidth={720}
-      padding="md"
+      maxWidth={fullScreen ? undefined : 720}
+      padding={fullScreen ? 0 : "md"}
       paddingBottom="3xl"
-      borderWidth={1}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="elevated"
       {...props}>
       <View
         position="relative"
         height={160}
         overflow="hidden"
-        borderRadius="card"
+        borderRadius={fullScreen ? 0 : "card"}
         backgroundColor="sunken">
         {cover && (
           <Image

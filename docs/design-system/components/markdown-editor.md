@@ -88,6 +88,7 @@ The examples are the stories in [`MarkdownEditor.stories.tsx`](../../../componen
 | `Syntax`   | Task lists, a table, a fenced code block, links, a line break, raw HTML, a rule, and an image. The play function checks the checkboxes, table, and links, and that the `javascript:` link and the HTML render as text. |
 | `Empty`    | No source: the placeholder and "Nothing to preview".                                                                                                                                                                   |
 | `ReadOnly` | A read-only source in Write view.                                                                                                                                                                                      |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners.                                                                                                                                              |
 
 ## Props
 
@@ -106,6 +107,7 @@ The examples are the stories in [`MarkdownEditor.stories.tsx`](../../../componen
 | `onViewChange`  | `(view: MarkdownEditorView) => void` | None                | Called with the view when another is picked.                     |
 | `placeholder`   | `string`                             | `"Write Markdown…"` | Shown in an empty source.                                        |
 | `readOnly`      | `boolean`                            | `false`             | Shows the source without letting it be edited.                   |
+| `fullScreen`    | `boolean`                            | `false`             | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### `MarkdownPreview`
 

@@ -138,6 +138,7 @@ The examples are the stories in [`RichTextEditor.stories.tsx`](../../../componen
 | `Links`             | Linking a word from the popover, refusing a `javascript:` address, and removing the link.                                                               |
 | `Controlled`        | A controlled value: edits keep their undo history, and a new value replaces the document.                                                               |
 | `ReadOnly`          | A read-only document with a status. The toolbar is disabled.                                                                                            |
+| `FullScreen`        | `fullScreen`: edge to edge, without the outer border and rounded corners.                                                                               |
 
 ## Props
 
@@ -153,6 +154,7 @@ The examples are the stories in [`RichTextEditor.stories.tsx`](../../../componen
 | `readOnly`      | `boolean`                 | `false`            | Shows the document without letting it be edited, and disables the toolbar.                 |
 | `status`        | `ReactNode`               | None               | Shown at the end of the toolbar, such as "Saved". A string is drawn as small, subtle text. |
 | `header`        | `ReactNode`               | None               | Shown above the text in the page's column, such as the document's title and byline.        |
+| `fullScreen`    | `boolean`                 | `false`            | Fills the page edge to edge, without the outer border and rounded corners.                 |
 
 ### Types
 

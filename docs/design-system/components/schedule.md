@@ -129,13 +129,25 @@ Pass an `event` to make it the Edit appointment form. The form starts with the e
 />
 ```
 
+### Header actions
+
+Add your own header buttons as children. `Schedule.HeaderAction` is a small ghost icon button with a tooltip, named by its `label`, and it takes the [Button](./button.md) props. In React Server Components, import `ScheduleHeaderAction` instead, because `Schedule.HeaderAction` is undefined on the server. Children show before the Day/Week switch.
+
+```tsx
+<Schedule defaultEvents={events}>
+  <Schedule.HeaderAction label="Export" onPress={exportCalendar}>
+    <Download />
+  </Schedule.HeaderAction>
+</Schedule>
+```
+
 `utils.ts` exports the date and layout functions the component uses: `getScheduleDays`, `stepScheduleDate`, `formatScheduleRange`, and `layoutScheduleDay`.
 
 ## Anatomy
 
 | Part | Renders | Purpose |
 | --- | --- | --- |
-| Header | A `<header>` with Previous, Next, and Today [Buttons](./button.md), an `<h2>` with the dates, a [Toggle Group](./toggle-group.md) named "View", and the New button | Moves between weeks or days, switches the view, and opens the New appointment form. |
+| Header | A `<header>` with Previous, Next, and Today [Buttons](./button.md), an `<h2>` with the dates, any `Schedule.HeaderAction` children, a [Toggle Group](./toggle-group.md) named "View", and the New button | Moves between weeks or days, switches the view, and opens the New appointment form. |
 | Day headers | The weekday and date of each day; today's date is highlighted | In the Week view, each one is a button that opens that day. They stay in place while the grid scrolls. |
 | Hour rail | The hour labels down the left side | Shows the time of each grid line. |
 | Day column | A group named with the full date | Holds the day's events. |
@@ -168,6 +180,8 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `Empty` | No events. |
 | `ChromeBackground` | A [Topographic Background](./topographic-background.md) behind the header. |
 | `ChromeColor` | The header on `sunken`. |
+| `HeaderActions` | Export and Share `Schedule.HeaderAction` children. The play function presses Export. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -191,6 +205,8 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `locale` | `string` | The browser's | The locale for dates and times. |
 | `chromeColor` | `string` | `"elevated"` | The header's color. A color token or a CSS color. |
 | `chromeBackground` | `ReactNode` | None | Drawn behind the header, over `chromeColor`. |
+| `children` | `ReactNode` | None | Custom header actions, such as `Schedule.HeaderAction`s, before the Day/Week switch. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### ScheduleEvent
 

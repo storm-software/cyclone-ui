@@ -647,6 +647,13 @@ export interface RichTextEditorProps extends Omit<ViewProps, "children"> {
    * and byline.
    */
   header?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 /**
@@ -667,6 +674,7 @@ export const RichTextEditor = ({
   readOnly = false,
   status,
   header,
+  fullScreen = false,
   ...props
 }: RichTextEditorProps) => {
   const [initialContent] = useState(value ?? defaultValue);
@@ -748,9 +756,9 @@ export const RichTextEditor = ({
     <View
       minHeight={320}
       overflow="hidden"
-      borderWidth={1}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="surface"
       {...props}>
       <style href={CLASS_NAME} precedence="cyclone-ui">

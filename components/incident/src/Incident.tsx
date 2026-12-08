@@ -121,6 +121,13 @@ export interface IncidentProps extends Omit<ViewProps, "children"> {
   onPostUpdate?: (message: string) => void | Promise<void>;
   /** A note under the box, such as who the update is sent to. */
   postUpdateHint?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 interface Tone {
@@ -407,6 +414,7 @@ export const Incident = ({
   onStatusChange,
   onPostUpdate,
   postUpdateHint,
+  fullScreen = false,
   ...props
 }: IncidentProps) => {
   const now = useNow();
@@ -426,8 +434,8 @@ export const Incident = ({
   return (
     <View
       flexDirection="column"
-      borderRadius="container"
-      borderWidth={1}
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
       backgroundColor="elevated"
       overflow="hidden"
@@ -493,7 +501,7 @@ export const Incident = ({
             <StatusMenu status={status} onStatusChange={onStatusChange} />
             {status === "resolved" ? null : (
               <Button
-                variant="outlined"
+                variant="quaternary"
                 size="sm"
                 flexGrow={0}
                 onPress={() => onStatusChange("resolved")}>

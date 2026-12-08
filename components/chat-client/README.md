@@ -71,7 +71,7 @@ A `ChatClient` team chat block with what a Matrix client needs: a sidebar of cha
 
 - Channels and direct conversations in sections (Invites, Channels, Direct messages, or your own such as Favorites), with a search box, unread and mention counts, muted and private channels, and presence dots
 - Add channel (name, topic, private), Browse channels and New message buttons, and invitations with Join and Decline
-- A header with the topic, an encryption mark, call, search, pinned messages and members buttons, and a menu to mute, open settings or leave
+- A header with the topic, an encryption mark, call, search, pinned messages and members buttons, your own `ChatClient.HeaderAction` buttons, and a menu to mute, open settings or leave
 - Messages under `Today`, `Yesterday` or the date, grouped by author, with a "New" line after the last read message, event lines, notices and emotes
 - Reactions, quoted replies, threads beside the messages, edits, pins, deletes (after a confirmation), reports, link previews and read receipts
 - A composer that sends with Enter, replies to or edits a message, attaches files (button, paste or drop), picks emoji, reports typing and keeps a draft per channel and thread

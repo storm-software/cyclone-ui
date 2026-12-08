@@ -399,6 +399,32 @@ export const TransparentAtTop: Story = {
   }
 };
 
+/** Sits at the top of the page and scrolls away with it. */
+export const NotFixed: Story = {
+  args: {
+    fixed: false
+  },
+  play: async ({ canvasElement }) => {
+    // Story tsconfigs have no DOM lib.
+    const header = (
+      canvasElement as unknown as {
+        querySelector: (selector: string) => {
+          getBoundingClientRect: () => { top: number };
+        };
+      }
+    ).querySelector("header");
+    const page = globalThis as unknown as {
+      scrollTo: (x: number, y: number) => void;
+    };
+
+    page.scrollTo(0, 200);
+    await waitFor(async () =>
+      expect(header.getBoundingClientRect().top).toBe(-200)
+    );
+    page.scrollTo(0, 0);
+  }
+};
+
 export const Compact: Story = {
   parameters: {
     viewport: {

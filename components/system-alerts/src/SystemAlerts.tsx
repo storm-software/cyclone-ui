@@ -110,6 +110,13 @@ export interface SystemAlertsProps extends Omit<ViewProps, "children"> {
   silenceDuration?: string;
   /** Adds a Silence firing button to the header. */
   onSilenceAll?: () => void;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 type AlertFilter = "all" | SystemAlertState;
@@ -439,6 +446,7 @@ export const SystemAlerts = ({
   onSilence,
   silenceDuration = "2h",
   onSilenceAll,
+  fullScreen = false,
   ...props
 }: SystemAlertsProps) => {
   const now = useNow();
@@ -465,8 +473,8 @@ export const SystemAlerts = ({
     <View
       flexDirection="column"
       minHeight={0}
-      borderRadius="container"
-      borderWidth={1}
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
       backgroundColor="elevated"
       overflow="hidden"
@@ -519,7 +527,7 @@ export const SystemAlerts = ({
         </View>
         {onSilenceAll ? (
           <Button
-            variant="outlined"
+            variant="quaternary"
             size="sm"
             flexGrow={0}
             disabled={!unsilenced}

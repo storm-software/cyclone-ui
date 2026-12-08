@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Download, Share } from "@cyclone-ui/icons";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -109,11 +110,14 @@ const meta: Meta<ScheduleProps> = {
     onEventPress: fn()
   },
   decorators: [
-    Story => (
-      <View padding="xl" maxWidth={1200} width="100%" alignSelf="center">
+    (Story, { args }) =>
+      args.fullScreen ? (
         <Story />
-      </View>
-    )
+      ) : (
+        <View padding="xl" maxWidth={1200} width="100%" alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<ScheduleProps>;
 
@@ -292,4 +296,38 @@ export const ChromeColor: Story = {
   args: {
     chromeColor: "sunken"
   }
+};
+
+const onExport = fn();
+const onShare = fn();
+
+/** Custom header actions, passed as children, before the Day/Week switch. */
+export const HeaderActions: Story = {
+  render: args => (
+    <Schedule {...args}>
+      <Schedule.HeaderAction label="Export" onPress={onExport}>
+        <Download />
+      </Schedule.HeaderAction>
+      <Schedule.HeaderAction label="Share" onPress={onShare}>
+        <Share />
+      </Schedule.HeaderAction>
+    </Schedule>
+  ),
+  play: async ({ canvasElement }) => {
+    const header = within(canvasElement.querySelector("header")!);
+
+    onExport.mockClear();
+    await userEvent.click(header.getByRole("button", { name: "Export" }));
+    await expect(onExport).toHaveBeenCalledTimes(1);
+    await expect(header.getByRole("button", { name: "Share" })).toBeVisible();
+  }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all calendar.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
 };

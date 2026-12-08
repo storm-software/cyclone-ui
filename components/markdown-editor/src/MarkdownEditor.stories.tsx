@@ -76,16 +76,21 @@ const meta: Meta<MarkdownEditorProps> = {
     onViewChange: fn()
   },
   decorators: [
-    Story => (
-      <View
-        padding="xl"
-        maxWidth={1100}
-        width="100%"
-        height={640}
-        alignSelf="center">
-        <Story />
-      </View>
-    )
+    (Story, { args }) =>
+      args.fullScreen ? (
+        <View height="100vh">
+          <Story />
+        </View>
+      ) : (
+        <View
+          padding="xl"
+          maxWidth={1100}
+          width="100%"
+          height={640}
+          alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<MarkdownEditorProps>;
 
@@ -181,4 +186,13 @@ export const ReadOnly: Story = {
       within(canvasElement).getByRole("textbox", { name: "Markdown source" })
     ).toHaveAttribute("readonly");
   }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all editor.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, flex: 1 },
+  parameters: { layout: "fullscreen" }
 };

@@ -218,3 +218,12 @@ export const Outage: Story = {
     ).toBeVisible();
   }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a status page.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, maxWidth: "100%" },
+  parameters: { layout: "fullscreen" }
+};

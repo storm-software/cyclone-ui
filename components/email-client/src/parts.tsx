@@ -253,17 +253,24 @@ export interface EmailClientChromeProps {
    * panes cover the rest.
    */
   chromeBackground?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 /**
  * Draws a `chromeBackground` over its parent, which must be positioned and a
  * stacking context (`zIndex={0}`), so it paints under the parent's content.
+ * Pass the parent's `borderRadius` when the parent doesn't clip its overflow.
  */
 export const EmailClientChromeBackground = ({
-  children
-}: {
-  children?: ReactNode;
-}) =>
+  children,
+  ...props
+}: ViewProps) =>
   children ? (
     <View
       aria-hidden={true}
@@ -271,7 +278,8 @@ export const EmailClientChromeBackground = ({
       inset={0}
       zIndex={-1}
       overflow="hidden"
-      pointerEvents="none">
+      pointerEvents="none"
+      {...props}>
       {children}
     </View>
   ) : null;

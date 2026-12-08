@@ -134,6 +134,7 @@ The examples are the stories in [`SystemMonitor.stories.tsx`](../../../component
 | --- | --- |
 | `Base` | A live dashboard with 1h, 24h, and 7d windows that each load their own metrics and chart, three incidents, and four services. The play function checks the metrics and each incident's link, picks 7d and checks its metrics, presses Refresh, and checks the System Status below. |
 | `Overview` | No services, Live mark, or Refresh button: the metrics, the chart, and the incident activity only. |
+| `FullScreen` | `fullScreen`: the dashboard as one edge-to-edge surface. |
 
 ## Props
 
@@ -153,6 +154,7 @@ The examples are the stories in [`SystemMonitor.stories.tsx`](../../../component
 | `chart` | `SystemMonitorChart` | None | A chart of one series over the window, such as throughput. |
 | `incidents` | `SystemMonitorIncident[]` | `[]` | Recent incidents, newest first. Each links to its page. |
 | `services` | `SystemStatusService[]` | None | The services, shown in a [System Status](./system-status.md) below. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge as one surface: no outer borders or rounded corners, and a hairline instead of the gap above the System Status. |
 
 ### SystemMonitorMetric
 

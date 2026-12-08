@@ -81,6 +81,7 @@ The examples are the stories in [`APIKeyTable.stories.tsx`](../../../components/
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Base`     | Four API keys and two service keys. The play function reveals and hides a key, checks that service keys have no reveal or copy button, rotates an API key (which reveals the new value) and a service key (which stays masked), revokes a key, and creates one. |
 | `ReadOnly` | No callbacks: no Create key button, no actions menus, and no footer note.                                                                                                                                                                                       |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners.                                                                                                                                                                                       |
 
 ## Props
 
@@ -95,6 +96,7 @@ The examples are the stories in [`APIKeyTable.stories.tsx`](../../../components/
 | `onRotate`    | `(key: APIKey) => void \| Promise<void>` | None         | Adds Rotate to each row's menu. An API key's row reveals its new value once the promise resolves.                                                                                                    |
 | `onRevoke`    | `(key: APIKey) => void`                  | None         | Adds Revoke to each row's menu.                                                                                                                                                                      |
 | `scopeThemes` | `Record<string, ThemeName>`              | None         | Color themes for the scope tags, by scope. Without one, a scope is colored by what it allows: `danger` for admin, `warning` for write, and `info` for read. Other scopes keep the surrounding theme. |
+| `fullScreen`  | `boolean`                                | `false`      | Fills the page edge to edge, without the outer border and rounded corners.                                                                                                                           |
 
 ### Types
 

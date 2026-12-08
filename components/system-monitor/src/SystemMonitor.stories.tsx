@@ -361,3 +361,13 @@ export const Overview: Story = {
   render: args => <Windowed {...args} />,
   args: { services: undefined, live: false, onRefresh: undefined }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * as one surface split by a hairline, for a page that is all dashboard.
+ */
+export const FullScreen: Story = {
+  render: args => <Windowed {...args} />,
+  args: { fullScreen: true, maxWidth: "100%" },
+  parameters: { layout: "fullscreen" }
+};

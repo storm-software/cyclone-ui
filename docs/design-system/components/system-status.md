@@ -119,6 +119,7 @@ The examples are the stories in [`SystemStatus.stories.tsx`](../../../components
 | --- | --- |
 | `Base` | Six services over 90 days, with slow days and outages linked to incidents. One service was added 30 days in, so its first bars show no data. The play function hovers an outage and checks its card's incident link, expands Payments and checks that its incidents and links list newest first, then picks 30 days and checks that the chart and the list shorten. |
 | `Outage` | The same services with Webhooks down today, so the headline reads Partial outage. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -129,6 +130,7 @@ The examples are the stories in [`SystemStatus.stories.tsx`](../../../components
 | `services` | `SystemStatusService[]` | Required | The services, one row each, in this order. |
 | `ranges` | `number[]` | `[30, 60, 90]` | The windows to pick from, in days. The largest shows first. With only one, there are no buttons. With none, the longest history shows. |
 | `title` | `string` | None | Replaces the headline worked out from each service's latest day. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### SystemStatusService
 

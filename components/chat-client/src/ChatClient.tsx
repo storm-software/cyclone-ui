@@ -62,7 +62,7 @@ import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
 import { Switch } from "@cyclone-ui/switch";
 import { TextArea } from "@cyclone-ui/text-area";
 import type { ViewProps } from "@tamagui/core";
-import { Text, useMedia, View } from "@tamagui/core";
+import { Text, useMedia, View, withStaticProperties } from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { KeyboardEvent, PointerEvent, ReactNode, RefObject } from "react";
@@ -164,7 +164,7 @@ export interface ChatClientChannel {
   callActive?: boolean;
 }
 
-export interface ChatClientProps extends Omit<ViewProps, "children"> {
+export interface ChatClientProps extends ViewProps {
   /** The channels. Makes the list controlled; pass `onChannelsChange` too. */
   channels?: ChatClientChannel[];
   /** The channels when uncontrolled. */
@@ -304,6 +304,18 @@ export interface ChatClientProps extends Omit<ViewProps, "children"> {
    * pattern runs through every chrome region; the messages cover the rest.
    */
   chromeBackground?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
+  /**
+   * Custom header actions, such as `ChatClient.HeaderAction`s, shown in the
+   * open channel's header before its menu (not for invitations).
+   */
+  children?: ReactNode;
 }
 
 const NO_CHANNELS: ChatClientChannel[] = [];
@@ -464,6 +476,35 @@ const IconButton = ({ label, children, ...props }: IconButtonProps) => (
     <Button.Icon>{children}</Button.Icon>
   </Button>
 );
+
+// The open channel, for the custom header actions.
+const HeaderChannelContext = createContext<ChatClientChannel | null>(null);
+
+export interface ChatClientHeaderActionProps extends Omit<
+  IconButtonProps,
+  "onPress"
+> {
+  /** Called with the open channel. */
+  onPress?: (channel: ChatClientChannel) => void;
+}
+
+/**
+ * A small ghost icon button with a tooltip, for the open channel's header:
+ * pass it to `ChatClient` as a child. Its child is the icon.
+ */
+export const ChatClientHeaderAction = ({
+  onPress,
+  ...props
+}: ChatClientHeaderActionProps) => {
+  const channel = use(HeaderChannelContext);
+
+  return (
+    <IconButton
+      {...props}
+      onPress={channel && onPress ? () => onPress(channel) : undefined}
+    />
+  );
+};
 
 /** The emoji to pick from, four small buttons a row. */
 const EmojiGrid = ({ onPick }: { onPick: (emoji: string) => void }) => (
@@ -1662,7 +1703,7 @@ const ChannelForm = ({
           </View>
           {picture ? (
             <Button
-              variant="outlined"
+              variant="quaternary"
               size="sm"
               flexGrow={0}
               aria-label="Remove picture"
@@ -1753,7 +1794,7 @@ const ChannelDialog = ({
         <Modal.Footer>
           <Modal.Footer.Actions.Secondary>
             <Button
-              variant="outlined"
+              variant="quaternary"
               size="sm"
               onPress={() => onOpenChange(false)}>
               <Button.Text>Cancel</Button.Text>
@@ -1774,24 +1815,7 @@ const ChannelDialog = ({
   );
 };
 
-/**
- * A team chat block: a sidebar of channels and direct conversations (in
- * sections, with a search box, unread and mention counts, invitations and
- * an Add channel button), beside the open channel's header (its name, topic,
- * call, search, pinned messages and members buttons, and a menu), its
- * messages and a composer. Messages are grouped by day under each author's
- * name and avatar; each can be reacted to, replied to (quoted, or in a
- * thread that opens beside the messages), edited, pinned, deleted or
- * reported.
- *
- * The chrome (`chromeColor`, `chromeBackground`) shows around the `canvas`
- * messages. On small screens the sidebar opens over the page from the
- * header's menu button, and a thread covers the messages. Drag the sidebar's
- * edge, or the line above the composer, to resize them (or focus it and use
- * the arrow keys, Home and End). It fills its container, which must have a
- * height.
- */
-export const ChatClient = ({
+const ChatClientRoot = ({
   channels: channelsProp,
   defaultChannels = NO_CHANNELS,
   onChannelsChange,
@@ -1826,6 +1850,8 @@ export const ChatClient = ({
   locale,
   chromeColor = "elevated",
   chromeBackground,
+  fullScreen = false,
+  children,
   ...props
 }: ChatClientProps) => {
   const [channels, setChannels] = useControllableState({
@@ -2294,8 +2320,8 @@ export const ChatClient = ({
         flexDirection="row"
         minHeight={0}
         overflow="hidden"
-        borderRadius="container"
-        borderWidth={1}
+        borderRadius={fullScreen ? 0 : "container"}
+        borderWidth={fullScreen ? 0 : 1}
         borderColor="hairline"
         backgroundColor={chromeColor as never}
         {...props}>
@@ -2442,6 +2468,8 @@ export const ChatClient = ({
           <View
             render="header"
             flexDirection="row"
+            // The buttons wrap under the name when there are too many.
+            flexWrap="wrap"
             alignItems="center"
             gap="xl"
             flexShrink={0}
@@ -2455,7 +2483,7 @@ export const ChatClient = ({
                 <Menu />
               </IconButton>
             </View>
-            <View flex={1} minWidth={0} gap="xs">
+            <View flex={1} minWidth={160} gap="xs">
               {active ? (
                 <>
                   <View flexDirection="row" alignItems="center" gap="lg">
@@ -2493,7 +2521,11 @@ export const ChatClient = ({
               ) : null}
             </View>
             {active && !active.invite ? (
-              <>
+              <View
+                flexDirection="row"
+                alignItems="center"
+                gap="xl"
+                marginLeft="auto">
                 {onCallPress ? (
                   active.callActive ? (
                     <Button
@@ -2549,6 +2581,9 @@ export const ChatClient = ({
                     )}
                   </Button>
                 ) : null}
+                <HeaderChannelContext value={active}>
+                  {children}
+                </HeaderChannelContext>
                 {onMutedChange ||
                 canEditChannel ||
                 onSettingsPress ||
@@ -2615,7 +2650,7 @@ export const ChatClient = ({
                     </ContextMenu.Content>
                   </ContextMenu>
                 ) : null}
-              </>
+              </View>
             ) : null}
           </View>
           <Chat
@@ -2864,3 +2899,26 @@ export const ChatClient = ({
     </MessageActionsContext>
   );
 };
+
+/**
+ * A team chat block: a sidebar of channels and direct conversations (in
+ * sections, with a search box, unread and mention counts, invitations and
+ * an Add channel button), beside the open channel's header (its name, topic,
+ * call, search, pinned messages and members buttons, and a menu), its
+ * messages and a composer. Messages are grouped by day under each author's
+ * name and avatar; each can be reacted to, replied to (quoted, or in a
+ * thread that opens beside the messages), edited, pinned, deleted or
+ * reported.
+ *
+ * The chrome (`chromeColor`, `chromeBackground`) shows around the `canvas`
+ * messages. On small screens the sidebar opens over the page from the
+ * header's menu button, and a thread covers the messages. Drag the sidebar's
+ * edge, or the line above the composer, to resize them (or focus it and use
+ * the arrow keys, Home and End). It fills its container, which must have a
+ * height. Children are custom header actions, such as
+ * `ChatClient.HeaderAction`s (`ChatClientHeaderAction` in React Server
+ * Components, where `ChatClient.HeaderAction` is undefined).
+ */
+export const ChatClient = withStaticProperties(ChatClientRoot, {
+  HeaderAction: ChatClientHeaderAction
+});

@@ -93,6 +93,7 @@ The examples are the stories in [`OAuthConsent.stories.tsx`](../../../components
 | `Base` | Three workspaces and three scopes. The play function picks another workspace, presses Cancel, then Authorize, checks the busy state and the connected view, and goes back to the review. |
 | `Failure` | `onAuthorize` rejects, and the button shows Try again. |
 | `Account` | No workspaces: the heading asks for access to the account, and the picker is hidden. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border, rounded corners and max width. |
 
 ## Props
 
@@ -111,6 +112,7 @@ The examples are the stories in [`OAuthConsent.stories.tsx`](../../../components
 | `redirectTo` | `string` | None | Where the user goes next, such as `northwind.dev`. |
 | `onAuthorize` | `(workspace?: string) => void \| Promise<void>` | None | Called with the picked workspace's `id` on Authorize. |
 | `onCancel` | `() => void` | None | Called on Cancel. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border, rounded corners and max width. |
 
 ### Types
 

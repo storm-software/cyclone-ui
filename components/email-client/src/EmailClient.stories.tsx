@@ -18,6 +18,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Field } from "@cyclone-ui/field";
+import { Bell } from "@cyclone-ui/icons";
 import type { ChatStatus } from "@cyclone-ui/prompt-input";
 import { TextArea } from "@cyclone-ui/text-area";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
@@ -26,7 +27,14 @@ import { View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import * as Email from "react-email";
-import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
+import {
+  expect,
+  fireEvent,
+  fn,
+  userEvent,
+  waitFor,
+  within
+} from "storybook/test";
 import { z } from "zod";
 import type { EmailClientAgentMessage } from "./Agent";
 import type { EmailClientProps } from "./EmailClient";
@@ -543,12 +551,14 @@ interface ComposeState {
 
 interface DemoProps extends Pick<
   EmailClientProps,
-  "chromeColor" | "chromeBackground"
+  "chromeColor" | "chromeBackground" | "fullScreen"
 > {
   screen?: "mailboxes" | "mailbox";
   folder?: string;
   query?: string;
   settings?: boolean;
+  /** Custom header actions. */
+  headerActions?: ReactNode;
 }
 
 const MCP_URL = "https://inbox.northwind.example/mcp";
@@ -663,6 +673,8 @@ const Demo = (props: DemoProps) => {
       <EmailClient.Mailboxes
         chromeColor={props.chromeColor}
         chromeBackground={props.chromeBackground}
+        // The stories fill the viewport.
+        fullScreen={props.fullScreen ?? true}
         mailboxes={mailboxes}
         domains={["northwind.example", "northwind.dev"]}
         onOpen={() => setScreen("mailbox")}
@@ -880,6 +892,8 @@ const Demo = (props: DemoProps) => {
     <EmailClient
       chromeColor={props.chromeColor}
       chromeBackground={props.chromeBackground}
+      // The stories fill the viewport.
+      fullScreen={props.fullScreen ?? true}
       filters={filters}
       onFiltersChange={next => {
         setFilters(next);
@@ -920,8 +934,9 @@ const Demo = (props: DemoProps) => {
           onSettings={() => {
             setSettings(value => !value);
             close();
-          }}
-        />
+          }}>
+          {props.headerActions}
+        </EmailClient.Header>
         {content}
       </EmailClient.Main>
       {agentOpen ? (
@@ -2052,4 +2067,58 @@ export const SanitizedBody: Story = {
       frame.contentDocument!.querySelector("a")!.getAttribute("rel")
     ).toBe("noopener noreferrer");
   }
+};
+
+const onNotifications = fn();
+
+/**
+ * A custom header action, passed to `Header` as a child, before the agent and
+ * settings buttons.
+ */
+export const HeaderActions: Story = {
+  render: () => (
+    <Demo
+      headerActions={
+        <EmailClient.HeaderAction
+          label="Notifications"
+          onPress={onNotifications}>
+          <Bell />
+        </EmailClient.HeaderAction>
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole("button", { name: "Notifications" });
+
+    // In the main header, beside the search box.
+    await expect(button.closest("header")).toContainElement(
+      canvas.getByRole("search")
+    );
+    onNotifications.mockClear();
+    await userEvent.click(button);
+    await expect(onNotifications).toHaveBeenCalledTimes(1);
+  }
+};
+
+/**
+ * Without `fullScreen` (which the other stories pass, as they fill the
+ * viewport), the client draws a border and rounded corners, to sit inside a
+ * page.
+ */
+export const Framed: Story = {
+  decorators: [
+    Story => (
+      <View flex={1} minHeight={0} padding="xl">
+        <Story />
+      </View>
+    )
+  ],
+  render: () => <Demo fullScreen={false} />
+};
+
+/** The mailboxes page without `fullScreen`, inside a page. */
+export const FramedMailboxes: Story = {
+  decorators: Framed.decorators,
+  render: () => <Demo screen="mailboxes" fullScreen={false} />
 };

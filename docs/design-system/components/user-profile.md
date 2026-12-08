@@ -109,6 +109,7 @@ The examples are the stories in [`UserProfile.stories.tsx`](../../../components/
 | --- | --- |
 | `Base` | A full profile with Follow, Hire me, and favorite actions, and Posts, Comments, and Images tabs. The play function sends a message, follows, shows the hidden skills, checks the experience dates, and switches tabs. |
 | `Minimal` | Only a name, headline, handle, About, Location, and two skills: no cover image, actions, or tabs. |
+| `FullScreen` | `fullScreen`: edge to edge, with the cover running to the edges. |
 
 ## Props
 
@@ -133,6 +134,7 @@ The examples are the stories in [`UserProfile.stories.tsx`](../../../components/
 | `maxSkills` | `number` | `4` | How many skills show before the `+N` button. |
 | `experience` | `UserProfileExperience[]` | None | The roles in the Experience section, newest first. |
 | `tabs` | `UserProfileTab[]` | None | Tabs after Profile. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border, rounded corners and max width; the cover runs to the edges. |
 
 ### Types
 

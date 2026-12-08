@@ -99,6 +99,13 @@ export interface SystemMonitorProps extends Omit<ViewProps, "children"> {
   incidents?: SystemMonitorIncident[];
   /** The services, shown in a `SystemStatus` below. */
   services?: SystemStatusService[];
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const SEVERITIES: Record<
@@ -309,6 +316,7 @@ export const SystemMonitor = ({
   chart,
   incidents = NONE,
   services,
+  fullScreen = false,
   ...props
 }: SystemMonitorProps) => {
   const now = useNow();
@@ -319,10 +327,10 @@ export const SystemMonitor = ({
   });
 
   return (
-    <View gap="5xl" {...props}>
+    <View gap={fullScreen ? 0 : "5xl"} {...props}>
       <View
-        borderRadius="container"
-        borderWidth={1}
+        borderRadius={fullScreen ? 0 : "container"}
+        borderWidth={fullScreen ? 0 : 1}
         borderColor="hairline"
         backgroundColor="elevated"
         overflow="hidden"
@@ -513,7 +521,14 @@ export const SystemMonitor = ({
           </View>
         ) : null}
       </View>
-      {services ? <SystemStatus services={services} /> : null}
+      {services ? (
+        <SystemStatus
+          services={services}
+          fullScreen={fullScreen}
+          // One surface, split by a hairline instead of the gap.
+          {...(fullScreen && { borderTopWidth: 1 })}
+        />
+      ) : null}
     </View>
   );
 };

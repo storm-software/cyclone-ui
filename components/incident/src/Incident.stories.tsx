@@ -217,3 +217,12 @@ export const Resolved: Story = {
     ).not.toBeInTheDocument();
   }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for an incident's own page.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, maxWidth: "100%" },
+  parameters: { layout: "fullscreen" }
+};

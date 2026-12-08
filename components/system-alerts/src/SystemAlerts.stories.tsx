@@ -249,3 +249,12 @@ export const ReadOnly: Story = {};
 export const Empty: Story = {
   args: { alerts: [] }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all alerts.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, maxWidth: "100%" },
+  parameters: { layout: "fullscreen" }
+};
