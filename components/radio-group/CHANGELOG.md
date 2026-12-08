@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Radio Group
 
+## [0.5.139](https://github.com/storm-software/cyclone-ui/releases/tag/radio-group%400.5.139) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **heading-text** to **v0.5.127**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+
 ## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/radio-group%400.5.138) (12/07/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Sankey Chart
 
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/sankey-chart%400.0.98) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.98**
+
 ## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/sankey-chart%400.0.97) (12/07/2026)
 
 ### Updated Dependencies

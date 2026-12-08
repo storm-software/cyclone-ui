@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - User Profile
 
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.5) (12/07/2026)
+
+### Bug Fixes
+
+- **email-client:** Cleaned up the email client mailboxes view ([bb5178f12](https://github.com/storm-software/cyclone-ui/commit/bb5178f12))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.65**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **empty** to **v0.0.8**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **tabs** to **v0.3.133**
+- Updated **tag** to **v0.0.129**
+
 ## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.4) (12/07/2026)
 
 ### Updated Dependencies

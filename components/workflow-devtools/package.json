@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-devtools",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
   "description": "WorkflowDevTools, debugging tools for a React Flow workflow canvas, each turned on from a ToggleGroup: a node inspector that prints each node's id, type, selection, position, size and data under it, a change logger that lists the latest node changes while still passing them to the app's onNodesChange, and a viewport logger with the pan offset and zoom. Also exports WorkflowNodeInspector, WorkflowChangeLogger and WorkflowViewportLogger on their own. The Cyclone UI version of React Flow UI's DevTools. Web only.",
   "repository": {

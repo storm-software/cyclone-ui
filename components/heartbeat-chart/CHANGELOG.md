@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Heartbeat Chart
 
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.6) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **eyebrow-text** to **v0.5.126**
+- Updated **link** to **v0.5.135**
+- Updated **popover** to **v0.5.137**
+
 ## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.5) (12/07/2026)
 
 ### Updated Dependencies
