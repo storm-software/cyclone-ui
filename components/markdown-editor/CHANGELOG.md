@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Markdown Editor
 
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/markdown-editor%400.0.13) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **checkbox** to **v0.5.137**
+- Updated **code-block** to **v0.6.136**
+- Updated **divider** to **v0.0.121**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **inline-code-text** to **v0.5.124**
+- Updated **input** to **v0.6.137**
+- Updated **link** to **v0.5.134**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **table** to **v0.4.129**
+- Updated **toggle** to **v0.0.122**
+- Updated **toggle-group** to **v0.0.122**
+
 ## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/markdown-editor%400.0.12) (12/07/2026)
 
 ### Updated Dependencies

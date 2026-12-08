@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Dropdown Button
 
+## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.77) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **context-menu** to **v0.0.126**
+- Updated **icons** to **v0.0.128**
+
 ## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.76) (12/07/2026)
 
 ### Features

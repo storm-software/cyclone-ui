@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.115) (12/07/2026)
+
+### Features
+
+- **trading-view-chart:** Added the TradingView Chart component package ([613179ea0](https://github.com/storm-software/cyclone-ui/commit/613179ea0))
+
 ## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.114) (12/07/2026)
 
 ### Bug Fixes
