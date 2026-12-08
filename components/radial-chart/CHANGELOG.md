@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Radial Chart
 
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/radial-chart%400.0.99) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.99**
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/radial-chart%400.0.98) (12/07/2026)
 
 ### Updated Dependencies

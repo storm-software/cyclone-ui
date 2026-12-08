@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.134](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.134) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **container** to **v0.6.134**
+- Updated **heading-text** to **v0.5.128**
+- Updated **helpers** to **v0.3.129**
+
 ## [0.3.133](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.133) (12/07/2026)
 
 ### Updated Dependencies

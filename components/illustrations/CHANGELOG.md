@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Illustrations
 
+## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/illustrations%400.0.56) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
 ## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/illustrations%400.0.21) (11/19/2026)
 
 ### Bug Fixes

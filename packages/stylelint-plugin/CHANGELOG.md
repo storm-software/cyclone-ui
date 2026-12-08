@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.117) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
 ## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.115) (12/07/2026)
 
 ### Features
