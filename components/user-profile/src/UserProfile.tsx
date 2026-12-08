@@ -23,14 +23,14 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { HeadingText } from "@cyclone-ui/heading-text";
 import type { IconProps } from "@cyclone-ui/icons";
-import { MapMarkerRadius, Message } from "@cyclone-ui/icons";
+import { Camera, MapMarkerRadius, Message } from "@cyclone-ui/icons";
 import { Tabs } from "@cyclone-ui/tabs";
 import { Tag } from "@cyclone-ui/tag";
 import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import type { ComponentType, ReactNode } from "react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { formatMonthYear, formatTenure } from "./utils";
 
 /** A count shown by the avatar, such as `Followers`. */
@@ -92,6 +92,11 @@ export interface UserProfileProps extends Omit<ViewProps, "children"> {
   actions?: ReactNode;
   /** Shows a message button on the cover that calls it. */
   onMessage?: () => void;
+  /**
+   * Shows an upload button over the cover on hover and keyboard focus. It picks an
+   * image and passes it here; set `cover` to the uploaded image's URL. Web only.
+   */
+  onCoverUpload?: (file: File) => void | Promise<void>;
   about?: ReactNode;
   location?: string;
   socials?: UserProfileSocial[];
@@ -222,6 +227,7 @@ export const UserProfile = ({
   stats,
   actions,
   onMessage,
+  onCoverUpload,
   about,
   location,
   socials,
@@ -233,6 +239,19 @@ export const UserProfile = ({
 }: UserProfileProps) => {
   // For the tenure of current roles; a render shouldn't read the clock.
   const [now] = useState(() => new Date());
+  const coverInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const handleCoverChange = async (file: File) => {
+    setUploading(true);
+    try {
+      await onCoverUpload?.(file);
+    } catch {
+      // The caller handled its own rejection; nothing awaits this one.
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const profile = (
     <View gap="xl">
@@ -331,6 +350,58 @@ export const UserProfile = ({
             objectFit="cover"
           />
         )}
+        {onCoverUpload && (
+          <>
+            <input
+              ref={coverInputRef}
+              type="file"
+              accept="image/*"
+              // Not the `hidden` attribute: global `input` styles can override it,
+              // leaving the input in the tab order.
+              style={{ display: "none" }}
+              onChange={event => {
+                const picked = event.target.files?.[0];
+                // Lets the same file be picked again.
+                event.target.value = "";
+                if (picked) {
+                  void handleCoverChange(picked);
+                }
+              }}
+            />
+            <View
+              render="button"
+              // Not a form's submit button. `type` is missing from View's props.
+              {...{ type: "button" }}
+              position="absolute"
+              inset={0}
+              flexDirection="row"
+              alignItems="center"
+              justifyContent="center"
+              gap="md"
+              padding={0}
+              borderWidth={0}
+              backgroundColor="black/50"
+              cursor={uploading ? "progress" : "pointer"}
+              // Shown on hover and keyboard focus, and while uploading.
+              opacity={uploading ? 1 : "0 hover:1 focus-visible:1"}
+              outlineStyle="focus-visible:none"
+              transition="200ms"
+              aria-label="Upload cover image"
+              aria-busy={uploading}
+              disabled={uploading}
+              onPress={() => coverInputRef.current?.click()}>
+              <Camera
+                aria-hidden={true}
+                size={20}
+                color="white"
+                animated={false}
+              />
+              <BodyText size="sm" color="white">
+                {uploading ? "Uploading…" : "Change cover"}
+              </BodyText>
+            </View>
+          </>
+        )}
         {onMessage && (
           <Button
             position="absolute"
@@ -356,8 +427,9 @@ export const UserProfile = ({
           justifyContent="space-between"
           gap="2xl">
           <View
+            position="relative"
             marginTop={-72}
-            padding="sm"
+            padding="lg"
             borderRadius="full"
             backgroundColor="elevated">
             <Avatar size="2xl" name={name} src={avatar} />

@@ -23,6 +23,7 @@
     "@cyclone-ui/attachment": "workspace:*",
     "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/chat": "workspace:*",
     "@cyclone-ui/collapsible": "workspace:*",

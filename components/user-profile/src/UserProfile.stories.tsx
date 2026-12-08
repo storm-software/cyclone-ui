@@ -253,3 +253,35 @@ export const Minimal: Story = {
     await expect(canvas.queryByRole("button")).toBeNull();
   }
 };
+
+/** Hovering the cover reveals a button that uploads a new one. */
+export const EditableCover: Story = {
+  render: function Render(args) {
+    const [cover, setCover] = useState(args.cover);
+
+    return (
+      <UserProfile
+        {...args}
+        cover={cover}
+        onCoverUpload={async file => {
+          await args.onCoverUpload?.(file);
+          setCover(URL.createObjectURL(file));
+        }}
+      />
+    );
+  },
+  args: { onCoverUpload: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvasElement.querySelector<HTMLInputElement>(
+      'input[type="file"]'
+    )!;
+    const file = new File(["cover"], "cover.png", { type: "image/png" });
+
+    await expect(
+      canvas.getByRole("button", { name: "Upload cover image" })
+    ).toBeInTheDocument();
+    await userEvent.upload(input, file);
+    await expect(args.onCoverUpload).toHaveBeenCalledWith(file);
+  }
+};

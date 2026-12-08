@@ -739,10 +739,10 @@ importers:
         version: 0.0.11(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/nx':
         specifier: 'catalog:'
-        version: 0.0.107(@babel/traverse@7.29.17)(@storm-software/pnpm-tools@0.7.174(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.12)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)
+        version: 0.0.107(@babel/traverse@7.29.17)(@storm-software/pnpm-tools@0.7.174(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.12)(magicast@0.5.5)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)
       '@razorwind/shadcn':
         specifier: 'catalog:'
-        version: 0.0.107(babel-plugin-macros@3.1.0)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(valibot@1.6.0(typescript@6.0.3))
+        version: 0.0.107(babel-plugin-macros@3.1.0)(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/shell-shock':
         specifier: 'catalog:'
         version: 0.0.32(0678fc584fea010cc833ef823f1f3f55)
@@ -3298,6 +3298,9 @@ importers:
       '@cyclone-ui/form':
         specifier: workspace:*
         version: link:../form
+      '@cyclone-ui/heading-text':
+        specifier: workspace:*
+        version: link:../heading-text
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
@@ -33728,7 +33731,7 @@ snapshots:
   '@jest/console@30.0.5':
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       jest-message-util: 30.0.5
       jest-util: 30.0.5
@@ -33737,7 +33740,7 @@ snapshots:
   '@jest/console@30.5.2':
     dependencies:
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       jest-message-util: 30.5.1
       jest-util: 30.5.1
@@ -33751,14 +33754,14 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 4.5.0
       exit-x: 0.2.2
       graceful-fs: 4.2.12
       jest-changed-files: 30.0.5
-      jest-config: 30.0.5(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19))
+      jest-config: 30.0.5(@types/node@22.20.7)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19))
       jest-haste-map: 30.0.5
       jest-message-util: 30.0.5
       jest-regex-util: 30.0.1
@@ -33788,14 +33791,14 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 4.5.0
       exit-x: 0.2.2
       graceful-fs: 4.2.12
       jest-changed-files: 30.0.5
-      jest-config: 30.0.5(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2))
+      jest-config: 30.0.5(@types/node@22.20.7)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2))
       jest-haste-map: 30.0.5
       jest-message-util: 30.0.5
       jest-regex-util: 30.0.1
@@ -33824,14 +33827,14 @@ snapshots:
     dependencies:
       '@jest/fake-timers': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-mock: 30.0.5
 
   '@jest/environment@30.5.2':
     dependencies:
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-mock: 30.5.2
 
   '@jest/expect-utils@30.0.5':
@@ -33860,7 +33863,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.0.5
       '@sinonjs/fake-timers': 13.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-message-util: 30.0.5
       jest-mock: 30.0.5
       jest-util: 30.0.5
@@ -33869,7 +33872,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.5.1
       '@sinonjs/fake-timers': 15.5.0
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-message-util: 30.5.1
       jest-mock: 30.5.2
       jest-util: 30.5.1
@@ -33898,12 +33901,12 @@ snapshots:
 
   '@jest/pattern@30.0.1':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-regex-util: 30.0.1
 
   '@jest/pattern@30.5.0':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-regex-util: 30.5.0
 
   '@jest/reporters@30.0.5':
@@ -33914,7 +33917,7 @@ snapshots:
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
       '@jridgewell/trace-mapping': 0.3.31
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       collect-v8-coverage: 1.0.3
       exit-x: 0.2.2
@@ -33942,7 +33945,7 @@ snapshots:
       '@jest/transform': 30.5.2
       '@jest/types': 30.5.1
       '@jridgewell/trace-mapping': 0.3.31
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       collect-v8-coverage: 1.0.3
       exit-x: 0.2.2
@@ -34072,7 +34075,7 @@ snapshots:
     dependencies:
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       '@types/yargs': 15.0.20
       chalk: 4.1.2
     optional: true
@@ -34082,7 +34085,7 @@ snapshots:
       '@jest/schemas': 29.6.3
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -34092,7 +34095,7 @@ snapshots:
       '@jest/schemas': 30.0.5
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -34102,7 +34105,7 @@ snapshots:
       '@jest/schemas': 30.5.0
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -37247,7 +37250,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -37317,7 +37320,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -37387,7 +37390,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -37527,7 +37530,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -37597,7 +37600,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -37667,7 +37670,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -41712,7 +41715,7 @@ snapshots:
       - valibot
       - zod
 
-  '@razorwind/nx@0.0.107(@babel/traverse@7.29.17)(@storm-software/pnpm-tools@0.7.174(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.12)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)':
+  '@razorwind/nx@0.0.107(@babel/traverse@7.29.17)(@storm-software/pnpm-tools@0.7.174(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.12)(magicast@0.5.5)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)':
     dependencies:
       '@nx/devkit': 23.1.0(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
@@ -41778,7 +41781,7 @@ snapshots:
       - verdaccio
       - zod
 
-  '@razorwind/shadcn@0.0.107(babel-plugin-macros@3.1.0)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(valibot@1.6.0(typescript@6.0.3))':
+  '@razorwind/shadcn@0.0.107(babel-plugin-macros@3.1.0)(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.2))(prettier-plugin-sh@0.15.0(prettier@3.10.2))(prettier-plugin-toml@2.0.6(prettier@3.10.2))(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
@@ -53087,7 +53090,7 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -56737,7 +56740,7 @@ snapshots:
 
   dotenv-expand@11.0.7:
     dependencies:
-      dotenv: 16.4.7
+      dotenv: 16.6.1
 
   dotenv-expand@12.0.3:
     dependencies:
@@ -58919,7 +58922,7 @@ snapshots:
 
   glob@13.0.7:
     dependencies:
-      minimatch: 10.2.5
+      minimatch: 10.2.6
       minipass: 7.1.3
       path-scurry: 2.0.2
 
@@ -60050,7 +60053,7 @@ snapshots:
       '@jest/expect': 30.0.5
       '@jest/test-result': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       co: 4.6.0
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
@@ -60076,7 +60079,7 @@ snapshots:
       '@jest/expect': 30.5.2
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       co: 4.6.0
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
@@ -60134,6 +60137,73 @@ snapshots:
       - esbuild-register
       - supports-color
       - ts-node
+
+  jest-config@30.0.5(@types/node@22.20.7)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19)):
+    dependencies:
+      '@babel/core': 7.29.17
+      '@jest/get-type': 30.0.1
+      '@jest/pattern': 30.0.1
+      '@jest/test-sequencer': 30.0.5
+      '@jest/types': 30.0.5
+      babel-jest: 30.0.5(@babel/core@7.29.17)
+      chalk: 4.1.2
+      ci-info: 4.5.0
+      deepmerge: 4.3.1
+      glob: 10.5.0
+      graceful-fs: 4.2.12
+      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
+      jest-docblock: 30.0.1
+      jest-environment-node: 30.0.5
+      jest-regex-util: 30.0.1
+      jest-resolve: 30.0.5
+      jest-runner: 30.0.5
+      jest-util: 30.0.5
+      jest-validate: 30.0.5
+      micromatch: 4.0.8
+      parse-json: 5.2.0
+      pretty-format: 30.0.5
+      slash: 3.0.0
+      strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 22.20.7
+      esbuild-register: 3.6.0(esbuild@0.17.19)
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
+    optional: true
+
+  jest-config@30.0.5(@types/node@22.20.7)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2)):
+    dependencies:
+      '@babel/core': 7.29.17
+      '@jest/get-type': 30.0.1
+      '@jest/pattern': 30.0.1
+      '@jest/test-sequencer': 30.0.5
+      '@jest/types': 30.0.5
+      babel-jest: 30.0.5(@babel/core@7.29.17)
+      chalk: 4.1.2
+      ci-info: 4.5.0
+      deepmerge: 4.3.1
+      glob: 10.5.0
+      graceful-fs: 4.2.12
+      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
+      jest-docblock: 30.0.1
+      jest-environment-node: 30.0.5
+      jest-regex-util: 30.0.1
+      jest-resolve: 30.0.5
+      jest-runner: 30.0.5
+      jest-util: 30.0.5
+      jest-validate: 30.0.5
+      micromatch: 4.0.8
+      parse-json: 5.2.0
+      pretty-format: 30.0.5
+      slash: 3.0.0
+      strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 22.20.7
+      esbuild-register: 3.6.0(esbuild@0.28.2)
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
 
   jest-config@30.0.5(@types/node@25.9.12)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19)):
     dependencies:
@@ -60197,73 +60267,6 @@ snapshots:
       strip-json-comments: 3.1.1
     optionalDependencies:
       '@types/node': 25.9.12
-      esbuild-register: 3.6.0(esbuild@0.28.2)
-    transitivePeerDependencies:
-      - babel-plugin-macros
-      - supports-color
-
-  jest-config@30.0.5(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19)):
-    dependencies:
-      '@babel/core': 7.29.17
-      '@jest/get-type': 30.0.1
-      '@jest/pattern': 30.0.1
-      '@jest/test-sequencer': 30.0.5
-      '@jest/types': 30.0.5
-      babel-jest: 30.0.5(@babel/core@7.29.17)
-      chalk: 4.1.2
-      ci-info: 4.5.0
-      deepmerge: 4.3.1
-      glob: 10.5.0
-      graceful-fs: 4.2.12
-      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
-      jest-docblock: 30.0.1
-      jest-environment-node: 30.0.5
-      jest-regex-util: 30.0.1
-      jest-resolve: 30.0.5
-      jest-runner: 30.0.5
-      jest-util: 30.0.5
-      jest-validate: 30.0.5
-      micromatch: 4.0.8
-      parse-json: 5.2.0
-      pretty-format: 30.0.5
-      slash: 3.0.0
-      strip-json-comments: 3.1.1
-    optionalDependencies:
-      '@types/node': 26.6.11
-      esbuild-register: 3.6.0(esbuild@0.17.19)
-    transitivePeerDependencies:
-      - babel-plugin-macros
-      - supports-color
-    optional: true
-
-  jest-config@30.0.5(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2)):
-    dependencies:
-      '@babel/core': 7.29.17
-      '@jest/get-type': 30.0.1
-      '@jest/pattern': 30.0.1
-      '@jest/test-sequencer': 30.0.5
-      '@jest/types': 30.0.5
-      babel-jest: 30.0.5(@babel/core@7.29.17)
-      chalk: 4.1.2
-      ci-info: 4.5.0
-      deepmerge: 4.3.1
-      glob: 10.5.0
-      graceful-fs: 4.2.12
-      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
-      jest-docblock: 30.0.1
-      jest-environment-node: 30.0.5
-      jest-regex-util: 30.0.1
-      jest-resolve: 30.0.5
-      jest-runner: 30.0.5
-      jest-util: 30.0.5
-      jest-validate: 30.0.5
-      micromatch: 4.0.8
-      parse-json: 5.2.0
-      pretty-format: 30.0.5
-      slash: 3.0.0
-      strip-json-comments: 3.1.1
-    optionalDependencies:
-      '@types/node': 26.6.11
       esbuild-register: 3.6.0(esbuild@0.28.2)
     transitivePeerDependencies:
       - babel-plugin-macros
@@ -60377,7 +60380,7 @@ snapshots:
       '@jest/environment': 30.0.5
       '@jest/fake-timers': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-mock: 30.0.5
       jest-util: 30.0.5
       jest-validate: 30.0.5
@@ -60387,7 +60390,7 @@ snapshots:
       '@jest/environment': 30.5.2
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-mock: 30.5.2
       jest-util: 30.5.1
       jest-validate: 30.5.1
@@ -60397,7 +60400,7 @@ snapshots:
   jest-haste-map@30.0.5:
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       anymatch: 3.1.3
       fb-watchman: 2.0.4
       graceful-fs: 4.2.12
@@ -60413,7 +60416,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.5.1
       '@parcel/watcher': 2.6.0
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       anymatch: 3.1.3
       fb-watchman: 2.0.4
       fdir: 6.5.0(picomatch@4.0.7)
@@ -60475,14 +60478,14 @@ snapshots:
   jest-mock@30.0.5:
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-util: 30.0.5
 
   jest-mock@30.5.2:
     dependencies:
       '@jest/expect-utils': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-util: 30.5.1
 
   jest-pnp-resolver@1.2.3(jest-resolve@30.0.5):
@@ -60528,7 +60531,7 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       emittery: 0.13.1
       exit-x: 0.2.2
@@ -60556,7 +60559,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       emittery: 0.13.1
       exit-x: 0.2.2
@@ -60584,7 +60587,7 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       cjs-module-lexer: 2.3.0
       collect-v8-coverage: 1.0.3
@@ -60611,7 +60614,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       cjs-module-lexer: 2.3.0
       collect-v8-coverage: 1.0.3
@@ -60685,7 +60688,7 @@ snapshots:
   jest-util@29.7.0:
     dependencies:
       '@jest/types': 29.6.3
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       ci-info: 3.9.0
       graceful-fs: 4.2.12
@@ -60694,7 +60697,7 @@ snapshots:
   jest-util@30.0.5:
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       ci-info: 4.5.0
       graceful-fs: 4.2.12
@@ -60703,7 +60706,7 @@ snapshots:
   jest-util@30.5.1:
     dependencies:
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       chalk: 4.1.2
       ci-info: 4.5.0
       graceful-fs: 4.2.12
@@ -60740,7 +60743,7 @@ snapshots:
     dependencies:
       '@jest/test-result': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       emittery: 0.13.1
@@ -60751,7 +60754,7 @@ snapshots:
     dependencies:
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       emittery: 0.13.1
@@ -60766,20 +60769,20 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@29.7.0:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       jest-util: 29.7.0
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@30.0.5:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       '@ungap/structured-clone': 1.4.0
       jest-util: 30.0.5
       merge-stream: 2.0.0
@@ -60787,7 +60790,7 @@ snapshots:
 
   jest-worker@30.5.1:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.7
       '@ungap/structured-clone': 1.4.0
       jest-util: 30.5.1
       merge-stream: 2.0.0
@@ -62745,7 +62748,7 @@ snapshots:
       micromark-util-resolve-all: 2.0.1
       micromark-util-subtokenize: 2.1.0
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-core-commonmark@2.0.3:
     dependencies:
@@ -62793,7 +62796,7 @@ snapshots:
       micromark-factory-whitespace: 2.0.1
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
       parse-entities: 4.0.2
 
   micromark-extension-directive@4.0.0:
@@ -62848,7 +62851,7 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-extension-gfm-footnote@1.1.2:
     dependencies:
@@ -62864,13 +62867,13 @@ snapshots:
   micromark-extension-gfm-footnote@2.1.0:
     dependencies:
       devlop: 1.1.0
-      micromark-core-commonmark: 2.0.2
+      micromark-core-commonmark: 2.0.4
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-normalize-identifier: 2.0.1
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-extension-gfm-strikethrough@0.6.5:
     dependencies:
@@ -62916,7 +62919,7 @@ snapshots:
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-extension-gfm-table@2.1.1:
     dependencies:
@@ -63007,7 +63010,7 @@ snapshots:
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-extension-mdx-expression@1.0.8:
     dependencies:
@@ -63121,7 +63124,7 @@ snapshots:
     dependencies:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-factory-label@1.1.0:
     dependencies:
@@ -63135,7 +63138,7 @@ snapshots:
       devlop: 1.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-factory-mdx-expression@1.0.9:
     dependencies:
@@ -63168,7 +63171,7 @@ snapshots:
   micromark-factory-space@2.1.0:
     dependencies:
       micromark-util-character: 2.1.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-factory-title@1.1.0:
     dependencies:
@@ -63182,7 +63185,7 @@ snapshots:
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-factory-whitespace@1.1.0:
     dependencies:
@@ -63196,7 +63199,7 @@ snapshots:
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-util-character@1.2.0:
     dependencies:
@@ -63226,7 +63229,7 @@ snapshots:
     dependencies:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-util-combine-extensions@1.1.0:
     dependencies:
@@ -63307,7 +63310,7 @@ snapshots:
 
   micromark-util-resolve-all@2.0.1:
     dependencies:
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-util-sanitize-uri@1.2.0:
     dependencies:
@@ -63333,7 +63336,7 @@ snapshots:
       devlop: 1.1.0
       micromark-util-chunked: 2.0.1
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
 
   micromark-util-symbol@1.1.0: {}
 
@@ -63389,7 +63392,7 @@ snapshots:
       debug: 4.4.3(supports-color@7.2.0)
       decode-named-character-reference: 1.3.0
       devlop: 1.1.0
-      micromark-core-commonmark: 2.0.2
+      micromark-core-commonmark: 2.0.4
       micromark-factory-space: 2.1.0
       micromark-util-character: 2.1.1
       micromark-util-chunked: 2.0.1
@@ -63401,7 +63404,7 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-subtokenize: 2.1.0
       micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.1
+      micromark-util-types: 2.0.3
     transitivePeerDependencies:
       - supports-color
 
@@ -69214,7 +69217,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 10.5.0
-      minimatch: 10.2.5
+      minimatch: 10.2.6
 
   text-decoder@1.2.7:
     dependencies:
@@ -69956,15 +69959,25 @@ snapshots:
 
   unpipe@1.0.0: {}
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.23)
       esbuild: 0.17.19
       rolldown: 1.3.4
       rollup: 4.70.0
-      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)
+
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34)):
+    optionalDependencies:
+      '@rspack/core': 2.2.8(@swc/helpers@0.5.23)
+      esbuild: 0.28.2
+      rolldown: 1.3.4
+      rollup: 4.70.0
+      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+      webpack: 5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34)
 
   unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)):
     optionalDependencies:
@@ -69976,43 +69989,33 @@ snapshots:
       vite: 8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34)):
-    optionalDependencies:
-      '@rspack/core': 2.2.8(@swc/helpers@0.5.23)
-      esbuild: 0.28.2
-      rolldown: 1.3.4
-      rollup: 4.70.0
-      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
-      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
-      webpack: 5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.34)
-
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
       esbuild: 0.28.2
       rolldown: 1.3.4
       rollup: 4.70.0
-      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
       esbuild: 0.28.2
       rolldown: 1.3.4
       rollup: 4.70.0
-      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(unplugin@3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
       esbuild: 0.28.2
       rolldown: 1.3.4
       rollup: 4.70.0
-      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.7.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.3.4)(rollup@4.70.0)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)
 

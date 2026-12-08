@@ -20,16 +20,17 @@
 
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
+import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Email, Plus, Trash } from "@cyclone-ui/icons";
+import { Email, Plus, Trash, Mail } from "@cyclone-ui/icons";
 import { getInputSize, Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { Select } from "@cyclone-ui/select";
 import { Spinner } from "@cyclone-ui/spinner";
 import type { ViewProps } from "@tamagui/core";
-import { View } from "@tamagui/core";
+import { useMedia, View } from "@tamagui/core";
 import { useId, useState } from "react";
 import type { EmailClientChromeProps } from "./parts";
 import {
@@ -86,6 +87,9 @@ export const Mailboxes = ({
   // Kept after the dialog closes, so its text doesn't change as it fades.
   const [deleting, setDeleting] = useState<EmailClientMailbox | null>(null);
   const [confirming, setConfirming] = useState(false);
+  // The heading's font size (`3xl`, `2xl` on small screens); icon `size`
+  // isn't media-aware.
+  const iconSize = (useMedia()["max-sm"] ?? false) ? 32 : 42;
   const create = onCreate ? (
     <Button variant="primary" flexGrow={0} onPress={() => setCreating(true)}>
       <Button.Icon>
@@ -117,9 +121,10 @@ export const Mailboxes = ({
             alignItems="center"
             justifyContent="space-between"
             gap="2xl">
-            <BodyText render="h1" size="2xl" color="emphasis" fontWeight="700">
-              Mailboxes
-            </BodyText>
+            <View flexDirection="row" alignItems="center" gap="2xl">
+              <Mail size={iconSize} color="primary" />
+              <HeadingLargeText>Mailboxes</HeadingLargeText>
+            </View>
             {create}
           </View>
           {domains.length > 0 ? (
@@ -219,7 +224,7 @@ export const Mailboxes = ({
                       flexGrow={0}
                       onPress={() => setCreating(true)}>
                       <Button.Icon>
-                        <Plus />
+                        <Plus variant="bold" />
                       </Button.Icon>
                       <Button.Text>Create Mailbox</Button.Text>
                     </Button>
