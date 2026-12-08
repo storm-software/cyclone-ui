@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Multi Input
 
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/multi-input%400.0.9) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.67**
+- Updated **context-menu** to **v0.0.129**
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **search-input** to **v0.1.142**
+- Updated **tag-picker** to **v0.0.136**
+
 ## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/multi-input%400.0.8) (12/08/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Run Log
 
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.23) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **tabs** to **v0.3.135**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.22) (12/08/2026)
 
 ### Updated Dependencies

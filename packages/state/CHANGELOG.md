@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - State
 
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.132) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.130**
+
 ## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.131) (12/08/2026)
 
 ### Updated Dependencies

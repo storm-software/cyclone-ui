@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.67) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **modal** to **v0.0.104**
+- Updated **popover** to **v0.5.139**
+- Updated **slider** to **v0.0.136**
+- Updated **spinner** to **v0.5.128**
+
 ## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.66) (12/08/2026)
 
 ### Updated Dependencies

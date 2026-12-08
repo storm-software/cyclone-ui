@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - User Profile
 
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.7) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.67**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **empty** to **v0.0.10**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **tabs** to **v0.3.135**
+- Updated **tag** to **v0.0.131**
+
 ## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.6) (12/08/2026)
 
 ### Updated Dependencies

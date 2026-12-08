@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - API Key Table
 
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.14) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **copy-button** to **v0.0.49**
+- Updated **data-table** to **v0.6.142**
+- Updated **icons** to **v0.0.131**
+- Updated **table** to **v0.4.132**
+
 ## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.13) (12/08/2026)
 
 ### Updated Dependencies

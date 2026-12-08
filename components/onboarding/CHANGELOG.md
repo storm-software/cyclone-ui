@@ -2,6 +2,26 @@
 
 # Changelog for Cyclone UI - Onboarding
 
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.31) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **container** to **v0.6.135**
+- Updated **dialog** to **v0.3.138**
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **illustrations** to **v0.0.57**
+- Updated **next-button** to **v0.5.137**
+- Updated **previous-button** to **v0.5.137**
+- Updated **radio-group** to **v0.5.141**
+
 ## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.30) (12/08/2026)
 
 ### Updated Dependencies

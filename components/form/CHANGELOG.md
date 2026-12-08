@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.132](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.132) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.132**
+- Updated **tokens** to **v0.3.117**
+
 ## [0.9.131](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.131) (12/08/2026)
 
 ### Updated Dependencies

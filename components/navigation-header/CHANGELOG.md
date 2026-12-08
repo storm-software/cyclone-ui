@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Navigation Header
 
+## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.140) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.67**
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **context-menu** to **v0.0.129**
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **notifications** to **v0.0.25**
+- Updated **redacted-animation** to **v0.0.126**
+- Updated **search-dialog** to **v0.0.118**
+- Updated **state** to **v0.0.132**
+- Updated **theme-toggler** to **v0.0.63**
+
 ## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.139) (12/08/2026)
 
 ### Updated Dependencies

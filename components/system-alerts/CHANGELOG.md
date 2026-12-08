@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - System Alerts
 
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.3) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **empty** to **v0.0.10**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **search-input** to **v0.1.142**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.2) (12/08/2026)
 
 ### Features

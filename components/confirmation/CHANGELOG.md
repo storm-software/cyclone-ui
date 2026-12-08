@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Confirmation
 
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.30) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **container** to **v0.6.135**
+- Updated **icons** to **v0.0.131**
+
 ## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.29) (12/08/2026)
 
 ### Updated Dependencies

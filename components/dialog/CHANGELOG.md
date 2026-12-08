@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.138](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.138) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **container** to **v0.6.135**
+- Updated **heading-text** to **v0.5.129**
+- Updated **overlay** to **v0.0.115**
+
 ## [0.3.137](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.137) (12/08/2026)
 
 ### Updated Dependencies
