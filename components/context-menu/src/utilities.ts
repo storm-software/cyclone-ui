@@ -27,10 +27,25 @@ const DEFAULT_CONTROL_SIZE = 42;
 
 // Space tokens for the menu's chrome; small menus tighten them, larger ones
 // keep the medium spacing. The padding is about half the gap.
-const contentHorizontalPadding = { sm: "lg", md: "xl", lg: "xl" } as const;
-const contentVerticalPadding = { sm: "md", md: "lg", lg: "lg" } as const;
-const contentGap = { sm: "xl", md: "3xl", lg: "3xl" } as const;
-const itemTextPaddingVertical = { sm: "md", md: "lg", lg: "lg" } as const;
+const contentHorizontalPadding = {
+  xs: "md",
+  sm: "lg",
+  md: "xl",
+  lg: "xl"
+} as const;
+const contentVerticalPadding = {
+  xs: "sm",
+  sm: "md",
+  md: "lg",
+  lg: "lg"
+} as const;
+const contentGap = { xs: "lg", sm: "xl", md: "3xl", lg: "3xl" } as const;
+const itemTextPaddingVertical = {
+  xs: "sm",
+  sm: "md",
+  md: "lg",
+  lg: "lg"
+} as const;
 
 const scaleMetric = (value: number, scale: number, minimum = 1): number =>
   Math.max(minimum, Math.round(value * scale));

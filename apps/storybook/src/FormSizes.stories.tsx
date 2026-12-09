@@ -36,7 +36,7 @@ import { Slider } from "../../../components/slider/src/Slider";
 import { Switch } from "../../../components/switch/src/Switch";
 import { TextArea } from "../../../components/text-area/src/TextArea";
 
-const sizes: FormControlSize[] = ["sm", "md", "lg"];
+const sizes: FormControlSize[] = ["xs", "sm", "md", "lg"];
 const items = [
   { name: "Apple", value: "apple" },
   { name: "Pear", value: "pear" }
@@ -198,7 +198,7 @@ export const AllSizes: Story = {
         size =>
           canvas.getByLabelText(`${size} input`).getBoundingClientRect().height
       );
-      await expect(inputHeights).toEqual([33, 43, 53]);
+      await expect(inputHeights).toEqual([25, 33, 43, 53]);
       const switchHeights = sizes.map(
         size =>
           within(
@@ -209,7 +209,7 @@ export const AllSizes: Story = {
             .getByRole("switch")
             .getBoundingClientRect().height
       );
-      await expect(switchHeights).toEqual([20, 24, 26]);
+      await expect(switchHeights).toEqual([16, 20, 24, 26]);
     });
   }
 };

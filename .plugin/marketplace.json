@@ -1,0 +1,20 @@
+{
+  "name": "cyclone-ui",
+  "owner": {
+    "name": "Storm Software",
+    "email": "contact@stormsoftware.com",
+    "url": "https://stormsoftware.com"
+  },
+  "plugins": [
+    {
+      "name": "cyclone-ui",
+      "source": "./",
+      "description": "Agent skills for Cyclone UI: set up a workspace and copy registry components, integrate with Next.js or Vite, and draw themed illustrations and diagrams."
+    },
+    {
+      "name": "cyclone-ui-mcp",
+      "source": "./plugins/cyclone-ui-mcp",
+      "description": "The Cyclone UI CLI's MCP server (`cyclone-ui mcp`): search, view, add, and diff registry components, and look up design tokens, icons, and fonts."
+    }
+  ]
+}

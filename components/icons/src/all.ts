@@ -76,6 +76,7 @@ import { ArrowCloseUp } from "./icons/ArrowCloseUp";
 import { ArrowDown } from "./icons/ArrowDown";
 import { ArrowDownCircle } from "./icons/ArrowDownCircle";
 import { ArrowDownSquare } from "./icons/ArrowDownSquare";
+import { ArrowInsert } from "./icons/ArrowInsert";
 import { ArrowLeft } from "./icons/ArrowLeft";
 import { ArrowLeftCircle } from "./icons/ArrowLeftCircle";
 import { ArrowLeftSquare } from "./icons/ArrowLeftSquare";
@@ -83,6 +84,7 @@ import { ArrowOpenDown } from "./icons/ArrowOpenDown";
 import { ArrowOpenLeft } from "./icons/ArrowOpenLeft";
 import { ArrowOpenRight } from "./icons/ArrowOpenRight";
 import { ArrowOpenUp } from "./icons/ArrowOpenUp";
+import { ArrowOutward } from "./icons/ArrowOutward";
 import { ArrowRight } from "./icons/ArrowRight";
 import { ArrowRightCircle } from "./icons/ArrowRightCircle";
 import { ArrowRightSquare } from "./icons/ArrowRightSquare";
@@ -167,6 +169,7 @@ import { BriefcaseCheck } from "./icons/BriefcaseCheck";
 import { BriefcaseMinus } from "./icons/BriefcaseMinus";
 import { BriefcasePlus } from "./icons/BriefcasePlus";
 import { BriefcaseRemove } from "./icons/BriefcaseRemove";
+import { Bruno } from "./icons/Bruno";
 import { Btc } from "./icons/Btc";
 import { Bug } from "./icons/Bug";
 import { Bun } from "./icons/Bun";
@@ -174,6 +177,7 @@ import { BuyMeACoffee } from "./icons/BuyMeACoffee";
 import { Cachyos } from "./icons/Cachyos";
 import { Cake } from "./icons/Cake";
 import { Calendar } from "./icons/Calendar";
+import { CalendarVariant } from "./icons/CalendarVariant";
 import { Camera } from "./icons/Camera";
 import { Cancel } from "./icons/Cancel";
 import { CardAccountDetails } from "./icons/CardAccountDetails";
@@ -293,6 +297,7 @@ import { CloudUp } from "./icons/CloudUp";
 import { Cmake } from "./icons/Cmake";
 import { Cncf } from "./icons/Cncf";
 import { Cocoapods } from "./icons/Cocoapods";
+import { Code } from "./icons/Code";
 import { Codepen } from "./icons/Codepen";
 import { Codesandbox } from "./icons/Codesandbox";
 import { Coffee } from "./icons/Coffee";
@@ -345,12 +350,12 @@ import { DateFns } from "./icons/DateFns";
 import { Dbt } from "./icons/Dbt";
 import { Debian } from "./icons/Debian";
 import { Deepseek } from "./icons/Deepseek";
+import { Deno } from "./icons/Deno";
 import { Dependabot } from "./icons/Dependabot";
 import { Dice5 } from "./icons/Dice5";
 import { Dices } from "./icons/Dices";
 import { Diff } from "./icons/Diff";
 import { Discord } from "./icons/Discord";
-import { DiscordAlt } from "./icons/DiscordAlt";
 import { Dlthub } from "./icons/Dlthub";
 import { Dns } from "./icons/Dns";
 import { Docker } from "./icons/Docker";
@@ -386,7 +391,6 @@ import { Eject } from "./icons/Eject";
 import { Elastic } from "./icons/Elastic";
 import { Element } from "./icons/Element";
 import { Email } from "./icons/Email";
-import { EmailAdd } from "./icons/EmailAdd";
 import { EmailAi } from "./icons/EmailAi";
 import { EmailAlert } from "./icons/EmailAlert";
 import { EmailAlt } from "./icons/EmailAlt";
@@ -394,21 +398,24 @@ import { EmailArrowDown } from "./icons/EmailArrowDown";
 import { EmailArrowLeft } from "./icons/EmailArrowLeft";
 import { EmailArrowRight } from "./icons/EmailArrowRight";
 import { EmailArrowUp } from "./icons/EmailArrowUp";
+import { EmailAsterisk } from "./icons/EmailAsterisk";
+import { EmailAttachment } from "./icons/EmailAttachment";
 import { EmailCheck } from "./icons/EmailCheck";
-import { EmailClose } from "./icons/EmailClose";
-import { EmailDownload } from "./icons/EmailDownload";
+import { EmailContact } from "./icons/EmailContact";
 import { EmailForbid } from "./icons/EmailForbid";
 import { EmailLock } from "./icons/EmailLock";
 import { EmailMinus } from "./icons/EmailMinus";
 import { EmailMultiple } from "./icons/EmailMultiple";
+import { EmailOff } from "./icons/EmailOff";
 import { EmailOpen } from "./icons/EmailOpen";
-import { EmailOpened } from "./icons/EmailOpened";
-import { EmailOpenedAlt } from "./icons/EmailOpenedAlt";
-import { EmailOpenedMultiple } from "./icons/EmailOpenedMultiple";
+import { EmailOpenMultiple } from "./icons/EmailOpenMultiple";
+import { EmailOpenMultipleAlt } from "./icons/EmailOpenMultipleAlt";
+import { EmailPerson } from "./icons/EmailPerson";
 import { EmailPlus } from "./icons/EmailPlus";
 import { EmailRemove } from "./icons/EmailRemove";
 import { EmailSend } from "./icons/EmailSend";
 import { EmailSettings } from "./icons/EmailSettings";
+import { EmailShield } from "./icons/EmailShield";
 import { EmailStar } from "./icons/EmailStar";
 import { EmailUnread } from "./icons/EmailUnread";
 import { EmojiAngry } from "./icons/EmojiAngry";
@@ -481,6 +488,7 @@ import { FlipHorizontal } from "./icons/FlipHorizontal";
 import { FlipToBack } from "./icons/FlipToBack";
 import { FlipToFront } from "./icons/FlipToFront";
 import { FlipVertical } from "./icons/FlipVertical";
+import { FlyIo } from "./icons/FlyIo";
 import { Folder } from "./icons/Folder";
 import { FolderArrowDown } from "./icons/FolderArrowDown";
 import { FolderArrowLeft } from "./icons/FolderArrowLeft";
@@ -571,7 +579,7 @@ import { Iconify1 } from "./icons/Iconify1";
 import { Iconify2 } from "./icons/Iconify2";
 import { Iconify2Static } from "./icons/Iconify2Static";
 import { Image } from "./icons/Image";
-import { Inbox2 } from "./icons/Inbox2";
+import { Inbox } from "./icons/Inbox";
 import { IndentDecrease } from "./icons/IndentDecrease";
 import { IndentIncrease } from "./icons/IndentIncrease";
 import { InformationSlabCircle } from "./icons/InformationSlabCircle";
@@ -584,8 +592,10 @@ import { Italic } from "./icons/Italic";
 import { Jest } from "./icons/Jest";
 import { Jinja } from "./icons/Jinja";
 import { Jpeg } from "./icons/Jpeg";
+import { Jsdelivr } from "./icons/Jsdelivr";
 import { Json } from "./icons/Json";
 import { JsonWebTokens } from "./icons/JsonWebTokens";
+import { Jsr } from "./icons/Jsr";
 import { Jupyter } from "./icons/Jupyter";
 import { KaliLinux } from "./icons/KaliLinux";
 import { Kde } from "./icons/Kde";
@@ -597,6 +607,7 @@ import { KeyRound } from "./icons/KeyRound";
 import { KeySquare } from "./icons/KeySquare";
 import { KeyVariant } from "./icons/KeyVariant";
 import { Kubernetes } from "./icons/Kubernetes";
+import { Kubespray } from "./icons/Kubespray";
 import { Kx } from "./icons/Kx";
 import { LangchainCorporate } from "./icons/LangchainCorporate";
 import { Langflow } from "./icons/Langflow";
@@ -636,12 +647,24 @@ import { LayoutSidebarRightCollapse } from "./icons/LayoutSidebarRightCollapse";
 import { LayoutSidebarRightExpand } from "./icons/LayoutSidebarRightExpand";
 import { LayoutTop2 } from "./icons/LayoutTop2";
 import { Lefthook } from "./icons/Lefthook";
+import { Leptos } from "./icons/Leptos";
 import { LetterSpacing } from "./icons/LetterSpacing";
 import { Library } from "./icons/Library";
+import { Libreoffice } from "./icons/Libreoffice";
+import { LibreofficeBase } from "./icons/LibreofficeBase";
+import { LibreofficeCalc } from "./icons/LibreofficeCalc";
+import { LibreofficeDraw } from "./icons/LibreofficeDraw";
+import { LibreofficeImpress } from "./icons/LibreofficeImpress";
+import { LibreofficeMath } from "./icons/LibreofficeMath";
+import { LibreofficeWriter } from "./icons/LibreofficeWriter";
+import { Libretranslate } from "./icons/Libretranslate";
+import { Libretube } from "./icons/Libretube";
+import { Librewolf } from "./icons/Librewolf";
 import { License } from "./icons/License";
 import { Lightbulb } from "./icons/Lightbulb";
 import { LightbulbOff } from "./icons/LightbulbOff";
 import { LightDark } from "./icons/LightDark";
+import { Lighthouse } from "./icons/Lighthouse";
 import { Lightning } from "./icons/Lightning";
 import { LineHeight } from "./icons/LineHeight";
 import { Link } from "./icons/Link";
@@ -654,6 +677,7 @@ import { List3 } from "./icons/List3";
 import { ListBox } from "./icons/ListBox";
 import { ListIndented } from "./icons/ListIndented";
 import { ListIndentedReversed } from "./icons/ListIndentedReversed";
+import { ListNumbered } from "./icons/ListNumbered";
 import { Llvm } from "./icons/Llvm";
 import { Loading } from "./icons/Loading";
 import { LoadingAlt } from "./icons/LoadingAlt";
@@ -665,8 +689,11 @@ import { Logout } from "./icons/Logout";
 import { LogOut2 } from "./icons/LogOut2";
 import { Macos } from "./icons/Macos";
 import { Magnify } from "./icons/Magnify";
+import { Mail } from "./icons/Mail";
 import { Mailbox } from "./icons/Mailbox";
+import { MailboxUnread } from "./icons/MailboxUnread";
 import { Make } from "./icons/Make";
+import { Manjaro } from "./icons/Manjaro";
 import { MapMarker } from "./icons/MapMarker";
 import { MapMarkerAlt } from "./icons/MapMarkerAlt";
 import { MapMarkerAltOff } from "./icons/MapMarkerAltOff";
@@ -684,10 +711,10 @@ import { Marker } from "./icons/Marker";
 import { Mastodon } from "./icons/Mastodon";
 import { Matrix } from "./icons/Matrix";
 import { Mdbook } from "./icons/Mdbook";
+import { Mdx } from "./icons/Mdx";
 import { MedicalServices } from "./icons/MedicalServices";
 import { Medium } from "./icons/Medium";
 import { MediumAlt } from "./icons/MediumAlt";
-import { MediumVariant } from "./icons/MediumVariant";
 import { Menu } from "./icons/Menu";
 import { MenuFoldLeft } from "./icons/MenuFoldLeft";
 import { MenuFoldRight } from "./icons/MenuFoldRight";
@@ -701,7 +728,13 @@ import { Microfrontends } from "./icons/Microfrontends";
 import { Microphone } from "./icons/Microphone";
 import { MicrophoneOff } from "./icons/MicrophoneOff";
 import { Microsoft } from "./icons/Microsoft";
+import { MicrosoftExcel } from "./icons/MicrosoftExcel";
+import { MicrosoftOffice } from "./icons/MicrosoftOffice";
+import { MicrosoftPowerpoint } from "./icons/MicrosoftPowerpoint";
+import { MicrosoftSqlServer } from "./icons/MicrosoftSqlServer";
 import { MicrosoftStore } from "./icons/MicrosoftStore";
+import { MicrosoftTeams } from "./icons/MicrosoftTeams";
+import { MicrosoftWord } from "./icons/MicrosoftWord";
 import { MindMap } from "./icons/MindMap";
 import { Minus } from "./icons/Minus";
 import { MinusCircle } from "./icons/MinusCircle";
@@ -742,6 +775,7 @@ import { NewspaperVariant } from "./icons/NewspaperVariant";
 import { Nextjs } from "./icons/Nextjs";
 import { Nix } from "./icons/Nix";
 import { Nixos } from "./icons/Nixos";
+import { Nodejs } from "./icons/Nodejs";
 import { Notebook } from "./icons/Notebook";
 import { NotepadPlusPlus } from "./icons/NotepadPlusPlus";
 import { Notion } from "./icons/Notion";
@@ -779,6 +813,7 @@ import { Palette } from "./icons/Palette";
 import { PaletteSwatchVariant } from "./icons/PaletteSwatchVariant";
 import { Pandas } from "./icons/Pandas";
 import { Paperclip } from "./icons/Paperclip";
+import { Paragraph } from "./icons/Paragraph";
 import { Patreon } from "./icons/Patreon";
 import { PatreonAlt } from "./icons/PatreonAlt";
 import { Pause } from "./icons/Pause";
@@ -804,6 +839,7 @@ import { PhoneRemove } from "./icons/PhoneRemove";
 import { Pi } from "./icons/Pi";
 import { Pin } from "./icons/Pin";
 import { Pino } from "./icons/Pino";
+import { PinOff } from "./icons/PinOff";
 import { Pixelfed } from "./icons/Pixelfed";
 import { Pizza } from "./icons/Pizza";
 import { PizzaOff } from "./icons/PizzaOff";
@@ -819,13 +855,14 @@ import { PlusSquare } from "./icons/PlusSquare";
 import { Pnpm } from "./icons/Pnpm";
 import { Podcast } from "./icons/Podcast";
 import { Polars } from "./icons/Polars";
+import { Postcss } from "./icons/Postcss";
 import { Postgresql } from "./icons/Postgresql";
+import { Postman } from "./icons/Postman";
 import { Power } from "./icons/Power";
 import { Powershell } from "./icons/Powershell";
 import { Prettier } from "./icons/Prettier";
 import { Prisma } from "./icons/Prisma";
 import { ProductHunt } from "./icons/ProductHunt";
-import { ProductHuntVariant } from "./icons/ProductHuntVariant";
 import { Prometheus } from "./icons/Prometheus";
 import { Proton } from "./icons/Proton";
 import { ProtonCalendar } from "./icons/ProtonCalendar";
@@ -833,8 +870,10 @@ import { ProtonDrive } from "./icons/ProtonDrive";
 import { ProtonMail } from "./icons/ProtonMail";
 import { ProtonVpn } from "./icons/ProtonVpn";
 import { Pulumi } from "./icons/Pulumi";
+import { Puppet } from "./icons/Puppet";
 import { Puppeteer } from "./icons/Puppeteer";
 import { Puzzle } from "./icons/Puzzle";
+import { Pwa } from "./icons/Pwa";
 import { Pydantic } from "./icons/Pydantic";
 import { Pypi } from "./icons/Pypi";
 import { Pypy } from "./icons/Pypy";
@@ -924,6 +963,7 @@ import { Speed } from "./icons/Speed";
 import { Speedometer } from "./icons/Speedometer";
 import { SpellCheck } from "./icons/SpellCheck";
 import { Spotify } from "./icons/Spotify";
+import { Sqlite } from "./icons/Sqlite";
 import { Square } from "./icons/Square";
 import { StackOverflow } from "./icons/StackOverflow";
 import { Star } from "./icons/Star";
@@ -987,6 +1027,7 @@ import { ThumbsUp } from "./icons/ThumbsUp";
 import { Thunderbird } from "./icons/Thunderbird";
 import { Tiktok } from "./icons/Tiktok";
 import { Timeline } from "./icons/Timeline";
+import { Title } from "./icons/Title";
 import { Tor } from "./icons/Tor";
 import { TorBrowser } from "./icons/TorBrowser";
 import { TorProject } from "./icons/TorProject";
@@ -1048,6 +1089,7 @@ import { Visx } from "./icons/Visx";
 import { Vite } from "./icons/Vite";
 import { Vitest } from "./icons/Vitest";
 import { ViteVariant } from "./icons/ViteVariant";
+import { Vlt } from "./icons/Vlt";
 import { VoiceAi } from "./icons/VoiceAi";
 import { Voicemail } from "./icons/Voicemail";
 import { VolumeHigh } from "./icons/VolumeHigh";
@@ -1148,6 +1190,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowDown,
   ArrowDownCircle,
   ArrowDownSquare,
+  ArrowInsert,
   ArrowLeft,
   ArrowLeftCircle,
   ArrowLeftSquare,
@@ -1155,6 +1198,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowOpenLeft,
   ArrowOpenRight,
   ArrowOpenUp,
+  ArrowOutward,
   ArrowRight,
   ArrowRightCircle,
   ArrowRightSquare,
@@ -1239,6 +1283,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   BriefcaseMinus,
   BriefcasePlus,
   BriefcaseRemove,
+  Bruno,
   Btc,
   Bug,
   Bun,
@@ -1246,6 +1291,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Cachyos,
   Cake,
   Calendar,
+  CalendarVariant,
   Camera,
   Cancel,
   CardAccountDetails,
@@ -1365,6 +1411,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Cmake,
   Cncf,
   Cocoapods,
+  Code,
   Codepen,
   Codesandbox,
   Coffee,
@@ -1417,12 +1464,12 @@ export const allIcons: { [component: string]: IconComponent } = {
   Dbt,
   Debian,
   Deepseek,
+  Deno,
   Dependabot,
   Dice5,
   Dices,
   Diff,
   Discord,
-  DiscordAlt,
   Dlthub,
   Dns,
   Docker,
@@ -1458,7 +1505,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Elastic,
   Element,
   Email,
-  EmailAdd,
   EmailAi,
   EmailAlert,
   EmailAlt,
@@ -1466,21 +1512,24 @@ export const allIcons: { [component: string]: IconComponent } = {
   EmailArrowLeft,
   EmailArrowRight,
   EmailArrowUp,
+  EmailAsterisk,
+  EmailAttachment,
   EmailCheck,
-  EmailClose,
-  EmailDownload,
+  EmailContact,
   EmailForbid,
   EmailLock,
   EmailMinus,
   EmailMultiple,
+  EmailOff,
   EmailOpen,
-  EmailOpened,
-  EmailOpenedAlt,
-  EmailOpenedMultiple,
+  EmailOpenMultiple,
+  EmailOpenMultipleAlt,
+  EmailPerson,
   EmailPlus,
   EmailRemove,
   EmailSend,
   EmailSettings,
+  EmailShield,
   EmailStar,
   EmailUnread,
   EmojiAngry,
@@ -1553,6 +1602,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   FlipToBack,
   FlipToFront,
   FlipVertical,
+  FlyIo,
   Folder,
   FolderArrowDown,
   FolderArrowLeft,
@@ -1643,7 +1693,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Iconify2,
   Iconify2Static,
   Image,
-  Inbox2,
+  Inbox,
   IndentDecrease,
   IndentIncrease,
   InformationSlabCircle,
@@ -1656,8 +1706,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   Jest,
   Jinja,
   Jpeg,
+  Jsdelivr,
   Json,
   JsonWebTokens,
+  Jsr,
   Jupyter,
   KaliLinux,
   Kde,
@@ -1669,6 +1721,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   KeySquare,
   KeyVariant,
   Kubernetes,
+  Kubespray,
   Kx,
   LangchainCorporate,
   Langflow,
@@ -1708,12 +1761,24 @@ export const allIcons: { [component: string]: IconComponent } = {
   LayoutSidebarRightExpand,
   LayoutTop2,
   Lefthook,
+  Leptos,
   LetterSpacing,
   Library,
+  Libreoffice,
+  LibreofficeBase,
+  LibreofficeCalc,
+  LibreofficeDraw,
+  LibreofficeImpress,
+  LibreofficeMath,
+  LibreofficeWriter,
+  Libretranslate,
+  Libretube,
+  Librewolf,
   License,
   Lightbulb,
   LightbulbOff,
   LightDark,
+  Lighthouse,
   Lightning,
   LineHeight,
   Link,
@@ -1726,6 +1791,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ListBox,
   ListIndented,
   ListIndentedReversed,
+  ListNumbered,
   Llvm,
   Loading,
   LoadingAlt,
@@ -1737,8 +1803,11 @@ export const allIcons: { [component: string]: IconComponent } = {
   LogOut2,
   Macos,
   Magnify,
+  Mail,
   Mailbox,
+  MailboxUnread,
   Make,
+  Manjaro,
   MapMarker,
   MapMarkerAlt,
   MapMarkerAltOff,
@@ -1756,10 +1825,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   Mastodon,
   Matrix,
   Mdbook,
+  Mdx,
   MedicalServices,
   Medium,
   MediumAlt,
-  MediumVariant,
   Menu,
   MenuFoldLeft,
   MenuFoldRight,
@@ -1773,7 +1842,13 @@ export const allIcons: { [component: string]: IconComponent } = {
   Microphone,
   MicrophoneOff,
   Microsoft,
+  MicrosoftExcel,
+  MicrosoftOffice,
+  MicrosoftPowerpoint,
+  MicrosoftSqlServer,
   MicrosoftStore,
+  MicrosoftTeams,
+  MicrosoftWord,
   MindMap,
   Minus,
   MinusCircle,
@@ -1814,6 +1889,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Nextjs,
   Nix,
   Nixos,
+  Nodejs,
   Notebook,
   NotepadPlusPlus,
   Notion,
@@ -1851,6 +1927,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   PaletteSwatchVariant,
   Pandas,
   Paperclip,
+  Paragraph,
   Patreon,
   PatreonAlt,
   Pause,
@@ -1876,6 +1953,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Pi,
   Pin,
   Pino,
+  PinOff,
   Pixelfed,
   Pizza,
   PizzaOff,
@@ -1891,13 +1969,14 @@ export const allIcons: { [component: string]: IconComponent } = {
   Pnpm,
   Podcast,
   Polars,
+  Postcss,
   Postgresql,
+  Postman,
   Power,
   Powershell,
   Prettier,
   Prisma,
   ProductHunt,
-  ProductHuntVariant,
   Prometheus,
   Proton,
   ProtonCalendar,
@@ -1905,8 +1984,10 @@ export const allIcons: { [component: string]: IconComponent } = {
   ProtonMail,
   ProtonVpn,
   Pulumi,
+  Puppet,
   Puppeteer,
   Puzzle,
+  Pwa,
   Pydantic,
   Pypi,
   Pypy,
@@ -1996,6 +2077,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Speedometer,
   SpellCheck,
   Spotify,
+  Sqlite,
   Square,
   StackOverflow,
   Star,
@@ -2059,6 +2141,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Thunderbird,
   Tiktok,
   Timeline,
+  Title,
   Tor,
   TorBrowser,
   TorProject,
@@ -2120,6 +2203,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Vite,
   Vitest,
   ViteVariant,
+  Vlt,
   VoiceAi,
   Voicemail,
   VolumeHigh,

@@ -2,6 +2,454 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.24) (12/08/2026)
+
+### Bug Fixes
+
+- **schedule:** Added 24 hour schedules support ([0d47fbc97](https://github.com/storm-software/cyclone-ui/commit/0d47fbc97))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.141**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **date-picker** to **v0.5.144**
+- Updated **drawer** to **v0.1.141**
+- Updated **field** to **v0.5.142**
+- Updated **file-picker** to **v0.5.143**
+- Updated **form** to **v0.9.134**
+- Updated **icons** to **v0.0.133**
+- Updated **input** to **v0.6.142**
+- Updated **modal** to **v0.0.106**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **state** to **v0.0.134**
+- Updated **text-area** to **v0.1.143**
+- Updated **time-picker** to **v0.0.129**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+- Updated **topographic-background** to **v0.0.61**
+- Updated **user-picker** to **v0.0.2**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.23) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.140**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **date-picker** to **v0.5.143**
+- Updated **drawer** to **v0.1.140**
+- Updated **field** to **v0.5.141**
+- Updated **file-picker** to **v0.5.142**
+- Updated **form** to **v0.9.133**
+- Updated **icons** to **v0.0.132**
+- Updated **input** to **v0.6.141**
+- Updated **modal** to **v0.0.105**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **state** to **v0.0.133**
+- Updated **tag-picker** to **v0.0.137**
+- Updated **text-area** to **v0.1.142**
+- Updated **time-picker** to **v0.0.128**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+- Updated **topographic-background** to **v0.0.60**
+
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.22) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.139**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **date-picker** to **v0.5.142**
+- Updated **drawer** to **v0.1.139**
+- Updated **field** to **v0.5.140**
+- Updated **file-picker** to **v0.5.141**
+- Updated **form** to **v0.9.132**
+- Updated **icons** to **v0.0.131**
+- Updated **input** to **v0.6.140**
+- Updated **modal** to **v0.0.104**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **state** to **v0.0.132**
+- Updated **tag-picker** to **v0.0.136**
+- Updated **text-area** to **v0.1.141**
+- Updated **time-picker** to **v0.0.127**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+- Updated **topographic-background** to **v0.0.59**
+
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.21) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.138**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **date-picker** to **v0.5.141**
+- Updated **drawer** to **v0.1.138**
+- Updated **field** to **v0.5.139**
+- Updated **file-picker** to **v0.5.140**
+- Updated **form** to **v0.9.131**
+- Updated **icons** to **v0.0.130**
+- Updated **input** to **v0.6.139**
+- Updated **modal** to **v0.0.103**
+- Updated **scroll-view** to **v0.5.135**
+- Updated **state** to **v0.0.131**
+- Updated **tag-picker** to **v0.0.135**
+- Updated **text-area** to **v0.1.140**
+- Updated **time-picker** to **v0.0.126**
+- Updated **toggle** to **v0.0.124**
+- Updated **toggle-group** to **v0.0.124**
+- Updated **topographic-background** to **v0.0.58**
+
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.20) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.137**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **date-picker** to **v0.5.140**
+- Updated **drawer** to **v0.1.137**
+- Updated **field** to **v0.5.138**
+- Updated **file-picker** to **v0.5.139**
+- Updated **form** to **v0.9.130**
+- Updated **icons** to **v0.0.129**
+- Updated **input** to **v0.6.138**
+- Updated **modal** to **v0.0.102**
+- Updated **scroll-view** to **v0.5.134**
+- Updated **state** to **v0.0.130**
+- Updated **tag-picker** to **v0.0.134**
+- Updated **text-area** to **v0.1.139**
+- Updated **time-picker** to **v0.0.125**
+- Updated **toggle** to **v0.0.123**
+- Updated **toggle-group** to **v0.0.123**
+- Updated **topographic-background** to **v0.0.57**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.19) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.136**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **date-picker** to **v0.5.139**
+- Updated **drawer** to **v0.1.136**
+- Updated **field** to **v0.5.137**
+- Updated **file-picker** to **v0.5.138**
+- Updated **form** to **v0.9.129**
+- Updated **icons** to **v0.0.128**
+- Updated **input** to **v0.6.137**
+- Updated **modal** to **v0.0.101**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **state** to **v0.0.129**
+- Updated **tag-picker** to **v0.0.133**
+- Updated **text-area** to **v0.1.138**
+- Updated **time-picker** to **v0.0.124**
+- Updated **toggle** to **v0.0.122**
+- Updated **toggle-group** to **v0.0.122**
+- Updated **topographic-background** to **v0.0.56**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.18) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.135**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **date-picker** to **v0.5.138**
+- Updated **drawer** to **v0.1.135**
+- Updated **field** to **v0.5.136**
+- Updated **file-picker** to **v0.5.137**
+- Updated **form** to **v0.9.128**
+- Updated **icons** to **v0.0.127**
+- Updated **input** to **v0.6.136**
+- Updated **modal** to **v0.0.100**
+- Updated **scroll-view** to **v0.5.132**
+- Updated **state** to **v0.0.128**
+- Updated **tag-picker** to **v0.0.132**
+- Updated **text-area** to **v0.1.137**
+- Updated **time-picker** to **v0.0.123**
+- Updated **toggle** to **v0.0.121**
+- Updated **toggle-group** to **v0.0.121**
+- Updated **topographic-background** to **v0.0.55**
+
+## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.17) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.134**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **date-picker** to **v0.5.137**
+- Updated **drawer** to **v0.1.134**
+- Updated **field** to **v0.5.135**
+- Updated **file-picker** to **v0.5.136**
+- Updated **form** to **v0.9.127**
+- Updated **icons** to **v0.0.126**
+- Updated **input** to **v0.6.135**
+- Updated **modal** to **v0.0.99**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **state** to **v0.0.127**
+- Updated **tag-picker** to **v0.0.131**
+- Updated **text-area** to **v0.1.136**
+- Updated **time-picker** to **v0.0.122**
+- Updated **toggle** to **v0.0.120**
+- Updated **toggle-group** to **v0.0.120**
+- Updated **topographic-background** to **v0.0.54**
+
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.16) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.133**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **date-picker** to **v0.5.136**
+- Updated **drawer** to **v0.1.133**
+- Updated **field** to **v0.5.134**
+- Updated **file-picker** to **v0.5.135**
+- Updated **form** to **v0.9.126**
+- Updated **icons** to **v0.0.125**
+- Updated **input** to **v0.6.134**
+- Updated **modal** to **v0.0.98**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **state** to **v0.0.126**
+- Updated **tag-picker** to **v0.0.130**
+- Updated **text-area** to **v0.1.135**
+- Updated **time-picker** to **v0.0.121**
+- Updated **toggle** to **v0.0.119**
+- Updated **toggle-group** to **v0.0.119**
+- Updated **topographic-background** to **v0.0.53**
+
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.15) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.132**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **date-picker** to **v0.5.135**
+- Updated **drawer** to **v0.1.132**
+- Updated **field** to **v0.5.133**
+- Updated **file-picker** to **v0.5.134**
+- Updated **form** to **v0.9.125**
+- Updated **icons** to **v0.0.124**
+- Updated **input** to **v0.6.133**
+- Updated **modal** to **v0.0.97**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **state** to **v0.0.125**
+- Updated **tag-picker** to **v0.0.129**
+- Updated **text-area** to **v0.1.134**
+- Updated **time-picker** to **v0.0.120**
+- Updated **toggle** to **v0.0.118**
+- Updated **toggle-group** to **v0.0.118**
+- Updated **topographic-background** to **v0.0.52**
+
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.14) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.131**
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **date-picker** to **v0.5.134**
+- Updated **drawer** to **v0.1.131**
+- Updated **field** to **v0.5.132**
+- Updated **file-picker** to **v0.5.133**
+- Updated **form** to **v0.9.124**
+- Updated **icons** to **v0.0.123**
+- Updated **input** to **v0.6.132**
+- Updated **modal** to **v0.0.96**
+- Updated **scroll-view** to **v0.5.128**
+- Updated **state** to **v0.0.124**
+- Updated **tag-picker** to **v0.0.128**
+- Updated **text-area** to **v0.1.133**
+- Updated **time-picker** to **v0.0.119**
+- Updated **toggle** to **v0.0.117**
+- Updated **toggle-group** to **v0.0.117**
+- Updated **topographic-background** to **v0.0.51**
+
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.13) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.130**
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **date-picker** to **v0.5.133**
+- Updated **drawer** to **v0.1.130**
+- Updated **field** to **v0.5.131**
+- Updated **file-picker** to **v0.5.132**
+- Updated **form** to **v0.9.123**
+- Updated **icons** to **v0.0.122**
+- Updated **input** to **v0.6.131**
+- Updated **modal** to **v0.0.95**
+- Updated **scroll-view** to **v0.5.127**
+- Updated **state** to **v0.0.123**
+- Updated **tag-picker** to **v0.0.127**
+- Updated **text-area** to **v0.1.132**
+- Updated **time-picker** to **v0.0.118**
+- Updated **toggle** to **v0.0.116**
+- Updated **toggle-group** to **v0.0.116**
+- Updated **topographic-background** to **v0.0.50**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.12) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.129**
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **date-picker** to **v0.5.132**
+- Updated **drawer** to **v0.1.129**
+- Updated **field** to **v0.5.130**
+- Updated **file-picker** to **v0.5.131**
+- Updated **form** to **v0.9.122**
+- Updated **icons** to **v0.0.121**
+- Updated **input** to **v0.6.130**
+- Updated **modal** to **v0.0.94**
+- Updated **scroll-view** to **v0.5.126**
+- Updated **state** to **v0.0.122**
+- Updated **tag-picker** to **v0.0.126**
+- Updated **text-area** to **v0.1.131**
+- Updated **time-picker** to **v0.0.117**
+- Updated **toggle** to **v0.0.115**
+- Updated **toggle-group** to **v0.0.115**
+- Updated **topographic-background** to **v0.0.49**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.11) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.128**
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **date-picker** to **v0.5.131**
+- Updated **drawer** to **v0.1.128**
+- Updated **field** to **v0.5.129**
+- Updated **file-picker** to **v0.5.130**
+- Updated **form** to **v0.9.121**
+- Updated **icons** to **v0.0.120**
+- Updated **input** to **v0.6.129**
+- Updated **modal** to **v0.0.93**
+- Updated **scroll-view** to **v0.5.125**
+- Updated **state** to **v0.0.121**
+- Updated **tag-picker** to **v0.0.125**
+- Updated **text-area** to **v0.1.130**
+- Updated **time-picker** to **v0.0.116**
+- Updated **toggle** to **v0.0.114**
+- Updated **toggle-group** to **v0.0.114**
+- Updated **topographic-background** to **v0.0.48**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.10) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.127**
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **date-picker** to **v0.5.130**
+- Updated **drawer** to **v0.1.127**
+- Updated **field** to **v0.5.128**
+- Updated **file-picker** to **v0.5.129**
+- Updated **form** to **v0.9.120**
+- Updated **icons** to **v0.0.119**
+- Updated **input** to **v0.6.128**
+- Updated **modal** to **v0.0.92**
+- Updated **scroll-view** to **v0.5.124**
+- Updated **state** to **v0.0.120**
+- Updated **tag-picker** to **v0.0.124**
+- Updated **text-area** to **v0.1.129**
+- Updated **time-picker** to **v0.0.115**
+- Updated **toggle** to **v0.0.113**
+- Updated **toggle-group** to **v0.0.113**
+- Updated **topographic-background** to **v0.0.47**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.9) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.126**
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **date-picker** to **v0.5.129**
+- Updated **drawer** to **v0.1.126**
+- Updated **field** to **v0.5.127**
+- Updated **file-picker** to **v0.5.128**
+- Updated **form** to **v0.9.119**
+- Updated **icons** to **v0.0.118**
+- Updated **input** to **v0.6.127**
+- Updated **modal** to **v0.0.91**
+- Updated **scroll-view** to **v0.5.123**
+- Updated **state** to **v0.0.119**
+- Updated **tag-picker** to **v0.0.123**
+- Updated **text-area** to **v0.1.128**
+- Updated **time-picker** to **v0.0.114**
+- Updated **toggle** to **v0.0.112**
+- Updated **toggle-group** to **v0.0.112**
+- Updated **topographic-background** to **v0.0.46**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.8) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.125**
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **date-picker** to **v0.5.128**
+- Updated **drawer** to **v0.1.125**
+- Updated **field** to **v0.5.126**
+- Updated **file-picker** to **v0.5.127**
+- Updated **form** to **v0.9.118**
+- Updated **icons** to **v0.0.117**
+- Updated **input** to **v0.6.126**
+- Updated **modal** to **v0.0.90**
+- Updated **scroll-view** to **v0.5.122**
+- Updated **state** to **v0.0.118**
+- Updated **tag-picker** to **v0.0.122**
+- Updated **text-area** to **v0.1.127**
+- Updated **time-picker** to **v0.0.113**
+- Updated **toggle** to **v0.0.111**
+- Updated **toggle-group** to **v0.0.111**
+- Updated **topographic-background** to **v0.0.45**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.7) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.124**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **date-picker** to **v0.5.127**
+- Updated **drawer** to **v0.1.124**
+- Updated **field** to **v0.5.125**
+- Updated **file-picker** to **v0.5.126**
+- Updated **form** to **v0.9.117**
+- Updated **icons** to **v0.0.116**
+- Updated **input** to **v0.6.125**
+- Updated **modal** to **v0.0.89**
+- Updated **scroll-view** to **v0.5.121**
+- Updated **state** to **v0.0.117**
+- Updated **tag-picker** to **v0.0.121**
+- Updated **text-area** to **v0.1.126**
+- Updated **time-picker** to **v0.0.112**
+- Updated **toggle** to **v0.0.110**
+- Updated **toggle-group** to **v0.0.110**
+- Updated **topographic-background** to **v0.0.44**
+
 ## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.6) (12/03/2026)
 
 ### Updated Dependencies

@@ -42,7 +42,7 @@ function tokenColors(tokens: Record<string, any>) {
   };
 }
 
-const CYCLONE_BLUE = "#a5f3fc";
+const CYCLONE_TEAL = "#46ecd5";
 
 const config: UserConfig = defineConfig({
   skipCache: true,
@@ -71,7 +71,7 @@ const config: UserConfig = defineConfig({
 
         const theme = paletteToTheme({
           name: "dark",
-          primary: CYCLONE_BLUE,
+          primary: CYCLONE_TEAL,
           secondary: color("emphasis"),
           tertiary: color("ink"),
           text: color("ink"),
@@ -95,25 +95,25 @@ const config: UserConfig = defineConfig({
             ...colors,
             border: {
               ...colors.border,
-              banner: CYCLONE_BLUE
+              banner: CYCLONE_TEAL
             },
             text: {
               ...colors.text,
               // Match the banner icon (rendered with the header color), header and footer to the outline
               banner: {
-                title: CYCLONE_BLUE,
+                title: CYCLONE_TEAL,
                 command: color("base.primary"),
                 description: color("subtle"),
-                icon: CYCLONE_BLUE,
-                header: CYCLONE_BLUE,
-                footer: CYCLONE_BLUE
+                icon: CYCLONE_TEAL,
+                header: CYCLONE_TEAL,
+                footer: CYCLONE_TEAL
               },
               tags: {
                 $default: color("brand.primary"),
                 utility: color("subtle"),
                 deprecated: color("danger.primary"),
                 experimental: color("discovery.primary"),
-                designSystem: CYCLONE_BLUE,
+                designSystem: CYCLONE_TEAL,
                 ai: color("discovery.primary"),
                 mcp: color("discovery.primary"),
                 tokens: "#FF6693",

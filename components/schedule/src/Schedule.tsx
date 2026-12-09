@@ -19,17 +19,19 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
 import { ChevronLeft, ChevronRight, Plus } from "@cyclone-ui/icons";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { ClientFileResult } from "@cyclone-ui/state";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
-import { View } from "@tamagui/core";
+import { View, withStaticProperties } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScheduleEventDrawer } from "./ScheduleEventDrawer";
 import { ScheduleEventModal } from "./ScheduleEventModal";
 import type {
@@ -56,7 +58,7 @@ export interface ScheduleEvent {
    * @defaultValue "brand"
    */
   theme?: string;
-  /** Who is invited. */
+  /** Who is invited: addresses, or `Name <address>`. */
   attendees?: string[];
   /** Where to meet, such as a video call link. */
   link?: string;
@@ -66,7 +68,7 @@ export interface ScheduleEvent {
   attachments?: ClientFileResult[];
 }
 
-export interface ScheduleProps extends Omit<ViewProps, "children"> {
+export interface ScheduleProps extends ViewProps {
   /** The events. Makes the schedule controlled. */
   events?: ScheduleEvent[];
   /** The initial events when uncontrolled. */
@@ -90,15 +92,22 @@ export interface ScheduleProps extends Omit<ViewProps, "children"> {
   /**
    * The first hour on the rail.
    *
-   * @defaultValue 8
+   * @defaultValue 0
    */
   startHour?: number;
   /**
    * The hour the day ends, after the last one on the rail.
    *
-   * @defaultValue 18
+   * @defaultValue 24
    */
   endHour?: number;
+  /**
+   * The hour the grid first scrolls to, when the rail is taller than the
+   * schedule.
+   *
+   * @defaultValue 8
+   */
+  scrollToHour?: number;
   /**
    * Shows Saturday and Sunday.
    *
@@ -109,6 +118,12 @@ export interface ScheduleProps extends Omit<ViewProps, "children"> {
   onEventPress?: (event: ScheduleEvent) => void;
   /** The locale for dates and times. Defaults to the browser's. */
   locale?: string;
+  /**
+   * People the appointment form's Attendees field suggests by name or
+   * address, with their avatars. The details drawer shows attendees who are
+   * one of them by name.
+   */
+  users?: readonly UserPickerUser[];
   /**
    * The color of the chrome: the header around the grid. A color token or a
    * CSS color.
@@ -122,6 +137,18 @@ export interface ScheduleProps extends Omit<ViewProps, "children"> {
    * covers the rest.
    */
   chromeBackground?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
+  /**
+   * Custom header actions, such as `Schedule.HeaderAction`s, shown before the
+   * Day/Week switch.
+   */
+  children?: ReactNode;
 }
 
 const NO_EVENTS: ScheduleEvent[] = [];
@@ -151,15 +178,20 @@ const pressable = (onPress: () => void, label?: string) => ({
   onPress
 });
 
-const IconButton = ({
-  label,
-  onPress,
-  children
-}: {
+export interface ScheduleHeaderActionProps extends ButtonProps {
+  /** The tooltip and accessible name. */
   label: string;
-  onPress: () => void;
-  children: ReactNode;
-}) => (
+}
+
+/**
+ * A small ghost icon button with a tooltip, for the header: pass it to
+ * `Schedule` as a child. Its child is the icon.
+ */
+export const ScheduleHeaderAction = ({
+  label,
+  children,
+  ...props
+}: ScheduleHeaderActionProps) => (
   <Button
     aria-label={label}
     tooltip={label}
@@ -167,7 +199,7 @@ const IconButton = ({
     size="sm"
     circular={true}
     flexGrow={0}
-    onPress={onPress}>
+    {...props}>
     <Button.Icon>{children}</Button.Icon>
   </Button>
 );
@@ -224,15 +256,7 @@ const EventBlock = ({
   </View>
 );
 
-/**
- * A large calendar of a week (or a day) with an hour rail, in the style of a
- * timeline: events are blocks sized to their times, side by side where they
- * overlap, and a line marks the current time. The header pages between weeks
- * or days, switches the view, and opens the New appointment form, which adds
- * an event. Pressing an event opens its details in a drawer, which
- * edits or removes it.
- */
-export const Schedule = ({
+const ScheduleRoot = ({
   events: eventsProp,
   defaultEvents = NO_EVENTS,
   onEventsChange,
@@ -242,13 +266,17 @@ export const Schedule = ({
   view: viewProp,
   defaultView = "week",
   onViewChange,
-  startHour = 8,
-  endHour = 18,
+  startHour = 0,
+  endHour = 24,
+  scrollToHour = 8,
   weekends = false,
   onEventPress,
   locale,
+  users,
   chromeColor = "elevated",
   chromeBackground,
+  fullScreen = false,
+  children,
   ...props
 }: ScheduleProps) => {
   const [events, setEvents] = useControllableState({
@@ -279,6 +307,17 @@ export const Schedule = ({
     return () => clearInterval(timer);
   }, []);
 
+  // Opens on the working day; the rest of the rail is a scroll away.
+  const scrollRef = useRef<{
+    scrollTo: (options: { y: number; animated: boolean }) => void;
+  } | null>(null);
+  useEffect(() => {
+    scrollRef.current?.scrollTo({
+      y: Math.max(0, scrollToHour - startHour) * HOUR_HEIGHT,
+      animated: false
+    });
+  }, [scrollToHour, startHour]);
+
   const shown = date ?? now;
   const days = getScheduleDays(shown, view, weekends);
   const hours = Array.from(
@@ -305,10 +344,12 @@ export const Schedule = ({
       flexDirection="column"
       minHeight={0}
       overflow="hidden"
-      borderRadius="container"
-      borderWidth={1}
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
       backgroundColor={chromeColor as never}
+      // The full day is taller than this, so the grid scrolls.
+      maxHeight={fullScreen ? "100dvh" : 720}
       {...props}>
       {chromeBackground ? (
         <View
@@ -332,19 +373,23 @@ export const Schedule = ({
         paddingVertical="3xl"
         borderBottomWidth={1}
         borderBottomColor="hairline">
-        <View flexDirection="row" alignItems="center" gap="md">
-          <IconButton
-            label={`Previous ${unit}`}
-            onPress={() =>
-              setDate(stepScheduleDate(shown, view, -1, weekends))
-            }>
-            <ChevronLeft />
-          </IconButton>
-          <IconButton
-            label={`Next ${unit}`}
-            onPress={() => setDate(stepScheduleDate(shown, view, 1, weekends))}>
-            <ChevronRight />
-          </IconButton>
+        <View flexDirection="row" alignItems="center" gap="2xl">
+          <View flexDirection="row" alignItems="center" gap="md">
+            <ScheduleHeaderAction
+              label={`Previous ${unit}`}
+              onPress={() =>
+                setDate(stepScheduleDate(shown, view, -1, weekends))
+              }>
+              <ChevronLeft />
+            </ScheduleHeaderAction>
+            <ScheduleHeaderAction
+              label={`Next ${unit}`}
+              onPress={() =>
+                setDate(stepScheduleDate(shown, view, 1, weekends))
+              }>
+              <ChevronRight />
+            </ScheduleHeaderAction>
+          </View>
           <Button
             variant="outlined"
             size="sm"
@@ -364,6 +409,11 @@ export const Schedule = ({
           aria-live="polite">
           {formatScheduleRange(days, locale)}
         </BodyText>
+        {children ? (
+          <View flexDirection="row" alignItems="center" gap="md">
+            {children}
+          </View>
+        ) : null}
         <ToggleGroup
           aria-label="View"
           size="sm"
@@ -384,7 +434,8 @@ export const Schedule = ({
         </ToggleGroup>
         <ScheduleEventModal
           defaultDate={days.find(day => isSameDay(day, now)) ?? days[0]}
-          onSave={event => setEvents([...events, event])}>
+          onSave={event => setEvents([...events, event])}
+          users={users}>
           <Button variant="primary" size="sm" flexGrow={0}>
             <Button.Icon>
               <Plus variant="bold" />
@@ -394,6 +445,7 @@ export const Schedule = ({
         </ScheduleEventModal>
       </View>
       <ScrollView
+        ref={scrollRef as never}
         size="lg"
         flexShrink={1}
         minHeight={0}
@@ -533,6 +585,7 @@ export const Schedule = ({
         event={details}
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
+        users={users}
         onSave={edited => {
           setEvents(
             events.map(item => (item.id === edited.id ? edited : item))
@@ -548,3 +601,17 @@ export const Schedule = ({
     </View>
   );
 };
+
+/**
+ * A large calendar of a week (or a day) with an hour rail, in the style of a
+ * timeline: events are blocks sized to their times, side by side where they
+ * overlap, and a line marks the current time. The header pages between weeks
+ * or days, switches the view, and opens the New appointment form, which adds
+ * an event. Pressing an event opens its details in a drawer, which
+ * edits or removes it. Children are custom header actions, such as
+ * `Schedule.HeaderAction`s (`ScheduleHeaderAction` in React Server
+ * Components, where `Schedule.HeaderAction` is undefined).
+ */
+export const Schedule = withStaticProperties(ScheduleRoot, {
+  HeaderAction: ScheduleHeaderAction
+});

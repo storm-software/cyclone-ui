@@ -237,16 +237,25 @@ export const Invalid: Story = {
       "4242424242424241"
     );
     await userEvent.type(canvas.getByLabelText(/Expiry date/), "0120");
-
-    // Errors are only reported once the field is left.
     await userEvent.type(canvas.getByLabelText(/Security code/), "12");
+    await userEvent.tab();
+
+    // Errors are only reported once the form is submitted.
+    await new Promise(resolve => {
+      setTimeout(resolve, 300);
+    });
+    await expect(canvas.queryByText("Card has expired")).toBeNull();
+    // No submit button here (and no DOM lib in story types): submit directly.
+    (
+      canvasElement as unknown as {
+        querySelector: (selector: "form") => { requestSubmit: () => void };
+      }
+    )
+      .querySelector("form")
+      .requestSubmit();
     await expect(
       await canvas.findByText("Card has expired")
     ).toBeInTheDocument();
-    await expect(
-      canvas.queryByText("Security code must be 3 digits")
-    ).toBeNull();
-    await userEvent.tab();
     await expect(
       await canvas.findByText("Security code must be 3 digits")
     ).toBeInTheDocument();
@@ -283,6 +292,8 @@ export const Disabled: Story = {
     disabled: true
   }
 };
+
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
 
 export const SmallSize: Story = { args: { size: "sm" } };
 

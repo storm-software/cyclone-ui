@@ -84,6 +84,13 @@ export const Base: Story = {
   }
 };
 
+export const ExtraSmall: Story = {
+  args: {
+    ...Base.args,
+    size: "xs"
+  }
+};
+
 export const Small: Story = {
   args: {
     ...Base.args,

@@ -2,6 +2,176 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.141](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **sheet** to **v0.0.140**
+
+## [0.1.140](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **sheet** to **v0.0.139**
+
+## [0.1.139](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **sheet** to **v0.0.138**
+
+## [0.1.138](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **sheet** to **v0.0.137**
+
+## [0.1.137](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **icons** to **v0.0.129**
+- Updated **sheet** to **v0.0.136**
+
+## [0.1.136](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **icons** to **v0.0.128**
+- Updated **sheet** to **v0.0.135**
+
+## [0.1.135](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **sheet** to **v0.0.134**
+
+## [0.1.134](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **icons** to **v0.0.126**
+- Updated **sheet** to **v0.0.133**
+
+## [0.1.133](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **sheet** to **v0.0.132**
+
+## [0.1.132](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.132) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **sheet** to **v0.0.131**
+
+## [0.1.131](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.131) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **sheet** to **v0.0.130**
+
+## [0.1.130](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.130) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **icons** to **v0.0.122**
+- Updated **sheet** to **v0.0.129**
+
+## [0.1.129](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **sheet** to **v0.0.128**
+
+## [0.1.128](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **icons** to **v0.0.120**
+- Updated **sheet** to **v0.0.127**
+
+## [0.1.127](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **sheet** to **v0.0.126**
+
+## [0.1.126](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **icons** to **v0.0.118**
+- Updated **sheet** to **v0.0.125**
+
+## [0.1.125](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **sheet** to **v0.0.124**
+
+## [0.1.124](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **icons** to **v0.0.116**
+- Updated **sheet** to **v0.0.123**
+
 ## [0.1.123](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.123) (12/03/2026)
 
 ### Updated Dependencies

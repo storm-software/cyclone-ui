@@ -54,6 +54,8 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Field](./field.md) | A form field wrapper that connects a control to Cyclone UI form state and provides Field.Label, Field.Link, Field.Details, Field.Icon and Field.ThemeIcon parts. |
 | [Input](./input.md) | A composable text input with Input.TextBox, Input.TextBox.Value, Input.Separator and Input.Trigger (with Icon and Text) subcomponents. |
 | [Text Area](./text-area.md) | A multiline text input that renders a textarea with 3 rows by default and uses the same tokens as the Cyclone UI Input. |
+| [Markdown Editor](./markdown-editor.md) | A Markdown editor with Write, Split and Preview views, a live word count, and a preview that renders Markdown with Cyclone UI components. |
+| [Rich Text Editor](./rich-text-editor.md) | A rich text editor built on Tiptap, with a block menu, format toggles, a link popover, Markdown shortcuts, and live word, character and reading-time counts. |
 | [Checkbox](./checkbox.md) | A themed checkbox built on the Tamagui Checkbox, showing a check or a minus indicator for the indeterminate state. |
 | [Radio Group](./radio-group.md) | A RadioGroup compound component (RadioGroup.Item) built on Tamagui's radio group. |
 | [Switch](./switch.md) | A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled state. |
@@ -72,9 +74,11 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Time Picker](./time-picker.md) | A time input with a masked text box and a clock popover whose hand can be pressed or dragged to pick the hour and minutes. |
 | [Calendar](./calendar.md) | A stand-alone calendar with day, month and year views that selects a single date or a start and end date range. |
 | [Color Picker](./color-picker.md) | A color input with a swatch trigger that opens a popover to pick the color from an area, sliders, channel fields and preset swatches. |
+| [Color Swatches](./color-swatches.md) | A row of preset color swatches for picking one color, used on its own, in a Field, or in the Color Picker popover. |
 | [Color Area](./color-area.md) | A 2D color picker, built on the React Stately color model, for selecting two channels of a color from a gradient area by dragging a thumb or using the keyboard. |
 | [File Picker](./file-picker.md) | A file and image picker with a dashed drop zone that supports drag and drop on the web and the native document picker on mobile. |
 | [Tag Picker](./tag-picker.md) | A TagPicker input that turns typed text into removable tags. |
+| [Multi Input](./multi-input.md) | A free-form input for several values, shown as removable pills, with autocomplete suggestions. |
 | [Rating](./rating.md) | A row of icons, stars by default, for displaying or selecting a rating. |
 | [Manual Address Input](./manual-address-input.md) | A set of form fields for entering a postal address by hand that adapts to the selected country. |
 
@@ -92,6 +96,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Progress](./progress.md) | A themed progress bar built on the Tamagui Progress, with an animated indicator. |
 | [Circular Progress](./circular-progress.md) | A circular progress indicator drawn with SVG on top of Tamagui's Progress primitive. |
 | [Skeleton](./skeleton.md) | A skeleton component for loading states. |
+| [Empty](./empty.md) | An empty state with an icon or avatar, a title, a description, and the actions that fill it. |
 | [Spinner](./spinner.md) | A Spinner component that renders the React Native ActivityIndicator inside a Tamagui YStack. |
 
 ## Overlays
@@ -131,7 +136,14 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Notifications](./notifications.md) | A notification center that groups the user's notifications by day, with All, Unread, and Mentions filters, a Mark all read button, and buttons to mark each one read or unread and to dismiss it. |
 | [Chat Client](./chat-client.md) | A team chat block for a Matrix-style server: channels, direct conversations, and invitations with search and unread counts; messages grouped by day and author with reactions, replies, threads, edits, and read receipts; and a composer for text, emoji, and files. |
 | [OAuth Consent](./oauth-consent.md) | An OAuth consent screen that asks the user to let an app access their account, with a workspace picker, the permissions asked for, and Cancel and Authorize buttons. |
+| [API Key Table](./api-key-table.md) | A table for managing API keys, with masked keys that reveal and copy, service keys that never show in full, and a menu to rotate or revoke each key. |
+| [User Profile](./user-profile.md) | A profile card for a person, with a cover image, an avatar, follower counts and actions, their name and job title, and About, Location, Social accounts, Skills, and Experience sections, with optional tabs beside Profile. |
+| [Chat Widget](./chat-widget.md) | Chats in the bottom-right corner of the page: a taskbar of avatars with unread counts (up to four, or the three most recent and the rest in a menu) that expand into a chat panel with messages, files, quick replies, and a composer. |
 | [Onboarding](./onboarding.md) | A step-by-step block that walks new users through an application, with a step indicator, a feature carousel, numbered tips, and Back and Next buttons. |
+| [Incident](./incident.md) | An incident's details and response, with its severity, status, and milestones, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders, and the error budget spent. |
+| [System Alerts](./system-alerts.md) | An inbox of system alerts with firing and pending counts, state filters, and a search, where each alert shows its rule, incident link, recent samples, and value, and opens to Mark resolved and Silence buttons. |
+| [System Status](./system-status.md) | A status page with a headline for the system's health, the average uptime over 30, 60, or 90 days, and a row per service with its uptime, a heartbeat chart of its days, and links to its incidents. |
+| [System Monitor](./system-monitor.md) | A platform health dashboard with a Live mark, a window picker and Refresh button, headline metrics with their change, a chart beside recent incident activity, and a System Status below. |
 | [Tabs](./tabs.md) | A tabbed interface with Header.Item triggers and Content.Item panels. |
 | [Accordion](./accordion.md) | A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. |
 | [Collapsible](./collapsible.md) | A single disclosure panel built on Accordion, with Collapsible.Header and Collapsible.Content subcomponents and a chevron icon. |
@@ -150,6 +162,22 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Radar Chart](./radar-chart.md) | A composable radar chart built on Recharts and the shared Cyclone chart parts. |
 | [Radial Chart](./radial-chart.md) | A composable radial bar chart built on Recharts and the shared Cyclone chart parts. |
 | [Sankey Chart](./sankey-chart.md) | A composable Sankey diagram built on Recharts and the shared Cyclone chart parts. |
+| [Heartbeat Chart](./heartbeat-chart.md) | A row of uptime bars colored by a monitored service's health, with a details card for each bar. |
+| [Heatmap Chart](./heatmap-chart.md) | A GitHub-style calendar heatmap built on Recharts, with one square per day colored by its value. |
+| [TradingView Chart](./trading-view-chart.md) | A TradingView Lightweight Charts chart (candlestick, bar, line, area, baseline, histogram or custom series) drawn in the Cyclone chart style. |
+
+## Workflow
+
+| Component | Purpose |
+| --- | --- |
+| [Workflow](./workflow.md) | A React Flow canvas in the active Cyclone theme for building workflow editors, with a dot grid, controls, and a minimap. |
+| [Workflow Node](./workflow-node.md) | A card for React Flow custom nodes: a kind tab, a header with icon, heading, tag, and actions menu, a description, a body panel, chips, footer stats, a run status ring, an appendix, and a tooltip. |
+| [Workflow Handle](./workflow-handle.md) | A React Flow connection point, with a labeled variant and a variant with a button at the end of a line. |
+| [Workflow Nodes](./workflow-nodes.md) | Ready-made nodes built on Workflow Node: a database schema node and a placeholder node. |
+| [Workflow Group Node](./workflow-group-node.md) | A group node for a sub-flow, with a label and optional icon in a corner, colored by a theme or a data color. |
+| [Workflow Edge](./workflow-edge.md) | Custom React Flow edges: an edge with a button, an edge that shows a value from its source node, and an animated SVG edge. |
+| [Workflow Controls](./workflow-controls.md) | Canvas controls: a node search box, a zoom slider, and a zoom select. |
+| [Workflow DevTools](./workflow-devtools.md) | A node inspector, change logger, and viewport logger for debugging a workflow canvas. |
 
 ## Text
 

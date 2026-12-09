@@ -18,7 +18,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
-import { Edit } from "@cyclone-ui/icons";
+import { Edit, MapMarker } from "@cyclone-ui/icons";
 import {
   Table,
   TableBooleanCell,
@@ -370,6 +370,7 @@ export const CopyCell: Story = {
   }
 };
 
+/** Hover or focus Andy Loren's avatar for a card about them (`details`). */
 export const AvatarCell: Story = {
   render: () => (
     <View padding="xl">
@@ -395,6 +396,11 @@ export const AvatarCell: Story = {
                 src="https://i.pravatar.cc/150?img=2"
                 status="success"
                 statusLabel="Online"
+                details={{
+                  username: "andy_dev",
+                  description: "Frontend engineer on the dashboard team.",
+                  items: [{ icon: MapMarker, label: "Austin, Texas" }]
+                }}
               />
             </Table.Cell>
           </Table.Row>

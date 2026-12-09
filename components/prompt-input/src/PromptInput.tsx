@@ -22,7 +22,14 @@ import type { AttachmentProps } from "@cyclone-ui/attachment";
 import { Attachment } from "@cyclone-ui/attachment";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import { ArrowUp, Loading, Plus, Square } from "@cyclone-ui/icons";
+import {
+  ArrowUp,
+  AudioLines,
+  Loading,
+  Microphone,
+  Plus,
+  Square
+} from "@cyclone-ui/icons";
 import { InputValue } from "@cyclone-ui/input/InputValue";
 import type { GetProps, TamaguiElement, ViewProps } from "@tamagui/core";
 import {
@@ -41,7 +48,16 @@ import type {
   ReactNode,
   RefObject
 } from "react";
-import { createContext, forwardRef, use, useRef, useState } from "react";
+import {
+  createContext,
+  forwardRef,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 
 /** The status of a chat, as the AI SDK's `useChat` reports it. */
 export type ChatStatus = "submitted" | "streaming" | "ready" | "error";
@@ -89,6 +105,8 @@ export interface PromptInputContextValue {
   openFileDialog: () => void;
   status: ChatStatus;
   onStop?: () => void;
+  /** Turns recorded speech into text; see `PromptInputProps.onTranscribe`. */
+  onTranscribe?: (audio: Blob) => string | Promise<string>;
   /** Whether there is text or a file to send and no reply is on its way. */
   canSend: boolean;
   /** Sends the message, as the form's submit does. */
@@ -175,6 +193,13 @@ export type PromptInputProps = Omit<ViewProps, "onSubmit"> & {
   /** Called when attached files are turned away. */
   onError?: (error: PromptInputError) => void;
   /**
+   * Turns a recording into text, such as with a speech-to-text API. While set
+   * (on the web), the footer shows a microphone button: pressing it records,
+   * pressing it again stops, and the text this returns is added to the
+   * message.
+   */
+  onTranscribe?: (audio: Blob) => string | Promise<string>;
+  /**
    * Custom parts. Defaults to a `PromptInput.Header`, a `PromptInput.Textarea`
    * and a `PromptInput.Footer` with an attach and a submit button.
    */
@@ -200,6 +225,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
       maxFiles,
       maxFileSize,
       onError,
+      onTranscribe,
       children,
       ...props
     },
@@ -219,80 +245,119 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
     const canSend =
       !isGenerating(status) && (text.trim() !== "" || files.length > 0);
 
-    const add = (incoming: File[] | FileList) => {
-      const all = Array.from(incoming);
-      const accepted = all.filter(file => matchesAccept(file, accept));
-      if (accepted.length < all.length) {
-        onError?.({
-          code: "accept",
-          message: "Some files are not an accepted type."
-        });
-      }
-      const sized = accepted.filter(
-        file => maxFileSize === undefined || file.size <= maxFileSize
-      );
-      if (sized.length < accepted.length) {
-        onError?.({
-          code: "max_file_size",
-          message: "Some files are larger than the maximum size."
-        });
-      }
-      const room =
-        maxFiles === undefined
-          ? sized.length
-          : Math.max(maxFiles - files.length, 0);
-      if (room < sized.length) {
-        onError?.({
-          code: "max_files",
-          message: "Too many files. Some were not attached."
-        });
-      }
-      if (room > 0 && sized.length > 0) {
-        setFiles(current => [
-          ...current,
-          ...sized
-            .slice(0, room)
-            .map(file => ({ id: String(nextIdRef.current++), file }))
-        ]);
-      }
-    };
+    const add = useCallback(
+      (incoming: File[] | FileList) => {
+        const all = Array.from(incoming);
+        const accepted = all.filter(file => matchesAccept(file, accept));
+        if (accepted.length < all.length) {
+          onError?.({
+            code: "accept",
+            message: "Some files are not an accepted type."
+          });
+        }
+        const sized = accepted.filter(
+          file => maxFileSize === undefined || file.size <= maxFileSize
+        );
+        if (sized.length < accepted.length) {
+          onError?.({
+            code: "max_file_size",
+            message: "Some files are larger than the maximum size."
+          });
+        }
+        const room =
+          maxFiles === undefined
+            ? sized.length
+            : Math.max(maxFiles - files.length, 0);
+        if (room < sized.length) {
+          onError?.({
+            code: "max_files",
+            message: "Too many files. Some were not attached."
+          });
+        }
+        if (room > 0 && sized.length > 0) {
+          setFiles(current => [
+            ...current,
+            ...sized
+              .slice(0, room)
+              .map(file => ({ id: String(nextIdRef.current++), file }))
+          ]);
+        }
+      },
+      [accept, files.length, maxFileSize, maxFiles, onError]
+    );
 
-    const submit = async (event?: FormEvent<HTMLFormElement>) => {
-      event?.preventDefault();
-      // Only the submit button and Enter send: a `<button>` without a `type`
-      // (such as one in a custom header) submits its form too.
-      const submitter = (event?.nativeEvent as SubmitEvent | undefined)
-        ?.submitter;
-      if (!canSend || (submitter && submitter.getAttribute("type") !== "submit")) {
-        return;
-      }
-      const message = {
-        text,
-        files: await Promise.all(files.map(({ file }) => toFilePart(file)))
-      };
-      await onSubmit?.(message, event);
-      setText("");
+    const remove = useCallback((id: string) => {
+      setFiles(current => current.filter(file => file.id !== id));
+    }, []);
+
+    const clear = useCallback(() => {
       setFiles([]);
-      // Back to the text box for the next message: a pressed submit button
-      // is disabled once the text clears, which drops focus.
-      textareaRef.current?.focus();
-    };
+    }, []);
 
-    const context: PromptInputContextValue = {
-      text,
-      setText,
-      files,
-      add,
-      remove: id => setFiles(current => current.filter(file => file.id !== id)),
-      clear: () => setFiles([]),
-      openFileDialog: () => inputRef.current?.click(),
-      status,
-      onStop,
-      canSend,
-      submit,
-      textareaRef,
-      setFocused
-    };
+    const openFileDialog = useCallback(() => {
+      inputRef.current?.click();
+    }, []);
+
+    const submit = useCallback(
+      async (event?: FormEvent<HTMLFormElement>) => {
+        event?.preventDefault();
+        // Only the submit button and Enter send: a `<button>` without a `type`
+        // (such as one in a custom header) submits its form too.
+        const submitter = (event?.nativeEvent as SubmitEvent | undefined)
+          ?.submitter;
+        if (
+          !canSend ||
+          (submitter && submitter.getAttribute("type") !== "submit")
+        ) {
+          return;
+        }
+        const message = {
+          text,
+          files: await Promise.all(files.map(({ file }) => toFilePart(file)))
+        };
+        await onSubmit?.(message, event);
+        setText("");
+        setFiles([]);
+        // Back to the text box for the next message: a pressed submit button
+        // is disabled once the text clears, which drops focus.
+        textareaRef.current?.focus();
+      },
+      [canSend, files, onSubmit, setText, text]
+    );
+
+    const context = useMemo<PromptInputContextValue>(
+      () => ({
+        text,
+        setText,
+        files,
+        add,
+        remove,
+        clear,
+        openFileDialog,
+        status,
+        onStop,
+        onTranscribe,
+        canSend,
+        submit,
+        textareaRef,
+        setFocused
+      }),
+      [
+        add,
+        canSend,
+        clear,
+        files,
+        onStop,
+        onTranscribe,
+        openFileDialog,
+        remove,
+        setFocused,
+        setText,
+        status,
+        submit,
+        text
+      ]
+    );
 
     return (
       <PromptInputContext value={context}>
@@ -310,7 +375,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
               ? "hairline-active"
               : "hairline hover:hairline-hovered"
           }
-          boxShadow={focused ? "ring-offset" : "none"}
+          boxShadow={focused ? "ring" : "none"}
           transition="200ms"
           {...(isWeb &&
             ({
@@ -360,6 +425,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
               <PromptInputFooter>
                 <PromptInputTools>
                   <PromptInputAddAttachments />
+                  <PromptInputMicrophone />
                 </PromptInputTools>
                 <PromptInputSubmit />
               </PromptInputFooter>
@@ -590,6 +656,110 @@ const PromptInputAddAttachments = forwardRef<
 
 PromptInputAddAttachments.displayName = "PromptInput.AddAttachments";
 
+export type PromptInputMicrophoneProps = ButtonProps;
+
+/**
+ * A round ghost button that dictates the message: a microphone that starts
+ * recording, sound bars while it records (press again to stop) and a spinner
+ * while `onTranscribe` turns the recording into text. It renders nothing
+ * without `onTranscribe`, and on native.
+ */
+const PromptInputMicrophone = forwardRef<
+  TamaguiElement,
+  PromptInputMicrophoneProps
+>(({ onPress, ...props }, forwardedRef) => {
+  const { onTranscribe, setText, textareaRef } = usePromptInput();
+  const [state, setState] = useState<"idle" | "recording" | "transcribing">(
+    "idle"
+  );
+  const recorderRef = useRef<MediaRecorder | null>(null);
+
+  // Leaving mid-recording turns the microphone off and drops the recording.
+  useEffect(
+    () => () => {
+      const recorder = recorderRef.current;
+      if (recorder) {
+        recorder.onstop = null;
+        recorder.stream.getTracks().forEach(track => track.stop());
+      }
+    },
+    []
+  );
+
+  if (!isWeb || !onTranscribe) return null;
+
+  const start = async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const recorder = new MediaRecorder(stream);
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = event => chunks.push(event.data);
+    recorder.onstop = async () => {
+      recorderRef.current = null;
+      stream.getTracks().forEach(track => track.stop());
+      setState("transcribing");
+      try {
+        const transcript = (
+          await onTranscribe(new Blob(chunks, { type: recorder.mimeType }))
+        ).trim();
+        // The text box's value now, in case it was edited while recording.
+        const current = textareaRef.current?.value.trimEnd() ?? "";
+        if (transcript) {
+          setText(current ? `${current} ${transcript}` : transcript);
+        }
+      } finally {
+        setState("idle");
+        textareaRef.current?.focus();
+      }
+    };
+    recorderRef.current = recorder;
+    recorder.start();
+    setState("recording");
+  };
+
+  const label =
+    state === "recording"
+      ? "Stop recording"
+      : state === "transcribing"
+        ? "Transcribing"
+        : "Dictate";
+
+  return (
+    <Button
+      ref={forwardedRef}
+      variant="ghost"
+      size="sm"
+      circular={true}
+      flexGrow={0}
+      aria-label={label}
+      aria-pressed={state === "recording"}
+      disabled={state === "transcribing"}
+      tooltip={label}
+      {...props}
+      onPress={event => {
+        onPress?.(event);
+        if (state === "recording") {
+          recorderRef.current?.stop();
+        } else if (state === "idle") {
+          // ponytail: a refused microphone leaves the button idle; surface it
+          // through `onError` if people need to be told why.
+          start().catch(() => setState("idle"));
+        }
+      }}>
+      <Button.Icon>
+        {state === "recording" ? (
+          <AudioLines variant="loop" />
+        ) : state === "transcribing" ? (
+          <Loading />
+        ) : (
+          <Microphone />
+        )}
+      </Button.Icon>
+    </Button>
+  );
+});
+
+PromptInputMicrophone.displayName = "PromptInput.Microphone";
+
 export type PromptInputSubmitProps = ButtonProps;
 
 /**
@@ -644,6 +814,7 @@ export const PromptInput = withStaticProperties(PromptInputRoot, {
   Footer: PromptInputFooter,
   Tools: PromptInputTools,
   AddAttachments: PromptInputAddAttachments,
+  Microphone: PromptInputMicrophone,
   Submit: PromptInputSubmit
 });
 
@@ -656,6 +827,7 @@ export {
   PromptInputAttachment,
   PromptInputFooter,
   PromptInputHeader,
+  PromptInputMicrophone,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools

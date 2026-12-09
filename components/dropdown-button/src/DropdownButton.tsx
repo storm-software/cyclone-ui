@@ -20,6 +20,7 @@
 
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import type { ContextMenuContentProps } from "@cyclone-ui/context-menu";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { ChevronDown } from "@cyclone-ui/icons";
 import type { TamaguiElement } from "@tamagui/core";
@@ -56,6 +57,13 @@ export type DropdownButtonProps = ButtonProps & {
    */
   onValueChange?: (value: string) => void;
 
+  /**
+   * Called when the menu closes, before focus returns to the chevron. Call
+   * the event's `cancel()` to keep focus where an item moved it, such as a
+   * dialog the item opened.
+   */
+  onCloseAutoFocus?: ContextMenuContentProps["onCloseAutoFocus"];
+
   /** Render the main action using a specialized Button, preserving the joined surface. */
   renderButton?: (
     props: ButtonProps & { ref?: Ref<TamaguiElement> }
@@ -76,6 +84,7 @@ export const DropdownButton = ({
   menuLabel = "More options",
   value,
   onValueChange,
+  onCloseAutoFocus,
   variant,
   size,
   disabled,
@@ -123,7 +132,11 @@ export const DropdownButton = ({
       <ContextMenu
         open={open}
         onOpenChange={setOpen}
-        size={size === "sm" || size === "lg" ? size : "md"}
+        // `size` may be any string, which `===` doesn't narrow away.
+        size={
+          (["xs", "sm", "lg"] as const).find(menuSize => menuSize === size) ??
+          "md"
+        }
         placement="bottom-end"
         value={value}
         onValueChange={(selected: string) => {
@@ -154,7 +167,7 @@ export const DropdownButton = ({
             </Button.Icon>
           </Button>
         </ContextMenu.Trigger>
-        <ContextMenu.Content>
+        <ContextMenu.Content onCloseAutoFocus={onCloseAutoFocus}>
           <ContextMenu.Content.ScrollView>
             {items}
           </ContextMenu.Content.ScrollView>

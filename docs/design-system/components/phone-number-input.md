@@ -94,7 +94,7 @@ The examples are the stories in [`PhoneNumberInput.stories.tsx`](../../../compon
 | `Base` | A floating label and the default country `US`. The play test types a number, opens the country menu, searches for `United Kingdom`, selects it, and types a UK number. |
 | `Required`, `Description` | A required field (no `(Optional)` text), and an `above` label with a `Field.Details` description. |
 | `Disabled`, `DefaultValue` | A disabled field, and the initial value `+44 20 7123-4567`, which selects the UK. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message in each theme. `Error` uses `danger` and shows the message before blur. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message in each theme. `Error` uses `danger` and shows the message before submit. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

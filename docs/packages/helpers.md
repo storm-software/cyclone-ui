@@ -140,15 +140,15 @@ Values you set on the component, such as `color` and `fontStyle`, take precedenc
 
 ## Form-control sizes
 
-`FormControlSize` is `"sm" | "md" | "lg"`. Values in the table are in the order `sm`, `md`, `lg`.
+`FormControlSize` is `"xs" | "sm" | "md" | "lg"`. Values in the table are in the order `xs`, `sm`, `md`, `lg`.
 
 | Function | Result |
 | --- | --- |
-| `getFormSizeToken(size = "md", kind = "control")` | `control`: `8xl`, `10xl`, `12xl`. `compact`: `4xl`, `6xl`, `7xl`. |
-| `getFormSizeScale(size = "md")` | `32/42`, `1`, `52/42` |
-| `getFormFontScale(size = "md")` | `0.875`, `1`, `1.125` |
+| `getFormSizeToken(size = "md", kind = "control")` | `control`: `6xl`, `8xl`, `10xl`, `12xl`. `compact`: `2xl`, `4xl`, `6xl`, `7xl`. |
+| `getFormSizeScale(size = "md")` | `24/42`, `32/42`, `1`, `52/42` |
+| `getFormFontScale(size = "md")` | `0.75`, `0.875`, `1`, `1.125` |
 | `getFormFontSize(size, env, token = "md")` | Scaled font styles. `md` returns the unscaled styles. |
-| `formSizeVariants(style)` | A `styled.dynamic` variant for `sm`, `md`, and `lg` |
+| `formSizeVariants(style)` | A `styled.dynamic` variant for `xs`, `sm`, `md`, and `lg` |
 
 ## Color palettes
 

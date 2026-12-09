@@ -51,7 +51,7 @@ const STROKE_SCALE = 0.75;
 const BOLD_STROKE_SCALE: Record<string, number> = {
   confirm: 2,
   minus: 2,
-  plus: 2
+  plus: 1.5
 };
 
 /**
@@ -95,8 +95,19 @@ interface IconsSpec {
   icons: IconSpec[];
 }
 
+/**
+ * line-md icons left out of the package, because an `assets/` icon under another name replaced them.
+ */
+const EXCLUDED = new Set([
+  "email-opened",
+  "email-opened-alt",
+  "email-opened-multiple"
+]);
+
 // Identifiers exported by the hand-written modules
 const RESERVED = new Set([
+  "DeviceIcon",
+  "DeviceIconProps",
   "FileExtensionIcon",
   "FileExtensionIconProps",
   "FileIcon",
@@ -661,6 +672,7 @@ import * as vectors from "./vectors";
 
 export * from "./all";
 export * from "./create-icon";
+export * from "./DeviceIcon";
 export * from "./FileExtensionIcon";
 export * from "./FileIcon";
 ${spec.icons
@@ -775,7 +787,9 @@ export const generator = defineGenerator<IconsSpec, IconsOptions, string[]>({
       const icons = [
         ...(
           await readIcons(join(dirname(packagePath), "svg"), "line-md")
-        ).filter(icon => !overridden.has(icon.name)),
+        ).filter(
+          icon => !overridden.has(icon.name) && !EXCLUDED.has(icon.name)
+        ),
         ...assets
       ];
 

@@ -20,6 +20,8 @@
 
 import type { ColorAreaProps } from "@cyclone-ui/color-area";
 import { ColorArea } from "@cyclone-ui/color-area";
+import type { ColorSwatchesProps } from "@cyclone-ui/color-swatches";
+import { ColorSwatches } from "@cyclone-ui/color-swatches";
 import {
   FormControlContext,
   getFormSizeScale,
@@ -66,6 +68,8 @@ import {
 
 export type { Color, ColorChannel, ColorSpace } from "@react-stately/color";
 export { parseColor };
+// Spread into `swatches` to add to the default preset colors.
+export { DEFAULT_SWATCH_COLORS } from "@cyclone-ui/color-swatches";
 
 const LOCALE = Intl.DateTimeFormat().resolvedOptions().locale;
 /** The slider thumb diameter, which is also the track height. */
@@ -405,88 +409,24 @@ const ColorPickerChannelField = ({
   );
 };
 
-export interface ColorPickerSwatchesProps extends Omit<ViewProps, "children"> {
-  /** The preset colors, as hex, `rgb()`, `hsl()` or `hsb()` strings. */
-  colors: string[];
-}
+export type ColorPickerSwatchesProps = Omit<
+  ColorSwatchesProps,
+  "value" | "defaultValue" | "onChange"
+>;
 
-/** A row of preset colors; pressing one sets the picker's color. */
-const ColorPickerSwatches = ({
-  colors,
-  ...props
-}: ColorPickerSwatchesProps) => {
+/** A `ColorSwatches` row of preset colors; picking one sets the picker's color. */
+const ColorPickerSwatches = (props: ColorPickerSwatchesProps) => {
   const { color, setColor, disabled } = useColorPicker("Swatches");
-  const selected = color.toString("hexa");
 
   return (
-    <View
-      flexDirection="row"
-      flexWrap="wrap"
-      gap="xl"
-      aria-label="Swatches"
-      {...props}>
-      {colors.map(value => {
-        const swatch = toColor(value);
-        if (!swatch) {
-          return null;
-        }
-
-        const css = swatch.toString("css");
-        const pressed = swatch.toString("hexa") === selected;
-        const select = () => !disabled && setColor(swatch);
-
-        return (
-          <View
-            key={value}
-            role="button"
-            aria-label={swatch.getColorName(LOCALE)}
-            aria-pressed={pressed}
-            aria-disabled={disabled}
-            tabIndex={disabled ? -1 : 0}
-            width={20}
-            height={20}
-            borderRadius={100_000}
-            borderWidth={2}
-            borderColor={pressed ? css : "transparent"}
-            padding={pressed ? 2 : 0}
-            boxShadow="none focus-visible:ring-offset"
-            outlineStyle="none"
-            cursor={disabled ? "not-allowed" : "pointer"}
-            opacity={disabled ? 0.5 : 1}
-            transition="100ms"
-            onPress={select}
-            onKeyDown={(event: any) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                select();
-              }
-            }}>
-            <View
-              flex={1}
-              borderRadius={100_000}
-              scale={disabled ? 1 : "1 hover:1.1"}
-              transition="100ms"
-              {...getSwatchBackground(css)}>
-              <Hairline borderRadius={100_000} />
-            </View>
-          </View>
-        );
-      })}
-    </View>
+    <ColorSwatches
+      disabled={disabled}
+      {...props}
+      value={color}
+      onChange={setColor}
+    />
   );
 };
-
-const DEFAULT_SWATCHES = [
-  "#EF4444",
-  "#F97316",
-  "#EAB308",
-  "#22C55E",
-  "#06B6D4",
-  "#3B82F6",
-  "#8B5CF6",
-  "#EC4899",
-  "#F43F5E"
-];
 
 /**
  * The popover's default content: the color area, a hue slider, channel fields
@@ -495,15 +435,10 @@ const DEFAULT_SWATCHES = [
 const ColorPickerDefaultContent = ({
   swatches
 }: {
-  swatches?: string[] | false;
+  swatches?: readonly string[] | false;
 }) => {
   const { disabled } = useColorPicker("Content");
   const [colorSpace, setColorSpace] = useState<ColorSpace>("hsl");
-
-  const swatchList = useMemo(
-    () => (swatches === false ? [] : (swatches ?? DEFAULT_SWATCHES)),
-    [swatches]
-  );
 
   return (
     <>
@@ -532,7 +467,9 @@ const ColorPickerDefaultContent = ({
           />
         ))}
       </View>
-      {swatchList.length > 0 && <ColorPickerSwatches colors={swatchList} />}
+      {swatches !== false && swatches?.length !== 0 && (
+        <ColorPickerSwatches colors={swatches} />
+      )}
     </>
   );
 };
@@ -549,8 +486,11 @@ export interface ColorPickerExtraProps {
    * a `Field`, the field instead receives the color as a hex string.
    */
   onChange?: (color: Color | null) => void;
-  /** Preset colors shown in the default popover content, or `false` for none. */
-  swatches?: string[] | false;
+  /**
+   * Preset colors shown in the default popover content, or `false` for none.
+   * Defaults to `DEFAULT_SWATCH_COLORS`.
+   */
+  swatches?: readonly string[] | false;
   /** The text box's placeholder. */
   placeholder?: string;
   /** The popover's content, replacing the default. */

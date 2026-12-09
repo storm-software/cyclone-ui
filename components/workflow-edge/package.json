@@ -1,0 +1,52 @@
+{
+  "name": "@cyclone-ui/workflow-edge",
+  "version": "0.0.8",
+  "type": "module",
+  "description": "Custom React Flow edges for workflow builders in the Cyclone theme's colors: WorkflowButtonEdge (a button, such as remove, at the edge's midpoint), WorkflowDataEdge (a label that shows a value from the source node's data and follows it) and WorkflowAnimatedSvgEdge (a dot or a package that moves along the edge, forward, backward or back and forth). Their labels follow the edge's hovered and active colors (their text, and the animated shapes, its active colors) and stay above a selected edge. Each takes bezier, smoothstep, step or straight paths; getWorkflowEdgePath picks one. The Cyclone UI version of React Flow UI's Edge with Button, Edge with Node Data and Animated SVG Edge. Web only.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/workflow-edge"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@xyflow/react": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/workflow": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./WorkflowEdge": {
+      "import": "./dist/WorkflowEdge.mjs",
+      "require": "./dist/WorkflowEdge.cjs"
+    },
+    "./*": "./*"
+  }
+}

@@ -38,7 +38,7 @@ type ColorPickerStoryArgs = GetProps<typeof ColorPicker> & {
   description?: string;
   required?: boolean;
   validate?: ColorPickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
 };
 
 const CUSTOM_SWATCHES = [
@@ -123,6 +123,11 @@ export const Base: Story = {
     (hue as unknown as { focus: () => void }).focus();
     await userEvent.keyboard("{End}");
     await waitFor(async () => expect(textbox).toHaveValue("#FF3333"));
+
+    // Picking a preset swatch sets the color too.
+    const swatches = body.getByRole("radiogroup", { name: "Swatches" });
+    await userEvent.click(within(swatches).getAllByRole("radio")[0]!);
+    await waitFor(async () => expect(textbox).toHaveValue("#EF4444"));
   }
 };
 
@@ -262,7 +267,7 @@ export const Disabled: Story = {
 };
 
 export const Error: Story = {
-  args: { showErrorsBeforeBlur: true, validate: validation("danger") }
+  args: { showErrorsBeforeSubmit: true, validate: validation("danger") }
 };
 
 export const Warning: Story = {
@@ -272,6 +277,8 @@ export const Warning: Story = {
 export const Success: Story = {
   args: { validate: validation("success") }
 };
+
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
 
 export const SmallSize: Story = { args: { size: "sm" } };
 

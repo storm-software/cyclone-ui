@@ -71,6 +71,7 @@ A split button: a main action joined to a chevron that opens a `ContextMenu` of 
 - `variant`, `size`, `disabled`, `theme` and the surface options (`shadowStyle`, `glass`, `noise`, `accented`) apply to both halves, whose borders join into a single divider.
 - The chevron opens a `ContextMenu` of `items`, aligned to the button's right edge. Its label and tooltip come from `menuLabel` ("More options" by default).
 - `value` / `onValueChange` work like the `ContextMenu`'s; pressing an item with a `value` closes the menu.
+- `onCloseAutoFocus` runs as the menu closes; call `event.cancel()` to keep focus where an item moved it (such as a dialog it opened) instead of returning it to the chevron.
 
 ## Installation
 

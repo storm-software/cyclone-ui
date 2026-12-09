@@ -90,6 +90,8 @@ test.describe("with JavaScript", () => {
     await expect(
       page.getByText("This email is already registered")
     ).toBeVisible();
+    // An action that returns errors keeps the values they refer to.
+    await expect(email(page)).toHaveValue("taken@example.com");
 
     await email(page).fill("new@example.com");
     await expect(
@@ -100,5 +102,8 @@ test.describe("with JavaScript", () => {
     await expect(page.getByRole("status")).toHaveText(
       "Signed up new@example.com for pro by phone"
     );
+    // A successful action resets the form, errors included.
+    await expect(email(page)).toHaveValue("");
+    await expect(page.getByText("This field is required")).toHaveCount(0);
   });
 });

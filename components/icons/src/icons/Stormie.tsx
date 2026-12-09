@@ -40,10 +40,10 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M18.739 9.64A8.897 5.839 0 0 0 5.38 9.64A7.767 5.753 0 0 0 4.815 10.503A1.391 2.048 0 1 0 4.714 14.445A7.767 5.753 0 0 0 19.317 14.627A1.25 2.057 0 1 0 19.411 10.717A7.767 5.753 0 0 0 18.739 9.64Z",
+            d: "M19.548 10.611A9.965 6.54 0 0 0 4.586 10.611A8.699 6.443 0 0 0 3.953 11.578A1.558 2.294 0 1 0 3.84 15.993A8.699 6.443 0 0 0 20.195 16.197A1.4 2.304 0 1 0 20.3 11.817A8.699 6.443 0 0 0 19.548 10.611Z",
             strokeWidth: 1.125,
-            strokeDasharray: 47,
-            strokeDashoffset: 47
+            strokeDasharray: 52,
+            strokeDashoffset: 52
           },
           animations: [
             { prop: "strokeDashoffset", dur: 0.5, values: [0], freeze: true }
@@ -52,10 +52,10 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M12.009 4.7V7.658",
+            d: "M12.01 5.078V8.391",
             strokeWidth: 1.125,
-            strokeDasharray: 3,
-            strokeDashoffset: 3
+            strokeDasharray: 4,
+            strokeDashoffset: 4
           },
           animations: [
             {
@@ -70,12 +70,12 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M10.559 3.8a1.45 0.9 0 1 0 2.9 0a1.45 0.9 0 1 0 -2.9 0Z",
+            d: "M10.386 4.07a1.624 1.008 0 1 0 3.248 0a1.624 1.008 0 1 0 -3.248 0Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 8,
-            strokeDashoffset: 8
+            strokeDasharray: 9,
+            strokeDashoffset: 9
           },
           animations: [
             {
@@ -104,12 +104,12 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M8.351 11.896a1.241 2.211 0 1 0 2.482 0a1.241 2.211 0 1 0 -2.482 0Z",
+            d: "M7.913 13.138a1.39 2.476 0 1 0 2.78 0a1.39 2.476 0 1 0 -2.78 0Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 12,
-            strokeDashoffset: 12
+            strokeDasharray: 13,
+            strokeDashoffset: 13
           },
           animations: [
             {
@@ -138,12 +138,12 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M13.454 11.896a1.241 2.211 0 1 0 2.482 0a1.241 2.211 0 1 0 -2.482 0Z",
+            d: "M13.628 13.138a1.39 2.476 0 1 0 2.78 0a1.39 2.476 0 1 0 -2.78 0Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 12,
-            strokeDashoffset: 12
+            strokeDasharray: 13,
+            strokeDashoffset: 13
           },
           animations: [
             {
@@ -186,10 +186,10 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M18.739 9.64A8.897 5.839 0 0 0 5.38 9.64A7.767 5.753 0 0 0 4.815 10.503A1.391 2.048 0 1 0 4.714 14.445A7.767 5.753 0 0 0 19.317 14.627A1.25 2.057 0 1 0 19.411 10.717A7.767 5.753 0 0 0 18.739 9.64Z",
+            d: "M19.548 10.611A9.965 6.54 0 0 0 4.586 10.611A8.699 6.443 0 0 0 3.953 11.578A1.558 2.294 0 1 0 3.84 15.993A8.699 6.443 0 0 0 20.195 16.197A1.4 2.304 0 1 0 20.3 11.817A8.699 6.443 0 0 0 19.548 10.611Z",
             strokeWidth: 1.5,
-            strokeDasharray: 47,
-            strokeDashoffset: 47
+            strokeDasharray: 52,
+            strokeDashoffset: 52
           },
           animations: [
             { prop: "strokeDashoffset", dur: 0.5, values: [0], freeze: true }
@@ -198,10 +198,10 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M12.009 4.7V7.658",
+            d: "M12.01 5.078V8.391",
             strokeWidth: 1.5,
-            strokeDasharray: 3,
-            strokeDashoffset: 3
+            strokeDasharray: 4,
+            strokeDashoffset: 4
           },
           animations: [
             {
@@ -216,12 +216,12 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M10.559 3.8a1.45 0.9 0 1 0 2.9 0a1.45 0.9 0 1 0 -2.9 0Z",
+            d: "M10.386 4.07a1.624 1.008 0 1 0 3.248 0a1.624 1.008 0 1 0 -3.248 0Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 8,
-            strokeDashoffset: 8
+            strokeDasharray: 9,
+            strokeDashoffset: 9
           },
           animations: [
             {
@@ -250,12 +250,12 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M8.351 11.896a1.241 2.211 0 1 0 2.482 0a1.241 2.211 0 1 0 -2.482 0Z",
+            d: "M7.913 13.138a1.39 2.476 0 1 0 2.78 0a1.39 2.476 0 1 0 -2.78 0Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 12,
-            strokeDashoffset: 12
+            strokeDasharray: 13,
+            strokeDashoffset: 13
           },
           animations: [
             {
@@ -284,12 +284,12 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M13.454 11.896a1.241 2.211 0 1 0 2.482 0a1.241 2.211 0 1 0 -2.482 0Z",
+            d: "M13.628 13.138a1.39 2.476 0 1 0 2.78 0a1.39 2.476 0 1 0 -2.78 0Z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 12,
-            strokeDashoffset: 12
+            strokeDasharray: 13,
+            strokeDashoffset: 13
           },
           animations: [
             {
@@ -332,17 +332,17 @@ export const Stormie = createIcon("Stormie", {
         {
           type: "path",
           props: {
-            d: "M12.006 5.143a0.959 0.479 0 0 0 -0.959 0.479a0.959 0.479 0 0 0 0.738 0.467v1.206a9.637 6.325 0 0 0 -6.561 1.874a7.223 5.539 0 0 0 -0.124 0.31a9.637 6.219 0 0 0 -0.594 0.442a8.414 6.231 0 0 0 -0.276 0.465a1.507 2.219 0 0 0 -0.474 -0.113a1.507 2.219 0 0 0 -1.507 2.219a1.507 2.219 0 0 0 1.507 2.219a1.507 2.219 0 0 0 0.351 -0.061a8.414 6.231 0 0 0 7.958 4.208a8.414 6.231 0 0 0 7.861 -4.01a1.355 2.228 0 0 0 0.469 0.138a1.355 2.228 0 0 0 1.355 -2.229a1.355 2.228 0 0 0 -1.355 -2.228a1.355 2.228 0 0 0 -0.379 0.089a8.414 6.231 0 0 0 -0.391 -0.697a9.637 6.219 0 0 0 -0.594 -0.442a7.223 5.539 0 0 0 -0.124 -0.31a9.637 6.325 0 0 0 -6.673 -1.876v-1.205a0.959 0.479 0 0 0 0.73 -0.466a0.959 0.479 0 0 0 -0.959 -0.479zM9.392 9.176a1.663 2.712 0 0 1 1.663 2.712a1.663 2.712 0 0 1 -1.663 2.712a1.663 2.712 0 0 1 -1.663 -2.712a1.663 2.712 0 0 1 1.663 -2.712zM14.92 9.176a1.663 2.712 0 0 1 1.663 2.712a1.663 2.712 0 0 1 -1.663 2.712a1.663 2.712 0 0 1 -1.663 -2.712a1.663 2.712 0 0 1 1.663 -2.712zM19.287 11.067a7.223 5.446 0 0 1 0.002 0.076a7.223 5.446 0 0 1 -0.016 0.367a1.355 2.228 0 0 0 -0.034 0.086a7.223 5.539 0 0 0 0.048 -0.53zm-0.217 1.234a1.355 2.228 0 0 0 -0.022 0.24a7.223 5.446 0 0 1 -6.982 4.049a7.223 5.446 0 0 1 -6.83 -3.674a1.507 2.219 0 0 0 0.015 -0.134a7.223 5.539 0 0 0 6.815 3.704a7.223 5.539 0 0 0 7.004 -4.185z",
+            d: "M12.007 5.575a1.074 0.536 0 0 0 -1.074 0.536a1.074 0.536 0 0 0 0.826 0.523v1.351a10.793 7.084 0 0 0 -7.348 2.099a8.09 6.204 0 0 0 -0.139 0.347a10.793 6.965 0 0 0 -0.665 0.495a9.424 6.979 0 0 0 -0.309 0.521a1.688 2.485 0 0 0 -0.531 -0.127a1.688 2.485 0 0 0 -1.688 2.485a1.688 2.485 0 0 0 1.688 2.486a1.688 2.485 0 0 0 0.393 -0.069a9.424 6.979 0 0 0 8.913 4.713a9.424 6.979 0 0 0 8.804 -4.491a1.518 2.495 0 0 0 0.525 0.155a1.518 2.495 0 0 0 1.518 -2.497a1.518 2.495 0 0 0 -1.518 -2.495a1.518 2.495 0 0 0 -0.424 0.1a9.424 6.979 0 0 0 -0.438 -0.781a10.793 6.965 0 0 0 -0.665 -0.495a8.09 6.204 0 0 0 -0.139 -0.347a10.793 7.084 0 0 0 -7.474 -2.101v-1.35a1.074 0.536 0 0 0 0.818 -0.522a1.074 0.536 0 0 0 -1.074 -0.536zM9.079 10.092a1.863 3.037 0 0 1 1.863 3.037a1.863 3.037 0 0 1 -1.863 3.037a1.863 3.037 0 0 1 -1.863 -3.037a1.863 3.037 0 0 1 1.863 -3.037zM15.27 10.092a1.863 3.037 0 0 1 1.863 3.037a1.863 3.037 0 0 1 -1.863 3.037a1.863 3.037 0 0 1 -1.862 -3.037a1.863 3.037 0 0 1 1.862 -3.037zM20.161 12.209a8.09 6.1 0 0 1 0.003 0.086a8.09 6.1 0 0 1 -0.018 0.411a1.518 2.495 0 0 0 -0.038 0.096a8.09 6.204 0 0 0 0.053 -0.594zm-0.243 1.383a1.518 2.495 0 0 0 -0.024 0.268a8.09 6.1 0 0 1 -7.82 4.535a8.09 6.1 0 0 1 -7.65 -4.115a1.688 2.485 0 0 0 0.017 -0.15a8.09 6.204 0 0 0 7.633 4.149a8.09 6.204 0 0 0 7.844 -4.687z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 57
+            strokeDasharray: 64
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [57, 0],
+              values: [64, 0],
               freeze: true
             },
             {

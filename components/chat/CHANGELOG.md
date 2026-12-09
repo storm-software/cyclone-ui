@@ -2,6 +2,165 @@
 
 # Changelog for Cyclone UI - Chat
 
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.25) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.15**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **empty** to **v0.0.5**
+- Updated **icons** to **v0.0.126**
+- Updated **prompt-input** to **v0.0.26**
+- Updated **prompt-message** to **v0.0.26**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **suggestion** to **v0.0.26**
+- Updated **trace** to **v0.0.25**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.24) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.14**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **empty** to **v0.0.4**
+- Updated **icons** to **v0.0.125**
+- Updated **prompt-input** to **v0.0.25**
+- Updated **prompt-message** to **v0.0.25**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **suggestion** to **v0.0.25**
+- Updated **trace** to **v0.0.24**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.23) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.13**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **empty** to **v0.0.3**
+- Updated **icons** to **v0.0.124**
+- Updated **prompt-input** to **v0.0.24**
+- Updated **prompt-message** to **v0.0.24**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **suggestion** to **v0.0.24**
+- Updated **trace** to **v0.0.23**
+
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.22) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.12**
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **prompt-input** to **v0.0.23**
+- Updated **prompt-message** to **v0.0.23**
+- Updated **scroll-view** to **v0.5.128**
+- Updated **suggestion** to **v0.0.23**
+- Updated **trace** to **v0.0.22**
+
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.21) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.11**
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **icons** to **v0.0.122**
+- Updated **prompt-input** to **v0.0.22**
+- Updated **prompt-message** to **v0.0.22**
+- Updated **scroll-view** to **v0.5.127**
+- Updated **suggestion** to **v0.0.22**
+- Updated **trace** to **v0.0.21**
+
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.20) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.10**
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **prompt-input** to **v0.0.21**
+- Updated **prompt-message** to **v0.0.21**
+- Updated **scroll-view** to **v0.5.126**
+- Updated **suggestion** to **v0.0.21**
+- Updated **trace** to **v0.0.20**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.19) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.9**
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **icons** to **v0.0.120**
+- Updated **prompt-input** to **v0.0.20**
+- Updated **prompt-message** to **v0.0.20**
+- Updated **scroll-view** to **v0.5.125**
+- Updated **suggestion** to **v0.0.20**
+- Updated **trace** to **v0.0.19**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/ai-chat%400.0.18) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.8**
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **prompt-input** to **v0.0.19**
+- Updated **prompt-message** to **v0.0.19**
+- Updated **scroll-view** to **v0.5.124**
+- Updated **suggestion** to **v0.0.19**
+- Updated **trace** to **v0.0.18**
+
+## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.17) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.6**
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **prompt-input** to **v0.0.17**
+- Updated **prompt-message** to **v0.0.17**
+- Updated **scroll-view** to **v0.5.122**
+- Updated **suggestion** to **v0.0.17**
+- Updated **trace** to **v0.0.16**
+
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.16) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.5**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **icons** to **v0.0.116**
+- Updated **prompt-input** to **v0.0.16**
+- Updated **prompt-message** to **v0.0.16**
+- Updated **scroll-view** to **v0.5.121**
+- Updated **suggestion** to **v0.0.16**
+- Updated **trace** to **v0.0.15**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.15) (12/03/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.107](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.107) (12/05/2026)
+
+### Miscellaneous
+
+- **monorepo:** Merge changes for rich text editor into main branch ([932b475bf](https://github.com/storm-software/cyclone-ui/commit/932b475bf))
+
 ## [0.3.99](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.99) (12/03/2026)
 
 ### Features

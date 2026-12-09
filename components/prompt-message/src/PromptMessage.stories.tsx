@@ -153,18 +153,38 @@ export const Streaming: Story = {
   }
 };
 
+/** Hover or focus an avatar for a card about the sender (`details`). */
 export const WithAvatar: Story = {
   render: () => (
     <View gap="8xl">
       <PromptMessage
         from="user"
-        avatar={<Avatar name="Pat Sullivan" size="sm" />}>
+        avatar={
+          <Avatar
+            name="Pat Sullivan"
+            size="sm"
+            details={{
+              username: "pat",
+              description: "Design systems engineer."
+            }}
+          />
+        }>
         <PromptMessage.Header>You · 2:14 PM</PromptMessage.Header>
         <PromptMessage.Content>{PROMPT}</PromptMessage.Content>
       </PromptMessage>
       <PromptMessage
         from="assistant"
-        avatar={<Avatar name="Cyclone" size="sm" />}>
+        avatar={
+          <Avatar
+            name="Cyclone"
+            size="sm"
+            details={{
+              statusEmoji: "🌀",
+              statusMessage: "Answering questions about Cyclone UI",
+              description: "The Cyclone UI assistant."
+            }}
+          />
+        }>
         <PromptMessage.Header>Cyclone · 2:14 PM</PromptMessage.Header>
         <PromptMessage.Content>{REPLY}</PromptMessage.Content>
         <PromptMessage.Actions>

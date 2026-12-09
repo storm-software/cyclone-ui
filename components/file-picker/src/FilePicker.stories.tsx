@@ -35,7 +35,7 @@ type FilePickerStoryArgs = GetProps<typeof FilePicker> & {
   defaultValue?: unknown;
   required?: boolean;
   validate?: FilePickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
   description?: string;
 };
 
@@ -166,7 +166,7 @@ export const SimpleDisabled: Story = {
 export const SimpleError: Story = {
   args: {
     variant: "simple",
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };
@@ -241,7 +241,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };
@@ -264,6 +264,8 @@ export const Success: Story = {
   }
 };
 
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
+
 export const SmallSize: Story = { args: { size: "sm" } };
 
 export const MediumSize: Story = { args: { size: "md" } };
@@ -283,7 +285,7 @@ export const PopulatedSizes: Story = {
   render: () => (
     <View backgroundColor="background" padding={24} minHeight="100vh">
       <Form name="file-preview-sizes">
-        {(["sm", "md", "lg"] as const).map(size => (
+        {(["xs", "sm", "md", "lg"] as const).map(size => (
           <Field key={size} name={size} size={size}>
             <Field.Label>{size}</Field.Label>
             <FilePicker size={size} files={[previewFile]} width={400}>

@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `Notifications.tsx` and `utils.ts`. The CLI writes them to `<path>/notifications/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Empty](./empty.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core` and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -154,6 +154,7 @@ The examples are the stories in [`Notifications.stories.tsx`](../../../component
 | `Keyboard` | The play function moves focus into a notification and checks that the time hides and Tab reaches its Mark as read button. |
 | `Empty` | No notifications: the empty state, and a disabled Mark all read button. |
 | `InPopover` | A bell [Button](./button.md) with a [Badge](./badge.md) count that opens the notifications in a [Popover](./popover.md). Mark all read clears the badge. |
+| `FullScreen` | `fullScreen`: edge to edge, without the rounded corners. |
 
 ## Props
 
@@ -166,6 +167,7 @@ The examples are the stories in [`Notifications.stories.tsx`](../../../component
 | `onNotificationsChange` | `(notifications: NotificationItem[]) => void` | None | Called with the new list when notifications are marked read or unread, or dismissed. |
 | `onSelect` | `(notification: NotificationItem) => void` | None | Makes each notification a button. Pressing one marks it read, then calls this. |
 | `title` | `string` | `"Notifications"` | The heading. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the rounded corners. |
 
 ### NotificationItem
 

@@ -2,6 +2,140 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.134](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.134) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.134**
+- Updated **tokens** to **v0.3.119**
+
+## [0.9.133](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.133) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.133**
+- Updated **tokens** to **v0.3.118**
+
+## [0.9.132](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.132) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.132**
+- Updated **tokens** to **v0.3.117**
+
+## [0.9.131](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.131) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.131**
+- Updated **tokens** to **v0.3.116**
+
+## [0.9.130](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.130) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.130**
+- Updated **tokens** to **v0.3.115**
+
+## [0.9.129](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.129) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.129**
+- Updated **tokens** to **v0.3.114**
+
+## [0.9.128](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.128) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.128**
+- Updated **tokens** to **v0.3.113**
+
+## [0.9.127](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.127) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.127**
+- Updated **tokens** to **v0.3.112**
+
+## [0.9.126](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.126) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.126**
+- Updated **tokens** to **v0.3.111**
+
+## [0.9.125](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.125) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.125**
+- Updated **tokens** to **v0.3.110**
+
+## [0.9.124](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.124**
+- Updated **tokens** to **v0.3.109**
+
+## [0.9.123](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.123) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.123**
+- Updated **tokens** to **v0.3.108**
+
+## [0.9.122](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.122) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.122**
+- Updated **tokens** to **v0.3.107**
+
+## [0.9.121](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.121) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.121**
+- Updated **tokens** to **v0.3.106**
+
+## [0.9.120](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.120) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.120**
+- Updated **tokens** to **v0.3.105**
+
+## [0.9.119](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.119) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.119**
+- Updated **tokens** to **v0.3.104**
+
+## [0.9.118](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.118) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.118**
+- Updated **tokens** to **v0.3.103**
+
+## [0.9.117](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.117) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.117**
+- Updated **tokens** to **v0.3.102**
+
 ## [0.9.116](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.116) (12/03/2026)
 
 ### Updated Dependencies

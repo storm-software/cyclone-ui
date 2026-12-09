@@ -2,6 +2,478 @@
 
 # Changelog for Cyclone UI - Nextjs
 
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.112) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.102**
+- Updated **body-text** to **v0.5.130**
+- Updated **calendar** to **v0.0.125**
+- Updated **chart** to **v0.0.102**
+- Updated **checkbox** to **v0.5.142**
+- Updated **composed-chart** to **v0.0.102**
+- Updated **drawer** to **v0.1.141**
+- Updated **field** to **v0.5.142**
+- Updated **footer** to **v0.0.138**
+- Updated **form** to **v0.9.134**
+- Updated **input** to **v0.6.142**
+- Updated **link** to **v0.5.139**
+- Updated **page** to **v0.0.135**
+- Updated **password-input** to **v0.0.141**
+- Updated **radio-group** to **v0.5.143**
+- Updated **select** to **v0.6.144**
+- Updated **state** to **v0.0.134**
+- Updated **switch** to **v0.5.142**
+- Updated **text-area** to **v0.1.143**
+- Updated **theme-builder** to **v0.0.120**
+- Updated **tokens** to **v0.3.119**
+
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.111) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.101**
+- Updated **body-text** to **v0.5.129**
+- Updated **calendar** to **v0.0.124**
+- Updated **chart** to **v0.0.101**
+- Updated **checkbox** to **v0.5.141**
+- Updated **composed-chart** to **v0.0.101**
+- Updated **drawer** to **v0.1.140**
+- Updated **field** to **v0.5.141**
+- Updated **footer** to **v0.0.137**
+- Updated **form** to **v0.9.133**
+- Updated **input** to **v0.6.141**
+- Updated **link** to **v0.5.138**
+- Updated **page** to **v0.0.134**
+- Updated **password-input** to **v0.0.140**
+- Updated **radio-group** to **v0.5.142**
+- Updated **select** to **v0.6.143**
+- Updated **state** to **v0.0.133**
+- Updated **switch** to **v0.5.141**
+- Updated **text-area** to **v0.1.142**
+- Updated **theme-builder** to **v0.0.119**
+- Updated **tokens** to **v0.3.118**
+
+## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.110) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.100**
+- Updated **body-text** to **v0.5.128**
+- Updated **calendar** to **v0.0.123**
+- Updated **chart** to **v0.0.100**
+- Updated **checkbox** to **v0.5.140**
+- Updated **composed-chart** to **v0.0.100**
+- Updated **drawer** to **v0.1.139**
+- Updated **field** to **v0.5.140**
+- Updated **footer** to **v0.0.136**
+- Updated **form** to **v0.9.132**
+- Updated **input** to **v0.6.140**
+- Updated **link** to **v0.5.137**
+- Updated **page** to **v0.0.133**
+- Updated **password-input** to **v0.0.139**
+- Updated **radio-group** to **v0.5.141**
+- Updated **select** to **v0.6.142**
+- Updated **state** to **v0.0.132**
+- Updated **switch** to **v0.5.140**
+- Updated **text-area** to **v0.1.141**
+- Updated **theme-builder** to **v0.0.118**
+- Updated **tokens** to **v0.3.117**
+
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.109) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.99**
+- Updated **body-text** to **v0.5.127**
+- Updated **calendar** to **v0.0.122**
+- Updated **chart** to **v0.0.99**
+- Updated **checkbox** to **v0.5.139**
+- Updated **composed-chart** to **v0.0.99**
+- Updated **drawer** to **v0.1.138**
+- Updated **field** to **v0.5.139**
+- Updated **footer** to **v0.0.135**
+- Updated **form** to **v0.9.131**
+- Updated **input** to **v0.6.139**
+- Updated **link** to **v0.5.136**
+- Updated **page** to **v0.0.132**
+- Updated **password-input** to **v0.0.138**
+- Updated **radio-group** to **v0.5.140**
+- Updated **select** to **v0.6.141**
+- Updated **state** to **v0.0.131**
+- Updated **switch** to **v0.5.139**
+- Updated **text-area** to **v0.1.140**
+- Updated **theme-builder** to **v0.0.117**
+- Updated **tokens** to **v0.3.116**
+
+## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.108) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.98**
+- Updated **body-text** to **v0.5.126**
+- Updated **calendar** to **v0.0.121**
+- Updated **chart** to **v0.0.98**
+- Updated **checkbox** to **v0.5.138**
+- Updated **composed-chart** to **v0.0.98**
+- Updated **drawer** to **v0.1.137**
+- Updated **field** to **v0.5.138**
+- Updated **footer** to **v0.0.134**
+- Updated **form** to **v0.9.130**
+- Updated **input** to **v0.6.138**
+- Updated **link** to **v0.5.135**
+- Updated **page** to **v0.0.131**
+- Updated **password-input** to **v0.0.137**
+- Updated **radio-group** to **v0.5.139**
+- Updated **select** to **v0.6.140**
+- Updated **state** to **v0.0.130**
+- Updated **switch** to **v0.5.138**
+- Updated **text-area** to **v0.1.139**
+- Updated **theme-builder** to **v0.0.116**
+- Updated **tokens** to **v0.3.115**
+
+## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.107) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.97**
+- Updated **body-text** to **v0.5.125**
+- Updated **calendar** to **v0.0.120**
+- Updated **chart** to **v0.0.97**
+- Updated **checkbox** to **v0.5.137**
+- Updated **composed-chart** to **v0.0.97**
+- Updated **drawer** to **v0.1.136**
+- Updated **field** to **v0.5.137**
+- Updated **footer** to **v0.0.133**
+- Updated **form** to **v0.9.129**
+- Updated **input** to **v0.6.137**
+- Updated **link** to **v0.5.134**
+- Updated **page** to **v0.0.130**
+- Updated **password-input** to **v0.0.136**
+- Updated **radio-group** to **v0.5.138**
+- Updated **select** to **v0.6.139**
+- Updated **state** to **v0.0.129**
+- Updated **switch** to **v0.5.137**
+- Updated **text-area** to **v0.1.138**
+- Updated **theme-builder** to **v0.0.115**
+- Updated **tokens** to **v0.3.114**
+
+## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.106) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.96**
+- Updated **body-text** to **v0.5.124**
+- Updated **calendar** to **v0.0.119**
+- Updated **chart** to **v0.0.96**
+- Updated **checkbox** to **v0.5.136**
+- Updated **composed-chart** to **v0.0.96**
+- Updated **drawer** to **v0.1.135**
+- Updated **field** to **v0.5.136**
+- Updated **footer** to **v0.0.132**
+- Updated **form** to **v0.9.128**
+- Updated **input** to **v0.6.136**
+- Updated **link** to **v0.5.133**
+- Updated **page** to **v0.0.129**
+- Updated **password-input** to **v0.0.135**
+- Updated **radio-group** to **v0.5.137**
+- Updated **select** to **v0.6.138**
+- Updated **state** to **v0.0.128**
+- Updated **switch** to **v0.5.136**
+- Updated **text-area** to **v0.1.137**
+- Updated **theme-builder** to **v0.0.114**
+- Updated **tokens** to **v0.3.113**
+
+## [0.0.105](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.105) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.95**
+- Updated **body-text** to **v0.5.123**
+- Updated **calendar** to **v0.0.118**
+- Updated **chart** to **v0.0.95**
+- Updated **checkbox** to **v0.5.135**
+- Updated **composed-chart** to **v0.0.95**
+- Updated **drawer** to **v0.1.134**
+- Updated **field** to **v0.5.135**
+- Updated **footer** to **v0.0.131**
+- Updated **form** to **v0.9.127**
+- Updated **input** to **v0.6.135**
+- Updated **link** to **v0.5.132**
+- Updated **page** to **v0.0.128**
+- Updated **password-input** to **v0.0.134**
+- Updated **radio-group** to **v0.5.136**
+- Updated **select** to **v0.6.137**
+- Updated **state** to **v0.0.127**
+- Updated **switch** to **v0.5.135**
+- Updated **text-area** to **v0.1.136**
+- Updated **theme-builder** to **v0.0.113**
+- Updated **tokens** to **v0.3.112**
+
+## [0.0.104](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.104) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.94**
+- Updated **body-text** to **v0.5.122**
+- Updated **calendar** to **v0.0.117**
+- Updated **chart** to **v0.0.94**
+- Updated **checkbox** to **v0.5.134**
+- Updated **composed-chart** to **v0.0.94**
+- Updated **drawer** to **v0.1.133**
+- Updated **field** to **v0.5.134**
+- Updated **footer** to **v0.0.130**
+- Updated **form** to **v0.9.126**
+- Updated **input** to **v0.6.134**
+- Updated **link** to **v0.5.131**
+- Updated **page** to **v0.0.127**
+- Updated **password-input** to **v0.0.133**
+- Updated **radio-group** to **v0.5.135**
+- Updated **select** to **v0.6.136**
+- Updated **state** to **v0.0.126**
+- Updated **switch** to **v0.5.134**
+- Updated **text-area** to **v0.1.135**
+- Updated **theme-builder** to **v0.0.112**
+- Updated **tokens** to **v0.3.111**
+
+## [0.0.103](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.103) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.93**
+- Updated **body-text** to **v0.5.121**
+- Updated **calendar** to **v0.0.116**
+- Updated **chart** to **v0.0.93**
+- Updated **checkbox** to **v0.5.133**
+- Updated **composed-chart** to **v0.0.93**
+- Updated **drawer** to **v0.1.132**
+- Updated **field** to **v0.5.133**
+- Updated **footer** to **v0.0.129**
+- Updated **form** to **v0.9.125**
+- Updated **input** to **v0.6.133**
+- Updated **link** to **v0.5.130**
+- Updated **page** to **v0.0.126**
+- Updated **password-input** to **v0.0.132**
+- Updated **radio-group** to **v0.5.134**
+- Updated **select** to **v0.6.135**
+- Updated **state** to **v0.0.125**
+- Updated **switch** to **v0.5.133**
+- Updated **text-area** to **v0.1.134**
+- Updated **theme-builder** to **v0.0.111**
+- Updated **tokens** to **v0.3.110**
+
+## [0.0.102](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.102) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.92**
+- Updated **body-text** to **v0.5.120**
+- Updated **calendar** to **v0.0.115**
+- Updated **chart** to **v0.0.92**
+- Updated **checkbox** to **v0.5.132**
+- Updated **composed-chart** to **v0.0.92**
+- Updated **drawer** to **v0.1.131**
+- Updated **field** to **v0.5.132**
+- Updated **footer** to **v0.0.128**
+- Updated **form** to **v0.9.124**
+- Updated **input** to **v0.6.132**
+- Updated **link** to **v0.5.129**
+- Updated **page** to **v0.0.125**
+- Updated **password-input** to **v0.0.131**
+- Updated **radio-group** to **v0.5.133**
+- Updated **select** to **v0.6.134**
+- Updated **state** to **v0.0.124**
+- Updated **switch** to **v0.5.132**
+- Updated **text-area** to **v0.1.133**
+- Updated **theme-builder** to **v0.0.110**
+- Updated **tokens** to **v0.3.109**
+
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.101) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.91**
+- Updated **body-text** to **v0.5.119**
+- Updated **calendar** to **v0.0.114**
+- Updated **chart** to **v0.0.91**
+- Updated **checkbox** to **v0.5.131**
+- Updated **composed-chart** to **v0.0.91**
+- Updated **drawer** to **v0.1.130**
+- Updated **field** to **v0.5.131**
+- Updated **footer** to **v0.0.127**
+- Updated **form** to **v0.9.123**
+- Updated **input** to **v0.6.131**
+- Updated **link** to **v0.5.128**
+- Updated **page** to **v0.0.124**
+- Updated **password-input** to **v0.0.130**
+- Updated **radio-group** to **v0.5.132**
+- Updated **select** to **v0.6.133**
+- Updated **state** to **v0.0.123**
+- Updated **switch** to **v0.5.131**
+- Updated **text-area** to **v0.1.132**
+- Updated **theme-builder** to **v0.0.109**
+- Updated **tokens** to **v0.3.108**
+
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.100) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.90**
+- Updated **body-text** to **v0.5.118**
+- Updated **calendar** to **v0.0.113**
+- Updated **chart** to **v0.0.90**
+- Updated **checkbox** to **v0.5.130**
+- Updated **composed-chart** to **v0.0.90**
+- Updated **drawer** to **v0.1.129**
+- Updated **field** to **v0.5.130**
+- Updated **footer** to **v0.0.126**
+- Updated **form** to **v0.9.122**
+- Updated **input** to **v0.6.130**
+- Updated **link** to **v0.5.127**
+- Updated **page** to **v0.0.123**
+- Updated **password-input** to **v0.0.129**
+- Updated **radio-group** to **v0.5.131**
+- Updated **select** to **v0.6.132**
+- Updated **state** to **v0.0.122**
+- Updated **switch** to **v0.5.130**
+- Updated **text-area** to **v0.1.131**
+- Updated **theme-builder** to **v0.0.108**
+- Updated **tokens** to **v0.3.107**
+
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.99) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.89**
+- Updated **body-text** to **v0.5.117**
+- Updated **calendar** to **v0.0.112**
+- Updated **chart** to **v0.0.89**
+- Updated **checkbox** to **v0.5.129**
+- Updated **composed-chart** to **v0.0.89**
+- Updated **drawer** to **v0.1.128**
+- Updated **field** to **v0.5.129**
+- Updated **footer** to **v0.0.125**
+- Updated **form** to **v0.9.121**
+- Updated **input** to **v0.6.129**
+- Updated **link** to **v0.5.126**
+- Updated **page** to **v0.0.122**
+- Updated **password-input** to **v0.0.128**
+- Updated **radio-group** to **v0.5.130**
+- Updated **select** to **v0.6.131**
+- Updated **state** to **v0.0.121**
+- Updated **switch** to **v0.5.129**
+- Updated **text-area** to **v0.1.130**
+- Updated **theme-builder** to **v0.0.107**
+- Updated **tokens** to **v0.3.106**
+
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.98) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.88**
+- Updated **body-text** to **v0.5.116**
+- Updated **calendar** to **v0.0.111**
+- Updated **chart** to **v0.0.88**
+- Updated **checkbox** to **v0.5.128**
+- Updated **composed-chart** to **v0.0.88**
+- Updated **drawer** to **v0.1.127**
+- Updated **field** to **v0.5.128**
+- Updated **footer** to **v0.0.124**
+- Updated **form** to **v0.9.120**
+- Updated **input** to **v0.6.128**
+- Updated **link** to **v0.5.125**
+- Updated **page** to **v0.0.121**
+- Updated **password-input** to **v0.0.127**
+- Updated **radio-group** to **v0.5.129**
+- Updated **select** to **v0.6.130**
+- Updated **state** to **v0.0.120**
+- Updated **switch** to **v0.5.128**
+- Updated **text-area** to **v0.1.129**
+- Updated **theme-builder** to **v0.0.106**
+- Updated **tokens** to **v0.3.105**
+
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.97) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.87**
+- Updated **body-text** to **v0.5.115**
+- Updated **calendar** to **v0.0.110**
+- Updated **chart** to **v0.0.87**
+- Updated **checkbox** to **v0.5.127**
+- Updated **composed-chart** to **v0.0.87**
+- Updated **drawer** to **v0.1.126**
+- Updated **field** to **v0.5.127**
+- Updated **footer** to **v0.0.123**
+- Updated **form** to **v0.9.119**
+- Updated **input** to **v0.6.127**
+- Updated **link** to **v0.5.124**
+- Updated **page** to **v0.0.120**
+- Updated **password-input** to **v0.0.126**
+- Updated **radio-group** to **v0.5.128**
+- Updated **select** to **v0.6.129**
+- Updated **state** to **v0.0.119**
+- Updated **switch** to **v0.5.127**
+- Updated **text-area** to **v0.1.128**
+- Updated **theme-builder** to **v0.0.105**
+- Updated **tokens** to **v0.3.104**
+
+## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.96) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.86**
+- Updated **body-text** to **v0.5.114**
+- Updated **calendar** to **v0.0.109**
+- Updated **chart** to **v0.0.86**
+- Updated **checkbox** to **v0.5.126**
+- Updated **composed-chart** to **v0.0.86**
+- Updated **drawer** to **v0.1.125**
+- Updated **field** to **v0.5.126**
+- Updated **footer** to **v0.0.122**
+- Updated **form** to **v0.9.118**
+- Updated **input** to **v0.6.126**
+- Updated **link** to **v0.5.123**
+- Updated **page** to **v0.0.119**
+- Updated **password-input** to **v0.0.125**
+- Updated **radio-group** to **v0.5.127**
+- Updated **select** to **v0.6.128**
+- Updated **state** to **v0.0.118**
+- Updated **switch** to **v0.5.126**
+- Updated **text-area** to **v0.1.127**
+- Updated **theme-builder** to **v0.0.104**
+- Updated **tokens** to **v0.3.103**
+
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.95) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **bar-chart** to **v0.0.85**
+- Updated **body-text** to **v0.5.113**
+- Updated **calendar** to **v0.0.108**
+- Updated **chart** to **v0.0.85**
+- Updated **checkbox** to **v0.5.125**
+- Updated **composed-chart** to **v0.0.85**
+- Updated **drawer** to **v0.1.124**
+- Updated **field** to **v0.5.125**
+- Updated **footer** to **v0.0.121**
+- Updated **form** to **v0.9.117**
+- Updated **input** to **v0.6.125**
+- Updated **link** to **v0.5.122**
+- Updated **page** to **v0.0.118**
+- Updated **password-input** to **v0.0.124**
+- Updated **radio-group** to **v0.5.126**
+- Updated **select** to **v0.6.127**
+- Updated **state** to **v0.0.117**
+- Updated **switch** to **v0.5.125**
+- Updated **text-area** to **v0.1.126**
+- Updated **theme-builder** to **v0.0.103**
+- Updated **tokens** to **v0.3.102**
+
 ## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.94) (12/03/2026)
 
 ### Updated Dependencies

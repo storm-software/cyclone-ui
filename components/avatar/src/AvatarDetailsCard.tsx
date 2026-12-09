@@ -20,6 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import type { IconProps } from "@cyclone-ui/icons";
+import { AiGenerate2Alt } from "@cyclone-ui/icons";
 import { Popover } from "@cyclone-ui/popover";
 import type { TamaguiElement } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
@@ -102,13 +103,20 @@ export interface AvatarDetailsCardProps {
   name?: string;
   /** The larger avatar at the top of the card. */
   avatar: ReactNode;
-  /** The avatar, rendered as a `<button>`: the card's trigger. */
+  /**
+   * The card's trigger, rendered as a `<button>`: the avatar, or another
+   * mention of the person, such as `@name` in a message.
+   */
   children: ReactElement;
+  /** Shows an AI icon in the top right corner: the person is an AI agent. */
+  agent?: boolean;
+
+  group?: string | true;
 }
 
 /**
- * A hover card with details about a person. It opens when the avatar is
- * hovered, focused with the keyboard or pressed (touch), and closes on
+ * A hover card with details about a person. It opens when the avatar (or
+ * another trigger) is hovered, focused with the keyboard or pressed (touch), and closes on
  * `Escape`, when the pointer leaves or when focus moves away. Pressing the
  * avatar with the keyboard moves focus into the card.
  */
@@ -116,7 +124,9 @@ export const AvatarDetailsCard = ({
   details,
   name,
   avatar,
-  children
+  children,
+  agent = false,
+  group
 }: AvatarDetailsCardProps) => {
   const { statusEmoji, statusMessage, username, description, action, items } =
     details;
@@ -133,6 +143,7 @@ export const AvatarDetailsCard = ({
   return (
     <Popover
       hoverable={HOVER}
+      group={group}
       placement="bottom-start"
       // A small card fits a phone.
       shouldAdapt={false}
@@ -200,14 +211,18 @@ export const AvatarDetailsCard = ({
               gap="lg"
               paddingHorizontal="3xl"
               paddingVertical="xl"
-              borderBottomWidth={1}
-              borderColor="hairline">
+              borderWidth={1}
+              borderColor="hairline"
+              borderTopLeftRadius="popover"
+              borderTopRightRadius="popover"
+              backgroundColor="floating-hovered"
+              transition="200ms">
               {statusEmoji && (
                 <BodyText render="span" size="md" aria-hidden={true}>
                   {statusEmoji}
                 </BodyText>
               )}
-              <BodyText size="sm" flexShrink={1}>
+              <BodyText size="sm" color="emphasis" flexShrink={1}>
                 {statusMessage}
               </BodyText>
             </View>
@@ -219,7 +234,19 @@ export const AvatarDetailsCard = ({
               justifyContent="space-between"
               gap="xl">
               {avatar}
-              {action}
+              <View flexDirection="row" alignItems="center" gap="lg">
+                {agent && (
+                  <View theme="discovery" role="img" aria-label="AI agent">
+                    <AiGenerate2Alt
+                      aria-hidden={true}
+                      size={46}
+                      color="primary"
+                      animated={false}
+                    />
+                  </View>
+                )}
+                {action}
+              </View>
             </View>
             {title && (
               <BodyText>

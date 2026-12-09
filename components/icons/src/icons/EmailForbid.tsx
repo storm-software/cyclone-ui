@@ -40,17 +40,17 @@ export const EmailForbid = createIcon("EmailForbid", {
         {
           type: "path",
           props: {
-            d: "M20 7.238l-7.928 7.1L4 7.216V19h7.07c0.102 0.706 0.308 1.378 0.604 2H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1v8.255a7 7 0 0 0 -2 -0.965zM19.501 5H4.511l7.55 6.662zM16.707 20.708a3 3 0 0 0 4.001 -4.001zM15.292 19.293l4.001 -4a3 3 0 0 0 -4.001 4.001M18 23a5 5 0 1 1 0 -10a5 5 0 0 1 0 10",
+            d: "M20 7.238l-7.928 7.1L4 7.216V19h7.07c0.102 0.706 0.308 1.378 0.604 2H4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v7.255a7 7 0 0 0 -2 -0.965zM19.501 5H4.511l7.55 6.662zM16.707 20.708a3 3 0 0 0 4.001 -4.001zM15.292 19.293l4.001 -4a3 3 0 0 0 -4.001 4.001M18 23a5 5 0 1 1 0 -10a5 5 0 0 1 0 10",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 105
+            strokeDasharray: 103
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.8,
-              values: [105, 0],
+              values: [103, 0],
               freeze: true
             },
             {
@@ -86,17 +86,17 @@ export const EmailForbid = createIcon("EmailForbid", {
         {
           type: "path",
           props: {
-            d: "M20 7.238l-7.928 7.1L4 7.216V19h7.07c0.102 0.706 0.308 1.378 0.604 2H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1v8.255a7 7 0 0 0 -2 -0.965zM19.501 5H4.511l7.55 6.662zM16.707 20.708a3 3 0 0 0 4.001 -4.001zM15.292 19.293l4.001 -4a3 3 0 0 0 -4.001 4.001M18 23a5 5 0 1 1 0 -10a5 5 0 0 1 0 10",
+            d: "M20 7.238l-7.928 7.1L4 7.216V19h7.07c0.102 0.706 0.308 1.378 0.604 2H4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v7.255a7 7 0 0 0 -2 -0.965zM19.501 5H4.511l7.55 6.662zM16.707 20.708a3 3 0 0 0 4.001 -4.001zM15.292 19.293l4.001 -4a3 3 0 0 0 -4.001 4.001M18 23a5 5 0 1 1 0 -10a5 5 0 0 1 0 10",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 105
+            strokeDasharray: 103
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.8,
-              values: [105, 0],
+              values: [103, 0],
               freeze: true
             },
             {
@@ -132,17 +132,17 @@ export const EmailForbid = createIcon("EmailForbid", {
         {
           type: "path",
           props: {
-            d: "M15.266 11.554l4.388 -3.798l-1.308 -1.512l-6.285 5.439l-6.414 -5.445l-1.294 1.524l7.702 6.54A6.97 6.97 0 0 0 11 18c0 1.074 0.242 2.09 0.674 3H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1v8.255A6.97 6.97 0 0 0 18 11a7 7 0 0 0 -2.734 0.554M16.706 20.708a3 3 0 0 0 4.001 -4.001zM15.292 19.293l4.001 -4a3 3 0 0 0 -4.001 4.001M18 23a5 5 0 1 1 0 -10a5 5 0 0 1 0 10",
+            d: "M15.266 11.554l4.388 -3.798l-1.308 -1.512l-6.285 5.439l-6.414 -5.445l-1.294 1.524l7.702 6.54A6.97 6.97 0 0 0 11 18c0 1.074 0.242 2.09 0.674 3H4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v7.255A6.97 6.97 0 0 0 18 11a7 7 0 0 0 -2.734 0.554M16.706 20.708a3 3 0 0 0 4.001 -4.001zM15.292 19.293l4.001 -4a3 3 0 0 0 -4.001 4.001M18 23a5 5 0 1 1 0 -10a5 5 0 0 1 0 10",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 107
+            strokeDasharray: 106
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.8,
-              values: [107, 0],
+              values: [106, 0],
               freeze: true
             },
             {

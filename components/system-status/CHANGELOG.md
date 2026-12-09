@@ -1,0 +1,55 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - System Status
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.5) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **heartbeat-chart** to **v0.0.10**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.4) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **heartbeat-chart** to **v0.0.9**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.3) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **heartbeat-chart** to **v0.0.8**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.2) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **heartbeat-chart** to **v0.0.7**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+- Updated **toggle** to **v0.0.124**
+- Updated **toggle-group** to **v0.0.124**

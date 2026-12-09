@@ -51,6 +51,12 @@ type Story = StoryObj<typeof Kbd>;
 
 export const Base: Story = {};
 
+export const ExtraSmall: Story = {
+  args: {
+    size: "xs"
+  }
+};
+
 export const Small: Story = {
   args: {
     size: "sm"

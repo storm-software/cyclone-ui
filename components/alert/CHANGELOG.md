@@ -2,6 +2,208 @@
 
 # Changelog for Cyclone UI - Alert
 
+## [0.4.140](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **collapsible** to **v0.3.134**
+- Updated **container** to **v0.6.137**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+
+## [0.4.139](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.139) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **collapsible** to **v0.3.133**
+- Updated **container** to **v0.6.136**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+
+## [0.4.138](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **collapsible** to **v0.3.132**
+- Updated **container** to **v0.6.135**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+
+## [0.4.137](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **collapsible** to **v0.3.131**
+- Updated **container** to **v0.6.134**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+
+## [0.4.136](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **collapsible** to **v0.3.130**
+- Updated **container** to **v0.6.133**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+
+## [0.4.135](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **collapsible** to **v0.3.129**
+- Updated **container** to **v0.6.132**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+
+## [0.4.134](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **collapsible** to **v0.3.128**
+- Updated **container** to **v0.6.131**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+
+## [0.4.133](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **collapsible** to **v0.3.127**
+- Updated **container** to **v0.6.130**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+
+## [0.4.132](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **collapsible** to **v0.3.126**
+- Updated **container** to **v0.6.129**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+
+## [0.4.131](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.131) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **collapsible** to **v0.3.125**
+- Updated **container** to **v0.6.128**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+
+## [0.4.130](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.130) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **collapsible** to **v0.3.124**
+- Updated **container** to **v0.6.127**
+- Updated **heading-text** to **v0.5.121**
+- Updated **icons** to **v0.0.123**
+
+## [0.4.129](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **collapsible** to **v0.3.123**
+- Updated **container** to **v0.6.126**
+- Updated **heading-text** to **v0.5.120**
+- Updated **icons** to **v0.0.122**
+
+## [0.4.128](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **collapsible** to **v0.3.122**
+- Updated **container** to **v0.6.125**
+- Updated **heading-text** to **v0.5.119**
+- Updated **icons** to **v0.0.121**
+
+## [0.4.127](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **collapsible** to **v0.3.121**
+- Updated **container** to **v0.6.124**
+- Updated **heading-text** to **v0.5.118**
+- Updated **icons** to **v0.0.120**
+
+## [0.4.126](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **collapsible** to **v0.3.120**
+- Updated **container** to **v0.6.123**
+- Updated **heading-text** to **v0.5.117**
+- Updated **icons** to **v0.0.119**
+
+## [0.4.125](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **collapsible** to **v0.3.119**
+- Updated **container** to **v0.6.122**
+- Updated **heading-text** to **v0.5.116**
+- Updated **icons** to **v0.0.118**
+
+## [0.4.124](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **collapsible** to **v0.3.118**
+- Updated **container** to **v0.6.121**
+- Updated **heading-text** to **v0.5.115**
+- Updated **icons** to **v0.0.117**
+
+## [0.4.123](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.123) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **collapsible** to **v0.3.117**
+- Updated **container** to **v0.6.120**
+- Updated **heading-text** to **v0.5.114**
+- Updated **icons** to **v0.0.116**
+
 ## [0.4.122](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.122) (12/03/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Heading Text
 
+## [0.5.125](https://github.com/storm-software/cyclone-ui/releases/tag/heading-text%400.5.125) (12/07/2026)
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
 ## [0.5.93](https://github.com/storm-software/cyclone-ui/releases/tag/heading-text%400.5.93) (11/19/2026)
 
 ### Bug Fixes

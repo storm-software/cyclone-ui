@@ -77,7 +77,7 @@ The examples are the stories in [`Checkbox.stories.tsx`](../../../components/che
 | `Required`, `Disabled`                          | A required field, and a disabled field.                                                                         |
 | `ReadOnly`                                      | A checked, read-only checkbox. Its play function confirms `aria-readonly="true"`, and that a click does not uncheck it. |
 | `Indeterminate`                                 | A checkbox outside a field with `checked="indeterminate"`.                                                      |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before blur (`showErrorsBeforeBlur`).          |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before submit (`showErrorsBeforeSubmit`).          |
 | `SmallSize`, `MediumSize`, `LargeSize`          | The `sm`, `md`, and `lg` sizes.                                                                                 |
 
 ## Props

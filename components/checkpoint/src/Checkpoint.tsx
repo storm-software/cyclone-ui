@@ -128,7 +128,8 @@ const CheckpointTrigger = forwardRef<TamaguiElement, CheckpointTriggerProps>(
   ({ children = "Restore", ...props }, forwardedRef) => (
     <Button
       ref={forwardedRef}
-      size="sm"
+      size="xs"
+      variant="quaternary"
       flexGrow={0}
       flexShrink={0}
       // `Button` names itself after its `tooltip` when it has no

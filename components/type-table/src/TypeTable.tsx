@@ -183,7 +183,7 @@ const TypeTableItem = ({
       <Collapsible
         id={id}
         borderRadius={0}
-        bordered={false}
+        borderless={true}
         value={open}
         variant="ghost"
         onValueChange={handleValueChange}>

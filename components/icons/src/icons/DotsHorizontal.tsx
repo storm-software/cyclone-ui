@@ -23,7 +23,7 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `dots-horizontal` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `dots-horizontal` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants.
  */
 export const DotsHorizontal = createIcon("DotsHorizontal", {
   regular: [
@@ -75,6 +75,59 @@ export const DotsHorizontal = createIcon("DotsHorizontal", {
           props: { cx: 19, cy: 12, r: 0 },
           animations: [
             { prop: "r", begin: 0.4, dur: 0.2, values: [1.5], freeze: true }
+          ]
+        }
+      ]
+    }
+  ],
+  loop: [
+    {
+      type: "g",
+      props: { fill: "currentColor" },
+      children: [
+        {
+          type: "circle",
+          props: { cx: 5, cy: 12, r: 1.5 },
+          animations: [
+            { prop: "r", dur: 0.2, values: [0, 1.5], freeze: true },
+            {
+              prop: "cy",
+              begin: 0.6,
+              dur: 1.2,
+              values: [12, 10, 9, 10, 12, 12],
+              keyTimes: [0, 0.1, 0.2, 0.3, 0.4, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "circle",
+          props: { cx: 12, cy: 12, r: 0 },
+          animations: [
+            { prop: "r", begin: 0.2, dur: 0.2, values: [1.5], freeze: true },
+            {
+              prop: "cy",
+              begin: 0.75,
+              dur: 1.2,
+              values: [12, 10, 9, 10, 12, 12],
+              keyTimes: [0, 0.1, 0.2, 0.3, 0.4, 1],
+              repeat: true
+            }
+          ]
+        },
+        {
+          type: "circle",
+          props: { cx: 19, cy: 12, r: 0 },
+          animations: [
+            { prop: "r", begin: 0.4, dur: 0.2, values: [1.5], freeze: true },
+            {
+              prop: "cy",
+              begin: 0.9,
+              dur: 1.2,
+              values: [12, 10, 9, 10, 12, 12],
+              keyTimes: [0, 0.1, 0.2, 0.3, 0.4, 1],
+              repeat: true
+            }
           ]
         }
       ]

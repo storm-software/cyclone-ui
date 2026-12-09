@@ -44,7 +44,8 @@ export interface DataTableAvatarCellProps extends AvatarProps {
 
 /**
  * An avatar beside a name and an optional second line. Other props (such as
- * `src`, `size` and `status`) go to the `Avatar`.
+ * `src`, `size`, `status` and `details`, a hover card about the person) go to
+ * the `Avatar`.
  */
 export const DataTableAvatarCell = ({
   name,
@@ -52,7 +53,8 @@ export const DataTableAvatarCell = ({
   ...props
 }: DataTableAvatarCellProps) => (
   <XStack alignItems="center" gap="2xl">
-    {/* Hidden from screen readers, which read the name beside it. */}
+    {/* Hidden from screen readers, which read the name beside it (unless it
+        opens `details`). */}
     <Avatar size="sm" name={name} aria-hidden={true} {...props} />
     <YStack>
       <TableCellText>{name}</TableCellText>

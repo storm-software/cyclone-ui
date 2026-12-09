@@ -2,6 +2,222 @@
 
 # Changelog for Cyclone UI - Chain of Thought
 
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.32) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **code-block** to **v0.6.141**
+- Updated **icons** to **v0.0.133**
+- Updated **illustrations** to **v0.0.59**
+- Updated **tag** to **v0.0.133**
+- Updated **task** to **v0.0.32**
+- Updated **trace** to **v0.0.32**
+
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.31) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **code-block** to **v0.6.140**
+- Updated **icons** to **v0.0.132**
+- Updated **illustrations** to **v0.0.58**
+- Updated **tag** to **v0.0.132**
+- Updated **task** to **v0.0.31**
+- Updated **trace** to **v0.0.31**
+
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.30) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **code-block** to **v0.6.139**
+- Updated **icons** to **v0.0.131**
+- Updated **illustrations** to **v0.0.57**
+- Updated **tag** to **v0.0.131**
+- Updated **task** to **v0.0.30**
+- Updated **trace** to **v0.0.30**
+
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.29) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **code-block** to **v0.6.138**
+- Updated **icons** to **v0.0.130**
+- Updated **illustrations** to **v0.0.56**
+- Updated **tag** to **v0.0.130**
+- Updated **task** to **v0.0.29**
+- Updated **trace** to **v0.0.29**
+
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.28) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **code-block** to **v0.6.137**
+- Updated **icons** to **v0.0.129**
+- Updated **illustrations** to **v0.0.55**
+- Updated **tag** to **v0.0.129**
+- Updated **task** to **v0.0.28**
+- Updated **trace** to **v0.0.28**
+
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.27) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **code-block** to **v0.6.136**
+- Updated **icons** to **v0.0.128**
+- Updated **illustrations** to **v0.0.54**
+- Updated **tag** to **v0.0.128**
+- Updated **task** to **v0.0.27**
+- Updated **trace** to **v0.0.27**
+
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.26) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **code-block** to **v0.6.135**
+- Updated **icons** to **v0.0.127**
+- Updated **illustrations** to **v0.0.53**
+- Updated **tag** to **v0.0.127**
+- Updated **task** to **v0.0.26**
+- Updated **trace** to **v0.0.26**
+
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.25) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **code-block** to **v0.6.134**
+- Updated **icons** to **v0.0.126**
+- Updated **illustrations** to **v0.0.52**
+- Updated **tag** to **v0.0.126**
+- Updated **task** to **v0.0.25**
+- Updated **trace** to **v0.0.25**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.24) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **code-block** to **v0.6.133**
+- Updated **icons** to **v0.0.125**
+- Updated **illustrations** to **v0.0.51**
+- Updated **tag** to **v0.0.125**
+- Updated **task** to **v0.0.24**
+- Updated **trace** to **v0.0.24**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.23) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **code-block** to **v0.6.132**
+- Updated **icons** to **v0.0.124**
+- Updated **illustrations** to **v0.0.50**
+- Updated **tag** to **v0.0.124**
+- Updated **task** to **v0.0.23**
+- Updated **trace** to **v0.0.23**
+
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.22) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **code-block** to **v0.6.131**
+- Updated **icons** to **v0.0.123**
+- Updated **illustrations** to **v0.0.49**
+- Updated **tag** to **v0.0.123**
+- Updated **task** to **v0.0.22**
+- Updated **trace** to **v0.0.22**
+
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.21) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **code-block** to **v0.6.130**
+- Updated **icons** to **v0.0.122**
+- Updated **illustrations** to **v0.0.48**
+- Updated **tag** to **v0.0.122**
+- Updated **task** to **v0.0.21**
+- Updated **trace** to **v0.0.21**
+
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.20) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **code-block** to **v0.6.129**
+- Updated **icons** to **v0.0.121**
+- Updated **illustrations** to **v0.0.47**
+- Updated **tag** to **v0.0.121**
+- Updated **task** to **v0.0.20**
+- Updated **trace** to **v0.0.20**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.19) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **code-block** to **v0.6.128**
+- Updated **icons** to **v0.0.120**
+- Updated **illustrations** to **v0.0.46**
+- Updated **tag** to **v0.0.120**
+- Updated **task** to **v0.0.19**
+- Updated **trace** to **v0.0.19**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.18) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **code-block** to **v0.6.127**
+- Updated **icons** to **v0.0.119**
+- Updated **illustrations** to **v0.0.45**
+- Updated **tag** to **v0.0.119**
+- Updated **task** to **v0.0.18**
+- Updated **trace** to **v0.0.18**
+
+## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.17) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **code-block** to **v0.6.126**
+- Updated **icons** to **v0.0.118**
+- Updated **illustrations** to **v0.0.44**
+- Updated **tag** to **v0.0.118**
+- Updated **task** to **v0.0.17**
+- Updated **trace** to **v0.0.17**
+
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.16) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **code-block** to **v0.6.125**
+- Updated **icons** to **v0.0.117**
+- Updated **illustrations** to **v0.0.43**
+- Updated **tag** to **v0.0.117**
+- Updated **task** to **v0.0.16**
+- Updated **trace** to **v0.0.16**
+
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.15) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **code-block** to **v0.6.124**
+- Updated **icons** to **v0.0.116**
+- Updated **illustrations** to **v0.0.42**
+- Updated **tag** to **v0.0.116**
+- Updated **task** to **v0.0.15**
+- Updated **trace** to **v0.0.15**
+
 ## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.14) (12/03/2026)
 
 ### Updated Dependencies

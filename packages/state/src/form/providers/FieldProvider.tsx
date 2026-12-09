@@ -21,7 +21,7 @@
 import { delay } from "@stryke/async";
 import { isBoolean } from "@stryke/type-checks/is-boolean";
 import { useThemeName } from "@tamagui/core";
-import type { Getter, SetStateAction, WritableAtom } from "jotai";
+import type { Getter, SetStateAction, Setter, WritableAtom } from "jotai";
 import type { RESET } from "jotai/utils";
 import { useAtomCallback } from "jotai/utils";
 import type { PropsWithChildren } from "react";
@@ -67,6 +67,14 @@ function FieldStateManager<TFieldValue = any>(
       [field, validate]
     )
   );
+  // An unmounted field isn't validated on submit, so its earlier errors
+  // (such as a conditional field's) mustn't block submitting either.
+  const clearValidationResults = useAtomCallback(
+    useCallback(
+      (_get: Getter, set: Setter) => set(field.validationResults, {}),
+      [field]
+    )
+  );
   useEffect(() => {
     if (!fieldValidations) {
       return;
@@ -76,8 +84,9 @@ function FieldStateManager<TFieldValue = any>(
 
     return () => {
       fieldValidations.delete(validateAll);
+      clearValidationResults();
     };
-  }, [fieldValidations, validateAll]);
+  }, [fieldValidations, validateAll, clearValidationResults]);
 
   // Handle initialize events
   // useAtomValue(
@@ -214,13 +223,13 @@ function FieldStateManager<TFieldValue = any>(
           const promises = [] as Promise<void>[];
           promises.push(validate(value, ValidationCause.CHANGE));
 
-          const blurred = get(field.blurred);
-          if (blurred) {
+          // Once a submit has been attempted, every change is checked by all
+          // of the validators, so its errors update while the user fixes them.
+          const submitted = get(form.submitAttempts) > 0;
+          if (submitted || get(field.blurred)) {
             promises.push(validate(value, ValidationCause.BLUR));
           }
-
-          const submitAttempts = get(form.submitAttempts);
-          if (submitAttempts > 0) {
+          if (submitted) {
             promises.push(validate(value, ValidationCause.SUBMIT));
           }
 

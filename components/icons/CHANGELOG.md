@@ -2,6 +2,150 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.133) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.132**
+
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.132) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.131**
+
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.131) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.130**
+
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.130) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.129**
+
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.129) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.128**
+
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.128) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.127**
+
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.127) (12/07/2026)
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.126**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.126) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.125**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.125) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.124**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.124) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.123**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.123) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.122**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.122) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.121**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.121) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.120**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.120) (12/05/2026)
+
+### Features
+
+- **rich-text-editor:** Initial check-in of the RichTextEditor component package ([169743d7d](https://github.com/storm-software/cyclone-ui/commit/169743d7d))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.119**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.119) (12/05/2026)
+
+### Features
+
+- **api-key-table:** Initial check-in of the APIKeyTable component package ([9dd436433](https://github.com/storm-software/cyclone-ui/commit/9dd436433))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.118**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.118) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.117**
+
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.117) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.116**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.116) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.115**
+
 ## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.115) (12/03/2026)
 
 ### Updated Dependencies

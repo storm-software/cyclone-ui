@@ -343,7 +343,7 @@ export const getFormFocusRing = (
   size: FormControlSize | undefined,
   labelVariant: FieldLabelVariant | undefined
 ) => {
-  const ring = size === "sm" ? "ring-subtle" : "ring";
+  const ring = size === "xs" || size === "sm" ? "ring-subtle" : "ring";
 
   return labelVariant === "above" ? ring : (`${ring}-offset` as const);
 };

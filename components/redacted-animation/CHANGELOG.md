@@ -2,6 +2,114 @@
 
 # Changelog for Cyclone UI - Redacted Animation
 
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.128) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.131**
+
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.127) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.130**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.126) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.129**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.125) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.128**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.124) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.127**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.123) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.126**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.122) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.125**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.121) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.124**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.120) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.123**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.119) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.122**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.118) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.121**
+
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.117) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.120**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.116) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.119**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.115) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.118**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.114) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.117**
+
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.113) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.116**
+
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.112) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.115**
+
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.111) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.114**
+
 ## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.110) (12/03/2026)
 
 ### Updated Dependencies

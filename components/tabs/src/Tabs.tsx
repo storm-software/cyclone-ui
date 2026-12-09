@@ -54,7 +54,8 @@ import type {
   TabsTabProps as TamaguiTabsTabProps
 } from "@tamagui/tabs";
 import { Tabs as TamaguiTabs } from "@tamagui/tabs";
-import type { Dispatch, SetStateAction } from "react";
+import { AnimatePresence as MotionPresence, motion } from "motion/react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { TabsFluidIndicator } from "./fluid";
 
@@ -484,27 +485,50 @@ const TabsRovingIndicatorImpl = createStyledHOC(
   }
 );
 
-const AnimatedView = styled(View, {
-  displayName: "TabsIndicator",
-  context: TabsContext,
+// The "Tabs with Transition Panel" example of motion-primitives'
+// `TransitionPanel` (https://motion-primitives.com/docs/transition-panel):
+// the old panel blurs out downwards while the new one blurs in from above.
+// `popLayout` takes the leaving panel out of the layout, so the new one
+// sizes the list straight away.
+const PANEL_VARIANTS = {
+  enter: { opacity: 0, y: -50, filter: "blur(4px)" },
+  // Clearing the filter keeps it from containing `position: fixed`
+  // descendants once the panel settles.
+  center: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transitionEnd: { filter: "none" }
+  },
+  exit: { opacity: 0, y: 50, filter: "blur(4px)" }
+};
 
-  transition: "100ms",
-  flex: 1,
-  x: 0,
-  opacity: 1,
-  position: "absolute",
-  height: "100%",
-  width: "100%",
+const PANEL_TRANSITION = { duration: 0.2, ease: "easeInOut" } as const;
 
-  variants: {
-    // 1 = right, 0 = nowhere, -1 = left
-    direction: styled.dynamic<number>(direction => ({
-      x: `enter:${direction > 0 ? -50 : 50}px exit:${direction < 0 ? -50 : 50}px`,
-      opacity: "enter:0 exit:0",
-      zIndex: "exit:0"
-    }))
-  } as const
-});
+const TransitionPanel = ({
+  active,
+  panelKey,
+  children
+}: {
+  active: boolean;
+  panelKey: string;
+  children: ReactNode;
+}) => (
+  <MotionPresence initial={false} mode="popLayout">
+    {active && (
+      <motion.div
+        key={panelKey}
+        variants={PANEL_VARIANTS}
+        transition={PANEL_TRANSITION}
+        initial="enter"
+        animate="center"
+        exit="exit"
+        style={{ display: "flex", flexDirection: "column" }}>
+        {children}
+      </motion.div>
+    )}
+  </MotionPresence>
+);
 
 const TabsHeaderList = styled(YStack, {
   displayName: "Tabs",
@@ -655,6 +679,7 @@ const TabsHeaderListImpl = createStyledHOC(
 const TabsHeaderItemHeading = styled(HeadingSmallText, {
   displayName: "TabsHeading",
   transition: "200ms",
+  cursor: "pointer",
   textAlign: "center",
   paddingVertical: "xl",
 
@@ -862,6 +887,8 @@ const TabsContentList = styled(View, {
   context: TabsContext,
 
   position: "relative",
+  // Clips the switching panels as they slide in and out.
+  overflow: "hidden",
 
   variants: {
     orientation: {
@@ -916,26 +943,28 @@ const TabsContentItem = createStyledHOC(
     const {
       state: { currentTab }
     } = TabsContext.useStyledContext();
-    const isActive = currentTab === value;
+
+    // ponytail: native swaps content without the transition
+    if (!isWeb) {
+      return (
+        <TamaguiTabs.Content ref={forwardedRef} {...rest} value={value}>
+          {children}
+        </TamaguiTabs.Content>
+      );
+    }
 
     return (
-      <AnimatedView
-        key={value}
-        flexBasis={isActive ? "auto" : undefined}
-        flexGrow={isActive ? 0 : undefined}
-        flexShrink={isActive ? 0 : undefined}
-        position={isActive ? "relative" : "absolute"}
-        height={isActive ? "auto" : "100%"}>
+      <TransitionPanel active={currentTab === value} panelKey={value}>
+        {/* Mounted while the panel animates out after another tab is
+        selected. */}
         <TamaguiTabs.Content
           ref={forwardedRef}
           {...rest}
           value={value}
-          flexBasis={isActive ? "auto" : undefined}
-          flexGrow={isActive ? 0 : 1}
-          flexShrink={isActive ? 0 : undefined}>
+          forceMount>
           {children}
         </TamaguiTabs.Content>
-      </AnimatedView>
+      </TransitionPanel>
     );
   },
   {

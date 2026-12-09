@@ -147,6 +147,7 @@ The examples are the stories in [`Onboarding.stories.tsx`](../../../components/o
 | `Pills` | The step indicator with `variant="pills"`. |
 | `Keyboard` | The play function moves through the features with the arrow, `Home`, and `End` keys, then presses `Next` with `Enter` onto the role step and checks that focus stays in the onboarding. |
 | `InDialog` | A "Take the tour" button that opens the onboarding in a [Dialog](./dialog.md). Each step's title is the `Dialog.Heading`, which names the dialog. `onComplete` closes it. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -163,6 +164,7 @@ The examples are the stories in [`Onboarding.stories.tsx`](../../../components/o
 | `subSteps` | `Record<number, number>` | `{}` | The number of sub-steps of each step, by step. `Next` and `Back` page through a step's sub-steps before they move to another step. Steps not listed have one sub-step. |
 | `canGoNext` | `(step: number, stepValue: number) => boolean` | Always `true` | Whether the user can move on from a step and sub-step. When it returns `false`, `Next` is disabled. |
 | `onComplete` | `() => void` | None | Called when `Next` is pressed on the last sub-step of the last step. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### Onboarding.Step
 

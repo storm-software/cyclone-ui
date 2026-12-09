@@ -2,6 +2,198 @@
 
 # Changelog for Cyclone UI - Copy Button
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.51) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **toast** to **v0.0.51**
+- Updated **tooltip** to **v0.5.138**
+
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.50) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **toast** to **v0.0.50**
+- Updated **tooltip** to **v0.5.137**
+
+## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.49) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **toast** to **v0.0.49**
+- Updated **tooltip** to **v0.5.136**
+
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.48) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **toast** to **v0.0.48**
+- Updated **tooltip** to **v0.5.135**
+
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.47) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **icons** to **v0.0.129**
+- Updated **toast** to **v0.0.47**
+- Updated **tooltip** to **v0.5.134**
+
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.46) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **icons** to **v0.0.128**
+- Updated **toast** to **v0.0.46**
+- Updated **tooltip** to **v0.5.133**
+
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.45) (12/07/2026)
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **toast** to **v0.0.45**
+- Updated **tooltip** to **v0.5.132**
+
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.44) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **icons** to **v0.0.126**
+- Updated **toast** to **v0.0.44**
+- Updated **tooltip** to **v0.5.131**
+
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.43) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **toast** to **v0.0.43**
+- Updated **tooltip** to **v0.5.130**
+
+## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.42) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **toast** to **v0.0.42**
+- Updated **tooltip** to **v0.5.129**
+
+## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.41) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **toast** to **v0.0.41**
+- Updated **tooltip** to **v0.5.128**
+
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.40) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **icons** to **v0.0.122**
+- Updated **toast** to **v0.0.40**
+- Updated **tooltip** to **v0.5.127**
+
+## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.39) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **toast** to **v0.0.39**
+- Updated **tooltip** to **v0.5.126**
+
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.38) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **icons** to **v0.0.120**
+- Updated **toast** to **v0.0.38**
+- Updated **tooltip** to **v0.5.125**
+
+## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.37) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **toast** to **v0.0.37**
+- Updated **tooltip** to **v0.5.124**
+
+## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.36) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **icons** to **v0.0.118**
+- Updated **toast** to **v0.0.36**
+- Updated **tooltip** to **v0.5.123**
+
+## [0.0.35](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.35) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **toast** to **v0.0.35**
+- Updated **tooltip** to **v0.5.122**
+
+## [0.0.34](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.34) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **icons** to **v0.0.116**
+- Updated **toast** to **v0.0.34**
+- Updated **tooltip** to **v0.5.121**
+
 ## [0.0.33](https://github.com/storm-software/cyclone-ui/releases/tag/copy-button%400.0.33) (12/03/2026)
 
 ### Updated Dependencies

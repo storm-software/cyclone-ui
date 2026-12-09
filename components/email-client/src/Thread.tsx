@@ -18,26 +18,26 @@
 
 "use client";
 
+import { Attachment } from "@cyclone-ui/attachment";
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { BytesText } from "@cyclone-ui/bytes-text";
 import { ContextMenu } from "@cyclone-ui/context-menu";
-import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
 import {
   ArrowLeft,
+  ChatRound,
   ChevronDown,
   ChevronUp,
+  Clock,
   Close,
   DocumentCode,
   Email,
-  EmailOpened,
-  File,
+  EmailOpenMultiple,
   FolderArrowRight,
-  Image,
-  Message as MessageIcon,
   Paperclip,
   Pencil,
+  Pin,
+  PinOff,
   Reply,
   ReplyAll,
   Send,
@@ -53,6 +53,7 @@ import { Text, View } from "@tamagui/core";
 import { useMemo, useState } from "react";
 import { EmailBody } from "./EmailBody";
 import {
+  EmailClientAvatar,
   EmailClientBar,
   EmailClientBarDivider,
   EmailClientConfirm,
@@ -66,9 +67,14 @@ import type {
 } from "./types";
 import {
   formatDetailDate,
+  formatListDateTime,
+  formatRecipients,
   formatShortDate,
+  getDisplayName,
   getSnippetText,
-  getSourceHeaders
+  getSourceHeaders,
+  hasAttachments,
+  isSameAddress
 } from "./utils";
 
 const NO_ATTACHMENTS: EmailClientAttachment[] = [];
@@ -81,12 +87,10 @@ const BODY_INDENT = "42px max-md:0px";
 const Attachments = ({
   attachments = NO_ATTACHMENTS,
   heading = false,
-  onOpen,
   ...props
 }: ViewProps & {
   attachments?: EmailClientAttachment[];
   heading?: boolean;
-  onOpen: (attachment: EmailClientAttachment) => void;
 }) => {
   const files = attachments.filter(file => file.disposition !== "inline");
   if (files.length === 0) {
@@ -107,23 +111,13 @@ const Attachments = ({
       ) : null}
       <View flexDirection="row" flexWrap="wrap" gap="xl">
         {files.map(file => (
-          <Button
+          <Attachment
             key={file.id}
-            variant="outlined"
-            size="sm"
-            flexGrow={0}
-            aria-label={`Open ${file.filename}`}
-            onPress={() => onOpen(file)}>
-            <Button.Icon>
-              {file.mimetype.startsWith("image/") ? <Image /> : <File />}
-            </Button.Icon>
-            <Button.Text maxWidth={160} numberOfLines={1}>
-              {file.filename}
-            </Button.Text>
-            <BytesText size="xs" color="subtle">
-              {file.size}
-            </BytesText>
-          </Button>
+            uri={file.url}
+            name={file.filename}
+            mimeType={file.mimetype}
+            size={file.size}
+          />
         ))}
       </View>
     </View>
@@ -139,7 +133,6 @@ interface MessageProps {
   last: boolean;
   onToggle: () => void;
   onViewSource: () => void;
-  onOpenAttachment: (attachment: EmailClientAttachment) => void;
   onSendDraft?: () => void;
   onEditDraft?: () => void;
   onDiscardDraft?: () => void;
@@ -154,15 +147,25 @@ const Message = ({
   last,
   onToggle,
   onViewSource,
-  onOpenAttachment,
   onSendDraft,
   onEditDraft,
   onDiscardDraft
 }: MessageProps) => {
   const [discarding, setDiscarding] = useState(false);
-  const mine = email.sender === self;
-  const label = draft ? "Draft reply" : mine ? "You" : email.sender;
-  const avatar = <Avatar name={draft ? "Draft" : email.sender} size="sm" />;
+  const mine = isSameAddress(email.sender, self);
+  const attached = hasAttachments(email);
+  // An Outbox email waiting for its scheduled time.
+  const scheduledAt = email.folder === "outbox" ? email.scheduledAt : null;
+  const label = draft
+    ? "Draft reply"
+    : mine
+      ? "You"
+      : getDisplayName(email.sender);
+  const avatar = draft ? (
+    <Avatar name="Draft" size="sm" />
+  ) : (
+    <EmailClientAvatar mailbox={email.sender} size="sm" />
+  );
 
   return (
     <View
@@ -185,20 +188,7 @@ const Message = ({
       {expanded ? (
         <View paddingHorizontal="4xl" paddingVertical="4xl" gap="3xl">
           <View flexDirection="row" alignItems="center" gap="2xl">
-            <View
-              render="button"
-              aria-label="Collapse message"
-              borderRadius="full"
-              cursor="pointer"
-              backgroundColor="transparent"
-              borderWidth={0}
-              padding={0}
-              boxShadow="focus-visible:ring-offset"
-              outlineWidth={0}
-              {...({ type: "button" } as object)}
-              onPress={onToggle}>
-              {avatar}
-            </View>
+            {avatar}
             <View flex={1} minWidth={0} gap="xs">
               <View flexDirection="row" alignItems="center" gap="xl">
                 <BodyText
@@ -210,11 +200,31 @@ const Message = ({
                   {label}
                 </BodyText>
                 {draft ? (
-                  <EmailClientPill theme="warning">Draft</EmailClientPill>
+                  <EmailClientPill
+                    theme="warning"
+                    iconVariant="filled"
+                    color="primary">
+                    Draft
+                  </EmailClientPill>
+                ) : scheduledAt ? (
+                  <EmailClientPill
+                    icon={Clock}
+                    backgroundColor="secondary"
+                    borderWidth={1}
+                    borderColor="hairline">
+                    Scheduled
+                  </EmailClientPill>
+                ) : email.folder === "outbox" ? (
+                  <EmailClientPill
+                    backgroundColor="secondary"
+                    borderWidth={1}
+                    borderColor="hairline">
+                    Outbox
+                  </EmailClientPill>
                 ) : null}
               </View>
               <BodyText size="xs" color="subtle" numberOfLines={1}>
-                To: {email.recipient}
+                To: {formatRecipients(email.recipient)}
               </BodyText>
             </View>
             <View
@@ -223,7 +233,9 @@ const Message = ({
               gap="lg"
               flexShrink={0}>
               <BodyText size="xs" color="subtle" marginRight="lg">
-                {formatShortDate(email.date)}
+                {scheduledAt
+                  ? formatListDateTime(scheduledAt)
+                  : formatShortDate(email.date)}
               </BodyText>
               {/* Quieter than the toolbar; they brighten on hover. */}
               <EmailClientIconButton
@@ -252,14 +264,14 @@ const Message = ({
                     disabled={sending}
                     onPress={onSendDraft}>
                     <Button.Icon>
-                      <Send />
+                      <Send variant="regular" />
                     </Button.Icon>
                     <Button.Text>{sending ? "Sending..." : "Send"}</Button.Text>
                   </Button>
                 ) : null}
                 {onEditDraft ? (
                   <Button
-                    variant="outlined"
+                    variant="ghost"
                     size="sm"
                     flexGrow={0}
                     disabled={sending}
@@ -296,10 +308,7 @@ const Message = ({
                 ) : null}
               </View>
             ) : null}
-            <Attachments
-              attachments={email.attachments}
-              onOpen={onOpenAttachment}
-            />
+            <Attachments attachments={email.attachments} />
           </View>
         </View>
       ) : (
@@ -321,7 +330,9 @@ const Message = ({
           outlineWidth="0px focus-visible:2px"
           {...({ type: "button" } as object)}
           onPress={onToggle}>
-          {avatar}
+          {/* The avatar is a button of its own (its details card), so it
+              sits over this space rather than inside the row's button. */}
+          <View width={32} height={32} flexShrink={0} />
           <View flex={1} minWidth={0} gap="xs">
             <View flexDirection="row" alignItems="center" gap="xl">
               <BodyText
@@ -332,10 +343,24 @@ const Message = ({
                 flexShrink={1}>
                 {label}
               </BodyText>
+              {attached ? (
+                <Text
+                  display="flex"
+                  color="subtle"
+                  marginLeft="auto"
+                  role="img"
+                  aria-label="Has attachments">
+                  <Paperclip
+                    aria-hidden={true}
+                    size={14}
+                    color="currentColor"
+                  />
+                </Text>
+              ) : null}
               <BodyText
                 size="xs"
                 color="subtle"
-                marginLeft="auto"
+                marginLeft={attached ? undefined : "auto"}
                 flexShrink={0}>
                 {formatDetailDate(email.date)}
               </BodyText>
@@ -354,6 +379,16 @@ const Message = ({
             paddingLeft="lg">
             <ChevronDown aria-hidden={true} size={16} color="currentColor" />
           </Text>
+        </View>
+      )}
+      {expanded ? null : (
+        <View
+          position="absolute"
+          left="4xl"
+          top={0}
+          bottom={0}
+          justifyContent="center">
+          {avatar}
         </View>
       )}
     </View>
@@ -399,6 +434,8 @@ export interface EmailClientThreadProps extends ViewProps {
   onForward?: (email: EmailClientEmail) => void;
   onToggleStar?: (email: EmailClientEmail) => void;
   onToggleRead?: (email: EmailClientEmail) => void;
+  /** Shows a pin or unpin button, beside mark read. */
+  onTogglePin?: (email: EmailClientEmail) => void;
   onMove?: (email: EmailClientEmail, folder: string) => void;
   onDelete?: (email: EmailClientEmail) => void;
   /** Sends a draft (an email in the `draft` folder). Return a promise to show "Sending...". */
@@ -426,6 +463,7 @@ export const Thread = ({
   onForward,
   onToggleStar,
   onToggleRead,
+  onTogglePin,
   onMove,
   onDelete,
   onSendDraft,
@@ -443,7 +481,6 @@ export const Thread = ({
   // Collapsed messages, by id; the newest starts open.
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const [source, setSource] = useState<EmailClientEmail | null>(null);
-  const [preview, setPreview] = useState<EmailClientAttachment | null>(null);
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -459,7 +496,9 @@ export const Thread = ({
     message.folder === "draft" || (draftFolder && message.id === email.id);
   const received = sorted.filter(message => !isDraft(message));
   const replyTo =
-    received.find(message => message.sender !== self) ?? received[0] ?? email;
+    received.find(message => !isSameAddress(message.sender, self)) ??
+    received[0] ??
+    email;
   const thread = sorted.length > 1;
   const sendDraft = onSendDraft
     ? async (draft: EmailClientEmail) => {
@@ -498,14 +537,14 @@ export const Thread = ({
                 disabled={sendingId !== null}
                 onPress={() => void sendDraft(email)}>
                 <Button.Icon>
-                  <Send />
+                  <Send variant="regular" />
                 </Button.Icon>
                 <Button.Text>{sendingId ? "Sending..." : "Send"}</Button.Text>
               </Button>
             ) : null}
             {onEditDraft ? (
               <Button
-                variant="outlined"
+                variant="ghost"
                 size="sm"
                 flexGrow={0}
                 onPress={() => onEditDraft(email)}>
@@ -560,7 +599,18 @@ export const Thread = ({
           <EmailClientIconButton
             label={email.read ? "Mark as unread" : "Mark as read"}
             onPress={() => onToggleRead(email)}>
-            {email.read ? <Email /> : <EmailOpened />}
+            {email.read ? <Email /> : <EmailOpenMultiple />}
+          </EmailClientIconButton>
+        ) : null}
+        {onTogglePin ? (
+          <EmailClientIconButton
+            label={email.pinned ? "Unpin" : "Pin"}
+            onPress={() => onTogglePin(email)}>
+            {email.pinned ? (
+              <PinOff variant="regular" />
+            ) : (
+              <Pin variant="regular" />
+            )}
           </EmailClientIconButton>
         ) : null}
         {onMove && moveTargets.length > 0 ? (
@@ -632,7 +682,7 @@ export const Thread = ({
         {thread ? (
           <View flexDirection="row" alignItems="center" gap="lg">
             <Text display="flex" color="subtle">
-              <MessageIcon aria-hidden={true} size={14} color="currentColor" />
+              <ChatRound aria-hidden={true} size={14} color="currentColor" variant="filled" />
             </Text>
             <BodyText size="xs" color="subtle">
               {sorted.length} messages in this thread
@@ -659,7 +709,6 @@ export const Thread = ({
                   setToggled(state => ({ ...state, [message.id]: !expanded }))
                 }
                 onViewSource={() => setSource(message)}
-                onOpenAttachment={setPreview}
                 onSendDraft={
                   draft && sendDraft ? () => void sendDraft(message) : undefined
                 }
@@ -677,17 +726,19 @@ export const Thread = ({
         ) : (
           <View padding="4xl" gap="4xl">
             <View flexDirection="row" alignItems="center" gap="2xl">
-              <Avatar name={email.sender} size="sm" />
+              <EmailClientAvatar mailbox={email.sender} size="sm" />
               <View flex={1} minWidth={0} gap="xs">
                 <BodyText
                   size="sm"
                   color="emphasis"
                   fontWeight="600"
                   numberOfLines={1}>
-                  {email.sender}
+                  {isSameAddress(email.sender, self)
+                    ? "You"
+                    : getDisplayName(email.sender)}
                 </BodyText>
                 <BodyText size="xs" color="subtle" numberOfLines={1}>
-                  To: {email.recipient}
+                  To: {formatRecipients(email.recipient)}
                 </BodyText>
               </View>
               <BodyText size="xs" color="subtle" flexShrink={0}>
@@ -695,11 +746,7 @@ export const Thread = ({
               </BodyText>
             </View>
             <EmailBody html={email.body ?? ""} />
-            <Attachments
-              attachments={email.attachments}
-              heading={true}
-              onOpen={setPreview}
-            />
+            <Attachments attachments={email.attachments} heading={true} />
           </View>
         )}
       </ScrollView>
@@ -758,14 +805,6 @@ export const Thread = ({
           </Modal.Content>
         </Modal.Frame>
       </Modal>
-      <FileViewerDialog
-        open={preview !== null}
-        onOpenChange={open => !open && setPreview(null)}
-        uri={preview?.url}
-        name={preview?.filename}
-        mimeType={preview?.mimetype}
-        size={preview?.size}
-      />
     </View>
   );
 };

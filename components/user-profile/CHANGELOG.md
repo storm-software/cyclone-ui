@@ -1,0 +1,119 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - User Profile
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.9) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.69**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **empty** to **v0.0.12**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **tabs** to **v0.3.137**
+- Updated **tag** to **v0.0.133**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.8) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.68**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **empty** to **v0.0.11**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **tabs** to **v0.3.136**
+- Updated **tag** to **v0.0.132**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.7) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.67**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **empty** to **v0.0.10**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **tabs** to **v0.3.135**
+- Updated **tag** to **v0.0.131**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.6) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.66**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **empty** to **v0.0.9**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **tabs** to **v0.3.134**
+- Updated **tag** to **v0.0.130**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.5) (12/07/2026)
+
+### Bug Fixes
+
+- **email-client:** Cleaned up the email client mailboxes view ([bb5178f12](https://github.com/storm-software/cyclone-ui/commit/bb5178f12))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.65**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **empty** to **v0.0.8**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **tabs** to **v0.3.133**
+- Updated **tag** to **v0.0.129**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.4) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.64**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **empty** to **v0.0.7**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **tabs** to **v0.3.132**
+- Updated **tag** to **v0.0.128**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.3) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.63**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **empty** to **v0.0.6**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **tabs** to **v0.3.131**
+- Updated **tag** to **v0.0.127**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.2) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.62**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **empty** to **v0.0.5**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **tabs** to **v0.3.130**
+- Updated **tag** to **v0.0.126**

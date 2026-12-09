@@ -34,7 +34,7 @@ const meta: Meta<typeof CopyPageDropdownButton> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     variant: {
       control: "select",
@@ -107,6 +107,8 @@ export const Base: Story = {
     );
   }
 };
+
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
 
 export const SmallSize: Story = { args: { size: "sm" } };
 

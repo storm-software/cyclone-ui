@@ -124,6 +124,7 @@ The examples are the stories in [`RunLog.stories.tsx`](../../../components/run-l
 | `Streaming`   | A run played back on a timer. The play function checks that the log follows new lines at the end, that it stays put after the reader scrolls up, and that Stop changes the status to Stopped and hides the button. |
 | `Failed`      | A failed run, with a failed step and no Stop button.                                                                                                                                                               |
 | `WithSources` | Lines with clock times and a source column, like a service's live tail.                                                                                                                                            |
+| `FullScreen`  | `fullScreen`: edge to edge, without the rounded corners.                                                                                                                                                           |
 
 ## Props
 
@@ -138,6 +139,7 @@ The examples are the stories in [`RunLog.stories.tsx`](../../../components/run-l
 | `lines`      | `RunLogLine[]`                                | `[]`        | The run's log, oldest first.                  |
 | `onStop`     | `() => void`                                  | None        | Shows a Stop button while the run is running. |
 | `defaultTab` | `"steps" \| "log"`                            | `"steps"`   | The tab shown first.                          |
+| `fullScreen` | `boolean`                                     | `false`     | Fills the page edge to edge, without the rounded corners. |
 
 ### RunLogStep
 

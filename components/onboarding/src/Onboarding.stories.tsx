@@ -287,11 +287,14 @@ const meta: Meta<OnboardingStoryArgs> = {
   },
   render: args => <OnboardingDemo {...args} />,
   decorators: [
-    Story => (
-      <View padding="xl" maxWidth={800} width="100%" alignSelf="center">
+    (Story, { args }) =>
+      args.fullScreen ? (
         <Story />
-      </View>
-    )
+      ) : (
+        <View padding="xl" maxWidth={800} width="100%" alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<OnboardingStoryArgs>;
 
@@ -432,4 +435,13 @@ export const InDialog: Story = {
     });
     await waitFor(async () => expect(progress).toBeVisible());
   }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a first-run page.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
 };

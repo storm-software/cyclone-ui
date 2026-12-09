@@ -2,6 +2,172 @@
 
 # Changelog for Cyclone UI - Pagination
 
+## [0.8.139](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **next-button** to **v0.5.139**
+- Updated **previous-button** to **v0.5.139**
+
+## [0.8.138](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **next-button** to **v0.5.138**
+- Updated **previous-button** to **v0.5.138**
+
+## [0.8.137](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **next-button** to **v0.5.137**
+- Updated **previous-button** to **v0.5.137**
+
+## [0.8.136](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.136) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **next-button** to **v0.5.136**
+- Updated **previous-button** to **v0.5.136**
+
+## [0.8.135](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.135**
+- Updated **icons** to **v0.0.129**
+- Updated **next-button** to **v0.5.135**
+- Updated **previous-button** to **v0.5.135**
+
+## [0.8.134](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **icons** to **v0.0.128**
+- Updated **next-button** to **v0.5.134**
+- Updated **previous-button** to **v0.5.134**
+
+## [0.8.133](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **next-button** to **v0.5.133**
+- Updated **previous-button** to **v0.5.133**
+
+## [0.8.132](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.132**
+- Updated **icons** to **v0.0.126**
+- Updated **next-button** to **v0.5.132**
+- Updated **previous-button** to **v0.5.132**
+
+## [0.8.131](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.131) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **next-button** to **v0.5.131**
+- Updated **previous-button** to **v0.5.131**
+
+## [0.8.130](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.130) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **next-button** to **v0.5.130**
+- Updated **previous-button** to **v0.5.130**
+
+## [0.8.129](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **next-button** to **v0.5.129**
+- Updated **previous-button** to **v0.5.129**
+
+## [0.8.128](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.128**
+- Updated **icons** to **v0.0.122**
+- Updated **next-button** to **v0.5.128**
+- Updated **previous-button** to **v0.5.128**
+
+## [0.8.127](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **next-button** to **v0.5.127**
+- Updated **previous-button** to **v0.5.127**
+
+## [0.8.126](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.126**
+- Updated **icons** to **v0.0.120**
+- Updated **next-button** to **v0.5.126**
+- Updated **previous-button** to **v0.5.126**
+
+## [0.8.125](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **next-button** to **v0.5.125**
+- Updated **previous-button** to **v0.5.125**
+
+## [0.8.124](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.124**
+- Updated **icons** to **v0.0.118**
+- Updated **next-button** to **v0.5.124**
+- Updated **previous-button** to **v0.5.124**
+
+## [0.8.123](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.123) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **next-button** to **v0.5.123**
+- Updated **previous-button** to **v0.5.123**
+
+## [0.8.122](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.122) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.122**
+- Updated **icons** to **v0.0.116**
+- Updated **next-button** to **v0.5.122**
+- Updated **previous-button** to **v0.5.122**
+
 ## [0.8.121](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.121) (12/03/2026)
 
 ### Updated Dependencies

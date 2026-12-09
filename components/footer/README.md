@@ -71,7 +71,7 @@ component.
 
 ## Quick Features
 
-- A `<footer>` for marketing and documentation sites, composed from parts: `Footer.Container`, `Footer.Main`, `Footer.Introduction` (with `Footer.Statement` and `Footer.Description`), `Footer.Action`, `Footer.SocialLinks`, `Footer.Navigation` (with `Footer.Section`), and `Footer.Rail` (with `Footer.Brand`, `Footer.Copyright` and `Footer.LegalNavigation`).
+- A `<footer>` for marketing and documentation sites, composed from parts: `Footer.Container`, `Footer.Main`, `Footer.Introduction` (with `Footer.Statement` and `Footer.Description`), `Footer.Action`, `Footer.SocialLinks`, `Footer.Navigation` (with `Footer.Section`), and `Footer.Rail` (with `Footer.Brand`, `Footer.Copyright`, `Footer.StatusIndicator` and `Footer.LegalNavigation`).
 - Variants: `primary`, `secondary` and `tertiary` (default).
 - The parts sit side by side on wide screens and stack into one column below the `md` breakpoint.
 - Hovering one `Footer.Link` moves it 3 px to the right and dims the other links.

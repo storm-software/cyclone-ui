@@ -97,11 +97,14 @@ const meta: Meta<RunLogProps> = {
     borderColor: "hairline"
   },
   decorators: [
-    Story => (
-      <View padding="xl" maxWidth={840} width="100%" alignSelf="center">
+    (Story, { args }) =>
+      args.fullScreen ? (
         <Story />
-      </View>
-    )
+      ) : (
+        <View padding="xl" maxWidth={840} width="100%" alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<RunLogProps>;
 
@@ -251,4 +254,13 @@ export const WithSources: Story = {
     await expect(within(log).getAllByText("payments-edge")).toHaveLength(5);
     await expect(within(log).getByText("09:04:00")).toBeVisible();
   }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all run.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
 };

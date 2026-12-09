@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/color-picker",
-  "version": "0.0.110",
+  "version": "0.0.128",
   "type": "module",
   "description": "A color input with a swatch trigger that opens a popover to pick the color from an area, sliders, channel fields and preset swatches.",
   "repository": {
@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@cyclone-ui/color-area": "workspace:*",
+    "@cyclone-ui/color-swatches": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",

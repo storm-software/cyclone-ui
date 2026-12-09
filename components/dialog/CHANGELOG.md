@@ -2,6 +2,190 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.140](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **container** to **v0.6.137**
+- Updated **heading-text** to **v0.5.131**
+- Updated **overlay** to **v0.0.117**
+
+## [0.3.139](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **container** to **v0.6.136**
+- Updated **heading-text** to **v0.5.130**
+- Updated **overlay** to **v0.0.116**
+
+## [0.3.138](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.138) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **container** to **v0.6.135**
+- Updated **heading-text** to **v0.5.129**
+- Updated **overlay** to **v0.0.115**
+
+## [0.3.137](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **container** to **v0.6.134**
+- Updated **heading-text** to **v0.5.128**
+- Updated **overlay** to **v0.0.114**
+
+## [0.3.136](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **container** to **v0.6.133**
+- Updated **heading-text** to **v0.5.127**
+- Updated **overlay** to **v0.0.113**
+
+## [0.3.135](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **container** to **v0.6.132**
+- Updated **heading-text** to **v0.5.126**
+- Updated **overlay** to **v0.0.112**
+
+## [0.3.134](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **container** to **v0.6.131**
+- Updated **heading-text** to **v0.5.125**
+- Updated **overlay** to **v0.0.111**
+
+## [0.3.133](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **container** to **v0.6.130**
+- Updated **heading-text** to **v0.5.124**
+- Updated **overlay** to **v0.0.110**
+
+## [0.3.132](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **container** to **v0.6.129**
+- Updated **heading-text** to **v0.5.123**
+- Updated **overlay** to **v0.0.109**
+
+## [0.3.131](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.131) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **container** to **v0.6.128**
+- Updated **heading-text** to **v0.5.122**
+- Updated **overlay** to **v0.0.108**
+
+## [0.3.130](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.130) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **container** to **v0.6.127**
+- Updated **heading-text** to **v0.5.121**
+- Updated **overlay** to **v0.0.107**
+
+## [0.3.129](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **container** to **v0.6.126**
+- Updated **heading-text** to **v0.5.120**
+- Updated **overlay** to **v0.0.106**
+
+## [0.3.128](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **container** to **v0.6.125**
+- Updated **heading-text** to **v0.5.119**
+- Updated **overlay** to **v0.0.105**
+
+## [0.3.127](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **container** to **v0.6.124**
+- Updated **heading-text** to **v0.5.118**
+- Updated **overlay** to **v0.0.104**
+
+## [0.3.126](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **container** to **v0.6.123**
+- Updated **heading-text** to **v0.5.117**
+- Updated **overlay** to **v0.0.103**
+
+## [0.3.125](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **container** to **v0.6.122**
+- Updated **heading-text** to **v0.5.116**
+- Updated **overlay** to **v0.0.102**
+
+## [0.3.124](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **container** to **v0.6.121**
+- Updated **heading-text** to **v0.5.115**
+- Updated **overlay** to **v0.0.101**
+
+## [0.3.123](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.123) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **container** to **v0.6.120**
+- Updated **heading-text** to **v0.5.114**
+- Updated **overlay** to **v0.0.100**
+
 ## [0.3.122](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.122) (12/03/2026)
 
 ### Updated Dependencies

@@ -57,11 +57,11 @@ const getQueryPattern = (query: string) => {
   return source ? new RegExp(`(${source})`, "gi") : undefined;
 };
 
-// Same look as the matched text in `SearchDialog` results.
+// Bold `emphasis` against the row's `ink` text.
 const SearchInputMatch = styled(Text, {
   displayName: "SearchInputMatch",
   render: "mark",
-  color: "link",
+  color: "emphasis",
   backgroundColor: "transparent",
   fontWeight: "bold"
 });
@@ -83,7 +83,7 @@ export const highlightMatches = (text: string, query: string): ReactNode => {
 };
 
 const renderSuggestionText = (suggestion: string, query: string) => (
-  <ContextMenu.Item.Text whiteSpace="nowrap">
+  <ContextMenu.Item.Text whiteSpace="nowrap" color="ink">
     {highlightMatches(suggestion, query)}
   </ContextMenu.Item.Text>
 );

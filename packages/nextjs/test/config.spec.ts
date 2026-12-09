@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -30,7 +31,9 @@ describe("withCycloneUI", () => {
         resolveExtensions: [".tsx", ".ts", ".js"],
         resolveAlias: {
           "react-native": "./native-web.ts",
-          "react-native-svg": "@tamagui/react-native-svg",
+          "react-native-svg": expect.stringMatching(
+            /^\.\/.*@tamagui\/react-native-svg$/
+          ),
           example: "./src"
         }
       }
@@ -144,5 +147,18 @@ describe("withCycloneUI", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+
+  it("aliases react-native-svg to its own @tamagui/react-native-svg, which the app needn't install", () => {
+    const alias = withCycloneUI({}).turbopack?.resolveAlias?.["react-native-svg"];
+
+    // A path Turbopack resolves from the project, not a package name that
+    // only resolves when the app installs it.
+    expect(alias).toEqual(expect.stringMatching(/^\.\//));
+    expect(
+      JSON.parse(
+        readFileSync(join(process.cwd(), alias as string, "package.json"), "utf8")
+      ).name
+    ).toBe("@tamagui/react-native-svg");
   });
 });

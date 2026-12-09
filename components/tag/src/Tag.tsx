@@ -60,9 +60,17 @@ import {
 } from "react";
 import type { ViewStyle } from "react-native";
 
-export type TagSize = SizeTokens | number;
+/** `sm` is the default; `lg` is about 60% larger: frame, text and icons. */
+export type TagSize = "sm" | "lg";
 
-export type TagVariant = ContainerVariant;
+/** How much larger than `sm` each `TagSize` draws its text and icons. */
+export const TAG_SIZE_SCALE: Record<TagSize, number> = { sm: 1, lg: 1.6 };
+
+/**
+ * A `Container` variant, or `ghost`: no fill or border, with a `secondary`
+ * wash on hover when pressable (like `Button`'s `ghost`).
+ */
+export type TagVariant = ContainerVariant | "ghost";
 
 /**
  * The `Container` props that style the tag's surface; `noise` is too fine to
@@ -75,9 +83,9 @@ export type TagSurfaceProps = Pick<
 
 export interface TagContextProps {
   /**
-   * The size of the tag
+   * The size of the tag: `lg` is about 60% larger than `sm`
    *
-   * @defaultValue true
+   * @defaultValue "sm"
    */
   size: TagSize;
 
@@ -93,7 +101,8 @@ export interface TagContextProps {
   /**
    * The tag's surface, drawn by a `Container` of the variant (see `Button`):
    * the text is `on-primary` on `primary`, `on-secondary` on `secondary`, and
-   * `primary` on the others
+   * `primary` on the others. `ghost` draws no surface, only a hover wash when
+   * pressable
    *
    * @defaultValue "primary"
    */
@@ -123,7 +132,7 @@ export interface TagContextProps {
 
 const TagContext = createStyledContext<TagContextProps, keyof TagContextProps>(
   {
-    size: true,
+    size: "sm",
     outlined: false,
     variant: "primary",
     pressable: false,
@@ -147,11 +156,11 @@ interface TagTokens {
 const isSizeToken = (val: unknown, tokens: TagTokens): val is string =>
   typeof val === "string" && val in tokens.size;
 
-const getSpaceToken = (val: string, tokens: TagTokens) =>
-  (tokens.space as Record<string, Variable<number> | undefined>)[val];
-
 const getSpaceValue = (val: string, tokens: TagTokens): number =>
-  Number(getSpaceToken(val, tokens)?.val ?? 0);
+  Number(
+    (tokens.space as Record<string, Variable<number> | undefined>)[val]?.val ??
+      0
+  );
 
 // The deprecated `outlined` flag outlines a filled variant.
 const isOutlined = (
@@ -173,7 +182,10 @@ const getTextColor = (
 ) =>
   isOutlined(variant, outlined)
     ? getOutlineColor(variant)
-    : (getContainerForeground(variant ?? "primary", themeName) ?? "primary");
+    : ((variant === "ghost"
+        ? undefined
+        : getContainerForeground(variant ?? "primary", themeName)) ??
+      "primary");
 
 // The hovered counterpart of a variant color; the `on*` text colors have none.
 const getHoveredColor = (color: string) =>
@@ -192,6 +204,8 @@ const TagFrame = styled(View, {
   transition: "200ms",
   flexDirection: "row",
   width: "fit-content",
+  // Never wider than its container: the text truncates instead.
+  maxWidth: "100%",
   backgroundColor: "transparent",
   borderWidth: 0,
   // Positioned and a stacking context, so the `ContainerBackground` fills the
@@ -221,14 +235,15 @@ const TagFrame = styled(View, {
     // `pressable`.
     shadowStyle: styled.dynamic<ContainerShadowStyle>(),
 
-    size: styled.dynamic<TagSize>((val, { tokens }) => {
-      const matched = isSizeToken(val, tokens);
-
-      return {
-        paddingHorizontal: matched ? getSpaceToken(val, tokens) : undefined,
-        paddingVertical: matched ? getSpaceValue(val, tokens) * 0.2 : undefined
-      };
-    }),
+    // The radius is set by the `.resolve` below, so it doesn't beat
+    // `circular`.
+    size: {
+      sm: {},
+      lg: {
+        paddingHorizontal: "6xl",
+        paddingVertical: "xl"
+      }
+    },
 
     // `tabIndex` / `role` are not styles, so the frame sets them when pressable.
     pressable: {
@@ -243,12 +258,14 @@ const TagFrame = styled(View, {
     outlined: false,
     pressable: false
   }
-}).resolve(({ shadowStyle, pressable }) => {
+}).resolve(({ shadowStyle, pressable, size, circular }) => {
   // On the frame, not the `ContainerBackground`: a pressable frame clips it.
-  const shadow = containerShadows[(shadowStyle as ContainerShadowStyle) ?? "none"];
+  const shadow =
+    containerShadows[(shadowStyle as ContainerShadowStyle) ?? "none"];
 
   return {
-    boxShadow: pressable ? `${shadow} focus-visible:ring-offset` : shadow
+    boxShadow: pressable ? `${shadow} focus-visible:ring-offset` : shadow,
+    ...(size === "lg" && !circular && { borderRadius: "md" })
   };
 });
 
@@ -264,8 +281,25 @@ const TagTextFrame = styled(SizableText, {
   fontSize: "xs",
   lineHeight: "xs",
   fontWeight: "semibold",
+  // One line, truncated with an ellipsis when the tag runs out of room. It
+  // shrinks before the tag's icons and buttons do.
+  whiteSpace: "nowrap",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  flexShrink: 1,
+  minWidth: 0,
 
   variants: {
+    // `Tag`'s size, passed by `TagText`. Before `size`, so an explicit text
+    // `size` wins.
+    tagSize: {
+      sm: {},
+      lg: {
+        fontSize: 14 * TAG_SIZE_SCALE.lg,
+        lineHeight: 1.2
+      }
+    },
+
     // v2 `"...fontSize"`: only font size keys restyle the text; `true` keeps
     // the size above.
     size: styled.dynamic<FontSizeTokens | number>((val, env) =>
@@ -340,9 +374,28 @@ const TagEditInput = ({ value, edit, ...props }: TagEditInputProps) => {
   );
 };
 
+interface TagTextProps {
+  /**
+   * The text box's text when an `editable` tag is edited, when the text shown
+   * is shorter (such as a name for `Name <address>`)
+   *
+   * @defaultValue the text children
+   */
+  editValue?: string;
+}
+
 const TagText = createStyledHOC(
   TagTextFrame,
-  ({ children, color, size, ...props }, forwardedRef) => {
+  (
+    {
+      children,
+      color,
+      size,
+      editValue,
+      ...props
+    }: GetProps<typeof TagTextFrame> & TagTextProps,
+    forwardedRef
+  ) => {
     const context = TagContext.useStyledContext();
     const edit = useContext(TagEditContext);
     const themeColor = getTextColor(
@@ -351,17 +404,23 @@ const TagText = createStyledHOC(
       useThemeName()
     );
     const baseColor = color ?? themeColor;
-    const hoveredColor = getHoveredColor(themeColor);
-    const textSize = (size ?? context.size) as FontSizeTokens | number | true;
+    // A ghost tag keeps its text color on hover, like a ghost `Button`.
+    const hoveredColor =
+      context.variant === "ghost" ? undefined : getHoveredColor(themeColor);
+    // `Tag`'s own size goes to `tagSize`: `sm` and `lg` are also font size
+    // keys, which `size` would apply.
+    const textSize = size as FontSizeTokens | number | undefined;
 
     // Only plain text can be edited.
-    if (edit && typeof children === "string") {
+    const value = editValue ?? children;
+    if (edit && typeof value === "string") {
       return (
         <TagEditInput
           {...props}
+          tagSize={context.size}
           size={textSize}
           color={baseColor}
-          value={children}
+          value={value}
           edit={edit}
         />
       );
@@ -371,6 +430,7 @@ const TagText = createStyledHOC(
       <TagTextFrame
         ref={forwardedRef}
         {...props}
+        tagSize={context.size}
         size={textSize}
         color={
           // A caller-authored `hover:` clause wins, like v2's caller `hoverStyle`.
@@ -398,21 +458,7 @@ interface TagIconProps {
 }
 
 const TagIconFrame = styled(View, {
-  displayName: TAG_NAME,
-  context: TagContext,
-
-  variants: {
-    size: styled.dynamic<TagSize>((val, { tokens }) => {
-      const padding = isSizeToken(val, tokens)
-        ? getSpaceValue(val, tokens) * 0.25
-        : undefined;
-
-      return {
-        paddingHorizontal: padding,
-        paddingVertical: padding
-      };
-    })
-  }
+  displayName: TAG_NAME
 });
 
 const TagIcon = createStyledHOC(
@@ -420,12 +466,10 @@ const TagIcon = createStyledHOC(
   (props: GetProps<typeof TagIconFrame> & TagIconProps, ref) => {
     const { children, scaleIcon = 0.7, size, color, ...rest } = props;
     const chipContext = TagContext.useStyledContext();
-    const finalSize = size || chipContext.size;
-
-    const iconSize =
-      (typeof finalSize === "number"
-        ? finalSize * 0.5
-        : getFontSize(finalSize)) * scaleIcon;
+    // An explicit `size` wins; otherwise the icon scales with the tag.
+    const iconSize = size
+      ? (typeof size === "number" ? size * 0.5 : getFontSize(size)) * scaleIcon
+      : getFontSize(true) * scaleIcon * (TAG_SIZE_SCALE[chipContext.size] ?? 1);
 
     const getThemedIcon = useGetThemedIcon({
       size: iconSize,
@@ -472,7 +516,6 @@ const useTagRipples = (
 
 const TagButtonFrame = styled(View, {
   displayName: TAG_NAME,
-  context: TagContext,
   tabIndex: 0,
   role: "button",
   // Clips the press ripple to the circle.
@@ -486,7 +529,8 @@ const TagButtonFrame = styled(View, {
   alignItems: "center",
   borderColor: "border hover:border-hovered",
   variants: {
-    size: styled.dynamic<TagSize>(),
+    // A size token or number, not the tag's `sm`/`lg`.
+    size: styled.dynamic<SizeTokens | number>(),
     // Styled by the `.resolve` below because the offset depends on `size`.
     alignRight: styled.dynamic<boolean>(),
     alignLeft: styled.dynamic<boolean>()
@@ -650,7 +694,7 @@ const TagFrameImpl = createStyledHOC(
       children,
       outlined = false,
       pressable: pressableProp = false,
-      size = true,
+      size = "sm",
       variant = "primary",
       glass = false,
       accented = false,
@@ -672,7 +716,6 @@ const TagFrameImpl = createStyledHOC(
     // Like `Button`, only a pressable tag shows the hovered shade.
     const withHover = (color: string) =>
       pressable ? `${color} group-hover/tag:${color}-hovered` : color;
-    const outline = isOutlined(variant, outlined);
 
     const themeName = useThemeName();
 
@@ -688,6 +731,13 @@ const TagFrameImpl = createStyledHOC(
     const [removeFocused, setRemoveFocused] = useState(false);
     const [editing, setEditing] = useState(false);
 
+    // Pointing at (or focusing) the remove button shows the tag as a filled
+    // `primary` tag in the `danger` theme, whatever its variant.
+    const removeActive = removable && (removeHovered || removeFocused);
+    const shownVariant = removeActive ? "primary" : variant;
+    const shownOutlined = removeActive ? false : outlined;
+    const outline = isOutlined(shownVariant, shownOutlined);
+
     const handleRemove = useCallback(() => {
       if (!onBeforeRemove || onBeforeRemove()) {
         setRemoved(true);
@@ -699,10 +749,10 @@ const TagFrameImpl = createStyledHOC(
         // Only context keys: a styled context treats every key in its value
         // as a context prop, so spreading all props swallowed `aria-*` and
         // other DOM attributes before they reached the element.
-        outlined={outlined}
+        outlined={shownOutlined}
         pressable={pressable}
         size={size}
-        variant={variant}>
+        variant={shownVariant}>
         <AnimatePresence onExitComplete={onAfterRemove}>
           {!removed && (
             <TagFrame
@@ -712,7 +762,7 @@ const TagFrameImpl = createStyledHOC(
                 // A removable tag always passes a theme: going from no
                 // theme to `danger` would re-parent (and remount) the
                 // children, including the hovered remove button.
-                theme: removeHovered || removeFocused ? "danger" : themeName,
+                theme: themeName,
                 // Naming `exit` keeps `createComponent` off its
                 // `avoidReRenders` path, so the exit timing is used.
                 transition: { duration: "200ms", exit: "200ms ease-out" },
@@ -721,6 +771,8 @@ const TagFrameImpl = createStyledHOC(
               })}
               {...(pressable && { tabIndex: 0, role: "button" as const })}
               {...props}
+              // After `props`: a tag with its own `theme` turns `danger` too.
+              {...(removeActive && { theme: "danger" })}
               onPress={pressable ? ripple.onPress : onPress}
               onDoubleClick={event => {
                 if (editable) {
@@ -729,21 +781,39 @@ const TagFrameImpl = createStyledHOC(
 
                 onDoubleClick?.(event);
               }}
-              outlined={outlined}
+              outlined={shownOutlined}
               pressable={pressable}
               size={size}
-              variant={variant}>
-              <ContainerBackground
-                variant={outline ? "outlined" : variant}
-                shadowStyle={props.shadowStyle}
-                transition="200ms"
-                glass={glass}
-                accented={accented}
-                hoverGroup={pressable ? "tag" : undefined}
-                {...(outline && {
-                  borderColor: withHover(getOutlineColor(variant))
-                })}
-              />
+              variant={shownVariant}>
+              {shownVariant === "ghost" && !outline ? (
+                // `Button`'s ghost hover layer: a `secondary` wash in the base
+                // theme, whatever the tag's theme, shown only on a pressable
+                // tag.
+                <View
+                  theme="base"
+                  position="absolute"
+                  inset={0}
+                  zIndex={-1}
+                  pointerEvents="none"
+                  borderRadius="inherit"
+                  aria-hidden={true}
+                  transition="500ms"
+                  backgroundColor="secondary"
+                  opacity={pressable ? "0 group-hover/tag:0.75" : 0}
+                />
+              ) : (
+                <ContainerBackground
+                  variant={outline ? "outlined" : shownVariant}
+                  shadowStyle={props.shadowStyle}
+                  transition="200ms"
+                  glass={glass}
+                  accented={accented}
+                  hoverGroup={pressable ? "tag" : undefined}
+                  {...(outline && {
+                    borderColor: withHover(getOutlineColor(shownVariant))
+                  })}
+                />
+              )}
               {pressable && ripple.ripples}
               <TagEditContext.Provider
                 value={
@@ -769,6 +839,25 @@ const TagFrameImpl = createStyledHOC(
                   onMouseLeave={() => setRemoveHovered(false)}
                   onFocus={() => setRemoveFocused(true)}
                   onBlur={() => setRemoveFocused(false)}
+                  // From the tag's own variant and size, which the context's
+                  // `primary` while the button is hovered doesn't change.
+                  {...(variant === "ghost"
+                    ? {
+                        // Hidden until hover, so a wide gap reads as empty
+                        // space: the X sits close to the text and keeps a
+                        // small inset from the hover wash's edge.
+                        marginLeft: size === "lg" ? 5 : 3,
+                        marginRight: size === "lg" ? -8 : -6,
+                        // Shown only on hover (like `Anchor`'s permalink), on
+                        // focus, and always on touch screens. Focus comes
+                        // from state: the `danger` theme swap on focus drops
+                        // a `focus:` pseudo style.
+                        opacity: removeFocused
+                          ? 1
+                          : "0 group-hover/tag:1 touchable:1",
+                        transition: "opacity 200ms ease-out"
+                      }
+                    : size === "lg" && { marginLeft: "4xl", marginRight: -10 })}
                 />
               )}
             </TagFrame>

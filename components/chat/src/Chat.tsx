@@ -18,14 +18,15 @@
 
 "use client";
 
-import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import type { EmptyProps } from "@cyclone-ui/empty";
+import { Empty } from "@cyclone-ui/empty";
 import { ArrowDown, Download } from "@cyclone-ui/icons";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { isWeb } from "@tamagui/constants";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
-import { Text, View, withStaticProperties } from "@tamagui/core";
+import { View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode, RefObject } from "react";
 import {
   createContext,
@@ -62,7 +63,7 @@ const ChatContext = createContext<ChatContextValue | null>(null);
 const useChatContext = () => {
   const context = use(ChatContext);
   if (!context) {
-    throw new Error("Chat parts must be rendered inside a <Chat>.");
+    throw new Error("Chat parts must be rendered inside an <Chat>.");
   }
 
   return context;
@@ -332,7 +333,7 @@ const ChatScrollButton = forwardRef<TamaguiElement, ChatScrollButtonProps>(
 
 ChatScrollButton.displayName = "ChatScrollButton";
 
-export interface ChatEmptyStateProps extends ViewProps {
+export interface ChatEmptyStateProps extends EmptyProps {
   /**
    * The title.
    *
@@ -345,13 +346,14 @@ export interface ChatEmptyStateProps extends ViewProps {
    * @defaultValue "Start a conversation to see messages here"
    */
   description?: string;
-  /** An icon above the title. Set its `size`, such as 32. */
+  /** An icon above the title, drawn on a tile. */
   icon?: ReactNode;
 }
 
 /**
  * What the thread shows before the first message, in place of
- * `Chat.Content`. `children` replace the icon, title and description.
+ * `Chat.Content`: an `Empty`. `children` replace the icon, title and
+ * description, so compose them from `Empty`'s parts.
  */
 const ChatEmptyState = forwardRef<TamaguiElement, ChatEmptyStateProps>(
   (
@@ -364,36 +366,17 @@ const ChatEmptyState = forwardRef<TamaguiElement, ChatEmptyStateProps>(
     },
     forwardedRef
   ) => (
-    <View
-      ref={forwardedRef}
-      flex={1}
-      alignItems="center"
-      justifyContent="center"
-      gap="xl"
-      padding="8xl"
-      {...props}>
+    <Empty ref={forwardedRef} {...props}>
       {children ?? (
-        <>
-          {icon ? (
-            <Text display="flex" color="subtle" marginBottom="xl">
-              {icon}
-            </Text>
-          ) : null}
-          <BodyText
-            size="sm"
-            color="emphasis"
-            fontWeight="semibold"
-            textAlign="center">
-            {title}
-          </BodyText>
+        <Empty.Header>
+          {icon ? <Empty.Media variant="icon">{icon}</Empty.Media> : null}
+          <Empty.Title>{title}</Empty.Title>
           {description ? (
-            <BodyText size="sm" color="subtle" textAlign="center">
-              {description}
-            </BodyText>
+            <Empty.Description>{description}</Empty.Description>
           ) : null}
-        </>
+        </Empty.Header>
       )}
-    </View>
+    </Empty>
   )
 );
 
@@ -453,10 +436,9 @@ const ChatDownload = forwardRef<TamaguiElement, ChatDownloadProps>(
     isWeb ? (
       <Button
         ref={forwardedRef}
-        circular={true}
-        size="sm"
-        variant="floating"
-        shadowStyle="raised"
+        size="md"
+        flexGrow={0}
+        variant="ghost"
         tooltip="Download conversation"
         {...props}
         onPress={event => {

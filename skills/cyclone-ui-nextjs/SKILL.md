@@ -1,6 +1,6 @@
 ---
 name: cyclone-ui-nextjs
-description: Set up or troubleshoot Cyclone UI and Tamagui in Next.js using @cyclone-ui/nextjs. Use for withCycloneUI, CycloneUIProvider, theme persistence, SSR and hydration, Server Component composition, or Cyclone integration with Cache Components, Partial Prerendering, and Partial Prefetching. Covers App Router and Pages Router with Turbopack or Webpack; use cyclone-ui-setup for copying registry components.
+description: Set up or troubleshoot Cyclone UI and Tamagui in Next.js using @cyclone-ui/nextjs. Use for withCycloneUI, CycloneUIProvider, theme persistence, SSR and hydration, Server Component composition, or Cyclone integration with Cache Components, Partial Prerendering, and Partial Prefetching. Covers App Router and Pages Router with Turbopack or Webpack; use cyclone-ui-setup for copying registry components or installing the agent plugins.
 ---
 
 # Set up Cyclone UI in a Next.js app
@@ -10,7 +10,7 @@ description: Set up or troubleshoot Cyclone UI and Tamagui in Next.js using @cyc
 - `@cyclone-ui/nextjs`: `withCycloneUI(nextConfig, options?)` (`tokens` plus Webpack options) for `next.config.*`
 - `@cyclone-ui/nextjs/provider`: `CycloneUIProvider` (a `"use client"` root provider), plus `useThemeSetting` and `useRootTheme`
 
-To copy Cyclone components into the app (`cyclone-ui init`/`add`), use the **cyclone-ui-setup** skill. In an App Router app, run `init --rsc` so the components keep their `"use client"` directives. This skill covers only the framework wiring.
+To copy Cyclone components into the app (`cyclone-ui init`/`add`) or install the Cyclone UI agent plugins (these skills and the CLI's MCP server), use the **cyclone-ui-setup** skill. In an App Router app, run `init --rsc` so the components keep their `"use client"` directives. This skill covers only the framework wiring.
 
 ## Use flat named exports in React Server Components
 
@@ -113,7 +113,7 @@ Use the app's package manager:
 pnpm add @cyclone-ui/nextjs @cyclone-ui/state @cyclone-ui/tokens @tamagui/core jotai react-native-web
 ```
 
-Add `@tamagui/react-native-svg` if the app renders SVG icons (`withCycloneUI` aliases `react-native-svg` to it). Add `@tamagui/next-plugin` only for Webpack builds. Turbopack never loads it.
+`@cyclone-ui/nextjs` depends on `@tamagui/react-native-svg`, which `withCycloneUI` aliases `react-native-svg` to, so the app doesn't install it. Add `@tamagui/next-plugin` only for Webpack builds. Turbopack never loads it.
 
 ## Wrap the Next.js config
 
@@ -133,7 +133,7 @@ For an object config without `tokens`, other wrappers can nest as `withBundleAna
 What the wrapper adds, which helps when something breaks:
 
 - `env.TAMAGUI_TARGET = "web"`: Cyclone components read this to render web-only styles (placeholders, animations). Don't override it.
-- Turbopack aliases: `react-native` → `react-native-web` and `react-native-svg` → `@tamagui/react-native-svg`.
+- Turbopack aliases: `react-native` → `react-native-web` and `react-native-svg` → the `@tamagui/react-native-svg` that ships with `@cyclone-ui/nextjs` (a path from the project, so the app needn't install it).
 - A `webpack` hook that applies `@tamagui/next-plugin`. Next.js calls it only for Webpack builds.
 
 ## Render the provider
@@ -342,7 +342,7 @@ Report which checks ran, and say so if only the build was verified.
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Footer.Container` is undefined on the server, `Element type is invalid`, or `Cannot access ... on the server` when using compound components | A Server Component is reading static properties from a client reference. Import and render the available flat named exports, such as `FooterContainer`, instead. |
 | `Unexpected token '<'` / JSX parse error inside `@cyclone-ui/state`                                                                           | `@cyclone-ui/state` 0.0.31 or earlier, which shipped raw JSX in `dist`. Upgrade it to the version `@cyclone-ui/nextjs` lists as a peer.                          |
-| Can't resolve `react-native` or `react-native-svg`                                                                                            | Missing `react-native-web` or `@tamagui/react-native-svg`, or (Webpack) the config isn't wrapped.                                                                |
+| Can't resolve `react-native` or `react-native-svg`                                                                                            | Missing `react-native-web`, an `@cyclone-ui/nextjs` older than the one that ships `@tamagui/react-native-svg`, or (Webpack) the config isn't wrapped.            |
 | `Cannot find module '@tamagui/next-plugin'`                                                                                                   | A Webpack build without the plugin installed.                                                                                                                    |
 | Hydration warning on `<html>`                                                                                                                 | Missing `suppressHydrationWarning`.                                                                                                                              |
 | Unstyled first paint in the Pages Router                                                                                                      | Missing `_document` style collection (see above).                                                                                                                |

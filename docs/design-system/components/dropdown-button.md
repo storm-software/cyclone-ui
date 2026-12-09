@@ -106,6 +106,7 @@ The examples are the stories in [`DropdownButton.stories.tsx`](../../../componen
 | `menuLabel` | `string` | `"More options"` | The accessible label and the tooltip of the chevron. |
 | `value` | `string` | — | The `value` of the selected item. That item shows a check mark. |
 | `onValueChange` | `(value: string) => void` | — | Called with an item's `value` when you press that item. |
+| `onCloseAutoFocus` | `(event) => void` | — | Called as the menu closes, before focus returns to the chevron. Call `event.cancel()` to keep focus where an item moved it, such as a dialog the item opens. |
 | `borderRadius` | radius token or number | `"button"`, or `100000` when `rounded` | The radius of the outer corners of both halves. |
 | `ref` | `Ref<TamaguiElement>` | — | The ref of the main button. |
 

@@ -262,14 +262,15 @@ const InlineCitationCardTrigger = forwardRef<
       <Button
         ref={forwardedRef}
         variant="tertiary"
-        size="5xl"
+        size="3xl"
         rounded={true}
         tight={true}
         paddingHorizontal="xl"
         marginLeft="lg"
         display="inline-flex"
         verticalAlign="middle"
-        // Taller than a line of text: don't push the lines apart.
+        // As tall as a line of body text; the negative margin keeps it from
+        // pushing apart lines set tighter than that.
         marginVertical={-2}
         flexGrow={0}
         {...props}>

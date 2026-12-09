@@ -2,6 +2,150 @@
 
 # Changelog for Cyclone UI - Theme Select
 
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.45) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **select** to **v0.6.144**
+
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.44) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **select** to **v0.6.143**
+
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.43) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **select** to **v0.6.142**
+
+## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.42) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **select** to **v0.6.141**
+
+## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.41) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **select** to **v0.6.140**
+
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.40) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **select** to **v0.6.139**
+
+## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.39) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **select** to **v0.6.138**
+
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.38) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **select** to **v0.6.137**
+
+## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.37) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **select** to **v0.6.136**
+
+## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.36) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **select** to **v0.6.135**
+
+## [0.0.35](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.35) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **select** to **v0.6.134**
+
+## [0.0.34](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.34) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.131**
+- Updated **form** to **v0.9.123**
+- Updated **select** to **v0.6.133**
+
+## [0.0.33](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.33) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.130**
+- Updated **form** to **v0.9.122**
+- Updated **select** to **v0.6.132**
+
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.32) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.129**
+- Updated **form** to **v0.9.121**
+- Updated **select** to **v0.6.131**
+
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.31) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.128**
+- Updated **form** to **v0.9.120**
+- Updated **select** to **v0.6.130**
+
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.30) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.127**
+- Updated **form** to **v0.9.119**
+- Updated **select** to **v0.6.129**
+
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.29) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.126**
+- Updated **form** to **v0.9.118**
+- Updated **select** to **v0.6.128**
+
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.28) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.125**
+- Updated **form** to **v0.9.117**
+- Updated **select** to **v0.6.127**
+
 ## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.27) (12/03/2026)
 
 ### Updated Dependencies

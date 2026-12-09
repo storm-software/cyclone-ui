@@ -22,12 +22,10 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Checkbox } from "@cyclone-ui/checkbox";
 import { ContextMenu } from "@cyclone-ui/context-menu";
+import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import {
-  HeadingExtraSmallText,
-  HeadingSmallText
-} from "@cyclone-ui/heading-text";
+import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
 import {
   ChevronRight,
   Close,
@@ -51,6 +49,7 @@ import { matchSorter } from "@stryke/helpers/match-sorter";
 import { titleCase } from "@stryke/string-format/title-case";
 import { isNumber } from "@stryke/type-checks/is-number";
 import type { SelectOption } from "@stryke/types/form";
+import type { ThemeName } from "@tamagui/core";
 import {
   createStyledContext,
   getTokens,
@@ -89,7 +88,9 @@ import {
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import {
+  cloneElement,
   Fragment,
+  isValidElement,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -151,6 +152,12 @@ export interface DataTableRowAction {
   label: string;
   icon?: ReactNode;
   disabled?: boolean;
+
+  /**
+   * Colors the item's text and icon with this theme, such as `danger` for a
+   * destructive action like Delete.
+   */
+  theme?: ThemeName;
 }
 
 export type DataTableVariant = "standard" | "card";
@@ -239,6 +246,7 @@ const getSelectionColumn = <TData extends RowData>(): ColumnDef<TData> => ({
       <View width="100%" alignItems="center" justifyContent="center">
         <Checkbox
           name="data-table-select-all"
+          size="sm"
           aria-label="Select all rows on this page"
           checked={checked}
           disabled={!hasSelectableRows}
@@ -253,6 +261,7 @@ const getSelectionColumn = <TData extends RowData>(): ColumnDef<TData> => ({
     <View width="100%" alignItems="center" justifyContent="center">
       <Checkbox
         name={`data-table-select-row-${row.id}`}
+        size="sm"
         aria-label={`Select row ${row.index + 1}`}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
@@ -306,11 +315,17 @@ const DataTableRowActions = <TData extends RowData>({
               key={action.value}
               aria-label={action.label}
               value={action.value}
-              disabled={action.disabled}>
+              disabled={action.disabled}
+              theme={action.theme}>
               {action.icon && (
                 // Flex centers an SVG, which would otherwise sit on the baseline.
                 <ContextMenu.Item.Icon display="flex" alignItems="center">
-                  {action.icon}
+                  {/* Icons default to black; follow the item's text color. */}
+                  {isValidElement<{ color?: string }>(action.icon)
+                    ? cloneElement(action.icon, {
+                        color: action.icon.props.color ?? "currentColor"
+                      })
+                    : action.icon}
                 </ContextMenu.Item.Icon>
               )}
               <ContextMenu.Item.Label>{action.label}</ContextMenu.Item.Label>
@@ -1092,15 +1107,11 @@ function DataTableImpl<TData extends RowData>({
                   <Table.Cell
                     {...(card ? getCardCellProps(0, 1) : {})}
                     {...({ colSpan: columnCount } as any)}>
-                    <View
-                      flex={1}
-                      justifyContent="center"
-                      alignItems="center"
-                      padding="7xl">
-                      <HeadingSmallText size={4}>
-                        No data to display
-                      </HeadingSmallText>
-                    </View>
+                    <Empty>
+                      <Empty.Header>
+                        <Empty.Title>No data to display</Empty.Title>
+                      </Empty.Header>
+                    </Empty>
                   </Table.Cell>
                 </Table.Row>
               )}
@@ -1158,6 +1169,7 @@ export function DataTableSelectionAction<TData extends RowData>({
   return (
     <Button
       theme="base"
+      variant="quaternary"
       size="sm"
       disabled={disabled}
       onPress={() => onAction(selectedRows)}>

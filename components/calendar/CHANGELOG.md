@@ -2,6 +2,176 @@
 
 # Changelog for Cyclone UI - Calendar
 
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.125) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.139**
+- Updated **heading-text** to **v0.5.131**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.124) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.138**
+- Updated **heading-text** to **v0.5.130**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.123) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.137**
+- Updated **heading-text** to **v0.5.129**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.122) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.136**
+- Updated **heading-text** to **v0.5.128**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.121) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.135**
+- Updated **heading-text** to **v0.5.127**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.120) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **heading-text** to **v0.5.126**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.119) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.133**
+- Updated **heading-text** to **v0.5.125**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.118) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.132**
+- Updated **heading-text** to **v0.5.124**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.117) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **heading-text** to **v0.5.123**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.116) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **heading-text** to **v0.5.122**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.115) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **heading-text** to **v0.5.121**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.114) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.128**
+- Updated **heading-text** to **v0.5.120**
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.113) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.127**
+- Updated **heading-text** to **v0.5.119**
+- Updated **helpers** to **v0.3.120**
+- Updated **icons** to **v0.0.121**
+
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.112) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.126**
+- Updated **heading-text** to **v0.5.118**
+- Updated **helpers** to **v0.3.119**
+- Updated **icons** to **v0.0.120**
+
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.111) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.125**
+- Updated **heading-text** to **v0.5.117**
+- Updated **helpers** to **v0.3.118**
+- Updated **icons** to **v0.0.119**
+
+## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.110) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.124**
+- Updated **heading-text** to **v0.5.116**
+- Updated **helpers** to **v0.3.117**
+- Updated **icons** to **v0.0.118**
+
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.109) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.123**
+- Updated **heading-text** to **v0.5.115**
+- Updated **helpers** to **v0.3.116**
+- Updated **icons** to **v0.0.117**
+
+## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.108) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.122**
+- Updated **heading-text** to **v0.5.114**
+- Updated **helpers** to **v0.3.115**
+- Updated **icons** to **v0.0.116**
+
 ## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.107) (12/03/2026)
 
 ### Updated Dependencies

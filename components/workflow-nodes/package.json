@@ -1,0 +1,53 @@
+{
+  "name": "@cyclone-ui/workflow-nodes",
+  "version": "0.0.8",
+  "private": false,
+  "description": "Ready-made React Flow nodes for workflow builders, built on WorkflowNode: WorkflowDatabaseSchemaNode (a table: its name over a full-width WorkflowNode.Body.Content with a row per column and labeled handles on the node's edges to connect columns) and WorkflowPlaceholderNode (a dashed stand-in that turns into a node when pressed). The Cyclone UI version of React Flow UI's Database Schema and Placeholder nodes; the Labeled Group node is @cyclone-ui/workflow-group-node. Web only.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/workflow-nodes"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./WorkflowNodes": {
+      "import": "./dist/WorkflowNodes.mjs",
+      "require": "./dist/WorkflowNodes.cjs"
+    },
+    "./*": "./*"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/workflow-node": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@xyflow/react": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/workflow": "workspace:*",
+    "@cyclone-ui/workflow-handle": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

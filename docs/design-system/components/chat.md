@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **File:** `Chat.tsx`. The CLI writes it to `<path>/chat/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Icons](../icons/index.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Empty](./empty.md), [Icons](../icons/index.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/constants` and `@tamagui/core`.
 
 ## Import
@@ -66,7 +66,7 @@ Render a `Chat.EmptyState` in place of `Chat.Content` before the first message:
 <Chat>
   {messages.length === 0 ? (
     <Chat.EmptyState
-      icon={<ChatRound size={32} />}
+      icon={<ChatRound />}
       title="What should we build?"
       description="The agent can read your code, run commands and make changes."
     />
@@ -98,7 +98,7 @@ Every new token renders the thread again, so memoize the rows (with `memo`, keye
 | `Chat.Content`      | A [`ScrollView`](./scroll-view.md) region around a `role="log"` list | The transcript. Its props go to the list.                                     |
 | `Chat.Item`         | A `View`                                                             | One row: a message, a marker or a checkpoint. `scrollAnchor` starts a turn.   |
 | `Chat.ScrollButton` | A circular [`Button`](./button.md) over the bottom of the transcript | Scrolls to the end and follows the reply again. Shows only away from the end. |
-| `Chat.EmptyState`   | A centered `View` with an icon, a title and a description            | What an empty thread shows.                                                   |
+| `Chat.EmptyState`   | An [`Empty`](./empty.md) with an icon, a title and a description     | What an empty thread shows.                                                   |
 | `Chat.Download`     | A circular `Button` with a "Download conversation" tooltip           | Saves the thread as a Markdown file. Put it in a header.                      |
 
 ## Examples
@@ -136,15 +136,15 @@ The examples are the stories in [`Chat.stories.tsx`](../../../components/chat/sr
 
 ### Chat.EmptyState
 
-`Chat.EmptyState` accepts the `View` props and adds these props:
+`Chat.EmptyState` accepts the [`Empty`](./empty.md) props and adds these props:
 
-| Prop          | Type        | Default                                       | Description                                                                 |
-| ------------- | ----------- | --------------------------------------------- | --------------------------------------------------------------------------- |
-| `title`       | `string`    | `"No messages yet"`                           | The title.                                                                  |
-| `description` | `string`    | `"Start a conversation to see messages here"` | The line under the title.                                                   |
-| `icon`        | `ReactNode` | None                                          | An icon above the title, in the `subtle` color. Set its `size`, such as 32. |
+| Prop          | Type        | Default                                       | Description                               |
+| ------------- | ----------- | --------------------------------------------- | ----------------------------------------- |
+| `title`       | `string`    | `"No messages yet"`                           | The title.                                |
+| `description` | `string`    | `"Start a conversation to see messages here"` | The line under the title.                 |
+| `icon`        | `ReactNode` | None                                          | An icon above the title, drawn on a tile. |
 
-`children` replace the icon, title and description.
+`children` replace the icon, title and description, so compose them from `Empty`'s parts (`Empty.Header`, `Empty.Media`, `Empty.Title`, `Empty.Description` and `Empty.Content`).
 
 ### Chat.Download
 

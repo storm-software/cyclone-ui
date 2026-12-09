@@ -76,6 +76,7 @@ A `Schedule` block: a large week (or day) calendar with an hour rail, where even
 - Pressing an event opens its details in a drawer, where Edit opens the same form and Remove asks before removing it
 - Controlled or uncontrolled events, date and view, and `onEventPress` when an event is pressed
 - `chromeColor` and `chromeBackground` for the header, such as a `<TopographicBackground />`
+- Your own header buttons as children, such as `Schedule.HeaderAction`
 
 ## Installation
 

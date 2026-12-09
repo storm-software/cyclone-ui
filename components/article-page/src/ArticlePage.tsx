@@ -20,7 +20,19 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Email, Facebook, Linkedin, Share, TwitterX } from "@cyclone-ui/icons";
+import type { IconProps } from "@cyclone-ui/icons";
+import {
+  Bluesky,
+  Email,
+  Facebook,
+  Linkedin,
+  Mastodon,
+  Reddit,
+  Share,
+  Telegram,
+  TwitterX,
+  Ycombinator
+} from "@cyclone-ui/icons";
 import type { TableOfContentsItem } from "@cyclone-ui/table-of-contents";
 import { TableOfContents } from "@cyclone-ui/table-of-contents";
 import type { GetProps, TamaguiElement } from "@tamagui/core";
@@ -74,8 +86,7 @@ const ArticlePageHeaderFrame = styled(View, {
   alignItems: "center",
   paddingHorizontal: "7xl max-md:4xl",
   paddingTop: "9xl max-md:7xl",
-  paddingBottom: "20xl max-md:14xl",
-  backgroundColor: "sunken"
+  paddingBottom: "20xl max-md:14xl"
 });
 
 const ArticlePageHeaderContent = styled(View, {
@@ -141,8 +152,9 @@ const ArticlePageMedia = styled(View, {
   width: "100%",
   aspectRatio: "16 / 9",
   overflow: "hidden",
-
-  backgroundColor: "surface"
+  backgroundColor: "surface",
+  borderColor: "hairline",
+  borderWidth: 1
 });
 
 const ArticlePageDetails = styled(View, {
@@ -159,6 +171,7 @@ const ArticlePageShareFrame = styled(View, {
   displayName: "ArticlePageShare",
   role: "group",
   flexDirection: "row",
+  flexWrap: "wrap",
   alignItems: "center",
   gap: "md"
 });
@@ -180,28 +193,63 @@ const getShareLinks = (url: string, title: string) => {
     {
       network: "X",
       icon: TwitterX,
+      variant: "regular",
       href: `https://x.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(title)}`
     },
     {
       network: "LinkedIn",
       icon: Linkedin,
+      variant: "filled",
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`
     },
     {
       network: "Facebook",
       icon: Facebook,
+      variant: "filled",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`
     },
     {
       network: "Email",
       icon: Email,
+      variant: "regular",
       href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`
+    },
+    {
+      network: "Telegram",
+      icon: Telegram,
+      variant: "filled",
+      href: `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(title)}`
+    },
+    {
+      network: "Reddit",
+      icon: Reddit,
+      variant: "filled",
+      href: `https://www.reddit.com/submit?url=${encodedUrl}&title=${encodeURIComponent(title)}`
+    },
+    {
+      network: "Hacker News",
+      icon: Ycombinator,
+      variant: "regular",
+      href: `https://news.ycombinator.com/submitlink?u=${encodedUrl}&t=${encodeURIComponent(title)}`
+    },
+    {
+      network: "Bluesky",
+      icon: Bluesky,
+      variant: "filled",
+      href: `https://bsky.app/intent/compose?text=${encodeURIComponent(title ? `${title} ${url}` : url)}`
+    },
+    {
+      network: "Mastodon",
+      icon: Mastodon,
+      variant: "filled",
+      href: `https://mastodonshare.com/?text=${encodeURIComponent(title)}&url=${encodedUrl}`
     }
   ];
 };
 
 /**
- * Links that share the article on X, LinkedIn and Facebook in a new tab.
+ * Links that share the article on social networks, Hacker News or by email,
+ * each in a new tab.
  * Children, such as a "Share" label, come before the links.
  */
 const ArticlePageShare = createStyledHOC(
@@ -212,25 +260,30 @@ const ArticlePageShare = createStyledHOC(
   ) => (
     <ArticlePageShareFrame ref={forwardedRef} aria-label="Share" {...props}>
       {children}
-      {getShareLinks(url, title).map(({ network, icon: Icon, href }) => (
-        <Button
-          key={network}
-          render="a"
-          // `Button` defaults to the button role, even as an anchor.
-          role="link"
-          href={href}
-          {...{ target: "_blank", rel: "noopener noreferrer" }}
-          aria-label={`Share on ${network}`}
-          tooltip={`Share on ${network}`}
-          variant="ghost"
-          circular={true}
-          flexGrow={0}
-          size="9xl">
-          <Button.Icon>
-            <Icon aria-hidden={true} />
-          </Button.Icon>
-        </Button>
-      ))}
+      {getShareLinks(url, title).map(
+        ({ network, icon: Icon, variant = "regular", href }) => (
+          <Button
+            key={network}
+            render="a"
+            // `Button` defaults to the button role, even as an anchor.
+            role="link"
+            href={href}
+            {...{ target: "_blank", rel: "noopener noreferrer" }}
+            aria-label={`Share on ${network}`}
+            tooltip={`Share on ${network}`}
+            variant="ghost"
+            circular={true}
+            flexGrow={0}
+            size="9xl">
+            <Button.Icon>
+              <Icon
+                aria-hidden={true}
+                variant={variant as IconProps["variant"]}
+              />
+            </Button.Icon>
+          </Button>
+        )
+      )}
     </ArticlePageShareFrame>
   ),
   { displayName: "ArticlePageShare" }
@@ -324,7 +377,7 @@ const ArticlePageContent = createStyledHOC(
           {share ? (
             <View gap="md">
               <ArticlePageAsideHeading>
-                <Share aria-hidden={true} color="subtle" size="5xl" />
+                <Share aria-hidden={true} color="subtle" size="5xl" variant="filled" />
                 <BodyText render="span" color="subtle" fontWeight="medium">
                   Share
                 </BodyText>

@@ -1,0 +1,60 @@
+{
+  "name": "@cyclone-ui/empty",
+  "version": "0.0.12",
+  "type": "module",
+  "description": "An empty state with compound parts (Empty.Header, Empty.Media, Empty.Title, Empty.Description, Empty.Content). Empty.Media shows an icon on a tile (variant icon), or an avatar or image as is (variant default). Use it in place of content that isn't there yet, such as an empty list, folder or search, with a title, a description and the actions to fill it.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/empty"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/stacks": "catalog:",
+    "@tamagui/web": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
+    "@cyclone-ui/search-input": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "@tamagui/get-font-sized": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./Empty": {
+      "import": "./dist/Empty.mjs",
+      "require": "./dist/Empty.cjs"
+    },
+    "./*": "./*"
+  }
+}

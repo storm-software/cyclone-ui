@@ -40,17 +40,17 @@ export const EmailOpen = createIcon("EmailOpen", {
         {
           type: "path",
           props: {
-            d: "M2.243 6.854L11.49 1.31a1 1 0 0 1 1.028 0l9.24 5.545a0.5 0.5 0 0 1 0.242 0.429V20a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V7.283a0.5 0.5 0 0 1 0.243 -0.429M4 8.133V19h16V8.132l-7.996 -4.8zM12.06 13.698l5.296 -4.463l1.288 1.53l-6.57 5.537l-6.71 -5.53l1.272 -1.544z",
+            d: "M2.486 6.71L11.49 1.31a1 1 0 0 1 1.028 0l8.997 5.4a1 1 0 0 1 0.485 0.857V19a2 2 0 0 1 -2 2H4a2 2 0 0 1 -2 -2V7.567a1 1 0 0 1 0.486 -0.857M4 8.133V19h16V8.132l-7.996 -4.8zM12.06 13.698l5.296 -4.463l1.288 1.53l-6.57 5.537l-6.71 -5.53l1.272 -1.544z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 71
+            strokeDasharray: 70
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [71, 0],
+              values: [70, 0],
               freeze: true
             },
             {
@@ -86,17 +86,17 @@ export const EmailOpen = createIcon("EmailOpen", {
         {
           type: "path",
           props: {
-            d: "M2.243 6.854L11.49 1.31a1 1 0 0 1 1.028 0l9.24 5.545a0.5 0.5 0 0 1 0.242 0.429V20a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V7.283a0.5 0.5 0 0 1 0.243 -0.429M4 8.133V19h16V8.132l-7.996 -4.8zM12.06 13.698l5.296 -4.463l1.288 1.53l-6.57 5.537l-6.71 -5.53l1.272 -1.544z",
+            d: "M2.486 6.71L11.49 1.31a1 1 0 0 1 1.028 0l8.997 5.4a1 1 0 0 1 0.485 0.857V19a2 2 0 0 1 -2 2H4a2 2 0 0 1 -2 -2V7.567a1 1 0 0 1 0.486 -0.857M4 8.133V19h16V8.132l-7.996 -4.8zM12.06 13.698l5.296 -4.463l1.288 1.53l-6.57 5.537l-6.71 -5.53l1.272 -1.544z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 71
+            strokeDasharray: 70
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [71, 0],
+              values: [70, 0],
               freeze: true
             },
             {
@@ -132,17 +132,17 @@ export const EmailOpen = createIcon("EmailOpen", {
         {
           type: "path",
           props: {
-            d: "M2.243 6.854L11.49 1.31a1 1 0 0 1 1.028 0l9.24 5.545a0.5 0.5 0 0 1 0.242 0.429V20a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V7.283a0.5 0.5 0 0 1 0.243 -0.429M18.346 8.244l-6.285 5.439l-6.414 -5.445l-1.294 1.524l7.72 6.555l7.581 -6.56z",
+            d: "M2.486 6.71L11.49 1.31a1 1 0 0 1 1.028 0l8.997 5.4a1 1 0 0 1 0.485 0.857V19a2 2 0 0 1 -2 2H4a2 2 0 0 1 -2 -2V7.567a1 1 0 0 1 0.486 -0.857M18.346 8.244l-6.285 5.439l-6.414 -5.445l-1.294 1.524l7.72 6.555l7.581 -6.56z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 71
+            strokeDasharray: 70
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [71, 0],
+              values: [70, 0],
               freeze: true
             },
             {

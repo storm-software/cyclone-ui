@@ -18,7 +18,12 @@
 
 import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
-import { AiGenerate2, ConfirmCircle, Console, Loading } from "@cyclone-ui/icons";
+import {
+  AiGenerate2,
+  ConfirmCircle,
+  Console,
+  Loading
+} from "@cyclone-ui/icons";
 import type {
   PromptInputFile,
   PromptInputMessage
@@ -93,7 +98,7 @@ const SYSTEM: Script = {
   command: "rg -n defaultTheme app/layout.tsx",
   output: '12:  <ThemeProvider attribute="class" defaultTheme="light">',
   reply:
-    "It was set to light. I changed the ThemeProvider in app/layout.tsx to defaultTheme=\"system\" with enableSystem, so new visitors get the theme from their OS."
+    'It was set to light. I changed the ThemeProvider in app/layout.tsx to defaultTheme="system" with enableSystem, so new visitors get the theme from their OS.'
 };
 
 const BUILD: Script = {
@@ -165,12 +170,16 @@ const frame = (script: Script, tick: number) => {
 const useScriptedChat = (initial: Message[]) => {
   const [messages, setMessages] = useState(initial);
   const [pending, setPending] = useState<{ script: Script; tick: number }>();
-  const current = pending && pending.tick >= 0 ? frame(pending.script, pending.tick) : undefined;
+  const current =
+    pending && pending.tick >= 0
+      ? frame(pending.script, pending.tick)
+      : undefined;
 
   useEffect(() => {
     if (!pending) return;
     const timer = setTimeout(() => {
-      const shown = pending.tick >= 0 ? frame(pending.script, pending.tick) : undefined;
+      const shown =
+        pending.tick >= 0 ? frame(pending.script, pending.tick) : undefined;
       if (shown?.done) {
         setMessages(list => [
           ...list,
@@ -190,9 +199,16 @@ const useScriptedChat = (initial: Message[]) => {
 
   return {
     messages: current
-      ? [...messages, { id: "streaming", role: "assistant" as const, parts: current.parts }]
+      ? [
+          ...messages,
+          { id: "streaming", role: "assistant" as const, parts: current.parts }
+        ]
       : messages,
-    status: pending ? (current ? "streaming" : "submitted") : ("ready" as const),
+    status: pending
+      ? current
+        ? "streaming"
+        : "submitted"
+      : ("ready" as const),
     next,
     send: (text: string, files?: PromptInputFile[]) => {
       setMessages(list => [...list, user(`u${list.length}`, text, files)]);
@@ -201,7 +217,13 @@ const useScriptedChat = (initial: Message[]) => {
   };
 };
 
-const ReasoningLine = ({ text, running }: { text: string; running: boolean }) => {
+const ReasoningLine = ({
+  text,
+  running
+}: {
+  text: string;
+  running: boolean;
+}) => {
   const [open, setOpen] = useState<boolean>();
 
   return (
@@ -235,66 +257,88 @@ const ToolLine = ({ command, output }: { command: string; output?: string }) =>
           <Trace.Title>Ran {command}</Trace.Title>
         </Trace.Line>
       </Trace.Collapsible.Trigger>
-      <Trace.Collapsible.Content fontFamily="code">{output}</Trace.Collapsible.Content>
+      <Trace.Collapsible.Content fontFamily="code">
+        {output}
+      </Trace.Collapsible.Content>
     </Trace.Collapsible>
   );
 
 // Memoized, so only the streaming turn renders as its reply comes in.
-const Turn = memo(({ message, streaming }: { message: Message; streaming: boolean }) => {
-  const text = textOf(message);
+const Turn = memo(
+  ({ message, streaming }: { message: Message; streaming: boolean }) => {
+    const text = textOf(message);
 
-  if (message.role === "user") {
+    if (message.role === "user") {
+      return (
+        <Chat.Item scrollAnchor={true}>
+          <PromptMessage from="user">
+            {message.parts.some(part => part.type === "file") ? (
+              <View
+                flexDirection="row"
+                flexWrap="wrap"
+                justifyContent="flex-end"
+                gap="lg">
+                {message.parts.map(part =>
+                  part.type === "file" ? (
+                    <Attachment
+                      key={part.url}
+                      uri={part.url}
+                      name={part.filename}
+                      mimeType={part.mediaType}
+                    />
+                  ) : null
+                )}
+              </View>
+            ) : null}
+            {text ? (
+              <PromptMessage.Content>{text}</PromptMessage.Content>
+            ) : null}
+          </PromptMessage>
+        </Chat.Item>
+      );
+    }
+
     return (
-      <Chat.Item scrollAnchor={true}>
-        <PromptMessage from="user">
-          {message.parts.some(part => part.type === "file") ? (
-            <View flexDirection="row" flexWrap="wrap" justifyContent="flex-end" gap="lg">
+      <Chat.Item>
+        <PromptMessage from="assistant">
+          <View marginBottom="xl">
+            <Trace>
               {message.parts.map(part =>
-                part.type === "file" ? (
-                  <Attachment
-                    key={part.url}
-                    uri={part.url}
-                    name={part.filename}
-                    mimeType={part.mediaType}
+                part.type === "reasoning" ? (
+                  <ReasoningLine
+                    key={part.type}
+                    text={part.text}
+                    running={part.streaming === true}
+                  />
+                ) : part.type === "tool-runCommand" ? (
+                  <ToolLine
+                    key={part.type}
+                    command={part.command}
+                    output={part.output}
                   />
                 ) : null
               )}
-            </View>
-          ) : null}
+            </Trace>
+          </View>
           {text ? <PromptMessage.Content>{text}</PromptMessage.Content> : null}
+          {streaming ? null : (
+            <PromptMessage.Actions>
+              <PromptMessage.Copy value={text} />
+            </PromptMessage.Actions>
+          )}
         </PromptMessage>
       </Chat.Item>
     );
   }
+);
 
-  return (
-    <Chat.Item>
-      <PromptMessage from="assistant">
-        <Trace>
-          {message.parts.map(part =>
-            part.type === "reasoning" ? (
-              <ReasoningLine
-                key={part.type}
-                text={part.text}
-                running={part.streaming === true}
-              />
-            ) : part.type === "tool-runCommand" ? (
-              <ToolLine key={part.type} command={part.command} output={part.output} />
-            ) : null
-          )}
-        </Trace>
-        {text ? <PromptMessage.Content>{text}</PromptMessage.Content> : null}
-        {streaming ? null : (
-          <PromptMessage.Actions>
-            <PromptMessage.Copy value={text} />
-          </PromptMessage.Actions>
-        )}
-      </PromptMessage>
-    </Chat.Item>
-  );
-});
-
-const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: boolean }) => {
+const ScriptedChat = ({
+  initial,
+  draft = true
+}: {
+  initial: Message[];
+  draft?: boolean;
+}) => {
   const { messages, status, next, send } = useScriptedChat(initial);
   const [text, setText] = useState<string>();
   const busy = status !== "ready";
@@ -310,8 +354,7 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
         borderColor="hairline"
         borderTopLeftRadius="container"
         borderTopRightRadius="container"
-        backgroundColor="elevated"
-        >
+        backgroundColor="elevated">
         <View flex={1}>
           <BodyText size="sm" color="emphasis" fontWeight="semibold">
             New thread
@@ -325,7 +368,7 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
       <Chat>
         {messages.length === 0 ? (
           <Chat.EmptyState
-            icon={<AiGenerate2 size={62} color="hairline" />}
+            icon={<AiGenerate2 />}
             title="What should we build?"
             description="The agent can read your code, run commands and make changes."
           />
@@ -358,6 +401,14 @@ const ScriptedChat = ({ initial, draft = true }: { initial: Message[]; draft?: b
           value={text ?? (draft && !busy ? next.prompt : "")}
           onValueChange={setText}
           status={status}
+          // A stand-in for a speech-to-text API: it hears the next prompt.
+          onTranscribe={async () => {
+            await new Promise(resolve => {
+              setTimeout(resolve, 400);
+            });
+
+            return next.prompt;
+          }}
           onSubmit={(message: PromptInputMessage) => {
             send(message.text, message.files);
             setText(undefined);
@@ -375,10 +426,7 @@ const meta: Meta<ChatProps> = {
   decorators: [
     Story => (
       <View padding="xl" maxWidth={720} width="100%">
-        <View
-          borderWidth={1}
-          borderColor="hairline"
-          borderRadius="container">
+        <View borderWidth={1} borderColor="hairline" borderRadius="container">
           <Story />
         </View>
       </View>
@@ -413,7 +461,9 @@ export const Base: Story = {
     await expect(canvas.getByRole("log")).toBeInTheDocument();
 
     // The last turn starts near the top, under a peek of the one before.
-    const last = canvas.getByText(BUILD.prompt).closest<HTMLElement>("[data-scroll-anchor]")!;
+    const last = canvas
+      .getByText(BUILD.prompt)
+      .closest<HTMLElement>("[data-scroll-anchor]")!;
     await waitFor(async () => {
       const top = topIn(scroller, last);
       await expect(top).toBeGreaterThan(42);
@@ -422,7 +472,9 @@ export const Base: Story = {
 
     // The reply runs past the end, so the scroll button shows.
     const scrollButton = canvas.getByRole("button", { name: "Scroll to end" });
-    await waitFor(async () => expect(scrollButton.closest("[inert]")).toBeNull());
+    await waitFor(async () =>
+      expect(scrollButton.closest("[inert]")).toBeNull()
+    );
     await userEvent.click(scrollButton);
     await waitFor(async () => expect(distanceToEnd(scroller)).toBeLessThan(9));
     await waitFor(async () =>
@@ -430,9 +482,16 @@ export const Base: Story = {
     );
 
     // Download saves the thread as Markdown.
-    const createObjectURL = spyOn(URL, "createObjectURL").mockReturnValue("blob:chat");
-    const click = spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
-    await userEvent.click(canvas.getByRole("button", { name: "Download conversation" }));
+    const createObjectURL = spyOn(URL, "createObjectURL").mockReturnValue(
+      "blob:chat"
+    );
+    const click = spyOn(
+      HTMLAnchorElement.prototype,
+      "click"
+    ).mockImplementation(() => {});
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Download conversation" })
+    );
     const blob = createObjectURL.mock.calls[0]![0] as Blob;
     await expect(await blob.text()).toMatch(
       /^\*\*User:\*\* Add a dark mode toggle to the settings page\.\n\n\*\*Assistant:\*\* next-themes/
@@ -449,14 +508,18 @@ export const Base: Story = {
  */
 export const Conversation: Story = {
   render: () => (
-    <ScriptedChat initial={[user("u0", THEME.prompt), assistant("a1", THEME)]} />
+    <ScriptedChat
+      initial={[user("u0", THEME.prompt), assistant("a1", THEME)]}
+    />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const scroller = canvas.getByRole("region", { name: "Messages" });
 
     await userEvent.click(canvas.getByRole("button", { name: "Send" }));
-    const turn = (await canvas.findByText(SYSTEM.prompt)).closest<HTMLElement>("[data-scroll-anchor]")!;
+    const turn = (await canvas.findByText(SYSTEM.prompt)).closest<HTMLElement>(
+      "[data-scroll-anchor]"
+    )!;
     await waitFor(async () =>
       expect(canvas.getByRole("log")).toHaveAttribute("aria-busy", "true")
     );
@@ -468,10 +531,13 @@ export const Conversation: Story = {
 
     // The reply finishes under it, and the turn has not moved.
     await waitFor(
-      async () => expect(canvas.getByRole("log")).toHaveAttribute("aria-busy", "false"),
+      async () =>
+        expect(canvas.getByRole("log")).toHaveAttribute("aria-busy", "false"),
       STREAM
     );
-    await expect(canvas.getByText(/new visitors get the theme from their OS/)).toBeVisible();
+    await expect(
+      canvas.getByText(/new visitors get the theme from their OS/)
+    ).toBeVisible();
     const top = topIn(scroller, turn);
     await expect(top).toBeGreaterThan(42);
     await expect(top).toBeLessThan(54);
@@ -501,13 +567,10 @@ export const Following: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Send" }));
 
     // Once the reply fills the view, the view follows it.
-    await waitFor(
-      async () => {
-        await expect(canvas.getByText(/Two things to check/)).toBeInTheDocument();
-        await expect(distanceToEnd(scroller)).toBeLessThan(9);
-      },
-      STREAM
-    );
+    await waitFor(async () => {
+      await expect(canvas.getByText(/Two things to check/)).toBeInTheDocument();
+      await expect(distanceToEnd(scroller)).toBeLessThan(9);
+    }, STREAM);
 
     // Scrolling up releases it: the reply keeps streaming below.
     scroller.scrollTop -= 200;
@@ -517,18 +580,22 @@ export const Following: Story = {
     });
     await expect(scroller.scrollTop).toBe(held);
     await expect(distanceToEnd(scroller)).toBeGreaterThan(100);
-    await waitFor(async () => expect(scrollButton.closest("[inert]")).toBeNull());
+    await waitFor(async () =>
+      expect(scrollButton.closest("[inert]")).toBeNull()
+    );
 
     // The scroll button goes back to the end and follows again.
     await userEvent.click(scrollButton);
-    await waitFor(
-      async () => {
-        await expect(canvas.getByText(/add a test that renders/)).toBeInTheDocument();
-        await expect(canvas.getByRole("log")).toHaveAttribute("aria-busy", "false");
-        await expect(distanceToEnd(scroller)).toBeLessThan(9);
-      },
-      STREAM
-    );
+    await waitFor(async () => {
+      await expect(
+        canvas.getByText(/add a test that renders/)
+      ).toBeInTheDocument();
+      await expect(canvas.getByRole("log")).toHaveAttribute(
+        "aria-busy",
+        "false"
+      );
+      await expect(distanceToEnd(scroller)).toBeLessThan(9);
+    }, STREAM);
   }
 };
 
@@ -543,10 +610,13 @@ export const Empty: Story = {
     await expect(await canvas.findByRole("log")).toBeInTheDocument();
     await expect(canvas.queryByText("What should we build?")).toBeNull();
     await waitFor(
-      async () => expect(canvas.getByRole("log")).toHaveAttribute("aria-busy", "false"),
+      async () =>
+        expect(canvas.getByRole("log")).toHaveAttribute("aria-busy", "false"),
       STREAM
     );
-    await expect(canvas.getByText(/I added components\/mode-toggle\.tsx/)).toBeVisible();
+    await expect(
+      canvas.getByText(/I added components\/mode-toggle\.tsx/)
+    ).toBeVisible();
   }
 };
 
@@ -555,7 +625,8 @@ export const Attachments: Story = {
   render: () => <ScriptedChat initial={[]} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvasElement.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const input =
+      canvasElement.querySelector<HTMLInputElement>('input[type="file"]')!;
 
     await userEvent.upload(
       input,
@@ -572,6 +643,39 @@ export const Attachments: Story = {
       await within(log).findByRole("button", { name: "Open notes.md" })
     ).toBeVisible();
     await expect(within(log).getByText(THEME.prompt)).toBeVisible();
-    await expect(canvas.queryByRole("button", { name: "Remove notes.md" })).toBeNull();
+    await expect(
+      canvas.queryByRole("button", { name: "Remove notes.md" })
+    ).toBeNull();
+  }
+};
+
+/**
+ * The microphone dictates a message: it records until pressed again, then the
+ * transcript is added to the text box.
+ */
+export const Dictation: Story = {
+  render: () => <ScriptedChat initial={[]} draft={false} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // A silent stream in place of the microphone.
+    const getUserMedia = spyOn(
+      navigator.mediaDevices,
+      "getUserMedia"
+    ).mockResolvedValue(
+      new AudioContext().createMediaStreamDestination().stream
+    );
+
+    await userEvent.click(canvas.getByRole("button", { name: "Dictate" }));
+    const stop = await canvas.findByRole("button", { name: "Stop recording" });
+    await expect(stop).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(stop);
+
+    await waitFor(async () =>
+      expect(canvas.getByRole("textbox", { name: "Message" })).toHaveValue(
+        THEME.prompt
+      )
+    );
+    await expect(canvas.getByRole("button", { name: "Dictate" })).toBeEnabled();
+    getUserMedia.mockRestore();
   }
 };

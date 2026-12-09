@@ -304,6 +304,12 @@
       "path": "./components/tag-picker"
     },
     {
+      "path": "./components/multi-input"
+    },
+    {
+      "path": "./components/user-picker"
+    },
+    {
       "path": "./components/overlay"
     },
     {
@@ -539,6 +545,72 @@
     },
     {
       "path": "./components/chat-client"
+    },
+    {
+      "path": "./components/markdown-editor"
+    },
+    {
+      "path": "./components/rich-text-editor"
+    },
+    {
+      "path": "./components/api-key-table"
+    },
+    {
+      "path": "./components/empty"
+    },
+    {
+      "path": "./components/heartbeat-chart"
+    },
+    {
+      "path": "./components/heatmap-chart"
+    },
+    {
+      "path": "./components/user-profile"
+    },
+    {
+      "path": "./components/chat-widget"
+    },
+    {
+      "path": "./components/workflow-controls"
+    },
+    {
+      "path": "./components/workflow-devtools"
+    },
+    {
+      "path": "./components/workflow-group-node"
+    },
+    {
+      "path": "./components/workflow-handle"
+    },
+    {
+      "path": "./components/workflow-nodes"
+    },
+    {
+      "path": "./components/workflow-edge"
+    },
+    {
+      "path": "./components/workflow-node"
+    },
+    {
+      "path": "./components/workflow"
+    },
+    {
+      "path": "./components/trading-view-chart"
+    },
+    {
+      "path": "./components/incident"
+    },
+    {
+      "path": "./components/system-alerts"
+    },
+    {
+      "path": "./components/system-status"
+    },
+    {
+      "path": "./components/system-monitor"
+    },
+    {
+      "path": "./components/color-swatches"
     },
     {
       "path": "./components/banner"

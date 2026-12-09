@@ -371,7 +371,7 @@ const RadioGroupItemContainer = createStyledHOC(
             ? undefined
             : withClauses(
                 props.boxShadow,
-                size === "sm"
+                size === "xs" || size === "sm"
                   ? `press:${ring} focus:${ring} focus-visible:${ring}`
                   : `focus:${ring} focus-visible:${ring}`
               )

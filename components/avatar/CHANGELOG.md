@@ -2,6 +2,290 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.69](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.69) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+- Updated **modal** to **v0.0.106**
+- Updated **popover** to **v0.5.141**
+- Updated **slider** to **v0.0.138**
+- Updated **spinner** to **v0.5.130**
+
+## [0.0.68](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.68) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+- Updated **modal** to **v0.0.105**
+- Updated **popover** to **v0.5.140**
+- Updated **slider** to **v0.0.137**
+- Updated **spinner** to **v0.5.129**
+
+## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.67) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **modal** to **v0.0.104**
+- Updated **popover** to **v0.5.139**
+- Updated **slider** to **v0.0.136**
+- Updated **spinner** to **v0.5.128**
+
+## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.66) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+- Updated **modal** to **v0.0.103**
+- Updated **popover** to **v0.5.138**
+- Updated **slider** to **v0.0.135**
+- Updated **spinner** to **v0.5.127**
+
+## [0.0.65](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.65) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **icons** to **v0.0.129**
+- Updated **link** to **v0.5.135**
+- Updated **modal** to **v0.0.102**
+- Updated **popover** to **v0.5.137**
+- Updated **slider** to **v0.0.134**
+- Updated **spinner** to **v0.5.126**
+
+## [0.0.64](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.64) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.134**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **icons** to **v0.0.128**
+- Updated **link** to **v0.5.134**
+- Updated **modal** to **v0.0.101**
+- Updated **popover** to **v0.5.136**
+- Updated **slider** to **v0.0.133**
+- Updated **spinner** to **v0.5.125**
+
+## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.63) (12/07/2026)
+
+### Bug Fixes
+
+- **avatar:** Added the "agent" property to `Avatar` component ([2ead82e49](https://github.com/storm-software/cyclone-ui/commit/2ead82e49))
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **link** to **v0.5.133**
+- Updated **modal** to **v0.0.100**
+- Updated **popover** to **v0.5.135**
+- Updated **slider** to **v0.0.132**
+- Updated **spinner** to **v0.5.124**
+
+## [0.0.62](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.62) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.132**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **icons** to **v0.0.126**
+- Updated **link** to **v0.5.132**
+- Updated **modal** to **v0.0.99**
+- Updated **popover** to **v0.5.134**
+- Updated **slider** to **v0.0.131**
+- Updated **spinner** to **v0.5.123**
+
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.61) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+- Updated **modal** to **v0.0.98**
+- Updated **popover** to **v0.5.133**
+- Updated **slider** to **v0.0.130**
+- Updated **spinner** to **v0.5.122**
+
+## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.60) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.130**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+- Updated **modal** to **v0.0.97**
+- Updated **popover** to **v0.5.132**
+- Updated **slider** to **v0.0.129**
+- Updated **spinner** to **v0.5.121**
+
+## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.59) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.129**
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **link** to **v0.5.129**
+- Updated **modal** to **v0.0.96**
+- Updated **popover** to **v0.5.131**
+- Updated **slider** to **v0.0.128**
+- Updated **spinner** to **v0.5.120**
+
+## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.58) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.128**
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **icons** to **v0.0.122**
+- Updated **link** to **v0.5.128**
+- Updated **modal** to **v0.0.95**
+- Updated **popover** to **v0.5.130**
+- Updated **slider** to **v0.0.127**
+- Updated **spinner** to **v0.5.119**
+
+## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.57) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.127**
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **link** to **v0.5.127**
+- Updated **modal** to **v0.0.94**
+- Updated **popover** to **v0.5.129**
+- Updated **slider** to **v0.0.126**
+- Updated **spinner** to **v0.5.118**
+
+## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.56) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.126**
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **icons** to **v0.0.120**
+- Updated **link** to **v0.5.126**
+- Updated **modal** to **v0.0.93**
+- Updated **popover** to **v0.5.128**
+- Updated **slider** to **v0.0.125**
+- Updated **spinner** to **v0.5.117**
+
+## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.55) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.125**
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **link** to **v0.5.125**
+- Updated **modal** to **v0.0.92**
+- Updated **popover** to **v0.5.127**
+- Updated **slider** to **v0.0.124**
+- Updated **spinner** to **v0.5.116**
+
+## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.54) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.124**
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **icons** to **v0.0.118**
+- Updated **link** to **v0.5.124**
+- Updated **modal** to **v0.0.91**
+- Updated **popover** to **v0.5.126**
+- Updated **slider** to **v0.0.123**
+- Updated **spinner** to **v0.5.115**
+
+## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.53) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.123**
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **link** to **v0.5.123**
+- Updated **modal** to **v0.0.90**
+- Updated **popover** to **v0.5.125**
+- Updated **slider** to **v0.0.122**
+- Updated **spinner** to **v0.5.114**
+
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.52) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.122**
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **icons** to **v0.0.116**
+- Updated **link** to **v0.5.122**
+- Updated **modal** to **v0.0.89**
+- Updated **popover** to **v0.5.124**
+- Updated **slider** to **v0.0.121**
+- Updated **spinner** to **v0.5.113**
+
 ## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.51) (12/03/2026)
 
 ### Features

@@ -1,0 +1,63 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - System Monitor
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/system-monitor%400.0.5) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **area-chart** to **v0.0.102**
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **system-status** to **v0.0.5**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/system-monitor%400.0.4) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **area-chart** to **v0.0.101**
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **system-status** to **v0.0.4**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/system-monitor%400.0.3) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **area-chart** to **v0.0.100**
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **system-status** to **v0.0.3**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/system-monitor%400.0.2) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
+### Updated Dependencies
+
+- Updated **area-chart** to **v0.0.99**
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **system-status** to **v0.0.2**
+- Updated **toggle** to **v0.0.124**
+- Updated **toggle-group** to **v0.0.124**

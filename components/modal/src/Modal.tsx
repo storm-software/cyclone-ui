@@ -186,11 +186,7 @@ const ModalContent: FC<ModalContentProps> = ({ children, ...props }) => {
         flexShrink={1}
         size="lg">
         <YStack
-          paddingLeft="6xl"
-          // The stable gutter (6px thumb + `lg` outer gap, see
-          // `SCROLL_VIEW_STYLES`) takes the place of part of the right
-          // padding, so the body still lines up with the header.
-          paddingRight="calc(var(--t-space-6xl) - 6px - var(--t-space-lg))"
+          paddingHorizontal="6xl"
           // Room for what a field draws above its box (its focus ring and a
           // floating label in the border), which the scroll view would clip.
           paddingTop="2xl"

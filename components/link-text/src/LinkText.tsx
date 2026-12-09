@@ -79,11 +79,14 @@ export interface LinkTextExtraProps {
    *
    * @defaultValue "md"
    */
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
 }
 
 const LinkTextFrame = styled(SizableText, {
   displayName: "LinkText",
+  // Replaces SizableText's `color: "color"`, which isn't a Cyclone theme value
+  // (Tamagui warns `unknown color "color"`). Rendering sets the state colors.
+  color: "link",
   transition: "200ms",
   cursor: "pointer",
 
@@ -116,6 +119,12 @@ const LinkTextFrame = styled(SizableText, {
     },
 
     size: {
+      xs: {
+        fontFamily: "body",
+        fontSize: "xs",
+        lineHeight: "xs",
+        fontWeight: "medium"
+      },
       sm: {
         fontFamily: "body",
         fontSize: "sm",

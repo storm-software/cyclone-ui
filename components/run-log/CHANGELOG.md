@@ -2,6 +2,226 @@
 
 # Changelog for Cyclone UI - Run Log
 
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.25) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **tabs** to **v0.3.137**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.24) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **tabs** to **v0.3.136**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.23) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **tabs** to **v0.3.135**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.22) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **scroll-view** to **v0.5.135**
+- Updated **tabs** to **v0.3.134**
+- Updated **toggle** to **v0.0.124**
+- Updated **toggle-group** to **v0.0.124**
+
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.21) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **icons** to **v0.0.129**
+- Updated **scroll-view** to **v0.5.134**
+- Updated **tabs** to **v0.3.133**
+- Updated **toggle** to **v0.0.123**
+- Updated **toggle-group** to **v0.0.123**
+
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.20) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **icons** to **v0.0.128**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **tabs** to **v0.3.132**
+- Updated **toggle** to **v0.0.122**
+- Updated **toggle-group** to **v0.0.122**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.19) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **scroll-view** to **v0.5.132**
+- Updated **tabs** to **v0.3.131**
+- Updated **toggle** to **v0.0.121**
+- Updated **toggle-group** to **v0.0.121**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.18) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **icons** to **v0.0.126**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **tabs** to **v0.3.130**
+- Updated **toggle** to **v0.0.120**
+- Updated **toggle-group** to **v0.0.120**
+
+## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.17) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **tabs** to **v0.3.129**
+- Updated **toggle** to **v0.0.119**
+- Updated **toggle-group** to **v0.0.119**
+
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.16) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **tabs** to **v0.3.128**
+- Updated **toggle** to **v0.0.118**
+- Updated **toggle-group** to **v0.0.118**
+
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.15) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **icons** to **v0.0.123**
+- Updated **scroll-view** to **v0.5.128**
+- Updated **tabs** to **v0.3.127**
+- Updated **toggle** to **v0.0.117**
+- Updated **toggle-group** to **v0.0.117**
+
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.14) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **icons** to **v0.0.122**
+- Updated **scroll-view** to **v0.5.127**
+- Updated **tabs** to **v0.3.126**
+- Updated **toggle** to **v0.0.116**
+- Updated **toggle-group** to **v0.0.116**
+
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.13) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **icons** to **v0.0.121**
+- Updated **scroll-view** to **v0.5.126**
+- Updated **tabs** to **v0.3.125**
+- Updated **toggle** to **v0.0.115**
+- Updated **toggle-group** to **v0.0.115**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.12) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **icons** to **v0.0.120**
+- Updated **scroll-view** to **v0.5.125**
+- Updated **tabs** to **v0.3.124**
+- Updated **toggle** to **v0.0.114**
+- Updated **toggle-group** to **v0.0.114**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.11) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **icons** to **v0.0.119**
+- Updated **scroll-view** to **v0.5.124**
+- Updated **tabs** to **v0.3.123**
+- Updated **toggle** to **v0.0.113**
+- Updated **toggle-group** to **v0.0.113**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.10) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **icons** to **v0.0.118**
+- Updated **scroll-view** to **v0.5.123**
+- Updated **tabs** to **v0.3.122**
+- Updated **toggle** to **v0.0.112**
+- Updated **toggle-group** to **v0.0.112**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.9) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **icons** to **v0.0.117**
+- Updated **scroll-view** to **v0.5.122**
+- Updated **tabs** to **v0.3.121**
+- Updated **toggle** to **v0.0.111**
+- Updated **toggle-group** to **v0.0.111**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.8) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **icons** to **v0.0.116**
+- Updated **scroll-view** to **v0.5.121**
+- Updated **tabs** to **v0.3.120**
+- Updated **toggle** to **v0.0.110**
+- Updated **toggle-group** to **v0.0.110**
+
 ## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.7) (12/03/2026)
 
 ### Updated Dependencies

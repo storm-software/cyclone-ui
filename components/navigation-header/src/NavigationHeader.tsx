@@ -51,6 +51,7 @@ import {
   useState,
   useSyncExternalStore
 } from "react";
+import type { NavigationHeaderAccountProps } from "./NavigationHeaderAccount";
 
 // Loaded only when a `NavigationHeader.Search` slot is rendered, so headers
 // without search don't ship the dialog (Dialog, Input, ToggleGroup: ~26 KB
@@ -59,6 +60,14 @@ import {
 const SearchDialog = lazy(async () =>
   import("@cyclone-ui/search-dialog").then(module => ({
     default: module.SearchDialog
+  }))
+);
+
+// Loaded only when a `NavigationHeader.Account` slot is rendered, so signed-out
+// headers don't ship the avatar, menu and notification center.
+const NavigationHeaderAccountMenu = lazy(async () =>
+  import("./NavigationHeaderAccount").then(module => ({
+    default: module.NavigationHeaderAccountMenu
   }))
 );
 
@@ -313,7 +322,9 @@ const NavigationHeaderItemLink = styled(Link, {
   variant: "emphasis",
   width: "100%",
   minWidth: "fit-content",
-  paddingVertical: "2xl",
+  // The top matches the bottom plus the item's 3px underline, so the label
+  // sits on the bar's center.
+  paddingTop: 8,
   paddingBottom: 5,
   alignItems: "center",
   justifyContent: "center",
@@ -511,6 +522,14 @@ const NavigationHeaderMenuButtonSlot = styled(View, {
   marginRight: -4
 });
 
+// Stays on the bar at every width, between the search and the menu button on
+// compact screens.
+const NavigationHeaderAccountFrame = styled(View, {
+  displayName: "NavigationHeaderAccount",
+  order: "0 max-xl:1",
+  flexShrink: 0
+});
+
 // Kept separate from the animated panel so inline animation styles cannot
 // override responsive visibility.
 const NavigationHeaderMobileLayer = styled(View, {
@@ -684,6 +703,12 @@ export interface NavigationHeaderProps extends Omit<
    * shows the `variant` background once the page scrolls down.
    */
   transparentAtTop?: boolean;
+  /**
+   * Keeps the header fixed to the top of the viewport as the page scrolls
+   * (default). With `false`, it sits at the top of the page and scrolls away
+   * with it, keeping its top-of-page look.
+   */
+  fixed?: boolean;
 }
 
 export interface NavigationHeaderLogoProps {
@@ -732,6 +757,14 @@ export interface NavigationHeaderMenuButtonProps {
   /** Accessible name for the compact navigation trigger. */
   label?: string;
 }
+
+export type { NavigationHeaderAccountProps };
+
+/**
+ * The signed-in user's avatar, which opens a menu of account items and, with
+ * `notifications`, the notification center. Shown at the end of the bar.
+ */
+const NavigationHeaderAccountSlot = (_: NavigationHeaderAccountProps) => null;
 
 /** Optional configuration for the compact navigation trigger. */
 const NavigationHeaderMenuButtonSlotComponent = (
@@ -864,6 +897,7 @@ const NavigationHeaderRoot = createStyledHOC(
       children,
       variant,
       transparentAtTop = false,
+      fixed = true,
       onBlur,
       onMouseLeave,
       ...props
@@ -879,7 +913,8 @@ const NavigationHeaderRoot = createStyledHOC(
     const [hoveredDropdownItem, setHoveredDropdownItem] =
       useState<NavigationHeaderDropdownHover | null>(null);
 
-    const isAtTop = useIsAtTop();
+    // A header that scrolls away with the page never shrinks or fills in.
+    const isAtTop = useIsAtTop() || !fixed;
     const prefersReducedMotion = usePrefersReducedMotion();
     const mobileNavigationId = useId();
     // Only the scroll lock and menu icon length need the viewport in JS.
@@ -906,6 +941,10 @@ const NavigationHeaderRoot = createStyledHOC(
     const themeToggler = getSlot<NavigationHeaderThemeTogglerProps>(
       children,
       NavigationHeaderThemeTogglerSlot
+    );
+    const account = getSlot<NavigationHeaderAccountProps>(
+      children,
+      NavigationHeaderAccountSlot
     );
     const menuButton = getSlot<NavigationHeaderMenuButtonProps>(
       children,
@@ -1041,18 +1080,18 @@ const NavigationHeaderRoot = createStyledHOC(
             fallback={
               <SearchDialogPlaceholder
                 {...search.props}
-                y="2px max-xl:0"
+                y="1px max-xl:0"
                 tight={true}
               />
             }>
-            <SearchDialog {...search.props} y="2px max-xl:0" tight={true} />
+            <SearchDialog {...search.props} y="1px max-xl:0" tight={true} />
           </Suspense>
         )}
         {themeToggler && (
           <ThemeToggler
             size="9xl"
             flexGrow={0}
-            y="2px max-xl:0"
+            y="1px max-xl:0"
             tight={true}
             {...themeToggler.props}
           />
@@ -1074,6 +1113,7 @@ const NavigationHeaderRoot = createStyledHOC(
     return (
       <NavigationHeaderFrame
         ref={forwardedRef}
+        position={fixed ? "fixed" : "absolute"}
         {...props}
         onMouseLeave={event => {
           onMouseLeave?.(event);
@@ -1114,6 +1154,22 @@ const NavigationHeaderRoot = createStyledHOC(
 
           {centerSlot}
           {actionsSlot}
+          {account && (
+            <NavigationHeaderAccountFrame>
+              <Suspense
+                fallback={
+                  // The `sm` avatar's size.
+                  <View
+                    width="8xl"
+                    height="8xl"
+                    borderRadius="full"
+                    backgroundColor="sunken"
+                  />
+                }>
+                <NavigationHeaderAccountMenu {...account.props} />
+              </Suspense>
+            </NavigationHeaderAccountFrame>
+          )}
 
           <NavigationHeaderMenuButtonSlot>
             <Button
@@ -1349,6 +1405,7 @@ export const NavigationHeader = withStaticProperties(NavigationHeaderRoot, {
   Search: NavigationHeaderSearchSlot,
   ThemeToggler: NavigationHeaderThemeTogglerSlot,
   Actions: NavigationHeaderActionsSlot,
+  Account: NavigationHeaderAccountSlot,
   Social: withStaticProperties(NavigationHeaderSocialSlot, {
     Link: NavigationHeaderSocialLinkSlot
   }),
@@ -1360,6 +1417,7 @@ export const NavigationHeader = withStaticProperties(NavigationHeaderRoot, {
  * client module (`NavigationHeader.LogoSlot` is undefined on the server).
  */
 export {
+  NavigationHeaderAccountSlot,
   NavigationHeaderActionsSlot,
   NavigationHeaderGroupSlot,
   NavigationHeaderItemSlot,

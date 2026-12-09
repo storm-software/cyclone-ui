@@ -132,7 +132,7 @@ export const LayoutLeft2 = createIcon("LayoutLeft2", {
         {
           type: "path",
           props: {
-            d: "M21 3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1zM7 6H5v12h2z",
+            d: "M21 3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1zM8 6H5v12h3z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,

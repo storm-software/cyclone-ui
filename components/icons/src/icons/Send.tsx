@@ -40,14 +40,31 @@ export const Send = createIcon("Send", {
         {
           type: "path",
           props: {
-            d: "M3 20.5L21.5 12L3 3.5V10L16 12L3 14Z",
-            strokeDasharray: 82
+            d: "M1.559 2.974C1.253 2.025 2.241 1.177 3.133 1.623L21.878 10.994C22.708 11.409 22.708 12.592 21.878 13.007L3.133 22.379C2.242 22.824 1.253 21.977 1.558 21.028L4.463 12.001ZM5.796 12.751L3.26 20.638L20.538 12.001L3.26 3.364L5.798 11.25L14.25 11.25A0.75 0.75 0 1 1 14.25 12.75Z",
+            fill: "currentColor",
+            fillOpacity: 0,
+            strokeWidth: 0.75,
+            strokeDasharray: 75
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.7,
-              values: [82, 0],
+              dur: 0.6,
+              values: [75, 0],
+              freeze: true
+            },
+            {
+              prop: "fillOpacity",
+              begin: 0.6,
+              dur: 0.4,
+              values: [1],
+              freeze: true
+            },
+            {
+              prop: "strokeWidth",
+              begin: 0.6,
+              dur: 0.4,
+              values: [0.75, 0],
               freeze: true
             }
           ]
@@ -69,14 +86,31 @@ export const Send = createIcon("Send", {
         {
           type: "path",
           props: {
-            d: "M3 20.5L21.5 12L3 3.5V10L16 12L3 14Z",
-            strokeDasharray: 82
+            d: "M1.559 2.974C1.253 2.025 2.241 1.177 3.133 1.623L21.878 10.994C22.708 11.409 22.708 12.592 21.878 13.007L3.133 22.379C2.242 22.824 1.253 21.977 1.558 21.028L4.463 12.001ZM5.796 12.751L3.26 20.638L20.538 12.001L3.26 3.364L5.798 11.25L14.25 11.25A0.75 0.75 0 1 1 14.25 12.75Z",
+            fill: "currentColor",
+            fillOpacity: 0,
+            strokeWidth: 1,
+            strokeDasharray: 75
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.7,
-              values: [82, 0],
+              dur: 0.6,
+              values: [75, 0],
+              freeze: true
+            },
+            {
+              prop: "fillOpacity",
+              begin: 0.6,
+              dur: 0.4,
+              values: [1],
+              freeze: true
+            },
+            {
+              prop: "strokeWidth",
+              begin: 0.6,
+              dur: 0.4,
+              values: [1, 0],
               freeze: true
             }
           ]
@@ -98,23 +132,31 @@ export const Send = createIcon("Send", {
         {
           type: "path",
           props: {
-            d: "M3 20.5L21.5 12L3 3.5V10L16 12L3 14Z",
+            d: "M3.132 1.623C2.241 1.178 1.253 2.025 1.558 2.974L3.701 9.636A0.75 0.75 0 0 0 4.292 10.146L13.193 11.63C13.611 11.7 13.611 12.3 13.193 12.37L4.292 13.853A0.75 0.75 0 0 0 3.701 14.363L1.558 21.028C1.252 21.977 2.24 22.824 3.132 22.379L21.878 13.007C22.707 12.593 22.707 11.41 21.878 10.994Z",
             fill: "currentColor",
             fillOpacity: 0,
-            strokeDasharray: 82
+            strokeWidth: 0.75,
+            strokeDasharray: 85
           },
           animations: [
             {
               prop: "strokeDashoffset",
-              dur: 0.7,
-              values: [82, 0],
+              dur: 0.6,
+              values: [85, 0],
               freeze: true
             },
             {
               prop: "fillOpacity",
-              begin: 0.7,
+              begin: 0.6,
               dur: 0.4,
               values: [1],
+              freeze: true
+            },
+            {
+              prop: "strokeWidth",
+              begin: 0.6,
+              dur: 0.4,
+              values: [0.75, 0],
               freeze: true
             }
           ]

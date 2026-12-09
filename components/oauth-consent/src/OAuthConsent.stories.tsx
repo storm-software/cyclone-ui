@@ -172,3 +172,12 @@ export const Account: Story = {
     await expect(canvas.queryByText("Workspace")).toBeNull();
   }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border, rounded corners
+ * and the max width, such as the consent page on a phone.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
+};

@@ -188,6 +188,13 @@ export const RenderElement: Story = {
   }
 };
 
+export const ExtraSmall: Story = {
+  args: {
+    href: "#",
+    size: "xs"
+  }
+};
+
 export const Small: Story = {
   args: {
     href: "#",

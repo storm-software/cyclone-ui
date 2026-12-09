@@ -61,7 +61,7 @@ const lintThemes = Object.fromEntries(
 );
 
 /** @type {import('eslint').Linter.Config[]} */
-export default defineConfig(
+const config = await defineConfig(
   {
     name: "cyclone-ui",
     nx: {
@@ -145,3 +145,16 @@ export default defineConfig(
     }
   }
 );
+
+// The React Hooks v7 rules (`react-hooks/static-components`, `purity`, ...)
+// already run the React Compiler; `react-compiler/react-compiler` ran it a
+// second time per file. Only turned off while the preset still registers the
+// plugin, because naming a rule from a missing plugin is a config error.
+if (config.some(item => item.plugins?.["react-compiler"])) {
+  config.push({
+    name: "cyclone-ui/react-compiler-duplicate",
+    rules: { "react-compiler/react-compiler": "off" }
+  });
+}
+
+export default config;

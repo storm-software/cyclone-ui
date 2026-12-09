@@ -65,7 +65,8 @@ A `NavigationHeader` component: a fixed site header for a marketing or documenta
 
 ## Quick Features
 
-- A fixed `<header>` for marketing and documentation sites, composed from slots: `NavigationHeader.Logo`, `.Navigation` (with `.Navigation.Item`, `.Navigation.Item.Group` and `.Navigation.Item.Link`), `.Search`, `.ThemeToggler`, `.Actions`, `.Social` and `.MenuButton`.
+- A fixed `<header>` for marketing and documentation sites, composed from slots: `NavigationHeader.Logo`, `.Navigation` (with `.Navigation.Item`, `.Navigation.Item.Group` and `.Navigation.Item.Link`), `.Search`, `.ThemeToggler`, `.Actions`, `.Account`, `.Social` and `.MenuButton`.
+- `NavigationHeader.Account` shows the signed-in user's avatar, which opens a menu of account items (such as Account and Sign out) and, with `notifications`, the notification center. A dot on the avatar marks unread notifications.
 - From the `xl` breakpoint up, an item with groups opens a mega menu under the bar on hover, focus or press.
 - Below `xl`, a menu button opens a full-height menu with the navigation, the actions and the social links.
 - Backgrounds: `filled` (default), `transparent` (blurred) and `dotted`. `transparentAtTop` hides the background until the page scrolls.

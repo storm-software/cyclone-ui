@@ -2,6 +2,234 @@
 
 # Changelog for Cyclone UI - Credit Card Input
 
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.126) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.130**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **heading-text** to **v0.5.131**
+- Updated **helpers** to **v0.3.132**
+- Updated **input** to **v0.6.142**
+- Updated **password-input** to **v0.0.141**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.125) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.129**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **heading-text** to **v0.5.130**
+- Updated **helpers** to **v0.3.131**
+- Updated **input** to **v0.6.141**
+- Updated **password-input** to **v0.0.140**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.124) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **heading-text** to **v0.5.129**
+- Updated **helpers** to **v0.3.130**
+- Updated **input** to **v0.6.140**
+- Updated **password-input** to **v0.0.139**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.123) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.127**
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **heading-text** to **v0.5.128**
+- Updated **helpers** to **v0.3.129**
+- Updated **input** to **v0.6.139**
+- Updated **password-input** to **v0.0.138**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.122) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.126**
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **heading-text** to **v0.5.127**
+- Updated **helpers** to **v0.3.128**
+- Updated **input** to **v0.6.138**
+- Updated **password-input** to **v0.0.137**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.121) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.125**
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **heading-text** to **v0.5.126**
+- Updated **helpers** to **v0.3.127**
+- Updated **input** to **v0.6.137**
+- Updated **password-input** to **v0.0.136**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.120) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.124**
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **heading-text** to **v0.5.125**
+- Updated **helpers** to **v0.3.126**
+- Updated **input** to **v0.6.136**
+- Updated **password-input** to **v0.0.135**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.119) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.123**
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **heading-text** to **v0.5.124**
+- Updated **helpers** to **v0.3.125**
+- Updated **input** to **v0.6.135**
+- Updated **password-input** to **v0.0.134**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.118) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.122**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **heading-text** to **v0.5.123**
+- Updated **helpers** to **v0.3.124**
+- Updated **input** to **v0.6.134**
+- Updated **password-input** to **v0.0.133**
+
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.117) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.121**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **heading-text** to **v0.5.122**
+- Updated **helpers** to **v0.3.123**
+- Updated **input** to **v0.6.133**
+- Updated **password-input** to **v0.0.132**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.116) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.120**
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **heading-text** to **v0.5.121**
+- Updated **helpers** to **v0.3.122**
+- Updated **input** to **v0.6.132**
+- Updated **password-input** to **v0.0.131**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.115) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.119**
+- Updated **field** to **v0.5.131**
+- Updated **form** to **v0.9.123**
+- Updated **heading-text** to **v0.5.120**
+- Updated **helpers** to **v0.3.121**
+- Updated **input** to **v0.6.131**
+- Updated **password-input** to **v0.0.130**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.114) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.118**
+- Updated **field** to **v0.5.130**
+- Updated **form** to **v0.9.122**
+- Updated **heading-text** to **v0.5.119**
+- Updated **helpers** to **v0.3.120**
+- Updated **input** to **v0.6.130**
+- Updated **password-input** to **v0.0.129**
+
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.113) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.117**
+- Updated **field** to **v0.5.129**
+- Updated **form** to **v0.9.121**
+- Updated **heading-text** to **v0.5.118**
+- Updated **helpers** to **v0.3.119**
+- Updated **input** to **v0.6.129**
+- Updated **password-input** to **v0.0.128**
+
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.112) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.116**
+- Updated **field** to **v0.5.128**
+- Updated **form** to **v0.9.120**
+- Updated **heading-text** to **v0.5.117**
+- Updated **helpers** to **v0.3.118**
+- Updated **input** to **v0.6.128**
+- Updated **password-input** to **v0.0.127**
+
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.111) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.115**
+- Updated **field** to **v0.5.127**
+- Updated **form** to **v0.9.119**
+- Updated **heading-text** to **v0.5.116**
+- Updated **helpers** to **v0.3.117**
+- Updated **input** to **v0.6.127**
+- Updated **password-input** to **v0.0.126**
+
+## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.110) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.114**
+- Updated **field** to **v0.5.126**
+- Updated **form** to **v0.9.118**
+- Updated **heading-text** to **v0.5.115**
+- Updated **helpers** to **v0.3.116**
+- Updated **input** to **v0.6.126**
+- Updated **password-input** to **v0.0.125**
+
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.109) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.113**
+- Updated **field** to **v0.5.125**
+- Updated **form** to **v0.9.117**
+- Updated **heading-text** to **v0.5.114**
+- Updated **helpers** to **v0.3.115**
+- Updated **input** to **v0.6.125**
+- Updated **password-input** to **v0.0.124**
+
 ## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.108) (12/03/2026)
 
 ### Updated Dependencies

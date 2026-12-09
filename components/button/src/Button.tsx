@@ -80,7 +80,12 @@ type ButtonReverseCascadeVariant = `reverse-${ButtonCascadeEffect}`;
 
 type ButtonCascadeVariant = ButtonCascadeEffect | ButtonReverseCascadeVariant;
 
-type ButtonVariant = ContainerVariant | ButtonCascadeVariant | "ghost" | "link";
+type ButtonVariant =
+  | ContainerVariant
+  | ButtonCascadeVariant
+  | "quaternary"
+  | "ghost"
+  | "link";
 
 // The variants whose fill and border are drawn by a `Container` layer.
 const isContainerVariant = (
@@ -180,7 +185,7 @@ type BorderRadiusSizeTokens =
 export type ButtonSize = FormControlSize | SizeTokens;
 
 const isFormControlSize = (value: unknown): value is FormControlSize =>
-  value === "sm" || value === "md" || value === "lg";
+  value === "xs" || value === "sm" || value === "md" || value === "lg";
 
 /** Map a named `sm` / `md` / `lg` size onto its control size token. */
 const resolveSizeToken = (size: ButtonSize | undefined) =>
@@ -385,6 +390,8 @@ const getDisabledColors = (variant: ButtonVariant | undefined) => {
     return disabledColors("secondary-disabled", "primary-disabled");
   } else if (variant === "outlined" || isCascadeVariant(variant)) {
     return disabledColors("transparent", "primary-disabled");
+  } else if (variant === "quaternary") {
+    return disabledColors("transparent", "hairline-disabled");
   } else if (variant === "ghost" || variant === "link") {
     return disabledColors("transparent", "transparent");
   }
@@ -467,6 +474,12 @@ const ButtonFrame = styled(View, {
       "reverse-diagonal-cascade-left": reverseCascadeFrameStyle,
       "reverse-diagonal-cascade-bottom": reverseCascadeFrameStyle,
       "reverse-diagonal-cascade-right": reverseCascadeFrameStyle,
+
+      quaternary: {
+        backgroundColor: "transparent hover:transparent press:transparent",
+        borderWidth: 1,
+        borderColor: "hairline"
+      },
 
       ghost: {
         backgroundColor: "transparent hover:transparent press:transparent",
@@ -574,9 +587,9 @@ const ButtonFrame = styled(View, {
       props.circular || props.rounded ? undefined : sized?.borderRadius,
     // A circle keeps its square box instead of growing along the parent's
     // main axis.
-    flexGrow: props.circular ? 0 : undefined,
+    flexGrow: props.flexGrow ?? (props.circular ? 0 : undefined),
+
     ...(props.disabled && {
-      cursor: "not-allowed",
       pointerEvents: "none",
       // A container variant's colors are on its `Container` layer.
       ...(!isContainerVariant(props.variant as ButtonVariant) &&
@@ -752,6 +765,10 @@ const ButtonTextFrame = styled(Text, {
         color: "on-primary"
       },
 
+      quaternary: {
+        color: "primary"
+      },
+
       ghost: {
         color: "primary"
       },
@@ -766,7 +783,6 @@ const ButtonTextFrame = styled(Text, {
 
     disabled: {
       true: {
-        cursor: "not-allowed",
         pointerEvents: "none",
         color: "primary-disabled hover:primary-disabled press:primary-disabled",
         textDecoration: "none hover:none press:none"
@@ -1011,7 +1027,7 @@ const ButtonHoverBackground = styled(YStack, {
         bottom: 0,
         left: 0,
         opacity: 0,
-        backgroundColor: "secondary"
+        backgroundColor: "secondary-active"
       },
 
       cascade: {
@@ -1195,7 +1211,7 @@ const ButtonRipple = ({ ref }: { ref: Ref<RippleAnimationHandle> }) => {
 };
 
 /** How long the pointer rests on a button before its `tooltip` shows. */
-const TOOLTIP_DELAY = { open: 2000 };
+const TOOLTIP_DELAY = { open: 800 };
 
 export type ButtonProps = ButtonExtraProps &
   Omit<GetProps<typeof ButtonFrame>, "frameSize" | "size">;
@@ -1310,9 +1326,12 @@ const ButtonContainerImpl = createStyledHOC(
                 })}
           />
         )}
-        {variant === "ghost" && (
+        {(variant === "ghost" || variant === "quaternary") && (
           <ButtonHoverBackground
             effect="ghost"
+            // Hovers in the base theme's ghost shade, whatever the button's
+            // theme; its content keeps the button theme's colors.
+            theme="base"
             circular={circular}
             rounded={rounded}
             position="absolute"
@@ -1383,6 +1402,9 @@ const ButtonContainerImpl = createStyledHOC(
         {...(props.unstyled === undefined
           ? null
           : { unstyled: props.unstyled })}
+        // `Button.Text` and `Button.Icon` color their content with it (and
+        // fall back to the variant's color without it).
+        {...(props.color === undefined ? null : { color: props.color })}
         variant={variant}
         size={size}
         disabled={disabled}

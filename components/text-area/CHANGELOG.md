@@ -2,6 +2,198 @@
 
 # Changelog for Cyclone UI - Text Area
 
+## [0.1.143](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.143) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **helpers** to **v0.3.132**
+- Updated **input** to **v0.6.142**
+- Updated **scroll-view** to **v0.5.138**
+
+## [0.1.142](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.142) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **input** to **v0.6.141**
+- Updated **scroll-view** to **v0.5.137**
+
+## [0.1.141](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **input** to **v0.6.140**
+- Updated **scroll-view** to **v0.5.136**
+
+## [0.1.140](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **helpers** to **v0.3.129**
+- Updated **input** to **v0.6.139**
+- Updated **scroll-view** to **v0.5.135**
+
+## [0.1.139](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.139) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **helpers** to **v0.3.128**
+- Updated **input** to **v0.6.138**
+- Updated **scroll-view** to **v0.5.134**
+
+## [0.1.138](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.138) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **helpers** to **v0.3.127**
+- Updated **input** to **v0.6.137**
+- Updated **scroll-view** to **v0.5.133**
+
+## [0.1.137](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **helpers** to **v0.3.126**
+- Updated **input** to **v0.6.136**
+- Updated **scroll-view** to **v0.5.132**
+
+## [0.1.136](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **input** to **v0.6.135**
+- Updated **scroll-view** to **v0.5.131**
+
+## [0.1.135](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **input** to **v0.6.134**
+- Updated **scroll-view** to **v0.5.130**
+
+## [0.1.134](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.134) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **input** to **v0.6.133**
+- Updated **scroll-view** to **v0.5.129**
+
+## [0.1.133](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.133) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **input** to **v0.6.132**
+- Updated **scroll-view** to **v0.5.128**
+
+## [0.1.132](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.132) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.131**
+- Updated **form** to **v0.9.123**
+- Updated **helpers** to **v0.3.121**
+- Updated **input** to **v0.6.131**
+- Updated **scroll-view** to **v0.5.127**
+
+## [0.1.131](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.131) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.130**
+- Updated **form** to **v0.9.122**
+- Updated **helpers** to **v0.3.120**
+- Updated **input** to **v0.6.130**
+- Updated **scroll-view** to **v0.5.126**
+
+## [0.1.130](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.130) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.129**
+- Updated **form** to **v0.9.121**
+- Updated **helpers** to **v0.3.119**
+- Updated **input** to **v0.6.129**
+- Updated **scroll-view** to **v0.5.125**
+
+## [0.1.129](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.128**
+- Updated **form** to **v0.9.120**
+- Updated **helpers** to **v0.3.118**
+- Updated **input** to **v0.6.128**
+- Updated **scroll-view** to **v0.5.124**
+
+## [0.1.128](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.127**
+- Updated **form** to **v0.9.119**
+- Updated **helpers** to **v0.3.117**
+- Updated **input** to **v0.6.127**
+- Updated **scroll-view** to **v0.5.123**
+
+## [0.1.127](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.126**
+- Updated **form** to **v0.9.118**
+- Updated **helpers** to **v0.3.116**
+- Updated **input** to **v0.6.126**
+- Updated **scroll-view** to **v0.5.122**
+
+## [0.1.126](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.125**
+- Updated **form** to **v0.9.117**
+- Updated **helpers** to **v0.3.115**
+- Updated **input** to **v0.6.125**
+- Updated **scroll-view** to **v0.5.121**
+
 ## [0.1.125](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.125) (12/03/2026)
 
 ### Updated Dependencies

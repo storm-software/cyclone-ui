@@ -22,10 +22,11 @@ export interface AvatarCrop {
   x: number;
   /** The image center's offset from the window center, in window heights. */
   y: number;
-  /** `1` is the smallest zoom that still covers the window. */
+  /** `1` is the smallest zoom that still covers the window; below it the image is letterboxed. */
   zoom: number;
 }
 
+export const AVATAR_CROP_MIN_ZOOM = 0.5;
 export const AVATAR_CROP_MAX_ZOOM = 3;
 
 // ponytail: fixed output size; add a prop when an app needs larger uploads.
@@ -54,7 +55,8 @@ const clamp = (value: number, max: number) =>
   Math.min(max, Math.max(-max, value));
 
 /**
- * Clamps the zoom to `[1, AVATAR_CROP_MAX_ZOOM]` and the offset so the image always covers the window.
+ * Clamps the zoom to `[AVATAR_CROP_MIN_ZOOM, AVATAR_CROP_MAX_ZOOM]` and the offset so the image covers the
+ * window on each axis it's larger than, and stays inside the window on each axis it's smaller than.
  *
  * @param width - The image's natural width.
  * @param height - The image's natural height.
@@ -66,12 +68,15 @@ export const clampAvatarCrop = (
   height: number,
   crop: AvatarCrop
 ): AvatarCrop => {
-  const zoom = Math.min(AVATAR_CROP_MAX_ZOOM, Math.max(1, crop.zoom));
+  const zoom = Math.min(
+    AVATAR_CROP_MAX_ZOOM,
+    Math.max(AVATAR_CROP_MIN_ZOOM, crop.zoom)
+  );
   const scale = getAvatarCropScale(width, height, zoom);
 
   return {
-    x: clamp(crop.x, (scale.width - 1) / 2),
-    y: clamp(crop.y, (scale.height - 1) / 2),
+    x: clamp(crop.x, Math.abs(scale.width - 1) / 2),
+    y: clamp(crop.y, Math.abs(scale.height - 1) / 2),
     zoom
   };
 };
@@ -172,8 +177,10 @@ export const getAvatarInitials = (name: string) => {
     .toUpperCase();
 };
 
-// The fills of `assets/backgrounds/topography-color.svg`, without its brown.
-const AVATAR_COLORS = [
+// The non-grey fills of `assets/backgrounds/topography-color.svg`, then muted
+// pastels in the same style for the hues it lacks (reds, yellows and greens).
+// All but the darkest purple keep 4.5:1 or more with black text.
+export const AVATAR_COLORS = [
   "#6E5EA6",
   "#797AAA",
   "#7D89C0",
@@ -185,11 +192,35 @@ const AVATAR_COLORS = [
   "#F7B46F",
   "#FDD9A4",
   "#FEF0CF",
-  "#80C8C1",
+  "#B49259",
   "#94C6DA",
   "#87ACD3",
-  "#A29DA0"
+  "#80C8C1",
+  "#F4978E",
+  "#E8A0B4",
+  "#D98C6A",
+  "#E3CBA8",
+  "#F6DE8D",
+  "#C9D08A",
+  "#A8C69F",
+  "#8DBF8B",
+  "#B8E0C8"
 ] as const;
+
+/**
+ * The text color for a palette background: black, or white on the darkest purple, where black falls below 4.5:1.
+ *
+ * @param background - A hex color, in any case.
+ * @returns `"black"` or `"white"`, or `undefined` for a color outside the palette.
+ */
+export const getAvatarTextColor = (background: string) => {
+  const hex = background.toUpperCase();
+  if (!(AVATAR_COLORS as readonly string[]).includes(hex)) {
+    return undefined;
+  }
+
+  return hex === "#6E5EA6" ? "white" : "black";
+};
 
 /**
  * A background color from the topography palette, picked by a hash of the name, so a name always gets the same color. Also returns a text color that contrasts with it at 4.5:1 or more.
@@ -204,6 +235,5 @@ export const getAvatarColor = (name: string) => {
   }
   const background = AVATAR_COLORS[hash % AVATAR_COLORS.length]!;
 
-  // Black text falls below 4.5:1 only on the darkest purple.
-  return { background, color: background === "#6E5EA6" ? "white" : "black" };
+  return { background, color: getAvatarTextColor(background)! };
 };

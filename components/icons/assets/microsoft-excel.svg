@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
+		<path d="M20.938 3.469q0.333 0 0.568 0.244q0.244 0.235 0.244 0.568v15.438q0 0.333 -0.244 0.568q-0.235 0.244 -0.568 0.244h-13q-0.334 0 -0.569 -0.244q-0.244 -0.235 -0.244 -0.568v-2.844h-4.062q-0.334 0 -0.569 -0.244q-0.244 -0.235 -0.244 -0.568v-8.125q0 -0.334 0.244 -0.569q0.227 -0.244 0.569 -0.244h4.062v-2.844q0 -0.333 0.244 -0.568q0.235 -0.244 0.569 -0.244zm-13.813 9.571l1.154 2.161h1.739l-1.934 -3.144l1.901 -3.088h-1.674l-1.056 1.95l-0.041 0.065l-0.032 0.074l-0.52 -1.04l-0.536 -1.049h-1.772l1.845 3.104l-2.015 3.128h1.755zm6.703 6.273v-2.438h-5.484v2.438zm0 -3.657v-3.047h-1.828v3.047zm0 -4.265v-3.047h-1.828v3.047zm0 -4.266v-2.437h-5.484v2.437zm6.703 12.188v-2.438h-5.484v2.438zm0 -3.657v-3.047h-5.484v3.047zm0 -4.265v-3.047h-5.484v3.047zm0 -4.266v-2.437h-5.484v2.437z" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="72">
+			<animate attributeName="stroke-dashoffset" dur="0.6s" fill="freeze" values="72;0" />
+			<animate attributeName="fill-opacity" begin="0.6s" dur="0.4s" fill="freeze" to="1" />
+			<animate attributeName="stroke-width" begin="0.6s" dur="0.4s" fill="freeze" values="1;0" />
+		</path>
+	</g>
+</svg>

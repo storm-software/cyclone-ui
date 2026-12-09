@@ -84,7 +84,7 @@ The examples are the stories in [`SearchInput.stories.tsx`](../../../components/
 | `Required`, `Disabled`, `DefaultValue` | A required field, a disabled field, and a field that starts with text. |
 | `Description` | A label above the field and a long `Field.Details` description that wraps. |
 | `AutoComplete` | A list of 22 fruit suggestions. The play function types `ap`, chooses Apricot with the pointer, then types `bl` and chooses Blueberry with **Down arrow**, **Down arrow**, and **Enter**. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows it before blur. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows it before submit. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

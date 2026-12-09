@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `ColorPicker.tsx` and `utilities.ts`. The CLI writes them to `<path>/color-picker/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Color Area](./color-area.md), [Container](./container.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Input](./input.md), [Popover](./popover.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Sheet](./sheet.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Color Area](./color-area.md), [Color Swatches](./color-swatches.md), [Container](./container.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Input](./input.md), [Popover](./popover.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Sheet](./sheet.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@react-stately/color` and `@tamagui/core`.
 
 ## Import
@@ -38,7 +38,7 @@ pnpm install
 import { ColorPicker, parseColor } from "@cyclone-ui/color-picker";
 ```
 
-The package also re-exports the `Color`, `ColorChannel`, and `ColorSpace` types from `@react-stately/color`.
+The package also re-exports the `Color`, `ColorChannel`, and `ColorSpace` types from `@react-stately/color`. It re-exports `DEFAULT_SWATCH_COLORS` from [Color swatches](./color-swatches.md): spread it into `swatches` to add colors to the defaults, as in `swatches={[...DEFAULT_SWATCH_COLORS, "#000000"]}`.
 
 ## Usage
 
@@ -82,7 +82,7 @@ Each part edits the channels of its `colorSpace`, which is `hsb` by default. Set
 | `ColorPicker.Area` | A [`ColorArea`](./color-area.md) | Sets two channels. The default is saturation on x and brightness on y, in `hsb`. `value`, `defaultValue`, and `onChange` come from the picker. |
 | `ColorPicker.Slider` | A Tamagui `View` track with a gradient, and a thumb `View` with `role="slider"` | Sets one `channel`. It shows the channel name and value above the track unless `showLabel={false}`. |
 | `ColorPicker.ChannelField` | A small [`Input`](./input.md) with `inputMode="decimal"` | Edits one `channel` as a number. Arrow Up and Arrow Down step it. Blur or Enter applies it. |
-| `ColorPicker.Swatches` | A wrapping row of Tamagui `View` circles with `role="button"` and `aria-pressed` | Preset colors. Pressing one sets the color. `colors` is required. |
+| `ColorPicker.Swatches` | A [`ColorSwatches`](./color-swatches.md) radio group | Preset colors. Picking one sets the color. `colors` defaults to `DEFAULT_SWATCH_COLORS`. |
 
 The default popover content is the area, a hue slider, an `RGB`/`HSL`/`HSB` [Toggle group](./toggle-group.md) (`HSL` selected at first), channel fields for the selected color space, and the swatches.
 
@@ -96,7 +96,7 @@ The examples are the stories in [`ColorPicker.stories.tsx`](../../../components/
 
 | Stories | What they show |
 | --- | --- |
-| `Base` | Typing `f43` applies `#FF4433` at once and formats it on blur. The swatch opens the popover, and End on the hue slider changes the text to `#FF3333`. |
+| `Base` | Typing `f43` applies `#FF4433` at once and formats it on blur. The swatch opens the popover, End on the hue slider changes the text to `#FF3333`, and the first preset swatch changes it to `#EF4444`. |
 | `Empty`, `Required` | A field with no color, and a required field with no color. |
 | `PaintdropTrigger`, `CircleTrigger`, `SquareTrigger` | Each `triggerStyle`. |
 | `NoSwatches`, `CustomSwatches` | `swatches={false}`, and a custom list of nine pastel colors. |
@@ -117,7 +117,7 @@ The examples are the stories in [`ColorPicker.stories.tsx`](../../../components/
 | `value` | `string \| Color \| null` | - | The controlled color. `null` means no color. |
 | `defaultValue` | `string \| Color \| null` | - | The initial color when uncontrolled. |
 | `onChange` | `(color: Color \| null) => void` | - | Called with the new `Color`, or `null` when the text box is cleared. Inside a `Field`, the field receives a hex string instead. |
-| `swatches` | `string[] \| false` | nine preset colors | Preset colors for the default popover content. `false` shows no swatches. |
+| `swatches` | `readonly string[] \| false` | `DEFAULT_SWATCH_COLORS` | Preset colors for the default popover content, any number of them. `false` shows no swatches. |
 | `placeholder` | `string` | - | Placeholder for the text box. |
 | `triggerStyle` | `"paintdrop" \| "circle" \| "square"` | `"paintdrop"` | The shape of the swatch trigger. |
 | `children` | `ReactNode` | the default content | Popover content that replaces the default. |
@@ -137,11 +137,11 @@ The parts also accept `View` props, except `children`.
 | `ColorPicker.Slider` | `showLabel` | `boolean` | `true` | Shows the channel name and value above the track. |
 | `ColorPicker.ChannelField` | `channel` | `ColorChannel` | - | Required. The channel that the field edits. |
 | `ColorPicker.ChannelField` | `colorSpace` | `ColorSpace` | `"hsb"` | The color space of `channel`. |
-| `ColorPicker.Swatches` | `colors` | `string[]` | - | Required. The preset colors. |
+| `ColorPicker.Swatches` | [Color swatches](./color-swatches.md) props | - | - | All except `value`, `defaultValue`, and `onChange`. `colors` defaults to `DEFAULT_SWATCH_COLORS`. |
 
 ### Utilities
 
-The package exports the helpers that the picker uses.
+The package exports the helpers that the picker uses. `toColor`, `formatColor`, `getSwatchBackground`, and `CHECKERBOARD` are re-exported from [Color swatches](./color-swatches.md).
 
 | Export | Returns |
 | --- | --- |
@@ -159,12 +159,13 @@ The package exports the helpers that the picker uses.
 - A slider thumb has `role="slider"`, the channel name as its label, and `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and `aria-valuetext`.
 - On a slider thumb, Arrow keys step the channel, Shift and Arrow keys or Page Up and Page Down page-step it, and Home and End go to the minimum and maximum. A pointer press does not show the focus ring.
 - Each channel field has the channel name as its `aria-label`.
-- Each swatch has the color name as its label and `aria-pressed` for the selected color. Enter and Space select it.
+- The swatches are a radio group named `Swatches`. Each swatch has the color name as its label and `aria-checked`. Tab moves to the selected swatch, and the arrow keys move between swatches and pick them. See [Color swatches](./color-swatches.md#keyboard-and-accessibility).
 - When disabled, the thumbs and swatches leave the tab order and set `aria-disabled`.
 
 ## Related
 
 - [Color area](./color-area.md)
+- [Color swatches](./color-swatches.md)
 - [Field](./field.md)
 - [Input](./input.md)
 - [Popover](./popover.md)

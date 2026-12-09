@@ -2,6 +2,132 @@
 
 # Changelog for Cyclone UI - Article Progress Header
 
+## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.60) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **table-of-contents** to **v0.0.134**
+
+## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.59) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **table-of-contents** to **v0.0.133**
+
+## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.58) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **table-of-contents** to **v0.0.132**
+
+## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.57) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **table-of-contents** to **v0.0.131**
+
+## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.56) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **table-of-contents** to **v0.0.130**
+
+## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.55) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **table-of-contents** to **v0.0.129**
+
+## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.54) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **table-of-contents** to **v0.0.128**
+
+## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.53) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **table-of-contents** to **v0.0.127**
+
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.52) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **table-of-contents** to **v0.0.126**
+
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.51) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **table-of-contents** to **v0.0.125**
+
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.50) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **table-of-contents** to **v0.0.124**
+
+## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.49) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **table-of-contents** to **v0.0.123**
+
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.48) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **table-of-contents** to **v0.0.122**
+
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.47) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **table-of-contents** to **v0.0.121**
+
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.46) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **table-of-contents** to **v0.0.120**
+
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.45) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **table-of-contents** to **v0.0.119**
+
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.44) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **table-of-contents** to **v0.0.118**
+
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.43) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **table-of-contents** to **v0.0.117**
+
 ## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.42) (12/03/2026)
 
 ### Updated Dependencies

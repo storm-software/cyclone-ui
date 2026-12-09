@@ -192,6 +192,7 @@ const SwitchIconFrame = styled(View, {
 
   variants: {
     size: {
+      xs: {},
       sm: {},
       md: {},
       lg: {}
@@ -364,7 +365,7 @@ const BaseSwitchImpl = createStyledHOC(
             .filter(Boolean)
             .join(" ")}
           boxShadow={
-            size === "sm"
+            size === "xs" || size === "sm"
               ? "focus:ring-subtle-offset focus-visible:ring-subtle-offset"
               : "focus:ring-offset focus-visible:ring-offset"
           }

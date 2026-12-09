@@ -2,6 +2,180 @@
 
 # Changelog for Cyclone UI - Switch
 
+## [0.5.142](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.142) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+
+## [0.5.141](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+
+## [0.5.140](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+
+## [0.5.139](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+
+## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.138) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+
+## [0.5.137](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+
+## [0.5.136](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+
+## [0.5.135](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+
+## [0.5.134](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+
+## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.133) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.132) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.132**
+- Updated **form** to **v0.9.124**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+
+## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.131) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.131**
+- Updated **form** to **v0.9.123**
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+
+## [0.5.130](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.130) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.130**
+- Updated **form** to **v0.9.122**
+- Updated **helpers** to **v0.3.120**
+- Updated **icons** to **v0.0.121**
+
+## [0.5.129](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.129) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.129**
+- Updated **form** to **v0.9.121**
+- Updated **helpers** to **v0.3.119**
+- Updated **icons** to **v0.0.120**
+
+## [0.5.128](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.128**
+- Updated **form** to **v0.9.120**
+- Updated **helpers** to **v0.3.118**
+- Updated **icons** to **v0.0.119**
+
+## [0.5.127](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.127**
+- Updated **form** to **v0.9.119**
+- Updated **helpers** to **v0.3.117**
+- Updated **icons** to **v0.0.118**
+
+## [0.5.126](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.126**
+- Updated **form** to **v0.9.118**
+- Updated **helpers** to **v0.3.116**
+- Updated **icons** to **v0.0.117**
+
+## [0.5.125](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.125**
+- Updated **form** to **v0.9.117**
+- Updated **helpers** to **v0.3.115**
+- Updated **icons** to **v0.0.116**
+
 ## [0.5.124](https://github.com/storm-software/cyclone-ui/releases/tag/switch%400.5.124) (12/03/2026)
 
 ### Updated Dependencies

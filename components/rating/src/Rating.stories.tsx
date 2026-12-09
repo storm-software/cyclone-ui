@@ -30,7 +30,7 @@ import { Rating } from "./Rating";
 type RatingStoryArgs = RatingProps &
   Pick<
     FieldProps<number>,
-    "required" | "theme" | "validate" | "showErrorsBeforeBlur"
+    "required" | "theme" | "validate" | "showErrorsBeforeSubmit"
   > & {
     /** Rendered as the `Field.Details`. */
     description?: string;
@@ -52,7 +52,7 @@ const meta: Meta<RatingStoryArgs> = {
   argTypes: {
     size: {
       control: "inline-radio",
-      options: ["sm", "md", "lg"]
+      options: ["xs", "sm", "md", "lg"]
     },
     precision: {
       control: "inline-radio",
@@ -66,7 +66,7 @@ const meta: Meta<RatingStoryArgs> = {
       required,
       size,
       theme,
-      showErrorsBeforeBlur,
+      showErrorsBeforeSubmit,
       validate,
       description,
       ...control
@@ -80,7 +80,7 @@ const meta: Meta<RatingStoryArgs> = {
         required={required}
         size={size}
         theme={theme}
-        showErrorsBeforeBlur={showErrorsBeforeBlur}
+        showErrorsBeforeSubmit={showErrorsBeforeSubmit}
         validate={validate}>
         <Field.Label>Label Text</Field.Label>
         <Rating {...control} />
@@ -293,10 +293,15 @@ export const MinimumRating: Story = {
     await waitFor(async () =>
       expect(rating).toHaveAttribute("aria-valuenow", "2")
     );
+    await userEvent.tab();
+    // Errors show once the form is submitted.
+    await new Promise(resolve => {
+      setTimeout(resolve, 300);
+    });
     await expect(canvas.queryByText("Please select at least 3 stars")).toBe(
       null
     );
-    await userEvent.tab();
+    canvasElement.querySelector("form")!.requestSubmit();
     await waitFor(async () =>
       expect(canvas.getByText("Please select at least 3 stars")).toBeVisible()
     );
@@ -326,7 +331,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

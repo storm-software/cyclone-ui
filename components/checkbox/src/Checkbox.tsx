@@ -36,7 +36,12 @@ import { createStyledHOC, styled, View } from "@tamagui/core";
 import { useCallback } from "react";
 
 // Box size tokens, one step above the shared compact scale.
-const checkboxSizeTokens = { sm: "6xl", md: "7xl", lg: "8xl" } as const;
+const checkboxSizeTokens = {
+  xs: "4xl",
+  sm: "6xl",
+  md: "7xl",
+  lg: "8xl"
+} as const;
 
 // A checkbox's field label sits compactly beside it.
 const INLINE_LABEL = { inline: { alignItems: "center" } } as const;
@@ -189,7 +194,9 @@ export const Checkbox = createStyledHOC(
       ...rest
     } = props;
 
-    useFieldLabelDefaults(size === "sm" ? INLINE_LABEL_SM : INLINE_LABEL);
+    useFieldLabelDefaults(
+      size === "xs" || size === "sm" ? INLINE_LABEL_SM : INLINE_LABEL
+    );
     const formOnChange = formControl?.onChange;
     const handleCheckedChange = useCallback(
       (next: CheckedState) => {
@@ -216,7 +223,7 @@ export const Checkbox = createStyledHOC(
     const iconSize = getSized(checkboxSizeTokens[size]) * 0.6;
 
     // The full 3px ring overwhelms the small checkbox, so use the 1px ring.
-    const ring = size === "sm" ? "ring-subtle" : "ring";
+    const ring = size === "xs" || size === "sm" ? "ring-subtle" : "ring";
 
     return (
       <CheckboxGroupFrame

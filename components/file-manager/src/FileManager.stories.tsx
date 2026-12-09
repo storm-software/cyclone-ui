@@ -305,10 +305,7 @@ const meta: Meta<StoryArgs> = {
     storage: { used: 6.4 * 1000 ** 3, total: 10 * 1000 ** 3 },
     createBucket: () => createMemoryBucket(SEED),
     onPrefixChange: fn(),
-    height: 720,
-    borderWidth: 1,
-    borderColor: "hairline",
-    borderRadius: "container"
+    height: 720
   },
   argTypes: {
     createBucket: { table: { disable: true } }
@@ -659,4 +656,13 @@ export const ChromeColor: Story = {
   args: {
     chromeColor: "sunken"
   }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all files.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, height: "100vh" },
+  parameters: { layout: "fullscreen" }
 };

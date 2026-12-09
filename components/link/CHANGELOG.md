@@ -2,6 +2,162 @@
 
 # Changelog for Cyclone UI - Link
 
+## [0.5.139](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **icons** to **v0.0.133**
+- Updated **link-text** to **v0.5.132**
+
+## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **icons** to **v0.0.132**
+- Updated **link-text** to **v0.5.131**
+
+## [0.5.137](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **icons** to **v0.0.131**
+- Updated **link-text** to **v0.5.130**
+
+## [0.5.136](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.136) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **icons** to **v0.0.130**
+- Updated **link-text** to **v0.5.129**
+
+## [0.5.135](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **icons** to **v0.0.129**
+- Updated **link-text** to **v0.5.128**
+
+## [0.5.134](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **icons** to **v0.0.128**
+- Updated **link-text** to **v0.5.127**
+
+## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **icons** to **v0.0.127**
+- Updated **link-text** to **v0.5.126**
+
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **icons** to **v0.0.126**
+- Updated **link-text** to **v0.5.125**
+
+## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.131) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **icons** to **v0.0.125**
+- Updated **link-text** to **v0.5.124**
+
+## [0.5.130](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.130) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **icons** to **v0.0.124**
+- Updated **link-text** to **v0.5.123**
+
+## [0.5.129](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.129) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **icons** to **v0.0.123**
+- Updated **link-text** to **v0.5.122**
+
+## [0.5.128](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.128) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **icons** to **v0.0.122**
+- Updated **link-text** to **v0.5.121**
+
+## [0.5.127](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **icons** to **v0.0.121**
+- Updated **link-text** to **v0.5.120**
+
+## [0.5.126](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **icons** to **v0.0.120**
+- Updated **link-text** to **v0.5.119**
+
+## [0.5.125](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **icons** to **v0.0.119**
+- Updated **link-text** to **v0.5.118**
+
+## [0.5.124](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **icons** to **v0.0.118**
+- Updated **link-text** to **v0.5.117**
+
+## [0.5.123](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.123) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **icons** to **v0.0.117**
+- Updated **link-text** to **v0.5.116**
+
+## [0.5.122](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.122) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **icons** to **v0.0.116**
+- Updated **link-text** to **v0.5.115**
+
 ## [0.5.121](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.121) (12/03/2026)
 
 ### Updated Dependencies

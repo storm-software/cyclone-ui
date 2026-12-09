@@ -43,6 +43,13 @@ export const Base: Story = {
   }
 };
 
+export const ExtraSmall: Story = {
+  args: {
+    currentName: "Current Page",
+    size: "xs"
+  }
+};
+
 export const Small: Story = {
   args: {
     currentName: "Current Page",

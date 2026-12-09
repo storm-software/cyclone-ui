@@ -23,6 +23,7 @@ import {
   formatChatClientNames,
   formatChatClientTyping,
   groupChatClientMessages,
+  splitChatClientMentions,
   toChatClientChannelName,
   toggleChatClientReaction
 } from "./utils";
@@ -152,5 +153,25 @@ describe("toChatClientChannelName", () => {
   it("lowercases and hyphenates", () => {
     expect(toChatClientChannelName("  Launch Room! ")).toBe("launch-room");
     expect(toChatClientChannelName("Q3 / Planning_2")).toBe("q3-planning_2");
+  });
+});
+
+describe("splitChatClientMentions", () => {
+  const names = ["Jordan", "Jordan Lee", "A.B"];
+
+  it("puts the mentioned names at the odd indexes", () => {
+    expect(
+      splitChatClientMentions("Hi @Jordan Lee, and @Jordan!", names)
+    ).toEqual(["Hi ", "Jordan Lee", ", and ", "Jordan", "!"]);
+    expect(splitChatClientMentions("@A.B", names)).toEqual(["", "A.B", ""]);
+  });
+
+  it("skips longer words and unknown names", () => {
+    expect(splitChatClientMentions("@Jordan Leeds @AxB", names)).toEqual([
+      "",
+      "Jordan",
+      " Leeds @AxB"
+    ]);
+    expect(splitChatClientMentions("@Jordan", [])).toEqual(["@Jordan"]);
   });
 });

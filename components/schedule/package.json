@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/schedule",
-  "version": "0.0.6",
+  "version": "0.0.24",
   "type": "module",
   "description": "A large week calendar with an hour rail. Events are blocks sized to their times, side by side where they overlap, colored by an optional theme, and a line marks the current time. The header pages between weeks (or days), jumps to today, switches between Day and Week views, and a New button opens the New appointment form in a modal (name, attendees, date, start and end times with duration presets, attachments, meeting link and notes), which adds the event. Pressing an event opens its details in a drawer, where Edit opens the same form to change it and Remove takes it off after a confirmation. Events, date and view are each controlled or uncontrolled.",
   "repository": {
@@ -31,11 +31,11 @@
     "@cyclone-ui/modal": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/state": "workspace:*",
-    "@cyclone-ui/tag-picker": "workspace:*",
     "@cyclone-ui/text-area": "workspace:*",
     "@cyclone-ui/time-picker": "workspace:*",
     "@cyclone-ui/toggle": "workspace:*",
     "@cyclone-ui/toggle-group": "workspace:*",
+    "@cyclone-ui/user-picker": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/use-controllable-state": "catalog:"
   },

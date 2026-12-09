@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Button } from "@cyclone-ui/button";
 import type { FieldLabelVariant, FieldProps } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
@@ -40,7 +41,7 @@ type InputStoryArgs = Pick<
   | "readOnly"
   | "required"
   | "validate"
-  | "showErrorsBeforeBlur"
+  | "showErrorsBeforeSubmit"
   | "clearable"
   | "showDisabledMessage"
 > & {
@@ -479,7 +480,7 @@ export const DiscoveryUnderlined: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   },
   play: async ({ canvasElement }) => {
@@ -507,7 +508,7 @@ export const Error: Story = {
 
 export const ErrorFloating: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger"),
     labelVariant: "floating"
   }
@@ -515,7 +516,7 @@ export const ErrorFloating: Story = {
 
 export const ErrorUnderlined: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger"),
     variant: "underlined"
   }
@@ -580,6 +581,8 @@ export const SuccessUnderlined: Story = {
     variant: "underlined"
   }
 };
+
+export const ExtraSmallSize: Story = { args: { size: "xs" } };
 
 export const SmallSize: Story = { args: { size: "sm" } };
 
@@ -698,6 +701,94 @@ export const WithButton: Story = {
   }
 };
 
+/** The value the `SubmitValidation` form last submitted. */
+let submittedValue: unknown;
+
+/**
+ * Errors stay hidden until the first submit, which shakes the invalid field;
+ * from then on each change revalidates it. A successful submit resets the
+ * form.
+ */
+export const SubmitValidation: Story = {
+  render: (_props, { id }) => (
+    <Form
+      name={`formName-${id}`}
+      initialValues={{ inputName: "" }}
+      onSubmit={({ get, atoms }) => {
+        submittedValue = get(atoms.values).inputName;
+      }}>
+      <div style={{ width: 360, display: "grid", gap: 16 }}>
+        <Field name="inputName" required={true}>
+          <Field.Label>Email</Field.Label>
+          <Input>
+            <Input.TextBox>
+              <Input.TextBox.Value />
+            </Input.TextBox>
+          </Input>
+        </Field>
+        <Form.Submit asChild={true}>
+          <Button variant="primary" alignSelf="flex-end">
+            <Button.Text>Save</Button.Text>
+          </Button>
+        </Form.Submit>
+      </div>
+    </Form>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox");
+    const save = canvas.getByRole("button", { name: "Save" });
+    const hasError = () =>
+      canvas.queryAllByText("This field is required").length > 0;
+    const isShaking = () =>
+      canvasElement.ownerDocument
+        .getAnimations()
+        .some(animation =>
+          JSON.stringify(
+            (animation.effect as KeyframeEffect | null)?.getKeyframes()
+          ).includes("translateX")
+        );
+    submittedValue = undefined;
+
+    // Leaving the empty field shows no error yet.
+    await userEvent.click(input);
+    await userEvent.tab();
+    await new Promise(resolve => {
+      setTimeout(resolve, 300);
+    });
+    await expect(hasError()).toBe(false);
+    await expect(input).not.toHaveAttribute("aria-invalid", "true");
+
+    // Submitting shows it and shakes the field.
+    await userEvent.click(save);
+    await waitFor(async () => expect(isShaking()).toBe(true));
+    await waitFor(async () => expect(hasError()).toBe(true));
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    await expect(submittedValue).toBeUndefined();
+
+    // Each change now revalidates, without leaving the field.
+    await userEvent.type(input, "me@example.com");
+    await waitFor(async () => expect(hasError()).toBe(false));
+    await userEvent.clear(input);
+    await waitFor(async () => expect(hasError()).toBe(true));
+
+    // A successful submit clears the error and the value.
+    await userEvent.type(input, "me@example.com");
+    await userEvent.click(save);
+    await waitFor(async () => expect(submittedValue).toBe("me@example.com"));
+    await waitFor(async () => expect(input).toHaveValue(""));
+    await expect(hasError()).toBe(false);
+    await expect(input).not.toHaveAttribute("aria-invalid", "true");
+
+    // The reset field is untouched again: a submit flags it, and typing
+    // clears the error before the field is ever left.
+    await userEvent.click(save);
+    await waitFor(async () => expect(hasError()).toBe(true));
+    await userEvent.type(input, "a");
+    await waitFor(async () => expect(hasError()).toBe(false));
+  }
+};
+
 /** Settles the `WithSubmitButton` press once its play has seen it pending. */
 let finishSubmit: () => void = () => undefined;
 
@@ -779,7 +870,7 @@ export const WithButtonAndStatus: Story = {
   args: {
     labelVariant: "floating",
     clearable: true,
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   },
   render: ({ labelVariant, variant, ...props }, { id }) => (

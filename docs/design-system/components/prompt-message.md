@@ -118,7 +118,7 @@ The examples are the stories in [`PromptMessage.stories.tsx`](../../../component
 | --- | --- |
 | `Base` | A person's message with Copy and Edit, and a reply with Copy, Feedback and Retry. The play function toggles Good and Bad response (checking `aria-pressed` and `onValueChange`), and presses Retry and Edit. |
 | `Streaming` | A reply that streams in. Its actions show once it is done, which the play function waits for. |
-| `WithAvatar` | Avatars beside the turns, with a header that names the sender and the time. |
+| `WithAvatar` | Avatars beside the turns, with a header that names the sender and the time. Each avatar has `details`, a card about the sender on hover or focus. |
 | `Group` | Two consecutive bubbles from the person in one message. |
 | `RichContent` | A reply with text and a [Code Block](./code-block.md). |
 | `Variants` | The `surface`, `primary`, `tinted`, `tinted` with `theme="info"`, and `ghost` content. |
@@ -223,7 +223,7 @@ The exported types are `PromptMessageProps`, `PromptMessageFrom`, `PromptMessage
 - Every action is an icon button with an accessible name: its `label` (or `tooltip`). Copy is named "Copy text", then "Copied text" after a copy.
 - The feedback toggles are named "Good response" and "Bad response" and set `aria-pressed`. They are grouped as "Feedback".
 - The `tinted` danger surface is not the only sign of an error: say it in the text, as in "The deploy failed: …".
-- The avatar is decorative next to a `PromptMessage.Header` that names the sender. Without a header, give the avatar a `name`, which becomes its image's alt text.
+- The avatar is decorative next to a `PromptMessage.Header` that names the sender. Without a header, give the avatar a `name`, which becomes its image's alt text. An avatar with `details` is a button named for the sender.
 - Actions show the Cyclone `ring-offset` focus ring on keyboard focus.
 
 ## Related

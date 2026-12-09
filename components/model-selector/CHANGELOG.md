@@ -2,6 +2,172 @@
 
 # Changelog for Cyclone UI - Model Selector
 
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.32) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.139**
+- Updated **context-menu** to **v0.0.131**
+- Updated **eyebrow-text** to **v0.5.130**
+- Updated **icons** to **v0.0.133**
+
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.31) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.138**
+- Updated **context-menu** to **v0.0.130**
+- Updated **eyebrow-text** to **v0.5.129**
+- Updated **icons** to **v0.0.132**
+
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.30) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.137**
+- Updated **context-menu** to **v0.0.129**
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **icons** to **v0.0.131**
+
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.29) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.136**
+- Updated **context-menu** to **v0.0.128**
+- Updated **eyebrow-text** to **v0.5.127**
+- Updated **icons** to **v0.0.130**
+
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.28) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.135**
+- Updated **context-menu** to **v0.0.127**
+- Updated **eyebrow-text** to **v0.5.126**
+- Updated **icons** to **v0.0.129**
+
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.27) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **context-menu** to **v0.0.126**
+- Updated **eyebrow-text** to **v0.5.125**
+- Updated **icons** to **v0.0.128**
+
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.26) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.133**
+- Updated **context-menu** to **v0.0.125**
+- Updated **eyebrow-text** to **v0.5.124**
+- Updated **icons** to **v0.0.127**
+
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.25) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.132**
+- Updated **context-menu** to **v0.0.124**
+- Updated **eyebrow-text** to **v0.5.123**
+- Updated **icons** to **v0.0.126**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.24) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **context-menu** to **v0.0.123**
+- Updated **eyebrow-text** to **v0.5.122**
+- Updated **icons** to **v0.0.125**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.23) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **context-menu** to **v0.0.122**
+- Updated **eyebrow-text** to **v0.5.121**
+- Updated **icons** to **v0.0.124**
+
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.22) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.129**
+- Updated **context-menu** to **v0.0.121**
+- Updated **eyebrow-text** to **v0.5.120**
+- Updated **icons** to **v0.0.123**
+
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.21) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.128**
+- Updated **context-menu** to **v0.0.120**
+- Updated **eyebrow-text** to **v0.5.119**
+- Updated **icons** to **v0.0.122**
+
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.20) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.127**
+- Updated **context-menu** to **v0.0.119**
+- Updated **eyebrow-text** to **v0.5.118**
+- Updated **icons** to **v0.0.121**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.19) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.126**
+- Updated **context-menu** to **v0.0.118**
+- Updated **eyebrow-text** to **v0.5.117**
+- Updated **icons** to **v0.0.120**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.18) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.125**
+- Updated **context-menu** to **v0.0.117**
+- Updated **eyebrow-text** to **v0.5.116**
+- Updated **icons** to **v0.0.119**
+
+## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.17) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.124**
+- Updated **context-menu** to **v0.0.116**
+- Updated **eyebrow-text** to **v0.5.115**
+- Updated **icons** to **v0.0.118**
+
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.16) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.123**
+- Updated **context-menu** to **v0.0.115**
+- Updated **eyebrow-text** to **v0.5.114**
+- Updated **icons** to **v0.0.117**
+
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.15) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.122**
+- Updated **context-menu** to **v0.0.114**
+- Updated **eyebrow-text** to **v0.5.113**
+- Updated **icons** to **v0.0.116**
+
 ## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.14) (12/03/2026)
 
 ### Updated Dependencies

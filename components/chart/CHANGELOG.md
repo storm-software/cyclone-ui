@@ -2,6 +2,150 @@
 
 # Changelog for Cyclone UI - Chart
 
+## [0.0.102](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.102) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **number-text** to **v0.5.130**
+- Updated **spinner** to **v0.5.130**
+
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.101) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **number-text** to **v0.5.129**
+- Updated **spinner** to **v0.5.129**
+
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.100) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **number-text** to **v0.5.128**
+- Updated **spinner** to **v0.5.128**
+
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.99) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **number-text** to **v0.5.127**
+- Updated **spinner** to **v0.5.127**
+
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.98) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **number-text** to **v0.5.126**
+- Updated **spinner** to **v0.5.126**
+
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.97) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **number-text** to **v0.5.125**
+- Updated **spinner** to **v0.5.125**
+
+## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.96) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **number-text** to **v0.5.124**
+- Updated **spinner** to **v0.5.124**
+
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.95) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **number-text** to **v0.5.123**
+- Updated **spinner** to **v0.5.123**
+
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.94) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **number-text** to **v0.5.122**
+- Updated **spinner** to **v0.5.122**
+
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.93) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **number-text** to **v0.5.121**
+- Updated **spinner** to **v0.5.121**
+
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.92) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **number-text** to **v0.5.120**
+- Updated **spinner** to **v0.5.120**
+
+## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.91) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **number-text** to **v0.5.119**
+- Updated **spinner** to **v0.5.119**
+
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.90) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **number-text** to **v0.5.118**
+- Updated **spinner** to **v0.5.118**
+
+## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.89) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **number-text** to **v0.5.117**
+- Updated **spinner** to **v0.5.117**
+
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.88) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **number-text** to **v0.5.116**
+- Updated **spinner** to **v0.5.116**
+
+## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.87) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **number-text** to **v0.5.115**
+- Updated **spinner** to **v0.5.115**
+
+## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.86) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **number-text** to **v0.5.114**
+- Updated **spinner** to **v0.5.114**
+
+## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.85) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **number-text** to **v0.5.113**
+- Updated **spinner** to **v0.5.113**
+
 ## [0.0.84](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.84) (12/03/2026)
 
 ### Updated Dependencies

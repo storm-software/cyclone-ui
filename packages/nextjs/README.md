@@ -33,8 +33,8 @@ Using [pnpm](http://pnpm.io):
 pnpm add @cyclone-ui/nextjs @cyclone-ui/state @cyclone-ui/tokens @tamagui/core jotai react-native-web
 ```
 
-Add `@tamagui/react-native-svg` if the app renders SVG icons, and
-`@tamagui/next-plugin` if it builds with Webpack.
+Add `@tamagui/next-plugin` if the app builds with Webpack.
+`@tamagui/react-native-svg` ships with this package.
 
 ## Usage
 

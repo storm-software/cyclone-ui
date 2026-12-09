@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
 	<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
-		<path d="M21 3a1 1 0 0 1 1 1v16.007a1 1 0 0 1 -0.992 0.993H2.992A0.993 0.993 0 0 1 2 20.007V19h18V7.3l-8 7.2l-10 -9V4a1 1 0 0 1 1 -1zM8 15v2H0v-2zM5 10v2H0v-2zM19.566 5H4.434L12 11.81z" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="115">
-			<animate attributeName="stroke-dashoffset" dur="0.8s" fill="freeze" values="115;0" />
-			<animate attributeName="fill-opacity" begin="0.8s" dur="0.4s" fill="freeze" to="1" />
-			<animate attributeName="stroke-width" begin="0.8s" dur="0.4s" fill="freeze" values="1;0" />
+		<path d="M18 20L16.6 18.6L18.175 17L14 17L14 15L18.175 15L16.6 13.4L18 12L22 16ZM4 17Q3.175 17 2.588 16.413Q2.001 15.826 2 15L2 5Q2 4.175 2.588 3.588Q3.176 3.001 4 3L17 3Q17.825 3 18.413 3.588Q19.001 4.176 19 5L19 10.1Q18.75 10.05 18.5 10.025Q18.25 10 18 10Q17.75 10 17.5 10.013Q17.25 10.026 17 10.075L17 6.4L10.4 11L4 6.425L4 15L12.075 15Q12.025 15.25 12.013 15.5Q12.001 15.75 12 16Q11.999 16.25 12.025 16.5Q12.051 16.75 12.1 17ZM5.45 5L10.4 8.55L15.5 5Z" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="86">
+			<animate attributeName="stroke-dashoffset" dur="0.6s" fill="freeze" values="86;0" />
+			<animate attributeName="fill-opacity" begin="0.6s" dur="0.4s" fill="freeze" to="1" />
+			<animate attributeName="stroke-width" begin="0.6s" dur="0.4s" fill="freeze" values="1;0" />
 		</path>
 	</g>
 </svg>

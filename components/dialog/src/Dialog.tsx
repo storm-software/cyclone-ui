@@ -181,7 +181,7 @@ const DialogClose = createStyledHOC(
         <Button
           ref={forwardedRef}
           {...props}
-          variant={variant ?? (onPrimary ? "tertiary" : "outlined")}
+          variant={variant ?? (onPrimary ? "tertiary" : "quaternary")}
           flexBasis={withFullBasisOnSmall(flexBasis)}>
           {children}
         </Button>

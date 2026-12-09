@@ -229,7 +229,7 @@ ConfirmationActions.displayName = "Confirmation.Actions";
 
 export type ConfirmationActionProps = ButtonProps;
 
-/** A small button, such as Deny (`variant="outlined"`) or Approve (`"primary"`). */
+/** A small button, such as Deny (`variant="quaternary"`) or Approve (`"primary"`). */
 const ConfirmationAction = forwardRef<TamaguiElement, ConfirmationActionProps>(
   ({ children, ...props }, forwardedRef) => (
     // Buttons grow by default, which would stretch them across the row.

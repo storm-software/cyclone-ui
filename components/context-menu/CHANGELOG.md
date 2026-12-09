@@ -2,6 +2,254 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.131) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **container** to **v0.6.137**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+- Updated **popover** to **v0.5.141**
+- Updated **tooltip** to **v0.5.138**
+
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.130) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **container** to **v0.6.136**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **popover** to **v0.5.140**
+- Updated **tooltip** to **v0.5.137**
+
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.129) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **container** to **v0.6.135**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+- Updated **popover** to **v0.5.139**
+- Updated **tooltip** to **v0.5.136**
+
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.128) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **container** to **v0.6.134**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+- Updated **popover** to **v0.5.138**
+- Updated **tooltip** to **v0.5.135**
+
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.127) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **container** to **v0.6.133**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+- Updated **popover** to **v0.5.137**
+- Updated **tooltip** to **v0.5.134**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.126) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.134**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **container** to **v0.6.132**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+- Updated **popover** to **v0.5.136**
+- Updated **tooltip** to **v0.5.133**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.125) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **container** to **v0.6.131**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+- Updated **popover** to **v0.5.135**
+- Updated **tooltip** to **v0.5.132**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.124) (12/07/2026)
+
+### Features
+
+- **chat-widget:** Initial check-in of the `ChatWidget` component package ([68d942b5b](https://github.com/storm-software/cyclone-ui/commit/68d942b5b))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.132**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **container** to **v0.6.130**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **popover** to **v0.5.134**
+- Updated **tooltip** to **v0.5.131**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.123) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **container** to **v0.6.129**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **popover** to **v0.5.133**
+- Updated **tooltip** to **v0.5.130**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.122) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **container** to **v0.6.128**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **popover** to **v0.5.132**
+- Updated **tooltip** to **v0.5.129**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.121) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **container** to **v0.6.127**
+- Updated **helpers** to **v0.3.122**
+- Updated **icons** to **v0.0.123**
+- Updated **popover** to **v0.5.131**
+- Updated **tooltip** to **v0.5.128**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.120) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **container** to **v0.6.126**
+- Updated **helpers** to **v0.3.121**
+- Updated **icons** to **v0.0.122**
+- Updated **popover** to **v0.5.130**
+- Updated **tooltip** to **v0.5.127**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.119) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **container** to **v0.6.125**
+- Updated **helpers** to **v0.3.120**
+- Updated **icons** to **v0.0.121**
+- Updated **popover** to **v0.5.129**
+- Updated **tooltip** to **v0.5.126**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.118) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **container** to **v0.6.124**
+- Updated **helpers** to **v0.3.119**
+- Updated **icons** to **v0.0.120**
+- Updated **popover** to **v0.5.128**
+- Updated **tooltip** to **v0.5.125**
+
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.117) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **container** to **v0.6.123**
+- Updated **helpers** to **v0.3.118**
+- Updated **icons** to **v0.0.119**
+- Updated **popover** to **v0.5.127**
+- Updated **tooltip** to **v0.5.124**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.116) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **container** to **v0.6.122**
+- Updated **helpers** to **v0.3.117**
+- Updated **icons** to **v0.0.118**
+- Updated **popover** to **v0.5.126**
+- Updated **tooltip** to **v0.5.123**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.115) (12/05/2026)
+
+### Features
+
+- **markdown-editor:** Initial check-in of the MarkdownEditor component package ([e09e62576](https://github.com/storm-software/cyclone-ui/commit/e09e62576))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **container** to **v0.6.121**
+- Updated **helpers** to **v0.3.116**
+- Updated **icons** to **v0.0.117**
+- Updated **popover** to **v0.5.125**
+- Updated **tooltip** to **v0.5.122**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.114) (12/05/2026)
+
+### Bug Fixes
+
+- **chat-client:** Additional functionality added to ChatClient component ([94f4946e0](https://github.com/storm-software/cyclone-ui/commit/94f4946e0))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **container** to **v0.6.120**
+- Updated **helpers** to **v0.3.115**
+- Updated **icons** to **v0.0.116**
+- Updated **popover** to **v0.5.124**
+- Updated **tooltip** to **v0.5.121**
+
 ## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.113) (12/03/2026)
 
 ### Updated Dependencies

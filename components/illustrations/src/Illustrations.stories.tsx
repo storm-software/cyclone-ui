@@ -23,18 +23,24 @@ import { BasketIllustration } from "./BasketIllustration";
 import { BranchesIllustration } from "./BranchesIllustration";
 import { BreakersIllustration } from "./BreakersIllustration";
 import { CabinetIllustration } from "./CabinetIllustration";
+import { CogIllustration } from "./CogIllustration";
 import type { IllustrationProps } from "./create-illustration";
 import { DishIllustration } from "./DishIllustration";
+import { DominoesIllustration } from "./DominoesIllustration";
 import { DrawerIllustration } from "./DrawerIllustration";
 import { ElevatorIllustration } from "./ElevatorIllustration";
 import { ExplodedIllustration } from "./ExplodedIllustration";
+import { FittedIllustration } from "./FittedIllustration";
+import { FlagIllustration } from "./FlagIllustration";
 import { FormatIllustration } from "./FormatIllustration";
 import { HubIllustration } from "./HubIllustration";
 import { KeyboardIllustration } from "./KeyboardIllustration";
 import { KeypadIllustration } from "./KeypadIllustration";
+import { KeystoneIllustration } from "./KeystoneIllustration";
 import { LaptopIllustration } from "./LaptopIllustration";
 import { LockersIllustration } from "./LockersIllustration";
 import { LoupeIllustration } from "./LoupeIllustration";
+import { MisfitIllustration } from "./MisfitIllustration";
 import { MissingIllustration } from "./MissingIllustration";
 import { PadlockIllustration } from "./PadlockIllustration";
 import { PatchIllustration } from "./PatchIllustration";
@@ -62,17 +68,23 @@ const ILLUSTRATIONS = {
   branches: BranchesIllustration,
   breakers: BreakersIllustration,
   cabinet: CabinetIllustration,
+  cog: CogIllustration,
   dish: DishIllustration,
+  dominoes: DominoesIllustration,
   drawer: DrawerIllustration,
   elevator: ElevatorIllustration,
   exploded: ExplodedIllustration,
+  fitted: FittedIllustration,
+  flag: FlagIllustration,
   format: FormatIllustration,
   hub: HubIllustration,
   keyboard: KeyboardIllustration,
   keypad: KeypadIllustration,
+  keystone: KeystoneIllustration,
   laptop: LaptopIllustration,
   lockers: LockersIllustration,
   loupe: LoupeIllustration,
+  misfit: MisfitIllustration,
   missing: MissingIllustration,
   padlock: PadlockIllustration,
   patch: PatchIllustration,
@@ -160,6 +172,52 @@ export const Breakers: Story = {
       </Theme>
     );
   }
+};
+
+/** For an error boundary: a jigsaw piece forced in the wrong way round. */
+export const Misfit: Story = {
+  args: { illustration: "misfit", intensity: 0.5 },
+  render: Breakers.render
+};
+
+/** For an error boundary: a chain of dominoes that stopped at a gap. */
+export const Dominoes: Story = {
+  args: { illustration: "dominoes", intensity: 0.5 },
+  render: Breakers.render
+};
+
+/** For an error boundary: a gear train whose last gear came off its pin. */
+export const Cog: Story = {
+  args: { illustration: "cog", intensity: 0.5 },
+  render: Breakers.render
+};
+
+/** For a success page: a finished jigsaw, its last piece just dropped in, in the `success` theme. */
+export const Fitted: Story = {
+  args: { illustration: "fitted", intensity: 0.5 },
+  render: ({ illustration, ...args }: Args) => {
+    const Illustration = ILLUSTRATIONS[illustration];
+
+    return (
+      <Theme name="success">
+        <View width="100%" maxWidth={560} padding={16} backgroundColor="canvas">
+          <Illustration {...args} />
+        </View>
+      </Theme>
+    );
+  }
+};
+
+/** For a success page: a stone arch with its keystone just set. */
+export const Keystone: Story = {
+  args: { illustration: "keystone", intensity: 0.5 },
+  render: Fitted.render
+};
+
+/** For a success page: a flag with a circled check, run up to the top of its pole. */
+export const Flag: Story = {
+  args: { illustration: "flag", intensity: 0.5 },
+  render: Fitted.render
 };
 
 /** The unseen pointer walks the tour until a real one arrives. */

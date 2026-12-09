@@ -105,7 +105,7 @@ The examples are the stories in [`Field.stories.tsx`](../../../components/field/
 | `OutlinedFloating`, `UnderlinedFloating`, `InlinedFloating`, `OutlinedAbove`, `UnderlinedAbove`, `InlinedAbove` | Each `variant`. The stories also pass a `labelVariant` arg, which `Field` does not read. To change the label, set `variant` on `Field.Label`.                        |
 | `WithLink`                                                                                                   | A `Field.Link` ("Learn more") beside the label.                                                                                                                     |
 | `Required`, `Disabled`, `DefaultValue`                                                                       | `required`, `disabled`, and a `defaultValue` option.                                                                                                                |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success`                                                           | An `onChange` validator that returns a message of that type. `Error` also sets `showErrorsBeforeBlur`.                                                              |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success`                                                           | An `onChange` validator that returns a message of that type. `Error` also sets `showErrorsBeforeSubmit`.                                                              |
 | `WarningMessageState`                                                                                        | A probe button changes the value. The play function checks that `useFieldHasValidationMessage` becomes `true` after the debounced validation.                       |
 | `SmallSize`, `MediumSize`, `LargeSize`                                                                       | The `sm`, `md`, and `lg` sizes.                                                                                                                                     |
 | `AboveWithDetails`, `FloatingWithDetails`                                                                    | `Field.Details` with an `above` and a `floating` label. The play functions check that the details stay under an `above` label with a `danger` message, and that they are removed under the control while the message shows. |
@@ -129,7 +129,7 @@ The examples are the stories in [`Field.stories.tsx`](../../../components/field/
 | `showDisabledMessage` | `boolean` | `false` | Shows "This field is disabled" under a disabled control. The tooltip of the lock icon shows it in all cases. |
 | `clearable` | `boolean` | `false` | Shows a clear button at the end of the control while the field has a value and is not read-only. It sets the value back to the `defaultValue` option and focuses the control. |
 | `validate` | Object | None | Validators for the `on...` validation causes. |
-| `showErrorsBeforeBlur` | `boolean` | `false` | Shows errors before the field loses focus. |
+| `showErrorsBeforeSubmit` | `boolean` | `false` | Shows errors before the form is first submitted. |
 | `debounceMs` | `number` | `100` | The debounce time in milliseconds for `onChange` and validation calls. |
 | `mask` | `MaskitoOptions` | None | A Maskito input mask. |
 | `format` | `(value) => string` | None | Converts the value to text. |

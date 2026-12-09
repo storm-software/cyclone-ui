@@ -2,6 +2,194 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **container** to **v0.6.137**
+- Updated **heading-text** to **v0.5.131**
+- Updated **scroll-view** to **v0.5.138**
+
+## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **container** to **v0.6.136**
+- Updated **heading-text** to **v0.5.130**
+- Updated **scroll-view** to **v0.5.137**
+
+## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **container** to **v0.6.135**
+- Updated **heading-text** to **v0.5.129**
+- Updated **scroll-view** to **v0.5.136**
+
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **container** to **v0.6.134**
+- Updated **heading-text** to **v0.5.128**
+- Updated **scroll-view** to **v0.5.135**
+
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **container** to **v0.6.133**
+- Updated **heading-text** to **v0.5.127**
+- Updated **scroll-view** to **v0.5.134**
+
+## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **container** to **v0.6.132**
+- Updated **heading-text** to **v0.5.126**
+- Updated **scroll-view** to **v0.5.133**
+
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **container** to **v0.6.131**
+- Updated **heading-text** to **v0.5.125**
+- Updated **scroll-view** to **v0.5.132**
+
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **container** to **v0.6.130**
+- Updated **heading-text** to **v0.5.124**
+- Updated **scroll-view** to **v0.5.131**
+
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **container** to **v0.6.129**
+- Updated **heading-text** to **v0.5.123**
+- Updated **scroll-view** to **v0.5.130**
+
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.131) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **container** to **v0.6.128**
+- Updated **heading-text** to **v0.5.122**
+- Updated **scroll-view** to **v0.5.129**
+
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.130) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.120**
+- Updated **button** to **v0.6.129**
+- Updated **container** to **v0.6.127**
+- Updated **heading-text** to **v0.5.121**
+- Updated **scroll-view** to **v0.5.128**
+
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.129) (12/05/2026)
+
+### Features
+
+- **email-client:** Added support for email templates ([dace9b2ad](https://github.com/storm-software/cyclone-ui/commit/dace9b2ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.119**
+- Updated **button** to **v0.6.128**
+- Updated **container** to **v0.6.126**
+- Updated **heading-text** to **v0.5.120**
+- Updated **scroll-view** to **v0.5.127**
+
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.128) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.118**
+- Updated **button** to **v0.6.127**
+- Updated **container** to **v0.6.125**
+- Updated **heading-text** to **v0.5.119**
+- Updated **scroll-view** to **v0.5.126**
+
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.127) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.117**
+- Updated **button** to **v0.6.126**
+- Updated **container** to **v0.6.124**
+- Updated **heading-text** to **v0.5.118**
+- Updated **scroll-view** to **v0.5.125**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.126) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.116**
+- Updated **button** to **v0.6.125**
+- Updated **container** to **v0.6.123**
+- Updated **heading-text** to **v0.5.117**
+- Updated **scroll-view** to **v0.5.124**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.125) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.115**
+- Updated **button** to **v0.6.124**
+- Updated **container** to **v0.6.122**
+- Updated **heading-text** to **v0.5.116**
+- Updated **scroll-view** to **v0.5.123**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.124) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.114**
+- Updated **button** to **v0.6.123**
+- Updated **container** to **v0.6.121**
+- Updated **heading-text** to **v0.5.115**
+- Updated **scroll-view** to **v0.5.122**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.123) (12/05/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.113**
+- Updated **button** to **v0.6.122**
+- Updated **container** to **v0.6.120**
+- Updated **heading-text** to **v0.5.114**
+- Updated **scroll-view** to **v0.5.121**
+
 ## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.122) (12/03/2026)
 
 ### Updated Dependencies

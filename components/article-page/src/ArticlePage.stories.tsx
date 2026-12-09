@@ -16,16 +16,18 @@
 
  ------------------------------------------------------------------- */
 
+import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Breadcrumb } from "@cyclone-ui/breadcrumb";
 import { Card } from "@cyclone-ui/card";
+import { CopyPageDropdownButton } from "@cyclone-ui/copy-page-dropdown-button";
 import { Feedback } from "@cyclone-ui/feedback";
 import {
   HeadingHeroText,
   HeadingLargeText,
   HeadingMediumText
 } from "@cyclone-ui/heading-text";
-import { Calendar, Clock } from "@cyclone-ui/icons";
+import { Calendar, Clock, Tag as TagIcon } from "@cyclone-ui/icons";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { Link } from "@cyclone-ui/link";
 import { Tag } from "@cyclone-ui/tag";
@@ -39,6 +41,8 @@ import { ArticlePage } from "./ArticlePage";
 const storyArticle = {
   title: "Shipping design tokens to every platform at once",
   url: "https://stormsoftware.com/blog/shipping-design-tokens",
+  markdownUrl:
+    "https://raw.githubusercontent.com/storm-software/cyclone-ui/main/README.md",
   summary:
     "We moved every color, space and type token in Cyclone UI to a single source. Here's how one build now feeds the web, native apps and the docs without anyone copying a value by hand.",
   author: "Morgan Reyes",
@@ -163,10 +167,21 @@ const StoryMeta = ({
 
 const StoryHeader = () => (
   <ArticlePage.Header>
-    <Breadcrumb currentName="Design systems" size="lg">
-      <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
-      <Breadcrumb.Item href="#">Engineering</Breadcrumb.Item>
-    </Breadcrumb>
+    <View
+      flexDirection="row"
+      flexWrap="wrap"
+      alignItems="center"
+      justifyContent="space-between"
+      gap="xl">
+      <Breadcrumb currentName="Design systems" size="lg">
+        <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
+        <Breadcrumb.Item href="#">Engineering</Breadcrumb.Item>
+      </Breadcrumb>
+      <CopyPageDropdownButton
+        markdownUrl={storyArticle.markdownUrl}
+        variant="tertiary"
+      />
+    </View>
     <View gap="4xl">
       <HeadingHeroText
         maxWidth={880}
@@ -182,18 +197,33 @@ const StoryHeader = () => (
       <StoryIllustration />
     </ArticlePage.Media>
     <ArticlePage.Details>
-      <View gap="md">
-        <BodyText render="span" color="emphasis" fontWeight="600">
-          {storyArticle.author}
-        </BodyText>
-        <View flexDirection="row" flexWrap="wrap" columnGap="4xl" rowGap="md">
-          <StoryMeta
-            icon={<Calendar aria-hidden={true} size={16} color="ink" />}>
-            {storyArticle.published}
-          </StoryMeta>
-          <StoryMeta icon={<Clock aria-hidden={true} size={16} color="ink" />}>
-            {`${storyArticle.readingTime} min read`}
-          </StoryMeta>
+      <View flexDirection="row" alignItems="center" gap="xl">
+        <Avatar
+          size="lg"
+          name={storyArticle.author}
+          details={{
+            username: "mreyes",
+            description: "Design systems lead at Storm Software."
+          }}
+        />
+        <View gap="md">
+          <BodyText render="span" color="emphasis" fontWeight="600">
+            {storyArticle.author}
+          </BodyText>
+          <View
+            flexDirection="row"
+            flexWrap="wrap"
+            columnGap="4xl"
+            rowGap="md">
+            <StoryMeta
+              icon={<Calendar aria-hidden={true} size={16} color="ink" />}>
+              {storyArticle.published}
+            </StoryMeta>
+            <StoryMeta
+              icon={<Clock aria-hidden={true} size={16} color="ink" />}>
+              {`${storyArticle.readingTime} min read`}
+            </StoryMeta>
+          </View>
         </View>
       </View>
       <ArticlePage.Share url={storyArticle.url} title={storyArticle.title}>
@@ -207,9 +237,11 @@ const StoryHeader = () => (
         flexBasis="100%"
         flexDirection="row"
         flexWrap="wrap"
+        alignItems="center"
         gap="xl"
         margin={0}
         padding={0}>
+        <TagIcon size="4xl" color="currentColor" variant="filled" />
         {storyArticle.tags.map(tag => (
           <View key={tag} render="li" style={{ listStyle: "none" }}>
             <Tag variant="secondary">

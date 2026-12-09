@@ -119,6 +119,7 @@ const CircularProgressFrame = styled(
     displayName: "CircularProgress",
     variants: {
       size: {
+        xs: "size-8xl min-w-8xl",
         sm: "size-10xl min-w-10xl",
         md: "size-14xl min-w-14xl",
         lg: "size-18xl min-w-18xl",
@@ -131,7 +132,7 @@ const CircularProgressFrame = styled(
   }
 );
 
-export type CircularProgressSize = "sm" | "md" | "lg" | "xl";
+export type CircularProgressSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface CircularProgressProps extends Omit<
   ComponentPropsWithoutRef<typeof CircularProgressFrame>,
