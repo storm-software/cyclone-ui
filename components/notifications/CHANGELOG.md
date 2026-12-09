@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Notifications
 
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.28) (12/09/2026)
+
+### Bug Fixes
+
+- **anchor:** Support zooming into the uploaded image ([62aaed168](https://github.com/storm-software/cyclone-ui/commit/62aaed168))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.140**
+- Updated **body-text** to **v0.5.131**
+- Updated **button** to **v0.6.140**
+- Updated **empty** to **v0.0.13**
+- Updated **icons** to **v0.0.134**
+- Updated **popover** to **v0.5.142**
+- Updated **scroll-view** to **v0.5.139**
+- Updated **toggle** to **v0.0.128**
+- Updated **toggle-group** to **v0.0.128**
+
 ## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.27) (12/08/2026)
 
 ### Updated Dependencies

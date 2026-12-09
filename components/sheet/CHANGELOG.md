@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.141) (12/09/2026)
+
+### Bug Fixes
+
+- **anchor:** Support zooming into the uploaded image ([62aaed168](https://github.com/storm-software/cyclone-ui/commit/62aaed168))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.131**
+- Updated **button** to **v0.6.140**
+- Updated **container** to **v0.6.138**
+- Updated **heading-text** to **v0.5.132**
+- Updated **scroll-view** to **v0.5.139**
+
 ## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.140) (12/08/2026)
 
 ### Updated Dependencies

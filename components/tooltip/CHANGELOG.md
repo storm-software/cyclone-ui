@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Tooltip
 
+## [0.5.139](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.139) (12/09/2026)
+
+### Bug Fixes
+
+- **anchor:** Support zooming into the uploaded image ([62aaed168](https://github.com/storm-software/cyclone-ui/commit/62aaed168))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.131**
+- Updated **container** to **v0.6.138**
+
 ## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.138) (12/08/2026)
 
 ### Updated Dependencies

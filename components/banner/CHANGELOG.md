@@ -1,0 +1,18 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Banner
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/banner%400.0.2) (12/09/2026)
+
+### Features
+
+- **banner:** Initial check-in of the Banner component package ([92c5246d6](https://github.com/storm-software/cyclone-ui/commit/92c5246d6))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.131**
+- Updated **button** to **v0.6.140**
+- Updated **container** to **v0.6.138**
+- Updated **icons** to **v0.0.134**
+- Updated **link** to **v0.5.140**
+- Updated **state** to **v0.0.135**

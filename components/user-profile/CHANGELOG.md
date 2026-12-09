@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - User Profile
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.10) (12/09/2026)
+
+### Bug Fixes
+
+- **anchor:** Support zooming into the uploaded image ([62aaed168](https://github.com/storm-software/cyclone-ui/commit/62aaed168))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.70**
+- Updated **body-text** to **v0.5.131**
+- Updated **button** to **v0.6.140**
+- Updated **empty** to **v0.0.13**
+- Updated **heading-text** to **v0.5.132**
+- Updated **icons** to **v0.0.134**
+- Updated **tabs** to **v0.3.138**
+- Updated **tag** to **v0.0.134**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.9) (12/08/2026)
 
 ### Updated Dependencies

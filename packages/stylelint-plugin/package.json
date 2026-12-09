@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/stylelint-plugin",
-  "version": "0.0.120",
+  "version": "0.0.121",
   "type": "module",
   "description": "Cyclone UI Stylelint plugin package",
   "repository": {

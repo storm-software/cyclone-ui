@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/state",
-  "version": "0.0.134",
+  "version": "0.0.135",
   "type": "module",
   "description": "A state management package used to handle state in Storm Software applications.",
   "repository": {

@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.70) (12/09/2026)
+
+### Bug Fixes
+
+- **anchor:** Support zooming into the uploaded image ([62aaed168](https://github.com/storm-software/cyclone-ui/commit/62aaed168))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.140**
+- Updated **body-text** to **v0.5.131**
+- Updated **button** to **v0.6.140**
+- Updated **icons** to **v0.0.134**
+- Updated **link** to **v0.5.140**
+- Updated **modal** to **v0.0.107**
+- Updated **popover** to **v0.5.142**
+- Updated **slider** to **v0.0.139**
+- Updated **spinner** to **v0.5.131**
+
 ## [0.0.69](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.69) (12/08/2026)
 
 ### Updated Dependencies

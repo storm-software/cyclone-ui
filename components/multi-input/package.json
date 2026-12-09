@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/multi-input",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "type": "module",
   "description": "A free-form MultiInput that collects several values as removable pills, with an autocomplete popover of suggestions (the same menu as SearchInput). Type any value and press Enter, or narrow the suggestions as you type and choose one with the arrow keys and Enter or a click. Chosen suggestions leave the list, and ArrowDown in an empty text box shows them all. It can be controlled or uncontrolled (value, defaultValue, onChange) and takes the TagPicker's size, variant, tagVariant and disabled props. Wrapped in a Field, it connects to the form. Use it for recipients, keywords or any list of values with known options.",
   "repository": {

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.121) (12/09/2026)
+
+### Features
+
+- **banner:** Initial check-in of the Banner component package ([92c5246d6](https://github.com/storm-software/cyclone-ui/commit/92c5246d6))
+
 ## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.120) (12/08/2026)
 
 ### Bug Fixes

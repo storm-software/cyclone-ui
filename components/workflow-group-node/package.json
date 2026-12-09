@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-group-node",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "private": false,
   "description": "WorkflowGroupNode, a React Flow group node for workflow builders: a tinted area with a border that fills the node's size, for a sub-flow, with a label (and an optional icon) in a corner or along an edge. Its colors follow its `theme`'s `primary` or `secondary` color (`variant`, secondary by default) or a `color`, such as a `data-*-emphasis` data color or any CSS color, which sets the border, the 10% background tint and the label, with black or white label text picked for contrast. The group takes the color's `-hovered` variant under the pointer and its `-active` variant while selected, focused or pressed. The Cyclone UI version of React Flow UI's Labeled Group Node. Web only.",
   "repository": {

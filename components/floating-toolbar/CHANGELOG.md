@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Floating Toolbar
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.80) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.131**
+- Updated **button** to **v0.6.140**
+- Updated **circular-progress** to **v0.0.129**
+- Updated **collapsible** to **v0.3.135**
+- Updated **container** to **v0.6.138**
+- Updated **divider** to **v0.0.127**
+- Updated **icons** to **v0.0.134**
+- Updated **table-of-contents** to **v0.0.135**
+- Updated **toggle-group** to **v0.0.128**
+
 ## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/floating-toolbar%400.0.79) (12/08/2026)
 
 ### Updated Dependencies
