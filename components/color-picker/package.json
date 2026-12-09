@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@cyclone-ui/color-area": "workspace:*",
+    "@cyclone-ui/color-swatches": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",

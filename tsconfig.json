@@ -551,6 +551,9 @@
     },
     {
       "path": "./components/empty"
+    },
+    {
+      "path": "./components/color-swatches"
     }
   ],
   "files": []

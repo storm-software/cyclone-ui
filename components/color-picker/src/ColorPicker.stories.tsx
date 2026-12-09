@@ -123,6 +123,11 @@ export const Base: Story = {
     (hue as unknown as { focus: () => void }).focus();
     await userEvent.keyboard("{End}");
     await waitFor(async () => expect(textbox).toHaveValue("#FF3333"));
+
+    // Picking a preset swatch sets the color too.
+    const swatches = body.getByRole("radiogroup", { name: "Swatches" });
+    await userEvent.click(within(swatches).getAllByRole("radio")[0]!);
+    await waitFor(async () => expect(textbox).toHaveValue("#EF4444"));
   }
 };
 

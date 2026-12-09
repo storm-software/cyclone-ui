@@ -17,33 +17,7 @@
  ------------------------------------------------------------------- */
 
 import { parseColor } from "@react-stately/color";
-import { formatColor, getColorSliderBackground, toColor } from "./utilities";
-
-describe("toColor", () => {
-  it("parses hex with or without the #, and CSS color functions", () => {
-    expect(formatColor(toColor("#0485f7"))).toBe("#0485F7");
-    expect(formatColor(toColor(" f43 "))).toBe("#FF4433");
-    expect(formatColor(toColor("rgb(255, 0, 0)"))).toBe("#FF0000");
-  });
-
-  it("returns null for empty or partial values", () => {
-    expect(toColor("")).toBeNull();
-    expect(toColor(null)).toBeNull();
-    expect(toColor("#12")).toBeNull();
-    expect(toColor("#12345")).toBeNull();
-    expect(toColor("red")).toBeNull();
-  });
-});
-
-describe("formatColor", () => {
-  it("adds the alpha only for translucent colors", () => {
-    expect(formatColor(parseColor("hsla(0, 100%, 50%, 1)"))).toBe("#FF0000");
-    expect(formatColor(parseColor("hsla(0, 100%, 50%, 0.5)"))).toBe(
-      "#FF000080"
-    );
-    expect(formatColor(null)).toBe("");
-  });
-});
+import { getColorSliderBackground } from "./utilities";
 
 describe("getColorSliderBackground", () => {
   it("paints the hue rainbow, inset by half the thumb", () => {

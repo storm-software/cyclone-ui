@@ -74,6 +74,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Time Picker](./time-picker.md) | A time input with a masked text box and a clock popover whose hand can be pressed or dragged to pick the hour and minutes. |
 | [Calendar](./calendar.md) | A stand-alone calendar with day, month and year views that selects a single date or a start and end date range. |
 | [Color Picker](./color-picker.md) | A color input with a swatch trigger that opens a popover to pick the color from an area, sliders, channel fields and preset swatches. |
+| [Color Swatches](./color-swatches.md) | A row of preset color swatches for picking one color, used on its own, in a Field, or in the Color Picker popover. |
 | [Color Area](./color-area.md) | A 2D color picker, built on the React Stately color model, for selecting two channels of a color from a gradient area by dragging a thumb or using the keyboard. |
 | [File Picker](./file-picker.md) | A file and image picker with a dashed drop zone that supports drag and drop on the web and the native document picker on mobile. |
 | [Tag Picker](./tag-picker.md) | A TagPicker input that turns typed text into removable tags. |
