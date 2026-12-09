@@ -84,6 +84,13 @@ export interface EmailClientEmail {
    * with one shows it; Compose's Schedule Send dialog starts at it.
    */
   scheduledAt?: string | null;
+  /**
+   * An Outbox email's last failed try, such as a refusal it's retried after.
+   * The thread shows it under the subject.
+   */
+  sendError?: string | null;
+  /** An Outbox email that was given up on: it waits for Retry or Edit. */
+  sendFailed?: boolean;
 }
 
 /** A folder in the sidebar. */

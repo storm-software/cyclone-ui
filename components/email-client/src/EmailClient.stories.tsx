@@ -600,15 +600,31 @@ const Demo = (props: DemoProps) => {
       )
     );
   // Sent emails wait in the Outbox until the (simulated) server delivers
-  // them, at their scheduled time if they have one.
+  // them, at their scheduled time if they have one. One taken back to
+  // Drafts first stays there; one to a "bounce" address fails, for Retry.
   const deliver = (id: string, scheduledAt?: string) =>
     setTimeout(
       () =>
-        update([id], {
-          folder: "sent",
-          date: new Date().toISOString(),
-          scheduledAt: null
-        }),
+        setEmails(list =>
+          list.map(email =>
+            email.id !== id || email.folder !== "outbox"
+              ? email
+              : email.recipient.includes("bounce") && !email.sendFailed
+                ? {
+                    ...email,
+                    sendFailed: true,
+                    sendError: "The recipient's server refused it"
+                  }
+                : {
+                    ...email,
+                    folder: "sent",
+                    date: new Date().toISOString(),
+                    scheduledAt: null,
+                    sendFailed: false,
+                    sendError: null
+                  }
+          )
+        ),
       // ponytail: capped at setTimeout's ~24.8 day max, past which it fires at once.
       Math.min(
         Math.max(
@@ -805,6 +821,31 @@ const Demo = (props: DemoProps) => {
         )
       }
       onDiscardDraft={draft => remove(draft.id)}
+      onSendNow={async email => {
+        await delay(600);
+        // A retry goes through; Send now skips the wait.
+        update([email.id], {
+          scheduledAt: null,
+          sendError: null,
+          recipient: email.sendFailed
+            ? email.recipient.replace("bounce", "")
+            : email.recipient
+        });
+        deliver(email.id);
+        close();
+      }}
+      onCancelSend={email => {
+        update([email.id], {
+          folder: "draft",
+          sendFailed: false,
+          sendError: null
+        });
+        startCompose(
+          "reply",
+          emails.find(item => item.id === email.inReplyTo),
+          { ...email, folder: "draft" }
+        );
+      }}
     />
   ) : null;
 

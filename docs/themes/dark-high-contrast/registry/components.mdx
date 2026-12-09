@@ -2820,6 +2820,8 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 | `onSendDraft`    | `(draft: EmailClientEmail) => void \| Promise<void>` | —       | No       | Sends a draft (an email in the `draft` folder). Return a promise to show "Sending...".                                            |
 | `onEditDraft`    | `(draft: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
 | `onDiscardDraft` | `(draft: EmailClientEmail) => void`                  | —       | No       | —                                                                                                                                 |
+| `onSendNow`      | `(email: EmailClientEmail) => void \| Promise<void>` | —       | No       | Sends an Outbox email now, or retries one that failed. Return a promise to show "Sending...".                                     |
+| `onCancelSend`   | `(email: EmailClientEmail) => void`                  | —       | No       | Takes an Outbox email back to Drafts, to edit it or undo the send.                                                                |
 
 ## @cyclone-ui/empty
 

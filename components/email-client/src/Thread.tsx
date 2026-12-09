@@ -206,6 +206,10 @@ const Message = ({
                     color="primary">
                     Draft
                   </EmailClientPill>
+                ) : email.folder === "outbox" && email.sendFailed ? (
+                  <EmailClientPill theme="danger" color="primary">
+                    Not sent
+                  </EmailClientPill>
                 ) : scheduledAt ? (
                   <EmailClientPill
                     icon={Clock}
@@ -442,14 +446,22 @@ export interface EmailClientThreadProps extends ViewProps {
   onSendDraft?: (draft: EmailClientEmail) => void | Promise<void>;
   onEditDraft?: (draft: EmailClientEmail) => void;
   onDiscardDraft?: (draft: EmailClientEmail) => void;
+  /**
+   * Sends an Outbox email now, or retries one that failed. Return a promise
+   * to show "Sending...".
+   */
+  onSendNow?: (email: EmailClientEmail) => void | Promise<void>;
+  /** Takes an Outbox email back to Drafts, to edit it or undo the send. */
+  onCancelSend?: (email: EmailClientEmail) => void;
 }
 
 /**
  * An open email or conversation: a toolbar (reply, reply all, forward, star,
  * mark read, move to a folder, view source, delete and close; send and edit
- * in Drafts), the subject and message count, and the messages, each with its
- * sender, date, sandboxed body, attachments (which open in a preview dialog)
- * and, for drafts, Send, Edit and Discard buttons.
+ * in Drafts; Send now (or Retry) and Edit in the Outbox), the subject and
+ * message count, why an Outbox email isn't sent yet, and the messages, each
+ * with its sender, date, sandboxed body, attachments (which open in a preview
+ * dialog) and, for drafts, Send, Edit and Discard buttons.
  */
 export const Thread = ({
   email,
@@ -469,6 +481,8 @@ export const Thread = ({
   onSendDraft,
   onEditDraft,
   onDiscardDraft,
+  onSendNow,
+  onCancelSend,
   ...props
 }: EmailClientThreadProps) => {
   const sorted = useMemo(
@@ -511,6 +525,20 @@ export const Thread = ({
       }
     : undefined;
   const moveTargets = folders.filter(folder => folder.id !== email.folder);
+  // An Outbox email is sent, retried or taken back, not answered.
+  const outbox =
+    email.folder === "outbox" &&
+    (onSendNow !== undefined || onCancelSend !== undefined);
+  const sendNow = onSendNow
+    ? async () => {
+        setSendingId(email.id);
+        try {
+          await onSendNow(email);
+        } finally {
+          setSendingId(null);
+        }
+      }
+    : undefined;
 
   return (
     <View
@@ -548,6 +576,41 @@ export const Thread = ({
                 size="sm"
                 flexGrow={0}
                 onPress={() => onEditDraft(email)}>
+                <Button.Icon>
+                  <Pencil />
+                </Button.Icon>
+                <Button.Text>Edit</Button.Text>
+              </Button>
+            ) : null}
+          </View>
+        ) : outbox ? (
+          <View flexDirection="row" gap="xl">
+            {sendNow ? (
+              <Button
+                variant="primary"
+                size="sm"
+                flexGrow={0}
+                disabled={sendingId !== null}
+                onPress={() => void sendNow()}>
+                <Button.Icon>
+                  <Send variant="regular" />
+                </Button.Icon>
+                <Button.Text>
+                  {sendingId
+                    ? "Sending..."
+                    : email.sendFailed
+                      ? "Retry"
+                      : "Send now"}
+                </Button.Text>
+              </Button>
+            ) : null}
+            {onCancelSend ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                flexGrow={0}
+                disabled={sendingId !== null}
+                onPress={() => onCancelSend(email)}>
                 <Button.Icon>
                   <Pencil />
                 </Button.Icon>
@@ -686,6 +749,23 @@ export const Thread = ({
             </Text>
             <BodyText size="xs" color="subtle">
               {sorted.length} messages in this thread
+            </BodyText>
+          </View>
+        ) : null}
+        {email.folder === "outbox" && email.sendError ? (
+          <View
+            theme={email.sendFailed ? "danger" : "warning"}
+            role={email.sendFailed ? "alert" : "status"}
+            flexDirection="row"
+            alignItems="center"
+            gap="lg">
+            <Text display="flex" color="primary">
+              <Clock aria-hidden={true} size={14} color="currentColor" />
+            </Text>
+            <BodyText size="xs" color="primary">
+              {email.sendFailed
+                ? `Not sent: ${email.sendError}`
+                : `Not sent yet (${email.sendError}); it's retried${email.scheduledAt ? ` at ${formatListDateTime(email.scheduledAt)}` : ""}`}
             </BodyText>
           </View>
         ) : null}
