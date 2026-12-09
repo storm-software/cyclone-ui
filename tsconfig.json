@@ -608,6 +608,9 @@
     },
     {
       "path": "./components/system-monitor"
+    },
+    {
+      "path": "./components/color-swatches"
     }
   ],
   "files": []
