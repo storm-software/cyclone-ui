@@ -16,7 +16,6 @@
 
  ------------------------------------------------------------------- */
 
-import { Form } from "@cyclone-ui/form";
 import type { FormControlSize } from "@cyclone-ui/helpers";
 import { Search } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -27,6 +26,7 @@ import { Checkbox } from "../../../components/checkbox/src/Checkbox";
 import { DatePicker } from "../../../components/date-picker/src/DatePicker";
 import { Field } from "../../../components/field/src/Field";
 import { FilePicker } from "../../../components/file-picker/src/FilePicker";
+import { Form } from "../../../components/form/src/Form";
 import { Input } from "../../../components/input/src/Input";
 import { OtpInput } from "../../../components/otp-input/src/OtpInput";
 import { RadioGroup } from "../../../components/radio-group/src/RadioGroup";

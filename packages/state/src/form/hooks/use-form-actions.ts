@@ -213,7 +213,7 @@ export const useFormActions = <
         set(form.submitAttempts, prev => prev + 1);
         await Promise.all([
           validateFields(),
-          validate(get(form.values), ValidationCause.SUBMIT)
+          validate(get(form.values) as TFormValues, ValidationCause.SUBMIT)
         ]);
         if (!get(form.canSubmit)) {
           return;

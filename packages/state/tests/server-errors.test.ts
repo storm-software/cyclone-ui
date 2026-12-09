@@ -6,6 +6,9 @@ import {
   stripServerErrors
 } from "../src/form/utilities/server-errors";
 
+type Results = Record<string, any>;
+type Message = { code: string; message: string };
+
 const capsLock = {
   type: "warning" as const,
   code: "caps-lock",
@@ -14,37 +17,38 @@ const capsLock = {
 
 describe("server errors", () => {
   it("seeds messages under each field's server results", () => {
-    const results = applyServerErrors(
-      {},
-      {
-        email: "Email is taken",
-        password: ["Too short", "Too common"],
-        name: undefined
-      }
-    );
+    const results = applyServerErrors({} as Results, {
+      email: "Email is taken",
+      password: ["Too short", "Too common"],
+      name: undefined
+    });
 
-    expect(results.email.server.map(m => m.message)).toEqual([
+    expect(results.email.server.map((m: Message) => m.message)).toEqual([
       "Email is taken"
     ]);
-    expect(results.password.server.map(m => m.message)).toEqual([
+    expect(results.password.server.map((m: Message) => m.message)).toEqual([
       "Too short",
       "Too common"
     ]);
     // Equal codes would show only one of the two.
-    expect(new Set(results.password.server.map(m => m.code)).size).toBe(2);
+    expect(
+      new Set(results.password.server.map((m: Message) => m.code)).size
+    ).toBe(2);
     expect(results).not.toHaveProperty("name");
   });
 
   it("replaces earlier seeded messages and keeps a control's own", () => {
     const first = applyServerErrors(
-      { email: { server: [capsLock], change: [] } },
+      { email: { server: [capsLock], change: [] } } as Results,
       { email: "Email is taken" }
     );
     const second = applyServerErrors(first, { password: "Too short" });
 
     expect(second.email.server).toEqual([capsLock]);
     expect(second.email.change).toEqual([]);
-    expect(second.password.server.map(m => m.message)).toEqual(["Too short"]);
+    expect(second.password.server.map((m: Message) => m.message)).toEqual([
+      "Too short"
+    ]);
     // The input is not modified.
     expect(first.email.server).toHaveLength(2);
   });

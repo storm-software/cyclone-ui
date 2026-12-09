@@ -80,14 +80,7 @@ export default meta;
 type Story = StoryObj<TextAreaStoryArgs>;
 
 const validation = (
-  type:
-    | "danger"
-    | "warning"
-    | "info"
-    | "discovery"
-    | "success"
-    | "positive"
-    | "negative"
+  type: "danger" | "warning" | "info" | "discovery" | "success"
 ): NonNullable<FieldProps["validate"]> => ({
   onChange: [
     () => [

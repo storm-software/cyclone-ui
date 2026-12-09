@@ -944,6 +944,9 @@ importers:
 
   apps/registry-worker:
     dependencies:
+      '@cyclone-ui/registry-api':
+        specifier: workspace:*
+        version: link:../../packages/registry-api
       '@trpc/server':
         specifier: 'catalog:'
         version: 11.36.6(@types/aws-lambda@8.10.164)(@types/ws@8.18.2)(next@16.5.0(@babel/core@8.1.5)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@25.9.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.105.1))(typescript@6.0.3)
@@ -1229,6 +1232,9 @@ importers:
       '@cyclone-ui/data-table':
         specifier: workspace:*
         version: link:../data-table
+      '@cyclone-ui/eyebrow-text':
+        specifier: workspace:*
+        version: link:../eyebrow-text
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
@@ -2118,6 +2124,12 @@ importers:
       '@cyclone-ui/drawer':
         specifier: workspace:*
         version: link:../drawer
+      '@cyclone-ui/eyebrow-text':
+        specifier: workspace:*
+        version: link:../eyebrow-text
+      '@cyclone-ui/heading-text':
+        specifier: workspace:*
+        version: link:../heading-text
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
@@ -2127,12 +2139,12 @@ importers:
       '@cyclone-ui/prompt-input':
         specifier: workspace:*
         version: link:../prompt-input
-      '@cyclone-ui/table':
-        specifier: workspace:*
-        version: link:../table
       '@cyclone-ui/tag':
         specifier: workspace:*
         version: link:../tag
+      '@cyclone-ui/utilities':
+        specifier: workspace:*
+        version: link:../../packages/utilities
       '@tamagui/core':
         specifier: 'catalog:'
         version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@2.21.2(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@4.14.1(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
@@ -7242,6 +7254,9 @@ importers:
       '@cyclone-ui/progress':
         specifier: workspace:*
         version: link:../progress
+      '@cyclone-ui/utilities':
+        specifier: workspace:*
+        version: link:../../packages/utilities
       '@tamagui/core':
         specifier: 'catalog:'
         version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@2.21.2(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@4.14.1(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
@@ -8835,6 +8850,15 @@ importers:
       '@tamagui/shorthands':
         specifier: 'catalog:'
         version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@2.21.2(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@4.14.1(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.5)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@powerlines/plugin-tsdown':
+        specifier: 'catalog:'
+        version: 0.1.621(1172fc71c4c985fea2b4ea7a23e24e75)
+      powerlines:
+        specifier: 'catalog:'
+        version: 0.47.220(b0325fa53c78f907df978eebfc9a235c)
+
+  packages/utilities:
     devDependencies:
       '@powerlines/plugin-tsdown':
         specifier: 'catalog:'

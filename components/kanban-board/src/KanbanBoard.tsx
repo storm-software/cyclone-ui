@@ -299,19 +299,19 @@ const KanbanBoardLane = ({
           minHeight={120}
           margin="md"
           marginTop={0}
-          padding="md"
-          borderRadius="sm"
+          padding="lg"
+          borderRadius="lg"
           borderWidth={1}
           borderColor={isTarget ? "hairline-hovered" : "hairline"}
           backgroundColor="canvas"
           overflowY="auto">
-          <View role="list" aria-labelledby={headingId} gap="md">
+          <View role="list" aria-labelledby={headingId} gap="lg">
             {children}
           </View>
           {isTarget && drop?.before === null ? (
             <View position="relative">
               <DropLine
-                top={count === 0 ? "0px" : "calc(var(--t-space-md) / 2)"}
+                top={count === 0 ? "0px" : "calc(var(--t-space-lg) / 2)"}
               />
             </View>
           ) : null}
@@ -386,7 +386,7 @@ const KanbanBoardCard = ({
       opacity={isDragging ? 0.5 : 1}
       {...(dragHandlers as object)}
       {...props}>
-      {dropBefore ? <DropLine top="calc(var(--t-space-md) / -2)" /> : null}
+      {dropBefore ? <DropLine top="calc(var(--t-space-lg) / -2)" /> : null}
       <View
         // The same in any lane, so focus can come back to the card after
         // its drawer moved it.
@@ -438,10 +438,7 @@ const KanbanBoardCard = ({
         {estimate !== undefined || comments.length > 0 || assignee ? (
           <View flexDirection="row" alignItems="center" gap="lg">
             {estimate === undefined ? null : (
-              <View
-                paddingHorizontal="md"
-                borderRadius="sm"
-                backgroundColor="sunken">
+              <View paddingHorizontal="md">
                 <BodyText
                   render="span"
                   size="sm"

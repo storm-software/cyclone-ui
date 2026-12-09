@@ -783,13 +783,14 @@
         "@cyclone-ui/attachment",
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
+        "@cyclone-ui/eyebrow-text",
+        "@cyclone-ui/heading-text",
         "@cyclone-ui/button",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/drawer",
         "@cyclone-ui/icons",
         "@cyclone-ui/link",
         "@cyclone-ui/prompt-input",
-        "@cyclone-ui/table",
         "@cyclone-ui/tag"
       ],
       "files": [
@@ -9260,11 +9261,6 @@
         {
           "path": "components/table/src/TableCells.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "components/table/src/utilities.ts",
-          "type": "registry:file",
-          "target": "components/table/src/utilities.ts"
         }
       ]
     },

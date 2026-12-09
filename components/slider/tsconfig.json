@@ -4,6 +4,7 @@
     "tsBuildInfoFile": "../../dist/out-tsc/components/slider/tsconfig.tsbuildinfo",
     "jsx": "preserve",
     "ignoreDeprecations": "6.0",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "rootDir": ".",
     "types": [
       "node",

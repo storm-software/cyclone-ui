@@ -1,0 +1,55 @@
+{
+  "name": "@cyclone-ui/utilities",
+  "version": "0.0.1",
+  "private": false,
+  "description": "Shared formatting helpers for Cyclone UI. formatRelativeTime describes a date relative to now, such as \"3 days ago\", \"yesterday\" or \"in 2 hours\".",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "packages/utilities"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "default": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      }
+    },
+    "./format-relative-time": {
+      "require": {
+        "types": "./dist/format-relative-time.d.cts",
+        "default": "./dist/format-relative-time.cjs"
+      },
+      "import": {
+        "types": "./dist/format-relative-time.d.mts",
+        "default": "./dist/format-relative-time.mjs"
+      },
+      "default": {
+        "types": "./dist/format-relative-time.d.mts",
+        "default": "./dist/format-relative-time.mjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@powerlines/plugin-tsdown": "catalog:",
+    "powerlines": "catalog:"
+  }
+}

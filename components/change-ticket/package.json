@@ -21,14 +21,16 @@
     "@cyclone-ui/attachment": "workspace:*",
     "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/eyebrow-text": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/drawer": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/link": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
-    "@cyclone-ui/table": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
+    "@cyclone-ui/utilities": "workspace:*",
     "@tamagui/core": "catalog:"
   },
   "devDependencies": {

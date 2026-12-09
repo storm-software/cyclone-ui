@@ -22,6 +22,7 @@
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/progress": "workspace:*",
+    "@cyclone-ui/utilities": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/stacks": "catalog:",
     "react-native-svg": "catalog:"
@@ -56,10 +57,6 @@
     "./TableCells": {
       "import": "./dist/TableCells.mjs",
       "require": "./dist/TableCells.cjs"
-    },
-    "./utilities": {
-      "import": "./dist/utilities.mjs",
-      "require": "./dist/utilities.cjs"
     },
     "./*": "./*"
   }

@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { formatRelativeTime } from "./utilities";
+import { formatRelativeTime } from "../src/format-relative-time";
 
 const NOW = Date.UTC(2026, 10, 14, 12);
 const ago = (seconds: number) => new Date(NOW - seconds * 1000);

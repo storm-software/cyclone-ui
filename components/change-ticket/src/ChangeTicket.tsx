@@ -26,6 +26,8 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { Drawer } from "@cyclone-ui/drawer";
+import { EyebrowText } from "@cyclone-ui/eyebrow-text";
+import { Heading3Text } from "@cyclone-ui/heading-text";
 import {
   Alert,
   ClipboardText,
@@ -36,8 +38,8 @@ import {
 import { Link } from "@cyclone-ui/link";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
-import { formatRelativeTime } from "@cyclone-ui/table/utilities";
 import { Tag } from "@cyclone-ui/tag";
+import { formatRelativeTime } from "@cyclone-ui/utilities";
 import type { ColorTokens, ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -113,6 +115,10 @@ export interface ChangeTicketBaseProps {
   /** Adds Move to buttons, one per status, which call this with its value. */
   onStatusChange?: (status: string) => void;
   priority?: ChangeTicketPriority;
+  /** The person who reported the change. */
+  reporter?: ChangeTicketPerson;
+  /** The date and time the change was created. */
+  createdAt?: Date;
   /** Shows "Unassigned" without one. */
   assignee?: ChangeTicketPerson;
   /** The size of the change, in points. */
@@ -206,7 +212,7 @@ export const ChangeTicketPriorityLabel = ({
       theme={tone.theme}
       size="sm"
       color={tone.color}
-      fontWeight="normal"
+      fontWeight="semibold"
       {...props}>
       {tone.label}
     </BodyText>
@@ -225,20 +231,29 @@ const Reference = ({
   }
 
   return (
-    <View flexDirection="row" flexWrap="wrap" alignItems="center" gap="lg">
+    <View
+      flexDirection="row"
+      flexWrap="wrap"
+      justifyContent="space-between"
+      alignItems="center"
+      gap="2xl">
       {ticketId ? (
         <BodyText
           render="span"
           size="sm"
           color="ink"
           fontFamily="code"
-          fontWeight="normal"
+          fontWeight="medium"
           lineHeight={1.6}>
           {ticketId}
         </BodyText>
       ) : null}
       {statusLabel ? (
-        <Tag size="sm" variant="tertiary" aria-label={`Status: ${statusLabel}`}>
+        <Tag
+          size="sm"
+          variant="outlined"
+          circular={true}
+          aria-label={`Status: ${statusLabel}`}>
           <Tag.Text>{statusLabel}</Tag.Text>
         </Tag>
       ) : null}
@@ -263,9 +278,9 @@ const Section = ({
       gap="lg"
       // A section with a button lines its title up with one without.
       minHeight={32}>
-      <BodyText render="h3" size="sm" color="ink" fontWeight="medium">
+      <EyebrowText render="h3" size="sm">
         {title}
-      </BodyText>
+      </EyebrowText>
       {action}
     </View>
     {children}
@@ -313,7 +328,7 @@ const DetailText = ({ children }: { children: ReactNode }) => (
     render="span"
     size="sm"
     color="emphasis"
-    fontWeight="normal"
+    fontWeight="semibold"
     numberOfLines={1}>
     {children}
   </BodyText>
@@ -415,7 +430,7 @@ const LinkRow = ({
         <BodyText
           size="sm"
           color="emphasis"
-          fontWeight="normal"
+          fontWeight="semibold"
           numberOfLines={1}>
           {link.title}
         </BodyText>
@@ -487,8 +502,10 @@ const Body = ({
   statuses = NONE,
   onStatusChange,
   priority,
+  reporter,
   assignee,
   estimate,
+  createdAt,
   description,
   attachments = NONE,
   onAttach,
@@ -513,6 +530,17 @@ const Body = ({
   return (
     <View gap="5xl">
       <View render="dl" marginVertical={0}>
+        {createdAt ? (
+          <Detail label="Created">
+            <DetailText>{formatRelativeTime(createdAt, now)}</DetailText>
+          </Detail>
+        ) : null}
+        {reporter && (
+          <Detail label="Reporter">
+            <Avatar size="2xs" name={reporter.name} src={reporter.avatar} />
+            <DetailText>{reporter.name}</DetailText>
+          </Detail>
+        )}
         <Detail label="Assignee">
           {assignee ? (
             <>
@@ -658,22 +686,24 @@ const Body = ({
           </View>
         )}
         {onComment ? (
-          <PromptInput
-            onSubmit={async (message: PromptInputMessage) =>
-              onComment(message.text)
-            }>
-            <PromptInput.Textarea
-              aria-label="Comment"
-              placeholder="Add a comment..."
-            />
-            <PromptInput.Footer>
-              <PromptInput.Tools />
-              <PromptInput.Submit
-                tooltip="Post comment"
-                aria-label="Post comment"
+          <View marginTop="3xl">
+            <PromptInput
+              onSubmit={async (message: PromptInputMessage) =>
+                onComment(message.text)
+              }>
+              <PromptInput.Textarea
+                aria-label="Comment"
+                placeholder="Add a comment..."
               />
-            </PromptInput.Footer>
-          </PromptInput>
+              <PromptInput.Footer>
+                <PromptInput.Tools />
+                <PromptInput.Submit
+                  tooltip="Post comment"
+                  aria-label="Post comment"
+                />
+              </PromptInput.Footer>
+            </PromptInput>
+          </View>
         ) : null}
       </Section>
     </View>
@@ -694,6 +724,7 @@ export const ChangeTicket = ({
   statuses,
   onStatusChange,
   priority,
+  reporter,
   assignee,
   estimate,
   description,
@@ -722,16 +753,9 @@ export const ChangeTicket = ({
       borderColor="hairline"
       backgroundColor="elevated"
       {...props}>
-      <View render="header" gap="md">
+      <View render="header" gap="6xl">
         <Reference ticketId={ticketId} status={status} statuses={statuses} />
-        <BodyText
-          id={titleId}
-          render="h2"
-          size="lg"
-          color="emphasis"
-          fontWeight="medium">
-          {title}
-        </BodyText>
+        <Heading3Text id={titleId}>{title}</Heading3Text>
       </View>
       <Body
         ticketId={ticketId}
@@ -740,6 +764,7 @@ export const ChangeTicket = ({
         statuses={statuses}
         onStatusChange={onStatusChange}
         priority={priority}
+        reporter={reporter}
         assignee={assignee}
         estimate={estimate}
         description={description}

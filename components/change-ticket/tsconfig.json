@@ -36,6 +36,12 @@
       "path": "../drawer"
     },
     {
+      "path": "../eyebrow-text"
+    },
+    {
+      "path": "../heading-text"
+    },
+    {
       "path": "../icons"
     },
     {
@@ -45,7 +51,7 @@
       "path": "../prompt-input"
     },
     {
-      "path": "../table"
+      "path": "../../packages/utilities"
     },
     {
       "path": "../tag"

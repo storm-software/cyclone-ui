@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/data-table": "workspace:*",
+    "@cyclone-ui/eyebrow-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/progress": "workspace:*",
     "@cyclone-ui/table": "workspace:*",
