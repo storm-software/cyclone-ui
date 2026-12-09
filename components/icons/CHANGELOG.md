@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.132) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.131**
+
 ## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.131) (12/08/2026)
 
 ### Updated Dependencies

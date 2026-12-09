@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Collapsible
 
+## [0.3.133](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.133) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **accordion** to **v0.3.137**
+- Updated **body-text** to **v0.5.129**
+
 ## [0.3.132](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.132) (12/08/2026)
 
 ### Updated Dependencies

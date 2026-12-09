@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Theme Builder
 
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.119) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.118**
+
 ## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.118) (12/08/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Rating
 
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.119**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **tokens** to **v0.3.118**
+
 ## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.136) (12/08/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Tool
 
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.31) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **code-block** to **v0.6.140**
+- Updated **confirmation** to **v0.0.31**
+- Updated **drawer** to **v0.1.140**
+- Updated **icons** to **v0.0.132**
+- Updated **trace** to **v0.0.31**
+
 ## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.30) (12/08/2026)
 
 ### Updated Dependencies

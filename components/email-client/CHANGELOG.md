@@ -2,6 +2,54 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.29) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.139**
+- Updated **alert-dialog** to **v0.4.140**
+- Updated **attachment** to **v0.0.21**
+- Updated **avatar** to **v0.0.68**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **chat** to **v0.0.24**
+- Updated **collapsible** to **v0.3.133**
+- Updated **context-menu** to **v0.0.130**
+- Updated **copy-button** to **v0.0.50**
+- Updated **date-picker** to **v0.5.143**
+- Updated **dropdown-button** to **v0.0.81**
+- Updated **empty** to **v0.0.11**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **input** to **v0.6.141**
+- Updated **modal** to **v0.0.105**
+- Updated **multi-input** to **v0.0.10**
+- Updated **navigation-sidebar** to **v0.0.74**
+- Updated **pagination** to **v0.8.138**
+- Updated **popover** to **v0.5.140**
+- Updated **prompt-input** to **v0.0.32**
+- Updated **prompt-message** to **v0.0.32**
+- Updated **rich-text-editor** to **v0.0.14**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **select** to **v0.6.143**
+- Updated **skeleton** to **v0.0.113**
+- Updated **spinner** to **v0.5.129**
+- Updated **state** to **v0.0.133**
+- Updated **suggestion** to **v0.0.32**
+- Updated **text-area** to **v0.1.142**
+- Updated **time-picker** to **v0.0.128**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+- Updated **tooltip** to **v0.5.137**
+- Updated **topographic-background** to **v0.0.60**
+- Updated **trace** to **v0.0.31**
+
 ## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.28) (12/08/2026)
 
 ### Bug Fixes
