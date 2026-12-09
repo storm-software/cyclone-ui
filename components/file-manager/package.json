@@ -38,6 +38,7 @@
     "@cyclone-ui/spinner": "workspace:*",
     "@cyclone-ui/state": "workspace:*",
     "@cyclone-ui/table": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
     "@stryke/string-format": "catalog:",
     "@tamagui/core": "catalog:",
     "@tamagui/use-controllable-state": "catalog:",
@@ -65,6 +66,10 @@
     "./FileManager": {
       "import": "./dist/FileManager.mjs",
       "require": "./dist/FileManager.cjs"
+    },
+    "./FileManagerGallery": {
+      "import": "./dist/FileManagerGallery.mjs",
+      "require": "./dist/FileManagerGallery.cjs"
     },
     "./FileManagerSidebar": {
       "import": "./dist/FileManagerSidebar.mjs",

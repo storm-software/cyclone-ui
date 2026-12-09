@@ -81,7 +81,7 @@ const NAMES = [
   "Niklaus Wirth"
 ];
 
-/** Each name always gets the same color from the topography palette. */
+/** Each name always gets the same color from the avatar palette. */
 export const Colored: Story = {
   args: { src: undefined, color: true },
   render: (args: AvatarProps) => (
@@ -112,7 +112,7 @@ export const AllColors: Story = {
 
 /** A `color` value replaces the palette pick. */
 export const CustomColor: Story = {
-  args: { src: undefined, color: "#80C8C1" }
+  args: { src: undefined, color: "#14B8A6" }
 };
 
 export const Icon: Story = {

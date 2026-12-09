@@ -16,10 +16,9 @@
 
  ------------------------------------------------------------------- */
 
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import { QuestionCircle } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { XStack } from "@tamagui/stacks";
 import type { ComponentProps, ReactNode } from "react";
 import { AlertDialog } from "./AlertDialog";
 
@@ -50,18 +49,22 @@ const meta: Meta<AlertDialogStoryArgs> = {
             {children}
           </AlertDialog.Container.Content.Body>
 
-          <XStack gap="3xl" marginTop="3xl" width="100%" flexWrap="wrap">
-            <AlertDialog.Container.Close>
-              <AlertDialog.Container.Close.Text>
-                Close
-              </AlertDialog.Container.Close.Text>
-            </AlertDialog.Container.Close>
-            <AlertDialog.Container.Action>
-              <AlertDialog.Container.Action.Text>
-                Action
-              </AlertDialog.Container.Action.Text>
-            </AlertDialog.Container.Action>
-          </XStack>
+          <ActionButtons gap="xl" marginTop="xl">
+            <ActionButtons.Secondary>
+              <AlertDialog.Container.Close>
+                <AlertDialog.Container.Close.Text>
+                  Close
+                </AlertDialog.Container.Close.Text>
+              </AlertDialog.Container.Close>
+            </ActionButtons.Secondary>
+            <ActionButtons.Primary>
+              <AlertDialog.Container.Action>
+                <AlertDialog.Container.Action.Text>
+                  Action
+                </AlertDialog.Container.Action.Text>
+              </AlertDialog.Container.Action>
+            </ActionButtons.Primary>
+          </ActionButtons>
         </AlertDialog.Container.Content>
       </AlertDialog.Container>
     </AlertDialog>

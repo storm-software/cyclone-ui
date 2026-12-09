@@ -26,3 +26,5 @@
  */
 
 export * from "./Avatar";
+// The fallback palette, for pickers that offer the same colors.
+export { AVATAR_COLORS } from "./utilities";

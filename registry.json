@@ -1684,6 +1684,7 @@
         "@cyclone-ui/button",
         "@cyclone-ui/chat",
         "@cyclone-ui/collapsible",
+        "@cyclone-ui/color-swatches",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
         "@cyclone-ui/date-picker",

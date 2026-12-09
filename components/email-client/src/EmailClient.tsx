@@ -19,7 +19,9 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { AVATAR_COLORS } from "@cyclone-ui/avatar";
 import { Button } from "@cyclone-ui/button";
+import { ColorSwatches, formatColor } from "@cyclone-ui/color-swatches";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import type { Inbox } from "@cyclone-ui/icons";
@@ -38,7 +40,6 @@ import { Modal } from "@cyclone-ui/modal";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
-import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { useMedia, View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -190,17 +191,6 @@ const EmailClientMain = (props: ViewProps) => {
 };
 
 const NO_FOLDERS: EmailClientFolder[] = [];
-
-/** The colors offered for a new folder (theme keys, light and dark aware). */
-const FOLDER_COLORS = [
-  "red",
-  "orange",
-  "yellow",
-  "green",
-  "blue",
-  "purple",
-  "pink"
-] as const;
 
 export interface EmailClientSidebarProps extends ViewProps {
   /** The mailbox's display name and address, shown at the top. */
@@ -383,7 +373,7 @@ const EmailClientSidebar = ({
                     <EmailClientIconButton
                       label="New folder"
                       // Muted at rest; full color on hover and press.
-                      color="ink-inactive"
+                      color="subtle"
                       onPress={() => {
                         pickColor(null);
                         setCreating(true);
@@ -440,26 +430,12 @@ const EmailClientSidebar = ({
                 <BodyText size="sm" color="subtle">
                   Color
                 </BodyText>
-                <ToggleGroup
+                <ColorSwatches
                   aria-label="Folder color"
-                  size="sm"
-                  alignSelf="flex-start"
+                  colors={AVATAR_COLORS}
                   value={newColor}
-                  onValueChange={next => pickColor(next as string | null)}>
-                  {FOLDER_COLORS.map(name => (
-                    <ToggleGroup.Item
-                      key={name}
-                      value={`data-${name}-emphasis`}
-                      aria-label={name[0]!.toUpperCase() + name.slice(1)}>
-                      <View
-                        width={12}
-                        height={12}
-                        borderRadius={100_000}
-                        backgroundColor={`data-${name}-emphasis` as never}
-                      />
-                    </ToggleGroup.Item>
-                  ))}
-                </ToggleGroup>
+                  onChange={color => pickColor(formatColor(color))}
+                />
               </View>
             </Modal.Content>
             <Modal.Footer>

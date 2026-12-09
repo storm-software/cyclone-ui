@@ -666,3 +666,21 @@ export const FullScreen: Story = {
   args: { fullScreen: true, height: "100vh" },
   parameters: { layout: "fullscreen" }
 };
+
+/** `defaultView="gallery"`: folders and files as cards, images as thumbnails. */
+export const Gallery: Story = {
+  args: { defaultView: "gallery" },
+  play: async ({ canvasElement }) => {
+    const root = await findMain(canvasElement, "All files");
+    const gallery = root.getByRole("button", { name: "Gallery view" });
+    await expect(gallery).toHaveAttribute("aria-pressed", "true");
+    await expect(root.queryByRole("table")).toBeNull();
+
+    // Back to the list, then a folder card opens its folder.
+    await userEvent.click(root.getByRole("button", { name: "List view" }));
+    await expect(await root.findByRole("table")).toBeVisible();
+    await userEvent.click(gallery);
+    await userEvent.click(root.getByRole("button", { name: "Open images" }));
+    await findMain(canvasElement, "images");
+  }
+};

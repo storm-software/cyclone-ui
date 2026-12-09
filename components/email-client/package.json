@@ -27,6 +27,7 @@
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/chat": "workspace:*",
     "@cyclone-ui/collapsible": "workspace:*",
+    "@cyclone-ui/color-swatches": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/copy-button": "workspace:*",
     "@cyclone-ui/date-picker": "workspace:*",

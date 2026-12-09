@@ -20,8 +20,9 @@
 
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { BodyText } from "@cyclone-ui/body-text";
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import { Drawer } from "@cyclone-ui/drawer";
+import { Trash } from "@cyclone-ui/icons";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import { View } from "@tamagui/core";
@@ -29,7 +30,6 @@ import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import type { ScheduleEvent } from "./Schedule";
 import { ScheduleEventModal } from "./ScheduleEventModal";
-import { Trash } from "@cyclone-ui/icons";
 
 export interface ScheduleEventDrawerProps {
   /** The event to show. */
@@ -227,28 +227,26 @@ export const ScheduleEventDrawer = ({
             <AlertDialog.Container.Content.Body>
               {title} comes off the calendar for everyone invited.
             </AlertDialog.Container.Content.Body>
-            <View
-              flexDirection="row"
-              flexWrap="wrap"
-              justifyContent="flex-end"
-              gap="xl"
-              marginTop="xl"
-              width="100%">
-              <AlertDialog.Container.Close>
-                <AlertDialog.Container.Close.Text>
-                  Close
-                </AlertDialog.Container.Close.Text>
-              </AlertDialog.Container.Close>
-              <AlertDialog.Container.Action
-                onPress={() => {
-                  goTo(null);
-                  onRemove(event);
-                }}>
-                <AlertDialog.Container.Action.Text>
-                  Remove
-                </AlertDialog.Container.Action.Text>
-              </AlertDialog.Container.Action>
-            </View>
+            <ActionButtons gap="xl" marginTop="xl">
+              <ActionButtons.Secondary>
+                <AlertDialog.Container.Close>
+                  <AlertDialog.Container.Close.Text>
+                    Close
+                  </AlertDialog.Container.Close.Text>
+                </AlertDialog.Container.Close>
+              </ActionButtons.Secondary>
+              <ActionButtons.Primary>
+                <AlertDialog.Container.Action
+                  onPress={() => {
+                    goTo(null);
+                    onRemove(event);
+                  }}>
+                  <AlertDialog.Container.Action.Text>
+                    Remove
+                  </AlertDialog.Container.Action.Text>
+                </AlertDialog.Container.Action>
+              </ActionButtons.Primary>
+            </ActionButtons>
           </AlertDialog.Container.Content>
         </AlertDialog.Container>
       </AlertDialog>

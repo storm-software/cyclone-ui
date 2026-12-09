@@ -144,7 +144,7 @@ const ProgressSegment = ({
   return (
     <View
       transition="150ms"
-      backgroundColor={filled ? color : "elevated-inactive"}
+      backgroundColor={filled ? color : "elevated-hovered"}
       scale={popping ? 1.3 : 1}
       {...props}
     />

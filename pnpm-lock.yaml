@@ -3360,6 +3360,9 @@ importers:
       '@cyclone-ui/collapsible':
         specifier: workspace:*
         version: link:../collapsible
+      '@cyclone-ui/color-swatches':
+        specifier: workspace:*
+        version: link:../color-swatches
       '@cyclone-ui/context-menu':
         specifier: workspace:*
         version: link:../context-menu
@@ -3841,6 +3844,9 @@ importers:
       '@cyclone-ui/table':
         specifier: workspace:*
         version: link:../table
+      '@cyclone-ui/toggle-group':
+        specifier: workspace:*
+        version: link:../toggle-group
       '@stryke/string-format':
         specifier: 'catalog:'
         version: 0.17.59
