@@ -1,0 +1,52 @@
+{
+  "name": "@cyclone-ui/kanban-board",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A KanbanBoard of lanes (KanbanBoard.Lane), such as To do, In progress and Done, each with a heading, a count and small cards (KanbanBoard.Card) for change tickets: the priority, reference, title, estimate in points, comment count and assignee. Cards can be dragged to another lane or place on the web, with a line where they will land, unless draggable is false on the board (every card) or on a card. Pressing a card opens its ChangeTicket in a drawer, with Move to buttons for the lanes. onCardMove receives the ticket, the lanes it left and joined, and its new position.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/kanban-board"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/change-ticket": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/helpers": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./KanbanBoard": {
+      "import": "./dist/KanbanBoard.mjs",
+      "require": "./dist/KanbanBoard.cjs"
+    },
+    "./*": "./*"
+  }
+}

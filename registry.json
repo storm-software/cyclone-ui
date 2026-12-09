@@ -768,6 +768,38 @@
       ]
     },
     {
+      "name": "@cyclone-ui/change-ticket",
+      "type": "registry:component",
+      "title": "@cyclone-ui/change-ticket",
+      "description": "A change ticket's details: the reference, status and title, the assignee, priority and estimate, Move to buttons for the status, the description, file attachments, links to other tickets and incidents (a Link menu and unlink buttons), and the activity with a box to comment. ChangeTicket shows it on its own card, and ChangeTicketDrawer in a drawer, as KanbanBoard does when a card is pressed.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/attachment",
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/drawer",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/link",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/table",
+        "@cyclone-ui/tag"
+      ],
+      "files": [
+        {
+          "path": "components/change-ticket/src/ChangeTicket.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/chart",
       "type": "registry:component",
       "title": "@cyclone-ui/chart",
@@ -7297,6 +7329,31 @@
           "path": "components/input/src/utilities.ts",
           "type": "registry:file",
           "target": "components/input/src/utilities.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/kanban-board",
+      "type": "registry:component",
+      "title": "@cyclone-ui/kanban-board",
+      "description": "A KanbanBoard of lanes (KanbanBoard.Lane), such as To do, In progress and Done, each with a heading, a count and small cards (KanbanBoard.Card) for change tickets: the priority, reference, title, estimate in points, comment count and assignee. Cards can be dragged to another lane or place on the web, with a line where they will land, unless draggable is false on the board (every card) or on a card. Pressing a card opens its ChangeTicket in a drawer, with Move to buttons for the lanes. onCardMove receives the ticket, the lanes it left and joined, and its new position.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/helpers@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/change-ticket",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/kanban-board/src/KanbanBoard.tsx",
+          "type": "registry:component"
         }
       ]
     },

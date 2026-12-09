@@ -614,6 +614,12 @@
     },
     {
       "path": "./components/banner"
+    },
+    {
+      "path": "./components/change-ticket"
+    },
+    {
+      "path": "./components/kanban-board"
     }
   ],
   "files": []

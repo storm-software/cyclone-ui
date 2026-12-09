@@ -1,0 +1,58 @@
+{
+  "name": "@cyclone-ui/change-ticket",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A change ticket's details: the reference, status and title, the assignee, priority and estimate, Move to buttons for the status, the description, file attachments, links to other tickets and incidents (a Link menu and unlink buttons), and the activity with a box to comment. ChangeTicket shows it on its own card, and ChangeTicketDrawer in a drawer, as KanbanBoard does when a card is pressed.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/change-ticket"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/attachment": "workspace:*",
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/context-menu": "workspace:*",
+    "@cyclone-ui/drawer": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
+    "@cyclone-ui/prompt-input": "workspace:*",
+    "@cyclone-ui/table": "workspace:*",
+    "@cyclone-ui/tag": "workspace:*",
+    "@tamagui/core": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./ChangeTicket": {
+      "import": "./dist/ChangeTicket.mjs",
+      "require": "./dist/ChangeTicket.cjs"
+    },
+    "./*": "./*"
+  }
+}
