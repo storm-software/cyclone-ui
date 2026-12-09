@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Calendar
 
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.129) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.143**
+- Updated **heading-text** to **v0.5.135**
+- Updated **helpers** to **v0.3.136**
+- Updated **icons** to **v0.0.137**
+
 ## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/calendar%400.0.128) (12/09/2026)
 
 ### Updated Dependencies

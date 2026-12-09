@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/banner",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "type": "module",
   "description": "A dismissible, full-width announcement bar with compound parts (Banner.Icon, Banner.Message, Banner.Message.Title, Banner.Link, Banner.Close). Its type prop (base, brand, danger, warning, info, success, discovery) sets the color theme and default icon. Use it at the top of a page to announce a release, an event, or a status change.",
   "repository": {

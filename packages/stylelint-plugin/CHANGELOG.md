@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.124) (12/09/2026)
+
+### Features
+
+- **kanban-board:** Initial check-in of the Kanban Board and Change Ticket component packages ([4418fa9d9](https://github.com/storm-software/cyclone-ui/commit/4418fa9d9))
+
 ## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.121) (12/09/2026)
 
 ### Features

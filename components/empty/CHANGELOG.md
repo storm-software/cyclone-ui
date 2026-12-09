@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Empty
 
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.16) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.73**
+- Updated **body-text** to **v0.5.134**
+- Updated **button** to **v0.6.143**
+- Updated **heading-text** to **v0.5.135**
+- Updated **icons** to **v0.0.137**
+- Updated **link** to **v0.5.143**
+- Updated **search-input** to **v0.1.148**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.15) (12/09/2026)
 
 ### Updated Dependencies

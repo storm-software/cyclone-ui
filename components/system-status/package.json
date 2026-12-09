@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/system-status",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "type": "module",
   "description": "A status page for a system's services: a headline for their health right now (such as All systems operational) with the average uptime, a choice of 30, 60 or 90 days of history, and a row per service with its uptime and a heartbeat chart of its days. A day's card links to its incident, and pressing a service lists its degraded and down days with their incident links.",
   "repository": {
