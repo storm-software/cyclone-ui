@@ -500,6 +500,8 @@ export interface EmailClientHeaderProps extends ViewProps {
   settingsActive?: boolean;
   /** Shows a settings button. */
   onSettings?: () => void;
+  /** Disables the settings button (it stays visible). Omit `onSettings` to hide it. */
+  settingsDisabled?: boolean;
   /**
    * Shows the filters below the search box: views, an Add filter button and
    * a chip per filter. A `List` (and `SearchResults`) shows the
@@ -528,6 +530,7 @@ const EmailClientHeader = ({
   onAgentOpenChange,
   settingsActive = false,
   onSettings,
+  settingsDisabled = false,
   filterable = false,
   filterPresets,
   children,
@@ -620,6 +623,7 @@ const EmailClientHeader = ({
             <EmailClientIconToggle
               label="Settings"
               pressed={settingsActive}
+              disabled={settingsDisabled}
               icon={Cog}
               onPressedChange={() => onSettings()}
             />

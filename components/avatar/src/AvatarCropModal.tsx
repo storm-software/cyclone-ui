@@ -27,6 +27,7 @@ import { useEffect, useRef, useState } from "react";
 import type { AvatarCrop } from "./utilities";
 import {
   AVATAR_CROP_MAX_ZOOM,
+  AVATAR_CROP_MIN_ZOOM,
   clampAvatarCrop,
   cropAvatarImage,
   getAvatarCropScale
@@ -254,7 +255,7 @@ const AvatarCropper = ({
               width="100%"
               maxWidth={320}
               size="sm"
-              min={1}
+              min={AVATAR_CROP_MIN_ZOOM}
               max={AVATAR_CROP_MAX_ZOOM}
               step={0.01}
               value={crop.zoom}

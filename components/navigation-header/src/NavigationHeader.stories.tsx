@@ -378,6 +378,17 @@ export const SignedIn: Story = {
     await waitFor(async () =>
       expect(trigger).toHaveAttribute("aria-label", "Account")
     );
+
+    // Back closes the notifications and reopens the account menu.
+    await userEvent.click(await screen.findByRole("button", { name: "Back" }));
+    await waitFor(async () =>
+      expect(
+        screen.queryByRole("button", { name: "Mark all read" })
+      ).not.toBeInTheDocument()
+    );
+    await waitFor(async () =>
+      expect(screen.getByText("dana@northwind.com")).toBeVisible()
+    );
   }
 };
 

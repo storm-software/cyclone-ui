@@ -169,7 +169,10 @@ const getSheetSurface = (surface: ContainerSurfaceProps) => {
 
 const sheetLayoutStyles = {
   flexDirection: "column" as const,
-  overflow: "hidden" as const
+  // `clip` on web: `Sheet.Background` runs far past the frame's bottom, so a
+  // `hidden` frame can still be scrolled by code, and focusing into a sheet
+  // while it slides in scrolled its content up out of view.
+  overflow: (isWeb ? "clip" : "hidden") as "hidden"
 };
 
 const sheetFrameStyles = {

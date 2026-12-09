@@ -22,10 +22,11 @@ export interface AvatarCrop {
   x: number;
   /** The image center's offset from the window center, in window heights. */
   y: number;
-  /** `1` is the smallest zoom that still covers the window. */
+  /** `1` is the smallest zoom that still covers the window; below it the image is letterboxed. */
   zoom: number;
 }
 
+export const AVATAR_CROP_MIN_ZOOM = 0.5;
 export const AVATAR_CROP_MAX_ZOOM = 3;
 
 // ponytail: fixed output size; add a prop when an app needs larger uploads.
@@ -54,7 +55,8 @@ const clamp = (value: number, max: number) =>
   Math.min(max, Math.max(-max, value));
 
 /**
- * Clamps the zoom to `[1, AVATAR_CROP_MAX_ZOOM]` and the offset so the image always covers the window.
+ * Clamps the zoom to `[AVATAR_CROP_MIN_ZOOM, AVATAR_CROP_MAX_ZOOM]` and the offset so the image covers the
+ * window on each axis it's larger than, and stays inside the window on each axis it's smaller than.
  *
  * @param width - The image's natural width.
  * @param height - The image's natural height.
@@ -66,12 +68,15 @@ export const clampAvatarCrop = (
   height: number,
   crop: AvatarCrop
 ): AvatarCrop => {
-  const zoom = Math.min(AVATAR_CROP_MAX_ZOOM, Math.max(1, crop.zoom));
+  const zoom = Math.min(
+    AVATAR_CROP_MAX_ZOOM,
+    Math.max(AVATAR_CROP_MIN_ZOOM, crop.zoom)
+  );
   const scale = getAvatarCropScale(width, height, zoom);
 
   return {
-    x: clamp(crop.x, (scale.width - 1) / 2),
-    y: clamp(crop.y, (scale.height - 1) / 2),
+    x: clamp(crop.x, Math.abs(scale.width - 1) / 2),
+    y: clamp(crop.y, Math.abs(scale.height - 1) / 2),
     zoom
   };
 };

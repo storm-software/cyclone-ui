@@ -21,6 +21,10 @@ SF-Pro.dmg
 packages/tokens/src/css/fonts
 packages/tokens/src/tailwindcss/fonts
 
+# Local configuration files
+**/*.local.*
+**/*.local
+
 # dependencies
 node_modules
 

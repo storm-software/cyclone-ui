@@ -97,6 +97,12 @@ export interface UserProfileProps extends Omit<ViewProps, "children"> {
    * image and passes it here; set `cover` to the uploaded image's URL. Web only.
    */
   onCoverUpload?: (file: File) => void | Promise<void>;
+  /**
+   * Makes the avatar editable: its hover picks an image, crops it and passes
+   * it here; set `avatar` to the uploaded image's URL. A rejection puts the
+   * previous image back. Web only.
+   */
+  onAvatarUpload?: (file: File) => void | Promise<void>;
   about?: ReactNode;
   location?: string;
   socials?: UserProfileSocial[];
@@ -236,6 +242,7 @@ export const UserProfile = ({
   actions,
   onMessage,
   onCoverUpload,
+  onAvatarUpload,
   about,
   location,
   socials,
@@ -441,7 +448,13 @@ export const UserProfile = ({
             padding="lg"
             borderRadius="full"
             backgroundColor="elevated">
-            <Avatar size="2xl" name={name} src={avatar} />
+            <Avatar
+              size="2xl"
+              name={name}
+              src={avatar}
+              editable={Boolean(onAvatarUpload)}
+              onUpload={onAvatarUpload}
+            />
           </View>
           <View
             flexDirection="row"
