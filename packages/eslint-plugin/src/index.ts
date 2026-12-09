@@ -4276,6 +4276,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/change-ticket",
+      jsx: ["ChangeTicket"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/chart",
       jsx: ["Chart"],
       roles: []
@@ -4554,6 +4559,11 @@ export const manifest: DesignSystemManifest = {
       name: "@cyclone-ui/input",
       jsx: ["Input"],
       roles: ["text-input"]
+    },
+    {
+      name: "@cyclone-ui/kanban-board",
+      jsx: ["KanbanBoard"],
+      roles: []
     },
     {
       name: "@cyclone-ui/kbd",

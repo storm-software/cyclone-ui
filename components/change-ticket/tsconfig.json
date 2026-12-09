@@ -1,0 +1,63 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/out-tsc/components/change-ticket/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "lib": ["ESNext", "DOM"],
+    "ignoreDeprecations": "6.0",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "@nx/react/typings/cssmodule.d.ts",
+      "@nx/react/typings/image.d.ts"
+    ],
+    "outDir": "../../dist/out-tsc/components/change-ticket"
+  },
+  "references": [
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../attachment"
+    },
+    {
+      "path": "../avatar"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../drawer"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../link"
+    },
+    {
+      "path": "../prompt-input"
+    },
+    {
+      "path": "../table"
+    },
+    {
+      "path": "../tag"
+    }
+  ],
+  "files": [],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": [
+    "vitest.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.spec.tsx",
+    "src/**/*.test.tsx"
+  ]
+}

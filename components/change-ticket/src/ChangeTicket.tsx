@@ -1,0 +1,814 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import type { AttachmentProps } from "@cyclone-ui/attachment";
+import { Attachment } from "@cyclone-ui/attachment";
+import { Avatar } from "@cyclone-ui/avatar";
+import type { BodyTextProps } from "@cyclone-ui/body-text";
+import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
+import { ContextMenu } from "@cyclone-ui/context-menu";
+import { Drawer } from "@cyclone-ui/drawer";
+import {
+  Alert,
+  ClipboardText,
+  Close,
+  Link as LinkIcon,
+  Paperclip
+} from "@cyclone-ui/icons";
+import { Link } from "@cyclone-ui/link";
+import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
+import { PromptInput } from "@cyclone-ui/prompt-input";
+import { formatRelativeTime } from "@cyclone-ui/table/utilities";
+import { Tag } from "@cyclone-ui/tag";
+import type { ColorTokens, ViewProps } from "@tamagui/core";
+import { isWeb, Text, View } from "@tamagui/core";
+import type { ReactNode } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+type DateInput = Date | string | number;
+
+// A stable empty default, so the props' identity doesn't change each render.
+const NONE: never[] = [];
+
+/** How soon the change needs doing. */
+export type ChangeTicketPriority = "urgent" | "high" | "normal" | "low";
+
+export interface ChangeTicketPerson {
+  name: string;
+  /** An image URL. The initials of `name` show without one. */
+  avatar?: string;
+}
+
+/** A status the ticket can be moved to, such as a board's lane. */
+export interface ChangeTicketStatusOption {
+  value: string;
+  label: string;
+}
+
+export interface ChangeTicketComment {
+  id: string;
+  author: ChangeTicketPerson;
+  date: DateInput;
+  message: ReactNode;
+}
+
+/** A file attached to the ticket, shown as an `Attachment` chip. */
+export type ChangeTicketAttachment = Pick<
+  AttachmentProps,
+  | "uri"
+  | "file"
+  | "name"
+  | "size"
+  | "mimeType"
+  | "progress"
+  | "status"
+  | "issues"
+> & {
+  id: string;
+};
+
+export type ChangeTicketLinkKind = "ticket" | "incident";
+
+/** Another ticket or an incident the change is linked to. */
+export interface ChangeTicketLink {
+  /**
+   * The linked item's reference, such as "CDR-104" or "INC-2841"; unique
+   * among the links.
+   */
+  reference: string;
+  kind: ChangeTicketLinkKind;
+  title: string;
+  /** Opens the linked item. Without it, the title is plain text. */
+  href?: string;
+}
+
+/** A ticket's details, and the callbacks that make parts of it editable. */
+export interface ChangeTicketBaseProps {
+  /** The ticket's reference, such as "CDR-118". */
+  ticketId?: string;
+  /** The headline, such as "Recover partial uploads after a dropped connection". */
+  title: string;
+  /** The `value` of the current status in `statuses`. */
+  status?: string;
+  /** The statuses the ticket can be in, in order. */
+  statuses?: ChangeTicketStatusOption[];
+  /** Adds Move to buttons, one per status, which call this with its value. */
+  onStatusChange?: (status: string) => void;
+  priority?: ChangeTicketPriority;
+  /** Shows "Unassigned" without one. */
+  assignee?: ChangeTicketPerson;
+  /** The size of the change, in points. */
+  estimate?: number;
+  description?: ReactNode;
+  attachments?: ChangeTicketAttachment[];
+  /** Adds an Attach button (on the web) that calls this with the files picked. */
+  onAttach?: (files: File[]) => void;
+  /** Adds a remove button to each attachment. */
+  onRemoveAttachment?: (attachment: ChangeTicketAttachment) => void;
+  /** The tickets and incidents the change is linked to. */
+  links?: ChangeTicketLink[];
+  /**
+   * The tickets and incidents the Link menu offers. Those already linked, and
+   * the ticket itself, are left out.
+   */
+  linkOptions?: ChangeTicketLink[];
+  /** Adds a Link menu of `linkOptions`, which calls this with the one picked. */
+  onLink?: (link: ChangeTicketLink) => void;
+  /** Adds an unlink button to each link. */
+  onUnlink?: (link: ChangeTicketLink) => void;
+  /** The activity on the ticket, oldest first. */
+  comments?: ChangeTicketComment[];
+  /**
+   * Adds a box under the activity to post a comment. The box clears once this
+   * returns, or once its promise resolves; a rejected promise keeps the text.
+   */
+  onComment?: (message: string) => void | Promise<void>;
+}
+
+export type ChangeTicketProps = ChangeTicketBaseProps &
+  Omit<ViewProps, "children" | keyof ChangeTicketBaseProps>;
+
+export type ChangeTicketDrawerProps = ChangeTicketBaseProps & {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
+
+interface Tone {
+  label: string;
+  theme?: string;
+  color: ColorTokens;
+}
+
+const PRIORITIES: Record<ChangeTicketPriority, Tone> = {
+  // `danger`'s `primary` is under 4.5:1 on dark surfaces; its hovered shade
+  // is over it on every surface in both modes.
+  urgent: { label: "Urgent", theme: "danger", color: "primary-hovered" },
+  high: { label: "High", theme: "warning", color: "primary" },
+  normal: { label: "Normal", color: "ink" },
+  low: { label: "Low", color: "ink" }
+};
+
+const LINK_KINDS: Record<
+  ChangeTicketLinkKind,
+  { label: string; icon: typeof Alert }
+> = {
+  ticket: { label: "Ticket", icon: ClipboardText },
+  incident: { label: "Incident", icon: Alert }
+};
+
+const formatPoints = (points: number) =>
+  `${points} ${points === 1 ? "point" : "points"}`;
+
+/** A time that ticks each minute, so relative times stay current. */
+const useNow = () => {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+
+    return () => clearInterval(id);
+  }, []);
+
+  return now;
+};
+
+export type ChangeTicketPriorityLabelProps = Omit<BodyTextProps, "children"> & {
+  priority: ChangeTicketPriority;
+};
+
+/** A priority's label, in red for `urgent` and yellow for `high`. */
+export const ChangeTicketPriorityLabel = ({
+  priority,
+  ...props
+}: ChangeTicketPriorityLabelProps) => {
+  const tone = PRIORITIES[priority];
+
+  return (
+    <BodyText
+      render="span"
+      theme={tone.theme}
+      size="sm"
+      color={tone.color}
+      fontWeight="normal"
+      {...props}>
+      {tone.label}
+    </BodyText>
+  );
+};
+
+const Reference = ({
+  ticketId,
+  status,
+  statuses = NONE
+}: Pick<ChangeTicketBaseProps, "ticketId" | "status" | "statuses">) => {
+  const statusLabel =
+    statuses.find(option => option.value === status)?.label ?? status;
+  if (!ticketId && !statusLabel) {
+    return null;
+  }
+
+  return (
+    <View flexDirection="row" flexWrap="wrap" alignItems="center" gap="lg">
+      {ticketId ? (
+        <BodyText
+          render="span"
+          size="sm"
+          color="ink"
+          fontFamily="code"
+          fontWeight="normal"
+          lineHeight={1.6}>
+          {ticketId}
+        </BodyText>
+      ) : null}
+      {statusLabel ? (
+        <Tag size="sm" variant="tertiary" aria-label={`Status: ${statusLabel}`}>
+          <Tag.Text>{statusLabel}</Tag.Text>
+        </Tag>
+      ) : null}
+    </View>
+  );
+};
+
+const Section = ({
+  title,
+  action,
+  children
+}: {
+  title: string;
+  action?: ReactNode;
+  children?: ReactNode;
+}) => (
+  <View render="section" gap="xl">
+    <View
+      flexDirection="row"
+      alignItems="center"
+      justifyContent="space-between"
+      gap="lg"
+      // A section with a button lines its title up with one without.
+      minHeight={32}>
+      <BodyText render="h3" size="sm" color="ink" fontWeight="medium">
+        {title}
+      </BodyText>
+      {action}
+    </View>
+    {children}
+  </View>
+);
+
+const Placeholder = ({ children }: { children: ReactNode }) => (
+  <BodyText size="sm" color="ink" fontWeight="normal">
+    {children}
+  </BodyText>
+);
+
+const Detail = ({
+  label,
+  children
+}: {
+  label: string;
+  children: ReactNode;
+}) => (
+  <View
+    flexDirection="row"
+    alignItems="center"
+    justifyContent="space-between"
+    gap="2xl"
+    paddingVertical="xl"
+    borderBottomWidth={1}
+    borderColor="hairline">
+    <BodyText render="dt" size="sm" color="ink" fontWeight="normal">
+      {label}
+    </BodyText>
+    <View
+      render="dd"
+      marginLeft={0}
+      flexDirection="row"
+      alignItems="center"
+      gap="md"
+      minWidth={0}>
+      {children}
+    </View>
+  </View>
+);
+
+const DetailText = ({ children }: { children: ReactNode }) => (
+  <BodyText
+    render="span"
+    size="sm"
+    color="emphasis"
+    fontWeight="normal"
+    numberOfLines={1}>
+    {children}
+  </BodyText>
+);
+
+const LinkKindIcon = ({ kind }: { kind: ChangeTicketLinkKind }) => {
+  const { label, icon: Icon } = LINK_KINDS[kind];
+
+  return (
+    <Text display="flex" color="ink" role="img" aria-label={label}>
+      <Icon
+        aria-hidden={true}
+        size={16}
+        color="currentColor"
+        animated={false}
+      />
+    </Text>
+  );
+};
+
+const LinkMenu = ({
+  options,
+  onLink
+}: {
+  options: ChangeTicketLink[];
+  onLink: (link: ChangeTicketLink) => void;
+}) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <ContextMenu
+      size="sm"
+      open={open}
+      onOpenChange={setOpen}
+      onValueChange={(reference: string) => {
+        setOpen(false);
+        const link = options.find(option => option.reference === reference);
+        if (link) onLink(link);
+      }}>
+      <ContextMenu.Trigger asChild={true}>
+        <Button variant="ghost" size="sm" flexGrow={0}>
+          <Button.Icon>
+            <LinkIcon />
+          </Button.Icon>
+          <Button.Text>Link</Button.Text>
+        </Button>
+      </ContextMenu.Trigger>
+      <ContextMenu.Content minWidth={280} maxWidth={400}>
+        <ContextMenu.Content.ScrollView>
+          {options.map(option => (
+            <ContextMenu.Item
+              key={option.reference}
+              value={option.reference}
+              aria-label={`${LINK_KINDS[option.kind].label} ${option.reference}: ${option.title}`}>
+              <ContextMenu.Item.Icon>
+                <LinkKindIcon kind={option.kind} />
+              </ContextMenu.Item.Icon>
+              <ContextMenu.Item.Label>
+                {`${option.reference} ${option.title}`}
+              </ContextMenu.Item.Label>
+            </ContextMenu.Item>
+          ))}
+        </ContextMenu.Content.ScrollView>
+      </ContextMenu.Content>
+    </ContextMenu>
+  );
+};
+
+const LinkRow = ({
+  link,
+  onUnlink
+}: {
+  link: ChangeTicketLink;
+  onUnlink?: (link: ChangeTicketLink) => void;
+}) => (
+  <View
+    role="listitem"
+    flexDirection="row"
+    alignItems="center"
+    gap="lg"
+    minWidth={0}>
+    <LinkKindIcon kind={link.kind} />
+    <BodyText
+      render="span"
+      size="sm"
+      color="ink"
+      fontFamily="code"
+      fontWeight="normal"
+      lineHeight={1.6}
+      flexShrink={0}>
+      {link.reference}
+    </BodyText>
+    <View flex={1} minWidth={0}>
+      {link.href ? (
+        <Link href={link.href} size="sm" numberOfLines={1}>
+          {link.title}
+        </Link>
+      ) : (
+        <BodyText
+          size="sm"
+          color="emphasis"
+          fontWeight="normal"
+          numberOfLines={1}>
+          {link.title}
+        </BodyText>
+      )}
+    </View>
+    {onUnlink ? (
+      <Button
+        aria-label={`Unlink ${link.reference}`}
+        tooltip={`Unlink ${link.reference}`}
+        variant="ghost"
+        size="sm"
+        circular={true}
+        flexGrow={0}
+        onPress={() => onUnlink(link)}>
+        <Button.Icon>
+          <Close />
+        </Button.Icon>
+      </Button>
+    ) : null}
+  </View>
+);
+
+const CommentRow = ({
+  comment,
+  now
+}: {
+  comment: ChangeTicketComment;
+  now: number;
+}) => {
+  const date = new Date(comment.date);
+
+  return (
+    <View role="listitem" gap="md">
+      <View
+        flexDirection="row"
+        flexWrap="wrap"
+        alignItems="center"
+        columnGap="lg"
+        rowGap="xs">
+        <Avatar
+          size="xs"
+          name={comment.author.name}
+          src={comment.author.avatar}
+        />
+        <BodyText render="span" size="sm" color="emphasis" fontWeight="medium">
+          {comment.author.name}
+        </BodyText>
+        <BodyText
+          render="time"
+          {...({ dateTime: date.toISOString() } as object)}
+          size="xs"
+          color="ink"
+          fontWeight="normal">
+          {/* `now` ticks each minute, so a comment just posted can be after it. */}
+          {formatRelativeTime(date, Math.max(now, date.getTime()))}
+        </BodyText>
+      </View>
+      <BodyText size="sm" color="ink" fontWeight="normal">
+        {comment.message}
+      </BodyText>
+    </View>
+  );
+};
+
+/** Everything under the title, shared by `ChangeTicket` and its drawer. */
+const Body = ({
+  ticketId,
+  status,
+  statuses = NONE,
+  onStatusChange,
+  priority,
+  assignee,
+  estimate,
+  description,
+  attachments = NONE,
+  onAttach,
+  onRemoveAttachment,
+  links = NONE,
+  linkOptions = NONE,
+  onLink,
+  onUnlink,
+  comments = NONE,
+  onComment
+}: ChangeTicketBaseProps) => {
+  const now = useNow();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  // Picking files opens the browser's file dialog, so only the web has it.
+  const canAttach = isWeb && Boolean(onAttach);
+  const linkable = linkOptions.filter(
+    option =>
+      option.reference !== ticketId &&
+      !links.some(link => link.reference === option.reference)
+  );
+
+  return (
+    <View gap="5xl">
+      <View render="dl" marginVertical={0}>
+        <Detail label="Assignee">
+          {assignee ? (
+            <>
+              <Avatar size="2xs" name={assignee.name} src={assignee.avatar} />
+              <DetailText>{assignee.name}</DetailText>
+            </>
+          ) : (
+            <DetailText>Unassigned</DetailText>
+          )}
+        </Detail>
+        {priority ? (
+          <Detail label="Priority">
+            <ChangeTicketPriorityLabel priority={priority} />
+          </Detail>
+        ) : null}
+        {estimate === undefined ? null : (
+          <Detail label="Estimate">
+            <DetailText>{formatPoints(estimate)}</DetailText>
+          </Detail>
+        )}
+      </View>
+
+      {onStatusChange && statuses.length > 1 ? (
+        <Section title="Move to">
+          <View
+            role="group"
+            aria-label="Move to"
+            flexDirection="row"
+            flexWrap="wrap"
+            gap="lg">
+            {statuses.map(option => {
+              const current = option.value === status;
+
+              return (
+                <Button
+                  key={option.value}
+                  aria-pressed={current}
+                  variant={current ? "primary" : "tertiary"}
+                  size="sm"
+                  // Two to a row.
+                  flexGrow={1}
+                  flexBasis="40%"
+                  onPress={() => {
+                    if (!current) onStatusChange(option.value);
+                  }}>
+                  <Button.Text>{option.label}</Button.Text>
+                </Button>
+              );
+            })}
+          </View>
+        </Section>
+      ) : null}
+
+      {description ? (
+        <BodyText size="sm" color="emphasis" fontWeight="normal">
+          {description}
+        </BodyText>
+      ) : null}
+
+      {attachments.length > 0 || canAttach ? (
+        <Section
+          title="Attachments"
+          action={
+            canAttach ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                flexGrow={0}
+                onPress={() => fileInputRef.current?.click()}>
+                <Button.Icon>
+                  <Paperclip />
+                </Button.Icon>
+                <Button.Text>Attach</Button.Text>
+              </Button>
+            ) : null
+          }>
+          {canAttach ? (
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple={true}
+              // Not `hidden`: global CSS can override that attribute.
+              style={{ display: "none" }}
+              tabIndex={-1}
+              onChange={event => {
+                const files = Array.from(event.currentTarget.files ?? []);
+                if (files.length > 0) onAttach?.(files);
+                // The same file can be picked again after it is removed.
+                event.currentTarget.value = "";
+              }}
+            />
+          ) : null}
+          {attachments.length === 0 ? (
+            <Placeholder>No attachments.</Placeholder>
+          ) : (
+            <View role="list" flexDirection="row" flexWrap="wrap" gap="lg">
+              {attachments.map(({ id, ...attachment }) => (
+                <View key={id} role="listitem" maxWidth="100%">
+                  <Attachment
+                    {...attachment}
+                    controlSize="sm"
+                    onRemove={
+                      onRemoveAttachment
+                        ? () => onRemoveAttachment({ id, ...attachment })
+                        : undefined
+                    }
+                  />
+                </View>
+              ))}
+            </View>
+          )}
+        </Section>
+      ) : null}
+
+      {links.length > 0 || onLink ? (
+        <Section
+          title="Links"
+          action={
+            onLink && linkable.length > 0 ? (
+              <LinkMenu options={linkable} onLink={onLink} />
+            ) : null
+          }>
+          {links.length === 0 ? (
+            <Placeholder>No linked tickets or incidents.</Placeholder>
+          ) : (
+            <View role="list" gap="md">
+              {links.map(link => (
+                <LinkRow key={link.reference} link={link} onUnlink={onUnlink} />
+              ))}
+            </View>
+          )}
+        </Section>
+      ) : null}
+
+      <Section title="Activity">
+        {comments.length === 0 ? (
+          <Placeholder>No comments yet.</Placeholder>
+        ) : (
+          <View role="list" gap="3xl">
+            {comments.map(comment => (
+              <CommentRow key={comment.id} comment={comment} now={now} />
+            ))}
+          </View>
+        )}
+        {onComment ? (
+          <PromptInput
+            onSubmit={async (message: PromptInputMessage) =>
+              onComment(message.text)
+            }>
+            <PromptInput.Textarea
+              aria-label="Comment"
+              placeholder="Add a comment..."
+            />
+            <PromptInput.Footer>
+              <PromptInput.Tools />
+              <PromptInput.Submit
+                tooltip="Post comment"
+                aria-label="Post comment"
+              />
+            </PromptInput.Footer>
+          </PromptInput>
+        ) : null}
+      </Section>
+    </View>
+  );
+};
+
+/**
+ * A change ticket on its own card: the reference and status, the title, the
+ * assignee, priority and estimate, Move to buttons for the status, the
+ * description, attachments, links to other tickets and incidents, and the
+ * activity with a box to comment. `ChangeTicketDrawer` shows the same ticket
+ * in a drawer.
+ */
+export const ChangeTicket = ({
+  ticketId,
+  title,
+  status,
+  statuses,
+  onStatusChange,
+  priority,
+  assignee,
+  estimate,
+  description,
+  attachments,
+  onAttach,
+  onRemoveAttachment,
+  links,
+  linkOptions,
+  onLink,
+  onUnlink,
+  comments,
+  onComment,
+  ...props
+}: ChangeTicketProps) => {
+  const titleId = useId();
+
+  return (
+    <View
+      render="article"
+      aria-labelledby={titleId}
+      gap="5xl"
+      paddingHorizontal="5xl"
+      paddingVertical="4xl"
+      borderRadius="container"
+      borderWidth={1}
+      borderColor="hairline"
+      backgroundColor="elevated"
+      {...props}>
+      <View render="header" gap="md">
+        <Reference ticketId={ticketId} status={status} statuses={statuses} />
+        <BodyText
+          id={titleId}
+          render="h2"
+          size="lg"
+          color="emphasis"
+          fontWeight="medium">
+          {title}
+        </BodyText>
+      </View>
+      <Body
+        ticketId={ticketId}
+        title={title}
+        status={status}
+        statuses={statuses}
+        onStatusChange={onStatusChange}
+        priority={priority}
+        assignee={assignee}
+        estimate={estimate}
+        description={description}
+        attachments={attachments}
+        onAttach={onAttach}
+        onRemoveAttachment={onRemoveAttachment}
+        links={links}
+        linkOptions={linkOptions}
+        onLink={onLink}
+        onUnlink={onUnlink}
+        comments={comments}
+        onComment={onComment}
+      />
+    </View>
+  );
+};
+
+/**
+ * A `ChangeTicket` in a drawer from the right edge, which `KanbanBoard` opens
+ * when a card is pressed. The reference, status and title stay pinned above
+ * the rest, which scrolls.
+ */
+export const ChangeTicketDrawer = ({
+  open,
+  onOpenChange,
+  ...ticket
+}: ChangeTicketDrawerProps) => {
+  // Opened without a trigger, focus would land on the page when it closes.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  return (
+    <Drawer size="sm" open={open} onOpenChange={onOpenChange}>
+      <Drawer.Overlay />
+      <Drawer.Frame
+        // Typed off `Drawer.Frame`, but passed on to the dialog content.
+        {...({
+          onOpenAutoFocus: () => {
+            if (typeof document !== "undefined") {
+              returnFocusRef.current = document.activeElement as HTMLElement;
+            }
+          },
+          onCloseAutoFocus: (focusEvent: { cancel: () => void }) => {
+            const element = returnFocusRef.current;
+            // An element rendered again elsewhere since (such as a board card
+            // moved to another lane) is found by its id.
+            const target = element?.isConnected
+              ? element
+              : element?.id
+                ? document.getElementById(element.id)
+                : null;
+            if (target) {
+              focusEvent.cancel();
+              target.focus();
+            }
+          }
+        } as object)}>
+        <Drawer.Handle />
+        <Drawer.Content>
+          <Drawer.Header closable={true}>
+            <Reference
+              ticketId={ticket.ticketId}
+              status={ticket.status}
+              statuses={ticket.statuses}
+            />
+            <Drawer.Title>{ticket.title}</Drawer.Title>
+          </Drawer.Header>
+          <Body {...ticket} />
+        </Drawer.Content>
+      </Drawer.Frame>
+    </Drawer>
+  );
+};
