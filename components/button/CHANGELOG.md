@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.145](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.145) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.136**
+- Updated **container** to **v0.6.143**
+- Updated **helpers** to **v0.3.138**
+- Updated **icons** to **v0.0.139**
+- Updated **ripple-animation** to **v0.0.113**
+- Updated **tooltip** to **v0.5.144**
+
 ## [0.6.144](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.144) (12/09/2026)
 
 ### Updated Dependencies

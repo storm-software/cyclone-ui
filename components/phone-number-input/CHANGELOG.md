@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Phone Number Input
 
+## [0.0.151](https://github.com/storm-software/cyclone-ui/releases/tag/phone-number-input%400.0.151) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **context-menu** to **v0.0.137**
+- Updated **field** to **v0.5.148**
+- Updated **form** to **v0.9.140**
+- Updated **helpers** to **v0.3.138**
+- Updated **input** to **v0.6.148**
+- Updated **search-input** to **v0.1.150**
+
 ## [0.0.150](https://github.com/storm-software/cyclone-ui/releases/tag/phone-number-input%400.0.150) (12/09/2026)
 
 ### Bug Fixes

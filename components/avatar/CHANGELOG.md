@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.75) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.145**
+- Updated **body-text** to **v0.5.136**
+- Updated **button** to **v0.6.145**
+- Updated **icons** to **v0.0.139**
+- Updated **link** to **v0.5.145**
+- Updated **modal** to **v0.0.112**
+- Updated **popover** to **v0.5.147**
+- Updated **slider** to **v0.0.144**
+- Updated **spinner** to **v0.5.136**
+
 ## [0.0.74](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.74) (12/09/2026)
 
 ### Updated Dependencies

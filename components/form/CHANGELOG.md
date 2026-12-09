@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.140](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.140) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.140**
+- Updated **tokens** to **v0.3.125**
+
 ## [0.9.139](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.139) (12/09/2026)
 
 ### Updated Dependencies

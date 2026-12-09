@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.139) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.138**
+
 ## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.138) (12/09/2026)
 
 ### Updated Dependencies

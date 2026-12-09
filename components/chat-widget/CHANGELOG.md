@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - Chat Widget
 
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.15) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.28**
+- Updated **avatar** to **v0.0.75**
+- Updated **badge** to **v0.3.145**
+- Updated **body-text** to **v0.5.136**
+- Updated **button** to **v0.6.145**
+- Updated **chat** to **v0.0.31**
+- Updated **container** to **v0.6.143**
+- Updated **context-menu** to **v0.0.137**
+- Updated **icons** to **v0.0.139**
+- Updated **prompt-input** to **v0.0.39**
+- Updated **prompt-message** to **v0.0.39**
+- Updated **suggestion** to **v0.0.39**
+- Updated **trace** to **v0.0.38**
+
 ## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.14) (12/09/2026)
 
 ### Updated Dependencies

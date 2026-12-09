@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.138](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.138) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
 ## [0.3.122](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.122) (12/05/2026)
 
 ### Features

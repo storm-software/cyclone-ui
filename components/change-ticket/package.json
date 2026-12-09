@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/change-ticket",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
   "description": "A change ticket's details: the reference, status and title, the assignee, priority and estimate, Move to buttons for the status, the description, file attachments, links to other tickets and incidents (a Link menu and unlink buttons), and the activity with a box to comment. ChangeTicket shows it on its own card, and ChangeTicketDrawer in a drawer, as KanbanBoard does when a card is pressed.",
   "repository": {

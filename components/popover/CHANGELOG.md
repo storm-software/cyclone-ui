@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Popover
 
+## [0.5.147](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.147) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.136**
+- Updated **button** to **v0.6.145**
+- Updated **container** to **v0.6.143**
+- Updated **heading-text** to **v0.5.137**
+- Updated **scroll-view** to **v0.5.144**
+- Updated **sheet** to **v0.0.146**
+
 ## [0.5.146](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.146) (12/09/2026)
 
 ### Updated Dependencies

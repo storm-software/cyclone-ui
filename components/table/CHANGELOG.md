@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.140](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.140) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolved issue with invalid package name ([130f0bbcc](https://github.com/storm-software/cyclone-ui/commit/130f0bbcc))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.75**
+- Updated **body-text** to **v0.5.136**
+- Updated **heading-text** to **v0.5.137**
+- Updated **helpers** to **v0.3.138**
+- Updated **icons** to **v0.0.139**
+- Updated **progress** to **v0.5.136**
+
 ## [0.4.139](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.139) (12/09/2026)
 
 ### Bug Fixes
