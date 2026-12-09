@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.120) (12/08/2026)
+
+### Bug Fixes
+
+- **schedule:** Added 24 hour schedules support ([0d47fbc97](https://github.com/storm-software/cyclone-ui/commit/0d47fbc97))
+
 ## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.117) (12/08/2026)
 
 ### Features

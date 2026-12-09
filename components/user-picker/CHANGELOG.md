@@ -1,0 +1,18 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - User Picker
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/user-picker%400.0.2) (12/08/2026)
+
+### Bug Fixes
+
+- **schedule:** Added 24 hour schedules support ([0d47fbc97](https://github.com/storm-software/cyclone-ui/commit/0d47fbc97))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.69**
+- Updated **context-menu** to **v0.0.131**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **icons** to **v0.0.133**
+- Updated **multi-input** to **v0.0.11**

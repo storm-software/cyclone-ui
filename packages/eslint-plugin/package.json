@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/eslint-plugin",
-  "version": "0.0.119",
+  "version": "0.0.120",
   "type": "module",
   "description": "Cyclone UI ESLint plugin package",
   "repository": {

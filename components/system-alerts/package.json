@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/system-alerts",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "type": "module",
   "description": "An inbox of recent system alerts: counts of firing and pending alerts, All, Firing, Pending and Resolved filters and a search over rules and services. Each alert shows its severity, service and rule, a link to its incident when it has one, its latest samples as small bars colored where they cross the threshold, its value and how long it has fired. Pressing an alert shows its details, with Mark resolved and Silence buttons.",
   "repository": {

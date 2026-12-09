@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Timeline
 
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/timeline%400.0.128) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+
 ## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/timeline%400.0.127) (12/08/2026)
 
 ### Updated Dependencies

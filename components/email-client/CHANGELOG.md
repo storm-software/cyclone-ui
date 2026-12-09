@@ -2,6 +2,54 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.30) (12/08/2026)
+
+### Bug Fixes
+
+- **schedule:** Added 24 hour schedules support ([0d47fbc97](https://github.com/storm-software/cyclone-ui/commit/0d47fbc97))
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.140**
+- Updated **alert-dialog** to **v0.4.141**
+- Updated **attachment** to **v0.0.22**
+- Updated **avatar** to **v0.0.69**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **chat** to **v0.0.25**
+- Updated **collapsible** to **v0.3.134**
+- Updated **context-menu** to **v0.0.131**
+- Updated **copy-button** to **v0.0.51**
+- Updated **date-picker** to **v0.5.144**
+- Updated **dropdown-button** to **v0.0.82**
+- Updated **empty** to **v0.0.12**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **input** to **v0.6.142**
+- Updated **modal** to **v0.0.106**
+- Updated **navigation-sidebar** to **v0.0.75**
+- Updated **pagination** to **v0.8.139**
+- Updated **popover** to **v0.5.141**
+- Updated **prompt-input** to **v0.0.33**
+- Updated **prompt-message** to **v0.0.33**
+- Updated **rich-text-editor** to **v0.0.15**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **select** to **v0.6.144**
+- Updated **skeleton** to **v0.0.114**
+- Updated **spinner** to **v0.5.130**
+- Updated **state** to **v0.0.134**
+- Updated **suggestion** to **v0.0.33**
+- Updated **text-area** to **v0.1.143**
+- Updated **time-picker** to **v0.0.129**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+- Updated **tooltip** to **v0.5.138**
+- Updated **topographic-background** to **v0.0.61**
+- Updated **trace** to **v0.0.32**
+- Updated **user-picker** to **v0.0.2**
+
 ## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.29) (12/08/2026)
 
 ### Features
