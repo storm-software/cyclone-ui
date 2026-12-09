@@ -36,8 +36,9 @@ import {
   Confirm as ConfirmIcon,
   Folder,
   FolderPlus,
-  Grid3,
+  GalleryView,
   List,
+  Refresh,
   Search,
   Trash,
   Upload
@@ -47,8 +48,8 @@ import { Modal } from "@cyclone-ui/modal";
 import { Progress } from "@cyclone-ui/progress";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Spinner } from "@cyclone-ui/spinner";
-import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
+import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
@@ -81,6 +82,17 @@ const DELETE_BATCH_SIZE = 1000;
 
 const NO_FILES: FileManagerObject[] = [];
 const NO_FOLDERS: string[] = [];
+
+// The arrow turns counter-clockwise: once per press, and on a loop while the
+// folder reloads. Off for reduced motion.
+const REFRESH_STYLES = `
+@keyframes cyclone-file-refresh { to { transform: rotate(-360deg); } }
+.cyclone-file-refresh-once svg { animation: cyclone-file-refresh 600ms ease-in-out; }
+.cyclone-file-refresh-loop svg { animation: cyclone-file-refresh 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-file-refresh-once svg, .cyclone-file-refresh-loop svg { animation: none; }
+}
+`;
 
 interface UploadItem {
   id: number;
@@ -578,6 +590,7 @@ export const FileManager = ({
   const [notice, setNotice] = useState<{ id: number; message: string } | null>(
     null
   );
+  const [spinning, setSpinning] = useState(false);
   const showError = (error: unknown) =>
     setNotice({ id: Date.now(), message: getFileManagerErrorMessage(error) });
 
@@ -1062,22 +1075,43 @@ export const FileManager = ({
               ))}
             </Breadcrumb>
           </View>
-          <Button
-            variant="ghost"
-            size="sm"
-            flexGrow={0}
-            disabled={state?.loading}
-            onPress={() => void refresh(prefix)}>
-            {state?.loading && listing ? (
+          <style href="cyclone-file-refresh" precedence="cyclone-ui">
+            {REFRESH_STYLES}
+          </style>
+          {state?.loading && !listing ? (
+            <Spinner size="small" />
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              flexGrow={0}
+              disabled={state?.loading}
+              className={
+                state?.loading
+                  ? "cyclone-file-refresh-loop"
+                  : spinning
+                    ? "cyclone-file-refresh-once"
+                    : undefined
+              }
+              // A loop that starts mid-spin ends it, so it doesn't spin again after.
+              {...({
+                onAnimationEnd: () => setSpinning(false),
+                onAnimationIteration: () => setSpinning(false)
+              } as object)}
+              onPress={() => {
+                setSpinning(true);
+                void refresh(prefix);
+              }}>
               <Button.Icon>
-                <Spinner size="small" />
+                <Refresh />
               </Button.Icon>
-            ) : null}
-            <Button.Text>Refresh</Button.Text>
-          </Button>
+              <Button.Text display="flex max-sm:none">Refresh</Button.Text>
+            </Button>
+          )}
           <ToggleGroup
             aria-label="View"
             size="sm"
+            borderless={true}
             allowEmpty={false}
             value={view}
             onValueChange={next => {
@@ -1088,7 +1122,7 @@ export const FileManager = ({
             {(
               [
                 ["list", "List view", List],
-                ["gallery", "Gallery view", Grid3]
+                ["gallery", "Gallery view", GalleryView]
               ] as const
             ).map(([value, label, Icon]) => (
               <ToggleGroup.Item key={value} value={value} aria-label={label}>
@@ -1096,6 +1130,7 @@ export const FileManager = ({
                   <Icon
                     size={16}
                     color={pressed ? "emphasis-active" : "ink-inactive"}
+                    variant="filled"
                   />
                 )}
               </ToggleGroup.Item>

@@ -18,7 +18,7 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../empty"
+      "path": "../toggle-group"
     },
     {
       "path": "../table"
@@ -58,6 +58,9 @@
     },
     {
       "path": "../field"
+    },
+    {
+      "path": "../empty"
     },
     {
       "path": "../data-table"

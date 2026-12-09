@@ -3035,6 +3035,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Fullscreen.tsx` | `component` |  |
 | `../../components/icons/src/icons/Funds.tsx` | `component` |  |
 | `../../components/icons/src/icons/Gallery.tsx` | `component` |  |
+| `../../components/icons/src/icons/GalleryView.tsx`| `component` |  |
 | `../../components/icons/src/icons/Gauge.tsx` | `component` |  |
 | `../../components/icons/src/icons/GaugeEmpty.tsx` | `component` |  |
 | `../../components/icons/src/icons/GaugeFull.tsx` | `component` |  |
@@ -3324,7 +3325,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/PaintDrop.tsx` | `component` |  |
 | `../../components/icons/src/icons/PaintDropHalf.tsx` | `component` |  |
 | `../../components/icons/src/icons/Palette.tsx` | `component` |  |
-| `../../components/icons/src/icons/PaletteSwatchVariant.tsx` | `component` |  |
+| `../../components/icons/src/icons/PaletteSwatch.tsx`        | `component` |  |
 | `../../components/icons/src/icons/Pandas.tsx` | `component` |  |
 | `../../components/icons/src/icons/Paperclip.tsx` | `component` |  |
 | `../../components/icons/src/icons/Paragraph.tsx` | `component` |  |
@@ -3409,6 +3410,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Reddit2.tsx` | `component` |  |
 | `../../components/icons/src/icons/RedditCircle.tsx` | `component` |  |
 | `../../components/icons/src/icons/RedHat.tsx` | `component` |  |
+| `../../components/icons/src/icons/Refresh.tsx` | `component` |  |
 | `../../components/icons/src/icons/Regex.tsx` | `component` |  |
 | `../../components/icons/src/icons/Remove.tsx` | `component` |  |
 | `../../components/icons/src/icons/Render.tsx` | `component` |  |
@@ -3436,8 +3438,8 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Safe2.tsx` | `component` |  |
 | `../../components/icons/src/icons/SafeSquare.tsx` | `component` |  |
 | `../../components/icons/src/icons/Sap.tsx` | `component` |  |
+| `../../components/icons/src/icons/Satellite.tsx`        | `component` |  |
 | `../../components/icons/src/icons/SatelliteUplink.tsx` | `component` |  |
-| `../../components/icons/src/icons/SatelliteVariant.tsx` | `component` |  |
 | `../../components/icons/src/icons/Save.tsx` | `component` |  |
 | `../../components/icons/src/icons/Save2.tsx` | `component` |  |
 | `../../components/icons/src/icons/SaveAll.tsx` | `component` |  |
@@ -3595,10 +3597,9 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/VerifiedBadge.tsx` | `component` |  |
 | `../../components/icons/src/icons/Video.tsx` | `component` |  |
 | `../../components/icons/src/icons/VideoOff.tsx` | `component` |  |
-| `../../components/icons/src/icons/VisualStudio.tsx` | `component` |  |
+| `../../components/icons/src/icons/VisualStudio.tsx`        | `component` |  |
 | `../../components/icons/src/icons/VisualStudioAppCenter.tsx` | `component` |  |
 | `../../components/icons/src/icons/VisualStudioCode.tsx` | `component` |  |
-| `../../components/icons/src/icons/VisualStudioVariant.tsx` | `component` |  |
 | `../../components/icons/src/icons/Visx.tsx` | `component` |  |
 | `../../components/icons/src/icons/Vite.tsx` | `component` |  |
 | `../../components/icons/src/icons/Vitest.tsx` | `component` |  |
