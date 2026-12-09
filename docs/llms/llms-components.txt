@@ -840,11 +840,11 @@ A change ticket's details: the reference, status and title, the assignee, priori
 - `@cyclone-ui/drawer`: `workspace:*`
 - `@cyclone-ui/eyebrow-text`: `workspace:*`
 - `@cyclone-ui/heading-text`: `workspace:*`
+- `@cyclone-ui/helpers`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
 - `@cyclone-ui/link`: `workspace:*`
 - `@cyclone-ui/prompt-input`: `workspace:*`
 - `@cyclone-ui/tag`: `workspace:*`
-- `@cyclone-ui/utilities`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 
 ### Development Dependencies
@@ -2989,6 +2989,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/ExchangeCny.tsx` | `component` |  |
 | `../../components/icons/src/icons/ExchangeDollar.tsx` | `component` |  |
 | `../../components/icons/src/icons/ExchangeFunds.tsx` | `component` |  |
+| `../../components/icons/src/icons/Exclamation.tsx` | `component` |  |
 | `../../components/icons/src/icons/Expo.tsx` | `component` |  |
 | `../../components/icons/src/icons/ExternalLink.tsx` | `component` |  |
 | `../../components/icons/src/icons/ExternalLinkRounded.tsx` | `component` |  |
@@ -6026,9 +6027,9 @@ A Table compound component with Header, Body, Row, Cell, HeaderCell and Footer p
 
 - `@cyclone-ui/body-text`: `workspace:*`
 - `@cyclone-ui/heading-text`: `workspace:*`
+- `@cyclone-ui/helpers`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
 - `@cyclone-ui/progress`: `workspace:*`
-- `@cyclone-ui/utilities`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 - `@tamagui/stacks`: `catalog:`
 - `react-native-svg`: `catalog:`

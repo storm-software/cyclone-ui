@@ -315,24 +315,14 @@ const PersonRow = ({
   person: IncidentPerson;
   detail?: string;
 }) => (
-  <View flexDirection="row" alignItems="center" gap="2xl" minWidth={0}>
-    <Avatar
-      size="sm"
-      name={person.name}
-      src={person.avatar}
-      agent={person.agent}
-    />
-    <View flex={1} minWidth={0}>
-      <BodyText size="sm" color="emphasis" numberOfLines={1}>
-        {person.name}
-      </BodyText>
-      {detail ? (
-        <BodyText size="xs" color="subtle" numberOfLines={1}>
-          {detail}
-        </BodyText>
-      ) : null}
-    </View>
-  </View>
+  <Avatar
+    size="sm"
+    name={person.name}
+    src={person.avatar}
+    agent={person.agent}
+    showName={true}
+    description={detail || undefined}
+  />
 );
 
 const AgentIcon = () => (

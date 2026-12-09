@@ -32,7 +32,7 @@
       "path": "../body-text"
     },
     {
-      "path": "../../packages/utilities"
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

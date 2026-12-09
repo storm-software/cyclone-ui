@@ -27,6 +27,7 @@
 
 export * from "./form-control";
 export * from "./form-size";
+export * from "./format-relative-time";
 export * from "./get-button-sized";
 export * from "./get-colors";
 export * from "./get-font-sized";

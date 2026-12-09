@@ -21,12 +21,12 @@
 import type { BadgeColor } from "@cyclone-ui/badge";
 import { Badge } from "@cyclone-ui/badge";
 import { BodyText } from "@cyclone-ui/body-text";
-import { Account, Camera } from "@cyclone-ui/icons";
+import { Account, AiGenerate2Alt, Camera } from "@cyclone-ui/icons";
 import { Spinner } from "@cyclone-ui/spinner";
 import { Avatar as TamaguiAvatar } from "@tamagui/avatar";
 import type { GetProps, ViewProps } from "@tamagui/core";
 import { styled, View, withStaticProperties } from "@tamagui/core";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import {
   Children,
   createContext,
@@ -49,6 +49,7 @@ import {
 export type {
   AvatarDetails,
   AvatarDetailsCardProps,
+  AvatarDetailsCardTriggerProps,
   AvatarDetailsItem
 } from "./AvatarDetailsCard";
 // For other triggers of the same card, such as an @-mention of the person.
@@ -60,8 +61,9 @@ export type AvatarSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 // corner radius when not circular, the initials' font size, the fallback and
 // upload icons' `size` tokens, the status dot's `size` token (8, 8, 10, 12,
 // 16, 20 and 26px), the transparent ring around the dot and an `AvatarGroup`'s
-// ring, in pixels, and the frame's width in pixels, which an `AvatarGroup`'s
-// spacing is a fraction of.
+// ring, in pixels, the frame's width in pixels, which an `AvatarGroup`'s
+// spacing is a fraction of, and, for `showName`, the name's and description's
+// font sizes, the gap beside the frame and the AI icon's size in pixels.
 const AVATAR_SIZES = {
   // Fits a pill in a small form control, such as a `MultiInput`'s.
   "2xs": {
@@ -72,7 +74,11 @@ const AVATAR_SIZES = {
     upload: "md",
     dot: "sm",
     ring: 1,
-    px: 18
+    px: 18,
+    name: "sm",
+    description: "xs",
+    gap: "md",
+    agentIcon: 14
   },
   xs: {
     frame: "6xl",
@@ -82,7 +88,11 @@ const AVATAR_SIZES = {
     upload: "lg",
     dot: "sm",
     ring: 2,
-    px: 24
+    px: 24,
+    name: "sm",
+    description: "xs",
+    gap: "lg",
+    agentIcon: 14
   },
   sm: {
     frame: "8xl",
@@ -92,7 +102,11 @@ const AVATAR_SIZES = {
     upload: "2xl",
     dot: "md",
     ring: 2,
-    px: 32
+    px: 32,
+    name: "sm",
+    description: "xs",
+    gap: "xl",
+    agentIcon: 16
   },
   md: {
     frame: "10xl",
@@ -102,7 +116,11 @@ const AVATAR_SIZES = {
     upload: "4xl",
     dot: "lg",
     ring: 2,
-    px: 42
+    px: 42,
+    name: "md",
+    description: "sm",
+    gap: "2xl",
+    agentIcon: 18
   },
   lg: {
     frame: "13xl",
@@ -112,7 +130,11 @@ const AVATAR_SIZES = {
     upload: "6xl",
     dot: "2xl",
     ring: 3,
-    px: 62
+    px: 62,
+    name: "lg",
+    description: "sm",
+    gap: "3xl",
+    agentIcon: 20
   },
   xl: {
     frame: "16xl",
@@ -122,7 +144,11 @@ const AVATAR_SIZES = {
     upload: "8xl",
     dot: "4xl",
     ring: 4,
-    px: 92
+    px: 92,
+    name: "xl",
+    description: "md",
+    gap: "4xl",
+    agentIcon: 24
   },
   "2xl": {
     frame: "20xl",
@@ -132,7 +158,11 @@ const AVATAR_SIZES = {
     upload: "10xl",
     dot: "7xl",
     ring: 5,
-    px: 132
+    px: 132,
+    name: "2xl",
+    description: "lg",
+    gap: "5xl",
+    agentIcon: 28
   }
 } as const;
 
@@ -196,6 +226,21 @@ export interface AvatarProps extends Omit<
 > {
   /** Content laid over the avatar, under its status dot, such as an overlay button filling it. */
   children?: ReactNode;
+
+  /**
+   * Shows the `name` beside the avatar, sized to match it (with an AI icon for an `agent`). Hovering the name opens the `details` card too. The other props (such as margins) then go to the row of both.
+   *
+   * @defaultValue false
+   */
+  showName?: boolean;
+
+  /** A second, muted line under the shown name, such as an email address or a role. */
+  description?: ReactNode;
+
+  /**
+   * Called when the shown name is pressed, such as to open the person's profile. The name becomes a button, `emphasis-hovered` on hover. The avatar itself still opens the `details` card.
+   */
+  onClick?: () => void;
 
   /** The image URL. The fallback shows while it loads, and when it is missing or fails. */
   src?: string | null;
@@ -276,6 +321,9 @@ export const Avatar = ({
   onUpload,
   details,
   agent = false,
+  showName = false,
+  description,
+  onClick,
   children,
   ...props
 }: AvatarProps) => {
@@ -339,6 +387,17 @@ export const Avatar = ({
   const label = [name, status && statusLabel].filter(Boolean).join(", ");
   // An editable avatar's hover reveals its upload button instead.
   const card = editable ? undefined : details;
+  const named = showName && Boolean(name);
+  // A focusable trigger can't be hidden from screen readers.
+  const unhide = card ? { "aria-hidden": undefined } : {};
+  const trigger = (element: ReactElement, opens?: boolean) =>
+    card ? (
+      <AvatarDetailsCard.Trigger opens={opens}>
+        {element}
+      </AvatarDetailsCard.Trigger>
+    ) : (
+      element
+    );
   // The layers clip themselves (and cut out the status ring), instead of the
   // frame, so the status dot can sit over the frame's edge.
   const layer = {
@@ -374,9 +433,13 @@ export const Avatar = ({
             outlineOffset: 2
           }
         : {})}
-      {...props}
-      // A focusable trigger can't be hidden from screen readers.
-      {...(card ? { "aria-hidden": undefined } : {})}>
+      {...(named
+        ? // The name beside it reads it, unless the picture is a button or
+          // has a status to tell.
+          card || status
+          ? {}
+          : { "aria-hidden": true }
+        : { ...props, ...unhide })}>
       <TamaguiAvatar.Image
         {...layer}
         src={imageSrc}
@@ -477,6 +540,83 @@ export const Avatar = ({
     </TamaguiAvatar>
   );
 
+  const content = named ? (
+    <View
+      flexDirection="row"
+      alignItems="center"
+      gap={sizes.gap}
+      flexShrink={1}
+      minWidth={0}
+      {...props}
+      {...unhide}>
+      {trigger(avatar)}
+      <View flexShrink={1} minWidth={0}>
+        <View flexDirection="row" alignItems="center" gap="md" minWidth={0}>
+          {trigger(
+            <BodyText
+              size={sizes.name}
+              color={onClick ? "emphasis hover:emphasis-hovered" : "emphasis"}
+              fontWeight="medium"
+              textAlign="left"
+              numberOfLines={1}
+              flexShrink={1}
+              {...(onClick
+                ? {
+                    render: "button",
+                    // Not a form's submit button.
+                    type: "button",
+                    padding: 0,
+                    borderWidth: 0,
+                    borderRadius: "sm",
+                    backgroundColor: "transparent",
+                    cursor: "pointer",
+                    outlineWidth: 0,
+                    boxShadow: "focus-visible:ring-offset",
+                    onPress: onClick
+                  }
+                : {
+                    render: "span",
+                    // The card's avatar button beside it reads the name.
+                    ...(card && { "aria-hidden": true })
+                  })}>
+              {name}
+            </BodyText>,
+            // Its press opens the profile instead, or does nothing: the
+            // avatar beside it is the card's button.
+            false
+          )}
+          {agent && (
+            <View
+              theme="discovery"
+              role="img"
+              aria-label="AI agent"
+              display="flex"
+              flexShrink={0}>
+              <AiGenerate2Alt
+                aria-hidden={true}
+                size={sizes.agentIcon}
+                color="primary"
+                animated={false}
+              />
+            </View>
+          )}
+        </View>
+        {description != null && (
+          <BodyText
+            render="span"
+            size={sizes.description}
+            color="subtle"
+            textAlign="left"
+            numberOfLines={1}>
+            {description}
+          </BodyText>
+        )}
+      </View>
+    </View>
+  ) : (
+    trigger(avatar)
+  );
+
   return card ? (
     <AvatarDetailsCard
       details={card}
@@ -497,10 +637,10 @@ export const Avatar = ({
           agent={agent}
         />
       }>
-      {avatar}
+      {content}
     </AvatarDetailsCard>
   ) : (
-    avatar
+    content
   );
 };
 

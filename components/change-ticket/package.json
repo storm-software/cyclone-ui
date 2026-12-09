@@ -26,11 +26,11 @@
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/drawer": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/link": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
-    "@cyclone-ui/utilities": "workspace:*",
     "@tamagui/core": "catalog:"
   },
   "devDependencies": {

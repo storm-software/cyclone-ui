@@ -993,7 +993,7 @@ const Mention = ({ person }: { person: ChatClientAuthor }) => {
           {...presenceProps(person.presence)}
         />
       }>
-      {mention}
+      <AvatarDetailsCard.Trigger>{mention}</AvatarDetailsCard.Trigger>
     </AvatarDetailsCard>
   ) : (
     mention

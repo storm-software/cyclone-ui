@@ -438,6 +438,7 @@ import { ExchangeBox } from "./icons/ExchangeBox";
 import { ExchangeCny } from "./icons/ExchangeCny";
 import { ExchangeDollar } from "./icons/ExchangeDollar";
 import { ExchangeFunds } from "./icons/ExchangeFunds";
+import { Exclamation } from "./icons/Exclamation";
 import { Expo } from "./icons/Expo";
 import { ExternalLink } from "./icons/ExternalLink";
 import { ExternalLinkRounded } from "./icons/ExternalLinkRounded";
@@ -1553,6 +1554,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ExchangeCny,
   ExchangeDollar,
   ExchangeFunds,
+  Exclamation,
   Expo,
   ExternalLink,
   ExternalLinkRounded,

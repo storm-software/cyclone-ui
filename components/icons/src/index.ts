@@ -446,6 +446,7 @@ export { ExchangeBox } from "./icons/ExchangeBox";
 export { ExchangeCny } from "./icons/ExchangeCny";
 export { ExchangeDollar } from "./icons/ExchangeDollar";
 export { ExchangeFunds } from "./icons/ExchangeFunds";
+export { Exclamation } from "./icons/Exclamation";
 export { Expo } from "./icons/Expo";
 export { ExternalLink } from "./icons/ExternalLink";
 export { ExternalLinkRounded } from "./icons/ExternalLinkRounded";

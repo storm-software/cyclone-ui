@@ -4149,6 +4149,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Exclamation.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Expo.tsx",
           "type": "registry:component"
         },

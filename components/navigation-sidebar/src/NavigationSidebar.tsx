@@ -519,14 +519,21 @@ const NavigationSidebarAccount = createStyledHOC(
     forwardedRef
   ) => (
     <NavigationSidebarAccountFrame ref={forwardedRef} {...props}>
-      <NavigationSidebarIdentity
-        title={name}
-        description={description}
-        media={
-          // Hidden from screen readers, which read the name beside it.
-          avatar ?? <Avatar name={name} size="sm" aria-hidden={true} />
-        }
-      />
+      {avatar ? (
+        <NavigationSidebarIdentity
+          title={name}
+          description={description}
+          media={avatar}
+        />
+      ) : (
+        <Avatar
+          name={name}
+          size="sm"
+          showName={true}
+          description={description}
+          flexGrow={1}
+        />
+      )}
       {end}
     </NavigationSidebarAccountFrame>
   ),

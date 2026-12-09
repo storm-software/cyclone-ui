@@ -75,7 +75,11 @@ export interface EmailClientEmail {
   template?: string | null;
   /** The template's props a draft was written with. */
   templateProps?: Record<string, unknown> | null;
-  /** The last email in the conversation was received and not answered. */
+  /**
+   * The conversation was read and its last email, received and not answered,
+   * expects an answer: leave it unset for automated, list or bulk mail and
+   * for mail that only copies (Cc) the mailbox. The List shows a reply arrow.
+   */
   needsReply?: boolean;
   /** The conversation has an unsent reply. */
   hasDraft?: boolean;

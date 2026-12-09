@@ -25,7 +25,7 @@ import { Button } from "@cyclone-ui/button";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import { Watch } from "@cyclone-ui/icons";
 import { TableCellText, TableEmptyCell } from "@cyclone-ui/table";
-import { XStack, YStack } from "@tamagui/stacks";
+import { XStack } from "@tamagui/stacks";
 import type { ColumnDef, Row, RowData } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 
@@ -52,19 +52,13 @@ export const DataTableAvatarCell = ({
   description,
   ...props
 }: DataTableAvatarCellProps) => (
-  <XStack alignItems="center" gap="2xl">
-    {/* Hidden from screen readers, which read the name beside it (unless it
-        opens `details`). */}
-    <Avatar size="sm" name={name} aria-hidden={true} {...props} />
-    <YStack>
-      <TableCellText>{name}</TableCellText>
-      {description != null && (
-        <TableCellText size="xxs" color="subtle">
-          {description}
-        </TableCellText>
-      )}
-    </YStack>
-  </XStack>
+  <Avatar
+    size="sm"
+    name={name}
+    showName={true}
+    description={description}
+    {...props}
+  />
 );
 
 export interface DataTableCopyCellProps {

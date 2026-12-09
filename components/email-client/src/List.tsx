@@ -36,7 +36,7 @@ import {
   Pencil,
   Pin,
   PinOff,
-  Reply,
+  Exclamation,
   Search,
   Send,
   Star,
@@ -258,10 +258,10 @@ const Row = ({
               color="primary"
               role="img"
               aria-label="Needs reply">
-              <Reply
+              <Exclamation
                 aria-hidden={true}
                 size={14}
-                color="currentColor"
+                color="data-red-emphasis"
                 variant="filled"
               />
             </Text>

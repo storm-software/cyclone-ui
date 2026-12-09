@@ -557,7 +557,79 @@ export const DetailsMinimal: Story = {
 };
 
 /**
- * An AI agent's avatar: a `discovery` status dot, and an AI icon in the
+ * `showName` puts the name beside the avatar at a matching size, with an
+ * optional `description` line. Hovering the name opens the `details` card
+ * too, and an `onClick` (such as opening the person's profile) makes the name
+ * a button that turns `emphasis-hovered` on hover.
+ */
+export const WithName: Story = {
+  args: { src: undefined, showName: true, onClick: fn() },
+  render: (args: AvatarProps) => (
+    <View minHeight={480} gap="5xl" alignItems="flex-start">
+      {SIZES.map(size => (
+        <Avatar
+          key={size}
+          {...args}
+          size={size}
+          details={undefined}
+          onClick={undefined}
+        />
+      ))}
+      <Avatar
+        {...args}
+        size="sm"
+        name="Grace Hopper"
+        description="Rear admiral"
+        details={undefined}
+        onClick={undefined}
+      />
+      <Avatar
+        {...args}
+        size="sm"
+        name="Stormie"
+        description="AI agent"
+        agent={true}
+        details={undefined}
+        onClick={undefined}
+      />
+      <Avatar {...args} size="xs" details={DETAILS} />
+    </View>
+  ),
+  play: async ({ args, canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    // The avatar is still the card's button; the name beside it opens the
+    // profile instead.
+    const [avatar, name] = canvas.getAllByRole("button", {
+      name: "Ada Lovelace"
+    }) as [HTMLElement, HTMLElement];
+    await expect(avatar).toHaveTextContent("AL");
+
+    await step("Hovering the name opens the card", async () => {
+      await userEvent.hover(name);
+      await waitFor(async () =>
+        expect(
+          screen.getByText("Annotating the Analytical Engine")
+        ).toBeVisible()
+      );
+      await userEvent.unhover(name);
+      await waitFor(
+        async () =>
+          expect(
+            screen.queryByText("Annotating the Analytical Engine")
+          ).toBeNull(),
+        { timeout: 3000 }
+      );
+    });
+
+    await step("Pressing the name calls onClick", async () => {
+      await userEvent.click(name);
+      await expect(args.onClick).toHaveBeenCalledTimes(1);
+    });
+  }
+};
+
+/**
+ * An AI agent's avatar:a `discovery` status dot, and an AI icon in the
  * top right corner of its details card.
  */
 export const Agent: Story = {

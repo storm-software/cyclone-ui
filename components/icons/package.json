@@ -1755,6 +1755,10 @@
       "import": "./dist/icons/ExchangeFunds.mjs",
       "require": "./dist/icons/ExchangeFunds.cjs"
     },
+    "./icons/Exclamation": {
+      "import": "./dist/icons/Exclamation.mjs",
+      "require": "./dist/icons/Exclamation.cjs"
+    },
     "./icons/Expo": {
       "import": "./dist/icons/Expo.mjs",
       "require": "./dist/icons/Expo.cjs"

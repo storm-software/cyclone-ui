@@ -53,6 +53,20 @@
         "default": "./dist/form-size.mjs"
       }
     },
+    "./format-relative-time": {
+      "require": {
+        "types": "./dist/format-relative-time.d.cts",
+        "default": "./dist/format-relative-time.cjs"
+      },
+      "import": {
+        "types": "./dist/format-relative-time.d.mts",
+        "default": "./dist/format-relative-time.mjs"
+      },
+      "default": {
+        "types": "./dist/format-relative-time.d.mts",
+        "default": "./dist/format-relative-time.mjs"
+      }
+    },
     "./get-button-sized": {
       "require": {
         "types": "./dist/get-button-sized.d.cts",

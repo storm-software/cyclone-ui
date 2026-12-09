@@ -23,10 +23,9 @@ import type { IconProps } from "@cyclone-ui/icons";
 import { AiGenerate2Alt } from "@cyclone-ui/icons";
 import { Popover } from "@cyclone-ui/popover";
 import type { TamaguiElement } from "@tamagui/core";
-import { Text, View } from "@tamagui/core";
-import { usePopperContextSlow } from "@tamagui/popper";
+import { Text, View, withStaticProperties } from "@tamagui/core";
 import type { ComponentType, ReactElement, ReactNode, RefObject } from "react";
-import { useRef, useState } from "react";
+import { createContext, use, useId, useMemo, useRef, useState } from "react";
 
 export interface AvatarDetailsItem {
   /** Shown before the label, such as `AccountGroup` from `@cyclone-ui/icons`. */
@@ -63,35 +62,58 @@ const take = (ref: RefObject<boolean>) => {
   return value;
 };
 
-const AvatarDetailsTrigger = ({
-  open,
-  onPress,
-  children
-}: {
+// The card's scope, which lets several triggers share it, such as an avatar
+// and the name beside it.
+const AvatarDetailsCardContext = createContext<{
+  scope: string;
   open: boolean;
   onPress: (keyboard: boolean) => void;
+} | null>(null);
+
+export interface AvatarDetailsCardTriggerProps {
+  /** The element that opens the card: a `<button>`, or text such as a name. */
   children: ReactElement;
-}) => {
-  // Tamagui's popper wires hover for scoped popovers only; this one is
-  // unscoped, so the trigger reports its hover itself (as `Tooltip.Trigger`).
-  const popper = usePopperContextSlow("");
+
+  /**
+   * Whether a press opens the card. `false` for a trigger whose press does
+   * something else, such as a name that opens the person's profile, or
+   * nothing. Hovering and focusing it still open the card.
+   *
+   * @defaultValue true
+   */
+  opens?: boolean;
+}
+
+/** An element in an `AvatarDetailsCard` that opens it. A card can have several. */
+// eslint-disable-next-line react-refresh/only-export-components -- exported as AvatarDetailsCard.Trigger
+const AvatarDetailsCardTrigger = ({
+  children,
+  opens = true
+}: AvatarDetailsCardTriggerProps) => {
+  const card = use(AvatarDetailsCardContext);
+  if (!card) return children;
 
   return (
     <Popover.Trigger
+      // Scoped: the popper then switches the card to the hovered or focused
+      // trigger, and wires hover itself (it skips unscoped triggers).
+      scope={card.scope}
       asChild={true}
       // A press opens rather than toggles: hovering already opened it.
       disablePressTrigger={true}
       // Tamagui tracks it only for the trigger it last saw hovered, focused
-      // or pressed, so a touch-opened card read as closed.
-      aria-expanded={open}
-      onMouseEnter={event => popper.onHoverReference?.(event.nativeEvent)}
-      onMouseLeave={() => popper.onLeaveReference?.()}
-      onPress={event => {
-        // A keyboard (or screen reader) press is a click without a pointer.
-        onPress(
-          (event as unknown as { detail?: number } | undefined)?.detail === 0
-        );
-      }}>
+      // or pressed, so a touch-opened card read as closed. (The popper's
+      // dialog role stamps it on every trigger, so even one that doesn't
+      // open the card on press has it: focusing that one still opens it.)
+      aria-expanded={card.open}
+      {...(opens && {
+        onPress: (event: unknown) => {
+          // A keyboard (or screen reader) press is a click without a pointer.
+          card.onPress(
+            (event as { detail?: number } | undefined)?.detail === 0
+          );
+        }
+      })}>
       {children}
     </Popover.Trigger>
   );
@@ -104,23 +126,19 @@ export interface AvatarDetailsCardProps {
   /** The larger avatar at the top of the card. */
   avatar: ReactNode;
   /**
-   * The card's trigger, rendered as a `<button>`: the avatar, or another
-   * mention of the person, such as `@name` in a message.
+   * The card's triggers, each in an `AvatarDetailsCard.Trigger`: the avatar,
+   * or another mention of the person, such as `@name` in a message, rendered
+   * as a `<button>`.
    */
-  children: ReactElement;
+  children: ReactNode;
   /** Shows an AI icon in the top right corner: the person is an AI agent. */
   agent?: boolean;
 
   group?: string | true;
 }
 
-/**
- * A hover card with details about a person. It opens when the avatar (or
- * another trigger) is hovered, focused with the keyboard or pressed (touch), and closes on
- * `Escape`, when the pointer leaves or when focus moves away. Pressing the
- * avatar with the keyboard moves focus into the card.
- */
-export const AvatarDetailsCard = ({
+// eslint-disable-next-line react-refresh/only-export-components -- exported as AvatarDetailsCard
+const AvatarDetailsCardFrame = ({
   details,
   name,
   avatar,
@@ -139,9 +157,31 @@ export const AvatarDetailsCard = ({
   // Whether the reader moved into the card with the keyboard.
   const enteredRef = useRef(false);
   const title = username ?? name;
+  const scopeId = useId();
+  const context = useMemo(
+    () => ({
+      scope: scopeId,
+      open,
+      onPress: (keyboard: boolean) => {
+        if (keyboard) {
+          enteredRef.current = true;
+          const body = bodyRef.current as HTMLElement | null;
+          if (open && body) {
+            body.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+          } else {
+            focusOnOpenRef.current = true;
+          }
+        }
+        pinnedRef.current = true;
+        setOpen(true);
+      }
+    }),
+    [scopeId, open]
+  );
 
   return (
     <Popover
+      scope={scopeId}
       hoverable={HOVER}
       group={group}
       placement="bottom-start"
@@ -154,24 +194,11 @@ export const AvatarDetailsCard = ({
         if (!next) pinnedRef.current = false;
         setOpen(next);
       }}>
-      <AvatarDetailsTrigger
-        open={open}
-        onPress={keyboard => {
-          if (keyboard) {
-            enteredRef.current = true;
-            const body = bodyRef.current as HTMLElement | null;
-            if (open && body) {
-              body.querySelector<HTMLElement>(FOCUSABLE)?.focus();
-            } else {
-              focusOnOpenRef.current = true;
-            }
-          }
-          pinnedRef.current = true;
-          setOpen(true);
-        }}>
+      <AvatarDetailsCardContext value={context}>
         {children}
-      </AvatarDetailsTrigger>
+      </AvatarDetailsCardContext>
       <Popover.Content
+        scope={scopeId}
         hasArrow={true}
         padding={0}
         // Not a dialog that holds focus: hovering or focusing the avatar
@@ -300,3 +327,13 @@ export const AvatarDetailsCard = ({
     </Popover>
   );
 };
+
+/**
+ * A hover card with details about a person. It opens when the avatar (or
+ * another trigger) is hovered, focused with the keyboard or pressed (touch), and closes on
+ * `Escape`, when the pointer leaves or when focus moves away. Pressing the
+ * avatar with the keyboard moves focus into the card.
+ */
+export const AvatarDetailsCard = withStaticProperties(AvatarDetailsCardFrame, {
+  Trigger: AvatarDetailsCardTrigger
+});

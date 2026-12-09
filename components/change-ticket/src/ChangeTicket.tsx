@@ -39,7 +39,7 @@ import { Link } from "@cyclone-ui/link";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { Tag } from "@cyclone-ui/tag";
-import { formatRelativeTime } from "@cyclone-ui/utilities";
+import { formatRelativeTime } from "@cyclone-ui/helpers";
 import type { ColorTokens, ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -474,10 +474,8 @@ const CommentRow = ({
           size="xs"
           name={comment.author.name}
           src={comment.author.avatar}
+          showName={true}
         />
-        <BodyText render="span" size="sm" color="emphasis" fontWeight="medium">
-          {comment.author.name}
-        </BodyText>
         <BodyText
           render="time"
           {...({ dateTime: date.toISOString() } as object)}
@@ -537,16 +535,22 @@ const Body = ({
         ) : null}
         {reporter && (
           <Detail label="Reporter">
-            <Avatar size="2xs" name={reporter.name} src={reporter.avatar} />
-            <DetailText>{reporter.name}</DetailText>
+            <Avatar
+              size="2xs"
+              name={reporter.name}
+              src={reporter.avatar}
+              showName={true}
+            />
           </Detail>
         )}
         <Detail label="Assignee">
           {assignee ? (
-            <>
-              <Avatar size="2xs" name={assignee.name} src={assignee.avatar} />
-              <DetailText>{assignee.name}</DetailText>
-            </>
+            <Avatar
+              size="2xs"
+              name={assignee.name}
+              src={assignee.avatar}
+              showName={true}
+            />
           ) : (
             <DetailText>Unassigned</DetailText>
           )}

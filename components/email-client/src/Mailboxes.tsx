@@ -207,24 +207,13 @@ export const Mailboxes = ({
                       outlineWidth="0px focus-visible:2px"
                       {...({ type: "button" } as object)}
                       onPress={() => onOpen?.(mailbox)}>
-                      <Avatar name={mailbox.name} size="md" />
-                      <View flex={1} minWidth={0} gap="xs">
-                        <BodyText
-                          size="sm"
-                          color="emphasis"
-                          fontWeight="500"
-                          numberOfLines={1}
-                          textAlign="left">
-                          {mailbox.name}
-                        </BodyText>
-                        <BodyText
-                          size="sm"
-                          color="subtle"
-                          numberOfLines={1}
-                          textAlign="left">
-                          {mailbox.email}
-                        </BodyText>
-                      </View>
+                      <Avatar
+                        name={mailbox.name}
+                        size="md"
+                        showName={true}
+                        description={mailbox.email}
+                        flex={1}
+                      />
                     </View>
                     {onDelete ? (
                       <EmailClientIconButton

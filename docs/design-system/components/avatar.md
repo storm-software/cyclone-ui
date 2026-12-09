@@ -42,6 +42,15 @@ import { Avatar, AvatarGroup } from "@cyclone-ui/avatar"
 ```tsx
 <Avatar src={user.photoUrl} name="Ada Lovelace" />
 
+<Avatar
+  src={user.photoUrl}
+  name="Ada Lovelace"
+  size="xs"
+  showName={true}
+  description="Mathematician"
+  onClick={() => router.push(`/people/${user.id}`)}
+/>
+
 <Avatar name="Ada Lovelace" size="lg" status="success" statusLabel="Online" />
 
 <Avatar src={src} name={name} size="2xl" editable={true} onUpload={uploadAvatar} />
@@ -80,15 +89,16 @@ import { Avatar, AvatarGroup } from "@cyclone-ui/avatar"
 <Avatar />
 ```
 
-| Part           | Renders                                                                                                                                                                             | Purpose                                                                                                                                                                                                                                                                                                |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Avatar`       | The `@tamagui/avatar` `Avatar` frame (a Tamagui `Square`)                                                                                                                           | The frame. It sets the size and the shape. It does not clip, so the status dot can sit over its edge.                                                                                                                                                                                                  |
-| Image layer    | `Avatar.Image` from `@tamagui/avatar`, an `<img>` on web with `alt` set to the name and status label                                                                                | Shows `src`, or the uploaded image while the upload runs. It is hidden when the image fails to load.                                                                                                                                                                                                   |
-| Fallback layer | `Avatar.Fallback` from `@tamagui/avatar`. It has `role="img"` and an `aria-label` when there is a name, and `aria-hidden` when there is none.                                       | Shows `fallback`, the initials in a [Body Text](./body-text.md) `<span>`, or an `Account` icon until the image loads.                                                                                                                                                                                  |
-| Upload button  | A Tamagui `View` as `<button type="button">` with `aria-label="Upload image"`, and a hidden `<input type="file" accept="image/*">`. Only when `editable`.                           | Covers the avatar and shows a camera icon on hover and keyboard focus. It opens the file dialog. It shows a [Spinner](./spinner.md) during an upload.                                                                                                                                                  |
-| Crop modal     | A [Modal](./modal.md) with a crop area, a [Slider](./slider.md) for zoom, and [Button](./button.md) controls. Only when `editable`.                                                 | Opens after the user picks a file. The user moves and zooms the image, then saves the cropped square.                                                                                                                                                                                                  |
-| Status dot     | A [Badge](./badge.md) with `variant="dot"`, which is `aria-hidden`. Only when `status` is set.                                                                                      | Shows the status color on the bottom-right edge. A CSS mask cuts a transparent ring around it out of the avatar layers.                                                                                                                                                                                |
-| Details card   | A hoverable [Popover](./popover.md) with an arrow. The `Avatar` frame becomes its trigger, a `<button type="button">`. Only when `details` is set and the avatar is not `editable`. | Shows, from top to bottom: the status row (`statusEmoji` and `statusMessage`, over a hairline border), an `xl` copy of the avatar with `action` at the top right, the `username` in bold and the `name`, the `description`, and the `items` as a list of icon and label rows. The card is 320 px wide. |
+| Part           | Renders                                                                                                                                                                                                                               | Purpose                                                                                                                                                                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Avatar`       | The `@tamagui/avatar` `Avatar` frame (a Tamagui `Square`)                                                                                                                                                                             | The frame. It sets the size and the shape. It does not clip, so the status dot can sit over its edge.                                                                                                                                                                                                  |
+| Image layer    | `Avatar.Image` from `@tamagui/avatar`, an `<img>` on web with `alt` set to the name and status label                                                                                                                                  | Shows `src`, or the uploaded image while the upload runs. It is hidden when the image fails to load.                                                                                                                                                                                                   |
+| Fallback layer | `Avatar.Fallback` from `@tamagui/avatar`. It has `role="img"` and an `aria-label` when there is a name, and `aria-hidden` when there is none.                                                                                         | Shows `fallback`, the initials in a [Body Text](./body-text.md) `<span>`, or an `Account` icon until the image loads.                                                                                                                                                                                  |
+| Upload button  | A Tamagui `View` as `<button type="button">` with `aria-label="Upload image"`, and a hidden `<input type="file" accept="image/*">`. Only when `editable`.                                                                             | Covers the avatar and shows a camera icon on hover and keyboard focus. It opens the file dialog. It shows a [Spinner](./spinner.md) during an upload.                                                                                                                                                  |
+| Crop modal     | A [Modal](./modal.md) with a crop area, a [Slider](./slider.md) for zoom, and [Button](./button.md) controls. Only when `editable`.                                                                                                   | Opens after the user picks a file. The user moves and zooms the image, then saves the cropped square.                                                                                                                                                                                                  |
+| Status dot     | A [Badge](./badge.md) with `variant="dot"`, which is `aria-hidden`. Only when `status` is set.                                                                                                                                        | Shows the status color on the bottom-right edge. A CSS mask cuts a transparent ring around it out of the avatar layers.                                                                                                                                                                                |
+| Name           | A row of the frame and a [Body Text](./body-text.md) name (with an `AiGenerate2Alt` icon for an `agent`) over an optional muted `description` line. Only when `showName` is set and there is a `name`. The other props go to the row. | Names the person beside the avatar at a matching size. With `onClick`, the name is a `<button type="button">` that turns `emphasis-hovered` on hover. With `details`, hovering or focusing the name opens the card too.                                                                                |
+| Details card   | A hoverable [Popover](./popover.md) with an arrow. The `Avatar` frame becomes its trigger, a `<button type="button">`. Only when `details` is set and the avatar is not `editable`.                                                   | Shows, from top to bottom: the status row (`statusEmoji` and `statusMessage`, over a hairline border), an `xl` copy of the avatar with `action` at the top right, the `username` in bold and the `name`, the `description`, and the `items` as a list of icon and label rows. The card is 320 px wide. |
 
 ## Examples
 
@@ -106,6 +116,7 @@ The examples are the stories in [`Avatar.stories.tsx`](../../../components/avata
 | `GroupSpacing`                | The `sm`, `md`, and `lg` spacings. The play function checks overlaps of 15, 8, and 4 px.                                                                                                                                                                                                                                                    |
 | `GroupSpacingOnHover`         | An `sm` group of `details` avatars that spreads to `lg` on hover. The play function hovers, unhovers, and tabs into it, and checks the overlaps.                                                                                                                                                                                            |
 | `Details`                     | An `lg` avatar with an Online status and a full details card: a status message, the username "ada", a bio, a Follow button, and four items with icons and links. The play function hovers to open the card, then opens it with keyboard focus, presses `Enter` to move focus to Follow, and presses `Escape` to return focus to the avatar. |
+| `WithName`                    | `showName` at every size, with a `description`, for an `agent`, and with `details` and `onClick`. The play function hovers the name to open the card and presses it to call `onClick`.                                                                                                                                                      |
 | `DetailsMinimal`              | A small avatar with initials whose card has only the username and name.                                                                                                                                                                                                                                                                     |
 | `Editable`, `EditableRounded` | A `2xl` editable avatar with a 1-second simulated upload. The play function uploads a 400 × 200 PNG, saves the default crop, and checks that `onUpload` gets a 200 × 200 image. `EditableRounded` has rounded corners and no photo.                                                                                                         |
 
@@ -124,9 +135,12 @@ The examples are the stories in [`Avatar.stories.tsx`](../../../components/avata
 | `statusLabel` | `string`                                                 | -       | Describes the status to screen readers, such as `"Online"`. The dot itself is hidden from them.                                                                                                                                                            |
 | `editable`    | `boolean`                                                | `false` | Adds an upload button that picks an image, crops it, and passes the result to `onUpload`. Web only.                                                                                                                                                        |
 | `onUpload`    | `(file: File) => void \| Promise<void>`                  | -       | Called with the cropped, square image. The avatar shows the image immediately. While a returned promise is pending, it shows a spinner. A rejected promise restores the previous image.                                                                    |
+| `showName`    | `boolean`                                                | `false` | Shows `name` beside the avatar, sized to match it. Hovering the name opens the `details` card too. The other props (such as margins) then go to the row of both. See [Sizes](#sizes).                                                                      |
+| `description` | `ReactNode`                                              | -       | A second, muted line under the shown name, such as an email address or a role.                                                                                                                                                                             |
+| `onClick`     | `() => void`                                             | -       | Called when the shown name is pressed, such as to open the person's profile. The name becomes a button that turns `emphasis-hovered` on hover. The avatar itself still opens the `details` card.                                                           |
 | `details`     | `AvatarDetails`                                          | -       | Shows a card of details about the person when the avatar is hovered, focused, or pressed. The avatar becomes a button that opens it. Ignored when `editable` is set, because hovering an editable avatar shows its upload button. See [Details](#details). |
 
-The package also exports the `AvatarProps`, `AvatarGroupProps`, `AvatarGroupSpacing`, `AvatarSize`, `AvatarDetails`, `AvatarDetailsItem`, and `AvatarDetailsCardProps` types.
+The package also exports the `AvatarProps`, `AvatarGroupProps`, `AvatarGroupSpacing`, `AvatarSize`, `AvatarDetails`, `AvatarDetailsItem`, `AvatarDetailsCardProps`, and `AvatarDetailsCardTriggerProps` types.
 
 ### Details
 
@@ -145,7 +159,7 @@ Each `AvatarDetailsItem` has a `label` (`ReactNode`, which can hold a [Link](./l
 
 ### Other triggers
 
-`AvatarDetailsCard` opens the same card from another element, such as an `@` mention of the person in a message ([Chat Client](./chat-client.md) does this). Pass `details`, the person's `name`, the `avatar` to show at the top of the card (an `xl` `Avatar` with `aria-hidden`), and the trigger as its only child. The child is rendered as the popover's trigger, so make it a `<button type="button">`; it opens the card on hover, keyboard focus, or press, like the avatar.
+`AvatarDetailsCard` opens the same card from another element, such as an `@` mention of the person in a message ([Chat Client](./chat-client.md) does this). Pass `details`, the person's `name`, the `avatar` to show at the top of the card (an `xl` `Avatar` with `aria-hidden`), and its triggers, each wrapped in an `AvatarDetailsCard.Trigger`. A card can have several triggers; it opens next to the one hovered or focused. Make a trigger a `<button type="button">`: it opens the card on hover, keyboard focus, or press, like the avatar. Pass `opens={false}` for a trigger whose press does something else (hovering and focusing it still open the card), as the name of a `showName` avatar with `onClick` does.
 
 ```tsx
 import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar"
@@ -154,9 +168,11 @@ import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar"
   details={details}
   name="Ada Lovelace"
   avatar={<Avatar aria-hidden name="Ada Lovelace" size="xl" />}>
-  <BodyText render="button" type="button">
-    @Ada Lovelace
-  </BodyText>
+  <AvatarDetailsCard.Trigger>
+    <BodyText render="button" type="button">
+      @Ada Lovelace
+    </BodyText>
+  </AvatarDetailsCard.Trigger>
 </AvatarDetailsCard>
 ```
 
@@ -187,15 +203,15 @@ With `max`, the group shows `max - 1` children and an `AvatarGroup.Count` of the
 
 ## Sizes
 
-| Size  | Frame  | Status dot |
-| ----- | ------ | ---------- |
-| `2xs` | 18 px  | 8 px       |
-| `xs`  | 24 px  | 8 px       |
-| `sm`  | 32 px  | 10 px      |
-| `md`  | 42 px  | 12 px      |
-| `lg`  | 62 px  | 16 px      |
-| `xl`  | 92 px  | 20 px      |
-| `2xl` | 132 px | 26 px      |
+| Size  | Frame  | Status dot | Name (`showName`) | Description |
+| ----- | ------ | ---------- | ----------------- | ----------- |
+| `2xs` | 18 px  | 8 px       | `sm`              | `xs`        |
+| `xs`  | 24 px  | 8 px       | `sm`              | `xs`        |
+| `sm`  | 32 px  | 10 px      | `sm`              | `xs`        |
+| `md`  | 42 px  | 12 px      | `md`              | `sm`        |
+| `lg`  | 62 px  | 16 px      | `lg`              | `sm`        |
+| `xl`  | 92 px  | 20 px      | `xl`              | `md`        |
+| `2xl` | 132 px | 26 px      | `2xl`             | `lg`        |
 
 The size also sets the corner radius (when `circular={false}`), the initials font size, the fallback icon, the camera icon, and the width of the ring around the status dot.
 
@@ -218,6 +234,7 @@ The size also sets the corner radius (when `circular={false}`), the initials fon
 - The upload button is a `<button type="button">` named "Upload image". It is in the tab order and shows on keyboard focus. During an upload it has `aria-busy` and is disabled.
 - The file input is not in the tab order.
 - With `details`, the avatar is a `<button type="button">` with `aria-expanded`. Its accessible name is the name and status label, the `username` when there is no name, or "Profile" when there is neither. It shows a focus ring on keyboard focus.
+- With `showName`, the picture is hidden from screen readers when the name beside it reads it (unless it is the `details` button or shows a status). With `details` and no `onClick`, the name is a hover target only, hidden from screen readers, since the avatar button reads it. With `onClick`, the name is a separate button in the tab order; focusing it also opens the card, so it has `aria-expanded` too.
 - Hovering or focusing the avatar opens the card but leaves focus on the avatar. Press `Enter` or `Space` on the avatar to move focus to the first link or button in the card. `Escape` then closes the card and returns focus to the avatar.
 - The card is not modal and does not trap focus. It is named by the `username`, or by the name. The avatar copy in the card is hidden from screen readers because the name follows it, and the item icons are hidden because their labels describe them.
 - The crop modal has the title "Crop image" and a description of the controls. The crop area is a focusable `role="group"` named "Image position". The arrow keys move the image. Hold `Shift` to move it 5 times farther. The zoom slider is named "Zoom".

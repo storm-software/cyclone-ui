@@ -22,7 +22,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Close, Confirm } from "@cyclone-ui/icons";
 import type { ProgressProps } from "@cyclone-ui/progress";
 import { Progress } from "@cyclone-ui/progress";
-import { formatRelativeTime } from "@cyclone-ui/utilities";
+import { formatRelativeTime } from "@cyclone-ui/helpers";
 import type { GetProps, ThemeName } from "@tamagui/core";
 import { styled, View } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";

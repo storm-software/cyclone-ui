@@ -22,9 +22,6 @@
       "path": "./packages/helpers"
     },
     {
-      "path": "./packages/utilities"
-    },
-    {
       "path": "./packages/registry-api"
     },
     {

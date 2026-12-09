@@ -75,6 +75,7 @@ A package containing the Avatar component used by Storm Software
 - `status` adds a presence dot in any `Badge` color. `statusLabel` describes it to screen readers.
 - Hides a broken image, so the browser's broken-image icon does not show over the fallback.
 - `details` shows a card about the person when the avatar is hovered, focused or pressed: a status message, the username and name, a bio, facts with icons (such as the teams they belong to), and an action such as Follow. `Enter` moves keyboard focus into the card.
+- `showName` puts the name beside the avatar at a matching size, with an optional `description` line under it. Hovering the name opens the `details` card too, and `onClick` (such as opening the person's profile) makes the name a button that turns `emphasis-hovered` on hover.
 - `AvatarGroup` overlaps avatars in a row, each with a ring in the color behind the group (`ringColor`, `canvas` by default), and sets their `size` and `circular`. End it with `AvatarGroup.Count`, such as `+3`, for the people left out, or set `max` (as in MUI) to cut the list and add the count. `spacing` (`sm`, `md` or `lg`) sets how much the avatars overlap, and `spacingOnHover` animates to another spacing while the group is hovered or focused.
 - `editable` adds an upload button and a crop modal (drag or arrow keys to move, 1× to 3× zoom). `onUpload` gets the cropped square image, at most 512 × 512 px. Web only.
 

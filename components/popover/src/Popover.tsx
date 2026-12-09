@@ -217,6 +217,8 @@ const PopoverContentImpl = createStyledHOC(
         />
         {hasArrow && (
           <PopoverArrow
+            // A scoped popover's arrow reads the scoped context.
+            scope={props.scope}
             {...containerVariants[variant]}
             {...backing}
             {...(accented && { borderColor: "primary" })}

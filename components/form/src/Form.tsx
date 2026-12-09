@@ -20,6 +20,7 @@
 
 import type { FormErrors, FormProviderOptions } from "@cyclone-ui/state/form";
 import {
+  applyServerErrors,
   FormApi,
   FormProvider,
   hasServerErrors,
@@ -63,6 +64,64 @@ const INVALID_CONTROL_SELECTOR = [
   ':is(input, select, textarea):invalid:not([type="hidden"], [aria-hidden="true"])'
 ].join(", ");
 
+/**
+ * Throw (or reject with) this from a form's `onSubmit` to report a failed
+ * submit, such as a server refusing the values. The fields keep what the user
+ * entered, and the messages in `errors` show on their fields (keyed by field
+ * name), which shake as after any submit that leaves them invalid. Report a
+ * message that isn't about a field yourself (in an alert, say) before
+ * throwing.
+ */
+export class FormSubmitError extends Error {
+  override name = "FormSubmitError";
+
+  constructor(
+    public readonly errors?: FormErrors,
+    message = "The form wasn't submitted."
+  ) {
+    super(message);
+  }
+}
+
+/**
+ * Submits the form, settling a `FormSubmitError` from `onSubmit` instead of
+ * rejecting. Resolves whether the form was submitted.
+ */
+const useSubmit = () => {
+  const form = FormApi.use();
+  const setResults = form.validationResultsFields.set();
+  const setSubmitAttempts = form.submitAttempts.set();
+  const { submit } = useFormActions();
+
+  return useCallback(
+    async (resetOnSuccess?: boolean) => {
+      try {
+        await submit(resetOnSuccess);
+        return true;
+      } catch (error) {
+        if (!(error instanceof FormSubmitError)) {
+          throw error;
+        }
+
+        // Replaces the previous submit's messages, if any.
+        setResults(previous => applyServerErrors(previous, error.errors));
+        if (hasServerErrors(error.errors)) {
+          // Counts as another attempt, so the fields now in error shake.
+          setSubmitAttempts(previous => previous + 1);
+        }
+        return false;
+      }
+    },
+    [setResults, setSubmitAttempts, submit]
+  );
+};
+
+// Once the fields' errors have rendered.
+const focusInvalid = (element: HTMLElement) =>
+  requestAnimationFrame(() =>
+    element.querySelector<HTMLElement>(INVALID_CONTROL_SELECTOR)?.focus()
+  );
+
 const FormImpl = createStyledHOC(
   FormFrame,
   (
@@ -79,8 +138,9 @@ const FormImpl = createStyledHOC(
     const name = form.name.get();
     const disabled = form.disabled.get();
     const setSubmitAttempts = form.submitAttempts.set();
-    const { submit, reset, resetAfterSubmit, validateFields, isSubmittable } =
+    const { reset, resetAfterSubmit, validateFields, isSubmittable } =
       useFormActions();
+    const submit = useSubmit();
     const formRef = useRef<TamaguiElement>(null);
     // React calls `form.reset()` once a function `action` settles, in the
     // same commit as the `errors` it returned. The form resets as after any
@@ -119,16 +179,18 @@ const FormImpl = createStyledHOC(
         if (valid) {
           actionPendingRef.current = typeof action === "function";
           // A function action's result decides the reset (see `handleReset`).
-          void submit(!actionPendingRef.current);
+          void submit(!actionPendingRef.current).then(submitted => {
+            if (!submitted) {
+              focusInvalid(element);
+            }
+          });
           return;
         }
 
         // Show every field's errors, then move to the first invalid control
         // once they have rendered.
         setSubmitAttempts(previous => previous + 1);
-        requestAnimationFrame(() =>
-          element.querySelector<HTMLElement>(INVALID_CONTROL_SELECTOR)?.focus()
-        );
+        focusInvalid(element);
       },
       [
         action,
@@ -231,7 +293,7 @@ export const FormSubmit = createStyledHOC(
   (props: FormSubmitProps, forwardedRef) => {
     const { children, onPress, ...triggerProps } = props;
 
-    const { submit } = useFormActions();
+    const submit = useSubmit();
 
     const form = FormApi.use();
     // Not disabled while invalid: submitting is what shows a field's errors

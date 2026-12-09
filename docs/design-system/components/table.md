@@ -28,7 +28,7 @@ pnpm exec cyclone-ui add table
 pnpm install
 ```
 
-- **Files:** `Table.tsx` and `TableCells.tsx`. The CLI writes them to `<path>/table/`. `path` comes from `components.json` and defaults to `components`. Relative dates use `formatRelativeTime` from `@cyclone-ui/utilities`.
+- **Files:** `Table.tsx` and `TableCells.tsx`. The CLI writes them to `<path>/table/`. `path` comes from `components.json` and defaults to `components`. Relative dates use `formatRelativeTime` from `@cyclone-ui/helpers`.
 - **Also copies:** [Body Text](./body-text.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), and [Progress](./progress.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/stacks`, and `react-native-svg`.
 
@@ -210,4 +210,4 @@ The parts render `table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, and `td`. Nativ
 - [`components/table/src/Table.spec.ts`](../../../components/table/src/Table.spec.ts)
 - [`components/table/src/TableCells.tsx`](../../../components/table/src/TableCells.tsx)
 - [`components/table/src/TableCells.stories.tsx`](../../../components/table/src/TableCells.stories.tsx) (title: `Tables/Table Cells`)
-- [`packages/utilities/src/format-relative-time.ts`](../../../packages/utilities/src/format-relative-time.ts)
+- [`packages/helpers/src/format-relative-time.ts`](../../../packages/helpers/src/format-relative-time.ts)

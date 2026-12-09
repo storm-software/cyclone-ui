@@ -291,25 +291,16 @@ const columns = [
         const { fullName, userName, image } = info.getValue();
 
         return (
-          <View
-            flexDirection="row"
-            alignItems="center"
-            gap="3xl"
-            marginLeft="xl">
-            <Avatar
-              src={image}
-              name={fullName}
-              size="md"
-              // Hover or focus it for a card about the person.
-              details={{ username: userName.replace(/^@/, "") }}
-            />
-            <View flexDirection="column">
-              <TableCellText>{fullName}</TableCellText>
-              <TableCellText size="xxs" color="subtle">
-                {userName}
-              </TableCellText>
-            </View>
-          </View>
+          <Avatar
+            src={image}
+            name={fullName}
+            size="md"
+            showName={true}
+            description={userName}
+            marginLeft="xl"
+            // Hover or focus it (or hover the name) for a card about the person.
+            details={{ username: userName.replace(/^@/, "") }}
+          />
         );
       },
       header: () => "User",

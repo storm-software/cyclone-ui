@@ -21,18 +21,11 @@
 import { Attachment } from "@cyclone-ui/attachment";
 import { Avatar, AvatarGroup } from "@cyclone-ui/avatar";
 import { Badge } from "@cyclone-ui/badge";
-import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Chat } from "@cyclone-ui/chat";
 import { containerShadows } from "@cyclone-ui/container";
 import { ContextMenu } from "@cyclone-ui/context-menu";
-import {
-  AiGenerate2Alt,
-  ChatRound,
-  ChevronDown,
-  Close,
-  Loading
-} from "@cyclone-ui/icons";
+import { ChatRound, ChevronDown, Close, Loading } from "@cyclone-ui/icons";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
@@ -81,18 +74,6 @@ const TIME = new Intl.DateTimeFormat(undefined, {
 
 const formatTime = (sentAt: ChatWidgetMessage["sentAt"]) =>
   sentAt === undefined ? "" : TIME.format(new Date(sentAt));
-
-// By an AI agent's name, as on its avatar's details card.
-const AgentIcon = () => (
-  <View theme="discovery" role="img" aria-label="AI agent" flexShrink={0}>
-    <AiGenerate2Alt
-      aria-hidden={true}
-      size={16}
-      color="primary"
-      animated={false}
-    />
-  </View>
-);
 
 const unreadLabel = (name: string, unread: number) =>
   unread > 0
@@ -269,26 +250,10 @@ export const ChatWidget = ({
                   name={active.name}
                   agent={active.agent}
                   size="sm"
-                  aria-hidden={true}
+                  showName={true}
+                  description={active.description || undefined}
+                  flex={1}
                 />
-                <View flex={1} minWidth={0}>
-                  <View flexDirection="row" alignItems="center" gap="md">
-                    <BodyText
-                      size="sm"
-                      color="emphasis"
-                      fontWeight="semibold"
-                      numberOfLines={1}
-                      flexShrink={1}>
-                      {active.name}
-                    </BodyText>
-                    {active.agent ? <AgentIcon /> : null}
-                  </View>
-                  {active.description ? (
-                    <BodyText size="xs" color="subtle" numberOfLines={1}>
-                      {active.description}
-                    </BodyText>
-                  ) : null}
-                </View>
                 <Button
                   {...HEADER_BUTTON}
                   tooltip="Minimize"

@@ -51,7 +51,7 @@
       "path": "../prompt-input"
     },
     {
-      "path": "../../packages/utilities"
+      "path": "../../packages/helpers"
     },
     {
       "path": "../tag"

@@ -31,7 +31,7 @@ pnpm install
 ```
 
 - **Files:** `ChangeTicket.tsx`. The CLI writes it to `<path>/change-ticket/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Context Menu](./context-menu.md), [Drawer](./drawer.md), [Icons](../icons/index.md), [Link](./link.md), [Prompt Input](./prompt-input.md), and [Tag](./tag.md), and the components they use. Imports between copied components become relative paths. Relative times come from `@cyclone-ui/utilities`.
+- **Also copies:** [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Context Menu](./context-menu.md), [Drawer](./drawer.md), [Icons](../icons/index.md), [Link](./link.md), [Prompt Input](./prompt-input.md), and [Tag](./tag.md), and the components they use. Imports between copied components become relative paths. Relative times come from `@cyclone-ui/helpers`.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
