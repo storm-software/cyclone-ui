@@ -23,7 +23,7 @@ import { Attachment } from "@cyclone-ui/attachment";
 import { Avatar, AvatarDetailsCard } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import { Chat } from "@cyclone-ui/chat";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { Empty } from "@cyclone-ui/empty";
@@ -1584,28 +1584,26 @@ const Confirm = ({
         <AlertDialog.Container.Content.Body>
           {request?.description}
         </AlertDialog.Container.Content.Body>
-        <View
-          flexDirection="row"
-          flexWrap="wrap"
-          justifyContent="flex-end"
-          gap="xl"
-          marginTop="xl"
-          width="100%">
-          <AlertDialog.Container.Close>
-            <AlertDialog.Container.Close.Text>
-              Cancel
-            </AlertDialog.Container.Close.Text>
-          </AlertDialog.Container.Close>
-          <AlertDialog.Container.Action
-            onPress={async () => {
-              await request?.onConfirm();
-              onClose();
-            }}>
-            <AlertDialog.Container.Action.Text>
-              {request?.action}
-            </AlertDialog.Container.Action.Text>
-          </AlertDialog.Container.Action>
-        </View>
+        <ActionButtons gap="xl" marginTop="xl">
+          <ActionButtons.Secondary>
+            <AlertDialog.Container.Close>
+              <AlertDialog.Container.Close.Text>
+                Cancel
+              </AlertDialog.Container.Close.Text>
+            </AlertDialog.Container.Close>
+          </ActionButtons.Secondary>
+          <ActionButtons.Primary>
+            <AlertDialog.Container.Action
+              onPress={async () => {
+                await request?.onConfirm();
+                onClose();
+              }}>
+              <AlertDialog.Container.Action.Text>
+                {request?.action}
+              </AlertDialog.Container.Action.Text>
+            </AlertDialog.Container.Action>
+          </ActionButtons.Primary>
+        </ActionButtons>
       </AlertDialog.Container.Content>
     </AlertDialog.Container>
   </AlertDialog>

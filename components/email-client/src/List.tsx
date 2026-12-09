@@ -24,7 +24,7 @@ import type { IconProps } from "@cyclone-ui/icons";
 import {
   Archive,
   ArrowLeft,
-  BackupRestore,
+  Refresh,
   ChatRound,
   Email,
   EmailOpenMultiple,
@@ -493,7 +493,7 @@ const RefreshButton = ({
           setSpinning(true);
           onRefresh();
         }}>
-        <BackupRestore />
+        <Refresh />
       </EmailClientIconButton>
     </>
   );

@@ -521,6 +521,7 @@ import { Freedesktop } from "./icons/Freedesktop";
 import { Fullscreen } from "./icons/Fullscreen";
 import { Funds } from "./icons/Funds";
 import { Gallery } from "./icons/Gallery";
+import { GalleryView } from "./icons/GalleryView";
 import { Gauge } from "./icons/Gauge";
 import { GaugeEmpty } from "./icons/GaugeEmpty";
 import { GaugeFull } from "./icons/GaugeFull";
@@ -810,7 +811,7 @@ import { PaintbrushVertical } from "./icons/PaintbrushVertical";
 import { PaintDrop } from "./icons/PaintDrop";
 import { PaintDropHalf } from "./icons/PaintDropHalf";
 import { Palette } from "./icons/Palette";
-import { PaletteSwatchVariant } from "./icons/PaletteSwatchVariant";
+import { PaletteSwatch } from "./icons/PaletteSwatch";
 import { Pandas } from "./icons/Pandas";
 import { Paperclip } from "./icons/Paperclip";
 import { Paragraph } from "./icons/Paragraph";
@@ -895,6 +896,7 @@ import { Reddit } from "./icons/Reddit";
 import { Reddit2 } from "./icons/Reddit2";
 import { RedditCircle } from "./icons/RedditCircle";
 import { RedHat } from "./icons/RedHat";
+import { Refresh } from "./icons/Refresh";
 import { Regex } from "./icons/Regex";
 import { Remove } from "./icons/Remove";
 import { Render } from "./icons/Render";
@@ -922,8 +924,8 @@ import { RulerDimensionLine } from "./icons/RulerDimensionLine";
 import { Safe2 } from "./icons/Safe2";
 import { SafeSquare } from "./icons/SafeSquare";
 import { Sap } from "./icons/Sap";
+import { Satellite } from "./icons/Satellite";
 import { SatelliteUplink } from "./icons/SatelliteUplink";
-import { SatelliteVariant } from "./icons/SatelliteVariant";
 import { Save } from "./icons/Save";
 import { Save2 } from "./icons/Save2";
 import { SaveAll } from "./icons/SaveAll";
@@ -1084,7 +1086,6 @@ import { VideoOff } from "./icons/VideoOff";
 import { VisualStudio } from "./icons/VisualStudio";
 import { VisualStudioAppCenter } from "./icons/VisualStudioAppCenter";
 import { VisualStudioCode } from "./icons/VisualStudioCode";
-import { VisualStudioVariant } from "./icons/VisualStudioVariant";
 import { Visx } from "./icons/Visx";
 import { Vite } from "./icons/Vite";
 import { Vitest } from "./icons/Vitest";
@@ -1635,6 +1636,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Fullscreen,
   Funds,
   Gallery,
+  GalleryView,
   Gauge,
   GaugeEmpty,
   GaugeFull,
@@ -1924,7 +1926,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   PaintDrop,
   PaintDropHalf,
   Palette,
-  PaletteSwatchVariant,
+  PaletteSwatch,
   Pandas,
   Paperclip,
   Paragraph,
@@ -2009,6 +2011,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Reddit2,
   RedditCircle,
   RedHat,
+  Refresh,
   Regex,
   Remove,
   Render,
@@ -2036,8 +2039,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   Safe2,
   SafeSquare,
   Sap,
+  Satellite,
   SatelliteUplink,
-  SatelliteVariant,
   Save,
   Save2,
   SaveAll,
@@ -2198,7 +2201,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   VisualStudio,
   VisualStudioAppCenter,
   VisualStudioCode,
-  VisualStudioVariant,
   Visx,
   Vite,
   Vitest,

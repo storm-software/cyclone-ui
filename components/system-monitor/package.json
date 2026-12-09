@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/system-monitor",
-  "version": "0.0.6",
+  "version": "0.0.8",
   "type": "module",
   "description": "A system health dashboard: a header with a Live mark, a choice of window such as 1h, 24h or 7d and a Refresh button, headline metrics with their change from the previous period, a chart of one series such as request throughput beside recent incident activity, where each incident links to its page, and a status page of every service's uptime below.",
   "repository": {

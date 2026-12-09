@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Address Map
 
+## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/address-map%400.0.41) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.133**
+- Updated **icons** to **v0.0.136**
+- Updated **spinner** to **v0.5.133**
+
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/address-map%400.0.40) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.132**
+- Updated **icons** to **v0.0.135**
+- Updated **spinner** to **v0.5.132**
+
 ## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/address-map%400.0.39) (12/09/2026)
 
 ### Updated Dependencies

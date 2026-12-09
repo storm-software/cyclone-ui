@@ -1716,6 +1716,7 @@
         "@cyclone-ui/button",
         "@cyclone-ui/chat",
         "@cyclone-ui/collapsible",
+        "@cyclone-ui/color-swatches",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
         "@cyclone-ui/date-picker",
@@ -2030,11 +2031,16 @@
         "@cyclone-ui/progress",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/spinner",
-        "@cyclone-ui/table"
+        "@cyclone-ui/table",
+        "@cyclone-ui/toggle-group"
       ],
       "files": [
         {
           "path": "components/file-manager/src/FileManager.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/file-manager/src/FileManagerGallery.tsx",
           "type": "registry:component"
         },
         {
@@ -4474,6 +4480,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/GalleryView.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Gauge.tsx",
           "type": "registry:component"
         },
@@ -5630,7 +5640,7 @@
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/PaletteSwatchVariant.tsx",
+          "path": "components/icons/src/icons/PaletteSwatch.tsx",
           "type": "registry:component"
         },
         {
@@ -5970,6 +5980,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Refresh.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Regex.tsx",
           "type": "registry:component"
         },
@@ -6078,11 +6092,11 @@
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/SatelliteUplink.tsx",
+          "path": "components/icons/src/icons/Satellite.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/icons/src/icons/SatelliteVariant.tsx",
+          "path": "components/icons/src/icons/SatelliteUplink.tsx",
           "type": "registry:component"
         },
         {
@@ -6723,10 +6737,6 @@
         },
         {
           "path": "components/icons/src/icons/VisualStudioCode.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/icons/src/icons/VisualStudioVariant.tsx",
           "type": "registry:component"
         },
         {

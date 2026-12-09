@@ -23,7 +23,7 @@ import type { AvatarProps } from "@cyclone-ui/avatar";
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import type { EmptyProps } from "@cyclone-ui/empty";
 import { Empty } from "@cyclone-ui/empty";
 import type { IconProps } from "@cyclone-ui/icons";
@@ -150,7 +150,7 @@ export const EmailClientIconToggle = ({
             aria-hidden={true}
             size={16}
             color="currentColor"
-            variant={iconVariant ?? pressed ? "filled" : "regular"}
+            variant={(iconVariant ?? pressed) ? "filled" : "regular"}
           />
         </ToggleText>
       </Toggle>
@@ -380,7 +380,11 @@ export const EmailClientPill = ({
   color = "ink",
   children,
   ...props
-}: ViewProps & { icon?: ComponentType<IconProps>, iconVariant?: "regular" | "filled", color?: string }) => (
+}: ViewProps & {
+  icon?: ComponentType<IconProps>;
+  iconVariant?: "regular" | "filled";
+  color?: string;
+}) => (
   <View
     flexShrink={0}
     minWidth={20}
@@ -394,7 +398,12 @@ export const EmailClientPill = ({
     {...props}>
     {Icon ? (
       <Text display="flex" color={color}>
-        <Icon aria-hidden={true} size={12} color="currentColor" variant={iconVariant} />
+        <Icon
+          aria-hidden={true}
+          size={12}
+          color="currentColor"
+          variant={iconVariant}
+        />
       </Text>
     ) : null}
     <BodyText size="xs" color={color} fontWeight="medium">
@@ -412,7 +421,7 @@ export const EmailClientOverline = ({
     <BodyText
       size="xs"
       color="subtle"
-      fontWeight="600"
+      fontWeight="semibold"
       textTransform="uppercase"
       letterSpacing={1}>
       {children}
@@ -684,29 +693,26 @@ export const EmailClientConfirm = ({
           <AlertDialog.Container.Content.Body>
             {description}
           </AlertDialog.Container.Content.Body>
-          <View
-            flexDirection="row"
-            // The buttons stack on small screens, where each spans the row.
-            flexWrap="wrap"
-            justifyContent="flex-end"
-            gap="xl"
-            marginTop="xl"
-            width="100%">
-            <AlertDialog.Container.Close>
-              <AlertDialog.Container.Close.Text>
-                Cancel
-              </AlertDialog.Container.Close.Text>
-            </AlertDialog.Container.Close>
-            <AlertDialog.Container.Action
-              onPress={async () => {
-                await onConfirm();
-                onOpenChange(false);
-              }}>
-              <AlertDialog.Container.Action.Text>
-                {action}
-              </AlertDialog.Container.Action.Text>
-            </AlertDialog.Container.Action>
-          </View>
+          <ActionButtons gap="xl" marginTop="xl">
+            <ActionButtons.Secondary>
+              <AlertDialog.Container.Close>
+                <AlertDialog.Container.Close.Text>
+                  Cancel
+                </AlertDialog.Container.Close.Text>
+              </AlertDialog.Container.Close>
+            </ActionButtons.Secondary>
+            <ActionButtons.Primary>
+              <AlertDialog.Container.Action
+                onPress={async () => {
+                  await onConfirm();
+                  onOpenChange(false);
+                }}>
+                <AlertDialog.Container.Action.Text>
+                  {action}
+                </AlertDialog.Container.Action.Text>
+              </AlertDialog.Container.Action>
+            </ActionButtons.Primary>
+          </ActionButtons>
         </AlertDialog.Container.Content>
       </AlertDialog.Container>
     </AlertDialog>

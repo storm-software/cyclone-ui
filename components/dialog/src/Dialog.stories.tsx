@@ -16,9 +16,9 @@
 
  ------------------------------------------------------------------- */
 
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { XStack, YStack } from "@tamagui/stacks";
+import { YStack } from "@tamagui/stacks";
 import type { DialogProps } from "./Dialog";
 import { Dialog } from "./Dialog";
 
@@ -41,14 +41,18 @@ const meta: Meta<typeof Dialog> = {
             <Dialog.Heading>Dialog Heading</Dialog.Heading>
             <Dialog.Body>{children}</Dialog.Body>
 
-            <XStack gap="3xl" justifyContent="flex-end" flexWrap="wrap">
-              <Dialog.Close>
-                <Dialog.Close.Text>Cancel</Dialog.Close.Text>
-              </Dialog.Close>
-              <Dialog.Action>
-                <Dialog.Action.Text>Action</Dialog.Action.Text>
-              </Dialog.Action>
-            </XStack>
+            <ActionButtons gap="xl">
+              <ActionButtons.Secondary>
+                <Dialog.Close>
+                  <Dialog.Close.Text>Cancel</Dialog.Close.Text>
+                </Dialog.Close>
+              </ActionButtons.Secondary>
+              <ActionButtons.Primary>
+                <Dialog.Action>
+                  <Dialog.Action.Text>Action</Dialog.Action.Text>
+                </Dialog.Action>
+              </ActionButtons.Primary>
+            </ActionButtons>
           </YStack>
         </Dialog.Container>
       </Dialog.Portal>

@@ -44,7 +44,7 @@ import {
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { Children, isValidElement, useState } from "react";
 
 export type AlertType =
   "base" | "brand" | "danger" | "warning" | "info" | "success" | "discovery";
@@ -135,6 +135,9 @@ const AlertFrameImpl = ({
   ...props
 }: AlertFrameProps) => {
   const [dismissed, setDismissed] = useState(false);
+  const hasClose = Children.toArray(children).some(
+    child => isValidElement(child) && child.type === AlertCloseImpl
+  );
 
   return (
     <AlertContext.Provider
@@ -165,7 +168,14 @@ const AlertFrameImpl = ({
               tight={true}
               overflow="hidden">
               <Theme name={type ?? theme}>
-                <XStack gap="3xl" paddingRight="md">
+                <XStack
+                  gap="3xl max-md:lg"
+                  {...(hasClose
+                    ? {
+                        paddingLeft: "xs",
+                        paddingRight: "md max-md:sm"
+                      }
+                    : { paddingHorizontal: "md max-md:sm" })}>
                   {children}
                 </XStack>
               </Theme>
@@ -281,7 +291,9 @@ const AlertHeadingImpl = createStyledHOC(
 );
 
 const AlertBody = styled(BodyText, {
-  displayName: "Alert.Content.Body"
+  displayName: "Alert.Content.Body",
+  fontSize: "md max-md:sm",
+  lineHeight: "md max-md:sm"
 });
 
 const AlertBodyImpl = createStyledHOC(

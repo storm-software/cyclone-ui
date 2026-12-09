@@ -221,7 +221,7 @@ export interface AvatarProps extends Omit<
   fallback?: ReactNode;
 
   /**
-   * The fallback's background. `true` picks a color from the topography palette by `name`, so the same name always gets the same color (without a `name` the fallback is `surface-active`). `false` gives `surface-active`. A color value, such as `"#80C8C1"` or a color token, is used as is (a palette color also gets its contrasting text color).
+   * The fallback's background. `true` picks a color from the avatar palette by `name`, so the same name always gets the same color (without a `name` the fallback is `surface-active`). `false` gives `surface-active`. A color value, such as `"#14B8A6"` or a color token, is used as is (a palette color also gets its contrasting text color).
    *
    * @defaultValue true
    */

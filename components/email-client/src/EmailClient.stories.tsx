@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { AVATAR_COLORS } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Field } from "@cyclone-ui/field";
 import { Bell } from "@cyclone-ui/icons";
@@ -1625,17 +1626,17 @@ export const Folders: Story = {
     const name = await body.findByRole("textbox", { name: /Folder name/ });
     await waitFor(async () => expect(name).toHaveFocus());
     await userEvent.keyboard("Projects");
-    const blue = body.getByRole("button", { name: "Blue" });
-    await userEvent.click(blue);
-    const swatch = getComputedStyle(
-      blue.querySelector("div:empty")!
-    ).backgroundColor;
+    const swatches = body.getByRole("radiogroup", { name: "Folder color" });
+    // #3B82F6, from the avatar palette.
+    await userEvent.click(
+      within(swatches).getAllByRole("radio")[AVATAR_COLORS.indexOf("#3B82F6")]!
+    );
     await userEvent.click(body.getByRole("button", { name: "Create" }));
     const projects = await canvas.findByRole("button", { name: "Projects" });
     await expect(projects).toBeVisible();
     // The new folder's icon takes the picked color.
     await expect(getComputedStyle(projects.querySelector("svg")!).color).toBe(
-      swatch
+      "rgb(59, 130, 246)"
     );
 
     await userEvent.click(canvas.getByRole("button", { name: /^news/ }));

@@ -177,38 +177,41 @@ export const getAvatarInitials = (name: string) => {
     .toUpperCase();
 };
 
-// The non-grey fills of `assets/backgrounds/topography-color.svg`, then muted
-// pastels in the same style for the hues it lacks (reds, yellows and greens).
-// All but the darkest purple keep 4.5:1 or more with black text.
+// Saturated hues in the style of `@cyclone-ui/color-swatches`' defaults
+// (which are all included), with deeper shades between them so names spread
+// over 24 colors. Each keeps 4.5:1 or more with its text color.
 export const AVATAR_COLORS = [
-  "#6E5EA6",
-  "#797AAA",
-  "#7D89C0",
-  "#9B8BC0",
-  "#DDC4DF",
-  "#FBE7EB",
-  "#F7C8D1",
-  "#F08928",
-  "#F7B46F",
-  "#FDD9A4",
-  "#FEF0CF",
-  "#B49259",
-  "#94C6DA",
-  "#87ACD3",
-  "#80C8C1",
-  "#F4978E",
-  "#E8A0B4",
-  "#D98C6A",
-  "#E3CBA8",
-  "#F6DE8D",
-  "#C9D08A",
-  "#A8C69F",
-  "#8DBF8B",
-  "#B8E0C8"
+  "#EF4444",
+  "#F97316",
+  "#EA580C",
+  "#F59E0B",
+  "#D97706",
+  "#EAB308",
+  "#84CC16",
+  "#22C55E",
+  "#16A34A",
+  "#10B981",
+  "#14B8A6",
+  "#0D9488",
+  "#06B6D4",
+  "#0EA5E9",
+  "#3B82F6",
+  "#2563EB",
+  "#6366F1",
+  "#8B5CF6",
+  "#7C3AED",
+  "#A855F7",
+  "#D946EF",
+  "#EC4899",
+  "#DB2777",
+  "#F43F5E"
 ] as const;
 
+// The palette colors where white beats black text.
+const WHITE_TEXT_COLORS = new Set(["#2563EB", "#7C3AED", "#DB2777"]);
+
 /**
- * The text color for a palette background: black, or white on the darkest purple, where black falls below 4.5:1.
+ * The text color for a palette background: black, or white on the deeper blue, violet and pink, where it contrasts more.
  *
  * @param background - A hex color, in any case.
  * @returns `"black"` or `"white"`, or `undefined` for a color outside the palette.
@@ -219,11 +222,11 @@ export const getAvatarTextColor = (background: string) => {
     return undefined;
   }
 
-  return hex === "#6E5EA6" ? "white" : "black";
+  return WHITE_TEXT_COLORS.has(hex) ? "white" : "black";
 };
 
 /**
- * A background color from the topography palette, picked by a hash of the name, so a name always gets the same color. Also returns a text color that contrasts with it at 4.5:1 or more.
+ * A background color from the avatar palette, picked by a hash of the name, so a name always gets the same color. Also returns a text color that contrasts with it at 4.5:1 or more.
  *
  * @param name - A name, such as "Ada Lovelace".
  * @returns The `background` and text `color`.

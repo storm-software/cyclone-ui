@@ -100,7 +100,7 @@ import { Onnx } from "./icons/Onnx";
 import { Openstreetmap } from "./icons/Openstreetmap";
 import { Opentofu } from "./icons/Opentofu";
 import { Openvpn } from "./icons/Openvpn";
-import { PaletteSwatchVariant } from "./icons/PaletteSwatchVariant";
+import { PaletteSwatch } from "./icons/PaletteSwatch";
 import { Postgresql } from "./icons/Postgresql";
 import { Powershell } from "./icons/Powershell";
 import { Prettier } from "./icons/Prettier";
@@ -134,7 +134,7 @@ const FILE_EXTENSION_ICONS = new Map<string, IconComponent>(
       [Image, "png gif webp bmp ico tif tiff heic heif avif raw"],
       [Jpeg, "jpg jpeg jfif"],
       [Svg, "svg"],
-      [PaletteSwatchVariant, "psd ai sketch xd eps indd"],
+      [PaletteSwatch, "psd ai sketch xd eps indd"],
       [Figma, "fig"],
       [Blender, "blend"],
       [AudioLines, "mp3 wav flac ogg oga m4a aac wma aiff aif opus mid midi"],

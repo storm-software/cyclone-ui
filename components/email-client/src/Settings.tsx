@@ -117,6 +117,7 @@ const PromptCard = ({ placeholder }: { placeholder: string }) => {
           size="sm"
           allowEmpty={false}
           value={custom ? "custom" : "default"}
+          borderless={true}
           onValueChange={next => {
             setChosen(next === "custom");
             if (next === "custom") {

@@ -21,6 +21,7 @@ import {
   getAvatarColor,
   getAvatarCropRect,
   getAvatarInitials,
+  AVATAR_COLORS,
   getAvatarTextColor
 } from "./utilities";
 
@@ -91,20 +92,34 @@ describe("avatar color", () => {
     );
   });
 
-  it("spreads names over every non-grey palette color", () => {
+  it("spreads names over every palette color", () => {
     const colors = new Set(
       Array.from(
         { length: 500 },
         (_, i) => getAvatarColor(`user-${i}`).background
       )
     );
-    expect(colors.size).toBe(24);
-    expect(colors.has("#A29DA0")).toBe(false);
+    expect(colors.size).toBe(AVATAR_COLORS.length);
+  });
+
+  it("keeps 4.5:1 contrast between every palette color and its text", () => {
+    const luminance = (hex: string) => {
+      const [r, g, b] = [1, 3, 5]
+        .map(i => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map(c => (c <= 0.039_28 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    for (const color of AVATAR_COLORS) {
+      const l = luminance(color);
+      const ratio =
+        getAvatarTextColor(color) === "white" ? 1.05 / (l + 0.05) : (l + 0.05) / 0.05;
+      expect(ratio, color).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it("gives palette colors a contrasting text color, in any case", () => {
-    expect(getAvatarTextColor("#6e5ea6")).toBe("white");
-    expect(getAvatarTextColor("#80C8C1")).toBe("black");
+    expect(getAvatarTextColor("#7c3aed")).toBe("white");
+    expect(getAvatarTextColor("#3B82F6")).toBe("black");
     expect(getAvatarTextColor("#123456")).toBeUndefined();
   });
 });

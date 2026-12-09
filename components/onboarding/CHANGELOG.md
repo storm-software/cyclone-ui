@@ -2,6 +2,42 @@
 
 # Changelog for Cyclone UI - Onboarding
 
+## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.36) (12/09/2026)
+
+### Bug Fixes
+
+- **file-manager:** Added gallery view to files display section ([7ee8a1335](https://github.com/storm-software/cyclone-ui/commit/7ee8a1335))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.133**
+- Updated **button** to **v0.6.142**
+- Updated **container** to **v0.6.140**
+- Updated **dialog** to **v0.3.143**
+- Updated **eyebrow-text** to **v0.5.133**
+- Updated **heading-text** to **v0.5.134**
+- Updated **icons** to **v0.0.136**
+- Updated **illustrations** to **v0.0.62**
+- Updated **next-button** to **v0.5.142**
+- Updated **previous-button** to **v0.5.142**
+- Updated **radio-group** to **v0.5.146**
+
+## [0.0.35](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.35) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.132**
+- Updated **button** to **v0.6.141**
+- Updated **container** to **v0.6.139**
+- Updated **dialog** to **v0.3.142**
+- Updated **eyebrow-text** to **v0.5.132**
+- Updated **heading-text** to **v0.5.133**
+- Updated **icons** to **v0.0.135**
+- Updated **illustrations** to **v0.0.61**
+- Updated **next-button** to **v0.5.141**
+- Updated **previous-button** to **v0.5.141**
+- Updated **radio-group** to **v0.5.145**
+
 ## [0.0.34](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.34) (12/09/2026)
 
 ### Updated Dependencies

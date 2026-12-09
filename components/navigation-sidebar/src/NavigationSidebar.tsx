@@ -419,8 +419,8 @@ const NavigationSidebarItem = createStyledHOC(
         flexShrink={1}
         textAlign="left"
         numberOfLines={1}
-        color={active ? "primary" : "ink"}
-        fontWeight={active ? "600" : undefined}>
+        color={active ? "primary" : "emphasis"}
+        fontWeight={active ? "semibold" : undefined}>
         {children}
       </BodyText>
       {end === undefined || end === null ? null : (

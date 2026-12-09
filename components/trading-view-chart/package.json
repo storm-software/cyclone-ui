@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/trading-view-chart",
-  "version": "0.0.8",
+  "version": "0.0.10",
   "type": "module",
   "description": "A TradingView Lightweight Charts chart drawn in the Cyclone chart style: theme-token text, dashed hairline grid, primary crosshair and series colors from the shared chart config. It takes any Lightweight Charts series type (candlestick, bar, line, area, baseline, histogram or custom), several panes and overlay price scales, plus a hover tooltip and a loading state. Use it for interactive financial charts that pan and zoom, such as stock prices with volume.",
   "repository": {

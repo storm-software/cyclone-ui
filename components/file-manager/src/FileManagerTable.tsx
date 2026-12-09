@@ -34,7 +34,7 @@ import type { FileManagerObject } from "./types";
 import { getFileManagerFileType, getFileManagerName } from "./utils";
 
 /** Tints a file's icon tile by the kind of file it is. */
-const KIND_THEMES: Partial<Record<FilePreviewKind, string>> = {
+export const KIND_THEMES: Partial<Record<FilePreviewKind, string>> = {
   image: "discovery",
   video: "danger",
   audio: "warning",
@@ -43,7 +43,7 @@ const KIND_THEMES: Partial<Record<FilePreviewKind, string>> = {
   text: "success"
 };
 
-const date = new Intl.DateTimeFormat("en-US", {
+export const fileManagerDate = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
   year: "numeric"
@@ -120,7 +120,7 @@ const FileName = ({
             size="xxs"
             color="subtle"
             fontVariant={["tabular-nums"]}>
-            {`${prettyBytes(file.size)} · ${date.format(new Date(file.uploaded))}`}
+            {`${prettyBytes(file.size)} · ${fileManagerDate.format(new Date(file.uploaded))}`}
           </TableCellText>
         </View>
       ) : (
@@ -208,7 +208,7 @@ const getColumns = (
           {...({ dateTime: uploaded.toISOString() } as object)}
           color="subtle"
           fontVariant={["tabular-nums"]}>
-          {date.format(uploaded)}
+          {fileManagerDate.format(uploaded)}
         </TableCellText>
       );
     }

@@ -23,7 +23,7 @@ import {
   CellphoneCheck,
   DocumentCode,
   Lightbulb,
-  PaletteSwatchVariant
+  PaletteSwatch
 } from "@cyclone-ui/icons";
 import {
   LaptopIllustration,
@@ -75,7 +75,7 @@ const FEATURES = [
     title: "Theme everything with tokens",
     description:
       "Colors, type and spacing come from design tokens, and every component follows the light and dark themes.",
-    icon: PaletteSwatchVariant,
+    icon: PaletteSwatch,
     Illustration: StackIllustration
   },
   {
@@ -92,7 +92,7 @@ const ROLES = [
     value: "designer",
     label: "Designer",
     description: "I design interfaces and maintain the design system.",
-    icon: PaletteSwatchVariant
+    icon: PaletteSwatch
   },
   {
     value: "developer",

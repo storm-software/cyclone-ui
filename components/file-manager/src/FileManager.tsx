@@ -22,23 +22,26 @@ import { Alert } from "@cyclone-ui/alert";
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Breadcrumb } from "@cyclone-ui/breadcrumb";
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
 import { useFilePicker } from "@cyclone-ui/file-picker/useFilePicker";
 import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
 import { Form } from "@cyclone-ui/form";
 import {
+  AlertCircle,
   ChevronRight,
   Close,
+  CloudAltUpload,
   Confirm as ConfirmIcon,
   Folder,
   FolderPlus,
+  GalleryView,
+  List,
+  Refresh,
   Search,
   Trash,
-  Upload,
-  CloudAltUpload,
-  AlertCircle
+  Upload
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
@@ -46,6 +49,7 @@ import { Progress } from "@cyclone-ui/progress";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Spinner } from "@cyclone-ui/spinner";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
+import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
@@ -53,6 +57,7 @@ import type { RowSelectionState } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Linking } from "react-native";
+import { FileManagerGallery } from "./FileManagerGallery";
 import { FileManagerSidebar } from "./FileManagerSidebar";
 import { FileManagerIconTile, FileManagerTable } from "./FileManagerTable";
 import type {
@@ -77,6 +82,17 @@ const DELETE_BATCH_SIZE = 1000;
 
 const NO_FILES: FileManagerObject[] = [];
 const NO_FOLDERS: string[] = [];
+
+// The arrow turns counter-clockwise: once per press, and on a loop while the
+// folder reloads. Off for reduced motion.
+const REFRESH_STYLES = `
+@keyframes cyclone-file-refresh { to { transform: rotate(-360deg); } }
+.cyclone-file-refresh-once svg { animation: cyclone-file-refresh 600ms ease-in-out; }
+.cyclone-file-refresh-loop svg { animation: cyclone-file-refresh 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-file-refresh-once svg, .cyclone-file-refresh-loop svg { animation: none; }
+}
+`;
 
 interface UploadItem {
   id: number;
@@ -340,7 +356,7 @@ const ConfirmDialog = ({
   <AlertDialog
     theme="danger"
     open={open}
-    onOpenChange={next => {
+    onOpenChange={(next: boolean) => {
       if (!next) {
         onCancel();
       }
@@ -354,24 +370,22 @@ const ConfirmDialog = ({
         <AlertDialog.Container.Content.Body>
           {description}
         </AlertDialog.Container.Content.Body>
-        <View
-          flexDirection="row"
-          flexWrap="wrap"
-          justifyContent="flex-end"
-          gap="xl"
-          marginTop="xl"
-          width="100%">
-          <AlertDialog.Container.Close>
-            <AlertDialog.Container.Close.Text>
-              Cancel
-            </AlertDialog.Container.Close.Text>
-          </AlertDialog.Container.Close>
-          <AlertDialog.Container.Action onPress={onConfirm}>
-            <AlertDialog.Container.Action.Text>
-              {action}
-            </AlertDialog.Container.Action.Text>
-          </AlertDialog.Container.Action>
-        </View>
+        <ActionButtons gap="xl" marginTop="xl">
+          <ActionButtons.Secondary>
+            <AlertDialog.Container.Close>
+              <AlertDialog.Container.Close.Text>
+                Cancel
+              </AlertDialog.Container.Close.Text>
+            </AlertDialog.Container.Close>
+          </ActionButtons.Secondary>
+          <ActionButtons.Primary>
+            <AlertDialog.Container.Action onPress={onConfirm}>
+              <AlertDialog.Container.Action.Text>
+                {action}
+              </AlertDialog.Container.Action.Text>
+            </AlertDialog.Container.Action>
+          </ActionButtons.Primary>
+        </ActionButtons>
       </AlertDialog.Container.Content>
     </AlertDialog.Container>
   </AlertDialog>
@@ -513,6 +527,13 @@ export interface FileManagerProps extends Omit<ViewProps, "children"> {
    * @defaultValue false
    */
   fullScreen?: boolean;
+  /**
+   * How the open folder starts out: a `list` of folder cards over a table of
+   * files, or a `gallery` of cards. The toolbar switches between them.
+   *
+   * @defaultValue "list"
+   */
+  defaultView?: "list" | "gallery";
 }
 
 /**
@@ -537,8 +558,10 @@ export const FileManager = ({
   chromeColor = "elevated",
   chromeBackground,
   fullScreen = false,
+  defaultView = "list",
   ...props
 }: FileManagerProps) => {
+  const [view, setView] = useState(defaultView);
   const [rawPrefix = "", setPrefix] = useControllableState<string>({
     prop: prefixProp,
     defaultProp: defaultPrefix,
@@ -567,6 +590,7 @@ export const FileManager = ({
   const [notice, setNotice] = useState<{ id: number; message: string } | null>(
     null
   );
+  const [spinning, setSpinning] = useState(false);
   const showError = (error: unknown) =>
     setNotice({ id: Date.now(), message: getFileManagerErrorMessage(error) });
 
@@ -655,7 +679,7 @@ export const FileManager = ({
     typeOfPicker: "file",
     mediaTypes: ["All"],
     multiple: true,
-    onPick: ({ webFiles }) => startUpload(webFiles ?? [])
+    onPick: ({ webFiles }: { webFiles: File[] }) => startUpload(webFiles ?? [])
   });
   // The folder only takes drops: the Upload button opens the picker from the
   // keyboard. So it isn't focusable, and react-dropzone's focus and key
@@ -746,6 +770,27 @@ export const FileManager = ({
   const folderName = prefix ? getFileManagerName(prefix) : "All files";
   const path = getFolderPath(prefix);
 
+  const loadMoreButton = listing?.cursor ? (
+    <Button
+      variant="secondary"
+      size="sm"
+      flexGrow={0}
+      alignSelf="center"
+      disabled={state?.loadingMore}
+      onPress={() => {
+        if (listing.cursor) {
+          void loadMore(prefix, listing.cursor);
+        }
+      }}>
+      {state?.loadingMore ? (
+        <Button.Icon>
+          <Spinner size="small" />
+        </Button.Icon>
+      ) : null}
+      <Button.Text>Load more</Button.Text>
+    </Button>
+  ) : null;
+
   let content: ReactNode;
   if (!listing) {
     content = state?.error ? (
@@ -819,6 +864,19 @@ export const FileManager = ({
         ) : null}
       </Empty>
     );
+  } else if (view === "gallery") {
+    content = (
+      <View gap="6xl">
+        <FileManagerGallery
+          folders={subfolders}
+          files={files}
+          onOpenFolder={navigate}
+          onOpenFile={canOpen ? openFile : undefined}
+          getUrl={key => bucket.url?.(key)}
+        />
+        {loadMoreButton}
+      </View>
+    );
   } else {
     content = (
       <View gap="6xl">
@@ -855,26 +913,7 @@ export const FileManager = ({
             </View>
           </View>
         ) : null}
-        {listing.cursor ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            flexGrow={0}
-            alignSelf="center"
-            disabled={state.loadingMore}
-            onPress={() => {
-              if (listing.cursor) {
-                void loadMore(prefix, listing.cursor);
-              }
-            }}>
-            {state.loadingMore ? (
-              <Button.Icon>
-                <Spinner size="small" />
-              </Button.Icon>
-            ) : null}
-            <Button.Text>Load more</Button.Text>
-          </Button>
-        ) : null}
+        {loadMoreButton}
       </View>
     );
   }
@@ -1036,25 +1075,69 @@ export const FileManager = ({
               ))}
             </Breadcrumb>
           </View>
-          <Button
-            variant="ghost"
-            size="sm"
-            flexGrow={0}
-            disabled={state?.loading}
-            onPress={() => void refresh(prefix)}>
-            {state?.loading && listing ? (
+          <style href="cyclone-file-refresh" precedence="cyclone-ui">
+            {REFRESH_STYLES}
+          </style>
+          {state?.loading && !listing ? (
+            <Spinner size="small" />
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              flexGrow={0}
+              disabled={state?.loading}
+              className={
+                state?.loading
+                  ? "cyclone-file-refresh-loop"
+                  : spinning
+                    ? "cyclone-file-refresh-once"
+                    : undefined
+              }
+              // A loop that starts mid-spin ends it, so it doesn't spin again after.
+              {...({
+                onAnimationEnd: () => setSpinning(false),
+                onAnimationIteration: () => setSpinning(false)
+              } as object)}
+              onPress={() => {
+                setSpinning(true);
+                void refresh(prefix);
+              }}>
               <Button.Icon>
-                <Spinner size="small" />
+                <Refresh />
               </Button.Icon>
-            ) : null}
-            <Button.Text>Refresh</Button.Text>
-          </Button>
+              <Button.Text display="flex max-sm:none">Refresh</Button.Text>
+            </Button>
+          )}
+          <ToggleGroup
+            aria-label="View"
+            size="sm"
+            borderless={true}
+            allowEmpty={false}
+            value={view}
+            onValueChange={next => {
+              if (next === "list" || next === "gallery") {
+                setView(next);
+              }
+            }}>
+            {(
+              [
+                ["list", "List view", List],
+                ["gallery", "Gallery view", GalleryView]
+              ] as const
+            ).map(([value, label, Icon]) => (
+              <ToggleGroup.Item key={value} value={value} aria-label={label}>
+                {(pressed: boolean) => (
+                  <Icon
+                    size={16}
+                    color={pressed ? "emphasis-active" : "ink-inactive"}
+                    variant="filled"
+                  />
+                )}
+              </ToggleGroup.Item>
+            ))}
+          </ToggleGroup>
         </View>
-        <ScrollView
-          size="lg"
-          flex={1}
-          minHeight={0}
-          backgroundColor="canvas">
+        <ScrollView size="lg" flex={1} minHeight={0} backgroundColor="canvas">
           <View
             gap="4xl"
             paddingHorizontal="5xl max-md:3xl"

@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/icons",
-  "version": "0.0.134",
+  "version": "0.0.136",
   "type": "module",
   "description": "Animated Tamagui icon components for web and React Native covering the Material Line Icons (line-md) collection, plus the createIcon factory used to build them. Each icon is themed, draws itself in on mount, and accepts color, size (pixels or tokens), mirrored, animated, and a variant of regular, bold, loop, filled or filled-loop. Includes custom SVG graphics under the vectors entry point.",
   "repository": {
@@ -2087,6 +2087,10 @@
       "import": "./dist/icons/Gallery.mjs",
       "require": "./dist/icons/Gallery.cjs"
     },
+    "./icons/GalleryView": {
+      "import": "./dist/icons/GalleryView.mjs",
+      "require": "./dist/icons/GalleryView.cjs"
+    },
     "./icons/Gauge": {
       "import": "./dist/icons/Gauge.mjs",
       "require": "./dist/icons/Gauge.cjs"
@@ -3243,9 +3247,9 @@
       "import": "./dist/icons/Palette.mjs",
       "require": "./dist/icons/Palette.cjs"
     },
-    "./icons/PaletteSwatchVariant": {
-      "import": "./dist/icons/PaletteSwatchVariant.mjs",
-      "require": "./dist/icons/PaletteSwatchVariant.cjs"
+    "./icons/PaletteSwatch": {
+      "import": "./dist/icons/PaletteSwatch.mjs",
+      "require": "./dist/icons/PaletteSwatch.cjs"
     },
     "./icons/Pandas": {
       "import": "./dist/icons/Pandas.mjs",
@@ -3583,6 +3587,10 @@
       "import": "./dist/icons/RedHat.mjs",
       "require": "./dist/icons/RedHat.cjs"
     },
+    "./icons/Refresh": {
+      "import": "./dist/icons/Refresh.mjs",
+      "require": "./dist/icons/Refresh.cjs"
+    },
     "./icons/Regex": {
       "import": "./dist/icons/Regex.mjs",
       "require": "./dist/icons/Regex.cjs"
@@ -3691,13 +3699,13 @@
       "import": "./dist/icons/Sap.mjs",
       "require": "./dist/icons/Sap.cjs"
     },
+    "./icons/Satellite": {
+      "import": "./dist/icons/Satellite.mjs",
+      "require": "./dist/icons/Satellite.cjs"
+    },
     "./icons/SatelliteUplink": {
       "import": "./dist/icons/SatelliteUplink.mjs",
       "require": "./dist/icons/SatelliteUplink.cjs"
-    },
-    "./icons/SatelliteVariant": {
-      "import": "./dist/icons/SatelliteVariant.mjs",
-      "require": "./dist/icons/SatelliteVariant.cjs"
     },
     "./icons/Save": {
       "import": "./dist/icons/Save.mjs",
@@ -4338,10 +4346,6 @@
     "./icons/VisualStudioCode": {
       "import": "./dist/icons/VisualStudioCode.mjs",
       "require": "./dist/icons/VisualStudioCode.cjs"
-    },
-    "./icons/VisualStudioVariant": {
-      "import": "./dist/icons/VisualStudioVariant.mjs",
-      "require": "./dist/icons/VisualStudioVariant.cjs"
     },
     "./icons/Visx": {
       "import": "./dist/icons/Visx.mjs",
