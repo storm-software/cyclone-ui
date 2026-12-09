@@ -20,16 +20,18 @@
 
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
+import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Email, Plus, Trash } from "@cyclone-ui/icons";
+import { Email, Plus, Trash, Mail } from "@cyclone-ui/icons";
 import { getInputSize, Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { Select } from "@cyclone-ui/select";
 import { Spinner } from "@cyclone-ui/spinner";
 import type { ViewProps } from "@tamagui/core";
-import { View } from "@tamagui/core";
+import { useMedia, View } from "@tamagui/core";
+import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import type { EmailClientChromeProps } from "./parts";
 import {
@@ -37,7 +39,8 @@ import {
   EmailClientConfirm,
   EmailClientEmptyState,
   EmailClientFocusFirstField,
-  EmailClientIconButton
+  EmailClientIconButton,
+  getFrameEdges
 } from "./parts";
 import type { EmailClientMailbox } from "./types";
 
@@ -62,6 +65,19 @@ export interface EmailClientMailboxesProps
   onCreate?: (mailbox: { email: string; name: string }) => void | Promise<void>;
   /** Shows a delete button on each mailbox, which asks to confirm. */
   onDelete?: (mailbox: EmailClientMailbox) => void | Promise<void>;
+  /**
+   * Custom actions, such as `EmailClient.HeaderAction`s, beside the title
+   * before the New Mailbox button.
+   */
+  children?: ReactNode;
+  /**
+   * Drops the page's own background (`chromeColor`, `chromeBackground`) and
+   * border, so it sits on whatever is behind it. The list of mailboxes stays
+   * a card, on `surface`.
+   *
+   * @defaultValue false
+   */
+  transparent?: boolean;
 }
 
 /**
@@ -72,12 +88,15 @@ export interface EmailClientMailboxesProps
 export const Mailboxes = ({
   chromeColor = "sunken",
   chromeBackground,
+  fullScreen = false,
   mailboxes,
   domains = NO_DOMAINS,
   loading = false,
   onOpen,
   onCreate,
   onDelete,
+  children,
+  transparent = false,
   ...props
 }: EmailClientMailboxesProps) => {
   const formName = `email-client-mailbox-${useId()}`;
@@ -86,14 +105,19 @@ export const Mailboxes = ({
   // Kept after the dialog closes, so its text doesn't change as it fades.
   const [deleting, setDeleting] = useState<EmailClientMailbox | null>(null);
   const [confirming, setConfirming] = useState(false);
+  // The heading's font size (`3xl`, `2xl` on small screens); icon `size`
+  // isn't media-aware.
+  const iconSize = (useMedia()["max-sm"] ?? false) ? 32 : 42;
   const create = onCreate ? (
-    <Button variant="primary" flexGrow={0} onPress={() => setCreating(true)}>
+    <Button variant="primary" size="sm" flexGrow={0} onPress={() => setCreating(true)}>
       <Button.Icon>
-        <Plus />
+        <Plus variant="filled" />
       </Button.Icon>
       <Button.Text>New Mailbox</Button.Text>
     </Button>
   ) : null;
+
+  const edges = getFrameEdges(fullScreen);
 
   return (
     <View
@@ -101,13 +125,17 @@ export const Mailboxes = ({
       // A stacking context, so the background paints under the page.
       zIndex={0}
       flex={1}
-      backgroundColor={chromeColor as never}
+      {...edges}
+      borderColor="hairline"
+      backgroundColor={(transparent ? "transparent" : chromeColor) as never}
+      {...(transparent && { borderWidth: 0 })}
       alignItems="center"
       paddingHorizontal="4xl"
       paddingVertical="12xl max-md:7xl"
       {...props}>
-      <EmailClientChromeBackground>
-        {chromeBackground}
+      {/* The page doesn't clip its overflow, so round the background too. */}
+      <EmailClientChromeBackground borderRadius={edges.borderRadius}>
+        {transparent ? null : chromeBackground}
       </EmailClientChromeBackground>
       <View width="100%" maxWidth={672} gap="7xl">
         <View gap="lg">
@@ -117,10 +145,18 @@ export const Mailboxes = ({
             alignItems="center"
             justifyContent="space-between"
             gap="2xl">
-            <BodyText render="h1" size="2xl" color="emphasis" fontWeight="700">
-              Mailboxes
-            </BodyText>
-            {create}
+            <View flexDirection="row" alignItems="center" gap="2xl">
+              <Mail size={iconSize} color="primary" />
+              <HeadingLargeText>Mailboxes</HeadingLargeText>
+            </View>
+            {children ? (
+              <View flexDirection="row" alignItems="center" gap="md">
+                {children}
+                {create}
+              </View>
+            ) : (
+              create
+            )}
           </View>
           {domains.length > 0 ? (
             <BodyText size="sm" color="subtle">
@@ -138,7 +174,8 @@ export const Mailboxes = ({
             borderWidth={1}
             borderColor="hairline"
             borderRadius="xl"
-            backgroundColor="canvas"
+            // On a transparent page, still a card apart from what's behind.
+            backgroundColor={transparent ? "surface" : "canvas"}
             overflow="hidden">
             {mailboxes.length > 0 ? (
               <View role="list" aria-label="Mailboxes">
@@ -216,10 +253,11 @@ export const Mailboxes = ({
                   onCreate ? (
                     <Button
                       variant="primary"
+                      size="sm"
                       flexGrow={0}
                       onPress={() => setCreating(true)}>
                       <Button.Icon>
-                        <Plus />
+                        <Plus variant="bold" />
                       </Button.Icon>
                       <Button.Text>Create Mailbox</Button.Text>
                     </Button>
@@ -250,6 +288,8 @@ export const Mailboxes = ({
                   domain: domains[0] ?? "",
                   name: ""
                 }}
+                // A failed create is caught and shown, and keeps the values.
+                resetOnSubmit={false}
                 onSubmit={async ({ get, atoms }) => {
                   const values = get(atoms.values);
                   const prefix = String(values.prefix).trim();
@@ -341,13 +381,14 @@ export const Mailboxes = ({
             </Modal.Content>
             <Modal.Footer>
               <Modal.Footer.Actions.Secondary>
-                <Button variant="quaternary" onPress={() => setCreating(false)}>
+                <Button variant="quaternary" size="sm" onPress={() => setCreating(false)}>
                   <Button.Text>Cancel</Button.Text>
                 </Button>
               </Modal.Footer.Actions.Secondary>
               <Modal.Footer.Actions.Primary>
                 <Button
                   variant="primary"
+                  size="sm"
                   type="submit"
                   disabled={domains.length === 0}
                   {...({ form: formName } as object)}>

@@ -2,6 +2,96 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.141](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.139**
+- Updated **copy-button** to **v0.0.51**
+- Updated **icons** to **v0.0.133**
+- Updated **scroll-view** to **v0.5.138**
+
+## [0.6.140](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.138**
+- Updated **copy-button** to **v0.0.50**
+- Updated **icons** to **v0.0.132**
+- Updated **scroll-view** to **v0.5.137**
+
+## [0.6.139](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.137**
+- Updated **copy-button** to **v0.0.49**
+- Updated **icons** to **v0.0.131**
+- Updated **scroll-view** to **v0.5.136**
+
+## [0.6.138](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.136**
+- Updated **copy-button** to **v0.0.48**
+- Updated **icons** to **v0.0.130**
+- Updated **scroll-view** to **v0.5.135**
+
+## [0.6.137](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.135**
+- Updated **copy-button** to **v0.0.47**
+- Updated **icons** to **v0.0.129**
+- Updated **scroll-view** to **v0.5.134**
+
+## [0.6.136](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **copy-button** to **v0.0.46**
+- Updated **icons** to **v0.0.128**
+- Updated **scroll-view** to **v0.5.133**
+
+## [0.6.135](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.133**
+- Updated **copy-button** to **v0.0.45**
+- Updated **icons** to **v0.0.127**
+- Updated **scroll-view** to **v0.5.132**
+
+## [0.6.134](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.132**
+- Updated **copy-button** to **v0.0.44**
+- Updated **icons** to **v0.0.126**
+- Updated **scroll-view** to **v0.5.131**
+
+## [0.6.133](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **copy-button** to **v0.0.43**
+- Updated **icons** to **v0.0.125**
+- Updated **scroll-view** to **v0.5.130**
+
+## [0.6.132](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.132) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **copy-button** to **v0.0.42**
+- Updated **icons** to **v0.0.124**
+- Updated **scroll-view** to **v0.5.129**
+
 ## [0.6.131](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.131) (12/05/2026)
 
 ### Updated Dependencies

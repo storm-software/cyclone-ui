@@ -2,6 +2,66 @@
 
 # Changelog for Cyclone UI - Theme Builder
 
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.120) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.119**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.119) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.118**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.118) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.117**
+
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.117) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.116**
+
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.116) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.115**
+
+## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.115) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.114**
+
+## [0.0.114](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.114) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.113**
+
+## [0.0.113](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.113) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.112**
+
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.112) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.111**
+
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.111) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.110**
+
 ## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.110) (12/05/2026)
 
 ### Updated Dependencies

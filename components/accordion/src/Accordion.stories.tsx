@@ -27,7 +27,7 @@ const meta: Meta<typeof Accordion> = {
   tags: ["autodocs"],
   args: {
     variant: "surface",
-    bordered: true,
+    borderless: false,
     separated: false,
     single: false,
     size: "md"
@@ -277,7 +277,7 @@ export const SeparatedOutlined: Story = {
 
 export const Borderless: Story = {
   args: {
-    bordered: false,
+    borderless: true,
     children: "Some collapsed content"
   }
 };

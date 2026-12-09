@@ -44,6 +44,59 @@ export const Base: Story = {
   }
 };
 
+export const Large: Story = {
+  args: {
+    children: "Tag Text",
+    size: "lg"
+  }
+};
+
+export const RemovableLarge: Story = {
+  args: {
+    children: "Tag Text",
+    size: "lg",
+    removable: true,
+    removeButtonLabel: "Remove Tag Text"
+  }
+};
+
+export const Truncated: Story = {
+  args: {
+    children: "A tag with more text than fits",
+    removable: true,
+    removeButtonLabel: "Remove tag"
+  },
+  render: (args: any) => (
+    <View width={160}>
+      <Tag {...args}>
+        <Tag.Text>{args.children}</Tag.Text>
+      </Tag>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    // The component tsconfig has no DOM lib.
+    type Measured = {
+      scrollWidth: number;
+      clientWidth: number;
+      getBoundingClientRect: () => { left: number; right: number };
+    };
+    const canvas = within(canvasElement);
+    const text = canvas.getByText(
+      "A tag with more text than fits"
+    ) as unknown as Measured;
+    const button = canvas.getByRole("button", {
+      name: "Remove tag"
+    }) as unknown as Measured;
+    const container = canvasElement as unknown as Measured;
+
+    // The text truncates instead of pushing the remove button out.
+    await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
+    await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(
+      container.getBoundingClientRect().left + 160
+    );
+  }
+};
+
 export const Brand: Story = {
   args: {
     children: "Tag Text",
@@ -106,6 +159,39 @@ export const PressableTertiary: Story = {
     children: "Tag Text",
     variant: "tertiary",
     pressable: true
+  }
+};
+
+export const Ghost: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "ghost"
+  }
+};
+
+export const PressableGhost: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "ghost",
+    pressable: true
+  }
+};
+
+export const PressableErrorGhost: Story = {
+  args: {
+    children: "Tag Text",
+    theme: "danger",
+    variant: "ghost",
+    pressable: true
+  }
+};
+
+export const RemovableGhost: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "ghost",
+    removable: true,
+    removeButtonLabel: "Remove Tag Text"
   }
 };
 

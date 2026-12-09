@@ -1,0 +1,60 @@
+{
+  "name": "@cyclone-ui/user-picker",
+  "version": "0.0.2",
+  "type": "module",
+  "description": "A UserPicker form control for choosing people: a MultiInput of addresses, one pill each, that suggests `users` by name or address with their avatar. A value that is a user's address (or `Name <address>`) shows their avatar in its pill, which opens a card about them on hover, and just their name when the address doesn't fit. Commas and semicolons separate values, and text typed without Enter is added on blur. Wrapped in a Field, it connects to the form. Use it for recipients, assignees, attendees or any list of people.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/user-picker"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/avatar": "workspace:*",
+    "@cyclone-ui/context-menu": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/multi-input": "workspace:*",
+    "@tamagui/core": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./UserPicker": {
+      "import": "./dist/UserPicker.mjs",
+      "require": "./dist/UserPicker.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

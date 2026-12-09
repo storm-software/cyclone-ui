@@ -1,0 +1,70 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Workflow Group Node
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.8) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **workflow** to **v0.0.8**
+- Updated **workflow-node** to **v0.0.8**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.7) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **workflow** to **v0.0.7**
+- Updated **workflow-node** to **v0.0.7**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.6) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **workflow** to **v0.0.6**
+- Updated **workflow-node** to **v0.0.6**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.5) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **workflow** to **v0.0.5**
+- Updated **workflow-node** to **v0.0.5**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.4) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **workflow** to **v0.0.4**
+- Updated **workflow-node** to **v0.0.4**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.3) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **workflow** to **v0.0.3**
+- Updated **workflow-node** to **v0.0.3**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.2) (12/07/2026)
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **workflow** to **v0.0.2**
+- Updated **workflow-node** to **v0.0.2**

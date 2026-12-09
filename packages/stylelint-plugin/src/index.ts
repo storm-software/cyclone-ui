@@ -4164,11 +4164,6 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
-      name: "@cyclone-ui/ai-chat",
-      jsx: ["AiChat"],
-      roles: []
-    },
-    {
       name: "@cyclone-ui/ai-usage-list",
       jsx: ["AiUsageList"],
       roles: []
@@ -4279,8 +4274,18 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/chat",
+      jsx: ["Chat"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/chat-client",
       jsx: ["ChatClient"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/chat-widget",
+      jsx: ["ChatWidget"],
       roles: []
     },
     {
@@ -4499,6 +4504,16 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/heartbeat-chart",
+      jsx: ["HeartbeatChart"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/heatmap-chart",
+      jsx: ["HeatmapChart"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/icons",
       jsx: ["Icons"],
       roles: []
@@ -4506,6 +4521,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/illustrations",
       jsx: ["Illustrations"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/incident",
+      jsx: ["Incident"],
       roles: []
     },
     {
@@ -4571,6 +4591,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/model-selector",
       jsx: ["ModelSelector"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/multi-input",
+      jsx: ["MultiInput"],
       roles: []
     },
     {
@@ -4844,6 +4869,21 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/system-alerts",
+      jsx: ["SystemAlerts"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/system-monitor",
+      jsx: ["SystemMonitor"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/system-status",
+      jsx: ["SystemStatus"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/table",
       jsx: ["Table"],
       roles: []
@@ -4954,8 +4994,23 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/trading-view-chart",
+      jsx: ["TradingViewChart"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/type-table",
       jsx: ["TypeTable"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/user-picker",
+      jsx: ["UserPicker"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/user-profile",
+      jsx: ["UserProfile"],
       roles: []
     },
     {
@@ -4967,6 +5022,46 @@ export const manifest: DesignSystemManifest = {
       name: "@cyclone-ui/visually-hidden",
       jsx: ["VisuallyHidden"],
       roles: ["visually-hidden"]
+    },
+    {
+      name: "@cyclone-ui/workflow",
+      jsx: ["Workflow"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-controls",
+      jsx: ["WorkflowControls"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-devtools",
+      jsx: ["WorkflowDevtools"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-edge",
+      jsx: ["WorkflowEdge"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-group-node",
+      jsx: ["WorkflowGroupNode"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-handle",
+      jsx: ["WorkflowHandle"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-node",
+      jsx: ["WorkflowNode"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-nodes",
+      jsx: ["WorkflowNodes"],
+      roles: []
     }
   ],
   fonts: [

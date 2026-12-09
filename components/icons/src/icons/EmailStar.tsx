@@ -40,17 +40,17 @@ export const EmailStar = createIcon("EmailStar", {
         {
           type: "path",
           props: {
-            d: "M22 13h-2V7.238l-7.928 7.1L4 7.216V19h10v2H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1zM4.511 5l7.55 6.662L19.502 5zM19.5 21.75l-2.645 1.39l0.505 -2.945l-2.14 -2.086l2.957 -0.43L19.5 15l1.323 2.68l2.957 0.43l-2.14 2.085l0.505 2.946z",
+            d: "M22 13h-2V7.238l-7.928 7.1L4 7.216V19h10v2H4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2zM4.511 5l7.55 6.662L19.502 5zM19.5 21.75l-2.645 1.39l0.505 -2.945l-2.14 -2.086l2.957 -0.43L19.5 15l1.323 2.68l2.957 0.43l-2.14 2.085l0.505 2.946z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 112
+            strokeDasharray: 111
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.8,
-              values: [112, 0],
+              values: [111, 0],
               freeze: true
             },
             {
@@ -86,17 +86,17 @@ export const EmailStar = createIcon("EmailStar", {
         {
           type: "path",
           props: {
-            d: "M22 13h-2V7.238l-7.928 7.1L4 7.216V19h10v2H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1zM4.511 5l7.55 6.662L19.502 5zM19.5 21.75l-2.645 1.39l0.505 -2.945l-2.14 -2.086l2.957 -0.43L19.5 15l1.323 2.68l2.957 0.43l-2.14 2.085l0.505 2.946z",
+            d: "M22 13h-2V7.238l-7.928 7.1L4 7.216V19h10v2H4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2zM4.511 5l7.55 6.662L19.502 5zM19.5 21.75l-2.645 1.39l0.505 -2.945l-2.14 -2.086l2.957 -0.43L19.5 15l1.323 2.68l2.957 0.43l-2.14 2.085l0.505 2.946z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 112
+            strokeDasharray: 111
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.8,
-              values: [112, 0],
+              values: [111, 0],
               freeze: true
             },
             {
@@ -132,17 +132,17 @@ export const EmailStar = createIcon("EmailStar", {
         {
           type: "path",
           props: {
-            d: "M22 14.044A6 6 0 0 0 13.689 21H3a1 1 0 0 1 -1 -1V4a1 1 0 0 1 1 -1h18a1 1 0 0 1 1 1zM12.06 11.683L5.648 6.238L4.353 7.762l7.72 6.555l7.581 -6.56l-1.308 -1.513zM19.5 21.75l-2.645 1.39l0.505 -2.945l-2.14 -2.086l2.957 -0.43L19.5 15l1.323 2.68l2.957 0.43l-2.14 2.085l0.505 2.946z",
+            d: "M22 14.044A6 6 0 0 0 13.689 21H4a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2zM12.06 11.683L5.648 6.238L4.353 7.762l7.72 6.555l7.581 -6.56l-1.308 -1.513zM19.5 21.75l-2.645 1.39l0.505 -2.945l-2.14 -2.086l2.957 -0.43L19.5 15l1.323 2.68l2.957 0.43l-2.14 2.085l0.505 2.946z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 73
+            strokeDasharray: 72
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [73, 0],
+              values: [72, 0],
               freeze: true
             },
             {

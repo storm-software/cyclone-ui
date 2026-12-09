@@ -142,16 +142,21 @@ const meta: Meta<RichTextEditorProps> = {
     onValueChange: fn()
   },
   decorators: [
-    Story => (
-      <View
-        padding="xl"
-        maxWidth={1100}
-        width="100%"
-        height={680}
-        alignSelf="center">
-        <Story />
-      </View>
-    )
+    (Story, { args }) =>
+      args.fullScreen ? (
+        <View height="100vh">
+          <Story />
+        </View>
+      ) : (
+        <View
+          padding="xl"
+          maxWidth={1100}
+          width="100%"
+          height={680}
+          alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<RichTextEditorProps>;
 
@@ -427,4 +432,13 @@ export const ReadOnly: Story = {
     ).toBeDisabled();
     await expect(canvas.queryByText("Markdown shortcuts are on")).toBeNull();
   }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all editor.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, flex: 1 },
+  parameters: { layout: "fullscreen" }
 };

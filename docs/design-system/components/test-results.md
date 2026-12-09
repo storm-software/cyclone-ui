@@ -113,7 +113,7 @@ With the AI SDK, run the tests as a tool and render its output when the part is 
 | `TestSuite.Stats` | A `Trace.Description` | "1 passed, 1 failed, 1 skipped". |
 | `TestSuite.Content` | A `Trace.Collapsible.Content` with a `Trace` | The suite's tests. |
 | `Test` | A `Trace.Line` with `Test.Status`, `Test.Name` and `Test.Duration`, in a `Trace.Collapsible` when it has a `TestError` | One test. |
-| `Test.Status` | A `Trace.Icon` | A check (in the `success` color), a cross, a minus or a spinner. |
+| `Test.Status` | A `Trace.Icon` | A check, a cross, a minus or a spinner, in the line's color. |
 | `Test.Name` | A `Trace.Title` | The test's name, after its status for screen readers. |
 | `Test.Duration` | A `Trace.Description` | How long the test took, like "52ms". |
 | `TestError` | A [`CodeBlock`](./code-block.md) | The failure's output in the code font. |
@@ -192,7 +192,7 @@ The exported types are `TestResultsProps`, `TestResultsSummaryData`, `TestResult
 
 ## Variants and states
 
-- **Passed:** a check icon in the `success` theme's color, and the line in its normal colors.
+- **Passed:** a check icon, with the line in its normal colors.
 - **Failed:** a cross icon, and the line (with its suite and run) in the `danger` theme's color.
 - **Skipped:** a minus icon, and the line dimmed like pending work.
 - **Running:** a spinner, and the title shimmers. A run without a summary reads "Running tests".

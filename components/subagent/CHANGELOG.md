@@ -2,6 +2,110 @@
 
 # Changelog for Cyclone UI - Subagent
 
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.32) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **icons** to **v0.0.133**
+- Updated **tag** to **v0.0.133**
+- Updated **tool** to **v0.0.32**
+- Updated **trace** to **v0.0.32**
+
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.31) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **icons** to **v0.0.132**
+- Updated **tag** to **v0.0.132**
+- Updated **tool** to **v0.0.31**
+- Updated **trace** to **v0.0.31**
+
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.30) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **icons** to **v0.0.131**
+- Updated **tag** to **v0.0.131**
+- Updated **tool** to **v0.0.30**
+- Updated **trace** to **v0.0.30**
+
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.29) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **icons** to **v0.0.130**
+- Updated **tag** to **v0.0.130**
+- Updated **tool** to **v0.0.29**
+- Updated **trace** to **v0.0.29**
+
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.28) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **icons** to **v0.0.129**
+- Updated **tag** to **v0.0.129**
+- Updated **tool** to **v0.0.28**
+- Updated **trace** to **v0.0.28**
+
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.27) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **icons** to **v0.0.128**
+- Updated **tag** to **v0.0.128**
+- Updated **tool** to **v0.0.27**
+- Updated **trace** to **v0.0.27**
+
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.26) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **icons** to **v0.0.127**
+- Updated **tag** to **v0.0.127**
+- Updated **tool** to **v0.0.26**
+- Updated **trace** to **v0.0.26**
+
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.25) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **icons** to **v0.0.126**
+- Updated **tag** to **v0.0.126**
+- Updated **tool** to **v0.0.25**
+- Updated **trace** to **v0.0.25**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.24) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **icons** to **v0.0.125**
+- Updated **tag** to **v0.0.125**
+- Updated **tool** to **v0.0.24**
+- Updated **trace** to **v0.0.24**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.23) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **icons** to **v0.0.124**
+- Updated **tag** to **v0.0.124**
+- Updated **tool** to **v0.0.23**
+- Updated **trace** to **v0.0.23**
+
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.22) (12/05/2026)
 
 ### Updated Dependencies

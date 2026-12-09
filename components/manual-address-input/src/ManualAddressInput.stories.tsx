@@ -118,6 +118,14 @@ export const Required: Story = {
 
     await userEvent.type(zipCode, "9410");
     await userEvent.tab();
+    // Errors show once the form is submitted, then update as it's edited.
+    await new Promise(resolve => {
+      setTimeout(resolve, 300);
+    });
+    await expect(
+      within(canvasElement).queryByText(/Enter a valid ZIP Code/)
+    ).not.toBeInTheDocument();
+    canvasElement.querySelector("form")!.requestSubmit();
     await expect(
       await within(canvasElement).findByText(
         "Enter a valid ZIP Code, such as 94103"

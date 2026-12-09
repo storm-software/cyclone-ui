@@ -2,6 +2,154 @@
 
 # Changelog for Cyclone UI - Notifications
 
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.27) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **empty** to **v0.0.12**
+- Updated **icons** to **v0.0.133**
+- Updated **popover** to **v0.5.141**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.26) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **empty** to **v0.0.11**
+- Updated **icons** to **v0.0.132**
+- Updated **popover** to **v0.5.140**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.25) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **empty** to **v0.0.10**
+- Updated **icons** to **v0.0.131**
+- Updated **popover** to **v0.5.139**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.24) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **empty** to **v0.0.9**
+- Updated **icons** to **v0.0.130**
+- Updated **popover** to **v0.5.138**
+- Updated **scroll-view** to **v0.5.135**
+- Updated **toggle** to **v0.0.124**
+- Updated **toggle-group** to **v0.0.124**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.23) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **empty** to **v0.0.8**
+- Updated **icons** to **v0.0.129**
+- Updated **popover** to **v0.5.137**
+- Updated **scroll-view** to **v0.5.134**
+- Updated **toggle** to **v0.0.123**
+- Updated **toggle-group** to **v0.0.123**
+
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.22) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.134**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **empty** to **v0.0.7**
+- Updated **icons** to **v0.0.128**
+- Updated **popover** to **v0.5.136**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **toggle** to **v0.0.122**
+- Updated **toggle-group** to **v0.0.122**
+
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.21) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **empty** to **v0.0.6**
+- Updated **icons** to **v0.0.127**
+- Updated **popover** to **v0.5.135**
+- Updated **scroll-view** to **v0.5.132**
+- Updated **toggle** to **v0.0.121**
+- Updated **toggle-group** to **v0.0.121**
+
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.20) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.132**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **empty** to **v0.0.5**
+- Updated **icons** to **v0.0.126**
+- Updated **popover** to **v0.5.134**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **toggle** to **v0.0.120**
+- Updated **toggle-group** to **v0.0.120**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.19) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **empty** to **v0.0.4**
+- Updated **icons** to **v0.0.125**
+- Updated **popover** to **v0.5.133**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **toggle** to **v0.0.119**
+- Updated **toggle-group** to **v0.0.119**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.18) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.130**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **empty** to **v0.0.3**
+- Updated **icons** to **v0.0.124**
+- Updated **popover** to **v0.5.132**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **toggle** to **v0.0.118**
+- Updated **toggle-group** to **v0.0.118**
+
 ## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.17) (12/05/2026)
 
 ### Updated Dependencies

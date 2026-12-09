@@ -31,7 +31,7 @@ pnpm install
 ```
 
 - **Files:** `ChatClient.tsx` and `utils.ts`. The CLI writes them to `<path>/chat-client/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [AI Chat](./ai-chat.md), [Context Menu](./context-menu.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Switch](./switch.md), and [Text Area](./text-area.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Context Menu](./context-menu.md), [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Navigation Sidebar](./navigation-sidebar.md), [Popover](./popover.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Switch](./switch.md), and [Text Area](./text-area.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/image`, and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -146,6 +146,32 @@ When a channel has `hasMore`, its messages start with a Load earlier messages bu
 
 `onCallPress` shows a call button (Join call when the channel has `callActive`), `onSearchPress` a search button, `onPinnedPress` a pinned messages button, and `onMembersPress` a members button with the channel's `memberCount`. Each receives the open channel. `onMutedChange`, `onEditChannel` (where the user is a `moderator`), `onSettingsPress`, and `onLeaveChannel` add Mute (or Unmute), Edit channel, Settings, and Leave to a menu. Leave asks first. A channel with `encrypted` shows a shield after its name.
 
+Add your own buttons as children. `ChatClient.HeaderAction` is a small ghost icon button with a tooltip, named by its `label`, and its `onPress` receives the open channel. In React Server Components, import `ChatClientHeaderAction` instead, because `ChatClient.HeaderAction` is undefined on the server. Children show before the menu, and not for invitations. Any element works, such as a [Context Menu](./context-menu.md). When the buttons don't fit beside the channel's name, they wrap under it.
+
+```tsx
+<ChatClient defaultChannels={channels} defaultMessages={messages}>
+  <ChatClient.HeaderAction label="Start video call" onPress={channel => startVideo(channel.id)}>
+    <Video />
+  </ChatClient.HeaderAction>
+</ChatClient>
+```
+
+Buttons for the whole client, such as a full-screen toggle, go in `actions` instead. They show after the menu whatever is open: a channel, an invitation, or nothing. `ChatClient.Action` (`ChatClientAction` in React Server Components) is the same small ghost icon button, and its `onPress` is the Button's own.
+
+```tsx
+<ChatClient
+  defaultChannels={channels}
+  fullScreen={fullScreen}
+  actions={
+    <ChatClient.Action label="Full screen" aria-pressed={fullScreen} onPress={toggleFullScreen}>
+      <Fullscreen />
+    </ChatClient.Action>
+  }
+/>
+```
+
+`fullScreen` also takes a media query key, such as `"max-sm"`, to fill the page edge to edge only under that query. It is applied in CSS, so server-rendered HTML already matches on phones.
+
 A `readOnly` channel shows a note in place of the composer: "You can't send messages in this channel." for `true`, or your own text or element, such as a link to the channel that replaced it.
 
 ### Connecting a Matrix server
@@ -193,8 +219,8 @@ Account settings (devices, keys and backups, passwords, third-party IDs, push ru
 | Sidebar | A [Navigation Sidebar](./navigation-sidebar.md) named "Channels" | The search box, a group for each section (such as "Invites", "Channels", and "Direct messages"), Add channel, Browse channels, and New message. |
 | Search | A search [Form](./form.md) with a clearable [Input](./input.md) named "Search channels" | Filters the channels by name as the user types. |
 | Channel | A sidebar item with a `#`, a lock, the channel's picture, or the person's avatar, and an unread or mention count | Opens the channel. The open channel has `aria-current="page"`. |
-| Header | A `<header>` with an `<h2>` channel name, the topic, icon [Buttons](./button.md), and a [Context Menu](./context-menu.md) named "Channel options" | Names the open channel. On small screens it starts with a menu button that opens the sidebar. |
-| Messages | A [AI Chat](./ai-chat.md) transcript on a `canvas` panel | The day labels and the message groups. It opens at the latest messages, and a short channel sits at the bottom. |
+| Header | A `<header>` with an `<h2>` channel name, the topic, icon [Buttons](./button.md) (with any `ChatClient.HeaderAction` children), and a [Context Menu](./context-menu.md) named "Channel options" | Names the open channel. On small screens it starts with a menu button that opens the sidebar. The buttons wrap under the name when they don't fit. |
+| Messages | A [Chat](./chat.md) transcript on a `canvas` panel | The day labels and the message groups. It opens at the latest messages, and a short channel sits at the bottom. |
 | Message group | A [Prompt Message](./prompt-message.md) with an [Avatar](./avatar.md), the author's name, and a `<time>` | One author's consecutive messages. Attached files are [Attachments](./attachment.md) that open the file in a viewer and have a download button. |
 | Message actions | A `toolbar` named "Message actions" | Add reaction, Reply, Reply in thread, Edit, Pin, Report, and Delete, on hover or focus. |
 | Thread | An `<aside>` named "Thread" with its messages and a composer named "Reply in thread" | The thread's first message and its replies, beside the messages (over them on small screens). |
@@ -230,6 +256,12 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `ChromeBackground` | The chrome over a [Topographic Background](./topographic-background.md). |
 | `ChromeColor` | The chrome in `sunken`. |
 | `ResizePanels` | The play function resizes the sidebar and the composer with the keyboard and by dragging. |
+| `HeaderActions` | Two `ChatClient.HeaderAction` children. The play function presses Start video call and checks that it receives the open channel. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
+| `ResponsiveFullScreen` | `fullScreen="max-sm"` on a wide screen. The play function checks the border is still drawn. |
+| `ResponsiveFullScreenMobile` | `fullScreen="max-sm"` on a phone. The play function checks the border is gone. |
+| `Actions` | A Full screen `ChatClient.Action` in `actions`. The play function presses it. |
+| `ActionsWithoutChannels` | `actions` with no channel open. The play function checks the action shows without the channel's menu. |
 
 ## Props
 
@@ -271,6 +303,22 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `locale` | `string` | The browser's | The locale for day labels and times. |
 | `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. |
 | `chromeBackground` | `ReactNode` | None | An element drawn behind the chrome, such as a `TopographicBackground`. |
+| `children` | `ReactNode` | None | Custom header actions, such as `ChatClient.HeaderAction`s, before the header's menu. |
+| `actions` | `ReactNode` | None | Header actions for the whole client, such as `ChatClient.Action`s, after the header's menu, whatever is open. |
+| `fullScreen` | `boolean \| MediaQueryKey` | `false` | Fills the page edge to edge, without the outer border and rounded corners. A media query key, such as `"max-sm"`, does so only under that query, in CSS. |
+
+### ChatClient.Action
+
+`ChatClient.Action` (`ChatClientAction`) accepts the [Button](./button.md) props and a required `label`, the tooltip and accessible name. Its child is the icon. Pass it in `actions`.
+
+### ChatClient.HeaderAction
+
+`ChatClient.HeaderAction` (`ChatClientHeaderAction`) accepts the [Button](./button.md) props, except that `onPress` receives the open channel. Its child is the icon.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | None | Required. The tooltip and accessible name. |
+| `onPress` | `(channel: ChatClientChannel) => void` | None | Called with the open channel. |
 
 ### ChatClientChannel
 
@@ -323,6 +371,6 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 
 ## Related
 
-- [AI Chat](./ai-chat.md) and [Prompt Input](./prompt-input.md) for a conversation with an AI agent.
+- [Chat](./chat.md) and [Prompt Input](./prompt-input.md) for a conversation with an AI agent.
 - [Email Client](./email-client.md) for an inbox with the same chrome props.
 - [Notifications](./notifications.md) for a notification center.

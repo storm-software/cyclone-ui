@@ -21,6 +21,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Dialog } from "@cyclone-ui/dialog";
+import { Empty } from "@cyclone-ui/empty";
 import { AlignLeft, Close, Cog, FileDocument, Hash } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Kbd, KbdGroup } from "@cyclone-ui/kbd";
@@ -264,16 +265,6 @@ const SearchDialogFilters = styled(View, {
   borderBottomWidth: 1,
   borderBottomColor: "hairline",
   backgroundColor: "floating"
-});
-
-const SearchDialogEmpty = styled(View, {
-  displayName: "SearchDialogEmpty",
-  position: "relative",
-  alignItems: "center",
-  gap: "xl",
-  paddingHorizontal: "7xl",
-  paddingVertical: "9xl",
-  overflow: "hidden"
 });
 
 const SearchDialogEmptyIcon = styled(View, {
@@ -744,64 +735,59 @@ export const SearchDialog = createStyledHOC(
             )}
 
             {results.length === 0 && (
-              <SearchDialogEmpty>
+              <Empty
+                position="relative"
+                overflow="hidden"
+                flexGrow={0}
+                paddingHorizontal="7xl"
+                paddingVertical="9xl">
                 {message && (
-                  <>
-                    <View
-                      position="absolute"
-                      inset={0}
-                      pointerEvents="none"
-                      style={EMPTY_GRID_STYLE}
-                    />
-                    <View
-                      flexDirection="row"
-                      marginBottom="5xl"
-                      aria-hidden={true}>
-                      {EMPTY_ICONS.map(({ Icon, rotate, y }) => (
-                        <SearchDialogEmptyIcon
-                          key={rotate}
-                          rotate={rotate}
-                          y={y}>
-                          <Icon size={22} color="subtle" />
-                        </SearchDialogEmptyIcon>
-                      ))}
-                    </View>
-                  </>
+                  <View
+                    position="absolute"
+                    inset={0}
+                    pointerEvents="none"
+                    style={EMPTY_GRID_STYLE}
+                  />
                 )}
                 {/* Mounted before the message, so it is announced. */}
-                <View role="status" alignItems="center" gap="md">
+                <Empty.Header role="status">
                   {message && (
                     <>
-                      <BodyText
-                        fontWeight="semibold"
-                        color="emphasis"
-                        textAlign="center">
-                        {message.title}
-                      </BodyText>
-                      <BodyText
-                        size="sm"
-                        color="subtle"
-                        textAlign="center"
-                        maxWidth={360}>
+                      <Empty.Media
+                        aria-hidden={true}
+                        flexDirection="row"
+                        marginBottom="5xl">
+                        {EMPTY_ICONS.map(({ Icon, rotate, y }) => (
+                          <SearchDialogEmptyIcon
+                            key={rotate}
+                            rotate={rotate}
+                            y={y}>
+                            <Icon size={22} color="subtle" />
+                          </SearchDialogEmptyIcon>
+                        ))}
+                      </Empty.Media>
+                      <Empty.Title>{message.title}</Empty.Title>
+                      <Empty.Description>
                         {message.description}
-                      </BodyText>
+                      </Empty.Description>
                     </>
                   )}
-                </View>
+                </Empty.Header>
                 {message && filtered ? (
-                  <Button
-                    variant="tertiary"
-                    size="sm"
-                    flexGrow={0}
-                    marginTop="xl"
-                    onPress={() => {
-                      setFilterValues({});
-                      inputRef.current?.focus();
-                    }}>
-                    <Button.Text>Clear filters</Button.Text>
-                  </Button>
+                  <Empty.Content>
+                    <Button
+                      variant="tertiary"
+                      size="sm"
+                      flexGrow={0}
+                      onPress={() => {
+                        setFilterValues({});
+                        inputRef.current?.focus();
+                      }}>
+                      <Button.Text>Clear filters</Button.Text>
+                    </Button>
+                  </Empty.Content>
                 ) : null}
-              </SearchDialogEmpty>
+              </Empty>
             )}
 
             <SearchDialogFooter>

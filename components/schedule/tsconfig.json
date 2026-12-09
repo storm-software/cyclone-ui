@@ -57,7 +57,7 @@
       "path": "../../packages/state"
     },
     {
-      "path": "../tag-picker"
+      "path": "../user-picker"
     },
     {
       "path": "../text-area"

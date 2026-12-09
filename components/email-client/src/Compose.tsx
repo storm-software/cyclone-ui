@@ -22,21 +22,40 @@ import { Alert } from "@cyclone-ui/alert";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Collapsible } from "@cyclone-ui/collapsible";
+import { ContextMenu } from "@cyclone-ui/context-menu";
+import { DatePicker, parse as parseDate } from "@cyclone-ui/date-picker";
+import { DropdownButton } from "@cyclone-ui/dropdown-button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Close, Save, Send, Trash } from "@cyclone-ui/icons";
+import type { IconProps } from "@cyclone-ui/icons";
+import {
+  Clock,
+  Close,
+  Pencil,
+  Reply,
+  ReplyAll,
+  Save,
+  Send,
+  Share,
+  Trash
+} from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Select } from "@cyclone-ui/select";
 import { Skeleton } from "@cyclone-ui/skeleton";
+import { FormApi } from "@cyclone-ui/state/form";
+import { parse as parseTime, TimePicker } from "@cyclone-ui/time-picker";
+import { UserPicker } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
+import type { ComponentType } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { EmailBody } from "./EmailBody";
 import {
   EmailClientBar,
+  EmailClientBarTitle,
   EmailClientConfirm,
   EmailClientFocusFirstField,
   EmailClientIconButton
@@ -44,10 +63,11 @@ import {
 import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
+  EmailClientContact,
   EmailClientTemplate,
   EmailClientTemplateField
 } from "./types";
-import { getTemplateFields, getTemplateProps } from "./utils";
+import { getTemplateFields, getTemplateProps, splitEmailList } from "./utils";
 
 /** The form-control focus ring's reach (ring-offset), in px. */
 const RING_INSET = 7;
@@ -58,6 +78,19 @@ const TITLES: Record<EmailClientComposeMode, string> = {
   "reply-all": "Reply All",
   forward: "Forward"
 };
+
+const ICONS: Record<EmailClientComposeMode, ComponentType<IconProps>> = {
+  new: Pencil,
+  reply: Reply,
+  "reply-all": ReplyAll,
+  forward: Share
+};
+
+const PENDING_LABELS = {
+  send: "Sending...",
+  schedule: "Scheduling...",
+  draft: "Saving..."
+} as const;
 
 /** How long the preview waits for typing to stop before rendering, in ms. */
 const PREVIEW_DELAY = 300;
@@ -111,6 +144,24 @@ const TextField = ({
   </Field>
 );
 
+const NO_CONTACTS: EmailClientContact[] = [];
+
+const RecipientField = ({
+  name,
+  label,
+  placeholder,
+  required = false,
+  contacts
+}: ComposeFieldProps & {
+  placeholder?: string;
+  contacts: readonly EmailClientContact[];
+}) => (
+  <Field name={name} size="sm" required={required}>
+    <Field.Label>{label}</Field.Label>
+    <UserPicker placeholder={placeholder} users={contacts} tagSize="lg" />
+  </Field>
+);
+
 const SelectField = ({
   name,
   label,
@@ -143,6 +194,48 @@ const SelectField = ({
 );
 
 const NONE = { value: "", label: "None" };
+
+/** The picked day at the picked time, or null until both are set. */
+const getSendAt = (date: unknown, time: unknown) => {
+  const day = parseDate(date);
+  const at = parseTime(time);
+  if (!day || !at) {
+    return null;
+  }
+  const [hours, minutes] = at.split(":").map(Number);
+  const next = new Date(day);
+  next.setHours(hours!, minutes, 0, 0);
+
+  return next;
+};
+
+// The time has to be in the future, so its check reruns as the day changes.
+const SendTimeField = () => {
+  const { sendDate } = FormApi.use().values.get() as Record<string, unknown>;
+  const validate = useMemo(
+    () => ({
+      onChange: [
+        (time: unknown) =>
+          (getSendAt(sendDate, time)?.getTime() ?? Infinity) <= Date.now()
+            ? [
+                {
+                  type: "danger" as const,
+                  message: "Pick a time in the future"
+                }
+              ]
+            : []
+      ]
+    }),
+    [sendDate]
+  );
+
+  return (
+    <Field name="sendTime" size="sm" required={true} validate={validate}>
+      <Field.Label>Time</Field.Label>
+      <TimePicker />
+    </Field>
+  );
+};
 
 /** The template fields' values (named `template-…`), as JSON. */
 const toTemplateValues = (values: Record<string, unknown>) =>
@@ -177,20 +270,28 @@ export interface EmailClientComposeProps extends ViewProps {
    */
   templates?: EmailClientTemplate[];
   /**
-   * Sends the email. Return a promise to show "Sending..." until it settles;
-   * a rejection's message shows above the form.
+   * Sends the email, or schedules it for its `scheduledAt` when it comes from
+   * Schedule Send. Return a promise to show "Sending..." until it settles; a
+   * rejection's message shows above the form.
    */
   onSend: (values: EmailClientComposeValues) => void | Promise<void>;
-  /** Shows a Save as Draft button. */
+  /** Adds Save as Draft to the Send button's menu. */
   onSaveDraft?: (values: EmailClientComposeValues) => void | Promise<void>;
   /** Closes the form, from Discard, the close button or the modal. */
   onDiscard?: () => void;
+  /**
+   * People the To field suggests as the user types a name or address. A
+   * recipient that is a contact's address shows their avatar, which opens a
+   * card about them on hover.
+   */
+  contacts?: EmailClientContact[];
 }
 
 /**
  * A form to write an email: To (with CC and BCC in a collapsible) and Subject
- * fields, a rich text editor for the message, and Discard, Save as Draft and
- * Send buttons. It sits in the split view's panel or opens as a modal.
+ * fields, a rich text editor for the message, Discard, and a Send button whose
+ * menu has Save as Draft and Schedule Send (a dialog with the day and time to
+ * send it). It sits in the split view's panel or opens as a modal.
  */
 export const Compose = ({
   variant = "panel",
@@ -202,6 +303,7 @@ export const Compose = ({
   onSend,
   onSaveDraft,
   onDiscard,
+  contacts = NO_CONTACTS,
   ...props
 }: EmailClientComposeProps) => {
   const formName = `email-client-compose-${useId()}`;
@@ -209,14 +311,36 @@ export const Compose = ({
   const [body, setBody] = useState(
     initialValues?.template ? "" : (initialValues?.body ?? "")
   );
-  const [pending, setPending] = useState<"send" | "draft" | null>(null);
+  const [pending, setPending] = useState<"send" | "schedule" | "draft" | null>(
+    null
+  );
+  const sending = pending === "send" || pending === "schedule";
   const [error, setError] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState(false);
+  // Schedule Send's dialog, opened once the email itself is valid.
+  const [scheduling, setScheduling] = useState(false);
+  const scheduleIntentRef = useRef(false);
+  // The menu's last pick, read once as it closes.
+  const pickRef = useRef<string | null>(null);
+  const [schedule] = useState(() => {
+    const scheduled = initialValues?.scheduledAt
+      ? new Date(initialValues.scheduledAt)
+      : null;
+    // Starts at tomorrow, 8:00 AM.
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    return {
+      sendDate: scheduled ?? tomorrow,
+      sendTime: (scheduled && parseTime(scheduled)) ?? "08:00"
+    };
+  });
   const [initial] = useState(() => {
-    const values: Record<string, string> = {
-      to: initialValues?.to ?? "",
-      cc: initialValues?.cc ?? "",
-      bcc: initialValues?.bcc ?? "",
+    const values: Record<string, unknown> = {
+      // One recipient per pill.
+      to: splitEmailList(initialValues?.to),
+      cc: splitEmailList(initialValues?.cc),
+      bcc: splitEmailList(initialValues?.bcc),
       subject: initialValues?.subject ?? "",
       template: initialValues?.template ?? ""
     };
@@ -239,7 +363,7 @@ export const Compose = ({
   });
   // The latest field values, for Save as Draft.
   const fieldsRef = useRef<Record<string, unknown>>({ ...initial });
-  const [templateId, setTemplateId] = useState(initial.template);
+  const [templateId, setTemplateId] = useState(String(initial.template));
   const template = templates?.find(item => item.id === templateId);
   const { fields, error: fieldsError } = useMemo(
     () => (template ? readTemplateFields(template) : { fields: [] }),
@@ -297,9 +421,10 @@ export const Compose = ({
   }, [template, fieldsError, missing.length, templateProps]);
 
   const run = async (
-    kind: "send" | "draft",
+    kind: "send" | "schedule" | "draft",
     action: (values: EmailClientComposeValues) => void | Promise<void>,
-    fallback: string
+    fallback: string,
+    sendAt?: Date | null
   ) => {
     setPending(kind);
     setError(null);
@@ -308,6 +433,10 @@ export const Compose = ({
         throw new Error(fieldsError);
       }
       const values = fieldsRef.current;
+      // The time can pass while the dialog is open.
+      if (kind === "schedule" && (sendAt?.getTime() ?? 0) <= Date.now()) {
+        throw new Error("Pick a time in the future to schedule the email.");
+      }
       // Rendered again from the submitted values, which can be newer than
       // the preview's.
       const props = getTemplateProps(fields, values);
@@ -317,13 +446,14 @@ export const Compose = ({
         field => !field.required || field.key in props
       );
       await action({
-        to: String(values.to ?? ""),
-        cc: String(values.cc ?? ""),
-        bcc: String(values.bcc ?? ""),
+        to: ((values.to as string[] | undefined) ?? []).join(", "),
+        cc: ((values.cc as string[] | undefined) ?? []).join(", "),
+        bcc: ((values.bcc as string[] | undefined) ?? []).join(", "),
         subject: String(values.subject ?? ""),
         body: template ? (complete ? await template.render(props) : "") : body,
         template: template?.id,
-        templateProps: template ? props : undefined
+        templateProps: template ? props : undefined,
+        scheduledAt: sendAt?.toISOString()
       });
     } catch (caught) {
       setError(errorMessage(caught, fallback));
@@ -333,15 +463,20 @@ export const Compose = ({
   };
   // `Form` keeps the `onSubmit` it mounted with, so it sends through this,
   // which always holds the latest message, template and `onSend`.
-  const sendRef = useRef<() => Promise<void>>(undefined);
+  const sendRef = useRef<(sendAt?: Date | null) => Promise<void>>(undefined);
   useEffect(() => {
-    sendRef.current = () => run("send", onSend, "Failed to send email.");
+    sendRef.current = sendAt =>
+      sendAt === undefined
+        ? run("send", onSend, "Failed to send email.")
+        : run("schedule", onSend, "Failed to schedule email.", sendAt);
   });
 
   const form = (
     <Form
       name={formName}
       initialValues={initial}
+      // A failed send is caught and shown here, and must keep the draft.
+      resetOnSubmit={false}
       onChange={context => {
         if ("atoms" in context) {
           const values = context.get(context.atoms.values);
@@ -352,6 +487,12 @@ export const Compose = ({
       }}
       onSubmit={async ({ get, atoms }) => {
         Object.assign(fieldsRef.current, get(atoms.values));
+        // Schedule Send submits first, so the dialog opens on a valid email.
+        if (scheduleIntentRef.current) {
+          scheduleIntentRef.current = false;
+          setScheduling(true);
+          return;
+        }
         await sendRef.current?.();
       }}>
       <View gap="4xl" width="100%">
@@ -363,38 +504,34 @@ export const Compose = ({
           </Alert>
         ) : null}
         <View gap="lg">
-          <TextField
+          <RecipientField
             name="to"
             label="To"
-            placeholder="recipient@example.com, another@example.com"
+            placeholder="recipient@example.com"
             required={true}
+            contacts={contacts}
           />
           {/* The item clips overflow, so the header and fields sit inset by
               the focus ring's width and the wrapper takes it back. */}
           <View margin={-RING_INSET}>
             <Collapsible
               variant="ghost"
-              bordered={false}
+              borderless={true}
               size="xs"
               direction="up"
               defaultValue={Boolean(initialValues?.cc || initialValues?.bcc)}>
               <Collapsible.Header margin={RING_INSET} iconSize="2xl">
-                <Collapsible.Header.Heading fontSize="xxs" lineHeight="none" fontWeight="medium" >
+                <Collapsible.Header.Heading
+                  fontSize="xxs"
+                  lineHeight="none"
+                  fontWeight="medium">
                   CC / BCC
                 </Collapsible.Header.Heading>
               </Collapsible.Header>
               <Collapsible.Content padding={RING_INSET} paddingBottom="md">
                 <View gap="4xl">
-                  <TextField
-                    name="cc"
-                    label="CC"
-                    placeholder="Separate multiple addresses with commas"
-                  />
-                  <TextField
-                    name="bcc"
-                    label="BCC"
-                    placeholder="Separate multiple addresses with commas"
-                  />
+                  <RecipientField name="cc" label="CC" contacts={contacts} />
+                  <RecipientField name="bcc" label="BCC" contacts={contacts} />
                 </View>
               </Collapsible.Content>
             </Collapsible>
@@ -447,7 +584,12 @@ export const Compose = ({
           )
         )}
         <View gap="xl">
-          <BodyText size="sm" color="emphasis" fontWeight="500">
+          <BodyText
+            size="sm"
+            color="emphasis"
+            fontWeight="medium"
+            paddingBottom="lg"
+            paddingHorizontal="2xl">
             {template ? "Preview" : "Message"}
           </BodyText>
           {!template ? (
@@ -482,15 +624,78 @@ export const Compose = ({
     </Form>
   );
 
+  const scheduleName = `${formName}-schedule`;
+  const scheduleDialog = (
+    <Modal open={scheduling} onOpenChange={setScheduling}>
+      <Modal.Frame>
+        <Modal.Content>
+          <Modal.Header closable={true}>
+            <Modal.Title>Schedule Send</Modal.Title>
+            <Modal.Description>
+              Schedule your email to be sent at a later time.
+            </Modal.Description>
+          </Modal.Header>
+          <EmailClientFocusFirstField />
+          <Form
+            name={scheduleName}
+            initialValues={schedule}
+            // Keeps the pick if scheduling fails.
+            resetOnSubmit={false}
+            onSubmit={({ get, atoms }) => {
+              const values = get(atoms.values);
+              setScheduling(false);
+              void sendRef.current?.(
+                getSendAt(values.sendDate, values.sendTime)
+              );
+            }}>
+            <View flexDirection="row" alignItems="flex-start" gap="4xl">
+              <View flex={1} minWidth={0}>
+                <Field name="sendDate" size="sm" required={true}>
+                  <Field.Label>Date</Field.Label>
+                  <DatePicker />
+                </Field>
+              </View>
+              <View flex={1} minWidth={0}>
+                <SendTimeField />
+              </View>
+            </View>
+          </Form>
+        </Modal.Content>
+        <Modal.Footer>
+          <Modal.Footer.Actions.Secondary>
+            <Button
+              variant="quaternary"
+              size="sm"
+              onPress={() => setScheduling(false)}>
+              <Button.Text>Cancel</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Secondary>
+          <Modal.Footer.Actions.Primary>
+            <Button
+              variant="primary"
+              size="sm"
+              type="submit"
+              {...({ form: scheduleName } as object)}>
+              <Button.Icon>
+                <Clock />
+              </Button.Icon>
+              <Button.Text>Schedule</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Primary>
+        </Modal.Footer>
+      </Modal.Frame>
+    </Modal>
+  );
+
   // Buttons grow to fill a modal's footer groups, not the panel's bar.
   const grow = variant === "modal" ? undefined : 0;
   const discard = (
     <Button
       theme="danger"
-      variant={variant === "modal" ? "secondary" : "ghost"}
+      variant="ghost"
       size="sm"
       flexGrow={grow}
-      disabled={pending === "send"}
+      disabled={sending}
       onPress={() => setDiscarding(true)}>
       <Button.Icon>
         <Trash />
@@ -509,35 +714,58 @@ export const Compose = ({
     />
   );
   const actions = (
-    <>
-      {onSaveDraft ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          flexGrow={grow}
-          disabled={pending !== null}
-          onPress={() => run("draft", onSaveDraft, "Failed to save draft.")}>
-          <Button.Icon>
-            <Save />
-          </Button.Icon>
-          <Button.Text>
-            {pending === "draft" ? "Saving..." : "Save as Draft"}
-          </Button.Text>
-        </Button>
-      ) : null}
-      <Button
-        variant="primary"
-        size="sm"
-        flexGrow={grow}
-        type="submit"
-        disabled={pending !== null}
-        {...({ form: formName } as object)}>
-        <Button.Icon>
-          <Send />
-        </Button.Icon>
-        <Button.Text>{pending === "send" ? "Sending..." : "Send"}</Button.Text>
-      </Button>
-    </>
+    <DropdownButton
+      variant="primary"
+      size="sm"
+      flexGrow={grow}
+      type="submit"
+      disabled={pending !== null}
+      menuLabel="More send options"
+      {...({ form: formName } as object)}
+      // A Schedule Send the form rejected mustn't turn Send into one.
+      onPress={() => {
+        scheduleIntentRef.current = false;
+      }}
+      // Schedule Send submits once the menu is gone, so focus can move to
+      // the first invalid field or the dialog instead of the chevron (which
+      // could close the dialog).
+      onCloseAutoFocus={event => {
+        if (pickRef.current === "schedule") {
+          event.cancel();
+          scheduleIntentRef.current = true;
+          (
+            document.getElementById(formName) as HTMLFormElement | null
+          )?.requestSubmit();
+        }
+        pickRef.current = null;
+      }}
+      onValueChange={value => {
+        pickRef.current = value;
+        if (value === "draft" && onSaveDraft) {
+          void run("draft", onSaveDraft, "Failed to save draft.");
+        }
+      }}
+      items={[
+        onSaveDraft ? (
+          <ContextMenu.Item key="draft" value="draft">
+            <ContextMenu.Item.Icon display="flex" alignItems="center">
+              <Save size="2xl" color="currentColor" />
+            </ContextMenu.Item.Icon>
+            <ContextMenu.Item.Label>Save as Draft</ContextMenu.Item.Label>
+          </ContextMenu.Item>
+        ) : null,
+        <ContextMenu.Item key="schedule" value="schedule">
+          <ContextMenu.Item.Icon display="flex" alignItems="center">
+            <Clock size="2xl" color="currentColor" />
+          </ContextMenu.Item.Icon>
+          <ContextMenu.Item.Label>Schedule Send</ContextMenu.Item.Label>
+        </ContextMenu.Item>
+      ]}>
+      <Button.Icon>
+        <Send variant="regular" />
+      </Button.Icon>
+      <Button.Text>{pending ? PENDING_LABELS[pending] : "Send"}</Button.Text>
+    </DropdownButton>
   );
 
   if (variant === "modal") {
@@ -545,7 +773,7 @@ export const Compose = ({
       <Modal
         open={open}
         onOpenChange={next => {
-          if (!next && pending !== "send") {
+          if (!next && !sending) {
             onDiscard?.();
           }
         }}>
@@ -567,6 +795,7 @@ export const Compose = ({
           </Modal.Footer>
         </Modal.Frame>
         {discardConfirm}
+        {scheduleDialog}
       </Modal>
     );
   }
@@ -574,13 +803,13 @@ export const Compose = ({
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
       <EmailClientBar justifyContent="space-between">
-        <BodyText render="h2" size="md" color="emphasis" fontWeight="600">
+        <EmailClientBarTitle icon={ICONS[mode]} render="h2" size="md">
           {title}
-        </BodyText>
+        </EmailClientBarTitle>
         {onDiscard ? (
           <EmailClientIconButton
             label="Close compose"
-            disabled={pending === "send"}
+            disabled={sending}
             onPress={onDiscard}>
             <Close />
           </EmailClientIconButton>
@@ -591,8 +820,11 @@ export const Compose = ({
           {form}
         </View>
       </ScrollView>
+      {/* A narrow panel wraps Send to its own row, on the right. */}
       <View
         flexDirection="row"
+        flexWrap="wrap"
+        justifyContent="flex-end"
         alignItems="center"
         gap="xl"
         flexShrink={0}
@@ -605,6 +837,7 @@ export const Compose = ({
         {actions}
       </View>
       {onDiscard ? discardConfirm : null}
+      {scheduleDialog}
     </View>
   );
 };

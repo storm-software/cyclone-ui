@@ -742,7 +742,7 @@ const FloatingToolbarTableOfContents = ({
       alignSelf="flex-end">
       <Collapsible
         variant="ghost"
-        bordered={false}
+        borderless={true}
         direction="up"
         {...props}
         value={open}

@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { Avatar } from "@cyclone-ui/avatar";
+import { Avatar, AvatarGroup } from "@cyclone-ui/avatar";
 import { Button } from "@cyclone-ui/button";
 import { Bell, CloudUp, Folder, Plus, Update } from "@cyclone-ui/icons";
 import { Link } from "@cyclone-ui/link";
@@ -55,7 +55,7 @@ export const Default: Story = {
           <Button size="sm">
             <Button.Text>Create Project</Button.Text>
           </Button>
-          <Button variant="outlined" size="sm">
+          <Button variant="primary" size="sm">
             <Button.Text>Import Project</Button.Text>
           </Button>
         </XStack>
@@ -107,7 +107,7 @@ export const Outline: Story = {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <Button variant="outlined" size="sm">
+        <Button variant="primary" size="sm">
           <Button.Text>Upload Files</Button.Text>
         </Button>
       </Empty.Content>
@@ -133,7 +133,7 @@ export const Background: Story = {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <Button variant="outlined" size="sm">
+        <Button variant="primary" size="sm">
           <Button.Icon>
             <Update />
           </Button.Icon>
@@ -150,7 +150,7 @@ export const WithAvatar: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media>
-          <Avatar name="Lena Ruiz" colored={true} size="md" />
+          <Avatar name="Lena Ruiz" size="md" />
         </Empty.Media>
         <Empty.Title>User Offline</Empty.Title>
         <Empty.Description>
@@ -175,18 +175,11 @@ export const WithAvatarGroup: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media>
-          <XStack>
-            {team.map((name, index) => (
-              <View
-                key={name}
-                marginLeft={index === 0 ? 0 : -8}
-                borderRadius="full"
-                borderWidth={2}
-                borderColor="canvas">
-                <Avatar name={name} colored={true} size="md" />
-              </View>
+          <AvatarGroup>
+            {team.map(name => (
+              <Avatar key={name} name={name} />
             ))}
-          </XStack>
+          </AvatarGroup>
         </Empty.Media>
         <Empty.Title>No Team Members</Empty.Title>
         <Empty.Description>

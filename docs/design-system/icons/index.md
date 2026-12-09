@@ -144,7 +144,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org) and [Flowbite](https://flowbite.com/icons/) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `MediumVariant`. The variant counts are: `regular` 1095, `bold` 1095, `loop` 86, `filled` 441, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1108 icons. 676 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1101, `bold` 1101, `loop` 88, `filled` 444, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -206,6 +206,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `ArrowDown`                    |     ✓     |   ✓    |        |          |               |
 | `ArrowDownCircle`              |     ✓     |   ✓    |        |          |               |
 | `ArrowDownSquare`              |     ✓     |   ✓    |        |          |               |
+| `ArrowInsert` *                |     ✓     |   ✓    |        |          |               |
 | `ArrowLeft`                    |     ✓     |   ✓    |        |          |               |
 | `ArrowLeftCircle`              |     ✓     |   ✓    |        |          |               |
 | `ArrowLeftSquare`              |     ✓     |   ✓    |        |          |               |
@@ -213,6 +214,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `ArrowOpenLeft`                |     ✓     |   ✓    |        |          |               |
 | `ArrowOpenRight`               |     ✓     |   ✓    |        |          |               |
 | `ArrowOpenUp`                  |     ✓     |   ✓    |        |          |               |
+| `ArrowOutward` *               |     ✓     |   ✓    |        |          |               |
 | `ArrowRight`                   |     ✓     |   ✓    |        |          |               |
 | `ArrowRightCircle`             |     ✓     |   ✓    |        |          |               |
 | `ArrowRightSquare`             |     ✓     |   ✓    |        |          |               |
@@ -305,6 +307,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Cachyos` *                    |     ✓     |   ✓    |        |          |               |
 | `Cake`                         |     ✓     |   ✓    |        |    ✓     |               |
 | `Calendar`                     |     ✓     |   ✓    |        |          |               |
+| `CalendarVariant` *            |     ✓     |   ✓    |        |          |               |
 | `Camera` *                     |     ✓     |   ✓    |        |    ✓     |               |
 | `Cancel`                       |     ✓     |   ✓    |        |          |               |
 | `CardAccountDetails` *         |     ✓     |   ✓    |        |    ✓     |               |
@@ -482,8 +485,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Dice5` *                      |     ✓     |   ✓    |        |          |               |
 | `Dices` *                      |     ✓     |   ✓    |        |          |               |
 | `Diff` *                       |     ✓     |   ✓    |        |          |               |
-| `Discord`                      |     ✓     |   ✓    |        |          |               |
-| `DiscordAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `Discord` *                    |     ✓     |   ✓    |        |    ✓     |               |
 | `Dlthub` *                     |     ✓     |   ✓    |        |          |               |
 | `Dns` *                        |     ✓     |   ✓    |        |    ✓     |               |
 | `Docker` *                     |     ✓     |   ✓    |        |    ✓     |               |
@@ -519,29 +521,31 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Elastic` *                    |     ✓     |   ✓    |        |          |               |
 | `Element` *                    |     ✓     |   ✓    |        |          |               |
 | `Email` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAdd` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailAi` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAlert`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAlt`                     |           |        |        |    ✓     |               |
-| `EmailArrowDown`               |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowLeft`               |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowRight`              |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowUp`                 |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailAlert` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailAlt` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailArrowDown` *             |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailArrowLeft` *             |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailArrowRight` *            |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailArrowUp` *               |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailAsterisk` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailAttachment` *            |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailCheck` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailClose` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailDownload` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailContact` *               |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailForbid` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailLock` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailMinus`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailMultiple`                |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailMinus` *                 |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailMultiple` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailOff` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailOpen` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailOpened`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailOpenedAlt`               |           |        |        |    ✓     |               |
-| `EmailOpenedMultiple`          |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailPlus`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailRemove`                  |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailOpenMultiple` *          |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailOpenMultipleAlt` *       |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailPerson` *                |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailPlus` *                  |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailRemove` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailSend` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailSettings` *              |     ✓     |   ✓    |        |    ✓     |               |
+| `EmailShield` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailStar` *                  |     ✓     |   ✓    |        |    ✓     |               |
 | `EmailUnread` *                |     ✓     |   ✓    |        |    ✓     |               |
 | `EmojiAngry`                   |     ✓     |   ✓    |        |    ✓     |               |
@@ -705,7 +709,7 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Iconify2`                     |     ✓     |   ✓    |        |          |               |
 | `Iconify2Static`               |     ✓     |   ✓    |        |          |               |
 | `Image`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Inbox2` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `Inbox` *                      |     ✓     |   ✓    |        |    ✓     |               |
 | `IndentDecrease` *             |     ✓     |   ✓    |        |          |               |
 | `IndentIncrease` *             |     ✓     |   ✓    |        |          |               |
 | `InformationSlabCircle` *      |     ✓     |   ✓    |        |    ✓     |               |
@@ -815,7 +819,9 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `LogOut2`                      |     ✓     |   ✓    |        |          |               |
 | `Macos` *                      |     ✓     |   ✓    |        |          |               |
 | `Magnify` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `Mail` *                       |     ✓     |   ✓    |        |          |               |
 | `Mailbox` *                    |     ✓     |   ✓    |        |    ✓     |               |
+| `MailboxUnread` *              |     ✓     |   ✓    |        |    ✓     |               |
 | `Make` *                       |     ✓     |   ✓    |        |          |               |
 | `Manjaro` *                    |     ✓     |   ✓    |        |          |               |
 | `MapMarker`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
@@ -839,7 +845,6 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `MedicalServices`              |     ✓     |   ✓    |        |    ✓     |               |
 | `Medium` *                     |     ✓     |   ✓    |        |          |               |
 | `MediumAlt` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `MediumVariant` *              |     ✓     |   ✓    |        |          |               |
 | `Menu`                         |     ✓     |   ✓    |        |          |               |
 | `MenuFoldLeft`                 |     ✓     |   ✓    |        |          |               |
 | `MenuFoldRight`                |     ✓     |   ✓    |        |          |               |
@@ -988,7 +993,6 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 | `Prettier` *                   |     ✓     |   ✓    |        |          |               |
 | `Prisma` *                     |     ✓     |   ✓    |        |          |               |
 | `ProductHunt` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `ProductHuntVariant` *         |     ✓     |   ✓    |        |          |               |
 | `Prometheus` *                 |     ✓     |   ✓    |        |          |               |
 | `Proton` *                     |     ✓     |   ✓    |        |          |               |
 | `ProtonCalendar` *             |     ✓     |   ✓    |        |          |               |
@@ -1265,4 +1269,4 @@ The catalog has 1104 icons. 652 of them (marked *) are drawn for Cyclone UI in t
 
 The line-md icon artwork is © Vjacheslav Trushkin. It is licensed under the [MIT License](https://github.com/cyberalien/line-md/blob/main/license.txt).
 
-The icons drawn after other sets keep their shapes: [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC, © Lucide Contributors), [Tabler Icons](https://github.com/tabler/tabler-icons/blob/master/LICENSE) (MIT, © Paweł Kuna), [Solar](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0, © 480 Design; `Contrast`), [Remix Icon](https://github.com/Remix-Design/RemixIcon/blob/master/License) (Remix Icon License v1.0, © Remix Design) and [Flowbite Icons](https://github.com/themesberg/flowbite-icons/blob/main/LICENSE) (MIT, © Themesberg; `Paragraph`).
+The icons drawn after other sets keep their shapes: [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC, © Lucide Contributors), [Tabler Icons](https://github.com/tabler/tabler-icons/blob/master/LICENSE) (MIT, © Paweł Kuna), [Solar](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0, © 480 Design; `Contrast`), [Remix Icon](https://github.com/Remix-Design/RemixIcon/blob/master/License) (Remix Icon License v1.0, © Remix Design) [Flowbite Icons](https://github.com/themesberg/flowbite-icons/blob/main/LICENSE) (MIT, © Themesberg; `Paragraph`), [Material Symbols](https://github.com/google/material-design-icons/blob/master/LICENSE) (Apache-2.0, © Google; the `Email*` icons, `MailboxUnread`, `ArrowInsert`, and `ArrowOutward`), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE) (MIT, © Microsoft Corporation; `Send`), [uiw icons](https://github.com/uiwjs/icons/blob/master/LICENSE) (MIT, © uiw; the regular `EmailAlt`), [Ionicons](https://github.com/ionic-team/ionicons/blob/main/LICENSE) (MIT, © Ionic; the filled `EmailAlt`), and [Material Design Icons](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE) (Apache-2.0, © Pictogrammers; `Mail`).

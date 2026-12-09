@@ -2,6 +2,86 @@
 
 # Changelog for Cyclone UI - Pdf Document Display
 
+## [0.5.137](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.133**
+- Updated **spinner** to **v0.5.130**
+- Updated **visually-hidden** to **v0.5.130**
+
+## [0.5.136](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.136) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.132**
+- Updated **spinner** to **v0.5.129**
+- Updated **visually-hidden** to **v0.5.129**
+
+## [0.5.135](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.135) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.131**
+- Updated **spinner** to **v0.5.128**
+- Updated **visually-hidden** to **v0.5.128**
+
+## [0.5.134](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.134) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.130**
+- Updated **spinner** to **v0.5.127**
+- Updated **visually-hidden** to **v0.5.127**
+
+## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.129**
+- Updated **spinner** to **v0.5.126**
+- Updated **visually-hidden** to **v0.5.126**
+
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.128**
+- Updated **spinner** to **v0.5.125**
+- Updated **visually-hidden** to **v0.5.125**
+
+## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.131) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.127**
+- Updated **spinner** to **v0.5.124**
+- Updated **visually-hidden** to **v0.5.124**
+
+## [0.5.130](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.130) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.126**
+- Updated **spinner** to **v0.5.123**
+- Updated **visually-hidden** to **v0.5.123**
+
+## [0.5.129](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.129) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.125**
+- Updated **spinner** to **v0.5.122**
+- Updated **visually-hidden** to **v0.5.122**
+
+## [0.5.128](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.128) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.124**
+- Updated **spinner** to **v0.5.121**
+- Updated **visually-hidden** to **v0.5.121**
+
 ## [0.5.127](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.127) (12/05/2026)
 
 ### Updated Dependencies

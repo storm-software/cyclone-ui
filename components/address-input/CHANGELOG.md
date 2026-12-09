@@ -2,6 +2,126 @@
 
 # Changelog for Cyclone UI - Address Input
 
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.128) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.38**
+- Updated **context-menu** to **v0.0.131**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+- Updated **search-input** to **v0.1.144**
+
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.127) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.37**
+- Updated **context-menu** to **v0.0.130**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **search-input** to **v0.1.143**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.126) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.36**
+- Updated **context-menu** to **v0.0.129**
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+- Updated **search-input** to **v0.1.142**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.125) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.35**
+- Updated **context-menu** to **v0.0.128**
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+- Updated **search-input** to **v0.1.141**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.124) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.34**
+- Updated **context-menu** to **v0.0.127**
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+- Updated **search-input** to **v0.1.140**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.123) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.33**
+- Updated **context-menu** to **v0.0.126**
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+- Updated **search-input** to **v0.1.139**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.122) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.32**
+- Updated **context-menu** to **v0.0.125**
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+- Updated **search-input** to **v0.1.138**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.121) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.31**
+- Updated **context-menu** to **v0.0.124**
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **search-input** to **v0.1.137**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.120) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.30**
+- Updated **context-menu** to **v0.0.123**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **search-input** to **v0.1.136**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.119) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.29**
+- Updated **context-menu** to **v0.0.122**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **search-input** to **v0.1.135**
+
 ## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/address-input%400.0.118) (12/05/2026)
 
 ### Features

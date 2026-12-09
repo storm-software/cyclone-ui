@@ -20,7 +20,8 @@ import {
   clampAvatarCrop,
   getAvatarColor,
   getAvatarCropRect,
-  getAvatarInitials
+  getAvatarInitials,
+  getAvatarTextColor
 } from "./utilities";
 
 describe("avatar crop", () => {
@@ -32,15 +33,31 @@ describe("avatar crop", () => {
     });
   });
 
-  it("keeps the image covering the window when panned or zoomed out", () => {
+  it("keeps the image covering the window when panned", () => {
     // The landscape image is 2 windows wide, so it pans at most half a window.
-    expect(clampAvatarCrop(400, 200, { x: 5, y: 5, zoom: 0.5 })).toEqual({
+    expect(clampAvatarCrop(400, 200, { x: 5, y: 5, zoom: 1 })).toEqual({
       x: 0.5,
       y: 0,
       zoom: 1
     });
     // Panned fully right, the crop is the image's left edge.
     expect(getAvatarCropRect(400, 200, { x: 0.5, y: 0, zoom: 1 }).x).toBe(0);
+  });
+
+  it("zooms out past the cover fit, keeping the image inside the window", () => {
+    // At 0.5x the 400x200 image is 1 x 0.5 windows: it can't pan across, and
+    // moves at most a quarter window up or down.
+    expect(clampAvatarCrop(400, 200, { x: 5, y: 5, zoom: 0.1 })).toEqual({
+      x: 0,
+      y: 0.25,
+      zoom: 0.5
+    });
+    // The crop is a 400px square centered on the whole image.
+    expect(getAvatarCropRect(400, 200, { x: 0, y: 0, zoom: 0.5 })).toEqual({
+      x: 0,
+      y: -100,
+      size: 400
+    });
   });
 
   it("crops the zoomed-in, panned square", () => {
@@ -74,14 +91,20 @@ describe("avatar color", () => {
     );
   });
 
-  it("spreads names over every palette color except the brown", () => {
+  it("spreads names over every non-grey palette color", () => {
     const colors = new Set(
       Array.from(
         { length: 500 },
         (_, i) => getAvatarColor(`user-${i}`).background
       )
     );
-    expect(colors.size).toBe(15);
-    expect(colors.has("#B49259")).toBe(false);
+    expect(colors.size).toBe(24);
+    expect(colors.has("#A29DA0")).toBe(false);
+  });
+
+  it("gives palette colors a contrasting text color, in any case", () => {
+    expect(getAvatarTextColor("#6e5ea6")).toBe("white");
+    expect(getAvatarTextColor("#80C8C1")).toBe("black");
+    expect(getAvatarTextColor("#123456")).toBeUndefined();
   });
 });

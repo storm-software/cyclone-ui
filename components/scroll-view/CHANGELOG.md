@@ -2,6 +2,66 @@
 
 # Changelog for Cyclone UI - Scroll View
 
+## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.133**
+
+## [0.5.137](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.132**
+
+## [0.5.136](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.136) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.131**
+
+## [0.5.135](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.135) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.130**
+
+## [0.5.134](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.129**
+
+## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.128**
+
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.127**
+
+## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.131) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.126**
+
+## [0.5.130](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.130) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.125**
+
+## [0.5.129](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.129) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.124**
+
 ## [0.5.128](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.128) (12/05/2026)
 
 ### Updated Dependencies

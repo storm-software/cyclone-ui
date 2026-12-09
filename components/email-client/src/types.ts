@@ -16,6 +16,8 @@
 
  ------------------------------------------------------------------- */
 
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
+
 /** A file attached to an email. */
 export interface EmailClientAttachment {
   id: string;
@@ -77,6 +79,11 @@ export interface EmailClientEmail {
   needsReply?: boolean;
   /** The conversation has an unsent reply. */
   hasDraft?: boolean;
+  /**
+   * When a scheduled email goes out, as an ISO date string. An Outbox email
+   * with one shows it; Compose's Schedule Send dialog starts at it.
+   */
+  scheduledAt?: string | null;
 }
 
 /** A folder in the sidebar. */
@@ -90,6 +97,9 @@ export interface EmailClientFolder {
    */
   color?: string | null;
 }
+
+/** A person Compose suggests as a recipient. */
+export type EmailClientContact = UserPickerUser;
 
 /** A mailbox (an email address the client sends and receives for). */
 export interface EmailClientMailbox {
@@ -111,6 +121,8 @@ export interface EmailClientComposeValues {
   template?: string;
   /** The props the picked template was rendered with, from its fields. */
   templateProps?: Record<string, unknown>;
+  /** When to send the email, as an ISO date string, from Schedule Send. */
+  scheduledAt?: string;
 }
 
 /**

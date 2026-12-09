@@ -40,6 +40,7 @@ import { maskitoPhoneOptionsGenerator } from "@maskito/phone";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  styled,
   useComposedRefs,
   View,
   withStaticProperties
@@ -64,6 +65,13 @@ import {
   useState
 } from "react";
 import { useWindowDimensions } from "react-native";
+
+// Not a bare `SizableText`: its default `color: "color"` isn't a Cyclone theme
+// value, so Tamagui warns `unknown color "color"` whenever one renders.
+const CountryCodeText = styled(SizableText, {
+  displayName: "PhoneNumberInputCountryCode",
+  color: "ink"
+});
 
 const COUNTRY_POPOVER_WIDTH = 520;
 const COUNTRY_NAME_MIN_VIEWPORT_WIDTH = Math.ceil(COUNTRY_POPOVER_WIDTH / 0.9);
@@ -237,19 +245,19 @@ const CountryCodeSelector = (): JSX.Element => {
         <Input.Trigger
           disabled={disabled}
           aria-label={`Select country code, currently ${selectedCountry.name} +${selectedCountry.callingCode}`}>
-          <SizableText
+          <CountryCodeText
             position="absolute"
             width={1}
             height={1}
             overflow="hidden"
             opacity={0}>
             {`Select country code, currently ${selectedCountry.name} +${selectedCountry.callingCode}`}
-          </SizableText>
-          <SizableText
+          </CountryCodeText>
+          <CountryCodeText
             aria-hidden={true}
             fontSize={20 * getFormFontScale(size)}>
             {selectedCountry.flag}
-          </SizableText>
+          </CountryCodeText>
         </Input.Trigger>
       </ContextMenu.Trigger>
 

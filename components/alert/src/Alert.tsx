@@ -339,7 +339,7 @@ const AlertDetails = ({
       <Collapsible
         theme={type ?? "base"}
         variant="ghost"
-        bordered={false}
+        borderless={true}
         direction="up"
         icon="toggle"
         {...props}

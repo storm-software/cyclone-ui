@@ -202,6 +202,13 @@ const getBreadcrumbEllipsisColor = ({
   return variant === "base" || (mixed && inverse) ? link : variant;
 };
 
+// Not a bare `SizableText`: its default `color: "color"` isn't a Cyclone theme
+// value, so Tamagui warns `unknown color "color"` whenever one renders.
+const BreadcrumbSlash = styled(SizableText, {
+  displayName: "BreadcrumbSlash",
+  color: "border"
+});
+
 const BreadcrumbSeparator = () => {
   const { separator, size } = BreadcrumbContext.useStyledContext();
 
@@ -211,8 +218,7 @@ const BreadcrumbSeparator = () => {
     return <ChevronDoubleRight color="border" size="2xl" variant="bold" />;
   } else if (separator === "slash") {
     return (
-      <SizableText
-        color="border"
+      <BreadcrumbSlash
         fontFamily="body"
         fontSize={size === "lg" ? "md" : size === "xs" ? "xs" : "sm"}
         lineHeight="sm"
@@ -224,7 +230,7 @@ const BreadcrumbSeparator = () => {
               : "bold"
         }>
         /
-      </SizableText>
+      </BreadcrumbSlash>
     );
   }
 

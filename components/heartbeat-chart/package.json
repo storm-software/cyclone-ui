@@ -1,0 +1,56 @@
+{
+  "name": "@cyclone-ui/heartbeat-chart",
+  "version": "0.0.10",
+  "type": "module",
+  "description": "A row of uptime bars, one per tick (such as a day), colored by a monitored service's health: up, degraded, down or no data. Hovering, focusing or pressing a bar opens one shared popover card with that tick's status and date, a title, a description and an optional action such as a link to the incident. The arrow keys, Home and End move between bars and Enter moves focus into the card. Use it for status pages and monitor lists.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/heartbeat-chart"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/badge": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/eyebrow-text": "workspace:*",
+    "@cyclone-ui/popover": "workspace:*",
+    "@tamagui/core": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/link": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "@tamagui/get-font-sized": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./HeartbeatChart": {
+      "import": "./dist/HeartbeatChart.mjs",
+      "require": "./dist/HeartbeatChart.cjs"
+    },
+    "./*": "./*"
+  }
+}

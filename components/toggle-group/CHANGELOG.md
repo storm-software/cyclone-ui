@@ -2,6 +2,96 @@
 
 # Changelog for Cyclone UI - Toggle Group
 
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.127) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+- Updated **toggle** to **v0.0.127**
+- Updated **tokens** to **v0.3.119**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.126) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **toggle** to **v0.0.126**
+- Updated **tokens** to **v0.3.118**
+
+## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.125) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+- Updated **toggle** to **v0.0.125**
+- Updated **tokens** to **v0.3.117**
+
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.124) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+- Updated **toggle** to **v0.0.124**
+- Updated **tokens** to **v0.3.116**
+
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.123) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+- Updated **toggle** to **v0.0.123**
+- Updated **tokens** to **v0.3.115**
+
+## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.122) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+- Updated **toggle** to **v0.0.122**
+- Updated **tokens** to **v0.3.114**
+
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.121) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+- Updated **toggle** to **v0.0.121**
+- Updated **tokens** to **v0.3.113**
+
+## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.120) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **toggle** to **v0.0.120**
+- Updated **tokens** to **v0.3.112**
+
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.119) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **toggle** to **v0.0.119**
+- Updated **tokens** to **v0.3.111**
+
+## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.118) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **toggle** to **v0.0.118**
+- Updated **tokens** to **v0.3.110**
+
 ## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.117) (12/05/2026)
 
 ### Features

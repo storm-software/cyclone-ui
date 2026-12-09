@@ -22,7 +22,7 @@ import {
   ProjectTagRegistryValue,
   ProjectTagVariant
 } from "@storm-software/workspace-tools/types";
-import { getWorkspacePackageManagerCommand } from "@storm-software/workspace-tools/utils/package-manager";
+import { getWorkspacePackageManager } from "@storm-software/workspace-tools/utils/package-manager";
 import {
   getProjectConfigFromProjectRoot,
   getProjectRoot,
@@ -45,6 +45,7 @@ import type {
 } from "nx/src/config/workspace-json-project-json";
 import type { PackageJson as PackageJsonNx } from "nx/src/utils/package-json";
 import { readTargetsFromPackageJson } from "nx/src/utils/package-json";
+import { getPackageManagerCommand } from "nx/src/utils/package-manager";
 import { CycloneUIProjectTagScopeValue } from "../constants";
 
 /* eslint-disable no-console */
@@ -62,7 +63,11 @@ export const createNodesV2: CreateNodes<CycloneUIComponentPluginOptions> = [
   ): Promise<CreateNodesResultArray> => {
     const nxJson = readNxJson(contextV2.workspaceRoot);
 
-    const packageManagerCommand = await getWorkspacePackageManagerCommand(
+    // workspace-tools picks the package manager (honoring the Storm config);
+    // the commands come from this nx, whose `readTargetsFromPackageJson` takes
+    // them (workspace-tools' own copy is typed for an older nx).
+    const packageManagerCommand = getPackageManagerCommand(
+      await getWorkspacePackageManager(contextV2.workspaceRoot),
       contextV2.workspaceRoot
     );
     const { exec } = packageManagerCommand;

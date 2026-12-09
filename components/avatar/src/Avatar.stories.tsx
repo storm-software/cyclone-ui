@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import {
   Briefcase,
@@ -29,10 +30,11 @@ import { View } from "@tamagui/core";
 import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import type { AvatarDetails, AvatarProps, AvatarSize } from "./Avatar";
-import { Avatar } from "./Avatar";
+import { Avatar, AvatarGroup } from "./Avatar";
+import { AVATAR_COLORS } from "./utilities";
 
 const PHOTO = "https://i.pravatar.cc/300?img=47";
-const SIZES: AvatarSize[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
+const SIZES: AvatarSize[] = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"];
 
 const Row = ({ children }: { children: React.ReactNode }) => (
   <View flexDirection="row" flexWrap="wrap" alignItems="center" gap="6xl">
@@ -81,7 +83,7 @@ const NAMES = [
 
 /** Each name always gets the same color from the topography palette. */
 export const Colored: Story = {
-  args: { src: undefined, colored: true },
+  args: { src: undefined, color: true },
   render: (args: AvatarProps) => (
     <Row>
       {NAMES.map(name => (
@@ -89,6 +91,28 @@ export const Colored: Story = {
       ))}
     </Row>
   )
+};
+
+/** Every color `color={true}` can pick from a name, with its hex value. */
+export const AllColors: Story = {
+  args: { src: undefined },
+  render: (args: AvatarProps) => (
+    <Row>
+      {AVATAR_COLORS.map(color => (
+        <View key={color} alignItems="center" gap="md">
+          <Avatar {...args} color={color} />
+          <BodyText size="xs" color="subtle">
+            {color}
+          </BodyText>
+        </View>
+      ))}
+    </Row>
+  )
+};
+
+/** A `color` value replaces the palette pick. */
+export const CustomColor: Story = {
+  args: { src: undefined, color: "#80C8C1" }
 };
 
 export const Icon: Story = {
@@ -171,6 +195,178 @@ export const Status: Story = {
     await expect(getComputedStyle(image).maskImage).toContain(
       "radial-gradient"
     );
+  }
+};
+
+const TEAM = [
+  { name: "Ada Lovelace", src: PHOTO },
+  { name: "Alan Turing", src: "https://i.pravatar.cc/300?img=12" },
+  { name: "Grace Hopper", src: "https://i.pravatar.cc/300?img=44" },
+  { name: "Linus Torvalds", src: undefined }
+];
+
+// The gap from each avatar's right edge to the next one's left edge.
+const getOverlaps = (group: HTMLElement) => {
+  const rects = [...group.children].map(item =>
+    item.firstElementChild!.getBoundingClientRect()
+  );
+
+  return rects
+    .slice(1)
+    .map((rect, index) => Math.round(rects[index]!.right - rect.left));
+};
+
+/**
+ * Overlapping avatars, each ringed in the color behind the group, and a count
+ * of the people left out. The group sets every avatar's size and shape. Each
+ * status dot sits over its own avatar.
+ */
+export const Group: Story = {
+  render: () => (
+    <View gap="6xl">
+      {(["xs", "sm", "md", "lg", "xl"] as const).map(size => (
+        <AvatarGroup key={size} size={size} role="group" aria-label="Team">
+          {TEAM.map(person => (
+            <Avatar key={person.name} {...person} />
+          ))}
+          <AvatarGroup.Count>+3</AvatarGroup.Count>
+        </AvatarGroup>
+      ))}
+      <AvatarGroup size="lg" circular={false}>
+        {TEAM.map(person => (
+          <Avatar key={person.name} {...person} />
+        ))}
+        <AvatarGroup.Count>+3</AvatarGroup.Count>
+      </AvatarGroup>
+      <View
+        alignSelf="flex-start"
+        padding="4xl"
+        borderRadius="container"
+        backgroundColor="elevated">
+        <AvatarGroup size="lg" ringColor="elevated">
+          {TEAM.map((person, index) => (
+            <Avatar
+              key={person.name}
+              {...person}
+              status={index % 2 ? "success" : "warning"}
+            />
+          ))}
+        </AvatarGroup>
+      </View>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getAllByRole("group", { name: "Team" })[2]!;
+    const [first, second] = [...group.children].map(item =>
+      item.firstElementChild!.getBoundingClientRect()
+    );
+
+    // `md`: 42px avatars, overlapping by 8px, and the rings don't add to the
+    // height.
+    await expect(first!.width).toBe(42);
+    await expect(first!.right - second!.left).toBe(8);
+    await expect(group.getBoundingClientRect().height).toBe(42);
+    await expect(within(group).getByText("+3")).toBeVisible();
+  }
+};
+
+/**
+ * `max` (as in MUI) caps the items, the count included: seven people with
+ * `max={4}` show three avatars and `+4`.
+ */
+export const GroupMax: Story = {
+  render: () => (
+    <AvatarGroup max={4} role="group" aria-label="Team">
+      {[
+        ...TEAM,
+        { name: "Margaret Hamilton" },
+        { name: "Ken Thompson" },
+        { name: "Katherine Johnson" }
+      ].map(person => (
+        <Avatar key={person.name} {...person} />
+      ))}
+    </AvatarGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const group = within(
+      within(canvasElement).getByRole("group", { name: "Team" })
+    );
+    await expect(group.getByRole("img", { name: "4 more" })).toHaveTextContent(
+      "+4"
+    );
+    // A photo avatar is two images (the photo and its fallback) while it loads.
+    await expect(
+      group.getAllByRole("img", { name: "Grace Hopper" })[0]
+    ).toBeVisible();
+    await expect(
+      group.queryAllByRole("img", { name: "Linus Torvalds" })
+    ).toHaveLength(0);
+  }
+};
+
+/** `spacing`: `sm` overlaps the avatars more than the default `md`, and `lg` less. */
+export const GroupSpacing: Story = {
+  render: () => (
+    <View gap="6xl">
+      {(["sm", "md", "lg"] as const).map(spacing => (
+        <AvatarGroup
+          key={spacing}
+          spacing={spacing}
+          role="group"
+          aria-label={`Spacing ${spacing}`}>
+          {TEAM.map(person => (
+            <Avatar key={person.name} {...person} />
+          ))}
+          <AvatarGroup.Count>+3</AvatarGroup.Count>
+        </AvatarGroup>
+      ))}
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // 35%, 20% and 10% of the 42px `md` avatars.
+    for (const [spacing, overlap] of [
+      ["sm", 15],
+      ["md", 8],
+      ["lg", 4]
+    ] as const) {
+      await expect(
+        getOverlaps(canvas.getByRole("group", { name: `Spacing ${spacing}` }))
+      ).toEqual([overlap, overlap, overlap, overlap]);
+    }
+  }
+};
+
+/** `spacingOnHover`: a tight group spreads out while hovered or focused. */
+export const GroupSpacingOnHover: Story = {
+  render: () => (
+    <AvatarGroup
+      spacing="sm"
+      spacingOnHover="lg"
+      role="group"
+      aria-label="Team">
+      {TEAM.map(person => (
+        <Avatar
+          key={person.name}
+          {...person}
+          details={{ username: person.name.split(" ")[0]!.toLowerCase() }}
+        />
+      ))}
+    </AvatarGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const group = within(canvasElement).getByRole("group", { name: "Team" });
+    await expect(getOverlaps(group)).toEqual([15, 15, 15]);
+
+    await userEvent.hover(group);
+    await waitFor(async () => expect(getOverlaps(group)).toEqual([4, 4, 4]));
+    await userEvent.unhover(group);
+    await waitFor(async () => expect(getOverlaps(group)).toEqual([15, 15, 15]));
+
+    // Keyboard focus spreads it too.
+    await userEvent.tab();
+    await waitFor(async () => expect(getOverlaps(group)).toEqual([4, 4, 4]));
   }
 };
 
@@ -358,4 +554,43 @@ export const Details: Story = {
 export const DetailsMinimal: Story = {
   args: { src: undefined, size: "sm", details: { username: "ada" } },
   render: Details.render
+};
+
+/**
+ * An AI agent's avatar: a `discovery` status dot, and an AI icon in the
+ * top right corner of its details card.
+ */
+export const Agent: Story = {
+  args: {
+    src: undefined,
+    name: "Stormie",
+    agent: true,
+    details: {
+      username: "stormie",
+      description:
+        "Reads your inbox, searches conversations and drafts replies."
+    }
+  },
+  render: (args: AvatarProps) => (
+    <View minHeight={320} gap="6xl">
+      <Row>
+        {SIZES.map(size => (
+          <Avatar key={size} {...args} size={size} details={undefined} />
+        ))}
+      </Row>
+      <Row>
+        <Avatar {...args} />
+        <Avatar {...args} src={PHOTO} name="Ada Lovelace" details={undefined} />
+      </Row>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.hover(
+      canvas.getByRole("button", { name: "Stormie, AI agent" })
+    );
+    await waitFor(async () =>
+      expect(screen.getByRole("img", { name: "AI agent" })).toBeVisible()
+    );
+  }
 };

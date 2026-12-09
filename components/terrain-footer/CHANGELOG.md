@@ -2,6 +2,106 @@
 
 # Changelog for Cyclone UI - Terrain Footer
 
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.99) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **footer** to **v0.0.138**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.98) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **footer** to **v0.0.137**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.97) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **footer** to **v0.0.136**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+
+## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.96) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **footer** to **v0.0.135**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.95) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **footer** to **v0.0.134**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **link** to **v0.5.135**
+
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.94) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **footer** to **v0.0.133**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **link** to **v0.5.134**
+
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.93) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **footer** to **v0.0.132**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **link** to **v0.5.133**
+
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.92) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **footer** to **v0.0.131**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **link** to **v0.5.132**
+
+## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.91) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **footer** to **v0.0.130**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.90) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **footer** to **v0.0.129**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.89) (12/05/2026)
 
 ### Updated Dependencies

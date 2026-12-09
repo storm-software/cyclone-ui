@@ -67,6 +67,8 @@ const TreeNode = styled(XStack, {
 
 const TreeLabel = styled(SizableText, {
   displayName: "FileTreeLabel",
+  // Replaces SizableText's `color: "color"`, which isn't a Cyclone theme value.
+  color: "subtle",
   fontFamily: "code",
   size: "md",
   fontWeight: 200

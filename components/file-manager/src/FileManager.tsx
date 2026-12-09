@@ -23,6 +23,7 @@ import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Breadcrumb } from "@cyclone-ui/breadcrumb";
 import { Button } from "@cyclone-ui/button";
+import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
 import { useFilePicker } from "@cyclone-ui/file-picker/useFilePicker";
 import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
@@ -185,36 +186,6 @@ const FolderCard = ({
       transition="200ms">
       <ChevronRight aria-hidden={true} size={16} color="currentColor" />
     </Text>
-  </View>
-);
-
-/** A message in place of the folder's contents, such as when it's empty. */
-const Placeholder = ({
-  icon,
-  title,
-  children
-}: {
-  icon: ReactNode;
-  title: string;
-  children?: ReactNode;
-}) => (
-  <View
-    alignItems="center"
-    gap="xl"
-    paddingVertical="10xl"
-    paddingHorizontal="7xl">
-    <Text display="flex" color="subtle" marginBottom="lg">
-      {icon}
-    </Text>
-    <BodyText
-      render="h3"
-      size="md"
-      color="emphasis"
-      fontWeight="medium"
-      textAlign="center">
-      {title}
-    </BodyText>
-    {children}
   </View>
 );
 
@@ -535,6 +506,13 @@ export interface FileManagerProps extends Omit<ViewProps, "children"> {
    * folder covers the rest.
    */
   chromeBackground?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 /**
@@ -558,6 +536,7 @@ export const FileManager = ({
   storage,
   chromeColor = "elevated",
   chromeBackground,
+  fullScreen = false,
   ...props
 }: FileManagerProps) => {
   const [rawPrefix = "", setPrefix] = useControllableState<string>({
@@ -770,21 +749,24 @@ export const FileManager = ({
   let content: ReactNode;
   if (!listing) {
     content = state?.error ? (
-      <Placeholder
-        icon={<AlertCircle aria-hidden={true} size={32} color="currentColor" />}
-        title="This folder didn't load">
-        <BodyText size="sm" color="subtle" textAlign="center">
-          {state.error}
-        </BodyText>
-        <Button
-          variant="secondary"
-          size="sm"
-          flexGrow={0}
-          marginTop="lg"
-          onPress={() => void refresh(prefix)}>
-          <Button.Text>Try again</Button.Text>
-        </Button>
-      </Placeholder>
+      <Empty>
+        <Empty.Header>
+          <Empty.Media variant="icon">
+            <AlertCircle />
+          </Empty.Media>
+          <Empty.Title>This folder didn't load</Empty.Title>
+          <Empty.Description>{state.error}</Empty.Description>
+        </Empty.Header>
+        <Empty.Content>
+          <Button
+            variant="secondary"
+            size="sm"
+            flexGrow={0}
+            onPress={() => void refresh(prefix)}>
+            <Button.Text>Try again</Button.Text>
+          </Button>
+        </Empty.Content>
+      </Empty>
     ) : (
       <View
         aria-busy={true}
@@ -796,37 +778,46 @@ export const FileManager = ({
     );
   } else if (subfolders.length === 0 && files.length === 0) {
     content = needle ? (
-      <Placeholder
-        icon={<Search aria-hidden={true} size={32} color="currentColor" />}
-        title={`Nothing here matches "${query.trim()}"`}>
-        <BodyText size="sm" color="subtle" textAlign="center">
-          The search only looks in this folder.
-        </BodyText>
-      </Placeholder>
+      <Empty>
+        <Empty.Header>
+          <Empty.Media variant="icon">
+            <Search />
+          </Empty.Media>
+          <Empty.Title>{`Nothing here matches "${query.trim()}"`}</Empty.Title>
+          <Empty.Description>
+            The search only looks in this folder.
+          </Empty.Description>
+        </Empty.Header>
+      </Empty>
     ) : (
-      <Placeholder
-        icon={<Folder aria-hidden={true} size={32} color="currentColor" />}
-        title="This folder is empty">
-        {canUpload ? (
-          <BodyText size="sm" color="subtle" textAlign="center">
-            Drop files here, or press Upload.
-          </BodyText>
-        ) : null}
+      <Empty>
+        <Empty.Header>
+          <Empty.Media variant="icon">
+            <Folder />
+          </Empty.Media>
+          <Empty.Title>This folder is empty</Empty.Title>
+          {canUpload ? (
+            <Empty.Description>
+              Drop files here, or press Upload.
+            </Empty.Description>
+          ) : null}
+        </Empty.Header>
         {canDelete && prefix && !listing.cursor ? (
-          <Button
-            theme="danger"
-            variant="ghost"
-            size="sm"
-            flexGrow={0}
-            marginTop="lg"
-            onPress={() => void deleteFolder()}>
-            <Button.Icon>
-              <Trash />
-            </Button.Icon>
-            <Button.Text>Delete folder</Button.Text>
-          </Button>
+          <Empty.Content>
+            <Button
+              theme="danger"
+              variant="ghost"
+              size="sm"
+              flexGrow={0}
+              onPress={() => void deleteFolder()}>
+              <Button.Icon>
+                <Trash />
+              </Button.Icon>
+              <Button.Text>Delete folder</Button.Text>
+            </Button>
+          </Empty.Content>
         ) : null}
-      </Placeholder>
+      </Empty>
     );
   } else {
     content = (
@@ -896,6 +887,9 @@ export const FileManager = ({
       flexDirection="row"
       minHeight={0}
       overflow="hidden"
+      borderRadius={fullScreen ? 0 : "container"}
+      borderWidth={fullScreen ? 0 : 1}
+      borderColor="hairline"
       backgroundColor={chromeColor as never}
       {...props}>
       {chromeBackground ? (

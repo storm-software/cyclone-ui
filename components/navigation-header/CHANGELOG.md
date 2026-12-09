@@ -2,6 +2,204 @@
 
 # Changelog for Cyclone UI - Navigation Header
 
+## [0.0.142](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.142) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.69**
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **context-menu** to **v0.0.131**
+- Updated **eyebrow-text** to **v0.5.130**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+- Updated **notifications** to **v0.0.27**
+- Updated **redacted-animation** to **v0.0.128**
+- Updated **search-dialog** to **v0.0.120**
+- Updated **state** to **v0.0.134**
+- Updated **theme-toggler** to **v0.0.65**
+
+## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.68**
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **context-menu** to **v0.0.130**
+- Updated **eyebrow-text** to **v0.5.129**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+- Updated **notifications** to **v0.0.26**
+- Updated **redacted-animation** to **v0.0.127**
+- Updated **search-dialog** to **v0.0.119**
+- Updated **state** to **v0.0.133**
+- Updated **theme-toggler** to **v0.0.64**
+
+## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.140) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.67**
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **context-menu** to **v0.0.129**
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **notifications** to **v0.0.25**
+- Updated **redacted-animation** to **v0.0.126**
+- Updated **search-dialog** to **v0.0.118**
+- Updated **state** to **v0.0.132**
+- Updated **theme-toggler** to **v0.0.63**
+
+## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.66**
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **context-menu** to **v0.0.128**
+- Updated **eyebrow-text** to **v0.5.127**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+- Updated **notifications** to **v0.0.24**
+- Updated **redacted-animation** to **v0.0.125**
+- Updated **search-dialog** to **v0.0.117**
+- Updated **state** to **v0.0.131**
+- Updated **theme-toggler** to **v0.0.62**
+
+## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.138) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.65**
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **context-menu** to **v0.0.127**
+- Updated **eyebrow-text** to **v0.5.126**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **link** to **v0.5.135**
+- Updated **notifications** to **v0.0.23**
+- Updated **redacted-animation** to **v0.0.124**
+- Updated **search-dialog** to **v0.0.116**
+- Updated **state** to **v0.0.130**
+- Updated **theme-toggler** to **v0.0.61**
+
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.64**
+- Updated **badge** to **v0.3.134**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **context-menu** to **v0.0.126**
+- Updated **eyebrow-text** to **v0.5.125**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **link** to **v0.5.134**
+- Updated **notifications** to **v0.0.22**
+- Updated **redacted-animation** to **v0.0.123**
+- Updated **search-dialog** to **v0.0.115**
+- Updated **state** to **v0.0.129**
+- Updated **theme-toggler** to **v0.0.60**
+
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.63**
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **context-menu** to **v0.0.125**
+- Updated **eyebrow-text** to **v0.5.124**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **link** to **v0.5.133**
+- Updated **notifications** to **v0.0.21**
+- Updated **redacted-animation** to **v0.0.122**
+- Updated **search-dialog** to **v0.0.114**
+- Updated **state** to **v0.0.128**
+- Updated **theme-toggler** to **v0.0.59**
+
+## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.62**
+- Updated **badge** to **v0.3.132**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **context-menu** to **v0.0.124**
+- Updated **eyebrow-text** to **v0.5.123**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **link** to **v0.5.132**
+- Updated **notifications** to **v0.0.20**
+- Updated **redacted-animation** to **v0.0.121**
+- Updated **search-dialog** to **v0.0.113**
+- Updated **state** to **v0.0.127**
+- Updated **theme-toggler** to **v0.0.58**
+
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.134) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.61**
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **context-menu** to **v0.0.123**
+- Updated **eyebrow-text** to **v0.5.122**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+- Updated **notifications** to **v0.0.19**
+- Updated **redacted-animation** to **v0.0.120**
+- Updated **search-dialog** to **v0.0.112**
+- Updated **state** to **v0.0.126**
+- Updated **theme-toggler** to **v0.0.57**
+
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.133) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.60**
+- Updated **badge** to **v0.3.130**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **context-menu** to **v0.0.122**
+- Updated **eyebrow-text** to **v0.5.121**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+- Updated **notifications** to **v0.0.18**
+- Updated **redacted-animation** to **v0.0.119**
+- Updated **search-dialog** to **v0.0.111**
+- Updated **state** to **v0.0.125**
+- Updated **theme-toggler** to **v0.0.56**
+
 ## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.132) (12/05/2026)
 
 ### Updated Dependencies

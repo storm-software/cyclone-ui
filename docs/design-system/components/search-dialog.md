@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **File:** `SearchDialog.tsx`. The CLI writes it to `<path>/search-dialog/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Dialog](./dialog.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Input](./input.md), [Kbd](./kbd.md), [Overlay](./overlay.md), [Ripple Animation](./ripple-animation.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), [Tooltip](./tooltip.md), and [Visually Hidden](./visually-hidden.md). Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Dialog](./dialog.md), [Empty](./empty.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Input](./input.md), [Kbd](./kbd.md), [Overlay](./overlay.md), [Ripple Animation](./ripple-animation.md), [Toggle](./toggle.md), [Toggle Group](./toggle-group.md), [Tooltip](./tooltip.md), and [Visually Hidden](./visually-hidden.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import

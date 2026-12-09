@@ -119,13 +119,13 @@ function FormStateManager<
           const promises = [] as Promise<void>[];
           promises.push(validate(values, ValidationCause.CHANGE));
 
-          const blurred = get(molecule.blurred);
-          if (blurred) {
+          // Once a submit has been attempted, every change is checked by all
+          // of the validators, so its errors update while the user fixes them.
+          const submitted = get(molecule.submitAttempts) > 0;
+          if (submitted || get(molecule.blurred)) {
             promises.push(validate(values, ValidationCause.BLUR));
           }
-
-          const submitAttempts = get(molecule.submitAttempts);
-          if (submitAttempts > 0) {
+          if (submitted) {
             promises.push(validate(values, ValidationCause.SUBMIT));
           }
 

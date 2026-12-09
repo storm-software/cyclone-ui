@@ -82,7 +82,7 @@ const [events, setEvents] = useState(initialEvents);
 
 The Week view shows Monday to Friday, or Monday to Sunday with `weekends`. Pressing a day's header opens it in the Day view. In the Day view, Previous and Next skip Saturday and Sunday unless `weekends` is set. Control the date with `date` and `onDateChange`, and the view with `view` and `onViewChange`.
 
-The rail runs from `startHour` (8) to `endHour` (18). Events outside those hours are cut to them or hidden. Give the schedule a `height` and the grid scrolls under the day headers. On narrow screens, start in the Day view with `defaultView="day"`.
+The rail runs from `startHour` (0) to `endHour` (24), so the whole day from 12:00 AM to 11:59 PM is there. Events outside those hours are cut to them or hidden. The schedule is at most 720px tall (set `height` or `maxHeight` to change it), and the grid scrolls under the day headers, opening at `scrollToHour` (8). On narrow screens, start in the Day view with `defaultView="day"`.
 
 ### Event colors
 
@@ -129,13 +129,25 @@ Pass an `event` to make it the Edit appointment form. The form starts with the e
 />
 ```
 
+### Header actions
+
+Add your own header buttons as children. `Schedule.HeaderAction` is a small ghost icon button with a tooltip, named by its `label`, and it takes the [Button](./button.md) props. In React Server Components, import `ScheduleHeaderAction` instead, because `Schedule.HeaderAction` is undefined on the server. Children show before the Day/Week switch.
+
+```tsx
+<Schedule defaultEvents={events}>
+  <Schedule.HeaderAction label="Export" onPress={exportCalendar}>
+    <Download />
+  </Schedule.HeaderAction>
+</Schedule>
+```
+
 `utils.ts` exports the date and layout functions the component uses: `getScheduleDays`, `stepScheduleDate`, `formatScheduleRange`, and `layoutScheduleDay`.
 
 ## Anatomy
 
 | Part | Renders | Purpose |
 | --- | --- | --- |
-| Header | A `<header>` with Previous, Next, and Today [Buttons](./button.md), an `<h2>` with the dates, a [Toggle Group](./toggle-group.md) named "View", and the New button | Moves between weeks or days, switches the view, and opens the New appointment form. |
+| Header | A `<header>` with Previous, Next, and Today [Buttons](./button.md), an `<h2>` with the dates, any `Schedule.HeaderAction` children, a [Toggle Group](./toggle-group.md) named "View", and the New button | Moves between weeks or days, switches the view, and opens the New appointment form. |
 | Day headers | The weekday and date of each day; today's date is highlighted | In the Week view, each one is a button that opens that day. They stay in place while the grid scrolls. |
 | Hour rail | The hour labels down the left side | Shows the time of each grid line. |
 | Day column | A group named with the full date | Holds the day's events. |
@@ -164,10 +176,12 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `Details` | The same events. The play function opens an event's drawer, renames it with the Edit appointment form, and removes it after the confirmation. |
 | `Day` | The Day view. |
 | `Weekends` | The Week view with Saturday and Sunday. |
-| `AllDay` | Hours 0 to 24 in a 640px schedule, so the grid scrolls. |
+| `WorkingHours` | Hours 8 to 18, short enough not to scroll. |
 | `Empty` | No events. |
 | `ChromeBackground` | A [Topographic Background](./topographic-background.md) behind the header. |
 | `ChromeColor` | The header on `sunken`. |
+| `HeaderActions` | Export and Share `Schedule.HeaderAction` children. The play function presses Export. |
+| `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
 
@@ -184,13 +198,16 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `view` | `"day" \| "week"` | None | Setting it makes the view controlled. |
 | `defaultView` | `"day" \| "week"` | `"week"` | The initial view when uncontrolled. |
 | `onViewChange` | `(view: "day" \| "week") => void` | None | Called with the new view. |
-| `startHour` | `number` | `8` | The first hour on the rail. |
-| `endHour` | `number` | `18` | The hour the day ends, after the last one on the rail. |
+| `startHour` | `number` | `0` | The first hour on the rail. |
+| `endHour` | `number` | `24` | The hour the day ends, after the last one on the rail. |
+| `scrollToHour` | `number` | `8` | The hour the grid first scrolls to, when the rail is taller than the schedule. |
 | `weekends` | `boolean` | `false` | Shows Saturday and Sunday. |
 | `onEventPress` | `(event: ScheduleEvent) => void` | None | Called when an event is pressed, as its details drawer opens. |
 | `locale` | `string` | The browser's | The locale for dates and times. |
 | `chromeColor` | `string` | `"elevated"` | The header's color. A color token or a CSS color. |
 | `chromeBackground` | `ReactNode` | None | Drawn behind the header, over `chromeColor`. |
+| `children` | `ReactNode` | None | Custom header actions, such as `Schedule.HeaderAction`s, before the Day/Week switch. |
+| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
 
 ### ScheduleEvent
 

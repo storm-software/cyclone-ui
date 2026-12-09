@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/icons",
-  "version": "0.0.123",
+  "version": "0.0.133",
   "type": "module",
   "description": "Animated Tamagui icon components for web and React Native covering the Material Line Icons (line-md) collection, plus the createIcon factory used to build them. Each icon is themed, draws itself in on mount, and accepts color, size (pixels or tokens), mirrored, animated, and a variant of regular, bold, loop, filled or filled-loop. Includes custom SVG graphics under the vectors entry point.",
   "repository": {
@@ -307,6 +307,10 @@
       "import": "./dist/icons/ArrowDownSquare.mjs",
       "require": "./dist/icons/ArrowDownSquare.cjs"
     },
+    "./icons/ArrowInsert": {
+      "import": "./dist/icons/ArrowInsert.mjs",
+      "require": "./dist/icons/ArrowInsert.cjs"
+    },
     "./icons/ArrowLeft": {
       "import": "./dist/icons/ArrowLeft.mjs",
       "require": "./dist/icons/ArrowLeft.cjs"
@@ -334,6 +338,10 @@
     "./icons/ArrowOpenUp": {
       "import": "./dist/icons/ArrowOpenUp.mjs",
       "require": "./dist/icons/ArrowOpenUp.cjs"
+    },
+    "./icons/ArrowOutward": {
+      "import": "./dist/icons/ArrowOutward.mjs",
+      "require": "./dist/icons/ArrowOutward.cjs"
     },
     "./icons/ArrowRight": {
       "import": "./dist/icons/ArrowRight.mjs",
@@ -702,6 +710,10 @@
     "./icons/Calendar": {
       "import": "./dist/icons/Calendar.mjs",
       "require": "./dist/icons/Calendar.cjs"
+    },
+    "./icons/CalendarVariant": {
+      "import": "./dist/icons/CalendarVariant.mjs",
+      "require": "./dist/icons/CalendarVariant.cjs"
     },
     "./icons/Camera": {
       "import": "./dist/icons/Camera.mjs",
@@ -1415,10 +1427,6 @@
       "import": "./dist/icons/Discord.mjs",
       "require": "./dist/icons/Discord.cjs"
     },
-    "./icons/DiscordAlt": {
-      "import": "./dist/icons/DiscordAlt.mjs",
-      "require": "./dist/icons/DiscordAlt.cjs"
-    },
     "./icons/Dlthub": {
       "import": "./dist/icons/Dlthub.mjs",
       "require": "./dist/icons/Dlthub.cjs"
@@ -1559,10 +1567,6 @@
       "import": "./dist/icons/Email.mjs",
       "require": "./dist/icons/Email.cjs"
     },
-    "./icons/EmailAdd": {
-      "import": "./dist/icons/EmailAdd.mjs",
-      "require": "./dist/icons/EmailAdd.cjs"
-    },
     "./icons/EmailAi": {
       "import": "./dist/icons/EmailAi.mjs",
       "require": "./dist/icons/EmailAi.cjs"
@@ -1591,17 +1595,21 @@
       "import": "./dist/icons/EmailArrowUp.mjs",
       "require": "./dist/icons/EmailArrowUp.cjs"
     },
+    "./icons/EmailAsterisk": {
+      "import": "./dist/icons/EmailAsterisk.mjs",
+      "require": "./dist/icons/EmailAsterisk.cjs"
+    },
+    "./icons/EmailAttachment": {
+      "import": "./dist/icons/EmailAttachment.mjs",
+      "require": "./dist/icons/EmailAttachment.cjs"
+    },
     "./icons/EmailCheck": {
       "import": "./dist/icons/EmailCheck.mjs",
       "require": "./dist/icons/EmailCheck.cjs"
     },
-    "./icons/EmailClose": {
-      "import": "./dist/icons/EmailClose.mjs",
-      "require": "./dist/icons/EmailClose.cjs"
-    },
-    "./icons/EmailDownload": {
-      "import": "./dist/icons/EmailDownload.mjs",
-      "require": "./dist/icons/EmailDownload.cjs"
+    "./icons/EmailContact": {
+      "import": "./dist/icons/EmailContact.mjs",
+      "require": "./dist/icons/EmailContact.cjs"
     },
     "./icons/EmailForbid": {
       "import": "./dist/icons/EmailForbid.mjs",
@@ -1619,21 +1627,25 @@
       "import": "./dist/icons/EmailMultiple.mjs",
       "require": "./dist/icons/EmailMultiple.cjs"
     },
+    "./icons/EmailOff": {
+      "import": "./dist/icons/EmailOff.mjs",
+      "require": "./dist/icons/EmailOff.cjs"
+    },
     "./icons/EmailOpen": {
       "import": "./dist/icons/EmailOpen.mjs",
       "require": "./dist/icons/EmailOpen.cjs"
     },
-    "./icons/EmailOpened": {
-      "import": "./dist/icons/EmailOpened.mjs",
-      "require": "./dist/icons/EmailOpened.cjs"
+    "./icons/EmailOpenMultiple": {
+      "import": "./dist/icons/EmailOpenMultiple.mjs",
+      "require": "./dist/icons/EmailOpenMultiple.cjs"
     },
-    "./icons/EmailOpenedAlt": {
-      "import": "./dist/icons/EmailOpenedAlt.mjs",
-      "require": "./dist/icons/EmailOpenedAlt.cjs"
+    "./icons/EmailOpenMultipleAlt": {
+      "import": "./dist/icons/EmailOpenMultipleAlt.mjs",
+      "require": "./dist/icons/EmailOpenMultipleAlt.cjs"
     },
-    "./icons/EmailOpenedMultiple": {
-      "import": "./dist/icons/EmailOpenedMultiple.mjs",
-      "require": "./dist/icons/EmailOpenedMultiple.cjs"
+    "./icons/EmailPerson": {
+      "import": "./dist/icons/EmailPerson.mjs",
+      "require": "./dist/icons/EmailPerson.cjs"
     },
     "./icons/EmailPlus": {
       "import": "./dist/icons/EmailPlus.mjs",
@@ -1650,6 +1662,10 @@
     "./icons/EmailSettings": {
       "import": "./dist/icons/EmailSettings.mjs",
       "require": "./dist/icons/EmailSettings.cjs"
+    },
+    "./icons/EmailShield": {
+      "import": "./dist/icons/EmailShield.mjs",
+      "require": "./dist/icons/EmailShield.cjs"
     },
     "./icons/EmailStar": {
       "import": "./dist/icons/EmailStar.mjs",
@@ -2303,9 +2319,9 @@
       "import": "./dist/icons/Image.mjs",
       "require": "./dist/icons/Image.cjs"
     },
-    "./icons/Inbox2": {
-      "import": "./dist/icons/Inbox2.mjs",
-      "require": "./dist/icons/Inbox2.cjs"
+    "./icons/Inbox": {
+      "import": "./dist/icons/Inbox.mjs",
+      "require": "./dist/icons/Inbox.cjs"
     },
     "./icons/IndentDecrease": {
       "import": "./dist/icons/IndentDecrease.mjs",
@@ -2743,9 +2759,17 @@
       "import": "./dist/icons/Magnify.mjs",
       "require": "./dist/icons/Magnify.cjs"
     },
+    "./icons/Mail": {
+      "import": "./dist/icons/Mail.mjs",
+      "require": "./dist/icons/Mail.cjs"
+    },
     "./icons/Mailbox": {
       "import": "./dist/icons/Mailbox.mjs",
       "require": "./dist/icons/Mailbox.cjs"
+    },
+    "./icons/MailboxUnread": {
+      "import": "./dist/icons/MailboxUnread.mjs",
+      "require": "./dist/icons/MailboxUnread.cjs"
     },
     "./icons/Make": {
       "import": "./dist/icons/Make.mjs",
@@ -2838,10 +2862,6 @@
     "./icons/MediumAlt": {
       "import": "./dist/icons/MediumAlt.mjs",
       "require": "./dist/icons/MediumAlt.cjs"
-    },
-    "./icons/MediumVariant": {
-      "import": "./dist/icons/MediumVariant.mjs",
-      "require": "./dist/icons/MediumVariant.cjs"
     },
     "./icons/Menu": {
       "import": "./dist/icons/Menu.mjs",
@@ -3434,10 +3454,6 @@
     "./icons/ProductHunt": {
       "import": "./dist/icons/ProductHunt.mjs",
       "require": "./dist/icons/ProductHunt.cjs"
-    },
-    "./icons/ProductHuntVariant": {
-      "import": "./dist/icons/ProductHuntVariant.mjs",
-      "require": "./dist/icons/ProductHuntVariant.cjs"
     },
     "./icons/Prometheus": {
       "import": "./dist/icons/Prometheus.mjs",

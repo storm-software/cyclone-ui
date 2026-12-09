@@ -2,6 +2,164 @@
 
 # Changelog for Cyclone UI - Field
 
+## [0.5.142](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.142) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **form** to **v0.9.134**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+- Updated **spinner** to **v0.5.130**
+- Updated **state** to **v0.0.134**
+- Updated **tooltip** to **v0.5.138**
+- Updated **validation-text** to **v0.5.137**
+
+## [0.5.141](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+- Updated **spinner** to **v0.5.129**
+- Updated **state** to **v0.0.133**
+- Updated **tooltip** to **v0.5.137**
+- Updated **validation-text** to **v0.5.136**
+
+## [0.5.140](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **spinner** to **v0.5.128**
+- Updated **state** to **v0.0.132**
+- Updated **tooltip** to **v0.5.136**
+- Updated **validation-text** to **v0.5.135**
+
+## [0.5.139](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **form** to **v0.9.131**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+- Updated **spinner** to **v0.5.127**
+- Updated **state** to **v0.0.131**
+- Updated **tooltip** to **v0.5.135**
+- Updated **validation-text** to **v0.5.134**
+
+## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.138) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **form** to **v0.9.130**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+- Updated **link** to **v0.5.135**
+- Updated **spinner** to **v0.5.126**
+- Updated **state** to **v0.0.130**
+- Updated **tooltip** to **v0.5.134**
+- Updated **validation-text** to **v0.5.133**
+
+## [0.5.137](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **form** to **v0.9.129**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+- Updated **link** to **v0.5.134**
+- Updated **spinner** to **v0.5.125**
+- Updated **state** to **v0.0.129**
+- Updated **tooltip** to **v0.5.133**
+- Updated **validation-text** to **v0.5.132**
+
+## [0.5.136](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.136) (12/07/2026)
+
+### Bug Fixes
+
+- **chat-widget:** Added AI chats to the widget ([5cc65d8ad](https://github.com/storm-software/cyclone-ui/commit/5cc65d8ad))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **form** to **v0.9.128**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+- Updated **link** to **v0.5.133**
+- Updated **spinner** to **v0.5.124**
+- Updated **state** to **v0.0.128**
+- Updated **tooltip** to **v0.5.132**
+- Updated **validation-text** to **v0.5.131**
+
+## [0.5.135](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **link** to **v0.5.132**
+- Updated **spinner** to **v0.5.123**
+- Updated **state** to **v0.0.127**
+- Updated **tooltip** to **v0.5.131**
+- Updated **validation-text** to **v0.5.130**
+
+## [0.5.134](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+- Updated **spinner** to **v0.5.122**
+- Updated **state** to **v0.0.126**
+- Updated **tooltip** to **v0.5.130**
+- Updated **validation-text** to **v0.5.129**
+
+## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.133) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+- Updated **spinner** to **v0.5.121**
+- Updated **state** to **v0.0.125**
+- Updated **tooltip** to **v0.5.129**
+- Updated **validation-text** to **v0.5.128**
+
 ## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.132) (12/05/2026)
 
 ### Features

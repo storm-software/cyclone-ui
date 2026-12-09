@@ -378,6 +378,17 @@ export const SignedIn: Story = {
     await waitFor(async () =>
       expect(trigger).toHaveAttribute("aria-label", "Account")
     );
+
+    // Back closes the notifications and reopens the account menu.
+    await userEvent.click(await screen.findByRole("button", { name: "Back" }));
+    await waitFor(async () =>
+      expect(
+        screen.queryByRole("button", { name: "Mark all read" })
+      ).not.toBeInTheDocument()
+    );
+    await waitFor(async () =>
+      expect(screen.getByText("dana@northwind.com")).toBeVisible()
+    );
   }
 };
 
@@ -396,6 +407,32 @@ export const Dotted: Story = {
 export const TransparentAtTop: Story = {
   args: {
     transparentAtTop: true
+  }
+};
+
+/** Sits at the top of the page and scrolls away with it. */
+export const NotFixed: Story = {
+  args: {
+    fixed: false
+  },
+  play: async ({ canvasElement }) => {
+    // Story tsconfigs have no DOM lib.
+    const header = (
+      canvasElement as unknown as {
+        querySelector: (selector: string) => {
+          getBoundingClientRect: () => { top: number };
+        };
+      }
+    ).querySelector("header");
+    const page = globalThis as unknown as {
+      scrollTo: (x: number, y: number) => void;
+    };
+
+    page.scrollTo(0, 200);
+    await waitFor(async () =>
+      expect(header.getBoundingClientRect().top).toBe(-200)
+    );
+    page.scrollTo(0, 0);
   }
 };
 

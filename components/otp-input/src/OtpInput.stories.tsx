@@ -208,7 +208,7 @@ export const MiddleLabel: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

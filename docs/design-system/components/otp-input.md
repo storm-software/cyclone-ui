@@ -73,7 +73,7 @@ The examples are the stories in [`OtpInput.stories.tsx`](../../../components/otp
 | `Disabled`, `DefaultValue` | Disabled digits, and a code that starts as `0123`. |
 | `SixDigits` | `length={6}`. |
 | `MiddleLabel` | `middleLabel="-"`. Two boxes, the label, then the last two boxes. |
-| `Error` | A `danger` validation message shown before blur. |
+| `Error` | A `danger` validation message shown before submit. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

@@ -2,6 +2,130 @@
 
 # Changelog for Cyclone UI - Trace
 
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.32) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **code-block** to **v0.6.141**
+- Updated **collapsible** to **v0.3.134**
+- Updated **dialog** to **v0.3.140**
+- Updated **icons** to **v0.0.133**
+- Updated **visually-hidden** to **v0.5.130**
+
+## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.31) (12/08/2026)
+
+### Features
+
+- **illustrations:** Added new illustrations for success scenarios ([2b7ef05b6](https://github.com/storm-software/cyclone-ui/commit/2b7ef05b6))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **code-block** to **v0.6.140**
+- Updated **collapsible** to **v0.3.133**
+- Updated **dialog** to **v0.3.139**
+- Updated **icons** to **v0.0.132**
+- Updated **visually-hidden** to **v0.5.129**
+
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.30) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **code-block** to **v0.6.139**
+- Updated **collapsible** to **v0.3.132**
+- Updated **dialog** to **v0.3.138**
+- Updated **icons** to **v0.0.131**
+- Updated **visually-hidden** to **v0.5.128**
+
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.29) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **code-block** to **v0.6.138**
+- Updated **collapsible** to **v0.3.131**
+- Updated **dialog** to **v0.3.137**
+- Updated **icons** to **v0.0.130**
+- Updated **visually-hidden** to **v0.5.127**
+
+## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.28) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **code-block** to **v0.6.137**
+- Updated **collapsible** to **v0.3.130**
+- Updated **dialog** to **v0.3.136**
+- Updated **icons** to **v0.0.129**
+- Updated **visually-hidden** to **v0.5.126**
+
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.27) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **code-block** to **v0.6.136**
+- Updated **collapsible** to **v0.3.129**
+- Updated **dialog** to **v0.3.135**
+- Updated **icons** to **v0.0.128**
+- Updated **visually-hidden** to **v0.5.125**
+
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.26) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **code-block** to **v0.6.135**
+- Updated **collapsible** to **v0.3.128**
+- Updated **dialog** to **v0.3.134**
+- Updated **icons** to **v0.0.127**
+- Updated **visually-hidden** to **v0.5.124**
+
+## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.25) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **code-block** to **v0.6.134**
+- Updated **collapsible** to **v0.3.127**
+- Updated **dialog** to **v0.3.133**
+- Updated **icons** to **v0.0.126**
+- Updated **visually-hidden** to **v0.5.123**
+
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.24) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **code-block** to **v0.6.133**
+- Updated **collapsible** to **v0.3.126**
+- Updated **dialog** to **v0.3.132**
+- Updated **icons** to **v0.0.125**
+- Updated **visually-hidden** to **v0.5.122**
+
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.23) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **code-block** to **v0.6.132**
+- Updated **collapsible** to **v0.3.125**
+- Updated **dialog** to **v0.3.131**
+- Updated **icons** to **v0.0.124**
+- Updated **visually-hidden** to **v0.5.121**
+
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.22) (12/05/2026)
 
 ### Updated Dependencies

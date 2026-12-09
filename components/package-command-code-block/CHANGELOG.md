@@ -2,6 +2,76 @@
 
 # Changelog for Cyclone UI - Package Command Code Block
 
+## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.141**
+- Updated **icons** to **v0.0.133**
+
+## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.140**
+- Updated **icons** to **v0.0.132**
+
+## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.139**
+- Updated **icons** to **v0.0.131**
+
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.138**
+- Updated **icons** to **v0.0.130**
+
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.137**
+- Updated **icons** to **v0.0.129**
+
+## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.136**
+- Updated **icons** to **v0.0.128**
+
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.135**
+- Updated **icons** to **v0.0.127**
+
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.134**
+- Updated **icons** to **v0.0.126**
+
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.133**
+- Updated **icons** to **v0.0.125**
+
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.131) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.132**
+- Updated **icons** to **v0.0.124**
+
 ## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.130) (12/05/2026)
 
 ### Updated Dependencies

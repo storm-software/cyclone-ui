@@ -10,7 +10,7 @@ describe("Accordion backgrounds", () => {
 
     expect(source).toMatch(/backgroundColor\?: never;/);
     expect(source).toMatch(
-      /<AccordionGroup\s+variant=\{variant\}\s+bordered=\{bordered\}\s+separated=\{separated\}>/
+      /<AccordionGroup\s+variant=\{variant\}\s+borderless=\{borderless\}\s+separated=\{separated\}>/
     );
   });
 

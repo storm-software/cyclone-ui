@@ -45,6 +45,7 @@ A package containing the Avatar component used by Storm Software
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
 ## Table of Contents
 
 - [Installing](#installing)
@@ -68,12 +69,13 @@ A package containing the Avatar component used by Storm Software
 ## Quick Features
 
 - Shows an image at a fixed size. While it loads, or when it is missing or fails, the initials of `name` or a person icon show instead. `fallback` replaces both.
-- Six sizes: `xs`, `sm`, `md` (default), `lg`, `xl` and `2xl`.
+- Seven sizes: `2xs`, `xs`, `sm`, `md` (default), `lg`, `xl` and `2xl`. `2xs` fits a pill in a small form control, such as a `MultiInput`'s.
 - Round by default. `circular={false}` gives rounded corners.
-- `colored` fills the fallback with a color from the topography palette, picked from `name`, so the same name always gets the same color.
+- The fallback gets a color from the topography palette, picked from `name`, so the same name always gets the same color. `color={false}` gives a plain `surface-active` fallback, and any other `color` value (a hex or a color token) is used as is.
 - `status` adds a presence dot in any `Badge` color. `statusLabel` describes it to screen readers.
 - Hides a broken image, so the browser's broken-image icon does not show over the fallback.
 - `details` shows a card about the person when the avatar is hovered, focused or pressed: a status message, the username and name, a bio, facts with icons (such as the teams they belong to), and an action such as Follow. `Enter` moves keyboard focus into the card.
+- `AvatarGroup` overlaps avatars in a row, each with a ring in the color behind the group (`ringColor`, `canvas` by default), and sets their `size` and `circular`. End it with `AvatarGroup.Count`, such as `+3`, for the people left out, or set `max` (as in MUI) to cut the list and add the count. `spacing` (`sm`, `md` or `lg`) sets how much the avatars overlap, and `spacingOnHover` animates to another spacing while the group is hovered or focused.
 - `editable` adds an upload button and a crop modal (drag or arrow keys to move, 1× to 3× zoom). `onUpload` gets the cropped square image, at most 512 × 512 px. Web only.
 
 ## Installing

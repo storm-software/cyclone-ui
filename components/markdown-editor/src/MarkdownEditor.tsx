@@ -65,6 +65,13 @@ export interface MarkdownEditorProps extends Omit<ViewProps, "children"> {
   placeholder?: string;
   /** Show the source without letting it be edited. */
   readOnly?: boolean;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const Pane = ({ label, children, ...props }: ViewProps & { label: string }) => (
@@ -102,6 +109,7 @@ export const MarkdownEditor = ({
   onViewChange,
   placeholder = "Write Markdown…",
   readOnly = false,
+  fullScreen = false,
   ...props
 }: MarkdownEditorProps) => {
   const [value, setValue] = useControllableState({
@@ -122,9 +130,9 @@ export const MarkdownEditor = ({
     <View
       minHeight={320}
       overflow="hidden"
-      borderWidth={1}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="surface"
       {...props}>
       <View

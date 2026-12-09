@@ -108,16 +108,19 @@ The examples are the stories in [`Form.stories.tsx`](../../../components/form/sr
 | `defaultFieldOptions` | Object | None | Default options for all fields. |
 | `onInitialize` | Callback | None | Called when the form starts. |
 | `onChange` | Callback | None | Called when the form changes. |
-| `onSubmit` | Callback | None | Called after a submit passes validation. |
+| `onSubmit` | Callback | None | Called after a submit passes validation. Throw to report a failed submit. |
+| `resetOnSubmit` | `boolean` | `true` | Whether a successful submit returns the fields to `initialValues`. With `false`, the submitted values become the new initial values. |
 | `errors` | `FormErrors` (`Record<string, string \| readonly string[] \| null \| undefined>`) | None | Error messages for fields, keyed by field name, such as a server action's result. |
 
 `Form` also passes these native form attributes to the element: `acceptCharset`, `action`, `autoComplete`, `encType`, `method`, `noValidate`, and `target`. `Form` sends its other props to the form state, not to its frame, so it does not apply style props. Put layout styles on an inner `View`.
 
 ### Submitting
 
-Submitting runs every field's validators, including fields the user never focused, and the form's `onSubmit` validators. Every field then shows its errors. If any field is invalid, the submit stops and the first invalid control receives focus. Otherwise `onSubmit` runs.
+Fields don't show errors until the form is first submitted (a field's `showErrorsBeforeSubmit` shows them right away). Submitting runs every field's validators, including fields the user never focused, and the form's `onSubmit` validators. Every field then shows its errors. If any field is invalid, the submit stops, the invalid fields shake (unless the user prefers reduced motion), and the first invalid control receives focus. From then on, every change revalidates its field. Otherwise `onSubmit` runs.
 
-With an `action`, a valid submit continues to it. A function, such as a Server Function from `useActionState`, runs through React. A URL is posted by the browser. Without an `action`, the form never navigates.
+Once `onSubmit` settles without throwing, the form starts over: errors, touched and blurred state, and submit attempts are cleared, and the fields return to `initialValues` (or keep their values with `resetOnSubmit={false}`, as in a settings or search form). A form without `onSubmit` keeps its values, so pressing Enter in a search box doesn't clear it.
+
+With an `action`, a valid submit continues to it. A function, such as a Server Function from `useActionState`, runs through React. The form starts over once it settles, unless it returned `errors`: then the fields keep their values. A URL is posted by the browser. Without an `action`, the form never navigates.
 
 `errors` show on the first render, including the server's. They count as a submit attempt, so every field shows its errors. They don't disable submitting, and each clears from its field once the user edits it.
 

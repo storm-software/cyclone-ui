@@ -1,0 +1,63 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - System Alerts
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.5) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **empty** to **v0.0.12**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+- Updated **search-input** to **v0.1.144**
+- Updated **toggle** to **v0.0.127**
+- Updated **toggle-group** to **v0.0.127**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.4) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **empty** to **v0.0.11**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+- Updated **search-input** to **v0.1.143**
+- Updated **toggle** to **v0.0.126**
+- Updated **toggle-group** to **v0.0.126**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.3) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **empty** to **v0.0.10**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+- Updated **search-input** to **v0.1.142**
+- Updated **toggle** to **v0.0.125**
+- Updated **toggle-group** to **v0.0.125**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.2) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **empty** to **v0.0.9**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+- Updated **search-input** to **v0.1.141**
+- Updated **toggle** to **v0.0.124**
+- Updated **toggle-group** to **v0.0.124**

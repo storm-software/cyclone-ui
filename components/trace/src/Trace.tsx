@@ -32,7 +32,7 @@ import type { GetProps, TamaguiElement } from "@tamagui/core";
 import { styled, Text, View, withStaticProperties } from "@tamagui/core";
 import { useGetThemedIcon } from "@tamagui/helpers-tamagui";
 import type { ReactNode } from "react";
-import { createContext, forwardRef, use } from "react";
+import { createContext, forwardRef, isValidElement, use } from "react";
 import { Linking } from "react-native";
 
 /**
@@ -74,6 +74,8 @@ const TraceLineFrame = styled(View, {
   gap: "xl",
   maxWidth: "100%",
   minWidth: 0,
+  // Shrinks beside the trigger's chevron instead of pushing it out.
+  flexShrink: 1,
   variants: {
     status: {
       running: {},
@@ -155,16 +157,19 @@ TraceIcon.displayName = "Trace.Icon";
 const SHIMMER_STYLES = `
 @media (prefers-reduced-motion: no-preference) {
   @keyframes cyclone-trace-shimmer {
-    from { background-position: 100% 0; }
-    to { background-position: -100% 0; }
+    from { background-position: 200% 0; }
+    to { background-position: 0 0; }
   }
+  /* The repeating 200% tile moves exactly one tile per cycle, so the loop
+     restarts seamlessly instead of a highlight jumping mid-title. */
   .cyclone-trace-shimmer {
-    background-image: linear-gradient(90deg, currentColor 35%, var(--emphasis) 50%, currentColor 65%);
-    background-size: 300% 100%;
+    background-image: linear-gradient(90deg, currentColor 30%, var(--emphasis) 50%, currentColor 70%);
+    background-size: 200% 100%;
+    background-repeat: repeat-x;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: cyclone-trace-shimmer 2s linear infinite;
+    animation: cyclone-trace-shimmer 2.5s linear infinite;
   }
 }
 `;
@@ -185,12 +190,13 @@ const TraceTitle = forwardRef<TamaguiElement, TraceTitleProps>(
       <BodyText
         ref={forwardedRef}
         render="span"
-        size="sm"
+        size="xs"
         numberOfLines={1}
         flexShrink={1}
         minWidth={0}
         transition="200ms"
         color={getLineColor(status)}
+        fontWeight={status === "running" || status === "error" ? "medium" : "normal"}
         className={
           running
             ? `${className ?? ""} cyclone-trace-shimmer`.trim()
@@ -224,7 +230,7 @@ const TraceDescription = forwardRef<TamaguiElement, TraceDescriptionProps>(
     <BodyText
       ref={forwardedRef}
       render="span"
-      size="sm"
+      size="xs"
       color="subtle"
       flexShrink={0}
       fontVariant={["tabular-nums"]}
@@ -261,7 +267,7 @@ const TraceCollapsibleRoot = forwardRef<TamaguiElement, TraceCollapsibleProps>(
       <Collapsible
         ref={forwardedRef}
         variant="ghost"
-        bordered={false}
+        borderless={true}
         icon="chevron"
         {...props}
         value={open}
@@ -295,7 +301,11 @@ const TraceCollapsibleTrigger = forwardRef<
     paddingVertical={0}
     borderRadius="sm"
     iconSize={16}
-    iconColor="ink group-hover/trace:emphasis"
+    // The chevron sits outside the line, so it takes a failed line's color here.
+    {...(isValidElement<TraceLineProps>(children) &&
+    children.props.status === "error"
+      ? { theme: "danger", iconColor: "primary" }
+      : { iconColor: "ink group-hover/trace:emphasis" })}
     {...props}>
     {children}
   </Collapsible.Header>

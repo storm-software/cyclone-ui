@@ -52,7 +52,9 @@ import {
   createContext,
   forwardRef,
   use,
+  useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState
 } from "react";
@@ -243,81 +245,119 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
     const canSend =
       !isGenerating(status) && (text.trim() !== "" || files.length > 0);
 
-    const add = (incoming: File[] | FileList) => {
-      const all = Array.from(incoming);
-      const accepted = all.filter(file => matchesAccept(file, accept));
-      if (accepted.length < all.length) {
-        onError?.({
-          code: "accept",
-          message: "Some files are not an accepted type."
-        });
-      }
-      const sized = accepted.filter(
-        file => maxFileSize === undefined || file.size <= maxFileSize
-      );
-      if (sized.length < accepted.length) {
-        onError?.({
-          code: "max_file_size",
-          message: "Some files are larger than the maximum size."
-        });
-      }
-      const room =
-        maxFiles === undefined
-          ? sized.length
-          : Math.max(maxFiles - files.length, 0);
-      if (room < sized.length) {
-        onError?.({
-          code: "max_files",
-          message: "Too many files. Some were not attached."
-        });
-      }
-      if (room > 0 && sized.length > 0) {
-        setFiles(current => [
-          ...current,
-          ...sized
-            .slice(0, room)
-            .map(file => ({ id: String(nextIdRef.current++), file }))
-        ]);
-      }
-    };
+    const add = useCallback(
+      (incoming: File[] | FileList) => {
+        const all = Array.from(incoming);
+        const accepted = all.filter(file => matchesAccept(file, accept));
+        if (accepted.length < all.length) {
+          onError?.({
+            code: "accept",
+            message: "Some files are not an accepted type."
+          });
+        }
+        const sized = accepted.filter(
+          file => maxFileSize === undefined || file.size <= maxFileSize
+        );
+        if (sized.length < accepted.length) {
+          onError?.({
+            code: "max_file_size",
+            message: "Some files are larger than the maximum size."
+          });
+        }
+        const room =
+          maxFiles === undefined
+            ? sized.length
+            : Math.max(maxFiles - files.length, 0);
+        if (room < sized.length) {
+          onError?.({
+            code: "max_files",
+            message: "Too many files. Some were not attached."
+          });
+        }
+        if (room > 0 && sized.length > 0) {
+          setFiles(current => [
+            ...current,
+            ...sized
+              .slice(0, room)
+              .map(file => ({ id: String(nextIdRef.current++), file }))
+          ]);
+        }
+      },
+      [accept, files.length, maxFileSize, maxFiles, onError]
+    );
 
-    const submit = async (event?: FormEvent<HTMLFormElement>) => {
-      event?.preventDefault();
-      // Only the submit button and Enter send: a `<button>` without a `type`
-      // (such as one in a custom header) submits its form too.
-      const submitter = (event?.nativeEvent as SubmitEvent | undefined)
-        ?.submitter;
-      if (!canSend || (submitter && submitter.getAttribute("type") !== "submit")) {
-        return;
-      }
-      const message = {
-        text,
-        files: await Promise.all(files.map(({ file }) => toFilePart(file)))
-      };
-      await onSubmit?.(message, event);
-      setText("");
+    const remove = useCallback((id: string) => {
+      setFiles(current => current.filter(file => file.id !== id));
+    }, []);
+
+    const clear = useCallback(() => {
       setFiles([]);
-      // Back to the text box for the next message: a pressed submit button
-      // is disabled once the text clears, which drops focus.
-      textareaRef.current?.focus();
-    };
+    }, []);
 
-    const context: PromptInputContextValue = {
-      text,
-      setText,
-      files,
-      add,
-      remove: id => setFiles(current => current.filter(file => file.id !== id)),
-      clear: () => setFiles([]),
-      openFileDialog: () => inputRef.current?.click(),
-      status,
-      onStop,
-      onTranscribe,
-      canSend,
-      submit,
-      textareaRef,
-      setFocused
-    };
+    const openFileDialog = useCallback(() => {
+      inputRef.current?.click();
+    }, []);
+
+    const submit = useCallback(
+      async (event?: FormEvent<HTMLFormElement>) => {
+        event?.preventDefault();
+        // Only the submit button and Enter send: a `<button>` without a `type`
+        // (such as one in a custom header) submits its form too.
+        const submitter = (event?.nativeEvent as SubmitEvent | undefined)
+          ?.submitter;
+        if (
+          !canSend ||
+          (submitter && submitter.getAttribute("type") !== "submit")
+        ) {
+          return;
+        }
+        const message = {
+          text,
+          files: await Promise.all(files.map(({ file }) => toFilePart(file)))
+        };
+        await onSubmit?.(message, event);
+        setText("");
+        setFiles([]);
+        // Back to the text box for the next message: a pressed submit button
+        // is disabled once the text clears, which drops focus.
+        textareaRef.current?.focus();
+      },
+      [canSend, files, onSubmit, setText, text]
+    );
+
+    const context = useMemo<PromptInputContextValue>(
+      () => ({
+        text,
+        setText,
+        files,
+        add,
+        remove,
+        clear,
+        openFileDialog,
+        status,
+        onStop,
+        onTranscribe,
+        canSend,
+        submit,
+        textareaRef,
+        setFocused
+      }),
+      [
+        add,
+        canSend,
+        clear,
+        files,
+        onStop,
+        onTranscribe,
+        openFileDialog,
+        remove,
+        setFocused,
+        setText,
+        status,
+        submit,
+        text
+      ]
+    );
 
     return (
       <PromptInputContext value={context}>
@@ -335,7 +375,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
               ? "hairline-active"
               : "hairline hover:hairline-hovered"
           }
-          boxShadow={focused ? "ring-offset" : "none"}
+          boxShadow={focused ? "ring" : "none"}
           transition="200ms"
           {...(isWeb &&
             ({

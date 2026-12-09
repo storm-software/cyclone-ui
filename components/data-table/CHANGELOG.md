@@ -2,6 +2,240 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.144](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.144) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.69**
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **checkbox** to **v0.5.142**
+- Updated **context-menu** to **v0.0.131**
+- Updated **copy-button** to **v0.0.51**
+- Updated **empty** to **v0.0.12**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **pagination** to **v0.8.139**
+- Updated **popover** to **v0.5.141**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **search-input** to **v0.1.144**
+- Updated **select** to **v0.6.144**
+- Updated **state** to **v0.0.134**
+- Updated **table** to **v0.4.134**
+
+## [0.6.143](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.143) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.68**
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **checkbox** to **v0.5.141**
+- Updated **context-menu** to **v0.0.130**
+- Updated **copy-button** to **v0.0.50**
+- Updated **empty** to **v0.0.11**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **pagination** to **v0.8.138**
+- Updated **popover** to **v0.5.140**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **search-input** to **v0.1.143**
+- Updated **select** to **v0.6.143**
+- Updated **state** to **v0.0.133**
+- Updated **table** to **v0.4.133**
+
+## [0.6.142](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.142) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.67**
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **checkbox** to **v0.5.140**
+- Updated **context-menu** to **v0.0.129**
+- Updated **copy-button** to **v0.0.49**
+- Updated **empty** to **v0.0.10**
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **pagination** to **v0.8.137**
+- Updated **popover** to **v0.5.139**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **search-input** to **v0.1.142**
+- Updated **select** to **v0.6.142**
+- Updated **state** to **v0.0.132**
+- Updated **table** to **v0.4.132**
+
+## [0.6.141](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.66**
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **checkbox** to **v0.5.139**
+- Updated **context-menu** to **v0.0.128**
+- Updated **copy-button** to **v0.0.48**
+- Updated **empty** to **v0.0.9**
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **pagination** to **v0.8.136**
+- Updated **popover** to **v0.5.138**
+- Updated **scroll-view** to **v0.5.135**
+- Updated **search-input** to **v0.1.141**
+- Updated **select** to **v0.6.141**
+- Updated **state** to **v0.0.131**
+- Updated **table** to **v0.4.131**
+
+## [0.6.140](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.140) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.65**
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **checkbox** to **v0.5.138**
+- Updated **context-menu** to **v0.0.127**
+- Updated **copy-button** to **v0.0.47**
+- Updated **empty** to **v0.0.8**
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **pagination** to **v0.8.135**
+- Updated **popover** to **v0.5.137**
+- Updated **scroll-view** to **v0.5.134**
+- Updated **search-input** to **v0.1.140**
+- Updated **select** to **v0.6.140**
+- Updated **state** to **v0.0.130**
+- Updated **table** to **v0.4.130**
+
+## [0.6.139](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.139) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.64**
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **checkbox** to **v0.5.137**
+- Updated **context-menu** to **v0.0.126**
+- Updated **copy-button** to **v0.0.46**
+- Updated **empty** to **v0.0.7**
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **pagination** to **v0.8.134**
+- Updated **popover** to **v0.5.136**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **search-input** to **v0.1.139**
+- Updated **select** to **v0.6.139**
+- Updated **state** to **v0.0.129**
+- Updated **table** to **v0.4.129**
+
+## [0.6.138](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.138) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.63**
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **checkbox** to **v0.5.136**
+- Updated **context-menu** to **v0.0.125**
+- Updated **copy-button** to **v0.0.45**
+- Updated **empty** to **v0.0.6**
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **pagination** to **v0.8.133**
+- Updated **popover** to **v0.5.135**
+- Updated **scroll-view** to **v0.5.132**
+- Updated **search-input** to **v0.1.138**
+- Updated **select** to **v0.6.138**
+- Updated **state** to **v0.0.128**
+- Updated **table** to **v0.4.128**
+
+## [0.6.137](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.62**
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **checkbox** to **v0.5.135**
+- Updated **context-menu** to **v0.0.124**
+- Updated **copy-button** to **v0.0.44**
+- Updated **empty** to **v0.0.5**
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **pagination** to **v0.8.132**
+- Updated **popover** to **v0.5.134**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **search-input** to **v0.1.137**
+- Updated **select** to **v0.6.137**
+- Updated **state** to **v0.0.127**
+- Updated **table** to **v0.4.127**
+
+## [0.6.136](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.61**
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **checkbox** to **v0.5.134**
+- Updated **context-menu** to **v0.0.123**
+- Updated **copy-button** to **v0.0.43**
+- Updated **empty** to **v0.0.4**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **pagination** to **v0.8.131**
+- Updated **popover** to **v0.5.133**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **search-input** to **v0.1.136**
+- Updated **select** to **v0.6.136**
+- Updated **state** to **v0.0.126**
+- Updated **table** to **v0.4.126**
+
+## [0.6.135](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.135) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.60**
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **checkbox** to **v0.5.133**
+- Updated **context-menu** to **v0.0.122**
+- Updated **copy-button** to **v0.0.42**
+- Updated **empty** to **v0.0.3**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+- Updated **pagination** to **v0.8.130**
+- Updated **popover** to **v0.5.132**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **search-input** to **v0.1.135**
+- Updated **select** to **v0.6.135**
+- Updated **state** to **v0.0.125**
+- Updated **table** to **v0.4.125**
+
 ## [0.6.134](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.134) (12/05/2026)
 
 ### Updated Dependencies

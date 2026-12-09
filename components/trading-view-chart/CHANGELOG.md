@@ -1,0 +1,49 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Trading View Chart
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.7) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **chart** to **v0.0.102**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.6) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **chart** to **v0.0.101**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.5) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **chart** to **v0.0.100**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.4) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **chart** to **v0.0.99**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.3) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **chart** to **v0.0.98**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.2) (12/07/2026)
+
+### Features
+
+- **trading-view-chart:** Added the TradingView Chart component package ([613179ea0](https://github.com/storm-software/cyclone-ui/commit/613179ea0))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **chart** to **v0.0.97**

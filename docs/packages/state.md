@@ -160,6 +160,7 @@ export const SignUp = ({ children }: { children: React.ReactNode }) => (
 | `defaultFieldOptions` | `FieldOptions` | | Defaults for all fields |
 | `errors` | `Record<string, string \| string[]>` | | Error messages keyed by field name, such as a server action's result. They render on the first render, count as a submit attempt, don't block `canSubmit`, and clear from a field once its value changes. |
 | `onInitialize`, `onChange`, `onSubmit` | callback | | Receive `{ get, set, atoms }` |
+| `resetOnSubmit` | `boolean` | `true` | Whether a successful submit returns the values to the initial values. With `false`, the submitted values become the new initial values. Errors and touched state are cleared either way. |
 
 ### `FieldProvider` options
 
@@ -172,7 +173,7 @@ export const SignUp = ({ children }: { children: React.ReactNode }) => (
 | `items` | `{ name, value, ... }[]` | | Options for select-like fields |
 | `minLength`, `maxLength`, `pattern`, `min`, `max`, `step` | Native constraint values | | Constraints a control puts on its native element (`FieldConstraints` from `@cyclone-ui/helpers`) |
 | `validate` | lists of `Validator` | | Validators for each cause |
-| `showErrorsBeforeBlur` | `boolean` | `false` | Show errors while the user types |
+| `showErrorsBeforeSubmit` | `boolean` | `false` | Show errors before the form is first submitted |
 | `debounceMs` | `number` | `250` | Debounce for change events and validation |
 | `isEqual` | function | Deep equality | Compares two values |
 | `mask` | `MaskitoOptions` | | Input mask from Maskito |
@@ -191,7 +192,7 @@ A `Validator` receives `(value, previousValue, cause, get, set)` and returns a l
 | --- | --- |
 | `FormApi`, `FieldApi` | Molecule APIs. Use `FormApi.use()` and `FieldApi.use()` to read atoms. |
 | `DEFAULT_FORM_OPTIONS`, `DEFAULT_FIELD_OPTIONS` | Default option values |
-| `useFormActions()` | Returns `initializeField`, `uninitializeField`, `validate`, `validateFields`, `isSubmittable`, `change`, `submit`, and `reset`. `submit` counts an attempt, runs every mounted field's validators and the form's `onSubmit` validators, and calls `onSubmit` only if the form can then submit. `validateFields` runs every mounted field's validators; synchronous results are stored before it returns. `isSubmittable` reads `canSubmit` synchronously. |
+| `useFormActions()` | Returns `initializeField`, `uninitializeField`, `validate`, `validateFields`, `isSubmittable`, `change`, `submit`, `reset`, and `resetAfterSubmit`. `submit` counts an attempt, runs every mounted field's validators and the form's `onSubmit` validators, and calls `onSubmit` only if the form can then submit. Once `onSubmit` settles without throwing, `submit` calls `resetAfterSubmit` (pass `false` to skip it), which resets the form and marks it `submitted`. `validateFields` runs every mounted field's validators; synchronous results are stored before it returns. `isSubmittable` reads `canSubmit` synchronously. |
 | `useFieldActions()` | Returns `mount`, `initialize`, `change`, `focus`, `blur`, `setFocused`, `toggleFocused`, `validate`, and `reset` |
 | `useFieldRef(forwardedRef?)` | Returns an input ref that applies the field mask and merges your ref |
 | `atomWithFieldStatus`, `atomWithFieldItems` | Field atoms |

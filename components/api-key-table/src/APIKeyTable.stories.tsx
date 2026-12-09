@@ -267,3 +267,12 @@ export const ReadOnly: Story = {
     ).not.toBeInTheDocument();
   }
 };
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all keys.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, maxWidth: "100%" },
+  parameters: { layout: "fullscreen" }
+};

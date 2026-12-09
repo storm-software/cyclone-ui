@@ -1,0 +1,57 @@
+{
+  "name": "@cyclone-ui/system-status",
+  "version": "0.0.5",
+  "type": "module",
+  "description": "A status page for a system's services: a headline for their health right now (such as All systems operational) with the average uptime, a choice of 30, 60 or 90 days of history, and a row per service with its uptime and a heartbeat chart of its days. A day's card links to its incident, and pressing a service lists its degraded and down days with their incident links.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/system-status"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/heartbeat-chart": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@tamagui/core": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./SystemStatus": {
+      "import": "./dist/SystemStatus.mjs",
+      "require": "./dist/SystemStatus.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./*": "./*"
+  }
+}

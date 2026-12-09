@@ -132,11 +132,14 @@ const meta: Meta<NotificationsProps> = {
     borderRadius: "card"
   },
   decorators: [
-    Story => (
-      <View padding="xl" maxWidth={800} width="100%" alignSelf="center">
+    (Story, { args }) =>
+      args.fullScreen ? (
         <Story />
-      </View>
-    )
+      ) : (
+        <View padding="xl" maxWidth={800} width="100%" alignSelf="center">
+          <Story />
+        </View>
+      )
   ]
 } satisfies Meta<NotificationsProps>;
 
@@ -296,4 +299,13 @@ export const InPopover: Story = {
       ).toBeInTheDocument()
     );
   }
+};
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * such as a notifications page on a phone.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" }
 };

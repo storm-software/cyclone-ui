@@ -106,6 +106,13 @@ export interface OnboardingProps extends Omit<ContainerProps, "children"> {
   /** Called when `Next` is pressed on the last sub-step of the last step. */
   onComplete?: () => void;
   children?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const NO_SUB_STEPS: Record<number, number> = {};
@@ -120,6 +127,7 @@ const OnboardingRoot = forwardRef<TamaguiElement, OnboardingProps>(
       subSteps = NO_SUB_STEPS,
       canGoNext: canGoNextProp,
       onComplete,
+      fullScreen = false,
       children,
       ...props
     },
@@ -187,6 +195,8 @@ const OnboardingRoot = forwardRef<TamaguiElement, OnboardingProps>(
           variant="elevated"
           padding="8xl max-sm:4xl"
           gap="7xl max-sm:5xl"
+          // `flat` drops the variant's border.
+          {...(fullScreen && ({ shadowStyle: "flat", borderRadius: 0 } as const))}
           {...props}>
           {children}
         </Container>
@@ -365,7 +375,7 @@ const OnboardingNavigation = forwardRef<
             labels and tooltips. One `Next` button for every step keeps
             focus on it when its label turns to `completeLabel`. */}
         <PreviousButton
-          variant="outlined"
+          variant="quaternary"
           aria-label={backLabel}
           tooltip={undefined}
           disabled={!canGoBack}

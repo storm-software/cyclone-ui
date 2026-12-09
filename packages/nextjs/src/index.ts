@@ -20,7 +20,7 @@ import type { BuildTamaguiConfigOptions } from "@cyclone-ui/theme-builder";
 import type { WithTamaguiProps } from "@tamagui/next-plugin";
 import type { NextConfig } from "next";
 import { createRequire } from "node:module";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 
 /**
  * The design tokens, plus options forwarded to `@tamagui/next-plugin` when
@@ -74,6 +74,22 @@ type NextConfigFunction<
 // The layer `CycloneUIProvider` places between preflight and utilities.
 const TAMAGUI_LAYER = "tamagui";
 
+/**
+ * `@tamagui/react-native-svg`, which this package depends on, as a path from
+ * the app. Aliasing it by name needs the app to install it too; when it
+ * doesn't, Turbopack bundles the real `react-native-svg`, which can't build
+ * for the web. Resolved through this package as the app sees it, which works
+ * from both the CJS and ESM builds.
+ */
+const reactNativeSvgAlias = (cwd = process.cwd()) => {
+  const fromApp = createRequire(join(cwd, "package.json"));
+  const fromPackage = createRequire(
+    fromApp.resolve("@cyclone-ui/nextjs/package.json")
+  );
+
+  return `./${relative(cwd, dirname(fromPackage.resolve("@tamagui/react-native-svg/package.json")))}`;
+};
+
 const extend = (
   nextConfig: NextConfig,
   { tailwind, ...options }: Omit<WithCycloneUIOptions, "tokens">,
@@ -90,7 +106,7 @@ const extend = (
     ...nextConfig.turbopack,
     resolveAlias: {
       "react-native": "react-native-web",
-      "react-native-svg": "@tamagui/react-native-svg",
+      "react-native-svg": reactNativeSvgAlias(),
       ...(configPath && {
         "@cyclone-ui/tokens/tamagui": `./${relative(process.cwd(), configPath)}`
       }),

@@ -2,6 +2,119 @@
 
 # Changelog for Cyclone UI - Footer
 
+## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **eyebrow-text** to **v0.5.130**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **link** to **v0.5.139**
+
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **eyebrow-text** to **v0.5.129**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **link** to **v0.5.138**
+
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.136) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **link** to **v0.5.137**
+
+## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.135) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **eyebrow-text** to **v0.5.127**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **link** to **v0.5.136**
+
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **eyebrow-text** to **v0.5.126**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **link** to **v0.5.135**
+
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.134**
+- Updated **body-text** to **v0.5.125**
+- Updated **eyebrow-text** to **v0.5.125**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **link** to **v0.5.134**
+
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **eyebrow-text** to **v0.5.124**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **link** to **v0.5.133**
+
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.131) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.132**
+- Updated **body-text** to **v0.5.123**
+- Updated **eyebrow-text** to **v0.5.123**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **link** to **v0.5.132**
+
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.130) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **eyebrow-text** to **v0.5.122**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **link** to **v0.5.131**
+
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.129) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **eyebrow-text** to **v0.5.121**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+- Updated **link** to **v0.5.130**
+
 ## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.128) (12/05/2026)
 
 ### Updated Dependencies

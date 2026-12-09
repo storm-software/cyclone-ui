@@ -23,6 +23,7 @@ import { Link } from "@cyclone-ui/link";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { styled, Text, View } from "@tamagui/core";
 import type { ComponentProps, ReactNode } from "react";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { Footer } from "./Footer";
 
 const StoryCanvas = styled(View, {
@@ -179,7 +180,10 @@ const storyAction = (
   </StoryAction>
 );
 
-const FooterExample = (props: ComponentProps<typeof Footer>) => (
+const FooterExample = ({
+  onStatusPress,
+  ...props
+}: ComponentProps<typeof Footer> & { onStatusPress?: () => void }) => (
   <Footer {...props}>
     <Footer.Container>
       <Footer.Main>
@@ -218,6 +222,9 @@ const FooterExample = (props: ComponentProps<typeof Footer>) => (
           <Footer.Copyright>
             © {new Date().getFullYear()} Storm Software
           </Footer.Copyright>
+          <Footer.StatusIndicator onPress={onStatusPress}>
+            All systems normal
+          </Footer.StatusIndicator>
         </Footer.Brand>
 
         <Footer.LegalNavigation aria-label="Legal">
@@ -280,5 +287,28 @@ export const Compact: Story = {
     viewport: {
       defaultViewport: "mobile1"
     }
+  }
+};
+
+const openStatusPage = fn();
+
+export const StatusButton: Story = {
+  render: args => (
+    <StoryPage>
+      <FooterExample {...args} onStatusPress={openStatusPage} />
+    </StoryPage>
+  ),
+  play: async ({ canvasElement }) => {
+    openStatusPage.mockClear();
+    const status = within(canvasElement).getByRole("button", {
+      name: "All systems normal"
+    });
+
+    await userEvent.click(status);
+    await expect(openStatusPage).toHaveBeenCalledOnce();
+
+    // The click focused the button.
+    await userEvent.keyboard("{Enter}");
+    await expect(openStatusPage).toHaveBeenCalledTimes(2);
   }
 };

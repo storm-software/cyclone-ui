@@ -22,12 +22,10 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Checkbox } from "@cyclone-ui/checkbox";
 import { ContextMenu } from "@cyclone-ui/context-menu";
+import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import {
-  HeadingExtraSmallText,
-  HeadingSmallText
-} from "@cyclone-ui/heading-text";
+import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
 import {
   ChevronRight,
   Close,
@@ -1109,15 +1107,11 @@ function DataTableImpl<TData extends RowData>({
                   <Table.Cell
                     {...(card ? getCardCellProps(0, 1) : {})}
                     {...({ colSpan: columnCount } as any)}>
-                    <View
-                      flex={1}
-                      justifyContent="center"
-                      alignItems="center"
-                      padding="7xl">
-                      <HeadingSmallText size={4}>
-                        No data to display
-                      </HeadingSmallText>
-                    </View>
+                    <Empty>
+                      <Empty.Header>
+                        <Empty.Title>No data to display</Empty.Title>
+                      </Empty.Header>
+                    </Empty>
                   </Table.Cell>
                 </Table.Row>
               )}

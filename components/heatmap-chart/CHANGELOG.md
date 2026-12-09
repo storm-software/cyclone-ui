@@ -1,0 +1,70 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Heatmap Chart
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.10) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **chart** to **v0.0.102**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.9) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **chart** to **v0.0.101**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.8) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **chart** to **v0.0.100**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.7) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **chart** to **v0.0.99**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.6) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **chart** to **v0.0.98**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.5) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **chart** to **v0.0.97**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.4) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **chart** to **v0.0.96**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.3) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **chart** to **v0.0.95**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.2) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **chart** to **v0.0.94**

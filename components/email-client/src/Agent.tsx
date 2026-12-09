@@ -18,11 +18,12 @@
 
 "use client";
 
-import { AIChat } from "@cyclone-ui/ai-chat";
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { Chat } from "@cyclone-ui/chat";
 import { CopyButton } from "@cyclone-ui/copy-button";
+import { Empty } from "@cyclone-ui/empty";
 import {
   AiGenerate2Alt,
   ConfirmCircle,
@@ -33,7 +34,6 @@ import {
   Pencil,
   Search,
   Send,
-  Stormie,
   Trash,
   Undo2,
   Wrench
@@ -55,6 +55,7 @@ import {
   EmailClientIconButton,
   EmailClientSplitter
 } from "./parts";
+import { formatListDateTime } from "./utils";
 
 /**
  * One part of an agent message. An AI SDK `UIMessage` part fits: text parts
@@ -72,6 +73,8 @@ export interface EmailClientAgentMessage {
   id: string;
   role: "user" | "assistant" | "system";
   parts: EmailClientAgentMessagePart[];
+  /** When it was sent (an ISO date), shown above the message. */
+  createdAt?: string;
 }
 
 export interface EmailClientMcpTool {
@@ -126,9 +129,10 @@ const AgentAvatar = (
   <Avatar
     size="xs"
     aria-hidden={true}
+    color="transparent"
     fallback={
-      <Text display="flex" color="ink">
-        <Stormie size={24} color="currentColor" variant="filled" />
+      <Text display="flex" color="emphasis">
+        <AiGenerate2Alt size={24} color="currentColor" variant="filled" />
       </Text>
     }
   />
@@ -185,15 +189,10 @@ export const AgentChat = ({
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
       <EmailClientBar minHeight={52} gap="xl">
-        <View
-          theme="discovery"
-          paddingHorizontal="xl"
-          paddingVertical="xs"
-          borderRadius="tag"
-          backgroundColor="primary/15">
-          <AiGenerate2Alt aria-hidden={true} size={16} color="primary" />
-        </View>
-        <BodyText size="sm" color="ink" fontWeight="500" flex={1}>
+        <Text theme="discovery" display="flex" color="primary">
+          <AiGenerate2Alt aria-hidden={true} size={26} color="currentColor" />
+        </Text>
+        <BodyText size="sm" color="emphasis" fontWeight="medium" flex={1}>
           Email Agent
         </BodyText>
         {onClear && messages.length > 0 ? (
@@ -215,42 +214,31 @@ export const AgentChat = ({
           />
         ) : null}
       </EmailClientBar>
-      <AIChat backgroundColor="canvas">
+      <Chat backgroundColor="canvas">
         {messages.length === 0 ? (
-          <AIChat.EmptyState>
-            <View width="100%" alignItems="center" gap="3xl">
-              <View
-                theme="discovery"
-                width={48}
-                height={48}
-                alignItems="center"
-                justifyContent="center"
-                borderRadius="xl"
-                backgroundColor="primary/10">
-                <Stormie aria-hidden={true} size={24} color="primary" />
-              </View>
-              <BodyText
-                size="xs"
-                color="subtle"
-                textAlign="center"
-                maxWidth={240}>
+          <Chat.EmptyState>
+            <Empty.Header>
+              <Empty.Media variant="icon" theme="discovery">
+                <AiGenerate2Alt color="primary" />
+              </Empty.Media>
+              <Empty.Description>
                 I can read emails, search conversations, and draft replies.
-              </BodyText>
-              <View width="100%" gap="lg" marginTop="lg">
-                {suggestions.map(suggestion => (
-                  <Suggestion
-                    key={suggestion}
-                    suggestion={suggestion}
-                    justifyContent="flex-start"
-                    disabled={busy}
-                    onClick={text => void onSend(text)}
-                  />
-                ))}
-              </View>
-            </View>
-          </AIChat.EmptyState>
+              </Empty.Description>
+            </Empty.Header>
+            <Empty.Content alignItems="stretch" gap="lg">
+              {suggestions.map(suggestion => (
+                <Suggestion
+                  key={suggestion}
+                  suggestion={suggestion}
+                  justifyContent="flex-start"
+                  disabled={busy}
+                  onClick={text => void onSend(text)}
+                />
+              ))}
+            </Empty.Content>
+          </Chat.EmptyState>
         ) : (
-          <AIChat.Content aria-busy={busy}>
+          <Chat.Content aria-busy={busy}>
             {messages.map(message => {
               const user = message.role === "user";
               const drafted = message.parts.some(
@@ -258,67 +246,97 @@ export const AgentChat = ({
               );
 
               return (
-                <AIChat.Item key={message.id} scrollAnchor={user}>
+                <Chat.Item key={message.id} scrollAnchor={user}>
                   <PromptMessage
                     from={user ? "user" : "assistant"}
                     avatar={user ? userAvatar : AgentAvatar}>
-                    {message.parts.map((part, index) => {
-                      const key = `${message.id}-${index}`;
-                      const tool = toolName(part);
-                      if (tool) {
-                        const info = TOOLS[tool] ?? {
-                          label: tool,
-                          icon: Wrench
-                        };
-                        const done = DONE.has(part.state ?? "");
-
-                        return (
-                          <Trace.Line
-                            key={key}
-                            status={done ? undefined : "running"}>
-                            <Trace.Icon>
-                              <info.icon />
-                            </Trace.Icon>
-                            <Trace.Title>{info.label}</Trace.Title>
-                            {done ? (
-                              <View theme="success">
-                                <ConfirmCircle
-                                  aria-label="Done"
-                                  size={14}
-                                  color="primary"
-                                />
-                              </View>
-                            ) : null}
-                          </Trace.Line>
-                        );
-                      }
-
-                      return part.type === "text" && part.text?.trim() ? (
-                        <PromptMessage.Content key={key}>
-                          {part.text}
-                        </PromptMessage.Content>
-                      ) : null;
-                    })}
-                    {!user && drafted && onEditDraft ? (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        flexGrow={0}
-                        alignSelf="flex-start"
-                        disabled={busy && message === last}
-                        onPress={() => onEditDraft(message)}>
-                        <Button.Icon>
-                          <Pencil />
-                        </Button.Icon>
-                        <Button.Text>Edit & send in composer</Button.Text>
-                      </Button>
+                    {message.createdAt ? (
+                      <PromptMessage.Header>
+                        <BodyText
+                          render="time"
+                          size="xs"
+                          color="subtle"
+                          numberOfLines={1}
+                          {...({ dateTime: message.createdAt } as object)}>
+                          {formatListDateTime(message.createdAt)}
+                        </BodyText>
+                      </PromptMessage.Header>
                     ) : null}
+                    {/* Stretched, so a user bubble's 80% max width is of the
+                        row, and aligned to the sender's side. */}
+                    <View
+                      flexDirection="column"
+                      alignSelf="stretch"
+                      alignItems={user ? "flex-end" : "flex-start"}
+                      gap="4xl">
+                      <View
+                        flexDirection="column"
+                        alignSelf="stretch"
+                        alignItems={user ? "flex-end" : "stretch"}
+                        gap="lg">
+                        {message.parts.map((part, index) => {
+                          const key = `${message.id}-${index}`;
+                          const tool = toolName(part);
+                          if (tool) {
+                            const info = TOOLS[tool] ?? {
+                              label: tool,
+                              icon: Wrench
+                            };
+                            const done = DONE.has(part.state ?? "");
+
+                            return (
+                              <Trace.Line
+                                key={key}
+                                status={done ? undefined : "running"}>
+                                <Trace.Icon>
+                                  <info.icon />
+                                </Trace.Icon>
+                                <Trace.Title>{info.label}</Trace.Title>
+                                {done ? (
+                                  <ConfirmCircle
+                                    aria-label="Done"
+                                    size={14}
+                                    color="subtle"
+                                  />
+                                ) : null}
+                              </Trace.Line>
+                            );
+                          }
+
+                          return part.type === "text" && part.text?.trim() ? (
+                            <View
+                              key={key}
+                              marginTop={user ? 0 : "xl"}
+                              alignSelf="stretch"
+                              alignItems={user ? "flex-end" : "stretch"}>
+                              <PromptMessage.Content>
+                                {part.text}
+                              </PromptMessage.Content>
+                            </View>
+                          ) : null;
+                        })}
+                      </View>
+                      {!user && drafted && onEditDraft ? (
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          flexGrow={0}
+                          alignSelf="flex-start"
+                          disabled={busy && message === last}
+                          onPress={() => onEditDraft(message)}>
+                          <Button.Icon>
+                            <Pencil />
+                          </Button.Icon>
+                          <Button.Text>Edit & send in composer</Button.Text>
+                        </Button>
+                      ) : null}
+                    </View>
                   </PromptMessage>
-                </AIChat.Item>
+                </Chat.Item>
               );
             })}
             {status === "submitted" ? (
-              <AIChat.Item>
+              <Chat.Item>
                 <PromptMessage avatar={AgentAvatar}>
                   <Trace.Line status="running">
                     <Trace.Icon>
@@ -327,12 +345,12 @@ export const AgentChat = ({
                     <Trace.Title>Thinking...</Trace.Title>
                   </Trace.Line>
                 </PromptMessage>
-              </AIChat.Item>
+              </Chat.Item>
             ) : null}
-          </AIChat.Content>
+          </Chat.Content>
         )}
-        <AIChat.ScrollButton />
-      </AIChat>
+        <Chat.ScrollButton />
+      </Chat>
       <View
         flexShrink={0}
         padding="2xl"
@@ -386,7 +404,11 @@ export const McpPanel = ({
               />
             </View>
             <View>
-              <BodyText render="h3" size="sm" color="emphasis" fontWeight="600">
+              <BodyText
+                render="h3"
+                size="sm"
+                color="emphasis"
+                fontWeight="medium">
                 Connect via MCP
               </BodyText>
               <BodyText size="xs" color="subtle">
@@ -401,7 +423,7 @@ export const McpPanel = ({
           </BodyText>
         </View>
         <View gap="lg">
-          <BodyText size="xs" color="ink" fontWeight="500">
+          <BodyText size="xs" color="ink" fontWeight="normal">
             Server URL
           </BodyText>
           <View
@@ -418,7 +440,7 @@ export const McpPanel = ({
             <BodyText
               size="xs"
               fontFamily="code"
-              fontWeight="400"
+              fontWeight="normal"
               color="emphasis"
               flex={1}
               wordBreak="break-all">
@@ -432,7 +454,7 @@ export const McpPanel = ({
             render="h4"
             size="xs"
             color="subtle"
-            fontWeight="600"
+            fontWeight="medium"
             textTransform="uppercase"
             letterSpacing={1}>
             Available Tools
@@ -465,7 +487,7 @@ export const McpPanel = ({
                   size="xs"
                   fontFamily="code"
                   color="emphasis"
-                  fontWeight="500"
+                  fontWeight="medium"
                   flex={1}>
                   {tool.name}
                 </BodyText>
@@ -508,7 +530,7 @@ export const Agent = ({
   const [tab, setTab] = useState<"agent" | "mcp">("agent");
   const id = useId();
   const tabs = [
-    { value: "agent", label: "Agent", icon: Stormie },
+    { value: "agent", label: "Agent", icon: AiGenerate2Alt },
     { value: "mcp", label: "MCP", icon: ModelContextProtocol }
   ] as const;
 

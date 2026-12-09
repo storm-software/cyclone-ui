@@ -25,12 +25,12 @@ import {
   Archive,
   ArrowLeft,
   BackupRestore,
+  ChatRound,
   Email,
-  EmailOpened,
+  EmailOpenMultiple,
   File,
   FilterOff,
-  Inbox2,
-  Message,
+  Inbox,
   Outbox,
   Paperclip,
   Pencil,
@@ -52,10 +52,12 @@ import { use, useState } from "react";
 import { EmailClientFiltersContext } from "./Filters";
 import {
   EmailClientBar,
+  EmailClientBarTitle,
   EmailClientConfirm,
   EmailClientEmptyState,
   EmailClientIconButton,
-  EmailClientPill
+  EmailClientPill,
+  getFolderIcon
 } from "./parts";
 import type { EmailClientEmail } from "./types";
 import {
@@ -82,7 +84,7 @@ const EMPTY_STATES: Record<
   }
 > = {
   inbox: {
-    icon: Inbox2,
+    icon: Inbox,
     title: "Your inbox is empty",
     description:
       "New emails will appear here when they arrive. Send an email to get the conversation started.",
@@ -185,6 +187,19 @@ const Row = ({
       <style href="cyclone-email-row" precedence="cyclone-ui">
         {ROW_STYLES}
       </style>
+      {email.starred || unread ? (
+        <View
+          aria-hidden={true}
+          theme={email.starred ? "warning" : undefined}
+          position="absolute"
+          top={0}
+          bottom={0}
+          left={0}
+          width={3}
+          pointerEvents="none"
+          backgroundColor={email.starred ? "primary" : "emphasis"}
+        />
+      ) : null}
       <View
         render="button"
         role="button"
@@ -215,7 +230,13 @@ const Row = ({
             <Highlighted text={sender} query={query} />
           </BodyText>
           {count > 1 ? (
-            <EmailClientPill icon={Message} aria-label={`${count} messages`}>
+            <EmailClientPill
+              icon={ChatRound}
+              iconVariant="filled"
+              backgroundColor="secondary"
+              borderWidth={1}
+              borderColor="hairline"
+              aria-label={`${count} messages`}>
               {count}
             </EmailClientPill>
           ) : null}
@@ -362,7 +383,7 @@ const Row = ({
             <EmailClientIconButton
               label={email.read ? "Mark unread" : "Mark read"}
               onPress={() => onToggleRead(email)}>
-              {email.read ? <Email /> : <EmailOpened />}
+              {email.read ? <Email /> : <EmailOpenMultiple />}
             </EmailClientIconButton>
           ) : null}
           {onTogglePin ? (
@@ -455,7 +476,7 @@ const RefreshButton = ({
         disabled={refreshing}
         // Muted at rest; full color on hover, press, and while it spins or
         // refreshes (over the disabled color).
-        color={spinning || refreshing ? "primary" : "ink-inactive"}
+        color={spinning || refreshing ? "primary" : "emphasis"}
         className={
           refreshing
             ? "cyclone-email-refresh-loop"
@@ -534,7 +555,7 @@ const Pager = ({
       paddingVertical="2xl"
       borderTopWidth={1}
       borderTopColor="hairline">
-      <BodyText size="sm" color="subtle" fontVariant={["tabular-nums"]}>
+      <BodyText size="sm" color="emphasis" fontVariant={["tabular-nums"]}>
         Showing {pageIndex * pageSize + 1}–
         {Math.min(totalCount, (pageIndex + 1) * pageSize)} of {totalCount}
       </BodyText>
@@ -631,19 +652,14 @@ export const List = ({
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
       <EmailClientBar gap="2xl" justifyContent="space-between">
-        <BodyText
-          render="h1"
-          size="lg"
-          color="emphasis"
-          fontWeight="600"
-          numberOfLines={1}>
+        <EmailClientBarTitle icon={getFolderIcon(folder)}>
           {name}
-        </BodyText>
+        </EmailClientBarTitle>
         <View flexDirection="row" alignItems="center" gap="lg" flexShrink={0}>
           {count > 0 ? (
             <BodyText
               size="sm"
-              color="subtle"
+              color="emphasis"
               display="flex max-sm:none"
               fontVariant={["tabular-nums"]}>
               {filters.length > 0 && totalCount === undefined
@@ -780,14 +796,9 @@ export const SearchResults = ({
           </EmailClientIconButton>
         ) : null}
         <View flex={1} minWidth={0} gap="xs">
-          <BodyText
-            render="h1"
-            size="lg"
-            color="emphasis"
-            fontWeight="600"
-            numberOfLines={1}>
+          <EmailClientBarTitle icon={Search}>
             Search Results
-          </BodyText>
+          </EmailClientBarTitle>
           {loading ? null : (
             <BodyText size="xs" color="subtle" numberOfLines={1}>
               {count} result{count === 1 ? "" : "s"}

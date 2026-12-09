@@ -203,12 +203,11 @@ export const FieldApi = createMoleculeApi(
       return options.isEqual(get(valueAtom), get(initialValueAtom));
     });
 
-    // Errors stay hidden until the user leaves the field (or submits), so
-    // they are not flagged while still typing.
+    // Errors stay hidden until the form is first submitted, so a form isn't
+    // flagged while it is still being filled in.
     const showErrorsAtom = atom(
       get =>
-        Boolean(get(optionsAtom).showErrorsBeforeBlur) ||
-        Boolean(get(blurredAtom)) ||
+        Boolean(get(optionsAtom).showErrorsBeforeSubmit) ||
         get(form.submitAttempts) > 0
     );
 
@@ -236,10 +235,7 @@ export const FieldApi = createMoleculeApi(
       validationResultsAtom,
       "success"
     );
-    const negativesAtom = atomWithFieldsMessageTypes(
-      validationResultsAtom,
-      "danger"
-    );
+    const negativesAtom = errorsAtom;
 
     const allErrorMessagesAtom = atomWithFieldsMessageList(
       validationResultsAtom,
@@ -268,10 +264,7 @@ export const FieldApi = createMoleculeApi(
       validationResultsAtom,
       "success"
     );
-    const negativeMessagesAtom = atomWithFieldsMessageList(
-      validationResultsAtom,
-      "danger"
-    );
+    const negativeMessagesAtom = errorMessagesAtom;
 
     const invalidAtom = atom(get => {
       const errorMessages = get(errorMessagesAtom);

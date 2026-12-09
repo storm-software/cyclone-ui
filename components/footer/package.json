@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/footer",
-  "version": "0.0.128",
+  "version": "0.0.138",
   "type": "module",
   "description": "A responsive site footer layout with compound parts for an introduction, action, navigation sections, links, a bottom rail with brand, copyright and legal links, and a background logo. Columns stack on smaller screens, and hovering one link mutes the others. Use it at the bottom of marketing or documentation pages, or build a footer block on top of it.",
   "repository": {
@@ -18,6 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/badge": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/eyebrow-text": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",

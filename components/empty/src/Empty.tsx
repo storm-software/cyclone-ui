@@ -75,10 +75,12 @@ const EmptyMediaFrame = styled(View, {
       },
       // A tile behind a single icon.
       icon: {
-        width: 40,
-        height: 40,
+        width: 56,
+        height: 56,
         borderRadius: "lg",
-        backgroundColor: "sunken"
+        borderWidth: 1,
+        borderColor: "hairline",
+        backgroundColor: "elevated"
       }
     }
   } as const,
@@ -90,7 +92,7 @@ const EmptyMediaFrame = styled(View, {
 
 /**
  * An icon, an avatar or an image above the title. With `variant="icon"` the
- * icon is drawn at 24px in the `emphasis` color, and the tile is hidden from
+ * icon is drawn at 32px in the `emphasis` color, and the tile is hidden from
  * screen readers.
  */
 const EmptyMedia = createStyledHOC(
@@ -104,7 +106,9 @@ const EmptyMedia = createStyledHOC(
         aria-hidden={isIcon || undefined}
         {...props}>
         {isIcon ? (
-          <ThemeableIcon color="emphasis">{children}</ThemeableIcon>
+          <ThemeableIcon color="emphasis" size={32}>
+            {children}
+          </ThemeableIcon>
         ) : (
           children
         )}

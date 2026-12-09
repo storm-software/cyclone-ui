@@ -303,8 +303,7 @@ const ErrorPageFrame = styled(View, {
   position: "relative",
   width: "100%",
   // The display type is sized to the viewport; never let it scroll sideways.
-  overflow: "hidden",
-  backgroundColor: "canvas"
+  overflow: "hidden"
 });
 
 const ErrorPageContainer = styled(View, {
@@ -408,7 +407,7 @@ const ErrorPageActionFrame = styled(View, {
   flexDirection: "row",
   alignItems: "flex-start",
   gap: "4xl",
-  paddingHorizontal: "8xl max-md:0px",
+  paddingHorizontal: "8xl max-xl:2xl max-md:0px",
   paddingVertical: "2xl max-md:7xl",
   borderColor: "hairline",
   borderLeftWidth: "1px max-md:0px",

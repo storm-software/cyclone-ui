@@ -95,7 +95,7 @@ The examples are the stories in [`Slider.stories.tsx`](../../../components/slide
 | `Disabled`, `ReadOnly`                                      | A disabled field with labeled marks, and a read-only field. The `ReadOnly` play function confirms `aria-readonly="true"` and that ArrowRight does not change the value. |
 | `Sizes`, `SmallSize`, `MediumSize`, `LargeSize`             | The `sm`, `md`, and `lg` sizes.                                                                                                                  |
 | `Themes`                                                    | The slider inside the `brand`, `info`, `success`, `warning`, and `danger` themes.                                                                |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success`          | A validation message of each type. `Error` shows the message before blur (`showErrorsBeforeBlur`).                                               |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success`          | A validation message of each type. `Error` shows the message before submit (`showErrorsBeforeSubmit`).                                               |
 
 ## Props
 

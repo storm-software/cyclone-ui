@@ -2,6 +2,70 @@
 
 # Changelog for Cyclone UI - File Tree
 
+## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.135) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.133**
+
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.134) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.132**
+
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.133) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.131**
+
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.132) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.130**
+
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.131) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.129**
+
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.130) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.128**
+
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.129) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.127**
+
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.128) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.126**
+
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.127) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.125**
+
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.126) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.124**
+
 ## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.125) (12/05/2026)
 
 ### Updated Dependencies

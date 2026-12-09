@@ -76,6 +76,7 @@ import { ArrowCloseUp } from "./icons/ArrowCloseUp";
 import { ArrowDown } from "./icons/ArrowDown";
 import { ArrowDownCircle } from "./icons/ArrowDownCircle";
 import { ArrowDownSquare } from "./icons/ArrowDownSquare";
+import { ArrowInsert } from "./icons/ArrowInsert";
 import { ArrowLeft } from "./icons/ArrowLeft";
 import { ArrowLeftCircle } from "./icons/ArrowLeftCircle";
 import { ArrowLeftSquare } from "./icons/ArrowLeftSquare";
@@ -83,6 +84,7 @@ import { ArrowOpenDown } from "./icons/ArrowOpenDown";
 import { ArrowOpenLeft } from "./icons/ArrowOpenLeft";
 import { ArrowOpenRight } from "./icons/ArrowOpenRight";
 import { ArrowOpenUp } from "./icons/ArrowOpenUp";
+import { ArrowOutward } from "./icons/ArrowOutward";
 import { ArrowRight } from "./icons/ArrowRight";
 import { ArrowRightCircle } from "./icons/ArrowRightCircle";
 import { ArrowRightSquare } from "./icons/ArrowRightSquare";
@@ -175,6 +177,7 @@ import { BuyMeACoffee } from "./icons/BuyMeACoffee";
 import { Cachyos } from "./icons/Cachyos";
 import { Cake } from "./icons/Cake";
 import { Calendar } from "./icons/Calendar";
+import { CalendarVariant } from "./icons/CalendarVariant";
 import { Camera } from "./icons/Camera";
 import { Cancel } from "./icons/Cancel";
 import { CardAccountDetails } from "./icons/CardAccountDetails";
@@ -353,7 +356,6 @@ import { Dice5 } from "./icons/Dice5";
 import { Dices } from "./icons/Dices";
 import { Diff } from "./icons/Diff";
 import { Discord } from "./icons/Discord";
-import { DiscordAlt } from "./icons/DiscordAlt";
 import { Dlthub } from "./icons/Dlthub";
 import { Dns } from "./icons/Dns";
 import { Docker } from "./icons/Docker";
@@ -389,7 +391,6 @@ import { Eject } from "./icons/Eject";
 import { Elastic } from "./icons/Elastic";
 import { Element } from "./icons/Element";
 import { Email } from "./icons/Email";
-import { EmailAdd } from "./icons/EmailAdd";
 import { EmailAi } from "./icons/EmailAi";
 import { EmailAlert } from "./icons/EmailAlert";
 import { EmailAlt } from "./icons/EmailAlt";
@@ -397,21 +398,24 @@ import { EmailArrowDown } from "./icons/EmailArrowDown";
 import { EmailArrowLeft } from "./icons/EmailArrowLeft";
 import { EmailArrowRight } from "./icons/EmailArrowRight";
 import { EmailArrowUp } from "./icons/EmailArrowUp";
+import { EmailAsterisk } from "./icons/EmailAsterisk";
+import { EmailAttachment } from "./icons/EmailAttachment";
 import { EmailCheck } from "./icons/EmailCheck";
-import { EmailClose } from "./icons/EmailClose";
-import { EmailDownload } from "./icons/EmailDownload";
+import { EmailContact } from "./icons/EmailContact";
 import { EmailForbid } from "./icons/EmailForbid";
 import { EmailLock } from "./icons/EmailLock";
 import { EmailMinus } from "./icons/EmailMinus";
 import { EmailMultiple } from "./icons/EmailMultiple";
+import { EmailOff } from "./icons/EmailOff";
 import { EmailOpen } from "./icons/EmailOpen";
-import { EmailOpened } from "./icons/EmailOpened";
-import { EmailOpenedAlt } from "./icons/EmailOpenedAlt";
-import { EmailOpenedMultiple } from "./icons/EmailOpenedMultiple";
+import { EmailOpenMultiple } from "./icons/EmailOpenMultiple";
+import { EmailOpenMultipleAlt } from "./icons/EmailOpenMultipleAlt";
+import { EmailPerson } from "./icons/EmailPerson";
 import { EmailPlus } from "./icons/EmailPlus";
 import { EmailRemove } from "./icons/EmailRemove";
 import { EmailSend } from "./icons/EmailSend";
 import { EmailSettings } from "./icons/EmailSettings";
+import { EmailShield } from "./icons/EmailShield";
 import { EmailStar } from "./icons/EmailStar";
 import { EmailUnread } from "./icons/EmailUnread";
 import { EmojiAngry } from "./icons/EmojiAngry";
@@ -575,7 +579,7 @@ import { Iconify1 } from "./icons/Iconify1";
 import { Iconify2 } from "./icons/Iconify2";
 import { Iconify2Static } from "./icons/Iconify2Static";
 import { Image } from "./icons/Image";
-import { Inbox2 } from "./icons/Inbox2";
+import { Inbox } from "./icons/Inbox";
 import { IndentDecrease } from "./icons/IndentDecrease";
 import { IndentIncrease } from "./icons/IndentIncrease";
 import { InformationSlabCircle } from "./icons/InformationSlabCircle";
@@ -685,7 +689,9 @@ import { Logout } from "./icons/Logout";
 import { LogOut2 } from "./icons/LogOut2";
 import { Macos } from "./icons/Macos";
 import { Magnify } from "./icons/Magnify";
+import { Mail } from "./icons/Mail";
 import { Mailbox } from "./icons/Mailbox";
+import { MailboxUnread } from "./icons/MailboxUnread";
 import { Make } from "./icons/Make";
 import { Manjaro } from "./icons/Manjaro";
 import { MapMarker } from "./icons/MapMarker";
@@ -709,7 +715,6 @@ import { Mdx } from "./icons/Mdx";
 import { MedicalServices } from "./icons/MedicalServices";
 import { Medium } from "./icons/Medium";
 import { MediumAlt } from "./icons/MediumAlt";
-import { MediumVariant } from "./icons/MediumVariant";
 import { Menu } from "./icons/Menu";
 import { MenuFoldLeft } from "./icons/MenuFoldLeft";
 import { MenuFoldRight } from "./icons/MenuFoldRight";
@@ -858,7 +863,6 @@ import { Powershell } from "./icons/Powershell";
 import { Prettier } from "./icons/Prettier";
 import { Prisma } from "./icons/Prisma";
 import { ProductHunt } from "./icons/ProductHunt";
-import { ProductHuntVariant } from "./icons/ProductHuntVariant";
 import { Prometheus } from "./icons/Prometheus";
 import { Proton } from "./icons/Proton";
 import { ProtonCalendar } from "./icons/ProtonCalendar";
@@ -1186,6 +1190,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowDown,
   ArrowDownCircle,
   ArrowDownSquare,
+  ArrowInsert,
   ArrowLeft,
   ArrowLeftCircle,
   ArrowLeftSquare,
@@ -1193,6 +1198,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   ArrowOpenLeft,
   ArrowOpenRight,
   ArrowOpenUp,
+  ArrowOutward,
   ArrowRight,
   ArrowRightCircle,
   ArrowRightSquare,
@@ -1285,6 +1291,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Cachyos,
   Cake,
   Calendar,
+  CalendarVariant,
   Camera,
   Cancel,
   CardAccountDetails,
@@ -1463,7 +1470,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Dices,
   Diff,
   Discord,
-  DiscordAlt,
   Dlthub,
   Dns,
   Docker,
@@ -1499,7 +1505,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Elastic,
   Element,
   Email,
-  EmailAdd,
   EmailAi,
   EmailAlert,
   EmailAlt,
@@ -1507,21 +1512,24 @@ export const allIcons: { [component: string]: IconComponent } = {
   EmailArrowLeft,
   EmailArrowRight,
   EmailArrowUp,
+  EmailAsterisk,
+  EmailAttachment,
   EmailCheck,
-  EmailClose,
-  EmailDownload,
+  EmailContact,
   EmailForbid,
   EmailLock,
   EmailMinus,
   EmailMultiple,
+  EmailOff,
   EmailOpen,
-  EmailOpened,
-  EmailOpenedAlt,
-  EmailOpenedMultiple,
+  EmailOpenMultiple,
+  EmailOpenMultipleAlt,
+  EmailPerson,
   EmailPlus,
   EmailRemove,
   EmailSend,
   EmailSettings,
+  EmailShield,
   EmailStar,
   EmailUnread,
   EmojiAngry,
@@ -1685,7 +1693,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Iconify2,
   Iconify2Static,
   Image,
-  Inbox2,
+  Inbox,
   IndentDecrease,
   IndentIncrease,
   InformationSlabCircle,
@@ -1795,7 +1803,9 @@ export const allIcons: { [component: string]: IconComponent } = {
   LogOut2,
   Macos,
   Magnify,
+  Mail,
   Mailbox,
+  MailboxUnread,
   Make,
   Manjaro,
   MapMarker,
@@ -1819,7 +1829,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   MedicalServices,
   Medium,
   MediumAlt,
-  MediumVariant,
   Menu,
   MenuFoldLeft,
   MenuFoldRight,
@@ -1968,7 +1977,6 @@ export const allIcons: { [component: string]: IconComponent } = {
   Prettier,
   Prisma,
   ProductHunt,
-  ProductHuntVariant,
   Prometheus,
   Proton,
   ProtonCalendar,

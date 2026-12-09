@@ -587,9 +587,9 @@ const ButtonFrame = styled(View, {
       props.circular || props.rounded ? undefined : sized?.borderRadius,
     // A circle keeps its square box instead of growing along the parent's
     // main axis.
-    flexGrow: props.circular ? 0 : undefined,
+    flexGrow: props.flexGrow ?? (props.circular ? 0 : undefined),
+
     ...(props.disabled && {
-      cursor: "not-allowed",
       pointerEvents: "none",
       // A container variant's colors are on its `Container` layer.
       ...(!isContainerVariant(props.variant as ButtonVariant) &&
@@ -783,7 +783,6 @@ const ButtonTextFrame = styled(Text, {
 
     disabled: {
       true: {
-        cursor: "not-allowed",
         pointerEvents: "none",
         color: "primary-disabled hover:primary-disabled press:primary-disabled",
         textDecoration: "none hover:none press:none"
@@ -1028,7 +1027,7 @@ const ButtonHoverBackground = styled(YStack, {
         bottom: 0,
         left: 0,
         opacity: 0,
-        backgroundColor: "secondary"
+        backgroundColor: "secondary-active"
       },
 
       cascade: {
@@ -1330,9 +1329,9 @@ const ButtonContainerImpl = createStyledHOC(
         {(variant === "ghost" || variant === "quaternary") && (
           <ButtonHoverBackground
             effect="ghost"
-            // `quaternary` hovers in the base theme's ghost shade, whatever the
-            // button's theme; its content keeps the button theme's colors.
-            theme={variant === "quaternary" ? "base" : undefined}
+            // Hovers in the base theme's ghost shade, whatever the button's
+            // theme; its content keeps the button theme's colors.
+            theme="base"
             circular={circular}
             rounded={rounded}
             position="absolute"

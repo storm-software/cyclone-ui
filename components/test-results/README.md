@@ -72,7 +72,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 - The run line takes the danger color and opens when a test failed, unless the reader opened or closed it.
 - Without a `summary` the run reads "Running tests" with a spinner, so the same component covers a run in progress.
 - `TestSuite` is a line per file with counts (`TestSuite.Stats`), open when it has a failure.
-- `Test` shows a passed, failed, skipped or running status with the Trace line statuses and the `success` and `danger` themes, and tells screen readers the status.
+- `Test` shows a passed, failed, skipped or running status with the Trace line statuses (failed lines, their counts and durations in the `danger` theme), and tells screen readers the status.
 - A failed `Test` with a `TestError` opens into the message and stack in the code font.
 - `TestResults.Duration` and `TestResults.Progress` add the run's duration and a bar of the passed tests.
 - The AI SDK Elements names (`TestResultsHeader`, `TestSuiteName`, `TestStatus`, …) are exported for React Server Components and migrations.

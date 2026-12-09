@@ -2,6 +2,136 @@
 
 # Changelog for Cyclone UI - Privacy Choices
 
+## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.107) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **dialog** to **v0.3.140**
+- Updated **heading-text** to **v0.5.131**
+- Updated **icons** to **v0.0.133**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **switch** to **v0.5.142**
+- Updated **tabs** to **v0.3.137**
+
+## [0.0.106](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.106) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **dialog** to **v0.3.139**
+- Updated **heading-text** to **v0.5.130**
+- Updated **icons** to **v0.0.132**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **switch** to **v0.5.141**
+- Updated **tabs** to **v0.3.136**
+
+## [0.0.105](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.105) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **dialog** to **v0.3.138**
+- Updated **heading-text** to **v0.5.129**
+- Updated **icons** to **v0.0.131**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **switch** to **v0.5.140**
+- Updated **tabs** to **v0.3.135**
+
+## [0.0.104](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.104) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **dialog** to **v0.3.137**
+- Updated **heading-text** to **v0.5.128**
+- Updated **icons** to **v0.0.130**
+- Updated **scroll-view** to **v0.5.135**
+- Updated **switch** to **v0.5.139**
+- Updated **tabs** to **v0.3.134**
+
+## [0.0.103](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.103) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **dialog** to **v0.3.136**
+- Updated **heading-text** to **v0.5.127**
+- Updated **icons** to **v0.0.129**
+- Updated **scroll-view** to **v0.5.134**
+- Updated **switch** to **v0.5.138**
+- Updated **tabs** to **v0.3.133**
+
+## [0.0.102](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.102) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **dialog** to **v0.3.135**
+- Updated **heading-text** to **v0.5.126**
+- Updated **icons** to **v0.0.128**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **switch** to **v0.5.137**
+- Updated **tabs** to **v0.3.132**
+
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.101) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **dialog** to **v0.3.134**
+- Updated **heading-text** to **v0.5.125**
+- Updated **icons** to **v0.0.127**
+- Updated **scroll-view** to **v0.5.132**
+- Updated **switch** to **v0.5.136**
+- Updated **tabs** to **v0.3.131**
+
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.100) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **dialog** to **v0.3.133**
+- Updated **heading-text** to **v0.5.124**
+- Updated **icons** to **v0.0.126**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **switch** to **v0.5.135**
+- Updated **tabs** to **v0.3.130**
+
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.99) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **dialog** to **v0.3.132**
+- Updated **heading-text** to **v0.5.123**
+- Updated **icons** to **v0.0.125**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **switch** to **v0.5.134**
+- Updated **tabs** to **v0.3.129**
+
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.98) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **dialog** to **v0.3.131**
+- Updated **heading-text** to **v0.5.122**
+- Updated **icons** to **v0.0.124**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **switch** to **v0.5.133**
+- Updated **tabs** to **v0.3.128**
+
 ## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.97) (12/05/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,96 @@
 
 # Changelog for Cyclone UI - Toast
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.51) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **icons** to **v0.0.133**
+- Updated **visually-hidden** to **v0.5.130**
+
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.50) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **icons** to **v0.0.132**
+- Updated **visually-hidden** to **v0.5.129**
+
+## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.49) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **icons** to **v0.0.131**
+- Updated **visually-hidden** to **v0.5.128**
+
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.48) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **icons** to **v0.0.130**
+- Updated **visually-hidden** to **v0.5.127**
+
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.47) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **icons** to **v0.0.129**
+- Updated **visually-hidden** to **v0.5.126**
+
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.46) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **icons** to **v0.0.128**
+- Updated **visually-hidden** to **v0.5.125**
+
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.45) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **icons** to **v0.0.127**
+- Updated **visually-hidden** to **v0.5.124**
+
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.44) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **icons** to **v0.0.126**
+- Updated **visually-hidden** to **v0.5.123**
+
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.43) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **icons** to **v0.0.125**
+- Updated **visually-hidden** to **v0.5.122**
+
+## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.42) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **icons** to **v0.0.124**
+- Updated **visually-hidden** to **v0.5.121**
+
 ## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.41) (12/05/2026)
 
 ### Updated Dependencies

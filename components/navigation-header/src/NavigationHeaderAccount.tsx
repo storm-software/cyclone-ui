@@ -28,10 +28,10 @@ import type {
   NotificationsProps
 } from "@cyclone-ui/notifications";
 import { Notifications } from "@cyclone-ui/notifications";
-import { styled, View } from "@tamagui/core";
+import { getTokenValue, styled, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
-import type { ReactNode } from "react";
-import { useState } from "react";
+import type { ReactNode, RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface NavigationHeaderAccountProps {
   /** The signed-in user's name: the avatar's initials and the menu's heading. */
@@ -70,6 +70,16 @@ const AccountTrigger = styled(View, {
   outlineOffset: 2
 });
 
+/** Focuses the shown view's first button (Back, or the Notifications item)
+ * once it mounts, since a programmatic reopen focuses nothing. */
+const FocusFirstButton = ({ view }: { view: RefObject<any> }) => {
+  useEffect(() => {
+    view.current?.parentElement?.querySelector?.("button")?.focus();
+  }, [view]);
+
+  return null;
+};
+
 /** The avatar button and its account menu, loaded with the header's slot. */
 export const NavigationHeaderAccountMenu = ({
   name,
@@ -81,6 +91,30 @@ export const NavigationHeaderAccountMenu = ({
 }: NavigationHeaderAccountProps) => {
   const [open, setOpen] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  // Read while rendering: `useMedia` only tracks keys read there.
+  const sheet = useMedia()["max-sm"];
+  const [refocus, setRefocus] = useState(false);
+  const viewRef = useRef<any>(null);
+  const swapTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(swapTimerRef.current), []);
+  // Closes the open popover, then reopens it with the other view, so each
+  // plays the popover's exit and enter animations.
+  // ponytail: waits out the exit by timer (popover 100ms, max-sm sheet
+  // ~340ms); hook an exit callback instead if those transitions change.
+  const swapView = (notificationsView: boolean) => {
+    setOpen(false);
+    clearTimeout(swapTimerRef.current);
+    swapTimerRef.current = setTimeout(
+      () => {
+        setShowNotifications(notificationsView);
+        // Not in the sheet: focusing into it while it slides in loops its
+        // measuring (Maximum update depth).
+        setRefocus(!sheet);
+        setOpen(true);
+      },
+      sheet ? 380 : 150
+    );
+  };
   // Held here, so the avatar's dot follows uncontrolled notifications too.
   const [notifications = [], setNotifications] = useControllableState<
     NotificationItem[]
@@ -98,9 +132,17 @@ export const NavigationHeaderAccountMenu = ({
     <ContextMenu
       open={open}
       onOpenChange={(next: boolean) => {
+        // The sheet reports its close again once it's down; that isn't a
+        // dismissal, so it mustn't cancel a pending swap.
+        if (!next && !open) {
+          return;
+        }
+        clearTimeout(swapTimerRef.current);
+        setRefocus(false);
         setOpen(next);
-        // Reopening shows the menu again.
-        if (!next) {
+        // Opening from the avatar shows the menu. Not reset on close, so the
+        // closing popover keeps its content while it animates out.
+        if (next) {
           setShowNotifications(false);
         }
       }}
@@ -124,19 +166,35 @@ export const NavigationHeaderAccountMenu = ({
       </Badge>
       {showNotifications ? (
         <ContextMenu.Content paddingHorizontal={0} paddingVertical={0}>
+          {refocus && (
+            <FocusFirstButton key={String(showNotifications)} view={viewRef} />
+          )}
           <Notifications
+            ref={viewRef}
             borderWidth={0}
-            width={440}
-            maxWidth="100%"
             maxHeight={520}
+            // In the sheet, fill it edge to edge (out past its `5xl` padding)
+            // instead of an inset card inside it.
+            {...(sheet
+              ? {
+                  fullScreen: true,
+                  marginHorizontal: -getTokenValue("5xl" as any, "space"),
+                  marginBottom: -getTokenValue("5xl" as any, "space")
+                }
+              : { width: 440, maxWidth: "100%" })}
             {...notificationsProps}
             notifications={notifications}
             onNotificationsChange={setNotifications}
+            onBack={() => swapView(false)}
           />
         </ContextMenu.Content>
       ) : (
         <ContextMenu.Content minWidth={260}>
+          {refocus && (
+            <FocusFirstButton key={String(showNotifications)} view={viewRef} />
+          )}
           <View
+            ref={viewRef}
             // Lines the name up with the items' icons.
             paddingHorizontal={
               itemFramePaddingHorizontal + itemPaddingHorizontal
@@ -158,24 +216,28 @@ export const NavigationHeaderAccountMenu = ({
               </BodyText>
             ) : null}
           </View>
-          {notificationsProps && (
-            <ContextMenu.Item
-              aria-label={`${notificationsTitle}, ${unread} unread`}
-              onPress={() => setShowNotifications(true)}>
-              <ContextMenu.Item.Icon display="flex" alignItems="center">
-                <Bell size="2xl" color="currentColor" />
-              </ContextMenu.Item.Icon>
-              <ContextMenu.Item.Label>
-                {notificationsTitle}
-              </ContextMenu.Item.Label>
-              {unread > 0 && (
-                <ContextMenu.Item.Text fontVariant={["tabular-nums"]}>
-                  {unread}
-                </ContextMenu.Item.Text>
-              )}
-            </ContextMenu.Item>
-          )}
-          {children}
+          {/* One list: the content's \`gap\` would space the Notifications
+              item apart from \`children\`. */}
+          <ContextMenu.Content.ScrollView>
+            {notificationsProps && (
+              <ContextMenu.Item
+                aria-label={`${notificationsTitle}, ${unread} unread`}
+                onPress={() => swapView(true)}>
+                <ContextMenu.Item.Icon display="flex" alignItems="center">
+                  <Bell size="2xl" color="currentColor" />
+                </ContextMenu.Item.Icon>
+                <ContextMenu.Item.Label>
+                  {notificationsTitle}
+                </ContextMenu.Item.Label>
+                {unread > 0 && (
+                  <ContextMenu.Item.Text fontVariant={["tabular-nums"]}>
+                    {unread}
+                  </ContextMenu.Item.Text>
+                )}
+              </ContextMenu.Item>
+            )}
+            {children}
+          </ContextMenu.Content.ScrollView>
         </ContextMenu.Content>
       )}
     </ContextMenu>

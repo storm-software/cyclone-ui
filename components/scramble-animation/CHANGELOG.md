@@ -2,6 +2,66 @@
 
 # Changelog for Cyclone UI - Scramble Animation
 
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.94) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.131**
+
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.93) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.130**
+
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.92) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.129**
+
+## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.91) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.128**
+
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.90) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.127**
+
+## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.89) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.126**
+
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.88) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.125**
+
+## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.87) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.124**
+
+## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.86) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.123**
+
+## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.85) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.122**
+
 ## [0.0.84](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.84) (12/05/2026)
 
 ### Updated Dependencies

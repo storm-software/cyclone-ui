@@ -2,6 +2,94 @@
 
 # Changelog for Cyclone UI - Dropdown Button
 
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.82) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.139**
+- Updated **context-menu** to **v0.0.131**
+- Updated **icons** to **v0.0.133**
+
+## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.81) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.138**
+- Updated **context-menu** to **v0.0.130**
+- Updated **icons** to **v0.0.132**
+
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.80) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.137**
+- Updated **context-menu** to **v0.0.129**
+- Updated **icons** to **v0.0.131**
+
+## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.79) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.136**
+- Updated **context-menu** to **v0.0.128**
+- Updated **icons** to **v0.0.130**
+
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.78) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.135**
+- Updated **context-menu** to **v0.0.127**
+- Updated **icons** to **v0.0.129**
+
+## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.77) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **context-menu** to **v0.0.126**
+- Updated **icons** to **v0.0.128**
+
+## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.76) (12/07/2026)
+
+### Features
+
+- **workflow:** Initial check-in of the Workflow component packages ([893fa08cc](https://github.com/storm-software/cyclone-ui/commit/893fa08cc))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.133**
+- Updated **context-menu** to **v0.0.125**
+- Updated **icons** to **v0.0.127**
+
+## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.75) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.132**
+- Updated **context-menu** to **v0.0.124**
+- Updated **icons** to **v0.0.126**
+
+## [0.0.74](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.74) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **context-menu** to **v0.0.123**
+- Updated **icons** to **v0.0.125**
+
+## [0.0.73](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.73) (12/06/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **context-menu** to **v0.0.122**
+- Updated **icons** to **v0.0.124**
+
 ## [0.0.72](https://github.com/storm-software/cyclone-ui/releases/tag/dropdown-button%400.0.72) (12/05/2026)
 
 ### Features

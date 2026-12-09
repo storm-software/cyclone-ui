@@ -101,7 +101,7 @@ The examples are the stories in [`Select.stories.tsx`](../../../components/selec
 | `Required`, `Disabled`, `DefaultValue` | A required field, a disabled field, and a field that starts with Starfruit. |
 | `Small`, `Large`, `LongValue` | The `sm` and `lg` sizes with a value, and a long value in an `sm` select. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes without a value. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Discovery` and `Error` show it before blur. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Discovery` and `Error` show it before submit. |
 | `TruncatedValue` | Long values in narrow `sm`, `md`, and `lg` selects. The play function checks the ellipsis, checks that the value typography matches an `Input`, and chooses California. |
 
 ## Props

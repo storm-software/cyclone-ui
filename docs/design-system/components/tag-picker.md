@@ -74,7 +74,7 @@ Alone, use `value` and `onChange` for a controlled picker. Use `defaultValue` fo
 
 | Part | Renders | Purpose |
 | --- | --- | --- |
-| `TagPicker` | A Tamagui `XStack` frame. It holds a wrapping row with one [`Tag`](./tag.md) per tag and an `Input.TextBox.Value` (a native `<input>` on the web). | The frame, the tags, and the text box. Each `Tag` has a remove button (`<button>`) and turns into an edit `<input>` on double-click. Tags added from the text box spring in. Removed tags fade out. |
+| `TagPicker` | A Tamagui `XStack` frame. It holds a wrapping row with one [`Tag`](./tag.md) per tag and an `Input.TextBox.Value` (a native `<input>` on the web). | The frame, the tags, and the text box. Each `Tag` has a remove button (`<button>`) and turns into an edit `<input>` on double-click. Tags added after it mounts spring in. Removed tags fade out. |
 
 Children render inside the frame, after the tags and the text box. The `underlined` variant adds an underline. A field label on the border adds a notched outline.
 
@@ -118,6 +118,12 @@ The examples are the stories in [`TagPicker.stories.tsx`](../../../components/ta
 | `focused` | `boolean` | Field focus state, or `false` | Shows the focus highlight when focus is outside. |
 | `removeButtonLabel` | `(tag: string) => string` | `` (tag) => `Remove ${tag}` `` | Returns the label of a remove button. |
 | `inputRef` | `Ref<HTMLInputElement>` | — | A ref to the text box. |
+| `renderTagStart` | `(tag: string) => ReactNode` | — | Content at the start of a pill, before its text, such as an avatar. Return `null` for a plain pill. An `xs` [Avatar](./avatar.md) fits `md` and `lg` pickers, and a `2xs` one `sm`. |
+| `separator` | `string \| RegExp` | — | Text that ends a tag, such as `/[,;]/` for email addresses. Typing it adds the text before it, and pasted text is split on it. |
+| `addOnBlur` | `boolean` | `false` | Adds the typed text as a tag when focus leaves the picker, so submitting without Enter keeps it. |
+| `inputValue` | `string` | — | The text in the text box, for a controlled text box. |
+| `onInputValueChange` | `(text: string) => void` | — | Called with the text as it is typed, and with `""` once it is added as a tag. |
+| `inputProps` | Text box props, without `ref`, `value` and `onChange` | — | Extra props for the text box, such as ARIA attributes. Its `onKeyDown` runs first: call `preventDefault` to skip the picker's own keys. [Multi Input](./multi-input.md) uses them for its suggestions. |
 
 ## Helpers
 
@@ -139,6 +145,7 @@ The package exports pure functions for tag lists. Tags are unique, and the check
 - **Wrap:** The frame grows by one row as the tags wrap.
 - **Focus:** Pressing the frame focuses the text box. Focus moving between the text box and the remove buttons does not count as leaving.
 - **Composition:** Key events during IME composition are ignored.
+- **Forms:** The tags are the value, so a required field checks for tags; its empty text box never blocks submitting the form.
 
 ## Accessibility
 
@@ -151,6 +158,7 @@ The package exports pure functions for tag lists. Tags are unique, and the check
 - [Design tokens](../tokens/index.md)
 - [Field](./field.md)
 - [Input](./input.md)
+- [Multi Input](./multi-input.md)
 - [Tag](./tag.md)
 - [Text area](./text-area.md)
 

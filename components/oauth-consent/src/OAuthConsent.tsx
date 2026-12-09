@@ -90,6 +90,13 @@ export interface OAuthConsentProps extends Omit<ViewProps, "children"> {
   onAuthorize?: (workspace?: string) => void | Promise<void>;
   /** Called on Cancel. */
   onCancel?: () => void;
+  /**
+   * Fills the page edge to edge: drops the outer border, rounded corners and
+   * max width, for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 const NO_WORKSPACES: OAuthConsentWorkspace[] = [];
@@ -179,6 +186,7 @@ export const OAuthConsent = ({
   redirectTo,
   onAuthorize,
   onCancel,
+  fullScreen = false,
   ...props
 }: OAuthConsentProps) => {
   const labelId = useId();
@@ -195,12 +203,12 @@ export const OAuthConsent = ({
   return (
     <View
       width="100%"
-      maxWidth={440}
+      maxWidth={fullScreen ? undefined : 440}
       gap="5xl"
       padding="6xl"
-      borderWidth={1}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="elevated"
       {...props}>
       {authorized ? (
@@ -216,7 +224,7 @@ export const OAuthConsent = ({
             </BodyText>
           </View>
           <Button
-            variant="outlined"
+            variant="quaternary"
             alignSelf="stretch"
             onPress={() => setAuthorized(false)}>
             <Button.Text>Back to review</Button.Text>
@@ -366,7 +374,7 @@ export const OAuthConsent = ({
                 screens, where the row can't fit both labels. */}
             <View flexDirection="row max-sm:column-reverse" gap="2xl">
               <Button
-                variant="outlined"
+                variant="quaternary"
                 flexBasis="zero max-sm:auto"
                 onPress={onCancel}>
                 <Button.Text>Cancel</Button.Text>

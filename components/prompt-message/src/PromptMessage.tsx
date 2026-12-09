@@ -106,7 +106,7 @@ export type PromptMessageHeaderProps = ViewProps;
 
 /** A row above the content, such as the sender's name and the time. */
 const PromptMessageHeader = forwardRef<TamaguiElement, PromptMessageHeaderProps>(
-  ({ children, ...props }, forwardedRef) => (
+  ({ children, color, ...props }, forwardedRef) => (
     <View
       ref={forwardedRef}
       flexDirection="row"
@@ -114,9 +114,10 @@ const PromptMessageHeader = forwardRef<TamaguiElement, PromptMessageHeaderProps>
       gap="xl"
       maxWidth="100%"
       minWidth={0}
+      color={color}
       {...props}>
       {isText(children) ? (
-        <BodyText size="xs" color="subtle" numberOfLines={1}>
+        <BodyText size="xs" color={color ?? "subtle"} numberOfLines={1}>
           {children}
         </BodyText>
       ) : (
@@ -148,10 +149,10 @@ export interface PromptMessageContentProps extends ViewProps {
 }
 
 const CONTENT_TEXT_COLORS = {
-  surface: "ink",
+  surface: "emphasis",
   primary: "on-primary",
   tinted: "primary",
-  ghost: "ink"
+  ghost: "emphasis"
 } as const;
 
 /**
@@ -192,6 +193,7 @@ const PromptMessageContent = forwardRef<
           size="sm"
           whiteSpace="pre-wrap"
           wordBreak="break-word"
+          fontWeight="medium"
           color={CONTENT_TEXT_COLORS[variant]}>
           {children}
         </BodyText>
@@ -256,9 +258,9 @@ const PromptMessageAction = forwardRef<
     ghostOpacity={0.5}
     size="8xl"
     circular={true}
-    color="ink"
     tooltip={tooltip ?? label}
     aria-label={label}
+    color="ink"
     {...props}>
     <Button.Icon>{children}</Button.Icon>
   </Button>

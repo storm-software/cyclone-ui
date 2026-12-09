@@ -53,6 +53,7 @@ import type { FieldProviderOptions } from "@cyclone-ui/state/form";
 import {
   FieldApi,
   FieldProvider,
+  FormApi,
   useFieldActions,
   useFieldRef,
   ValidationCause
@@ -123,6 +124,26 @@ export type {
  */
 const useFieldPresentation = () => useFormControl() as FormControlState;
 
+// An error shake: six swings, each smaller than the last, back in place
+// after 400ms. Eased per swing, as a CSS animation's timing function is. See
+// https://matinmonshizadeh.github.io/animation-handbook/animations/04-micro-interactions/error-shake/
+const ERROR_SHAKE = [0, -6, 5, -4, 3, -2, 1, 0].map(swing => ({
+  transform: `translateX(${(swing * 8) / 7}px)`,
+  easing: "cubic-bezier(0.36, 0.07, 0.19, 0.97)"
+}));
+
+const errorShake = (element: TamaguiWebElement | null) => {
+  // Native views have no `animate`; reduced motion keeps only the error.
+  if (
+    typeof element?.animate !== "function" ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  element.animate(ERROR_SHAKE, 400);
+};
+
 /**
  * Get a field's first direct child element of a component type.
  *
@@ -136,6 +157,9 @@ const findChildElement = <TProps,>(children: ReactNode, type: unknown) =>
     (child): child is ReactElement<TProps> =>
       isValidElement(child) && child.type === type
   );
+
+const isFieldDetails = (child: ReactNode) =>
+  isValidElement(child) && child.type === FieldDetailsImpl;
 
 const FieldDetailsPlacementContext = createContext<"above" | "below" | null>(
   "below"
@@ -436,7 +460,21 @@ const FieldGroupInnerImpl = createStyledHOC(
     const options = field.options.get();
     const messages = field.messages.get();
     const invalid = field.invalid.get();
+    const submitAttempts = FormApi.use().submitAttempts.get();
     const presentation = useFieldPresentation();
+
+    // Shake on each submit attempt that leaves the field invalid.
+    const frameRef = useRef<TamaguiWebElement>(null);
+    const frameComposedRef = useComposedRefs(forwardedRef, frameRef);
+    const shakenAttemptsRef = useRef(submitAttempts);
+    useEffect(() => {
+      const attempted = submitAttempts > shakenAttemptsRef.current;
+      shakenAttemptsRef.current = submitAttempts;
+      if (attempted && invalid) {
+        errorShake(frameRef.current);
+      }
+    }, [submitAttempts, invalid]);
+
     // A direct `Field.Label` child's explicit variant and `Field.Details`
     // child's content are known before they register themselves (as when
     // rendering on the server), so the label's spacing and the details render
@@ -450,6 +488,14 @@ const FieldGroupInnerImpl = createStyledHOC(
       children,
       FieldDetailsImpl
     );
+    // Details under the control render after it wherever they're written:
+    // written between a floating label and its control, they'd push the
+    // label off the control's border.
+    const orderedChildren = detailsElement
+      ? Children.toArray(children).sort(
+          (a, b) => Number(isFieldDetails(a)) - Number(isFieldDetails(b))
+        )
+      : children;
     const [registeredDetails, setDetails] = useState<ReactNode>(null);
     const details = detailsElement
       ? (detailsElement.props.children ?? null)
@@ -537,6 +583,7 @@ const FieldGroupInnerImpl = createStyledHOC(
             <FieldThemeIcon position="end" onClick={handleClear}>
               <Close
                 variant="bold"
+                height="60%"
                 color={`${disabled ? "primary-disabled" : "primary"} group-hover/field:${disabled ? "primary-disabled" : "primary-hovered"}`}
               />
             </FieldThemeIcon>
@@ -624,14 +671,14 @@ const FieldGroupInnerImpl = createStyledHOC(
                     gap={fieldMessageGap}
                     disabled={disabled}>
                     <FieldGroupFrame
-                      ref={forwardedRef}
+                      ref={frameComposedRef}
                       // A label above the control sits closer to it.
                       {...(labelAbove &&
                         rest.orientation !== "horizontal" && { gap: "lg" })}
                       {...rest}
                       disabled={disabled}
                       variant={variant}>
-                      {children}
+                      {orderedChildren}
                     </FieldGroupFrame>
                     <FieldValidationTextImpl
                       showDisabledMessage={showDisabledMessage}
@@ -774,7 +821,7 @@ const FieldGroup = createStyledHOC(
       ...(controlOptions?.overrides as Partial<FieldProps>)
     };
     // The browser's constraint checks join the field's own change validators;
-    // like them, their messages show once the field is blurred or submitted.
+    // like them, their messages show once the form is submitted.
     const fieldValidate = fieldOptions.validate;
     const validate = useMemo(
       () => ({

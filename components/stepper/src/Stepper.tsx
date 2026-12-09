@@ -35,6 +35,7 @@ import type {
 import {
   createStyledContext,
   createStyledHOC,
+  isWeb,
   styled,
   Theme,
   useTheme,
@@ -51,6 +52,7 @@ import type {
 } from "@tamagui/tabs";
 import { Tabs as TamaguiTabs } from "@tamagui/tabs";
 import { SizableText } from "@tamagui/text";
+import { AnimatePresence as MotionPresence, motion } from "motion/react";
 import type {
   Dispatch,
   ReactElement,
@@ -99,10 +101,27 @@ export interface StepperStep {
 }
 
 // In px: the marker's diameter, the ring and line strokes, a vertical line's
-// length and the default icon size.
+// length and the default icon size. Filled (primary-colored) rings and
+// lines are drawn a little thicker than the hairline under them.
 const STEPPER_SIZES = {
-  sm: { marker: 32, ring: 1.5, line: 2, length: 40, icon: 16 },
-  lg: { marker: 54, ring: 2, line: 3, length: 75, icon: 24 }
+  sm: {
+    marker: 32,
+    ring: 1.5,
+    filledRing: 2.25,
+    line: 2,
+    filledLine: 3,
+    length: 40,
+    icon: 16
+  },
+  lg: {
+    marker: 54,
+    ring: 2,
+    filledRing: 3,
+    line: 3,
+    filledLine: 4,
+    length: 75,
+    icon: 24
+  }
 } as const;
 
 // Each step's line, then its ring, fill one after another. Every segment
@@ -537,9 +556,10 @@ export const StepperMarker = ({ children, ...props }: ViewProps) => {
   const { size, orientation } = InternalStateContext.useStyledContext();
   const { status, hovered, delay, duration } = useContext(StepperStepContext);
   const theme = useTheme();
-  const { marker, ring } = STEPPER_SIZES[size];
+  const { marker, ring, filledRing } = STEPPER_SIZES[size];
   const center = marker / 2;
-  const radius = (marker - ring) / 2;
+  // Fits the thicker fill; the hairline shares its center line.
+  const radius = (marker - filledRing) / 2;
   const circumference = 2 * Math.PI * radius;
   const filled = status === "complete" || status === "current";
   // Clockwise from where the line from the previous step meets the ring
@@ -573,7 +593,7 @@ export const StepperMarker = ({ children, ...props }: ViewProps) => {
           d={fillPath}
           fill="none"
           stroke={(hovered ? theme["primary-hovered"] : theme.primary)?.get()}
-          strokeWidth={ring}
+          strokeWidth={filledRing}
           strokeDasharray={circumference}
           strokeDashoffset={filled ? 0 : circumference}
           {...fillTransition(duration, delay)}
@@ -600,15 +620,17 @@ const StepperLine = ({
 }) => {
   const { size, orientation } = InternalStateContext.useStyledContext();
   const theme = useTheme();
-  const { marker, line, length } = STEPPER_SIZES[size];
+  const { marker, line, filledLine, length } = STEPPER_SIZES[size];
   const vertical = orientation === "vertical";
   const [measured, setMeasured] = useState(0);
   const dashed = lineStyle === "dashed";
   // A solid line is one dash in a 1×1 viewBox stretched over the line. Dashed
   // lines are drawn in px so their dashes keep their size, with the gaps
   // stretched so the line starts and ends on a dash.
+  // The view is as thick as the fill, with the hairline centered in it.
   const span = dashed ? (vertical ? length : measured) : 1;
-  const thickness = dashed ? line : 1;
+  const thickness = dashed ? filledLine : 1;
+  const hairline = dashed ? line : line / filledLine;
   const dash = dashed ? line * 2 : 1;
   const count = !dashed
     ? 1
@@ -620,13 +642,17 @@ const StepperLine = ({
   return (
     <View
       {...(vertical
-        ? { width: line, height: length, marginLeft: (marker - line) / 2 }
+        ? {
+            width: filledLine,
+            height: length,
+            marginLeft: (marker - filledLine) / 2
+          }
         : {
             flex: 1,
             // A short stub, not a marker's width: with `marker` the header of
             // four steps needed ~267px and spilled out of 320px-wide screens.
             minWidth: line * 4,
-            height: line,
+            height: filledLine,
             onLayout: event => setMeasured(event.nativeEvent.layout.width)
           })}>
       <Svg
@@ -646,7 +672,7 @@ const StepperLine = ({
               <Line
                 {...points}
                 stroke={theme.hairline?.get()}
-                strokeWidth={thickness}
+                strokeWidth={hairline}
               />
               <Line
                 {...points}
@@ -868,8 +894,36 @@ export const StepperHeaderItem = createStyledHOC(
   }
 );
 
+// The "Tabs with Transition Panel" example of motion-primitives'
+// `TransitionPanel` (https://motion-primitives.com/docs/transition-panel):
+// the old step blurs out downwards while the new one blurs in from above.
+// `popLayout` takes the leaving step out of the layout, so the new one
+// sizes the stepper straight away.
+const PANEL_VARIANTS = {
+  enter: { opacity: 0, y: -50, filter: "blur(4px)" },
+  // Clearing the filter keeps it from containing `position: fixed`
+  // descendants once the step settles.
+  center: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transitionEnd: { filter: "none" }
+  },
+  exit: { opacity: 0, y: 50, filter: "blur(4px)" }
+};
+
+const PANEL_TRANSITION = { duration: 0.2, ease: "easeInOut" } as const;
+
+const PANEL_STYLE = {
+  display: "flex",
+  flexDirection: "column",
+  flexGrow: 1
+} as const;
+
 export const StepperContentList = styled(View, {
   position: "relative",
+  // Clips the switching steps as they slide in and out.
+  overflow: "hidden",
   flexGrow: 1,
   flexShrink: 1,
   minWidth: 0
@@ -880,17 +934,38 @@ export const StepperContentItem = createStyledHOC(
   ({ children, value, ...rest }: TamaguiTabsContentProps, forwardedRef) => {
     const { state } = InternalStateContext.useStyledContext();
 
-    // Only the current step's content takes up space, so it sizes the stepper.
-    if (value !== state.currentStep) {
-      return null;
-    }
-
-    return (
-      <AnimatedView key={value}>
+    // ponytail: native swaps content without the transition
+    if (!isWeb) {
+      return (
         <TamaguiTabs.Content ref={forwardedRef} {...rest} value={value}>
           {children}
         </TamaguiTabs.Content>
-      </AnimatedView>
+      );
+    }
+
+    // Only the current step's content takes up space, so it sizes the
+    // stepper; a step's content stays mounted while it animates out.
+    return (
+      <MotionPresence initial={false} mode="popLayout">
+        {value === state.currentStep && (
+          <motion.div
+            key={value}
+            variants={PANEL_VARIANTS}
+            transition={PANEL_TRANSITION}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            style={PANEL_STYLE}>
+            <TamaguiTabs.Content
+              ref={forwardedRef}
+              {...rest}
+              value={value}
+              forceMount>
+              {children}
+            </TamaguiTabs.Content>
+          </motion.div>
+        )}
+      </MotionPresence>
     );
   }
 );
@@ -1015,19 +1090,3 @@ const _StepperRovingIndicatorImpl = createStyledHOC(
     );
   }
 );
-
-const AnimatedView = styled(View, {
-  flexGrow: 1,
-  x: 0,
-  opacity: 1,
-
-  transition: "slow",
-  variants: {
-    // 1 = right, 0 = nowhere, -1 = left
-    direction: styled.dynamic<number>(direction => ({
-      x: `enter:${direction > 0 ? -50 : 50}px exit:${direction < 0 ? -50 : 50}px`,
-      opacity: "enter:0 exit:0",
-      zIndex: "exit:0"
-    }))
-  } as const
-});

@@ -84,7 +84,7 @@ The examples are the stories in [`Switch.stories.tsx`](../../../components/switc
 | `Base`                                             | An unchecked switch. Its play function confirms that a hover on the field label changes the switch border to the label color. |
 | `Required`, `Disabled`                             | A required field, and a disabled field.                                                                                 |
 | `DefaultValue`                                     | A field with `defaultValue` set to `true`.                                                                              |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before blur (`showErrorsBeforeBlur`).                      |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before submit (`showErrorsBeforeSubmit`).                      |
 | `SmallSize`, `MediumSize`, `LargeSize`             | The `sm`, `md`, and `lg` sizes.                                                                                         |
 
 ## Props

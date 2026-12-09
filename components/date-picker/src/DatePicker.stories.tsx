@@ -19,7 +19,7 @@
 import type { FieldLabelVariant } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Calendar } from "@cyclone-ui/icons";
+import { CalendarVariant } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { formatDate } from "@stryke/date/format";
 import type { GetProps } from "@tamagui/core";
@@ -36,7 +36,7 @@ type DatePickerStoryArgs = GetProps<typeof DatePicker> & {
   description?: string;
   required?: boolean;
   validate?: DatePickerValidation;
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
 };
 
 const meta: Meta<DatePickerStoryArgs> = {
@@ -189,7 +189,7 @@ export const Range: Story = {
         </DatePicker.TextBox>
         <DatePicker.Separator />
         <DatePicker.Trigger>
-          <Calendar />
+          <CalendarVariant />
         </DatePicker.Trigger>
       </DatePicker>
     );
@@ -222,7 +222,7 @@ export const Discovery: Story = {
 
 export const Error: Story = {
   args: {
-    showErrorsBeforeBlur: true,
+    showErrorsBeforeSubmit: true,
     validate: validation("danger")
   }
 };

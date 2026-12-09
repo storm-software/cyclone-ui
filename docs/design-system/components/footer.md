@@ -66,6 +66,7 @@ import { Footer } from "@cyclone-ui/footer";
       <Footer.Brand>
         <Logo />
         <Footer.Copyright>© Storm Software</Footer.Copyright>
+        <Footer.StatusIndicator>All systems normal</Footer.StatusIndicator>
       </Footer.Brand>
       <Footer.LegalNavigation aria-label="Legal">
         <Footer.Rail.Link href="/license">License</Footer.Rail.Link>
@@ -100,6 +101,7 @@ import { Footer } from "@cyclone-ui/footer";
     <Footer.Rail>
       <Footer.Brand>
         <Footer.Copyright />
+        <Footer.StatusIndicator />
       </Footer.Brand>
       <Footer.LegalNavigation>
         <Footer.Rail.Link />
@@ -127,21 +129,23 @@ import { Footer } from "@cyclone-ui/footer";
 | `Footer.BackgroundLogo` | A Tamagui `View`, at most 1440 px wide, at 18% opacity, faded toward the bottom, with no pointer events | An oversized wordmark behind the content that runs off the bottom edge. It stretches its children to the content width. |
 | `Footer.Rail` | A Tamagui `View` row (a column below `md`) with a `hairline` top border | The bottom row. |
 | `Footer.Rail.Link` | A `Footer.Link` with `underline="none"` | A link in the rail. |
-| `Footer.Brand` | A Tamagui `View`, a wrapping row | The brand mark and the copyright. |
+| `Footer.Brand` | A Tamagui `View`, a wrapping row | The brand mark, the copyright, and the status indicator. |
 | `Footer.Copyright` | `BodyText` as `<span>`, small, in `subtle` | The copyright line. |
+| `Footer.StatusIndicator` | A Tamagui `View` row with `role="status"`: a pulsing dot [`Badge`](./badge.md) and its text in the `Footer.Copyright` style | A status message, such as "All systems normal". Put it after `Footer.Copyright`. `color` sets the dot's `Badge` color (default `"success"`), and `pulse={false}` stops the pulse. With an `onPress`, it renders as a `<button>` (for example to open a status page; the app handles the navigation), and its text turns `primary` on hover. |
 | `Footer.LegalNavigation` | A Tamagui `View` as `<nav>`, a wrapping row | Legal links. |
 
-`FooterContainer`, `FooterMain`, `FooterBackgroundLogo`, `FooterIntroduction`, `FooterStatement`, `FooterDescription`, `FooterAction`, `FooterNavigation`, `FooterSocialLinks`, `FooterSectionFrame` (`Footer.Section`), `FooterSectionTitle`, `FooterSectionLinks`, `FooterLink`, `FooterRail`, `FooterRailLink`, `FooterBrand`, `FooterCopyright`, and `FooterLegalNavigation` are also exported by name. Use them in React Server Components, which cannot read `Footer.Container` from a client module.
+`FooterContainer`, `FooterMain`, `FooterBackgroundLogo`, `FooterIntroduction`, `FooterStatement`, `FooterDescription`, `FooterAction`, `FooterNavigation`, `FooterSocialLinks`, `FooterSectionFrame` (`Footer.Section`), `FooterSectionTitle`, `FooterSectionLinks`, `FooterLink`, `FooterRail`, `FooterRailLink`, `FooterBrand`, `FooterCopyright`, `FooterStatusIndicator`, and `FooterLegalNavigation` are also exported by name. Use them in React Server Components, which cannot read `Footer.Container` from a client module.
 
 ## Examples
 
-The examples are the stories in [`Footer.stories.tsx`](../../../components/footer/src/Footer.stories.tsx). Each story renders the footer under a page of content sections. The footer has a statement and a description, a pill link as the action, two link sections in a `Footer navigation` landmark, and a rail with the brand, the copyright, and a `Legal` landmark. The links are the shared [`Link`](./link.md) component.
+The examples are the stories in [`Footer.stories.tsx`](../../../components/footer/src/Footer.stories.tsx). Each story renders the footer under a page of content sections. The footer has a statement and a description, a pill link as the action, two link sections in a `Footer navigation` landmark, and a rail with the brand, the copyright, an "All systems normal" status indicator, and a `Legal` landmark. The links are the shared [`Link`](./link.md) component.
 
 | Stories | What they show |
 | --- | --- |
 | `Base` | The default footer (`tertiary`). |
 | `Primary`, `Secondary`, `Tertiary` | Each `variant`. |
 | `Compact` | The `mobile1` viewport, where the parts stack into one column. |
+| `StatusButton` | A `StatusIndicator` with an `onPress`, rendered as a button. Its play function presses it with a click and with Enter. |
 
 ## Props
 
@@ -159,13 +163,14 @@ The parts accept the props of the component they are built on (see [Anatomy](#an
 | --- | --- |
 | `xl` and up | The introduction, the action, and the navigation sit in one row. `SocialLinks` is one row after the navigation. The rail is one row. |
 | `md` to `xl` | The same layout. `SocialLinks` becomes a grid of two columns. |
-| Below `md` | `Main` and `Rail` stack into one column. The introduction, the action, and the navigation take the full width. `SocialLinks` becomes a centered row under the introduction. The container has less padding. |
+| Below `md` | `Main` and `Rail` stack into one column. The introduction, the action, and the navigation take the full width. `SocialLinks` becomes a centered row under the introduction. `StatusIndicator` moves to its own line below the copyright. The container has less padding. |
 
 ## Accessibility
 
 - **Landmarks.** The frame is a `<footer>`. `Navigation`, `LegalNavigation`, and `SocialLinks` are `<nav>` landmarks. Give each one an `aria-label`, such as `"Footer navigation"` and `"Legal"`, so that screen-reader users can tell them apart.
 - **Headings.** `Statement` is an `<h2>`. Each `Section.Title` is an `<h3>`.
-- **Focus.** `Footer.Link` and `Footer.Rail.Link` show a 2 px `primary` outline, 3 px from the link, on keyboard focus.
+- **Focus.** `Footer.Link`, `Footer.Rail.Link`, and a `Footer.StatusIndicator` with an `onPress` show a 2 px `primary` outline, 3 px from the element, on keyboard focus.
+- **Status.** `Footer.StatusIndicator` is a `status` live region, so screen readers announce a changed message. With an `onPress`, it is a `<button>` named by its text instead. The text always carries the status: the dot's color is never the only cue.
 - **Background logo.** `BackgroundLogo` does not set `aria-hidden`. If the logo is decorative, hide it from screen readers yourself.
 
 ## Related

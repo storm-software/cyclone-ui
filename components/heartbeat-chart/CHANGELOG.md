@@ -1,0 +1,101 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Heartbeat Chart
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.10) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.139**
+- Updated **body-text** to **v0.5.130**
+- Updated **eyebrow-text** to **v0.5.130**
+- Updated **link** to **v0.5.139**
+- Updated **popover** to **v0.5.141**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.9) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.138**
+- Updated **body-text** to **v0.5.129**
+- Updated **eyebrow-text** to **v0.5.129**
+- Updated **link** to **v0.5.138**
+- Updated **popover** to **v0.5.140**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.8) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.137**
+- Updated **body-text** to **v0.5.128**
+- Updated **eyebrow-text** to **v0.5.128**
+- Updated **link** to **v0.5.137**
+- Updated **popover** to **v0.5.139**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.7) (12/08/2026)
+
+### Features
+
+- **system-monitor:** Added various system monitoring components ([4323116b4](https://github.com/storm-software/cyclone-ui/commit/4323116b4))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.136**
+- Updated **body-text** to **v0.5.127**
+- Updated **eyebrow-text** to **v0.5.127**
+- Updated **link** to **v0.5.136**
+- Updated **popover** to **v0.5.138**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.6) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.135**
+- Updated **body-text** to **v0.5.126**
+- Updated **eyebrow-text** to **v0.5.126**
+- Updated **link** to **v0.5.135**
+- Updated **popover** to **v0.5.137**
+
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.5) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.134**
+- Updated **body-text** to **v0.5.125**
+- Updated **eyebrow-text** to **v0.5.125**
+- Updated **link** to **v0.5.134**
+- Updated **popover** to **v0.5.136**
+
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.4) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.133**
+- Updated **body-text** to **v0.5.124**
+- Updated **eyebrow-text** to **v0.5.124**
+- Updated **link** to **v0.5.133**
+- Updated **popover** to **v0.5.135**
+
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.3) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.132**
+- Updated **body-text** to **v0.5.123**
+- Updated **eyebrow-text** to **v0.5.123**
+- Updated **link** to **v0.5.132**
+- Updated **popover** to **v0.5.134**
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/heartbeat-chart%400.0.2) (12/07/2026)
+
+### Features
+
+- **heartbeat-chart:** Add the Heartbeat and Heatmap charts component packages ([4a7136d42](https://github.com/storm-software/cyclone-ui/commit/4a7136d42))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.131**
+- Updated **body-text** to **v0.5.122**
+- Updated **eyebrow-text** to **v0.5.122**
+- Updated **link** to **v0.5.131**
+- Updated **popover** to **v0.5.133**

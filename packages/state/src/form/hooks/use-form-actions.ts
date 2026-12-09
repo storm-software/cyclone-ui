@@ -162,9 +162,48 @@ export const useFormActions = <
     useCallback((get: Getter) => get(form.canSubmit), [])
   );
 
+  // Back to the initial values, as if nothing had been touched or submitted.
+  // Field registrations (required, disabled, refs, tab order) and focus stay.
+  const reset = useAtomCallback(
+    useCallback(
+      (get: Getter, set: Setter) => {
+        // Not `RESET`, which drops the fields' own default values.
+        set(form.values, get(form.initialValues));
+        set(form.validationResults, RESET);
+        set(form.validationResultsFields, RESET);
+        set(form.touchedFields, RESET);
+        set(form.blurredFields, RESET);
+        set(form.submitted, RESET);
+        set(form.submitAttempts, RESET);
+      },
+      [form]
+    )
+  );
+
+  // A successful submit starts the form over: no errors, nothing touched,
+  // and the initial values back (or, with `resetOnSubmit: false`, the
+  // submitted values kept as the new initial ones).
+  const resetAfterSubmit = useAtomCallback(
+    useCallback(
+      (get: Getter, set: Setter) => {
+        if (get(form.options).resetOnSubmit === false) {
+          set(form.initialValues, get(form.values));
+        }
+        reset();
+        set(form.submitted, true);
+      },
+      [form, reset]
+    )
+  );
+
+  /**
+   * Validate the form and, if it can be submitted, call its `onSubmit`. Once
+   * that settles without throwing, the form is reset (unless `resetOnSuccess`
+   * is `false`, such as while a form action is still running).
+   */
   const submit = useAtomCallback(
     useCallback(
-      async (get: Getter, set: Setter) => {
+      async (get: Getter, set: Setter, resetOnSuccess = true) => {
         if (get(form.submitting) || get(form.disabled)) {
           return;
         }
@@ -180,32 +219,23 @@ export const useFormActions = <
           return;
         }
 
+        const { onSubmit } = get(form.options);
         set(form.submitting, true);
         try {
-          await get(form.options).onSubmit?.({ get, set, atoms: form });
-          set(form.submitted, true);
+          await onSubmit?.({ get, set, atoms: form });
         } finally {
           set(form.submitting, false);
         }
-      },
-      [validateFields, validate]
-    )
-  );
 
-  // Back to `initialValues`, as if nothing had been touched or submitted.
-  // Field registrations (required, disabled, refs, tab order) and focus stay.
-  const reset = useAtomCallback(
-    useCallback(
-      (_get: Getter, set: Setter) => {
-        set(form.values, RESET);
-        set(form.validationResults, RESET);
-        set(form.validationResultsFields, RESET);
-        set(form.touchedFields, RESET);
-        set(form.blurredFields, RESET);
-        set(form.submitted, RESET);
-        set(form.submitAttempts, RESET);
+        // Without an `onSubmit` nothing was sent (pressing Enter in a search
+        // or filter form), so its values stay.
+        if (onSubmit && resetOnSuccess) {
+          resetAfterSubmit();
+        } else {
+          set(form.submitted, true);
+        }
       },
-      [form]
+      [validateFields, validate, resetAfterSubmit]
     )
   );
 
@@ -217,6 +247,7 @@ export const useFormActions = <
     isSubmittable,
     change,
     submit,
-    reset
+    reset,
+    resetAfterSubmit
   };
 };

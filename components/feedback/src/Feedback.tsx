@@ -101,11 +101,9 @@ export const Feedback = forwardRef<TamaguiElement, FeedbackProps>(
     // anything that changes while the popover is open.
     const handleSubmit: ComponentProps<typeof Form>["onSubmit"] = ({
       get,
-      set,
       atoms
     }) => {
       onCommentSubmit?.(String(get(atoms.values).comment ?? "").trim());
-      set(atoms.values, { comment: "" });
       setOpen(false);
     };
 

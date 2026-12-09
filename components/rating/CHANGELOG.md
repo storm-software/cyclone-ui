@@ -2,6 +2,120 @@
 
 # Changelog for Cyclone UI - Rating
 
+## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.138) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.120**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+- Updated **tokens** to **v0.3.119**
+
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.137) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.119**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **tokens** to **v0.3.118**
+
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.136) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.118**
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+- Updated **tokens** to **v0.3.117**
+
+## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.135) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.117**
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+- Updated **tokens** to **v0.3.116**
+
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.116**
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+- Updated **tokens** to **v0.3.115**
+
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.133) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.115**
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+- Updated **tokens** to **v0.3.114**
+
+## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.132) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.114**
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+- Updated **tokens** to **v0.3.113**
+
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.131) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.113**
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **tokens** to **v0.3.112**
+
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.130) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.112**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **tokens** to **v0.3.111**
+
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.129) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **confetti-burst** to **v0.0.111**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **tokens** to **v0.3.110**
+
 ## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.128) (12/05/2026)
 
 ### Features

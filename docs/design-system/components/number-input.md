@@ -80,7 +80,7 @@ The examples are the stories in [`NumberInput.stories.tsx`](../../../components/
 | `Description` | A long `Field.Details` text, with the label above the input. |
 | `Disabled` | A disabled field. The buttons are disabled too. |
 | `DefaultValue` | A form initial value of `"Defaulted Text"`. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before blur (`showErrorsBeforeBlur`). Its play function checks that the last icon button keeps a 32px width. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows the message before submit (`showErrorsBeforeSubmit`). Its play function checks that the last icon button keeps a 32px width. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
@@ -188,33 +189,7 @@ export const getSnippetText = (html?: string | null, maxLength = 100) => {
   return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
 };
 
-const NAME_ADDR = /^([^<]*)<([^>]*)>\s*$/;
-
-/**
- * Split a mailbox such as `Ada Lovelace <ada@example.com>` into its display
- * name (if any) and address. A bare address has no name.
- */
-export const parseAddress = (
-  value: string
-): {
-  name?: string;
-  address: string;
-} => {
-  const match = NAME_ADDR.exec(value);
-
-  return match
-    ? {
-        name: match[1]!.trim().replace(/^"(.*)"$/, "$1") || undefined,
-        address: match[2]!.trim()
-      }
-    : { address: value.trim() };
-};
-
-/** Whether two mailboxes have the same address (names and case aside). */
-export const isSameAddress = (a?: string | null, b?: string | null) =>
-  Boolean(a && b) &&
-  parseAddress(a!).address.toLowerCase() ===
-    parseAddress(b!).address.toLowerCase();
+export { isSameAddress, parseAddress };
 
 /** The local part of an address: `john` for `john@example.com`. */
 export const getLocalPart = (value: string) => {

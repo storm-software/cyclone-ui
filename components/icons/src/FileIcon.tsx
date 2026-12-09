@@ -318,8 +318,9 @@ const FILE_NAMES = (
     [Windows, "desktop.ini"]
   ] as const
 ).flatMap(([icon, names]) =>
-  names.split(" ").map(name => [name, icon])
-) satisfies [string, IconComponent][];
+  // Annotated: a bare `[name, icon]` infers as an array, not a pair.
+  names.split(" ").map((name): [string, IconComponent] => [name, icon])
+);
 
 const FILE_NAME_ICONS = new Map(
   FILE_NAMES.filter(([name]) => !name.includes("*"))

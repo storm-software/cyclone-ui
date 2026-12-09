@@ -18,6 +18,8 @@
 
 "use client";
 
+import type { BadgeColor } from "@cyclone-ui/badge";
+import { Badge } from "@cyclone-ui/badge";
 import { BodyText } from "@cyclone-ui/body-text";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
@@ -227,6 +229,41 @@ const FooterCopyright = styled(BodyText, {
   fontSize: "sm"
 });
 
+const FooterStatusIndicatorFrame = styled(View, {
+  displayName: "FooterStatusIndicator",
+  group: "status",
+  minWidth: 0,
+  alignItems: "center",
+  flexDirection: "row",
+  gap: "3xl",
+  // Takes a line of its own below the copyright in `FooterBrand`, which
+  // wraps, on small screens.
+  flexBasis: "auto max-md:100%",
+
+  variants: {
+    // A native `<button>`, set by `FooterStatusIndicator` when it has an
+    // `onPress`: drops the button chrome and focuses like `Footer.Link`.
+    pressable: {
+      true: {
+        cursor: "pointer",
+        backgroundColor: "transparent",
+        borderWidth: 0,
+        padding: 0,
+        outlineColor: "focus-visible:primary",
+        outlineOffset: "focus-visible:3px",
+        outlineStyle: "focus-visible:solid",
+        outlineWidth: "focus-visible:2px"
+      }
+    }
+  } as const
+});
+
+// Pulls the dot into the flow: a `Badge` without children would center it on
+// the root's corner.
+const STATUS_DOT_SLOT_PROPS = {
+  badge: { position: "relative", top: 0, right: 0, x: 0, y: 0 }
+} as const;
+
 const FooterLegalNavigation = styled(View, {
   displayName: "FooterLegalNavigation",
   render: "nav",
@@ -272,6 +309,31 @@ export type FooterBrandProps = GetProps<typeof FooterBrand>;
 export type FooterCopyrightProps = GetProps<typeof FooterCopyright>;
 export type FooterLegalNavigationProps = GetProps<typeof FooterLegalNavigation>;
 
+export type FooterStatusIndicatorProps = Omit<
+  GetProps<typeof FooterStatusIndicatorFrame>,
+  "pressable"
+> & {
+  /**
+   * The color of the status dot
+   *
+   * @defaultValue "success"
+   */
+  color?: BadgeColor;
+
+  /**
+   * Should the status dot pulse
+   *
+   * @defaultValue true
+   */
+  pulse?: boolean;
+
+  /**
+   * Renders the indicator as a button that calls this when pressed, for
+   * example to open a status page (the app handles the navigation)
+   */
+  onPress?: GetProps<typeof FooterStatusIndicatorFrame>["onPress"];
+};
+
 const FooterLinkImpl = createStyledHOC(
   FooterLink,
   ({ children, onMouseEnter, onMouseLeave, ...props }, forwardedRef) => {
@@ -311,6 +373,57 @@ const FooterRailLink = styled(FooterLinkImpl, {
   underline: "none"
 });
 
+/**
+ * A pulsing status dot and a short status message, such as "All systems
+ * normal". Place it in `Footer.Brand` after `Footer.Copyright`: it sits next
+ * to the copyright, and below it on small screens. With an `onPress`, it is a
+ * button (for example to a status page).
+ */
+const FooterStatusIndicator = createStyledHOC(
+  FooterStatusIndicatorFrame,
+  (
+    {
+      children,
+      color = "success",
+      pulse = true,
+      onPress,
+      ...props
+    }: FooterStatusIndicatorProps,
+    forwardedRef
+  ) => (
+    <FooterStatusIndicatorFrame
+      ref={forwardedRef}
+      {...(onPress
+        ? {
+            render: "button",
+            // Not a submit button: pressing it inside a form must not send it.
+            ...({ type: "button" } as object),
+            onPress
+          }
+        : {
+            // Announces a changed status to assistive tech. The text carries
+            // the status, so the dot's color is never the only cue. A button's
+            // content is its name instead, which a live region inside would
+            // not change.
+            role: "status"
+          })}
+      pressable={Boolean(onPress)}
+      {...props}>
+      <Badge
+        variant="dot"
+        color={color}
+        pulse={pulse}
+        slotProps={STATUS_DOT_SLOT_PROPS}
+      />
+      <FooterCopyright
+        {...(onPress && { color: "subtle group-hover/status:primary" })}>
+        {children}
+      </FooterCopyright>
+    </FooterStatusIndicatorFrame>
+  ),
+  { displayName: "FooterStatusIndicator" }
+);
+
 const FooterFrameImpl = createStyledHOC(
   FooterFrame,
   ({ children, variant = "tertiary", ...props }, forwardedRef) => {
@@ -348,6 +461,7 @@ export const Footer = withStaticProperties(FooterFrameImpl, {
   }),
   Brand: FooterBrand,
   Copyright: FooterCopyright,
+  StatusIndicator: FooterStatusIndicator,
   LegalNavigation: FooterLegalNavigation
 });
 
@@ -373,5 +487,6 @@ export {
   FooterSectionLinks,
   FooterSectionTitle,
   FooterSocialLinks,
-  FooterStatement
+  FooterStatement,
+  FooterStatusIndicator
 };

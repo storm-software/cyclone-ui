@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/nextjs",
-  "version": "0.0.102",
+  "version": "0.0.112",
   "type": "module",
   "description": "A Next.js config wrapper and root provider that set up Tamagui and Cyclone UI components in Next.js applications.",
   "repository": {
@@ -51,14 +51,14 @@
   "types": "./dist/index.d.cts",
   "dependencies": {
     "@cyclone-ui/theme-builder": "workspace:*",
-    "@tamagui/next-theme": "catalog:"
+    "@tamagui/next-theme": "catalog:",
+    "@tamagui/react-native-svg": "catalog:"
   },
   "peerDependencies": {
     "@cyclone-ui/state": "workspace:^",
     "@cyclone-ui/tokens": "workspace:^",
     "@tamagui/core": "catalog:",
     "@tamagui/next-plugin": "catalog:",
-    "@tamagui/react-native-svg": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
     "react-native": "catalog:",
@@ -66,9 +66,6 @@
   },
   "peerDependenciesMeta": {
     "@tamagui/next-plugin": {
-      "optional": true
-    },
-    "@tamagui/react-native-svg": {
       "optional": true
     },
     "react-native": {
@@ -83,7 +80,6 @@
     "@powerlines/plugin-tsdown": "catalog:",
     "@tamagui/core": "catalog:",
     "@tamagui/next-plugin": "catalog:",
-    "@tamagui/react-native-svg": "catalog:",
     "@types/react": "catalog:",
     "next": "catalog:",
     "powerlines": "catalog:",

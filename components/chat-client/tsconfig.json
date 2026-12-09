@@ -27,7 +27,10 @@
       "path": "../button"
     },
     {
-      "path": "../ai-chat"
+      "path": "../empty"
+    },
+    {
+      "path": "../chat"
     },
     {
       "path": "../field"
@@ -73,6 +76,9 @@
     },
     {
       "path": "../text-area"
+    },
+    {
+      "path": "../user-picker"
     },
     {
       "path": "../topographic-background"

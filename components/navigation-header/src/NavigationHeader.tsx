@@ -322,7 +322,9 @@ const NavigationHeaderItemLink = styled(Link, {
   variant: "emphasis",
   width: "100%",
   minWidth: "fit-content",
-  paddingVertical: "2xl",
+  // The top matches the bottom plus the item's 3px underline, so the label
+  // sits on the bar's center.
+  paddingTop: 8,
   paddingBottom: 5,
   alignItems: "center",
   justifyContent: "center",
@@ -701,6 +703,12 @@ export interface NavigationHeaderProps extends Omit<
    * shows the `variant` background once the page scrolls down.
    */
   transparentAtTop?: boolean;
+  /**
+   * Keeps the header fixed to the top of the viewport as the page scrolls
+   * (default). With `false`, it sits at the top of the page and scrolls away
+   * with it, keeping its top-of-page look.
+   */
+  fixed?: boolean;
 }
 
 export interface NavigationHeaderLogoProps {
@@ -889,6 +897,7 @@ const NavigationHeaderRoot = createStyledHOC(
       children,
       variant,
       transparentAtTop = false,
+      fixed = true,
       onBlur,
       onMouseLeave,
       ...props
@@ -904,7 +913,8 @@ const NavigationHeaderRoot = createStyledHOC(
     const [hoveredDropdownItem, setHoveredDropdownItem] =
       useState<NavigationHeaderDropdownHover | null>(null);
 
-    const isAtTop = useIsAtTop();
+    // A header that scrolls away with the page never shrinks or fills in.
+    const isAtTop = useIsAtTop() || !fixed;
     const prefersReducedMotion = usePrefersReducedMotion();
     const mobileNavigationId = useId();
     // Only the scroll lock and menu icon length need the viewport in JS.
@@ -1070,18 +1080,18 @@ const NavigationHeaderRoot = createStyledHOC(
             fallback={
               <SearchDialogPlaceholder
                 {...search.props}
-                y="2px max-xl:0"
+                y="1px max-xl:0"
                 tight={true}
               />
             }>
-            <SearchDialog {...search.props} y="2px max-xl:0" tight={true} />
+            <SearchDialog {...search.props} y="1px max-xl:0" tight={true} />
           </Suspense>
         )}
         {themeToggler && (
           <ThemeToggler
             size="9xl"
             flexGrow={0}
-            y="2px max-xl:0"
+            y="1px max-xl:0"
             tight={true}
             {...themeToggler.props}
           />
@@ -1103,6 +1113,7 @@ const NavigationHeaderRoot = createStyledHOC(
     return (
       <NavigationHeaderFrame
         ref={forwardedRef}
+        position={fixed ? "fixed" : "absolute"}
         {...props}
         onMouseLeave={event => {
           onMouseLeave?.(event);

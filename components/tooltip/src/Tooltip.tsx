@@ -28,6 +28,7 @@ import {
   containerShadows,
   containerVariants
 } from "@cyclone-ui/container";
+import { AdaptContext, useAdaptContext } from "@tamagui/adapt";
 import type { GetProps, SizeTokens, TamaguiElement } from "@tamagui/core";
 import {
   createStyledContext,
@@ -197,6 +198,11 @@ const TooltipContentImpl = createStyledHOC(
     forwardedRef
   ) => {
     const context = TooltipContext.useStyledContext();
+    // Tamagui's tooltip content has no adapt scope of its own, so inside an
+    // adapted Popover (a small-screen sheet) it took the Popover's and portaled
+    // into the sheet in place of the sheet's content. Shadow that scope with an
+    // inactive one, so the tooltip always floats.
+    const { scopeName: adaptScope } = useAdaptContext();
     const variant = variantProp ?? context.variant ?? "tertiary";
     const shadowStyle = shadowStyleProp ?? context.shadowStyle ?? "raised";
     const glass = glassProp ?? context.glass;
@@ -216,40 +222,42 @@ const TooltipContentImpl = createStyledHOC(
     };
 
     return (
-      <TooltipContent
-        ref={forwardedRef}
-        boxShadow={containerShadows[shadowStyle]}
-        backgroundColor={backgroundColor}
-        borderRadius="tooltip"
-        paddingVertical="md"
-        paddingHorizontal="lg"
-        {...props}>
-        {/* Tamagui wraps the children in a `display: contents` theme node, so
+      <AdaptContext.Provider scope={adaptScope}>
+        <TooltipContent
+          ref={forwardedRef}
+          boxShadow={containerShadows[shadowStyle]}
+          backgroundColor={backgroundColor}
+          borderRadius="tooltip"
+          paddingVertical="md"
+          paddingHorizontal="lg"
+          {...props}>
+          {/* Tamagui wraps the children in a `display: contents` theme node, so
             the layer's `borderRadius="inherit"` reads 0; set it directly. */}
-        <ContainerBackground
-          borderRadius={props.borderRadius ?? "tooltip"}
-          variant={variant}
-          shadowStyle={shadowStyle}
-          glass={glass}
-          accented={accented}
-          {...overrides}
-        />
-        {hasArrow && (
-          <TooltipArrow
-            {...containerVariants[variant]}
-            {...(backgroundColor !== "transparent" && { backgroundColor })}
-            {...(accented && { borderColor: "primary" })}
-            {...(shadowStyle === "flat" && { borderWidth: 0 })}
+          <ContainerBackground
+            borderRadius={props.borderRadius ?? "tooltip"}
+            variant={variant}
+            shadowStyle={shadowStyle}
+            glass={glass}
+            accented={accented}
             {...overrides}
-            {...(arrowBorderColor && { borderColor: arrowBorderColor })}
           />
-        )}
-        {typeof children === "string" ? (
-          <BodyText color="emphasis">{children}</BodyText>
-        ) : (
-          children
-        )}
-      </TooltipContent>
+          {hasArrow && (
+            <TooltipArrow
+              {...containerVariants[variant]}
+              {...(backgroundColor !== "transparent" && { backgroundColor })}
+              {...(accented && { borderColor: "primary" })}
+              {...(shadowStyle === "flat" && { borderWidth: 0 })}
+              {...overrides}
+              {...(arrowBorderColor && { borderColor: arrowBorderColor })}
+            />
+          )}
+          {typeof children === "string" ? (
+            <BodyText color="emphasis">{children}</BodyText>
+          ) : (
+            children
+          )}
+        </TooltipContent>
+      </AdaptContext.Provider>
     );
   },
   { displayName: "Tooltip" }

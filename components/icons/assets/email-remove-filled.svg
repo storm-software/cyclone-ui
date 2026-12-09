@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+	<defs>
+		<mask id="cut">
+			<path d="M0 0h24v24H0z" fill="#fff" />
+			<path d="M18 12A6 6 0 1 1 18 24A6 6 0 1 1 18 12Z" fill="#000" />
+		</mask>
+	</defs>
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
+		<path d="M4 20Q3.175 20 2.588 19.413Q2.001 18.826 2 18L2 6Q2 5.175 2.588 4.588Q3.176 4.001 4 4L20 4Q20.825 4 21.413 4.588Q22.001 5.176 22 6L22 18Q22 18.825 21.413 19.413Q20.826 20.001 20 20ZM12 13L20 8L20 6L12 11L4 6L4 8Z" mask="url(#cut)" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="69">
+			<animate attributeName="stroke-dashoffset" dur="0.6s" fill="freeze" values="69;0" />
+			<animate attributeName="fill-opacity" begin="0.6s" dur="0.4s" fill="freeze" to="1" />
+			<animate attributeName="stroke-width" begin="0.6s" dur="0.4s" fill="freeze" values="1;0" />
+		</path>
+		<path d="M21.536 15.879L19.414 18L21.536 20.121L20.121 21.536L18 19.414L15.879 21.536L14.464 20.121L16.586 18L14.464 15.879L15.879 14.464L18 16.586L20.121 14.464Z" fill="currentColor" fill-opacity="0" stroke-width="1" stroke-dasharray="33" stroke-dashoffset="33">
+			<animate attributeName="stroke-dashoffset" begin="0.6s" dur="0.4s" fill="freeze" values="33;0" />
+			<animate attributeName="fill-opacity" begin="1s" dur="0.4s" fill="freeze" to="1" />
+			<animate attributeName="stroke-width" begin="1s" dur="0.4s" fill="freeze" values="1;0" />
+		</path>
+	</g>
+</svg>

@@ -141,7 +141,7 @@ The examples are the stories in [`TimePicker.stories.tsx`](../../../components/t
 | `TwentyFourHour` | `hourCycle={24}`, starting at `23:30`. Arrow Up wraps the hours to `00`. The face has 24 hour buttons and no AM/PM. The play function picks `15` with the pointer and `45` with the keyboard. |
 | `Standalone` | A picker outside a field. It controls `focused`, `selectedTime`, and `onChange`, and shows the time in a read-only text box. |
 | `Required`, `Disabled` | A required field and a disabled field. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows its message before blur (`showErrorsBeforeBlur`). |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success` | A validation message of each type. `Error` shows its message before submit (`showErrorsBeforeSubmit`). |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 
 ## Props

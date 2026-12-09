@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/illustrations",
-  "version": "0.0.49",
+  "version": "0.0.59",
   "type": "module",
   "description": "Isometric line illustrations that answer the pointer, built on the Hairline engine and painted with Cyclone UI theme tokens. Includes the createIllustration factory (react-native-svg, so one illustration runs on web, React Native and the server), the illustration engine (HL), and thirty-three illustrations: Hairline's figures, from Basket to Vault. Each takes intensity, animated, play, label, onRead, strokeWidth and palette props.",
   "repository": {
@@ -60,6 +60,10 @@
       "import": "./dist/CabinetIllustration.mjs",
       "require": "./dist/CabinetIllustration.cjs"
     },
+    "./CogIllustration": {
+      "import": "./dist/CogIllustration.mjs",
+      "require": "./dist/CogIllustration.cjs"
+    },
     "./create-illustration": {
       "import": "./dist/create-illustration.mjs",
       "require": "./dist/create-illustration.cjs"
@@ -67,6 +71,10 @@
     "./DishIllustration": {
       "import": "./dist/DishIllustration.mjs",
       "require": "./dist/DishIllustration.cjs"
+    },
+    "./DominoesIllustration": {
+      "import": "./dist/DominoesIllustration.mjs",
+      "require": "./dist/DominoesIllustration.cjs"
     },
     "./DrawerIllustration": {
       "import": "./dist/DrawerIllustration.mjs",
@@ -104,6 +112,14 @@
       "import": "./dist/ExplodedIllustration.mjs",
       "require": "./dist/ExplodedIllustration.cjs"
     },
+    "./FittedIllustration": {
+      "import": "./dist/FittedIllustration.mjs",
+      "require": "./dist/FittedIllustration.cjs"
+    },
+    "./FlagIllustration": {
+      "import": "./dist/FlagIllustration.mjs",
+      "require": "./dist/FlagIllustration.cjs"
+    },
     "./FormatIllustration": {
       "import": "./dist/FormatIllustration.mjs",
       "require": "./dist/FormatIllustration.cjs"
@@ -120,6 +136,10 @@
       "import": "./dist/KeypadIllustration.mjs",
       "require": "./dist/KeypadIllustration.cjs"
     },
+    "./KeystoneIllustration": {
+      "import": "./dist/KeystoneIllustration.mjs",
+      "require": "./dist/KeystoneIllustration.cjs"
+    },
     "./LaptopIllustration": {
       "import": "./dist/LaptopIllustration.mjs",
       "require": "./dist/LaptopIllustration.cjs"
@@ -131,6 +151,10 @@
     "./LoupeIllustration": {
       "import": "./dist/LoupeIllustration.mjs",
       "require": "./dist/LoupeIllustration.cjs"
+    },
+    "./MisfitIllustration": {
+      "import": "./dist/MisfitIllustration.mjs",
+      "require": "./dist/MisfitIllustration.cjs"
     },
     "./MissingIllustration": {
       "import": "./dist/MissingIllustration.mjs",

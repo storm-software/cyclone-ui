@@ -22,21 +22,16 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
+import type { Inbox } from "@cyclone-ui/icons";
 import {
-  Archive,
+  AiGenerate2,
   ChevronLeft,
   Cog,
-  File,
   Folder,
-  Inbox2,
   Menu,
-  Outbox,
   Pencil,
   Plus,
-  Search,
-  Send,
-  Stormie,
-  Trash
+  Search
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
@@ -75,14 +70,19 @@ import {
   EmailClientWidthsContext,
   useEmailClientPanelWidth
 } from "./panels";
-import type { EmailClientChromeProps } from "./parts";
+import type {
+  EmailClientChromeProps,
+  EmailClientIconButtonProps
+} from "./parts";
 import {
   EmailClientChromeBackground,
   EmailClientFocusFirstField,
   EmailClientIconButton,
   EmailClientIconToggle,
   EmailClientOverline,
-  EmailClientSplitter
+  EmailClientSplitter,
+  getFolderIcon,
+  getFrameEdges
 } from "./parts";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
@@ -118,6 +118,7 @@ export interface EmailClientProps
 const EmailClientRoot = ({
   chromeColor = "elevated",
   chromeBackground,
+  fullScreen = false,
   filters,
   defaultFilters,
   onFiltersChange,
@@ -156,6 +157,8 @@ const EmailClientRoot = ({
             flex={1}
             minHeight={0}
             overflow="hidden"
+            {...getFrameEdges(fullScreen)}
+            borderColor="hairline"
             backgroundColor={chromeColor as never}
             {...props}>
             <EmailClientChromeBackground>
@@ -187,15 +190,6 @@ const EmailClientMain = (props: ViewProps) => {
 };
 
 const NO_FOLDERS: EmailClientFolder[] = [];
-
-const FOLDER_ICONS: Record<string, typeof Inbox2> = {
-  inbox: Inbox2,
-  sent: Send,
-  draft: File,
-  outbox: Outbox,
-  archive: Archive,
-  trash: Trash
-};
 
 /** The colors offered for a new folder (theme keys, light and dark aware). */
 const FOLDER_COLORS = [
@@ -274,7 +268,7 @@ const EmailClientSidebar = ({
   const item = (
     id: string,
     name: string,
-    Icon: typeof Inbox2,
+    Icon: typeof Inbox,
     variant: "filled" | "regular" = "regular",
     color?: string | null
   ) => (
@@ -356,6 +350,7 @@ const EmailClientSidebar = ({
             {onCompose ? (
               <Button
                 variant="primary"
+                size="sm"
                 onPress={() => {
                   onCompose();
                   setSidebarOpen(false);
@@ -370,7 +365,7 @@ const EmailClientSidebar = ({
           <NavigationSidebar.Body>
             <NavigationSidebar.Group>
               {EMAIL_CLIENT_SYSTEM_FOLDERS.map(system =>
-                item(system.id, system.name, FOLDER_ICONS[system.id]!)
+                item(system.id, system.name, getFolderIcon(system.id))
               )}
             </NavigationSidebar.Group>
             {custom.length > 0 || onCreateFolder ? (
@@ -505,6 +500,8 @@ export interface EmailClientHeaderProps extends ViewProps {
   settingsActive?: boolean;
   /** Shows a settings button. */
   onSettings?: () => void;
+  /** Disables the settings button (it stays visible). Omit `onSettings` to hide it. */
+  settingsDisabled?: boolean;
   /**
    * Shows the filters below the search box: views, an Add filter button and
    * a chip per filter. A `List` (and `SearchResults`) shows the
@@ -513,6 +510,11 @@ export interface EmailClientHeaderProps extends ViewProps {
   filterable?: boolean;
   /** The views under the search box. Defaults to All mail, Unread, Starred and Needs reply. */
   filterPresets?: EmailClientFilterPreset[];
+  /**
+   * Custom actions, such as `EmailClient.HeaderAction`s, before the agent and
+   * settings buttons.
+   */
+  children?: ReactNode;
 }
 
 /**
@@ -528,6 +530,7 @@ const EmailClientHeader = ({
   onAgentOpenChange,
   settingsActive = false,
   onSettings,
+  settingsDisabled = false,
   filterable = false,
   filterPresets,
   children,
@@ -560,6 +563,7 @@ const EmailClientHeader = ({
               name={formName}
               {...({ role: "search" } as object)}
               initialValues={{ query: defaultQuery }}
+              resetOnSubmit={false}
               onSubmit={({ get, atoms }) =>
                 onSearch(String(get(atoms.values).query ?? "").trim())
               }>
@@ -610,7 +614,7 @@ const EmailClientHeader = ({
               <EmailClientIconToggle
                 label={agentOpen ? "Hide agent panel" : "Show agent panel"}
                 pressed={agentOpen}
-                icon={Stormie}
+                icon={AiGenerate2}
                 onPressedChange={onAgentOpenChange}
               />
             </View>
@@ -619,6 +623,7 @@ const EmailClientHeader = ({
             <EmailClientIconToggle
               label="Settings"
               pressed={settingsActive}
+              disabled={settingsDisabled}
               icon={Cog}
               onPressedChange={() => onSettings()}
             />
@@ -652,7 +657,6 @@ const EmailClientSplitView = ({
       <View
         display={panel ? "flex max-md:none" : "flex"}
         flexDirection="column"
-        minWidth={0}
         {...(panel
           ? {
               // Positions its splitter.
@@ -664,7 +668,7 @@ const EmailClientSplitView = ({
               borderRightWidth: 1,
               borderRightColor: "hairline"
             }
-          : { flex: 1 })}>
+          : { flex: 1, minWidth: 0 })}>
         {children}
         {panel ? (
           <EmailClientSplitter
@@ -693,7 +697,8 @@ const EmailClientSplitView = ({
  * parts below and wire them to your mail API.
  *
  * - `Sidebar`: the mailbox, Compose and the folders.
- * - `Main`: the `Header` (search, agent and settings buttons) over the open
+ * - `Main`: the `Header` (search, agent and settings buttons, and any
+ *   `HeaderAction`s passed as its children) over the open
  *   view, such as a `SplitView` of a `List` (or `SearchResults`) beside a
  *   `Thread` or `Compose` panel, or `Settings`.
  * - `Agent`: the AI agent's chat and its MCP server details.
@@ -704,6 +709,7 @@ export const EmailClient = withStaticProperties(EmailClientRoot, {
   Sidebar: EmailClientSidebar,
   Main: EmailClientMain,
   Header: EmailClientHeader,
+  HeaderAction: EmailClientIconButton,
   SplitView: EmailClientSplitView,
   List,
   SearchResults,
@@ -722,7 +728,9 @@ export const EmailClient = withStaticProperties(EmailClientRoot, {
  */
 export {
   EmailClientHeader,
+  EmailClientIconButton as EmailClientHeaderAction,
   EmailClientMain,
   EmailClientSidebar,
   EmailClientSplitView
 };
+export type { EmailClientIconButtonProps as EmailClientHeaderActionProps };

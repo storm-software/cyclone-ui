@@ -28,10 +28,9 @@ Peer dependencies:
 | --- | --- |
 | `@cyclone-ui/state`, `@cyclone-ui/tokens`, `@tamagui/core`, `next`, `react`, `react-native-web` | Yes |
 | `@tamagui/next-plugin` | Only for Webpack builds (`next build --webpack`) |
-| `@tamagui/react-native-svg` | Only when the app renders SVG icons |
 | `react-native` | Optional |
 
-The package depends on `@tamagui/next-theme`.
+The package depends on `@tamagui/next-theme` and `@tamagui/react-native-svg`, so the app doesn't install either.
 
 The package is published to npm. The project is in its initial development phase, so expect breaking changes between versions.
 
@@ -91,7 +90,7 @@ export function ThemeToggle() {
 
 - It adds `@cyclone-ui/helpers`, `@cyclone-ui/state`, and `@cyclone-ui/tokens` to `transpilePackages`. Your own `transpilePackages` stay.
 - It sets `env.TAMAGUI_TARGET` to `"web"` unless your config already sets that key. Your `env` values are spread after the default, so they win.
-- For Turbopack, it aliases `react-native` to `react-native-web` and `react-native-svg` to `@tamagui/react-native-svg`. Your `turbopack.resolveAlias` entries win.
+- For Turbopack, it aliases `react-native` to `react-native-web` and `react-native-svg` to the `@tamagui/react-native-svg` that ships with this package, as a path from the project. Your `turbopack.resolveAlias` entries win.
 - For Webpack, Next.js calls the `webpack` function. That function loads `@tamagui/next-plugin` from the app directory and runs `withTamagui`. Turbopack does not call it, so a Turbopack app does not need the plugin installed.
 
 Webpack defaults passed to `withTamagui`:

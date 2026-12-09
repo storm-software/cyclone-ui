@@ -67,7 +67,7 @@ A package containing the Tag component (a compact label chip) used by Storm Soft
 
 ## Quick Features
 
-- Compact label chip with `Tag.Text`, `Tag.Icon`, and `Tag.Button` parts
+- `primary`, `secondary`, and `ghost` (no surface, hover wash when pressable) variants, with outlined, circular, and pressable styles
 - `primary` and `secondary` variants, with outlined, circular, and pressable styles
 - Removable tags with a remove button, an animated exit, and `onBeforeRemove` and `onAfterRemove` callbacks
 - Editable tags: double-click to edit the text

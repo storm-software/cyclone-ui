@@ -27,7 +27,7 @@ const meta = {
   tags: ["autodocs"],
   args: {
     variant: "surface",
-    bordered: true,
+    borderless: false,
     separated: false,
     size: "md"
   },
@@ -166,7 +166,7 @@ export const Separated: Story = {
 
 export const Borderless: Story = {
   args: {
-    bordered: false
+    borderless: true
   }
 };
 
@@ -178,7 +178,7 @@ export const Ghost: Story = {
 
 export const GhostBorderless: Story = {
   args: {
-    bordered: false,
+    borderless: true,
     variant: "ghost"
   }
 };

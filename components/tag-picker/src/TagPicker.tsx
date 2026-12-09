@@ -39,17 +39,17 @@ import {
   useFieldVariant,
   useFormControl
 } from "@cyclone-ui/helpers";
-import type { InputVariant } from "@cyclone-ui/input";
+import type { InputValueProps, InputVariant } from "@cyclone-ui/input";
 import {
   ControlUnderline,
   getInputSize,
   Input,
   InputContext
 } from "@cyclone-ui/input";
-import type { TagVariant } from "@cyclone-ui/tag";
-import { Tag } from "@cyclone-ui/tag";
-import { AnimatePresence } from "@tamagui/animate-presence";
-import type { GetProps } from "@tamagui/core";
+import type { TagSize, TagVariant } from "@cyclone-ui/tag";
+import { Tag, TAG_SIZE_SCALE } from "@cyclone-ui/tag";
+import { AnimatePresence, PresenceContext } from "@tamagui/animate-presence";
+import type { GetProps, TamaguiElement } from "@tamagui/core";
 import {
   createStyledHOC,
   styled,
@@ -58,8 +58,15 @@ import {
   View
 } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
-import type { Ref } from "react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import type { ReactNode, Ref, RefObject } from "react";
+import {
+  use,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 import {
   appendTag,
   getTagRemoveButtonLabel,
@@ -80,23 +87,24 @@ const isFormControlSize = (value: unknown): value is FormControlSize =>
   value === "xs" || value === "sm" || value === "md" || value === "lg";
 
 /**
- * The pill, padding and text sizes for a form control size. One row of pills
- * fills the control's height exactly, so an empty tag select lines up with an
- * `Input` of the same size.
+ * The pill, padding and text sizes for a form control size. One row of `sm`
+ * pills fills the control's height exactly, so an empty tag select lines up
+ * with an `Input` of the same size; `lg` pills make each row taller.
  */
-const getTagPickerGeometry = (size: FormControlSize) => {
+const getTagPickerGeometry = (size: FormControlSize, tagSize: TagSize) => {
   const scale = getFormSizeScale(size);
-  const tagHeight = Math.round(28 * scale);
+  const tagScale = TAG_SIZE_SCALE[tagSize];
+  const smTagHeight = Math.round(28 * scale);
   // The frame's 1px top and bottom borders sit inside the control height.
-  const padding = (getSized(getFormSizeToken(size)) - 2 - tagHeight) / 2;
+  const padding = (getSized(getFormSizeToken(size)) - 2 - smTagHeight) / 2;
 
   return {
-    tagHeight,
+    tagHeight: Math.round(smTagHeight * tagScale),
     padding,
-    fontSize: 14 * getFormFontScale(size),
+    fontSize: 14 * getFormFontScale(size) * tagScale,
     // Even on both sides: `Tag`'s remove button already pulls itself toward
     // the right edge.
-    tagPaddingHorizontal: getSpaced("2xl") * scale,
+    tagPaddingHorizontal: getSpaced("2xl") * scale * tagScale,
     // The text box's start inset while it is the only item, so its text (and
     // a floating label) lines up with an `Input`'s.
     inputInset: getSpaced("4xl") * scale - padding,
@@ -213,8 +221,10 @@ const TagPickerItemFrame = styled(View, {
   // from `scale(0)`.
   opacity: "1 exit:0",
   scale: "1 exit:0.6",
+  // A pill longer than a row truncates its text instead of overflowing.
+  maxWidth: "100%",
   variants: {
-    // Only tags added from the text box spring in; the tags a select mounts
+    // Only tags added after the select mounts spring in; the tags it mounts
     // with are already in place.
     pop: {
       true: {
@@ -228,12 +238,94 @@ const TagPickerItemFrame = styled(View, {
   }
 });
 
+// Shared by every pill: measuring text needs a 2D context, not a canvas in
+// the page.
+let textContext: CanvasRenderingContext2D | null | undefined;
+
+/** The width of `text` in `element`'s font. */
+const measureText = (text: string, element: HTMLElement) => {
+  textContext ??= document.createElement("canvas").getContext("2d");
+  if (!textContext) {
+    return 0;
+  }
+
+  const style = getComputedStyle(element);
+  textContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  textContext.letterSpacing =
+    style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
+
+  return textContext.measureText(text).width;
+};
+
+/**
+ * Whether a pill fits its row showing `text` in full: the row's width against
+ * the pill's width less its text, plus the width of `text`. None of these
+ * change with the text shown, so swapping in shorter text can't flip it back.
+ * Always `true` for no `text`, and without the DOM.
+ */
+const useFitsRow = (
+  itemRef: RefObject<TamaguiElement | null>,
+  textRef: RefObject<TamaguiElement | null>,
+  text: string | undefined
+) => {
+  const [fits, setFits] = useState(true);
+
+  // A layout effect: the observer's first call runs before the first paint,
+  // so a pill that doesn't fit never shows its full text.
+  useLayoutEffect(() => {
+    const item = itemRef.current as HTMLElement | null;
+    const row = item?.parentElement;
+    if (!text || !item || !row || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    const measure = () => {
+      // Unset while the tag is edited.
+      const textElement = textRef.current as HTMLElement | null;
+      if (!textElement) {
+        return;
+      }
+
+      const rowStyle = getComputedStyle(row);
+      const available =
+        row.clientWidth -
+        Number.parseFloat(rowStyle.paddingLeft) -
+        Number.parseFloat(rowStyle.paddingRight);
+
+      setFits(
+        item.offsetWidth -
+          textElement.offsetWidth +
+          measureText(text, textElement) <=
+          available + 0.5
+      );
+    };
+
+    // Called as observing starts and on every resize: the row's, and the
+    // pill's own when its other content (an avatar) changes.
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    observer.observe(item);
+    // Text measured before a web font loads is measured in the fallback.
+    let active = true;
+    void document.fonts?.ready.then(() => active && measure());
+
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [itemRef, textRef, text]);
+
+  return !text || fits;
+};
+
 interface TagPickerItemProps {
   tag: string;
-  pop: boolean;
+  shortText: string | undefined;
+  start: ReactNode;
   disabled: boolean;
   readOnly: boolean;
   tagVariant: TagVariant;
+  tagSize: TagSize;
   removeButtonLabel: string;
   geometry: ReturnType<typeof getTagPickerGeometry>;
   onRemove: (tag: string) => void;
@@ -242,44 +334,72 @@ interface TagPickerItemProps {
 
 const TagPickerItem = ({
   tag,
-  pop,
+  shortText,
+  start,
   disabled,
   readOnly,
   tagVariant,
+  tagSize,
   removeButtonLabel,
   geometry,
   onRemove,
   onEdit
-}: TagPickerItemProps) => (
-  <TagPickerItemFrame pop={pop}>
-    <Tag
-      variant={tagVariant}
-      removable={!disabled && !readOnly}
-      editable={!disabled && !readOnly}
-      editInputLabel={`Edit ${tag}`}
-      onEdit={draft => onEdit(tag, draft)}
-      removeButtonLabel={removeButtonLabel}
-      // The select removes the tag from its value, and the pill's exit
-      // animation plays as `AnimatePresence` lets it go. Returning `false`
-      // keeps the tag from also running its own removal.
-      onBeforeRemove={() => {
-        onRemove(tag);
+}: TagPickerItemProps) => {
+  const itemRef = useRef<TamaguiElement>(null);
+  const textRef = useRef<TamaguiElement>(null);
+  const hasShortText = shortText !== undefined && shortText !== tag;
+  const fits = useFitsRow(itemRef, textRef, hasShortText ? tag : undefined);
+  // `AnimatePresence initial={false}` marks the pills it mounts with.
+  const pop = use(PresenceContext)?.initial !== false;
 
-        return false;
-      }}
-      height={geometry.tagHeight}
-      paddingVertical={0}
-      paddingHorizontal={geometry.tagPaddingHorizontal}
-      opacity={disabled ? 0.6 : undefined}>
-      <Tag.Text
-        fontSize={geometry.fontSize}
-        lineHeight={1.2}
-        whiteSpace="nowrap">
-        {tag}
-      </Tag.Text>
-    </Tag>
-  </TagPickerItemFrame>
-);
+  return (
+    <TagPickerItemFrame ref={itemRef} pop={pop}>
+      <Tag
+        variant={tagVariant}
+        size={tagSize}
+        removable={!disabled && !readOnly}
+        editable={!disabled && !readOnly}
+        editInputLabel={`Edit ${tag}`}
+        onEdit={draft => onEdit(tag, draft)}
+        removeButtonLabel={removeButtonLabel}
+        // The select removes the tag from its value, and the pill's exit
+        // animation plays as `AnimatePresence` lets it go. Returning `false`
+        // keeps the tag from also running its own removal.
+        onBeforeRemove={() => {
+          onRemove(tag);
+
+          return false;
+        }}
+        height={geometry.tagHeight}
+        paddingVertical={0}
+        paddingHorizontal={geometry.tagPaddingHorizontal}
+        opacity={disabled ? 0.6 : undefined}>
+        {start ? (
+          // A pill-height square at the pill's edge, as `Tag`'s remove button is
+          // pulled toward the other side: content of any size (an `xs` or `2xs`
+          // avatar) sits as far from the edge as from the top and bottom. A
+          // fixed 24px offset pulled smaller avatars past the clipped edge.
+          <View
+            width={geometry.tagHeight}
+            alignItems="center"
+            justifyContent="center"
+            marginLeft={-geometry.tagPaddingHorizontal}
+            marginRight={geometry.tagPaddingHorizontal / 2}>
+            {start}
+          </View>
+        ) : null}
+        <Tag.Text
+          ref={textRef}
+          fontSize={geometry.fontSize}
+          lineHeight={1.2}
+          // An edit starts from the full tag.
+          editValue={tag}>
+          {fits || !hasShortText ? tag : shortText}
+        </Tag.Text>
+      </Tag>
+    </TagPickerItemFrame>
+  );
+};
 
 export interface TagPickerOwnProps {
   /**
@@ -348,6 +468,14 @@ export interface TagPickerOwnProps {
   tagVariant?: TagVariant;
 
   /**
+   * The size of the tags: `lg` pills are about 60% larger, which makes each
+   * row of the select taller
+   *
+   * @defaultValue "sm"
+   */
+  tagSize?: TagSize;
+
+  /**
    * Get the accessible label of a tag's remove button
    *
    * @defaultValue A function returning `Remove ${tag}`.
@@ -358,6 +486,51 @@ export interface TagPickerOwnProps {
    * A ref to the text box's `<input>` element
    */
   inputRef?: Ref<HTMLInputElement>;
+
+  /**
+   * Draws content at the start of a tag's pill, before its text, such as an
+   * `Avatar` for an address that matches a contact. Return `null` for a plain
+   * pill. An `xs` avatar fits `md` and `lg` selects.
+   */
+  renderTagStart?: (tag: string) => ReactNode;
+
+  /**
+   * Shorter text for a tag's pill when its full text doesn't fit on a row,
+   * such as the name in `Name <address>`. Return `undefined` to keep the full
+   * text. Text that still doesn't fit is truncated with an ellipsis.
+   */
+  shortTagText?: (tag: string) => string | undefined;
+
+  /**
+   * Text that ends a tag, such as `/[,;]/` for email addresses: typing it adds
+   * the text before it as a tag, and pasted text is split on it
+   */
+  separator?: string | RegExp;
+
+  /**
+   * Add the typed text as a tag when focus leaves the select, so it isn't
+   * lost when the form is submitted without pressing Enter
+   *
+   * @defaultValue false
+   */
+  addOnBlur?: boolean;
+
+  /**
+   * The text typed into the text box, for a controlled text box
+   */
+  inputValue?: string;
+
+  /**
+   * Called with the text box's text as it is typed, and with `""` once it is
+   * added as a tag
+   */
+  onInputValueChange?: (text: string) => void;
+
+  /**
+   * Extra props for the text box, such as ARIA attributes. Its `onKeyDown`
+   * runs first: call `preventDefault` to skip the select's own key handling.
+   */
+  inputProps?: Omit<InputValueProps, "ref" | "value" | "onChange">;
 }
 
 export type TagPickerProps = Omit<
@@ -393,8 +566,16 @@ const TagPickerImpl = createStyledHOC(
       readOnly = formControl?.readOnly ?? false,
       focused = formControl?.focused ?? false,
       tagVariant = "secondary",
+      tagSize = "sm",
       removeButtonLabel = getTagRemoveButtonLabel,
       inputRef: inputRefProp,
+      renderTagStart,
+      shortTagText,
+      separator,
+      addOnBlur = false,
+      inputValue,
+      onInputValueChange,
+      inputProps,
       onFocus = formControl?.onFocus,
       onBlur = formControl?.onBlur,
       onMouseDown,
@@ -418,16 +599,23 @@ const TagPickerImpl = createStyledHOC(
       () => defaultValue ?? []
     );
     const tags = value ?? uncontrolledTags;
-    const [draft, setDraft] = useState("");
-    // Tags added from the text box, which spring in as they mount.
-    const [addedTags, setAddedTags] = useState<ReadonlySet<string>>(
-      () => new Set()
+    const [uncontrolledDraft, setUncontrolledDraft] = useState("");
+    const draft = inputValue ?? uncontrolledDraft;
+    const setDraft = useCallback(
+      (next: string) => {
+        setUncontrolledDraft(next);
+        onInputValueChange?.(next);
+      },
+      [onInputValueChange]
     );
     const [focusWithin, setFocusWithin] = useState(false);
 
     const inputElementRef = useRef<HTMLInputElement>(null);
     const inputRef = useComposedRefs(inputElementRef, inputRefProp);
-    const geometry = useMemo(() => getTagPickerGeometry(size), [size]);
+    const geometry = useMemo(
+      () => getTagPickerGeometry(size, tagSize),
+      [size, tagSize]
+    );
 
     const commit = useCallback(
       (next: readonly string[]) => {
@@ -474,15 +662,29 @@ const TagPickerImpl = createStyledHOC(
 
     const handleInput = useCallback(
       (event: CustomEvent<string>) => {
-        if (!readOnly) setDraft(event.detail);
+        if (readOnly) return;
+        const parts = separator ? event.detail.split(separator) : [];
+        if (parts.length > 1) {
+          // Every part but the last is finished; the last is still typed.
+          const draft = parts.pop()!;
+          const next = parts.reduce<readonly string[]>(appendTag, tags);
+          if (next !== tags) {
+            commit(next);
+          }
+
+          setDraft(draft.trimStart());
+        } else {
+          setDraft(event.detail);
+        }
       },
-      [readOnly]
+      [commit, readOnly, separator, setDraft, tags]
     );
 
     // Tamagui v3 types `onKeyDown` as an intersection of the web and native
     // handlers; this handler reads the web keyboard event.
     const handleKeyDown = useCallback(
       (event: any) => {
+        inputProps?.onKeyDown?.(event);
         if (
           disabled ||
           readOnly ||
@@ -502,7 +704,6 @@ const TagPickerImpl = createStyledHOC(
           event.preventDefault();
           const next = appendTag(tags, tag);
           if (next !== tags) {
-            setAddedTags(current => new Set(current).add(tag));
             commit(next);
           }
 
@@ -519,7 +720,7 @@ const TagPickerImpl = createStyledHOC(
           commit(tags.slice(0, -1));
         }
       },
-      [commit, disabled, readOnly, draft, tags]
+      [commit, disabled, readOnly, draft, inputProps, setDraft, tags]
     );
 
     // Focus moving between the text box and the remove buttons stays inside
@@ -537,10 +738,20 @@ const TagPickerImpl = createStyledHOC(
       (event: any) => {
         if (!event?.currentTarget?.contains?.(event.relatedTarget)) {
           setFocusWithin(false);
+          // Before the field's blur, which validates the tags.
+          if (addOnBlur && !disabled && normalizeTag(draft)) {
+            const next = appendTag(tags, draft);
+            if (next !== tags) {
+              commit(next);
+            }
+
+            setDraft("");
+          }
+
           onBlur?.(event);
         }
       },
-      [onBlur]
+      [addOnBlur, commit, disabled, draft, onBlur, setDraft, tags]
     );
 
     // Pressing the frame's padding, gaps or pills focuses the text box, as in
@@ -619,15 +830,17 @@ const TagPickerImpl = createStyledHOC(
                 ? 6 * getFormSizeScale(size)
                 : 0)
             }>
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {tags.map(tag => (
                 <TagPickerItem
                   key={getTagKey(tag)}
                   tag={tag}
-                  pop={addedTags.has(tag)}
+                  shortText={shortTagText?.(tag)}
+                  start={renderTagStart?.(tag)}
                   disabled={disabled}
                   readOnly={readOnly}
                   tagVariant={tagVariant}
+                  tagSize={tagSize}
                   removeButtonLabel={removeButtonLabel(tag)}
                   geometry={geometry}
                   onRemove={handleRemove}
@@ -641,7 +854,14 @@ const TagPickerImpl = createStyledHOC(
               minWidth={geometry.inputMinWidth}
               height={geometry.tagHeight}>
               <Input.TextBox.Value
+                {...inputProps}
                 ref={inputRef}
+                // The tags are the value, not the typed text: an empty text
+                // box mustn't fail the form's native check, which would block
+                // submitting a required field that has tags. The field checks
+                // for tags itself, and screen readers still hear it's required.
+                required={false}
+                aria-required={formControl?.required ? true : undefined}
                 value={draft}
                 placeholder={tags.length === 0 ? placeholder : undefined}
                 enterKeyHint="enter"

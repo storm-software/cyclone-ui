@@ -24,14 +24,25 @@ import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import type { EmptyProps } from "@cyclone-ui/empty";
+import { Empty } from "@cyclone-ui/empty";
 import type { IconProps } from "@cyclone-ui/icons";
-import { Email } from "@cyclone-ui/icons";
+import {
+  Archive,
+  Email,
+  File,
+  Folder,
+  Inbox,
+  Outbox,
+  Send,
+  Trash
+} from "@cyclone-ui/icons";
 import type { ToggleProps } from "@cyclone-ui/toggle";
 import { Toggle, ToggleText } from "@cyclone-ui/toggle";
 import type { ToggleGroupItemProps } from "@cyclone-ui/toggle-group";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import { Tooltip } from "@cyclone-ui/tooltip";
-import type { ViewProps } from "@tamagui/core";
+import type { MediaQueryKey, ViewProps } from "@tamagui/core";
 import { Text, useMedia, View } from "@tamagui/core";
 import type {
   ComponentType,
@@ -71,6 +82,7 @@ export const EmailClientIconButton = ({
 }: EmailClientIconButtonProps) => (
   <Button
     variant="ghost"
+    ghostOpacity={0.9}
     size="sm"
     circular={true}
     flexGrow={0}
@@ -106,6 +118,8 @@ export interface EmailClientIconToggleProps extends Omit<
   label: string;
   /** The icon, drawn at 16px like `Button.Icon`. */
   icon: ComponentType<IconProps>;
+  /** The variant of the icon, such as "filled" or "regular". */
+  iconVariant?: "filled" | "regular" | "bold";
 }
 
 /**
@@ -118,6 +132,7 @@ export const EmailClientIconToggle = ({
   label,
   pressed,
   icon: Icon,
+  iconVariant,
   ...props
 }: EmailClientIconToggleProps) => (
   <Tooltip delay={TOOLTIP_DELAY} placement="top">
@@ -135,7 +150,7 @@ export const EmailClientIconToggle = ({
             aria-hidden={true}
             size={16}
             color="currentColor"
-            variant={pressed ? "filled" : "regular"}
+            variant={iconVariant ?? pressed ? "filled" : "regular"}
           />
         </ToggleText>
       </Toggle>
@@ -238,17 +253,36 @@ export interface EmailClientChromeProps {
    * panes cover the rest.
    */
   chromeBackground?: ReactNode;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout. A media query key, such as `"max-sm"`, does so
+   * only under that query, in CSS, so server-rendered HTML already matches.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean | MediaQueryKey;
 }
+
+/** The outer frame's rounded corners and border, for `fullScreen`. */
+export const getFrameEdges = (fullScreen: boolean | MediaQueryKey) =>
+  fullScreen === true
+    ? { borderRadius: 0, borderWidth: 0 }
+    : fullScreen
+      ? {
+          borderRadius: `container ${fullScreen}:0px`,
+          borderWidth: `1px ${fullScreen}:0px`
+        }
+      : { borderRadius: "container", borderWidth: 1 };
 
 /**
  * Draws a `chromeBackground` over its parent, which must be positioned and a
  * stacking context (`zIndex={0}`), so it paints under the parent's content.
+ * Pass the parent's `borderRadius` when the parent doesn't clip its overflow.
  */
 export const EmailClientChromeBackground = ({
-  children
-}: {
-  children?: ReactNode;
-}) =>
+  children,
+  ...props
+}: ViewProps) =>
   children ? (
     <View
       aria-hidden={true}
@@ -256,7 +290,8 @@ export const EmailClientChromeBackground = ({
       inset={0}
       zIndex={-1}
       overflow="hidden"
-      pointerEvents="none">
+      pointerEvents="none"
+      {...props}>
       {children}
     </View>
   ) : null;
@@ -279,6 +314,50 @@ export const EmailClientBar = (props: ViewProps) => (
   />
 );
 
+const FOLDER_ICONS: Record<string, typeof Folder> = {
+  inbox: Inbox,
+  sent: Send,
+  draft: File,
+  outbox: Outbox,
+  archive: Archive,
+  trash: Trash
+};
+
+/** A folder's icon: a system folder's own, or a folder for a custom one. */
+export const getFolderIcon = (id: string): typeof Folder =>
+  FOLDER_ICONS[id.toLowerCase()] ?? Folder;
+
+/** A pane's heading in its bar, such as "Inbox", with its icon before it. */
+export const EmailClientBarTitle = ({
+  icon: Icon,
+  render = "h1",
+  size = "lg",
+  children
+}: {
+  icon: ComponentType<IconProps>;
+  render?: "h1" | "h2";
+  size?: "md" | "lg";
+  children?: ReactNode;
+}) => (
+  <View flexDirection="row" alignItems="center" gap="xl" minWidth={0}>
+    <Text display="flex" flexShrink={0} color="emphasis">
+      <Icon
+        aria-hidden={true}
+        size={size === "lg" ? 20 : 18}
+        color="currentColor"
+      />
+    </Text>
+    <BodyText
+      render={render}
+      size={size}
+      color="emphasis"
+      fontWeight="600"
+      numberOfLines={1}>
+      {children}
+    </BodyText>
+  </View>
+);
+
 /** A thin vertical line between groups of buttons in a bar. */
 export const EmailClientBarDivider = () => (
   <View
@@ -297,9 +376,11 @@ export const EmailClientBarDivider = () => (
  */
 export const EmailClientPill = ({
   icon: Icon,
+  iconVariant = "regular",
+  color = "ink",
   children,
   ...props
-}: ViewProps & { icon?: ComponentType<IconProps> }) => (
+}: ViewProps & { icon?: ComponentType<IconProps>, iconVariant?: "regular" | "filled", color?: string }) => (
   <View
     flexShrink={0}
     minWidth={20}
@@ -310,14 +391,13 @@ export const EmailClientPill = ({
     paddingHorizontal="xl"
     paddingVertical="xs"
     borderRadius="tag"
-    backgroundColor="hairline"
     {...props}>
     {Icon ? (
-      <Text display="flex" color="ink">
-        <Icon aria-hidden={true} size={12} color="currentColor" />
+      <Text display="flex" color={color}>
+        <Icon aria-hidden={true} size={12} color="currentColor" variant={iconVariant} />
       </Text>
     ) : null}
-    <BodyText size="xs" color="ink" fontWeight="500">
+    <BodyText size="xs" color={color} fontWeight="medium">
       {children}
     </BodyText>
   </View>
@@ -340,8 +420,8 @@ export const EmailClientOverline = ({
   </View>
 );
 
-export interface EmailClientEmptyStateProps extends ViewProps {
-  /** An icon component, drawn at 48px in the `subtle` color. */
+export interface EmailClientEmptyStateProps extends EmptyProps {
+  /** An icon component, drawn on a tile. */
   icon?: ComponentType<IconProps>;
   title: string;
   description?: ReactNode;
@@ -349,7 +429,10 @@ export interface EmailClientEmptyStateProps extends ViewProps {
   action?: ReactNode;
 }
 
-/** A centered icon, title, description and action for an empty pane. */
+/**
+ * An `Empty` for an empty pane: an icon, a title, a description and an action.
+ * `children` follow the description.
+ */
 export const EmailClientEmptyState = ({
   icon: Icon,
   title,
@@ -358,34 +441,21 @@ export const EmailClientEmptyState = ({
   children,
   ...props
 }: EmailClientEmptyStateProps) => (
-  <View
-    alignItems="center"
-    justifyContent="center"
-    gap="2xl"
-    paddingVertical="13xl"
-    paddingHorizontal="7xl"
-    {...props}>
-    {Icon ? (
-      <Text display="flex" color="subtle" marginBottom="xl">
-        <Icon aria-hidden={true} size={48} color="currentColor" />
-      </Text>
-    ) : null}
-    <BodyText
-      render="h3"
-      size="md"
-      color="emphasis"
-      fontWeight="600"
-      textAlign="center">
-      {title}
-    </BodyText>
-    {description ? (
-      <BodyText size="sm" color="subtle" textAlign="center" maxWidth={340}>
-        {description}
-      </BodyText>
-    ) : null}
-    {children}
-    {action ? <View marginTop="2xl">{action}</View> : null}
-  </View>
+  <Empty {...props}>
+    <Empty.Header>
+      {Icon ? (
+        <Empty.Media variant="icon">
+          <Icon />
+        </Empty.Media>
+      ) : null}
+      <Empty.Title>{title}</Empty.Title>
+      {description ? (
+        <Empty.Description>{description}</Empty.Description>
+      ) : null}
+      {children}
+    </Empty.Header>
+    {action ? <Empty.Content>{action}</Empty.Content> : null}
+  </Empty>
 );
 
 const RESIZE_STEP = 16;

@@ -106,7 +106,7 @@ The examples are the stories in [`Input.stories.tsx`](../../../components/input/
 | `OutlinedFloating`, `UnderlinedFloating`, `InlinedFloating`, `OutlinedAbove`, `UnderlinedAbove`, `InlinedAbove` | Each variant with a floating label and with a label above the input. |
 | `Description`, `WithLink` | A long `Field.Details` description, and a `Field.Link` next to the label. |
 | `Required`, `Clearable`, `Disabled`, `DefaultValue` | A required field (no `(Optional)` text), a clear button that empties and focuses the input, a disabled input, and an initial value. |
-| `Discovery`, `Error`, `Warning`, `Info`, `Success`, and their `Floating` and `Underlined` forms | Each validation message type on the default, floating, and underlined inputs. `Error` shows its message before blur. Its status icon button is 32px wide and shows the message in a tooltip on hover. |
+| `Discovery`, `Error`, `Warning`, `Info`, `Success`, and their `Floating` and `Underlined` forms | Each validation message type on the default, floating, and underlined inputs. `Error` shows its message before submit. Its status icon button is 32px wide and shows the message in a tooltip on hover. |
 | `SmallSize`, `MediumSize`, `LargeSize` | The `sm`, `md`, and `lg` sizes. |
 | `WithButton` | A `Field.Button` in outlined, underlined, and inlined inputs, with and without `circular`. The button fills the text box with a 4px inset, and the resting label truncates before it. |
 | `WithSubmitButton` | `Field.Button asChild` with a [Submit Button](./submit-button.md). The button shows `Submitting`, then `Submitted`, and keeps its width. |

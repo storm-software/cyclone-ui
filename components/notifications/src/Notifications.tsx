@@ -20,8 +20,10 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { Empty } from "@cyclone-ui/empty";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
+  ArrowLeft,
   At,
   Bell,
   ChatRound,
@@ -36,7 +38,7 @@ import { ScrollView } from "@cyclone-ui/scroll-view";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
-import { Text, View } from "@tamagui/core";
+import { Text, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ComponentType } from "react";
 import { useEffect, useState } from "react";
@@ -86,6 +88,15 @@ export interface NotificationsProps extends Omit<ViewProps, "children"> {
   onSelect?: (notification: NotificationItem) => void;
   /** @defaultValue "Notifications" */
   title?: string;
+  /**
+   * Fills the page edge to edge: drops the rounded corners, for a full-screen
+   * layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
+  /** Shows a Back button in place of the bell, such as to return to a menu. */
+  onBack?: () => void;
 }
 
 const TYPE_ICONS: Record<NotificationType, ComponentType<IconProps>> = {
@@ -358,6 +369,8 @@ export const Notifications = ({
   onNotificationsChange,
   onSelect,
   title = "Notifications",
+  fullScreen = false,
+  onBack,
   ...props
 }: NotificationsProps) => {
   const [notifications = [], setNotifications] = useControllableState<
@@ -368,6 +381,8 @@ export const Notifications = ({
     onChange: onNotificationsChange
   });
   const [filter, setFilter] = useState<NotificationFilter>("all");
+  // Small screens: Mark all read is an icon button, so the header fits.
+  const compact = useMedia()["max-sm"];
   // Ticks each minute, so the times and day groups stay current while open.
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -389,7 +404,7 @@ export const Notifications = ({
     <View
       flexDirection="column"
       minHeight={0}
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="elevated"
       {...props}>
       <View
@@ -401,18 +416,33 @@ export const Notifications = ({
         flexShrink={0}
         paddingHorizontal="5xl"
         paddingVertical="4xl"
-        borderTopLeftRadius="container"
-        borderTopRightRadius="container"
+        borderTopLeftRadius={fullScreen ? 0 : "container"}
+        borderTopRightRadius={fullScreen ? 0 : "container"}
         borderBottomWidth={1}
         borderBottomColor="hairline"
         backgroundColor="floating">
         <View flexDirection="row" alignItems="center" gap="2xl" minWidth={0}>
-          <Bell
-            aria-hidden={true}
-            size={24}
-            color="emphasis"
-            variant="filled"
-          />
+          {onBack ? (
+            <Button
+              aria-label="Back"
+              tooltip="Back"
+              variant="ghost"
+              size="sm"
+              circular={true}
+              flexGrow={0}
+              onPress={onBack}>
+              <Button.Icon>
+                <ArrowLeft color="currentColor" />
+              </Button.Icon>
+            </Button>
+          ) : (
+            <Bell
+              aria-hidden={true}
+              size={24}
+              color="emphasis"
+              variant="filled"
+            />
+          )}
           <BodyText
             render="h2"
             size="md"
@@ -430,6 +460,11 @@ export const Notifications = ({
           ghostOpacity={0.9}
           size="sm"
           flexGrow={0}
+          {...(compact && {
+            "aria-label": "Mark all read",
+            tooltip: "Mark all read",
+            circular: true
+          })}
           disabled={unreadCount === 0}
           onPress={() =>
             setNotifications(
@@ -441,7 +476,7 @@ export const Notifications = ({
           <Button.Icon>
             <CheckAll />
           </Button.Icon>
-          <Button.Text>Mark all read</Button.Text>
+          {!compact && <Button.Text>Mark all read</Button.Text>}
         </Button>
       </View>
       <View flexShrink={0} paddingHorizontal="5xl" paddingTop="4xl">
@@ -478,26 +513,15 @@ export const Notifications = ({
       <ScrollView size="lg" flexShrink={1} minHeight={0}>
         <View gap="4xl" paddingHorizontal="4xl" paddingVertical="4xl">
           {visible.length === 0 ? (
-            <View
-              alignItems="center"
-              gap="xl"
-              paddingVertical="10xl"
-              paddingHorizontal="7xl">
-              <Text display="flex" color="subtle" marginBottom="lg">
-                <Bell aria-hidden={true} size={32} color="currentColor" />
-              </Text>
-              <BodyText
-                render="h3"
-                size="md"
-                color="emphasis"
-                fontWeight="medium"
-                textAlign="center">
-                You're all caught up
-              </BodyText>
-              <BodyText size="sm" color="subtle" textAlign="center">
-                {active.empty}
-              </BodyText>
-            </View>
+            <Empty>
+              <Empty.Header>
+                <Empty.Media variant="icon">
+                  <Bell />
+                </Empty.Media>
+                <Empty.Title>You're all caught up</Empty.Title>
+                <Empty.Description>{active.empty}</Empty.Description>
+              </Empty.Header>
+            </Empty>
           ) : (
             DAYS.map(day => {
               const items = visible.filter(

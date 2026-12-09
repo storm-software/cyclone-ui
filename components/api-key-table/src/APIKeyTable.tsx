@@ -97,6 +97,13 @@ export interface APIKeyTableProps extends Omit<ViewProps, "children"> {
    * read; the rest keep the surrounding theme.
    */
   scopeThemes?: Record<string, ThemeName>;
+  /**
+   * Fills the page edge to edge: drops the outer border and rounded corners,
+   * for a full-screen layout.
+   *
+   * @defaultValue false
+   */
+  fullScreen?: boolean;
 }
 
 // For icons inside a `Button.Icon`, which colors them like the button's text
@@ -351,6 +358,7 @@ export function APIKeyTable({
   onRotate,
   onRevoke,
   scopeThemes,
+  fullScreen = false,
   ...props
 }: APIKeyTableProps) {
   const [revealed, setRevealed] = useState<RevealedKeys>({});
@@ -389,9 +397,9 @@ export function APIKeyTable({
 
   return (
     <View
-      borderWidth={1}
+      borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
-      borderRadius="container"
+      borderRadius={fullScreen ? 0 : "container"}
       overflow="hidden"
       {...props}>
       <View

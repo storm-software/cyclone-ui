@@ -2,6 +2,120 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.142](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.142) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.139**
+- Updated **field** to **v0.5.142**
+- Updated **form** to **v0.9.134**
+- Updated **helpers** to **v0.3.132**
+- Updated **icons** to **v0.0.133**
+- Updated **submit-button** to **v0.0.72**
+
+## [0.6.141](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.141) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.138**
+- Updated **field** to **v0.5.141**
+- Updated **form** to **v0.9.133**
+- Updated **helpers** to **v0.3.131**
+- Updated **icons** to **v0.0.132**
+- Updated **submit-button** to **v0.0.71**
+
+## [0.6.140](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.140) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.137**
+- Updated **field** to **v0.5.140**
+- Updated **form** to **v0.9.132**
+- Updated **helpers** to **v0.3.130**
+- Updated **icons** to **v0.0.131**
+- Updated **submit-button** to **v0.0.70**
+
+## [0.6.139](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.139) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.136**
+- Updated **field** to **v0.5.139**
+- Updated **form** to **v0.9.131**
+- Updated **helpers** to **v0.3.129**
+- Updated **icons** to **v0.0.130**
+- Updated **submit-button** to **v0.0.69**
+
+## [0.6.138](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.138) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.135**
+- Updated **field** to **v0.5.138**
+- Updated **form** to **v0.9.130**
+- Updated **helpers** to **v0.3.128**
+- Updated **icons** to **v0.0.129**
+- Updated **submit-button** to **v0.0.68**
+
+## [0.6.137](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.137) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.134**
+- Updated **field** to **v0.5.137**
+- Updated **form** to **v0.9.129**
+- Updated **helpers** to **v0.3.127**
+- Updated **icons** to **v0.0.128**
+- Updated **submit-button** to **v0.0.67**
+
+## [0.6.136](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.136) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.133**
+- Updated **field** to **v0.5.136**
+- Updated **form** to **v0.9.128**
+- Updated **helpers** to **v0.3.126**
+- Updated **icons** to **v0.0.127**
+- Updated **submit-button** to **v0.0.66**
+
+## [0.6.135](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.135) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.132**
+- Updated **field** to **v0.5.135**
+- Updated **form** to **v0.9.127**
+- Updated **helpers** to **v0.3.125**
+- Updated **icons** to **v0.0.126**
+- Updated **submit-button** to **v0.0.65**
+
+## [0.6.134](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.134) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.131**
+- Updated **field** to **v0.5.134**
+- Updated **form** to **v0.9.126**
+- Updated **helpers** to **v0.3.124**
+- Updated **icons** to **v0.0.125**
+- Updated **submit-button** to **v0.0.64**
+
+## [0.6.133](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.133) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.130**
+- Updated **field** to **v0.5.133**
+- Updated **form** to **v0.9.125**
+- Updated **helpers** to **v0.3.123**
+- Updated **icons** to **v0.0.124**
+- Updated **submit-button** to **v0.0.63**
+
 ## [0.6.132](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.132) (12/05/2026)
 
 ### Features

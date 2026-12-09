@@ -2,6 +2,154 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.15) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+- Updated **button** to **v0.6.139**
+- Updated **context-menu** to **v0.0.131**
+- Updated **icons** to **v0.0.133**
+- Updated **input** to **v0.6.142**
+- Updated **popover** to **v0.5.141**
+- Updated **scroll-view** to **v0.5.138**
+- Updated **toggle** to **v0.0.127**
+- Updated **tooltip** to **v0.5.138**
+
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.14) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+- Updated **button** to **v0.6.138**
+- Updated **context-menu** to **v0.0.130**
+- Updated **icons** to **v0.0.132**
+- Updated **input** to **v0.6.141**
+- Updated **popover** to **v0.5.140**
+- Updated **scroll-view** to **v0.5.137**
+- Updated **toggle** to **v0.0.126**
+- Updated **tooltip** to **v0.5.137**
+
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.13) (12/08/2026)
+
+### Bug Fixes
+
+- **chat-client:** Update block component to include full-screen functionality ([1e7261eda](https://github.com/storm-software/cyclone-ui/commit/1e7261eda))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+- Updated **button** to **v0.6.137**
+- Updated **context-menu** to **v0.0.129**
+- Updated **icons** to **v0.0.131**
+- Updated **input** to **v0.6.140**
+- Updated **popover** to **v0.5.139**
+- Updated **scroll-view** to **v0.5.136**
+- Updated **toggle** to **v0.0.125**
+- Updated **tooltip** to **v0.5.136**
+
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.12) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+- Updated **button** to **v0.6.136**
+- Updated **context-menu** to **v0.0.128**
+- Updated **icons** to **v0.0.130**
+- Updated **input** to **v0.6.139**
+- Updated **popover** to **v0.5.138**
+- Updated **scroll-view** to **v0.5.135**
+- Updated **toggle** to **v0.0.124**
+- Updated **tooltip** to **v0.5.135**
+
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.11) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+- Updated **button** to **v0.6.135**
+- Updated **context-menu** to **v0.0.127**
+- Updated **icons** to **v0.0.129**
+- Updated **input** to **v0.6.138**
+- Updated **popover** to **v0.5.137**
+- Updated **scroll-view** to **v0.5.134**
+- Updated **toggle** to **v0.0.123**
+- Updated **tooltip** to **v0.5.134**
+
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.10) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+- Updated **button** to **v0.6.134**
+- Updated **context-menu** to **v0.0.126**
+- Updated **icons** to **v0.0.128**
+- Updated **input** to **v0.6.137**
+- Updated **popover** to **v0.5.136**
+- Updated **scroll-view** to **v0.5.133**
+- Updated **toggle** to **v0.0.122**
+- Updated **tooltip** to **v0.5.133**
+
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.9) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+- Updated **button** to **v0.6.133**
+- Updated **context-menu** to **v0.0.125**
+- Updated **icons** to **v0.0.127**
+- Updated **input** to **v0.6.136**
+- Updated **popover** to **v0.5.135**
+- Updated **scroll-view** to **v0.5.132**
+- Updated **toggle** to **v0.0.121**
+- Updated **tooltip** to **v0.5.132**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.8) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+- Updated **button** to **v0.6.132**
+- Updated **context-menu** to **v0.0.124**
+- Updated **icons** to **v0.0.126**
+- Updated **input** to **v0.6.135**
+- Updated **popover** to **v0.5.134**
+- Updated **scroll-view** to **v0.5.131**
+- Updated **toggle** to **v0.0.120**
+- Updated **tooltip** to **v0.5.131**
+
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.7) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+- Updated **button** to **v0.6.131**
+- Updated **context-menu** to **v0.0.123**
+- Updated **icons** to **v0.0.125**
+- Updated **input** to **v0.6.134**
+- Updated **popover** to **v0.5.133**
+- Updated **scroll-view** to **v0.5.130**
+- Updated **toggle** to **v0.0.119**
+- Updated **tooltip** to **v0.5.130**
+
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.6) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+- Updated **button** to **v0.6.130**
+- Updated **context-menu** to **v0.0.122**
+- Updated **icons** to **v0.0.124**
+- Updated **input** to **v0.6.133**
+- Updated **popover** to **v0.5.132**
+- Updated **scroll-view** to **v0.5.129**
+- Updated **toggle** to **v0.0.118**
+- Updated **tooltip** to **v0.5.129**
+
 ## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.5) (12/05/2026)
 
 ### Features

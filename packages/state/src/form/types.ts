@@ -222,11 +222,22 @@ export interface FormOptions<
   ) => MaybePromise<void>;
 
   /**
-   * A callback that is called when the form is submitted.
+   * A callback that is called when the form is submitted. Throw (or reject)
+   * to report a failed submit: the form then keeps its values and state.
    */
   onSubmit?: (
     context: CallbackContext<FormAtoms<TFormValues>>
   ) => MaybePromise<void>;
+
+  /**
+   * Whether a successful submit returns the fields to their initial values.
+   * Set `false` to keep the submitted values instead, as the new initial
+   * values (such as in a settings or search form). Either way, the fields'
+   * errors and touched state are cleared.
+   *
+   * @defaultValue true
+   */
+  resetOnSubmit?: boolean;
 }
 
 export type FormOptionsState<
@@ -542,11 +553,12 @@ export interface FieldOptions<TFieldValue> extends FieldConstraints {
   >;
 
   /**
-   * Show error messages while the user is still editing the field. By default they stay hidden until the field is blurred or the form is submitted.
+   * Show error messages as soon as the field has them. By default they stay
+   * hidden until the form is first submitted.
    *
    * @defaultValue false
    */
-  showErrorsBeforeBlur?: boolean;
+  showErrorsBeforeSubmit?: boolean;
 
   /**
    * How long to debounce the `onChange` event and validation calls in milliseconds.

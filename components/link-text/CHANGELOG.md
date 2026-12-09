@@ -2,6 +2,70 @@
 
 # Changelog for Cyclone UI - Link Text
 
+## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.132) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.130**
+
+## [0.5.131](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.131) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.129**
+
+## [0.5.130](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.130) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.128**
+
+## [0.5.129](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.129) (12/08/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.127**
+
+## [0.5.128](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.128) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.126**
+
+## [0.5.127](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.127) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.125**
+
+## [0.5.126](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.126) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.124**
+
+## [0.5.125](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.125) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.123**
+
+## [0.5.124](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.124) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.122**
+
+## [0.5.123](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.123) (12/06/2026)
+
+### Bug Fixes
+
+- **state:** Add error shaking and better handling ([c9e449013](https://github.com/storm-software/cyclone-ui/commit/c9e449013))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.121**
+
 ## [0.5.122](https://github.com/storm-software/cyclone-ui/releases/tag/link-text%400.5.122) (12/05/2026)
 
 ### Features
