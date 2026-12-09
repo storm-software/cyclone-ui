@@ -620,6 +620,9 @@
     },
     {
       "path": "./components/kanban-board"
+    },
+    {
+      "path": "./components/reorder"
     }
   ],
   "files": []

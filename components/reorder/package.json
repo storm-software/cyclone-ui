@@ -1,0 +1,57 @@
+{
+  "name": "@cyclone-ui/reorder",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A Reorder list compound component (Reorder.Item) for putting items in order. Each item shows any content between a drag handle on its left and, when removable, a remove (X) button on its right that appears on hover. Items are dragged by the handle on the web, or moved with the Up and Down arrow keys, and the new position is announced to screen readers. Its value is the ordered item values. Wrapped in a Field, it connects to the form: it reads its value, size, disabled and read-only state from the field, renders the field items when given no children, and reports changes to it.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/reorder"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/visually-hidden": "workspace:*",
+    "@tamagui/core": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/context-menu": "workspace:*",
+    "@cyclone-ui/dropdown-button": "workspace:*",
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/switch": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./Reorder": {
+      "import": "./dist/Reorder.mjs",
+      "require": "./dist/Reorder.cjs"
+    },
+    "./*": "./*"
+  }
+}
