@@ -4221,6 +4221,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/banner",
+      jsx: ["Banner"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/bar-chart",
       jsx: ["BarChart"],
       roles: []
@@ -4328,6 +4333,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/color-picker",
       jsx: ["ColorPicker"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/color-swatches",
+      jsx: ["ColorSwatches"],
       roles: []
     },
     {

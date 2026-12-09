@@ -1,0 +1,59 @@
+{
+  "name": "@cyclone-ui/banner",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A dismissible, full-width announcement bar with compound parts (Banner.Icon, Banner.Message, Banner.Message.Title, Banner.Link, Banner.Close). Its type prop (base, brand, danger, warning, info, success, discovery) sets the color theme and default icon. Use it at the top of a page to announce a release, an event, or a status change.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/banner"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/container": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
+    "@cyclone-ui/state": "workspace:*",
+    "@tamagui/animate-presence": "catalog:",
+    "@tamagui/core": "catalog:",
+    "@tamagui/stacks": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "@tamagui/get-font-sized": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./Banner": {
+      "import": "./dist/Banner.mjs",
+      "require": "./dist/Banner.cjs"
+    },
+    "./*": "./*"
+  }
+}

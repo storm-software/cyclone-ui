@@ -1,0 +1,320 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
+import type { ContainerProps } from "@cyclone-ui/container";
+import { Container, useContainerForeground } from "@cyclone-ui/container";
+import {
+  ArrowRight,
+  Bell,
+  Close,
+  getIconByTheme,
+  ThemeableIcon
+} from "@cyclone-ui/icons";
+import { Link } from "@cyclone-ui/link";
+import type { ColorThemeName } from "@cyclone-ui/state/theme";
+import { AnimatePresence } from "@tamagui/animate-presence";
+import type { GetProps } from "@tamagui/core";
+import {
+  createStyledHOC,
+  styled,
+  useThemeName,
+  View,
+  withStaticProperties
+} from "@tamagui/core";
+import { XStack } from "@tamagui/stacks";
+import { createContext, use, useState } from "react";
+
+/** Starts the banner's exit animation; called by `Banner.Close`. */
+const BannerDismissContext = createContext<(() => void) | undefined>(undefined);
+
+/**
+ * The text and icon color on the banner's `secondary` surface, in the banner's
+ * theme: `on-secondary` for a colored type, `primary` for `base`.
+ */
+const useBannerForeground = () => useContainerForeground() ?? "primary";
+
+export type BannerProps = Omit<ContainerProps, "variant"> & {
+  /**
+   * The color theme. It sets the background, the border, the text color, and
+   * the default `Banner.Icon`. Without it, the `theme` prop is used.
+   */
+  type?: ColorThemeName;
+
+  /**
+   * Called once `Banner.Close` was pressed and the exit animation has
+   * finished. The banner stays hidden until it is remounted, so clear the
+   * state that rendered it here (for example, remember the dismissal).
+   */
+  onDismiss?: () => void;
+};
+
+const BannerFrame = ({
+  children,
+  theme,
+  type,
+  onDismiss,
+  ...props
+}: BannerProps) => {
+  const [dismissed, setDismissed] = useState(false);
+
+  return (
+    <BannerDismissContext value={() => setDismissed(true)}>
+      <AnimatePresence onExitComplete={onDismiss}>
+        {!dismissed && (
+          <View
+            key="banner"
+            width="100%"
+            overflow="hidden"
+            // Fades in on mount. When dismissed it fades and collapses, so the
+            // content below slides up instead of jumping. Naming `exit` keeps
+            // `createComponent` off its `avoidReRenders` path, so the exit
+            // timing is used.
+            transition={{ duration: "300ms", exit: "300ms ease-out" }}
+            opacity="enter:0 exit:0"
+            height="exit:0px">
+            <Container
+              {...props}
+              theme={type ?? theme}
+              variant="secondary"
+              tight={true}
+              borderRadius={0}
+              borderTopWidth={0}
+              borderLeftWidth={0}
+              borderRightWidth={0}
+              borderBottomWidth={1}>
+              <XStack
+                position="relative"
+                minHeight={48}
+                alignItems="center"
+                justifyContent="center"
+                flexWrap="wrap"
+                columnGap="4xl"
+                rowGap="lg"
+                paddingVertical="lg"
+                // Symmetric, so the content stays centered beside the
+                // absolutely positioned `Banner.Close`.
+                paddingHorizontal="10xl">
+                {children}
+              </XStack>
+            </Container>
+          </View>
+        )}
+      </AnimatePresence>
+    </BannerDismissContext>
+  );
+};
+
+BannerFrame.displayName = "Banner";
+
+const BannerIcon = createStyledHOC(
+  ThemeableIcon,
+  ({ children, ...props }, forwardedRef) => {
+    const theme = useThemeName();
+    const foreground = useBannerForeground();
+
+    return (
+      <ThemeableIcon
+        ref={forwardedRef}
+        size="4xl"
+        color={foreground}
+        {...props}>
+        {children || getIconByTheme({ theme }) || <Bell />}
+      </ThemeableIcon>
+    );
+  },
+  {
+    displayName: "Banner.Icon"
+  }
+);
+
+const BannerMessageFrame = styled(BodyText, {
+  displayName: "BannerMessage",
+  size: "sm",
+  // After `size`: the body font's weights are keyed by name, so the size
+  // variant's weight falls back to bold.
+  fontWeight: "normal",
+  flexShrink: 1,
+  textAlign: "center"
+});
+
+/** The message paragraph. Its text is muted; `Banner.Message.Title` is not. */
+const BannerMessage = createStyledHOC(
+  BannerMessageFrame,
+  ({ children, ...props }, forwardedRef) => {
+    const foreground = useBannerForeground();
+
+    return (
+      <BannerMessageFrame
+        ref={forwardedRef}
+        color={`${foreground}/85`}
+        {...props}>
+        {children}
+      </BannerMessageFrame>
+    );
+  },
+  {
+    displayName: "Banner.Message"
+  }
+);
+
+const BannerTitleFrame = styled(BodyText, {
+  displayName: "BannerTitle",
+  render: "span",
+  size: "sm",
+  fontWeight: "medium"
+});
+
+/**
+ * The lead sentence of `Banner.Message`, in the full text color. It is
+ * followed by a space, so the text after it can start on the next line of
+ * the JSX.
+ */
+const BannerTitle = createStyledHOC(
+  BannerTitleFrame,
+  ({ children, ...props }, forwardedRef) => {
+    const foreground = useBannerForeground();
+
+    return (
+      <>
+        <BannerTitleFrame ref={forwardedRef} color={foreground} {...props}>
+          {children}
+        </BannerTitleFrame>{" "}
+      </>
+    );
+  },
+  {
+    displayName: "Banner.Message.Title"
+  }
+);
+
+// The hover shift lives on a plain `View` (as in `Link`'s external icon): on a
+// `styled(ThemeableIcon)` HOC the `x` clause compiles to a class and snaps.
+const BannerLinkArrow = styled(View, {
+  displayName: "BannerLinkArrow",
+  render: "span",
+  display: "inline-flex",
+  marginLeft: "lg",
+  transition: "200ms",
+  x: "0px group-hover/link:2px"
+});
+
+/** A call-to-action link with an arrow that nudges forward on hover. */
+const BannerLink = createStyledHOC(
+  Link,
+  ({ children, ...props }, forwardedRef) => {
+    const foreground = useBannerForeground();
+
+    return (
+      <Link
+        ref={forwardedRef}
+        size="sm"
+        underline="none"
+        color={foreground}
+        {...props}>
+        {children}
+        <BannerLinkArrow style={{ verticalAlign: "middle" }}>
+          <ThemeableIcon render="span" size="2xl">
+            {/* `currentColor` follows the link's text color and its states. */}
+            <ArrowRight color="currentColor" />
+          </ThemeableIcon>
+        </BannerLinkArrow>
+      </Link>
+    );
+  },
+  {
+    displayName: "Banner.Link"
+  }
+);
+
+/**
+ * Dismisses the banner. A `secondary` button with no border: it matches the
+ * banner at rest and shows the theme's hovered shade on hover.
+ */
+const BannerClose = createStyledHOC(
+  Button,
+  ({ children, onPress, ...props }, forwardedRef) => {
+    const dismiss = use(BannerDismissContext);
+    const foreground = useBannerForeground();
+
+    return (
+      <View
+        position="absolute"
+        top={0}
+        right="xl"
+        bottom={0}
+        justifyContent="center">
+        <Button
+          ref={forwardedRef}
+          variant="secondary"
+          shadowStyle="flat"
+          circular={true}
+          tight={true}
+          tooltip="Dismiss"
+          size="9xl"
+          {...props}
+          onPress={event => {
+            onPress?.(event);
+            dismiss?.();
+          }}>
+          {children || (
+            <Button.Icon
+              position="absolute"
+              inset={0}
+              justifyContent="center"
+              opacity="0.75 group-hover/button:1">
+              {/* The icon's own `color` wins over the button's: a `secondary`
+                  button colors its content `on-primary` in colored themes. */}
+              <Close color={foreground} />
+            </Button.Icon>
+          )}
+        </Button>
+      </View>
+    );
+  },
+  {
+    displayName: "Banner.Close"
+  }
+);
+
+export type BannerIconProps = GetProps<typeof BannerIcon>;
+export type BannerMessageProps = GetProps<typeof BannerMessage>;
+export type BannerTitleProps = GetProps<typeof BannerTitle>;
+export type BannerLinkProps = GetProps<typeof BannerLink>;
+export type BannerCloseProps = GetProps<typeof BannerClose>;
+
+export const Banner = withStaticProperties(BannerFrame, {
+  Icon: BannerIcon,
+  Message: withStaticProperties(BannerMessage, {
+    Title: BannerTitle
+  }),
+  Link: BannerLink,
+  Close: withStaticProperties(BannerClose, {
+    Icon: Button.Icon
+  })
+});
+
+/**
+ * Flat named exports for React Server Components, which cannot dot into a
+ * client module (`Banner.Link` is undefined on the server).
+ */
+export { BannerClose, BannerIcon, BannerLink, BannerMessage, BannerTitle };
+export const BannerCloseIcon = Button.Icon;

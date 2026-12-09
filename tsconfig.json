@@ -611,6 +611,9 @@
     },
     {
       "path": "./components/color-swatches"
+    },
+    {
+      "path": "./components/banner"
     }
   ],
   "files": []
