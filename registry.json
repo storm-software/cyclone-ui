@@ -854,7 +854,8 @@
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
         "@cyclone-ui/switch",
-        "@cyclone-ui/text-area"
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/user-picker"
       ],
       "files": [
         {
@@ -1637,7 +1638,6 @@
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
         "@cyclone-ui/modal",
-        "@cyclone-ui/multi-input",
         "@cyclone-ui/navigation-sidebar",
         "@cyclone-ui/pagination",
         "@cyclone-ui/popover",
@@ -1654,7 +1654,8 @@
         "@cyclone-ui/toggle",
         "@cyclone-ui/toggle-group",
         "@cyclone-ui/tooltip",
-        "@cyclone-ui/trace"
+        "@cyclone-ui/trace",
+        "@cyclone-ui/user-picker"
       ],
       "files": [
         {
@@ -8514,11 +8515,11 @@
         "@cyclone-ui/input",
         "@cyclone-ui/modal",
         "@cyclone-ui/scroll-view",
-        "@cyclone-ui/tag-picker",
         "@cyclone-ui/text-area",
         "@cyclone-ui/time-picker",
         "@cyclone-ui/toggle",
-        "@cyclone-ui/toggle-group"
+        "@cyclone-ui/toggle-group",
+        "@cyclone-ui/user-picker"
       ],
       "files": [
         {
@@ -8855,6 +8856,7 @@
         "@tamagui/stacks@3.3.2",
         "@tamagui/tabs@3.3.2",
         "@tamagui/text@3.3.2",
+        "motion@^11.18.2",
         "react-native-svg@^15.16.2"
       ],
       "devDependencies": [
@@ -9180,6 +9182,7 @@
         "@tamagui/get-font-sized@3.3.2",
         "@tamagui/stacks@3.3.2",
         "@tamagui/tabs@3.3.2",
+        "motion@^11.18.2",
         "react-native-svg@^15.16.2"
       ],
       "devDependencies": [
@@ -9743,6 +9746,36 @@
         {
           "path": "components/type-table/src/TypeTableItemDetails.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/user-picker",
+      "type": "registry:component",
+      "title": "@cyclone-ui/user-picker",
+      "description": "A UserPicker form control for choosing people: a MultiInput of addresses, one pill each, that suggests `users` by name or address with their avatar. A value that is a user's address (or `Name <address>`) shows their avatar in its pill, which opens a card about them on hover, and just their name when the address doesn't fit. Commas and semicolons separate values, and text typed without Enter is added on blur. Wrapped in a Field, it connects to the form. Use it for recipients, assignees, attendees or any list of people.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/avatar",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/multi-input"
+      ],
+      "files": [
+        {
+          "path": "components/user-picker/src/UserPicker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/user-picker/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/user-picker/src/utils.ts"
         }
       ]
     },

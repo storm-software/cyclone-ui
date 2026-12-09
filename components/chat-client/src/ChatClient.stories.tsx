@@ -18,6 +18,7 @@
 
 import { Clock, Fullscreen, MapMarker, Share, Video } from "@cyclone-ui/icons";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import {
@@ -74,6 +75,14 @@ const ME = {
   }
 };
 const BOT = { id: "release-bot", name: "Release bot" };
+
+// Suggested by the channel dialog's Members field and New message.
+const USERS: UserPickerUser[] = [
+  { name: AMELIA.name, email: "amelia@example.com", details: AMELIA.details },
+  { name: MARCUS.name, email: "marcus@example.com", details: MARCUS.details },
+  { name: SOFIA.name, email: "sofia@example.com" },
+  { name: DANIEL.name, email: "daniel@example.com" }
+];
 
 const CHANNELS: ChatClientChannel[] = [
   {
@@ -339,6 +348,7 @@ const meta: Meta<ChatClientProps> = {
     defaultChannel: "launch-room",
     defaultMessages: MESSAGES,
     user: ME,
+    users: USERS,
     typing: ["Sofia Alvarez"],
     onChannelsChange: fn(),
     onChannelChange: fn(),
@@ -873,6 +883,11 @@ export const EditChannel: Story = {
       dialog.getByRole("textbox", { name: "Description" }),
       "Go and no-go calls."
     );
+    // Members suggests people by name.
+    await userEvent.type(dialog.getByRole("combobox"), "sof");
+    await userEvent.click(
+      await body.findByRole("option", { name: /Sofia Alvarez/ })
+    );
     // A picture: a 1×1 PNG, cropped.
     const png = Uint8Array.from(
       atob(
@@ -911,7 +926,8 @@ export const EditChannel: Story = {
         name: "launch-room-2",
         topic: "Shipping the July update",
         description: "Go and no-go calls.",
-        avatar: expect.stringMatching(/^data:image\/png;base64,/)
+        avatar: expect.stringMatching(/^data:image\/png;base64,/),
+        members: ["sofia@example.com"]
       })
     );
 
@@ -927,6 +943,56 @@ export const EditChannel: Story = {
       body.queryByRole("button", { name: "Edit channel" })
     ).toBeNull();
     await userEvent.keyboard("{Escape}");
+  }
+};
+
+// New message picks one person, or several for a group, and opens the
+// conversation with them.
+export const NewMessage: Story = {
+  args: { onAddDirectMessage: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const start = async (...names: string[]) => {
+      await userEvent.click(
+        canvas.getByRole("button", { name: "New message" })
+      );
+      const dialog = within(
+        await body.findByRole("dialog", { name: "New message" })
+      );
+      const to = dialog.getByRole("combobox");
+      await waitFor(async () => expect(to).toHaveFocus());
+      for (const name of names) {
+        await userEvent.type(to, name.slice(0, 4));
+        await userEvent.click(
+          await body.findByRole("option", { name: new RegExp(name) })
+        );
+      }
+      await userEvent.click(dialog.getByRole("button", { name: "Start" }));
+    };
+
+    await start("Sofia Alvarez", "Daniel Park");
+    await expect(
+      await canvas.findByRole("heading", {
+        name: "Sofia Alvarez and Daniel Park"
+      })
+    ).toBeVisible();
+    await expect(args.onAddDirectMessage).toHaveBeenCalledWith({
+      id: "direct:daniel@example.com,sofia@example.com",
+      name: "Sofia Alvarez and Daniel Park",
+      direct: true,
+      members: ["sofia@example.com", "daniel@example.com"]
+    });
+
+    // The same people open the same conversation.
+    await userEvent.click(canvas.getByRole("button", { name: "general" }));
+    await start("Daniel Park", "Sofia Alvarez");
+    await expect(
+      await canvas.findByRole("heading", {
+        name: "Sofia Alvarez and Daniel Park"
+      })
+    ).toBeVisible();
+    await expect(args.onAddDirectMessage).toHaveBeenCalledTimes(1);
   }
 };
 

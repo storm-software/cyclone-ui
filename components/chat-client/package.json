@@ -38,6 +38,7 @@
     "@cyclone-ui/state": "workspace:*",
     "@cyclone-ui/switch": "workspace:*",
     "@cyclone-ui/text-area": "workspace:*",
+    "@cyclone-ui/user-picker": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/image": "catalog:",
     "@tamagui/use-controllable-state": "catalog:"

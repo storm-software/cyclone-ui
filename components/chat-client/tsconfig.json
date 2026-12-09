@@ -78,6 +78,9 @@
       "path": "../text-area"
     },
     {
+      "path": "../user-picker"
+    },
+    {
       "path": "../topographic-background"
     }
   ],

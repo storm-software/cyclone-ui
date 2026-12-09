@@ -22,6 +22,8 @@ import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Drawer } from "@cyclone-ui/drawer";
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
+import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import { View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
@@ -40,6 +42,8 @@ export interface ScheduleEventDrawerProps {
   onRemove: (event: ScheduleEvent) => void;
   /** The locale for its date and times. Defaults to the browser's. */
   locale?: string;
+  /** People the Edit form suggests, and whose names attendees show as. */
+  users?: readonly UserPickerUser[];
 }
 
 const Detail = ({
@@ -69,7 +73,8 @@ export const ScheduleEventDrawer = ({
   onOpenChange,
   onSave,
   onRemove,
-  locale
+  locale,
+  users
 }: ScheduleEventDrawerProps) => {
   // Edit and Remove take the drawer's place (a dialog over the open drawer
   // would fight its focus trap), and it comes back when they close.
@@ -129,7 +134,17 @@ export const ScheduleEventDrawer = ({
             </Drawer.Header>
             {attendees?.length ? (
               <Detail label="Attendees">
-                <BodyText size="sm">{attendees.join(", ")}</BodyText>
+                <BodyText size="sm">
+                  {attendees
+                    .map(
+                      attendee =>
+                        users?.find(user => isSameAddress(user.email, attendee))
+                          ?.name ??
+                        parseAddress(attendee).name ??
+                        attendee
+                    )
+                    .join(", ")}
+                </BodyText>
               </Detail>
             ) : null}
             {link ? (
@@ -197,6 +212,7 @@ export const ScheduleEventDrawer = ({
         open={open && step === "edit"}
         onOpenChange={next => !next && goTo(null)}
         onSave={onSave}
+        users={users}
       />
       <AlertDialog
         theme="danger"

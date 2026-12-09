@@ -31,11 +31,11 @@
     "@cyclone-ui/modal": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/state": "workspace:*",
-    "@cyclone-ui/tag-picker": "workspace:*",
     "@cyclone-ui/text-area": "workspace:*",
     "@cyclone-ui/time-picker": "workspace:*",
     "@cyclone-ui/toggle": "workspace:*",
     "@cyclone-ui/toggle-group": "workspace:*",
+    "@cyclone-ui/user-picker": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/use-controllable-state": "catalog:"
   },

@@ -19,7 +19,6 @@
 "use client";
 
 import { Alert } from "@cyclone-ui/alert";
-import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Collapsible } from "@cyclone-ui/collapsible";
@@ -32,7 +31,6 @@ import type { IconProps } from "@cyclone-ui/icons";
 import {
   Clock,
   Close,
-  Email,
   Pencil,
   Reply,
   ReplyAll,
@@ -43,13 +41,13 @@ import {
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
-import { highlightMatches, MultiInput } from "@cyclone-ui/multi-input";
 import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Select } from "@cyclone-ui/select";
 import { Skeleton } from "@cyclone-ui/skeleton";
 import { FormApi } from "@cyclone-ui/state/form";
 import { parse as parseTime, TimePicker } from "@cyclone-ui/time-picker";
+import { UserPicker } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
 import type { ComponentType } from "react";
@@ -69,13 +67,7 @@ import type {
   EmailClientTemplate,
   EmailClientTemplateField
 } from "./types";
-import {
-  getTemplateFields,
-  getTemplateProps,
-  isSameAddress,
-  parseAddress,
-  splitEmailList
-} from "./utils";
+import { getTemplateFields, getTemplateProps, splitEmailList } from "./utils";
 
 /** The form-control focus ring's reach (ring-offset), in px. */
 const RING_INSET = 7;
@@ -154,31 +146,6 @@ const TextField = ({
 
 const NO_CONTACTS: EmailClientContact[] = [];
 
-// Typing or pasting either one ends a recipient.
-const RECIPIENT_SEPARATOR = /[,;]/;
-
-// A contact's avatar in their recipient pill. The card it opens always lists
-// their address.
-const RecipientAvatar = ({ contact }: { contact: EmailClientContact }) => (
-  <Avatar
-    // Fills the `lg` pill (34px in a `sm` field) with a 5px inset.
-    size="xs"
-    name={contact.name}
-    src={contact.avatar}
-    details={{
-      ...contact.details,
-      items: [
-        { icon: Email, label: contact.email },
-        ...(contact.details?.items ?? [])
-      ]
-    }}
-  />
-);
-
-/**
- * A list of recipients, one pill each, that suggests `contacts` by name or
- * address. A recipient that is a contact's address shows their avatar.
- */
 const RecipientField = ({
   name,
   label,
@@ -188,73 +155,12 @@ const RecipientField = ({
 }: ComposeFieldProps & {
   placeholder?: string;
   contacts: readonly EmailClientContact[];
-}) => {
-  const { addresses, findContact } = useMemo(() => {
-    const byAddress = new Map(
-      contacts.map(contact => [contact.email.toLowerCase(), contact])
-    );
-
-    return {
-      addresses: contacts.map(contact => contact.email),
-      // Also finds `Name <address>`, as a reply fills in.
-      findContact: (value: string) =>
-        byAddress.get(parseAddress(value).address.toLowerCase())
-    };
-  }, [contacts]);
-
-  return (
-    <Field name={name} size="sm" required={required}>
-      <Field.Label>{label}</Field.Label>
-      <MultiInput
-        placeholder={placeholder}
-        separator={RECIPIENT_SEPARATOR}
-        // Text typed without Enter is still sent.
-        addOnBlur={true}
-        suggestions={addresses}
-        filterSuggestions={(address, query, recipients) =>
-          !recipients.some(recipient => isSameAddress(recipient, address)) &&
-          `${findContact(address)?.name ?? ""} ${address}`
-            .toLowerCase()
-            .includes(query)
-        }
-        renderSuggestion={(address, query) => {
-          const contact = findContact(address);
-
-          return (
-            <>
-              <Avatar
-                size="xs"
-                name={contact?.name}
-                src={contact?.avatar}
-                aria-hidden={true}
-                marginLeft="lg"
-                marginRight="xl"
-              />
-              <View flex={1} minWidth={0}>
-                <ContextMenu.Item.Text fontWeight="semibold" paddingBottom={0}>
-                  {highlightMatches(contact?.name ?? address, query)}
-                </ContextMenu.Item.Text>
-                <ContextMenu.Item.Text paddingTop={0}>
-                  {highlightMatches(address, query)}
-                </ContextMenu.Item.Text>
-              </View>
-            </>
-          );
-        }}
-        renderTagStart={value => {
-          const contact = findContact(value);
-
-          return contact ? <RecipientAvatar contact={contact} /> : null;
-        }}
-        // Just the name when the address doesn't fit.
-        shortTagText={value =>
-          findContact(value)?.name ?? parseAddress(value).name
-        }
-        tagSize="lg"
-      />
-    </Field>
-  );
-};
+}) => (
+  <Field name={name} size="sm" required={required}>
+    <Field.Label>{label}</Field.Label>
+    <UserPicker placeholder={placeholder} users={contacts} tagSize="lg" />
+  </Field>
+);
 
 const SelectField = ({
   name,
@@ -624,16 +530,8 @@ export const Compose = ({
               </Collapsible.Header>
               <Collapsible.Content padding={RING_INSET} paddingBottom="md">
                 <View gap="4xl">
-                  <RecipientField
-                    name="cc"
-                    label="CC"
-                    contacts={contacts}
-                  />
-                  <RecipientField
-                    name="bcc"
-                    label="BCC"
-                    contacts={contacts}
-                  />
+                  <RecipientField name="cc" label="CC" contacts={contacts} />
+                  <RecipientField name="bcc" label="BCC" contacts={contacts} />
                 </View>
               </Collapsible.Content>
             </Collapsible>
@@ -686,7 +584,12 @@ export const Compose = ({
           )
         )}
         <View gap="xl">
-          <BodyText size="sm" color="emphasis" fontWeight="medium" paddingBottom="lg" paddingHorizontal="2xl">
+          <BodyText
+            size="sm"
+            color="emphasis"
+            fontWeight="medium"
+            paddingBottom="lg"
+            paddingHorizontal="2xl">
             {template ? "Preview" : "Message"}
           </BodyText>
           {!template ? (
@@ -728,7 +631,9 @@ export const Compose = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>Schedule Send</Modal.Title>
-            <Modal.Description>Schedule your email to be sent at a later time.</Modal.Description>
+            <Modal.Description>
+              Schedule your email to be sent at a later time.
+            </Modal.Description>
           </Modal.Header>
           <EmailClientFocusFirstField />
           <Form
@@ -758,7 +663,10 @@ export const Compose = ({
         </Modal.Content>
         <Modal.Footer>
           <Modal.Footer.Actions.Secondary>
-            <Button variant="quaternary" size="sm" onPress={() => setScheduling(false)}>
+            <Button
+              variant="quaternary"
+              size="sm"
+              onPress={() => setScheduling(false)}>
               <Button.Text>Cancel</Button.Text>
             </Button>
           </Modal.Footer.Actions.Secondary>

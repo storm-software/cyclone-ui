@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import type { AvatarDetails } from "@cyclone-ui/avatar";
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
 
 /** A file attached to an email. */
 export interface EmailClientAttachment {
@@ -99,17 +99,7 @@ export interface EmailClientFolder {
 }
 
 /** A person Compose suggests as a recipient. */
-export interface EmailClientContact {
-  name: string;
-  email: string;
-  /** The contact's avatar image URL. The initials of `name` show without one. */
-  avatar?: string;
-  /**
-   * More about the contact, in the card that opens over their avatar in a
-   * recipient. The card always lists their address.
-   */
-  details?: AvatarDetails;
-}
+export type EmailClientContact = UserPickerUser;
 
 /** A mailbox (an email address the client sends and receives for). */
 export interface EmailClientMailbox {

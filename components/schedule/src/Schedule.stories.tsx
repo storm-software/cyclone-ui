@@ -18,6 +18,7 @@
 
 import { Download, Share } from "@cyclone-ui/icons";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
@@ -43,7 +44,7 @@ const EVENTS: ScheduleEvent[] = [
     title: "Roadmap shaping",
     start: at(0, "11:00"),
     end: at(0, "12:30"),
-    attendees: ["Nadia Haddad", "Owen Park"],
+    attendees: ["nadia@example.com", "Owen Park <owen@example.com>"],
     link: "https://meet.example.com/roadmap",
     notes: "Bring the top three bets for next quarter."
   },
@@ -99,6 +100,13 @@ const EVENTS: ScheduleEvent[] = [
   }
 ];
 
+const USERS: UserPickerUser[] = [
+  { name: "Nadia Haddad", email: "nadia@example.com" },
+  { name: "Owen Park", email: "owen@example.com" },
+  { name: "Priya Shah", email: "priya@example.com" },
+  { name: "Marcus Bell", email: "marcus@example.com" }
+];
+
 const meta: Meta<ScheduleProps> = {
   title: "Blocks/Schedule",
   component: Schedule,
@@ -106,6 +114,7 @@ const meta: Meta<ScheduleProps> = {
   args: {
     defaultEvents: EVENTS,
     defaultDate: monday,
+    users: USERS,
     onEventsChange: fn(),
     onEventPress: fn()
   },
@@ -158,6 +167,12 @@ export const Base: Story = {
     await waitFor(async () => expect(name).toHaveFocus());
     await userEvent.type(name, "Launch review");
 
+    // Attendees suggests people by name.
+    await userEvent.type(within(dialog).getByRole("combobox"), "pri");
+    await userEvent.click(
+      await screen.findByRole("option", { name: /Priya Shah/ })
+    );
+
     // A duration moves Ends from Starts (9:00 AM).
     const duration = within(dialog).getByRole("group", { name: "Duration" });
     await expect(
@@ -184,6 +199,7 @@ export const Base: Story = {
     await expect(
       new Date(launch.end).getTime() - new Date(launch.start).getTime()
     ).toBe(2 * 60 * 60 * 1000);
+    await expect(launch.attendees).toEqual(["priya@example.com"]);
   }
 };
 
@@ -264,12 +280,11 @@ export const Weekends: Story = {
   }
 };
 
-// The rail scrolls when the block is shorter than the hours.
-export const AllDay: Story = {
+// A shorter rail fits without scrolling.
+export const WorkingHours: Story = {
   args: {
-    startHour: 0,
-    endHour: 24,
-    height: 640
+    startHour: 8,
+    endHour: 18
   }
 };
 

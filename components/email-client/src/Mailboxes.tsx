@@ -70,6 +70,14 @@ export interface EmailClientMailboxesProps
    * before the New Mailbox button.
    */
   children?: ReactNode;
+  /**
+   * Drops the page's own background (`chromeColor`, `chromeBackground`) and
+   * border, so it sits on whatever is behind it. The list of mailboxes stays
+   * a card, on `surface`.
+   *
+   * @defaultValue false
+   */
+  transparent?: boolean;
 }
 
 /**
@@ -88,6 +96,7 @@ export const Mailboxes = ({
   onCreate,
   onDelete,
   children,
+  transparent = false,
   ...props
 }: EmailClientMailboxesProps) => {
   const formName = `email-client-mailbox-${useId()}`;
@@ -118,14 +127,15 @@ export const Mailboxes = ({
       flex={1}
       {...edges}
       borderColor="hairline"
-      backgroundColor={chromeColor as never}
+      backgroundColor={(transparent ? "transparent" : chromeColor) as never}
+      {...(transparent && { borderWidth: 0 })}
       alignItems="center"
       paddingHorizontal="4xl"
       paddingVertical="12xl max-md:7xl"
       {...props}>
       {/* The page doesn't clip its overflow, so round the background too. */}
       <EmailClientChromeBackground borderRadius={edges.borderRadius}>
-        {chromeBackground}
+        {transparent ? null : chromeBackground}
       </EmailClientChromeBackground>
       <View width="100%" maxWidth={672} gap="7xl">
         <View gap="lg">
@@ -164,7 +174,8 @@ export const Mailboxes = ({
             borderWidth={1}
             borderColor="hairline"
             borderRadius="xl"
-            backgroundColor="canvas"
+            // On a transparent page, still a card apart from what's behind.
+            backgroundColor={transparent ? "surface" : "canvas"}
             overflow="hidden">
             {mailboxes.length > 0 ? (
               <View role="list" aria-label="Mailboxes">

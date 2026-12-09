@@ -890,6 +890,7 @@ A ChatClient block, a team chat modeled on React Bits Pro's Chat 1, with what a 
 - `@cyclone-ui/state`: `workspace:*`
 - `@cyclone-ui/switch`: `workspace:*`
 - `@cyclone-ui/text-area`: `workspace:*`
+- `@cyclone-ui/user-picker`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 - `@tamagui/image`: `catalog:`
 - `@tamagui/use-controllable-state`: `catalog:`
@@ -1747,7 +1748,6 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@cyclone-ui/icons`: `workspace:*`
 - `@cyclone-ui/input`: `workspace:*`
 - `@cyclone-ui/modal`: `workspace:*`
-- `@cyclone-ui/multi-input`: `workspace:*`
 - `@cyclone-ui/navigation-sidebar`: `workspace:*`
 - `@cyclone-ui/pagination`: `workspace:*`
 - `@cyclone-ui/popover`: `workspace:*`
@@ -1766,6 +1766,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@cyclone-ui/toggle-group`: `workspace:*`
 - `@cyclone-ui/tooltip`: `workspace:*`
 - `@cyclone-ui/trace`: `workspace:*`
+- `@cyclone-ui/user-picker`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 - `dompurify`: `catalog:`
 
@@ -3637,10 +3638,13 @@ Isometric line illustrations that answer the pointer, built on the Hairline engi
 | `../../components/illustrations/src/engine/palette.ts` | `file` |  |
 | `../../components/illustrations/src/engine/stage.ts` | `file` |  |
 | `../../components/illustrations/src/ExplodedIllustration.tsx` | `component` |  |
+| `../../components/illustrations/src/FittedIllustration.tsx` | `component` |  |
+| `../../components/illustrations/src/FlagIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/FormatIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/HubIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/KeyboardIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/KeypadIllustration.tsx` | `component` |  |
+| `../../components/illustrations/src/KeystoneIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/LaptopIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/LockersIllustration.tsx` | `component` |  |
 | `../../components/illustrations/src/LoupeIllustration.tsx` | `component` |  |
@@ -5236,11 +5240,11 @@ A large week calendar with an hour rail. Events are blocks sized to their times,
 - `@cyclone-ui/modal`: `workspace:*`
 - `@cyclone-ui/scroll-view`: `workspace:*`
 - `@cyclone-ui/state`: `workspace:*`
-- `@cyclone-ui/tag-picker`: `workspace:*`
 - `@cyclone-ui/text-area`: `workspace:*`
 - `@cyclone-ui/time-picker`: `workspace:*`
 - `@cyclone-ui/toggle`: `workspace:*`
 - `@cyclone-ui/toggle-group`: `workspace:*`
+- `@cyclone-ui/user-picker`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 - `@tamagui/use-controllable-state`: `catalog:`
 
@@ -5609,6 +5613,7 @@ A multi-step wizard built on Tamagui Tabs with a vertical or horizontal header l
 - `@tamagui/stacks`: `catalog:`
 - `@tamagui/tabs`: `catalog:`
 - `@tamagui/text`: `catalog:`
+- `motion`: `catalog:`
 - `react-native-svg`: `catalog:`
 
 ### Development Dependencies
@@ -5957,6 +5962,7 @@ A tabbed interface with Header.Item triggers and Content.Item panels. It offers 
 - `@tamagui/get-font-sized`: `catalog:`
 - `@tamagui/stacks`: `catalog:`
 - `@tamagui/tabs`: `catalog:`
+- `motion`: `catalog:`
 - `react-native-svg`: `catalog:`
 
 ### Development Dependencies
@@ -6591,6 +6597,37 @@ A documentation table that lists properties with their types. Each row expands t
 | --- | --- | --- |
 | `../../components/type-table/src/TypeTable.tsx` | `component` |  |
 | `../../components/type-table/src/TypeTableItemDetails.tsx` | `component` |  |
+
+## @cyclone-ui/user-picker
+
+A UserPicker form control for choosing people: a MultiInput of addresses, one pill each, that suggests `users` by name or address with their avatar. A value that is a user's address (or `Name <address>`) shows their avatar in its pill, which opens a card about them on hover, and just their name when the address doesn't fit. Commas and semicolons separate values, and text typed without Enter is added on blur. Wrapped in a Field, it connects to the form. Use it for recipients, assignees, attendees or any list of people.
+
+- **Name:** `@cyclone-ui/user-picker`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/avatar`: `workspace:*`
+- `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/multi-input`: `workspace:*`
+- `@tamagui/core`: `catalog:`
+
+### Development Dependencies
+
+- `@cyclone-ui/field`: `workspace:*`
+- `@cyclone-ui/form`: `workspace:*`
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/user-picker/src/UserPicker.tsx` | `component` |  |
+| `../../components/user-picker/src/utils.ts` | `file` |  |
 
 ## @cyclone-ui/user-profile
 

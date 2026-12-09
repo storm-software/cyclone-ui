@@ -82,7 +82,7 @@ const [events, setEvents] = useState(initialEvents);
 
 The Week view shows Monday to Friday, or Monday to Sunday with `weekends`. Pressing a day's header opens it in the Day view. In the Day view, Previous and Next skip Saturday and Sunday unless `weekends` is set. Control the date with `date` and `onDateChange`, and the view with `view` and `onViewChange`.
 
-The rail runs from `startHour` (8) to `endHour` (18). Events outside those hours are cut to them or hidden. Give the schedule a `height` and the grid scrolls under the day headers. On narrow screens, start in the Day view with `defaultView="day"`.
+The rail runs from `startHour` (0) to `endHour` (24), so the whole day from 12:00 AM to 11:59 PM is there. Events outside those hours are cut to them or hidden. The schedule is at most 720px tall (set `height` or `maxHeight` to change it), and the grid scrolls under the day headers, opening at `scrollToHour` (8). On narrow screens, start in the Day view with `defaultView="day"`.
 
 ### Event colors
 
@@ -176,7 +176,7 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `Details` | The same events. The play function opens an event's drawer, renames it with the Edit appointment form, and removes it after the confirmation. |
 | `Day` | The Day view. |
 | `Weekends` | The Week view with Saturday and Sunday. |
-| `AllDay` | Hours 0 to 24 in a 640px schedule, so the grid scrolls. |
+| `WorkingHours` | Hours 8 to 18, short enough not to scroll. |
 | `Empty` | No events. |
 | `ChromeBackground` | A [Topographic Background](./topographic-background.md) behind the header. |
 | `ChromeColor` | The header on `sunken`. |
@@ -198,8 +198,9 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `view` | `"day" \| "week"` | None | Setting it makes the view controlled. |
 | `defaultView` | `"day" \| "week"` | `"week"` | The initial view when uncontrolled. |
 | `onViewChange` | `(view: "day" \| "week") => void` | None | Called with the new view. |
-| `startHour` | `number` | `8` | The first hour on the rail. |
-| `endHour` | `number` | `18` | The hour the day ends, after the last one on the rail. |
+| `startHour` | `number` | `0` | The first hour on the rail. |
+| `endHour` | `number` | `24` | The hour the day ends, after the last one on the rail. |
+| `scrollToHour` | `number` | `8` | The hour the grid first scrolls to, when the rail is taller than the schedule. |
 | `weekends` | `boolean` | `false` | Shows Saturday and Sunday. |
 | `onEventPress` | `(event: ScheduleEvent) => void` | None | Called when an event is pressed, as its details drawer opens. |
 | `locale` | `string` | The browser's | The locale for dates and times. |

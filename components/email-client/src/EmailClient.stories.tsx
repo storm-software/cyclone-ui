@@ -561,6 +561,8 @@ interface DemoProps extends Pick<
   settings?: boolean;
   /** Custom header actions. */
   headerActions?: ReactNode;
+  /** Passes `transparent` to the mailboxes page. */
+  transparentMailboxes?: boolean;
 }
 
 const MCP_URL = "https://inbox.northwind.example/mcp";
@@ -675,6 +677,7 @@ const Demo = (props: DemoProps) => {
       <EmailClient.Mailboxes
         chromeColor={props.chromeColor}
         chromeBackground={props.chromeBackground}
+        transparent={props.transparentMailboxes}
         // The stories fill the viewport.
         fullScreen={props.fullScreen ?? true}
         mailboxes={mailboxes}
@@ -2130,6 +2133,14 @@ export const Framed: Story = {
 export const FramedMailboxes: Story = {
   decorators: Framed.decorators,
   render: () => <Demo screen="mailboxes" fullScreen={false} />
+};
+
+/** A `transparent` mailboxes page, on the page's own background. */
+export const TransparentMailboxes: Story = {
+  decorators: Framed.decorators,
+  render: () => (
+    <Demo screen="mailboxes" fullScreen={false} transparentMailboxes />
+  )
 };
 
 /** Custom actions on the mailboxes page, before the New Mailbox button. */

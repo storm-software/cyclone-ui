@@ -187,6 +187,19 @@ const Row = ({
       <style href="cyclone-email-row" precedence="cyclone-ui">
         {ROW_STYLES}
       </style>
+      {email.starred || unread ? (
+        <View
+          aria-hidden={true}
+          theme={email.starred ? "warning" : undefined}
+          position="absolute"
+          top={0}
+          bottom={0}
+          left={0}
+          width={3}
+          pointerEvents="none"
+          backgroundColor={email.starred ? "primary" : "emphasis"}
+        />
+      ) : null}
       <View
         render="button"
         role="button"

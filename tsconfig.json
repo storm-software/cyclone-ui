@@ -307,6 +307,9 @@
       "path": "./components/multi-input"
     },
     {
+      "path": "./components/user-picker"
+    },
+    {
       "path": "./components/overlay"
     },
     {

@@ -5006,6 +5006,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/user-picker",
+      jsx: ["UserPicker"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/user-profile",
       jsx: ["UserProfile"],
       roles: []

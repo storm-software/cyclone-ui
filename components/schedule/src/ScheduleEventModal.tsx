@@ -28,10 +28,11 @@ import { Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import type { ClientFileResult } from "@cyclone-ui/state";
 import { FormApi } from "@cyclone-ui/state/form";
-import { TagPicker } from "@cyclone-ui/tag-picker";
 import { TextArea } from "@cyclone-ui/text-area";
 import { TimePicker } from "@cyclone-ui/time-picker";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
+import type { UserPickerUser } from "@cyclone-ui/user-picker";
+import { UserPicker } from "@cyclone-ui/user-picker";
 import { View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ReactNode } from "react";
@@ -59,6 +60,11 @@ export interface ScheduleEventModalProps {
   event?: ScheduleEvent;
   /** Called with the new event, or the edited one, when the form is saved. */
   onSave: (event: ScheduleEvent) => void;
+  /**
+   * People the Attendees field suggests by name or address. An attendee who
+   * is one of them shows their avatar.
+   */
+  users?: readonly UserPickerUser[];
 }
 
 interface ScheduleEventValues {
@@ -221,7 +227,8 @@ export const ScheduleEventModal = ({
   onOpenChange,
   defaultDate,
   event,
-  onSave
+  onSave,
+  users
 }: ScheduleEventModalProps) => {
   const [open, setOpen] = useControllableState({
     prop: openProp,
@@ -289,9 +296,7 @@ export const ScheduleEventModal = ({
               </Field>
               <Field name="attendees">
                 <Field.Label>Attendees</Field.Label>
-                {/* Ghost pills, like the email client's recipients: the
-                    remove X shows on hover. */}
-                <TagPicker placeholder="Add someone" tagVariant="ghost" />
+                <UserPicker placeholder="Add someone" users={users} />
               </Field>
               <Field name="date" required={true}>
                 <Field.Label>Date</Field.Label>

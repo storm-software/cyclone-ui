@@ -37,7 +37,6 @@
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/modal": "workspace:*",
-    "@cyclone-ui/multi-input": "workspace:*",
     "@cyclone-ui/navigation-sidebar": "workspace:*",
     "@cyclone-ui/pagination": "workspace:*",
     "@cyclone-ui/popover": "workspace:*",
@@ -56,6 +55,7 @@
     "@cyclone-ui/toggle-group": "workspace:*",
     "@cyclone-ui/tooltip": "workspace:*",
     "@cyclone-ui/trace": "workspace:*",
+    "@cyclone-ui/user-picker": "workspace:*",
     "@tamagui/core": "catalog:",
     "dompurify": "catalog:"
   },
