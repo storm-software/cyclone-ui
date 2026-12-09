@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.147](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.147) (12/09/2026)
+
+### Bug Fixes
+
+- **change-ticket:** Clean up display of change ticket and kanban board ([03ac217cc](https://github.com/storm-software/cyclone-ui/commit/03ac217cc))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.144**
+- Updated **field** to **v0.5.147**
+- Updated **form** to **v0.9.139**
+- Updated **helpers** to **v0.3.137**
+- Updated **icons** to **v0.0.138**
+- Updated **submit-button** to **v0.0.77**
+
 ## [0.6.146](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.146) (12/09/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.139](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.139) (12/09/2026)
+
+### Bug Fixes
+
+- **change-ticket:** Clean up display of change ticket and kanban board ([03ac217cc](https://github.com/storm-software/cyclone-ui/commit/03ac217cc))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.74**
+- Updated **body-text** to **v0.5.135**
+- Updated **heading-text** to **v0.5.136**
+- Updated **icons** to **v0.0.138**
+- Updated **progress** to **v0.5.135**
+- Updated **utilities** to **v0.0.2**
+
 ## [0.4.138](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.138) (12/09/2026)
 
 ### Updated Dependencies

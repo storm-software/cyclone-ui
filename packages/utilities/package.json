@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/utilities",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": false,
   "description": "Shared formatting helpers for Cyclone UI. formatRelativeTime describes a date relative to now, such as \"3 days ago\", \"yesterday\" or \"in 2 hours\".",
   "repository": {
@@ -10,7 +10,9 @@
   },
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "require": {

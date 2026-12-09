@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Search Input
 
+## [0.1.149](https://github.com/storm-software/cyclone-ui/releases/tag/search-input%400.1.149) (12/09/2026)
+
+### Bug Fixes
+
+- **change-ticket:** Clean up display of change ticket and kanban board ([03ac217cc](https://github.com/storm-software/cyclone-ui/commit/03ac217cc))
+
+### Updated Dependencies
+
+- Updated **context-menu** to **v0.0.136**
+- Updated **field** to **v0.5.147**
+- Updated **form** to **v0.9.139**
+- Updated **helpers** to **v0.3.137**
+- Updated **icons** to **v0.0.138**
+- Updated **input** to **v0.6.147**
+
 ## [0.1.148](https://github.com/storm-software/cyclone-ui/releases/tag/search-input%400.1.148) (12/09/2026)
 
 ### Updated Dependencies

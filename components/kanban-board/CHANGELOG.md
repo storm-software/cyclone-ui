@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Kanban Board
 
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.3) (12/09/2026)
+
+### Bug Fixes
+
+- **change-ticket:** Clean up display of change ticket and kanban board ([03ac217cc](https://github.com/storm-software/cyclone-ui/commit/03ac217cc))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.74**
+- Updated **body-text** to **v0.5.135**
+- Updated **change-ticket** to **v0.0.3**
+- Updated **icons** to **v0.0.138**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.2) (12/09/2026)
 
 ### Features

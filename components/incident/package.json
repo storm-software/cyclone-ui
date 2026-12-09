@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/incident",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "type": "module",
   "description": "An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.",
   "repository": {

@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Text Area
 
+## [0.1.148](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.148) (12/09/2026)
+
+### Bug Fixes
+
+- **change-ticket:** Clean up display of change ticket and kanban board ([03ac217cc](https://github.com/storm-software/cyclone-ui/commit/03ac217cc))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.147**
+- Updated **form** to **v0.9.139**
+- Updated **helpers** to **v0.3.137**
+- Updated **input** to **v0.6.147**
+- Updated **scroll-view** to **v0.5.143**
+
 ## [0.1.147](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.147) (12/09/2026)
 
 ### Updated Dependencies

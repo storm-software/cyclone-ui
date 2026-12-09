@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Subagent
 
+## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.37) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.135**
+- Updated **icons** to **v0.0.138**
+- Updated **tag** to **v0.0.138**
+- Updated **tool** to **v0.0.37**
+- Updated **trace** to **v0.0.37**
+
 ## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/subagent%400.0.36) (12/09/2026)
 
 ### Updated Dependencies
