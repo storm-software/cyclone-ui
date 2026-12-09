@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Container
 
+## [0.6.139](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.139) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.134**
+- Updated **icons** to **v0.0.135**
+
 ## [0.6.138](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.138) (12/09/2026)
 
 ### Updated Dependencies

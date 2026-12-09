@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Previous Button
 
+## [0.5.141](https://github.com/storm-software/cyclone-ui/releases/tag/previous-button%400.5.141) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.141**
+- Updated **icons** to **v0.0.135**
+
 ## [0.5.140](https://github.com/storm-software/cyclone-ui/releases/tag/previous-button%400.5.140) (12/09/2026)
 
 ### Updated Dependencies

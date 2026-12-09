@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Time Picker
 
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/time-picker%400.0.131) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.132**
+- Updated **button** to **v0.6.141**
+- Updated **field** to **v0.5.144**
+- Updated **form** to **v0.9.136**
+- Updated **helpers** to **v0.3.134**
+- Updated **icons** to **v0.0.135**
+- Updated **input** to **v0.6.144**
+- Updated **popover** to **v0.5.143**
+
 ## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/time-picker%400.0.130) (12/09/2026)
 
 ### Updated Dependencies
