@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/avatar",
-  "version": "0.0.71",
+  "version": "0.0.72",
   "private": false,
   "description": "An Avatar that shows an image at a fixed size, round or with rounded corners, and falls back to the person's initials or an icon while the image loads or when it is missing. A status prop adds a Badge dot on the bottom-right edge, cut out of the avatar by a transparent ring. A details prop turns the avatar into a button that opens a hover card about the person (on hover, keyboard focus or press): a status message row at the top, a larger avatar with an action button, the username and name, a bio, and rows of facts with icons. An editable avatar reveals an upload button on hover, then opens a crop modal (drag to pan, slider to zoom, over a grid with stronger center lines) and passes the cropped square image to onUpload. An AvatarGroup overlaps avatars in a row, each ringed in the color behind the group, closer or farther apart (spacing, which can change on hover), and ends with a +N count of the people left out, its own or past max.",
   "repository": {

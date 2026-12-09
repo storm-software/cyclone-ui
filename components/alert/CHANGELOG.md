@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Alert
 
+## [0.4.143](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.143) (12/09/2026)
+
+### Features
+
+- **file-manager:** Added gallery view to File Manager component ([486dd9b5b](https://github.com/storm-software/cyclone-ui/commit/486dd9b5b))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.133**
+- Updated **button** to **v0.6.142**
+- Updated **collapsible** to **v0.3.137**
+- Updated **container** to **v0.6.140**
+- Updated **heading-text** to **v0.5.134**
+- Updated **icons** to **v0.0.136**
+
 ## [0.4.142](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.142) (12/09/2026)
 
 ### Features

@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.136) (12/09/2026)
+
+### Bug Fixes
+
+- **file-manager:** Added gallery view to files display section ([7ee8a1335](https://github.com/storm-software/cyclone-ui/commit/7ee8a1335))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.135**
+
 ## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.135) (12/09/2026)
 
 ### Updated Dependencies

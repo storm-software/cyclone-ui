@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Circular Progress
 
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.131) (12/09/2026)
+
+### Features
+
+- **file-manager:** Added gallery view to File Manager component ([486dd9b5b](https://github.com/storm-software/cyclone-ui/commit/486dd9b5b))
+
 ## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.130) (12/09/2026)
 
 ### Features

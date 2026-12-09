@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Progress
 
+## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.133) (12/09/2026)
+
+### Features
+
+- **file-manager:** Added gallery view to File Manager component ([486dd9b5b](https://github.com/storm-software/cyclone-ui/commit/486dd9b5b))
+
 ## [0.5.132](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.132) (12/09/2026)
 
 ### Features

@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.143](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.143) (12/09/2026)
+
+### Features
+
+- **file-manager:** Added gallery view to File Manager component ([486dd9b5b](https://github.com/storm-software/cyclone-ui/commit/486dd9b5b))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.133**
+- Updated **button** to **v0.6.142**
+- Updated **container** to **v0.6.140**
+- Updated **heading-text** to **v0.5.134**
+- Updated **overlay** to **v0.0.120**
+
 ## [0.3.142](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.142) (12/09/2026)
 
 ### Features

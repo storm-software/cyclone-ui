@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Navigation Sidebar
 
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.78) (12/09/2026)
+
+### Features
+
+- **file-manager:** Added gallery view to File Manager component ([486dd9b5b](https://github.com/storm-software/cyclone-ui/commit/486dd9b5b))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.72**
+- Updated **body-text** to **v0.5.133**
+- Updated **icons** to **v0.0.136**
+- Updated **kbd** to **v0.0.89**
+- Updated **scroll-view** to **v0.5.141**
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.77) (12/09/2026)
 
 ### Features
