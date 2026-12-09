@@ -194,6 +194,9 @@ export interface AvatarProps extends Omit<
   GetProps<typeof TamaguiAvatar>,
   "size" | "children" | "color"
 > {
+  /** Content laid over the avatar, under its status dot, such as an overlay button filling it. */
+  children?: ReactNode;
+
   /** The image URL. The fallback shows while it loads, and when it is missing or fails. */
   src?: string | null;
 
@@ -273,6 +276,7 @@ export const Avatar = ({
   onUpload,
   details,
   agent = false,
+  children,
   ...props
 }: AvatarProps) => {
   const group = use(AvatarGroupContext);
@@ -453,6 +457,7 @@ export const Avatar = ({
           />
         </>
       )}
+      {children}
       {status && (
         // Fills the frame, so the dot is placed on the frame's corner.
         <Badge

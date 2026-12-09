@@ -61,7 +61,7 @@ import { PromptMessage } from "@cyclone-ui/prompt-message";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
 import { Switch } from "@cyclone-ui/switch";
 import { TextArea } from "@cyclone-ui/text-area";
-import type { ViewProps } from "@tamagui/core";
+import type { MediaQueryKey, ViewProps } from "@tamagui/core";
 import { Text, useMedia, View, withStaticProperties } from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import { useControllableState } from "@tamagui/use-controllable-state";
@@ -306,16 +306,23 @@ export interface ChatClientProps extends ViewProps {
   chromeBackground?: ReactNode;
   /**
    * Fills the page edge to edge: drops the outer border and rounded corners,
-   * for a full-screen layout.
+   * for a full-screen layout. A media query key, such as `"max-sm"`, does so
+   * only under that query, in CSS, so server-rendered HTML already matches.
    *
    * @defaultValue false
    */
-  fullScreen?: boolean;
+  fullScreen?: boolean | MediaQueryKey;
   /**
    * Custom header actions, such as `ChatClient.HeaderAction`s, shown in the
    * open channel's header before its menu (not for invitations).
    */
   children?: ReactNode;
+  /**
+   * Header actions for the whole client, such as `ChatClient.Action`s (a
+   * full-screen toggle), shown after the channel's menu whatever is open: a
+   * channel, an invitation or nothing.
+   */
+  actions?: ReactNode;
 }
 
 const NO_CHANNELS: ChatClientChannel[] = [];
@@ -476,6 +483,12 @@ const IconButton = ({ label, children, ...props }: IconButtonProps) => (
     <Button.Icon>{children}</Button.Icon>
   </Button>
 );
+
+/**
+ * A small ghost icon button with a tooltip, for `actions`. Its child is the
+ * icon.
+ */
+export const ChatClientAction = IconButton;
 
 // The open channel, for the custom header actions.
 const HeaderChannelContext = createContext<ChatClientChannel | null>(null);
@@ -1148,9 +1161,10 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
                 return (
                   <Button
                     key={reaction.key}
-                    variant={reacted ? "outlined" : "surface"}
-                    size="sm"
+                    variant={reacted ? "outlined" : "ghost"}
+                    size="xs"
                     flexGrow={0}
+                    paddingHorizontal="xl"
                     tooltip={label}
                     aria-label={label}
                     aria-pressed={reacted}
@@ -1852,6 +1866,7 @@ const ChatClientRoot = ({
   chromeBackground,
   fullScreen = false,
   children,
+  actions,
   ...props
 }: ChatClientProps) => {
   const [channels, setChannels] = useControllableState({
@@ -2320,8 +2335,14 @@ const ChatClientRoot = ({
         flexDirection="row"
         minHeight={0}
         overflow="hidden"
-        borderRadius={fullScreen ? 0 : "container"}
-        borderWidth={fullScreen ? 0 : 1}
+        {...(fullScreen === true
+          ? { borderRadius: 0, borderWidth: 0 }
+          : fullScreen
+            ? {
+                borderRadius: `container ${fullScreen}:0px`,
+                borderWidth: `1px ${fullScreen}:0px`
+              }
+            : { borderRadius: "container", borderWidth: 1 })}
         borderColor="hairline"
         backgroundColor={chromeColor as never}
         {...props}>
@@ -2520,136 +2541,143 @@ const ChatClientRoot = ({
                 </>
               ) : null}
             </View>
-            {active && !active.invite ? (
+            {(active && !active.invite) || actions ? (
               <View
                 flexDirection="row"
                 alignItems="center"
                 gap="xl"
                 marginLeft="auto">
-                {onCallPress ? (
-                  active.callActive ? (
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      flexGrow={0}
-                      onPress={() => onCallPress(active)}>
-                      <Button.Icon>
-                        <Phone />
-                      </Button.Icon>
-                      <Button.Text>Join call</Button.Text>
-                    </Button>
-                  ) : (
-                    <IconButton
-                      label="Start call"
-                      onPress={() => onCallPress(active)}>
-                      <Phone />
-                    </IconButton>
-                  )
-                ) : null}
-                {onSearchPress ? (
-                  <IconButton
-                    label="Search messages"
-                    onPress={() => onSearchPress(active)}>
-                    <Search />
-                  </IconButton>
-                ) : null}
-                {onPinnedPress ? (
-                  <IconButton
-                    label="Pinned messages"
-                    onPress={() => onPinnedPress(active)}>
-                    <Pin />
-                  </IconButton>
-                ) : null}
-                {onMembersPress ? (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    circular={active.memberCount === undefined}
-                    flexGrow={0}
-                    tooltip="Members"
-                    aria-label={
-                      active.memberCount === undefined
-                        ? "Members"
-                        : `Members, ${active.memberCount}`
-                    }
-                    onPress={() => onMembersPress(active)}>
-                    <Button.Icon>
-                      <Account />
-                    </Button.Icon>
-                    {active.memberCount === undefined ? null : (
-                      <Button.Text>{active.memberCount}</Button.Text>
-                    )}
-                  </Button>
-                ) : null}
-                <HeaderChannelContext value={active}>
-                  {children}
-                </HeaderChannelContext>
-                {onMutedChange ||
-                canEditChannel ||
-                onSettingsPress ||
-                onLeaveChannel ? (
-                  <ContextMenu
-                    size="sm"
-                    placement="bottom-end"
-                    open={menuOpen}
-                    onOpenChange={setMenuOpen}
-                    onValueChange={(value: string) => {
-                      setMenuOpen(false);
-                      menuOpensDialogRef.current =
-                        value === "edit" || value === "leave";
-                      if (value === "mute") {
-                        void toggleMuted(active);
-                      } else if (value === "edit") {
-                        setChannelDialog({ open: true, channel: active });
-                      } else if (value === "settings") {
-                        onSettingsPress?.(active);
-                      } else {
-                        leave(active);
-                      }
-                    }}>
-                    <ContextMenu.Trigger asChild={true}>
-                      <IconButton label="Channel options">
-                        <DotsHorizontal />
+                {active && !active.invite ? (
+                  <>
+                    {onCallPress ? (
+                      active.callActive ? (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          flexGrow={0}
+                          onPress={() => onCallPress(active)}>
+                          <Button.Icon>
+                            <Phone />
+                          </Button.Icon>
+                          <Button.Text>Join call</Button.Text>
+                        </Button>
+                      ) : (
+                        <IconButton
+                          label="Start call"
+                          onPress={() => onCallPress(active)}>
+                          <Phone />
+                        </IconButton>
+                      )
+                    ) : null}
+                    {onSearchPress ? (
+                      <IconButton
+                        label="Search messages"
+                        onPress={() => onSearchPress(active)}>
+                        <Search />
                       </IconButton>
-                    </ContextMenu.Trigger>
-                    <ContextMenu.Content
-                      onCloseAutoFocus={event => {
-                        if (menuOpensDialogRef.current) {
-                          menuOpensDialogRef.current = false;
-                          event.cancel();
+                    ) : null}
+                    {onPinnedPress ? (
+                      <IconButton
+                        label="Pinned messages"
+                        onPress={() => onPinnedPress(active)}>
+                        <Pin />
+                      </IconButton>
+                    ) : null}
+                    {onMembersPress ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        circular={active.memberCount === undefined}
+                        flexGrow={0}
+                        tooltip="Members"
+                        aria-label={
+                          active.memberCount === undefined
+                            ? "Members"
+                            : `Members, ${active.memberCount}`
                         }
-                      }}>
-                      <ContextMenu.Content.ScrollView>
-                        {onMutedChange ? (
-                          <ContextMenu.Item value="mute">
-                            <ContextMenu.Item.Text>
-                              {active.muted ? "Unmute" : "Mute"}
-                            </ContextMenu.Item.Text>
-                          </ContextMenu.Item>
-                        ) : null}
-                        {canEditChannel ? (
-                          <ContextMenu.Item value="edit">
-                            <ContextMenu.Item.Text>
-                              Edit channel
-                            </ContextMenu.Item.Text>
-                          </ContextMenu.Item>
-                        ) : null}
-                        {onSettingsPress ? (
-                          <ContextMenu.Item value="settings">
-                            <ContextMenu.Item.Text>
-                              Settings
-                            </ContextMenu.Item.Text>
-                          </ContextMenu.Item>
-                        ) : null}
-                        {onLeaveChannel ? (
-                          <ContextMenu.Item value="leave" theme="danger">
-                            <ContextMenu.Item.Text>Leave</ContextMenu.Item.Text>
-                          </ContextMenu.Item>
-                        ) : null}
-                      </ContextMenu.Content.ScrollView>
-                    </ContextMenu.Content>
-                  </ContextMenu>
+                        onPress={() => onMembersPress(active)}>
+                        <Button.Icon>
+                          <Account />
+                        </Button.Icon>
+                        {active.memberCount === undefined ? null : (
+                          <Button.Text>{active.memberCount}</Button.Text>
+                        )}
+                      </Button>
+                    ) : null}
+                    <HeaderChannelContext value={active}>
+                      {children}
+                    </HeaderChannelContext>
+                    {onMutedChange ||
+                    canEditChannel ||
+                    onSettingsPress ||
+                    onLeaveChannel ? (
+                      <ContextMenu
+                        size="sm"
+                        placement="bottom-end"
+                        open={menuOpen}
+                        onOpenChange={setMenuOpen}
+                        onValueChange={(value: string) => {
+                          setMenuOpen(false);
+                          menuOpensDialogRef.current =
+                            value === "edit" || value === "leave";
+                          if (value === "mute") {
+                            void toggleMuted(active);
+                          } else if (value === "edit") {
+                            setChannelDialog({ open: true, channel: active });
+                          } else if (value === "settings") {
+                            onSettingsPress?.(active);
+                          } else {
+                            leave(active);
+                          }
+                        }}>
+                        <ContextMenu.Trigger asChild={true}>
+                          <IconButton label="Channel options">
+                            <DotsHorizontal />
+                          </IconButton>
+                        </ContextMenu.Trigger>
+                        <ContextMenu.Content
+                          onCloseAutoFocus={event => {
+                            if (menuOpensDialogRef.current) {
+                              menuOpensDialogRef.current = false;
+                              event.cancel();
+                            }
+                          }}>
+                          <ContextMenu.Content.ScrollView>
+                            {onMutedChange ? (
+                              <ContextMenu.Item value="mute">
+                                <ContextMenu.Item.Text>
+                                  {active.muted ? "Unmute" : "Mute"}
+                                </ContextMenu.Item.Text>
+                              </ContextMenu.Item>
+                            ) : null}
+                            {canEditChannel ? (
+                              <ContextMenu.Item value="edit">
+                                <ContextMenu.Item.Text>
+                                  Edit channel
+                                </ContextMenu.Item.Text>
+                              </ContextMenu.Item>
+                            ) : null}
+                            {onSettingsPress ? (
+                              <ContextMenu.Item value="settings">
+                                <ContextMenu.Item.Text>
+                                  Settings
+                                </ContextMenu.Item.Text>
+                              </ContextMenu.Item>
+                            ) : null}
+                            {onLeaveChannel ? (
+                              <ContextMenu.Item value="leave" theme="danger">
+                                <ContextMenu.Item.Text>
+                                  Leave
+                                </ContextMenu.Item.Text>
+                              </ContextMenu.Item>
+                            ) : null}
+                          </ContextMenu.Content.ScrollView>
+                        </ContextMenu.Content>
+                      </ContextMenu>
+                    ) : null}
+                  </>
                 ) : null}
+                {actions}
               </View>
             ) : null}
           </View>
@@ -2915,10 +2943,12 @@ const ChatClientRoot = ({
  * header's menu button, and a thread covers the messages. Drag the sidebar's
  * edge, or the line above the composer, to resize them (or focus it and use
  * the arrow keys, Home and End). It fills its container, which must have a
- * height. Children are custom header actions, such as
+ * height. Children are custom header actions for the open channel, such as
  * `ChatClient.HeaderAction`s (`ChatClientHeaderAction` in React Server
- * Components, where `ChatClient.HeaderAction` is undefined).
+ * Components, where `ChatClient.HeaderAction` is undefined); `actions` are
+ * for the whole client, such as `ChatClient.Action`s (`ChatClientAction`).
  */
 export const ChatClient = withStaticProperties(ChatClientRoot, {
-  HeaderAction: ChatClientHeaderAction
+  HeaderAction: ChatClientHeaderAction,
+  Action: ChatClientAction
 });

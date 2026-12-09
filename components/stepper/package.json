@@ -29,6 +29,7 @@
     "@tamagui/stacks": "catalog:",
     "@tamagui/tabs": "catalog:",
     "@tamagui/text": "catalog:",
+    "motion": "catalog:",
     "react-native-svg": "catalog:"
   },
   "devDependencies": {

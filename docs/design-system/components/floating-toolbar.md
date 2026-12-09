@@ -130,7 +130,7 @@ The examples are the stories in [`FloatingToolbar.stories.tsx`](../../../compone
 
 ### FloatingToolbar.TableOfContents
 
-It also accepts the [Collapsible](./collapsible.md) props, except `children` and `value`. It sets `variant="ghost"`, `bordered={false}`, and `direction="up"`. You can override them.
+It also accepts the [Collapsible](./collapsible.md) props, except `children` and `value`. It sets `variant="ghost"`, `borderless={true}`, and `direction="up"`. You can override them.
 
 | Prop                   | Type                                                  | Default          | Description                                                                 |
 | ---------------------- | ----------------------------------------------------- | ---------------- | --------------------------------------------------------------------------- |

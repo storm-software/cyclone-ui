@@ -156,6 +156,22 @@ Add your own buttons as children. `ChatClient.HeaderAction` is a small ghost ico
 </ChatClient>
 ```
 
+Buttons for the whole client, such as a full-screen toggle, go in `actions` instead. They show after the menu whatever is open: a channel, an invitation, or nothing. `ChatClient.Action` (`ChatClientAction` in React Server Components) is the same small ghost icon button, and its `onPress` is the Button's own.
+
+```tsx
+<ChatClient
+  defaultChannels={channels}
+  fullScreen={fullScreen}
+  actions={
+    <ChatClient.Action label="Full screen" aria-pressed={fullScreen} onPress={toggleFullScreen}>
+      <Fullscreen />
+    </ChatClient.Action>
+  }
+/>
+```
+
+`fullScreen` also takes a media query key, such as `"max-sm"`, to fill the page edge to edge only under that query. It is applied in CSS, so server-rendered HTML already matches on phones.
+
 A `readOnly` channel shows a note in place of the composer: "You can't send messages in this channel." for `true`, or your own text or element, such as a link to the channel that replaced it.
 
 ### Connecting a Matrix server
@@ -242,6 +258,10 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `ResizePanels` | The play function resizes the sidebar and the composer with the keyboard and by dragging. |
 | `HeaderActions` | Two `ChatClient.HeaderAction` children. The play function presses Start video call and checks that it receives the open channel. |
 | `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
+| `ResponsiveFullScreen` | `fullScreen="max-sm"` on a wide screen. The play function checks the border is still drawn. |
+| `ResponsiveFullScreenMobile` | `fullScreen="max-sm"` on a phone. The play function checks the border is gone. |
+| `Actions` | A Full screen `ChatClient.Action` in `actions`. The play function presses it. |
+| `ActionsWithoutChannels` | `actions` with no channel open. The play function checks the action shows without the channel's menu. |
 
 ## Props
 
@@ -284,7 +304,12 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. |
 | `chromeBackground` | `ReactNode` | None | An element drawn behind the chrome, such as a `TopographicBackground`. |
 | `children` | `ReactNode` | None | Custom header actions, such as `ChatClient.HeaderAction`s, before the header's menu. |
-| `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |
+| `actions` | `ReactNode` | None | Header actions for the whole client, such as `ChatClient.Action`s, after the header's menu, whatever is open. |
+| `fullScreen` | `boolean \| MediaQueryKey` | `false` | Fills the page edge to edge, without the outer border and rounded corners. A media query key, such as `"max-sm"`, does so only under that query, in CSS. |
+
+### ChatClient.Action
+
+`ChatClient.Action` (`ChatClientAction`) accepts the [Button](./button.md) props and a required `label`, the tooltip and accessible name. Its child is the icon. Pass it in `actions`.
 
 ### ChatClient.HeaderAction
 

@@ -72,7 +72,7 @@ A package containing the Accordion component used by Storm Software
 - Compound API: `Accordion`, `Accordion.Item`, `Accordion.Item.Header`, `Accordion.Item.Header.Heading` and `Accordion.Item.Content`.
 - Opens one item (`single`) or many items (default).
 - Seven variants: `sunken`, `canvas`, `surface`, `elevated`, `floating`, `outlined` and `ghost`.
-- Options for `bordered`, `separated` and `numbered` items.
+- Options for `borderless`, `separated` and `numbered` items.
 - A `toggle` or `chevron` icon, on the `left` or `right` side.
 - Content that opens `up` or `down`.
 

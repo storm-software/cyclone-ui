@@ -487,25 +487,28 @@ export const ChatWidget = ({
                     overlap="circular"
                     // Its ring over the next avatar.
                     {...(expanded ? { zIndex: 1 } : {})}>
-                    <Button
-                      data-chat-id={chat.id}
-                      variant="ghost"
-                      size="10xl"
-                      circular={true}
-                      tight={true}
-                      tooltip={chat.name}
-                      aria-label={unreadLabel(chat.name, unread)}
-                      aria-expanded={expanded}
-                      // Spread: an undefined prop would replace the focus ring.
-                      {...(expanded ? { boxShadow: "ring" } : {})}
-                      onPress={() => open(expanded ? null : chat.id)}>
-                      <Avatar
-                        src={chat.src}
-                        name={chat.name}
-                        agent={chat.agent}
-                        aria-hidden={true}
+                    {/* The button fills the avatar, under its status dot: around
+                        it, the button's `overflow: hidden` circle would clip the
+                        dot, which sits over the avatar's edge. */}
+                    <Avatar src={chat.src} name={chat.name} agent={chat.agent}>
+                      <Button
+                        data-chat-id={chat.id}
+                        variant="ghost"
+                        size="10xl"
+                        circular={true}
+                        tight={true}
+                        position="absolute"
+                        inset={0}
+                        width="100%"
+                        height="100%"
+                        tooltip={chat.name}
+                        aria-label={unreadLabel(chat.name, unread)}
+                        aria-expanded={expanded}
+                        // Spread: an undefined prop would replace the focus ring.
+                        {...(expanded ? { boxShadow: "ring" } : {})}
+                        onPress={() => open(expanded ? null : chat.id)}
                       />
-                    </Button>
+                    </Avatar>
                   </Badge>
                 );
               })}

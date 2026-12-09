@@ -280,6 +280,7 @@ const AGENT_MESSAGES: EmailClientAgentMessage[] = [
   {
     id: "m1",
     role: "user",
+    createdAt: new Date(Date.now() - 4 * 60_000).toISOString(),
     parts: [
       {
         type: "text",
@@ -290,6 +291,7 @@ const AGENT_MESSAGES: EmailClientAgentMessage[] = [
   {
     id: "m2",
     role: "assistant",
+    createdAt: new Date(Date.now() - 3 * 60_000).toISOString(),
     parts: [
       { type: "tool-get_email", state: "output-available" },
       { type: "tool-draft_reply", state: "output-available" },
@@ -687,8 +689,9 @@ const Demo = (props: DemoProps) => {
         }}
         onDelete={mailbox =>
           setMailboxes(list => list.filter(item => item.id !== mailbox.id))
-        }
-      />
+        }>
+        {props.headerActions}
+      </EmailClient.Mailboxes>
     );
   }
 
@@ -961,7 +964,12 @@ const Demo = (props: DemoProps) => {
             const id = Date.now();
             setMessages(list => [
               ...list,
-              { id: `u${id}`, role: "user", parts: [{ type: "text", text }] }
+              {
+                id: `u${id}`,
+                role: "user",
+                createdAt: new Date().toISOString(),
+                parts: [{ type: "text", text }]
+              }
             ]);
             setStatus("submitted");
             await delay(900);
@@ -973,6 +981,7 @@ const Demo = (props: DemoProps) => {
               {
                 id: `a${id}`,
                 role: "assistant",
+                createdAt: new Date().toISOString(),
                 parts: [
                   { type: "tool-list_emails", state: "output-available" },
                   {
@@ -2121,4 +2130,78 @@ export const Framed: Story = {
 export const FramedMailboxes: Story = {
   decorators: Framed.decorators,
   render: () => <Demo screen="mailboxes" fullScreen={false} />
+};
+
+/** Custom actions on the mailboxes page, before the New Mailbox button. */
+export const MailboxesHeaderActions: Story = {
+  render: () => (
+    <Demo
+      screen="mailboxes"
+      headerActions={
+        <EmailClient.HeaderAction
+          label="Notifications"
+          onPress={onNotifications}>
+          <Bell />
+        </EmailClient.HeaderAction>
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole("button", { name: "Notifications" });
+
+    // In the title row, beside New Mailbox.
+    await expect(
+      canvas.getByRole("button", { name: "New Mailbox" }).parentElement
+    ).toContainElement(button);
+    onNotifications.mockClear();
+    await userEvent.click(button);
+    await expect(onNotifications).toHaveBeenCalledTimes(1);
+  }
+};
+
+// Story tsconfigs have no DOM lib.
+const borderWidth = (element: unknown) =>
+  (
+    globalThis as unknown as {
+      getComputedStyle: (element: unknown) => { borderTopWidth: string };
+    }
+  ).getComputedStyle(element).borderTopWidth;
+
+/**
+ * `fullScreen="max-sm"`: framed on wider screens and edge to edge on phones,
+ * in CSS, so server-rendered HTML already matches. The client takes the same
+ * values.
+ */
+export const ResponsiveFullScreen: Story = {
+  decorators: [
+    Story => (
+      <View flex={1} minHeight={0} padding="xl max-sm:0px">
+        <Story />
+      </View>
+    )
+  ],
+  render: () => (
+    <EmailClient.Mailboxes
+      mailboxes={MAILBOXES}
+      fullScreen="max-sm"
+      testID="mailboxes"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(
+      borderWidth(within(canvasElement).getByTestId("mailboxes"))
+    ).toBe("1px");
+  }
+};
+
+/** `fullScreen="max-sm"` on a phone: no border or rounded corners. */
+export const ResponsiveFullScreenMobile: Story = {
+  ...ResponsiveFullScreen,
+  globals: { viewport: { value: "mobile2" } },
+  play: async ({ canvasElement }) => {
+    await expect(
+      borderWidth(within(canvasElement).getByTestId("mailboxes"))
+    ).toBe("0px");
+  }
 };

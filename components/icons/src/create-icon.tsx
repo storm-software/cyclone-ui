@@ -252,7 +252,7 @@ export function createIcon(
       <IconBody
         key={resolvedVariant}
         elements={variants[resolvedVariant]!}
-        animated={animated}
+        animated={variant === "loop" ? true : animated}
       />
     );
 

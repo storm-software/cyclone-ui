@@ -135,12 +135,12 @@ const ACCORDION_SIZES = {
  */
 const AccordionSurface = ({
   variant,
-  bordered,
+  borderless,
   shadowStyle,
   glass,
   noise,
   accented
-}: Pick<AccordionContextProps, "variant" | "bordered"> &
+}: Pick<AccordionContextProps, "variant" | "borderless"> &
   Omit<ContainerSurfaceProps, "variant">) =>
   variant === "ghost" ? null : (
     <ContainerBackground
@@ -149,7 +149,7 @@ const AccordionSurface = ({
       glass={glass}
       noise={noise}
       accented={accented}
-      {...(!bordered && { borderWidth: 0 })}
+      {...(borderless && { borderWidth: 0 })}
     />
   );
 
@@ -181,7 +181,7 @@ export interface AccordionContextProps extends Omit<
   open: string[];
   setOpen: (open: string[]) => void;
   variant: AccordionVariant;
-  bordered: boolean;
+  borderless: boolean;
   separated: boolean;
   single: boolean;
   numbered: boolean;
@@ -196,7 +196,7 @@ export const AccordionContext = createStyledContext<
   | "open"
   | "setOpen"
   | "variant"
-  | "bordered"
+  | "borderless"
   | "separated"
   | "single"
   | "numbered"
@@ -213,7 +213,7 @@ export const AccordionContext = createStyledContext<
     open: [],
     setOpen: (_open: string[]) => {},
     variant: "surface",
-    bordered: true,
+    borderless: false,
     separated: false,
     single: false,
     numbered: false,
@@ -225,7 +225,7 @@ export const AccordionContext = createStyledContext<
   {
     // Only the keys that styled consumers declare as variants; v3 forwards every
     // injected context key that is not a variant to the DOM element.
-    keys: ["variant", "bordered", "separated", "direction"]
+    keys: ["variant", "borderless", "separated", "direction"]
   }
 );
 
@@ -265,8 +265,8 @@ const AccordionGroup = styled(YGroup, {
         boxShadow: "none"
       }
     },
-    bordered: {
-      false: {
+    borderless: {
+      true: {
         borderWidth: 0
       }
     }
@@ -279,7 +279,7 @@ const AccordionFrameImpl = forwardRef<
   BaseAccordionProps &
     Omit<ContainerSurfaceProps, "variant"> & {
       variant?: AccordionVariant;
-      bordered?: boolean;
+      borderless?: boolean;
       separated?: boolean;
       single?: boolean;
       numbered?: boolean;
@@ -295,7 +295,7 @@ const AccordionFrameImpl = forwardRef<
       children,
       type = "multiple",
       variant = "surface",
-      bordered = true,
+      borderless = false,
       separated = false,
       single = false,
       numbered = false,
@@ -347,7 +347,7 @@ const AccordionFrameImpl = forwardRef<
         open={value === undefined ? open : getOpenValues(value)}
         setOpen={setOpen}
         variant={variant}
-        bordered={bordered}
+        borderless={borderless}
         separated={separated}
         single={isSingle}
         numbered={numbered}
@@ -388,7 +388,7 @@ const AccordionFrameImpl = forwardRef<
           {!separated && (
             <AccordionSurface
               variant={variant}
-              bordered={bordered}
+              borderless={borderless}
               shadowStyle={shadowStyle}
               glass={glass}
               noise={noise}
@@ -398,7 +398,7 @@ const AccordionFrameImpl = forwardRef<
           <AccordionGroup
             borderRadius={borderRadius}
             variant={variant}
-            bordered={bordered}
+            borderless={borderless}
             separated={separated}
             {...(!separated &&
               variant !== "ghost" && {
@@ -487,8 +487,8 @@ const AccordionItem = styled(TamaguiAccordion.Item, {
       }
     },
 
-    bordered: {
-      false: {
+    borderless: {
+      true: {
         borderWidth: 0,
         borderBottomWidth: 0
       }
@@ -512,7 +512,7 @@ const AccordionItemImpl = createStyledHOC(
       open,
       separated,
       variant,
-      bordered,
+      borderless,
       shadowStyle,
       glass,
       noise,
@@ -535,7 +535,7 @@ const AccordionItemImpl = createStyledHOC(
             {separated && (
               <AccordionSurface
                 variant={variant}
-                bordered={bordered}
+                borderless={borderless}
                 shadowStyle={shadowStyle}
                 glass={glass}
                 noise={noise}
@@ -590,8 +590,8 @@ const AccordionItemHeader = styled(TamaguiAccordion.Trigger, {
       }
     },
 
-    bordered: {
-      false: {
+    borderless: {
+      true: {
         borderBottomWidth: 0
       }
     }

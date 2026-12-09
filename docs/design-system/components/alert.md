@@ -108,7 +108,7 @@ If you pass no children, the icon comes from the theme (`getIconByTheme`). If th
 
 ### `Alert.Content.Details`
 
-It accepts the props of [Collapsible](./collapsible.md), except that `value`, `defaultValue`, and `onValueChange` use a `boolean`. It sets `variant="ghost"`, `bordered={false}`, `direction="up"` (so the toggle stays at the bottom), and `icon="toggle"` with a 16px `iconSize="2xl"` on the header, and its theme follows `type`.
+It accepts the props of [Collapsible](./collapsible.md), except that `value`, `defaultValue`, and `onValueChange` use a `boolean`. It sets `variant="ghost"`, `borderless={true}`, `direction="up"` (so the toggle stays at the bottom), and `icon="toggle"` with a 16px `iconSize="2xl"` on the header, and its theme follows `type`.
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |

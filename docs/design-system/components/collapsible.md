@@ -78,7 +78,7 @@ The examples are the stories in [`Collapsible.stories.tsx`](../../../components/
 | `Base`, `Open` | A closed panel in the default `surface` variant, and a panel open at start (`defaultValue`). |
 | `DirectionDown`, `DirectionUp` | `direction="down"` and `direction="up"`. The play functions check that the content is below or above the header. |
 | `Primary`, `Secondary`, `Tertiary`, `Sunken`, `Canvas`, `Surface`, `Elevated`, `Floating`, `Outlined` | Each container variant. |
-| `Separated`, `Borderless` | `separated`, and `bordered={false}`. |
+| `Separated`, `Borderless` | `separated`, and `borderless={true}`. |
 | `Ghost`, `GhostBorderless` | The `ghost` variant, with and without borders. |
 | `Raised`, `Flat`, `Accented` | `shadowStyle="raised"`, `shadowStyle="flat"`, and `accented`. |
 

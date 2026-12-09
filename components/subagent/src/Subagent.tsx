@@ -80,8 +80,9 @@ const SubagentHeader = forwardRef<TamaguiElement, SubagentHeaderProps>(
         <Tag
           variant="tertiary"
           flexShrink={0}
-          paddingVertical={0}
-          paddingHorizontal="xl">
+          paddingVertical="lg"
+          paddingHorizontal="xl"
+          rounded={true}>
           <Tag.Text
             size="xxs"
             fontFamily="code"

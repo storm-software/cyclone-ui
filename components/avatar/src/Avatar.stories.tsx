@@ -218,7 +218,8 @@ const getOverlaps = (group: HTMLElement) => {
 
 /**
  * Overlapping avatars, each ringed in the color behind the group, and a count
- * of the people left out. The group sets every avatar's size and shape.
+ * of the people left out. The group sets every avatar's size and shape. Each
+ * status dot sits over its own avatar.
  */
 export const Group: Story = {
   render: () => (
@@ -243,8 +244,12 @@ export const Group: Story = {
         borderRadius="container"
         backgroundColor="elevated">
         <AvatarGroup size="lg" ringColor="elevated">
-          {TEAM.map(person => (
-            <Avatar key={person.name} {...person} />
+          {TEAM.map((person, index) => (
+            <Avatar
+              key={person.name}
+              {...person}
+              status={index % 2 ? "success" : "warning"}
+            />
           ))}
         </AvatarGroup>
       </View>

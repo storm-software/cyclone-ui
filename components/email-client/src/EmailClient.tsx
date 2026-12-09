@@ -22,10 +22,9 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import type {
-  Inbox} from "@cyclone-ui/icons";
+import type { Inbox } from "@cyclone-ui/icons";
 import {
-  Ai,
+  AiGenerate2,
   ChevronLeft,
   Cog,
   Folder,
@@ -82,7 +81,8 @@ import {
   EmailClientIconToggle,
   EmailClientOverline,
   EmailClientSplitter,
-  getFolderIcon
+  getFolderIcon,
+  getFrameEdges
 } from "./parts";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
@@ -157,8 +157,7 @@ const EmailClientRoot = ({
             flex={1}
             minHeight={0}
             overflow="hidden"
-            borderRadius={fullScreen ? 0 : "container"}
-            borderWidth={fullScreen ? 0 : 1}
+            {...getFrameEdges(fullScreen)}
             borderColor="hairline"
             backgroundColor={chromeColor as never}
             {...props}>
@@ -612,8 +611,7 @@ const EmailClientHeader = ({
               <EmailClientIconToggle
                 label={agentOpen ? "Hide agent panel" : "Show agent panel"}
                 pressed={agentOpen}
-                icon={Ai}
-                iconVariant="filled"
+                icon={AiGenerate2}
                 onPressedChange={onAgentOpenChange}
               />
             </View>

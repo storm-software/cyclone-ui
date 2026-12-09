@@ -39,7 +39,7 @@ import type {
   TraceStatus,
   TraceTitleProps
 } from "@cyclone-ui/trace";
-import { Trace } from "@cyclone-ui/trace";
+import { Trace, useTraceStatus } from "@cyclone-ui/trace";
 import { VisuallyHidden } from "@cyclone-ui/visually-hidden";
 import type { TamaguiElement, TextProps, ViewProps } from "@tamagui/core";
 import { Text, View, withStaticProperties } from "@tamagui/core";
@@ -193,6 +193,17 @@ const TestResultsSummary = forwardRef<TamaguiElement, TestResultsSummaryProps>(
 
 TestResultsSummary.displayName = "TestResults.Summary";
 
+// Counts and durations take a failed line's danger color, like its title.
+const Description = forwardRef<TamaguiElement, TraceDescriptionProps>(
+  (props, forwardedRef) => (
+    <Trace.Description
+      ref={forwardedRef}
+      {...(useTraceStatus() === "error" && { color: "primary" })}
+      {...props}
+    />
+  )
+);
+
 export type TestResultsDurationProps = TraceDescriptionProps;
 
 /** The run's duration, like "4.2s". Nothing until the run is done. */
@@ -204,9 +215,9 @@ const TestResultsDuration = forwardRef<
   if (children == null && duration == null) return null;
 
   return (
-    <Trace.Description ref={forwardedRef} {...props}>
+    <Description ref={forwardedRef} {...props}>
       {children ?? formatDuration(duration!)}
-    </Trace.Description>
+    </Description>
   );
 });
 
@@ -336,9 +347,9 @@ export type TestSuiteStatsProps = TraceDescriptionProps & {
 /** The suite's counts, like "3 passed, 1 failed". */
 const TestSuiteStats = forwardRef<TamaguiElement, TestSuiteStatsProps>(
   ({ passed, failed, skipped, children, ...props }, forwardedRef) => (
-    <Trace.Description ref={forwardedRef} {...props}>
+    <Description ref={forwardedRef} {...props}>
       {children ?? formatCounts({ passed, failed, skipped })}
-    </Trace.Description>
+    </Description>
   )
 );
 
@@ -440,7 +451,7 @@ TestRoot.displayName = "Test";
 
 export type TestStatusProps = TraceIconProps;
 
-/** The status icon: green when passed, red when failed. */
+/** The status icon, in the line's color. */
 const TestStatusIcon = forwardRef<TamaguiElement, TestStatusProps>(
   ({ children, ...props }, forwardedRef) => {
     const { status } = use(TestContext);
@@ -448,7 +459,6 @@ const TestStatusIcon = forwardRef<TamaguiElement, TestStatusProps>(
     return (
       <Trace.Icon
         ref={forwardedRef}
-        {...(status === "passed" && { theme: "success", color: "primary" })}
         {...props}>
         {children ?? STATUS_ICONS[status]}
       </Trace.Icon>
@@ -487,9 +497,9 @@ const TestDuration = forwardRef<TamaguiElement, TestDurationProps>(
     if (children == null && duration == null) return null;
 
     return (
-      <Trace.Description ref={forwardedRef} {...props}>
+      <Description ref={forwardedRef} {...props}>
         {children ?? formatDuration(duration!)}
-      </Trace.Description>
+      </Description>
     );
   }
 );

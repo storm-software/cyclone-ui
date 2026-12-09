@@ -31,6 +31,7 @@ import { Select } from "@cyclone-ui/select";
 import { Spinner } from "@cyclone-ui/spinner";
 import type { ViewProps } from "@tamagui/core";
 import { useMedia, View } from "@tamagui/core";
+import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import type { EmailClientChromeProps } from "./parts";
 import {
@@ -38,7 +39,8 @@ import {
   EmailClientConfirm,
   EmailClientEmptyState,
   EmailClientFocusFirstField,
-  EmailClientIconButton
+  EmailClientIconButton,
+  getFrameEdges
 } from "./parts";
 import type { EmailClientMailbox } from "./types";
 
@@ -63,6 +65,11 @@ export interface EmailClientMailboxesProps
   onCreate?: (mailbox: { email: string; name: string }) => void | Promise<void>;
   /** Shows a delete button on each mailbox, which asks to confirm. */
   onDelete?: (mailbox: EmailClientMailbox) => void | Promise<void>;
+  /**
+   * Custom actions, such as `EmailClient.HeaderAction`s, beside the title
+   * before the New Mailbox button.
+   */
+  children?: ReactNode;
 }
 
 /**
@@ -80,6 +87,7 @@ export const Mailboxes = ({
   onOpen,
   onCreate,
   onDelete,
+  children,
   ...props
 }: EmailClientMailboxesProps) => {
   const formName = `email-client-mailbox-${useId()}`;
@@ -92,7 +100,7 @@ export const Mailboxes = ({
   // isn't media-aware.
   const iconSize = (useMedia()["max-sm"] ?? false) ? 32 : 42;
   const create = onCreate ? (
-    <Button variant="primary" flexGrow={0} onPress={() => setCreating(true)}>
+    <Button variant="primary" size="sm" flexGrow={0} onPress={() => setCreating(true)}>
       <Button.Icon>
         <Plus variant="filled" />
       </Button.Icon>
@@ -100,14 +108,15 @@ export const Mailboxes = ({
     </Button>
   ) : null;
 
+  const edges = getFrameEdges(fullScreen);
+
   return (
     <View
       position="relative"
       // A stacking context, so the background paints under the page.
       zIndex={0}
       flex={1}
-      borderRadius={fullScreen ? 0 : "container"}
-      borderWidth={fullScreen ? 0 : 1}
+      {...edges}
       borderColor="hairline"
       backgroundColor={chromeColor as never}
       alignItems="center"
@@ -115,8 +124,7 @@ export const Mailboxes = ({
       paddingVertical="12xl max-md:7xl"
       {...props}>
       {/* The page doesn't clip its overflow, so round the background too. */}
-      <EmailClientChromeBackground
-        borderRadius={fullScreen ? 0 : "container"}>
+      <EmailClientChromeBackground borderRadius={edges.borderRadius}>
         {chromeBackground}
       </EmailClientChromeBackground>
       <View width="100%" maxWidth={672} gap="7xl">
@@ -131,7 +139,14 @@ export const Mailboxes = ({
               <Mail size={iconSize} color="primary" />
               <HeadingLargeText>Mailboxes</HeadingLargeText>
             </View>
-            {create}
+            {children ? (
+              <View flexDirection="row" alignItems="center" gap="md">
+                {children}
+                {create}
+              </View>
+            ) : (
+              create
+            )}
           </View>
           {domains.length > 0 ? (
             <BodyText size="sm" color="subtle">
@@ -227,6 +242,7 @@ export const Mailboxes = ({
                   onCreate ? (
                     <Button
                       variant="primary"
+                      size="sm"
                       flexGrow={0}
                       onPress={() => setCreating(true)}>
                       <Button.Icon>
@@ -354,13 +370,14 @@ export const Mailboxes = ({
             </Modal.Content>
             <Modal.Footer>
               <Modal.Footer.Actions.Secondary>
-                <Button variant="quaternary" onPress={() => setCreating(false)}>
+                <Button variant="quaternary" size="sm" onPress={() => setCreating(false)}>
                   <Button.Text>Cancel</Button.Text>
                 </Button>
               </Modal.Footer.Actions.Secondary>
               <Modal.Footer.Actions.Primary>
                 <Button
                   variant="primary"
+                  size="sm"
                   type="submit"
                   disabled={domains.length === 0}
                   {...({ form: formName } as object)}>

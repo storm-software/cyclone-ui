@@ -94,7 +94,7 @@ The examples are the stories in [`Accordion.stories.tsx`](../../../components/ac
 | `DirectionDown`, `DirectionUp`                                                   | The first item open with `direction="down"`, and with `direction="up"` and the chevron. The play functions check that the content is below or above the header. |
 | `Primary`, `Secondary`, `Tertiary`, `Sunken`, `Canvas`, `Surface`, `Elevated`, `Floating`, `Outlined` | Each container variant.                                                           |
 | `Separated`, `SeparatedPrimary`, `SeparatedSecondary`, `SeparatedTertiary`, `SeparatedOutlined` | `separated` items in the default and other variants.                                    |
-| `Borderless`, `Ghost`                                                            | `bordered={false}`, and the `ghost` variant.                                                           |
+| `Borderless`, `Ghost`                                                            | `borderless={true}`, and the `ghost` variant.                                                           |
 | `Numbered`, `Chevron`                                                            | `numbered` headings, and `icon="chevron"`.                                                             |
 | `IconLeft`, `IconRight`                                                          | `iconDirection`. The play functions check the side of the icon.                                        |
 | `Raised`, `SeparatedRaised`, `Flat`, `SeparatedFlat`                             | `shadowStyle="raised"` and `shadowStyle="flat"`, on the group and on separated items.                  |
@@ -116,7 +116,7 @@ The root also accepts the other props of the Tamagui accordion, such as `collaps
 | `variant`       | [Container](./container.md) variant, or `"ghost"`                                          | `"surface"`  | The background style.                                              |
 | `shadowStyle`   | `"none" \| "raised" \| "elevated" \| "flat"`                                                        | -            | The shadow of the group, or of each item when `separated`.         |
 | `glass`, `noise`, `accented` | `boolean`                                                                    | `false`      | The [Container](./container.md) options: frosted glass, film grain, and a `primary` border. |
-| `bordered`      | `boolean`                                                                                 | `true`       | Shows the borders and the item dividers.                           |
+| `borderless`    | `boolean`                                                                                 | `false`      | Hides the borders and the item dividers.                           |
 | `separated`     | `boolean`                                                                                 | `false`      | Draws each item as its own box with a gap between items.           |
 | `numbered`      | `boolean`                                                                                 | `false`      | Shows a two-digit number before each heading (`01`, `02`, ...).    |
 | `icon`          | `"toggle" \| "chevron"`                                                                   | `"toggle"`   | The icon at the end of the header.                                 |
@@ -153,7 +153,7 @@ Every variant but `ghost` is a [Container](./container.md) variant, the same set
 - **Hover.** The heading and the icon change color on hover.
 - **Direction.** With `direction="up"`, the content shows above the header. With `direction="down"`, the chevron turns 180 degrees when the item opens. With `direction="up"`, it turns 180 degrees when the item closes.
 - **Separated.** Each item paints its own background and its own hover color.
-- **Borderless.** `bordered={false}` removes the group border, the item borders, and the header borders.
+- **Borderless.** `borderless={true}` removes the group border, the item borders, and the header borders.
 
 ## Accessibility
 

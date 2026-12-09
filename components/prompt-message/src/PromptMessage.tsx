@@ -149,10 +149,10 @@ export interface PromptMessageContentProps extends ViewProps {
 }
 
 const CONTENT_TEXT_COLORS = {
-  surface: "ink",
+  surface: "emphasis",
   primary: "on-primary",
   tinted: "primary",
-  ghost: "ink"
+  ghost: "emphasis"
 } as const;
 
 /**
@@ -193,6 +193,7 @@ const PromptMessageContent = forwardRef<
           size="sm"
           whiteSpace="pre-wrap"
           wordBreak="break-word"
+          fontWeight="medium"
           color={CONTENT_TEXT_COLORS[variant]}>
           {children}
         </BodyText>
@@ -257,9 +258,9 @@ const PromptMessageAction = forwardRef<
     ghostOpacity={0.5}
     size="8xl"
     circular={true}
-    color="ink"
     tooltip={tooltip ?? label}
     aria-label={label}
+    color="ink"
     {...props}>
     <Button.Icon>{children}</Button.Icon>
   </Button>

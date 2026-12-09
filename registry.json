@@ -6986,6 +6986,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/illustrations/src/FittedIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/illustrations/src/FlagIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/illustrations/src/FormatIllustration.tsx",
           "type": "registry:component"
         },
@@ -6999,6 +7007,10 @@
         },
         {
           "path": "components/illustrations/src/KeypadIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/illustrations/src/KeystoneIllustration.tsx",
           "type": "registry:component"
         },
         {

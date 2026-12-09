@@ -42,7 +42,7 @@ import { Toggle, ToggleText } from "@cyclone-ui/toggle";
 import type { ToggleGroupItemProps } from "@cyclone-ui/toggle-group";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import { Tooltip } from "@cyclone-ui/tooltip";
-import type { ViewProps } from "@tamagui/core";
+import type { MediaQueryKey, ViewProps } from "@tamagui/core";
 import { Text, useMedia, View } from "@tamagui/core";
 import type {
   ComponentType,
@@ -255,12 +255,24 @@ export interface EmailClientChromeProps {
   chromeBackground?: ReactNode;
   /**
    * Fills the page edge to edge: drops the outer border and rounded corners,
-   * for a full-screen layout.
+   * for a full-screen layout. A media query key, such as `"max-sm"`, does so
+   * only under that query, in CSS, so server-rendered HTML already matches.
    *
    * @defaultValue false
    */
-  fullScreen?: boolean;
+  fullScreen?: boolean | MediaQueryKey;
 }
+
+/** The outer frame's rounded corners and border, for `fullScreen`. */
+export const getFrameEdges = (fullScreen: boolean | MediaQueryKey) =>
+  fullScreen === true
+    ? { borderRadius: 0, borderWidth: 0 }
+    : fullScreen
+      ? {
+          borderRadius: `container ${fullScreen}:0px`,
+          borderWidth: `1px ${fullScreen}:0px`
+        }
+      : { borderRadius: "container", borderWidth: 1 };
 
 /**
  * Draws a `chromeBackground` over its parent, which must be positioned and a

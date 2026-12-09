@@ -610,7 +610,7 @@ export const Compose = ({
           <View margin={-RING_INSET}>
             <Collapsible
               variant="ghost"
-              bordered={false}
+              borderless={true}
               size="xs"
               direction="up"
               defaultValue={Boolean(initialValues?.cc || initialValues?.bcc)}>

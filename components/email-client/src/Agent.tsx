@@ -55,6 +55,7 @@ import {
   EmailClientIconButton,
   EmailClientSplitter
 } from "./parts";
+import { formatListDateTime } from "./utils";
 
 /**
  * One part of an agent message. An AI SDK `UIMessage` part fits: text parts
@@ -72,6 +73,8 @@ export interface EmailClientAgentMessage {
   id: string;
   role: "user" | "assistant" | "system";
   parts: EmailClientAgentMessagePart[];
+  /** When it was sent (an ISO date), shown above the message. */
+  createdAt?: string;
 }
 
 export interface EmailClientMcpTool {
@@ -247,8 +250,30 @@ export const AgentChat = ({
                   <PromptMessage
                     from={user ? "user" : "assistant"}
                     avatar={user ? userAvatar : AgentAvatar}>
-                    <View flexDirection="column" gap="4xl">
-                      <View flexDirection="column" gap="xs">
+                    {message.createdAt ? (
+                      <PromptMessage.Header>
+                        <BodyText
+                          render="time"
+                          size="xs"
+                          color="subtle"
+                          numberOfLines={1}
+                          {...({ dateTime: message.createdAt } as object)}>
+                          {formatListDateTime(message.createdAt)}
+                        </BodyText>
+                      </PromptMessage.Header>
+                    ) : null}
+                    {/* Stretched, so a user bubble's 80% max width is of the
+                        row, and aligned to the sender's side. */}
+                    <View
+                      flexDirection="column"
+                      alignSelf="stretch"
+                      alignItems={user ? "flex-end" : "flex-start"}
+                      gap="4xl">
+                      <View
+                        flexDirection="column"
+                        alignSelf="stretch"
+                        alignItems={user ? "flex-end" : "stretch"}
+                        gap="lg">
                         {message.parts.map((part, index) => {
                           const key = `${message.id}-${index}`;
                           const tool = toolName(part);
@@ -268,22 +293,26 @@ export const AgentChat = ({
                                 </Trace.Icon>
                                 <Trace.Title>{info.label}</Trace.Title>
                                 {done ? (
-                                  <View theme="success">
-                                    <ConfirmCircle
-                                      aria-label="Done"
-                                      size={14}
-                                      color="primary"
-                                    />
-                                  </View>
+                                  <ConfirmCircle
+                                    aria-label="Done"
+                                    size={14}
+                                    color="subtle"
+                                  />
                                 ) : null}
                               </Trace.Line>
                             );
                           }
 
                           return part.type === "text" && part.text?.trim() ? (
-                            <PromptMessage.Content key={key}>
-                              {part.text}
-                            </PromptMessage.Content>
+                            <View
+                              key={key}
+                              marginTop={user ? 0 : "xl"}
+                              alignSelf="stretch"
+                              alignItems={user ? "flex-end" : "stretch"}>
+                              <PromptMessage.Content>
+                                {part.text}
+                              </PromptMessage.Content>
+                            </View>
                           ) : null;
                         })}
                       </View>

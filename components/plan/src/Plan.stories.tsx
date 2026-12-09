@@ -172,7 +172,7 @@ export const Actions: Story = {
         <Plan.Title>Plan: add dark mode</Plan.Title>
         <Plan.Description>0 of {DARK_MODE.length} done</Plan.Description>
         <Plan.Action>
-          <Button variant="outlined" size="sm" flexGrow={0}>
+          <Button variant="quaternary" size="xs" flexGrow={0}>
             <Button.Text>Edit</Button.Text>
           </Button>
         </Plan.Action>

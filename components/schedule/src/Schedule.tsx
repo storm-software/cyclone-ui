@@ -344,19 +344,23 @@ const ScheduleRoot = ({
         paddingVertical="3xl"
         borderBottomWidth={1}
         borderBottomColor="hairline">
-        <View flexDirection="row" alignItems="center" gap="md">
-          <ScheduleHeaderAction
-            label={`Previous ${unit}`}
-            onPress={() =>
-              setDate(stepScheduleDate(shown, view, -1, weekends))
-            }>
-            <ChevronLeft />
-          </ScheduleHeaderAction>
-          <ScheduleHeaderAction
-            label={`Next ${unit}`}
-            onPress={() => setDate(stepScheduleDate(shown, view, 1, weekends))}>
-            <ChevronRight />
-          </ScheduleHeaderAction>
+        <View flexDirection="row" alignItems="center" gap="2xl">
+          <View flexDirection="row" alignItems="center" gap="md">
+            <ScheduleHeaderAction
+              label={`Previous ${unit}`}
+              onPress={() =>
+                setDate(stepScheduleDate(shown, view, -1, weekends))
+              }>
+              <ChevronLeft />
+            </ScheduleHeaderAction>
+            <ScheduleHeaderAction
+              label={`Next ${unit}`}
+              onPress={() =>
+                setDate(stepScheduleDate(shown, view, 1, weekends))
+              }>
+              <ChevronRight />
+            </ScheduleHeaderAction>
+          </View>
           <Button
             variant="outlined"
             size="sm"

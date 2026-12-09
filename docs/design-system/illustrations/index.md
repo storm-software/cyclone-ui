@@ -80,6 +80,7 @@ The examples are the stories in [`Illustrations.stories.tsx`](../../../component
 | ------------------------------ | ---------------------------------------------------------------------- |
 | `Terrain`, `Riffle`, `Keypad`  | Three illustrations at `intensity` 0.5.                                |
 | `Breakers`, `Misfit`, `Dominoes`, `Cog` | Error states for an error boundary, inside the `danger` theme, so the highlight is red. |
+| `Fitted`, `Keystone`, `Flag`   | Success states for a page after an action completes, inside the `success` theme, so the highlight is green. |
 | `Playing`                      | `Riffle` with `play`: an unseen pointer walks the tour until a real one arrives. |
 | `Still`                        | `Terrain` with `animated={false}`: the rest pose, still.               |
 | `SuccessTheme`                 | `Terrain` inside the `success` theme, so the highlight is green.       |
@@ -125,7 +126,7 @@ The SVG has `role="img"` and an `aria-label`. The label is `label`, or the illus
 
 ## Gallery
 
-The package has 39 illustrations. The descriptions are the `means` text of each illustration, which is also its default accessible label.
+The package has 42 illustrations. The descriptions are the `means` text of each illustration, which is also its default accessible label.
 
 | Component                | What it shows                                                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -139,10 +140,13 @@ The package has 39 illustrations. The descriptions are the `means` text of each 
 | `DrawerIllustration`     | A filing cabinet of three drawers. The pointer's height picks one, and it slides out.                                  |
 | `ElevatorIllustration`   | Four floors beside an open shaft. The pointer's height picks a floor, and the car travels there.                       |
 | `ExplodedIllustration`   | An app window taken apart into four layers. Moving across opens the gap. Moving down picks a layer.                    |
+| `FittedIllustration`     | A finished jigsaw, its last piece just dropped in. The piece under the pointer lifts off the board.                  |
+| `FlagIllustration`       | A flag with a circled check at the top of its pole. The pointer's height lowers it, and leaving runs it back up.   |
 | `FormatIllustration`     | A file of ten crooked lines. The pointer runs the formatter down it, and each line above snaps square.                 |
 | `HubIllustration`        | A hub and eight tiles on a grid. The tile under the pointer rises and its link turns solid.                            |
 | `KeyboardIllustration`   | A sixty-key board. The key under the pointer sinks, and its neighbors follow it down.                                  |
 | `KeypadIllustration`     | A door keypad and intercom under its hood. The key under the pointer presses in, and its neighbors dip in turn.        |
+| `KeystoneIllustration`   | A stone arch with its keystone just set. The stone under the pointer slides out along its radius, then settles.      |
 | `LaptopIllustration`     | A thin laptop. The pointer's height sets how far the lid stands open.                                                  |
 | `LockersIllustration`    | A bank of twelve lockers. The locker under the pointer opens, and the one open before it swings shut.                  |
 | `LoupeIllustration`      | A stand loupe over a ruled sheet. The pointer drags it across, and the rules pass enlarged under the glass.            |
