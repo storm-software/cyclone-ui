@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Reorder
 
+## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/reorder%400.0.7) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.143**
+- Updated **button** to **v0.6.152**
+- Updated **context-menu** to **v0.0.144**
+- Updated **dropdown-button** to **v0.0.95**
+- Updated **field** to **v0.5.155**
+- Updated **form** to **v0.9.147**
+- Updated **helpers** to **v0.3.145**
+- Updated **icons** to **v0.0.146**
+- Updated **switch** to **v0.5.155**
+- Updated **visually-hidden** to **v0.5.143**
+
 ## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/reorder%400.0.6) (12/10/2026)
 
 ### Updated Dependencies

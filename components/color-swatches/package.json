@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/color-swatches",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "type": "module",
   "description": "A row of preset color swatches for picking one color. Any number of colors wrap onto more rows. Arrow keys move through them like a radio group. It can be controlled or uncontrolled, with sm, md and lg sizes and read-only and disabled states. Wrapped in a Field, it connects to the form, which stores the color as a hex string.",
   "repository": {

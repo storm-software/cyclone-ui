@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-controls",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "type": "module",
   "description": "Canvas controls for React Flow workflow builders, each in a panel: WorkflowNodeSearch (a SearchInput that finds nodes by label, then selects the chosen node and moves the view to it), WorkflowZoomSlider (zoom out and in buttons, a Slider between the canvas's min and max zoom, the zoom level that resets to 100%, and fit view, horizontal or vertical) and WorkflowZoomSelect (a Select of Best fit and zoom levels). The Cyclone UI version of React Flow UI's Node Search, Zoom Slider and Zoom Select. Web only.",
   "repository": {
