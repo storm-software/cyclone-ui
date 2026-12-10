@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/chat-widget",
-  "version": "0.0.23",
+  "version": "0.0.24",
   "type": "module",
   "description": "A ChatWidget block: chats in the bottom-right corner of the page. Minimized, they are a taskbar of avatars with unread counts in badges, up to four, or else the three most recent first and the rest in a menu; a new message from the other side counts as unread and moves its chat to the front. Pressing an avatar expands its chat above the taskbar: a header with the avatar, name and a line such as its status, minimize and close buttons, the messages with their files and quick replies, and a composer that sends text and files. A chat can also be with an AI agent: an AI icon follows its name, a Thinking line shows while its reply is submitted, the reply streams in under the user's message, and the composer's button stops it.",
   "repository": {

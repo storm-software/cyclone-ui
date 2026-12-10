@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Context
 
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/context%400.0.48) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **text-area** to **v0.1.158**
+
 ## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/context%400.0.47) (12/10/2026)
 
 ### Updated Dependencies

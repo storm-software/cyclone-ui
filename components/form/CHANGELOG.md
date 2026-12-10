@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.149](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.149) (12/10/2026)
+
+### Bug Fixes
+
+- **form:** Keep React Compiler off useShowSubmitErrors ([5dba28532](https://github.com/storm-software/cyclone-ui/commit/5dba28532))
+
 ## [0.9.148](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.148) (12/10/2026)
 
 ### Updated Dependencies

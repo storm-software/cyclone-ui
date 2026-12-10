@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Rating
 
+## [0.0.153](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.153) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.157**
+- Updated **form** to **v0.9.149**
+
 ## [0.0.152](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.152) (12/10/2026)
 
 ### Updated Dependencies
