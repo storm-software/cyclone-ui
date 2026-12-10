@@ -24,11 +24,12 @@ import type { IconProps } from "@cyclone-ui/icons";
 import {
   Archive,
   ArrowLeft,
-  Refresh,
   ChatRound,
   Email,
   EmailOpenMultiple,
+  Exclamation,
   File,
+  Filter,
   FilterOff,
   Inbox,
   Outbox,
@@ -36,7 +37,7 @@ import {
   Pencil,
   Pin,
   PinOff,
-  Exclamation,
+  Refresh,
   Search,
   Send,
   Star,
@@ -49,6 +50,7 @@ import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
 import type { ComponentType, ReactNode } from "react";
 import { use, useState } from "react";
+import { FilterRuleDrawer } from "./FilterRule";
 import { EmailClientFiltersContext } from "./Filters";
 import {
   EmailClientBar,
@@ -59,7 +61,11 @@ import {
   EmailClientPill,
   getFolderIcon
 } from "./parts";
-import type { EmailClientEmail } from "./types";
+import type {
+  EmailClientEmail,
+  EmailClientFilterRule,
+  EmailClientFolder
+} from "./types";
 import {
   filterEmails,
   formatListDate,
@@ -151,6 +157,7 @@ interface RowProps {
   onToggleStar?: (email: EmailClientEmail) => void;
   onToggleRead?: (email: EmailClientEmail) => void;
   onTogglePin?: (email: EmailClientEmail) => void;
+  onCreateFilter?: (email: EmailClientEmail) => void;
   onDelete?: (email: EmailClientEmail) => void;
 }
 
@@ -162,6 +169,7 @@ const Row = ({
   onToggleStar,
   onToggleRead,
   onTogglePin,
+  onCreateFilter,
   onDelete
 }: RowProps) => {
   const unread = hasUnread(email);
@@ -358,7 +366,11 @@ const Row = ({
           </BodyText>
         )}
       </View>
-      {onToggleRead || onTogglePin || onToggleStar || onDelete ? (
+      {onToggleRead ||
+      onTogglePin ||
+      onToggleStar ||
+      onCreateFilter ||
+      onDelete ? (
         <View
           position="absolute"
           right={0}
@@ -420,6 +432,13 @@ const Row = ({
                 />
               </EmailClientIconButton>
             </View>
+          ) : null}
+          {onCreateFilter ? (
+            <EmailClientIconButton
+              label="Create filter"
+              onPress={() => onCreateFilter(email)}>
+              <Filter />
+            </EmailClientIconButton>
           ) : null}
           {onDelete ? (
             <EmailClientIconButton
@@ -600,6 +619,17 @@ export interface EmailClientListProps
   onTogglePin?: (email: EmailClientEmail) => void;
   /** Shows a delete button on hover, which asks to confirm. */
   onDelete?: (email: EmailClientEmail) => void;
+  /**
+   * Shows a Create filter button on hover, which opens a drawer to create a
+   * filter rule starting from the email's sender. Return a promise to show
+   * "Saving..." until it settles; if it rejects, its message shows.
+   */
+  onCreateFilterRule?: (
+    rule: EmailClientFilterRule,
+    email: EmailClientEmail
+  ) => void | Promise<void>;
+  /** The folders a filter rule can move emails to. */
+  folders?: EmailClientFolder[];
   /** Shows a Compose button in the inbox, sent and drafts empty states. */
   onCompose?: () => void;
   /** Replaces the empty state. */
@@ -611,7 +641,7 @@ export interface EmailClientListProps
  * a refresh button, a row per email or conversation that matches the
  * client's filters (see the `Header`'s `filterable`) (participants,
  * message count, draft, needs-reply, attachment, pin and star markers, date,
- * subject and snippet, with read, pin, star and delete buttons on hover; pinned emails
+ * subject and snippet, with read, pin, star, create filter and delete buttons on hover; pinned emails
  * first), placeholders while it
  * loads, an empty state for each system folder and page buttons.
  */
@@ -629,6 +659,8 @@ export const List = ({
   onToggleRead,
   onTogglePin,
   onDelete,
+  onCreateFilterRule,
+  folders,
   onCompose,
   empty,
   pageIndex,
@@ -648,6 +680,7 @@ export const List = ({
   // Kept after the dialog closes, so its text doesn't change as it fades.
   const [deleting, setDeleting] = useState<EmailClientEmail | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [filtering, setFiltering] = useState<EmailClientEmail | null>(null);
 
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
@@ -685,6 +718,7 @@ export const List = ({
                 onToggleStar={onToggleStar}
                 onToggleRead={onToggleRead}
                 onTogglePin={onTogglePin}
+                onCreateFilter={onCreateFilterRule ? setFiltering : undefined}
                 onDelete={
                   onDelete
                     ? item => {
@@ -745,6 +779,19 @@ export const List = ({
           onConfirm={() => {
             if (deleting) {
               onDelete(deleting);
+            }
+          }}
+        />
+      ) : null}
+      {onCreateFilterRule ? (
+        <FilterRuleDrawer
+          open={filtering !== null}
+          onOpenChange={open => !open && setFiltering(null)}
+          email={filtering}
+          folders={folders}
+          onSave={async rule => {
+            if (filtering) {
+              await onCreateFilterRule(rule, filtering);
             }
           }}
         />

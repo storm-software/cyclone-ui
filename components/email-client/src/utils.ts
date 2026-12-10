@@ -24,6 +24,10 @@ import type {
   EmailClientFilter,
   EmailClientFilterField,
   EmailClientFilterPreset,
+  EmailClientFilterRule,
+  EmailClientFilterRuleCondition,
+  EmailClientFilterRuleField,
+  EmailClientFilterRuleMark,
   EmailClientTemplate,
   EmailClientTemplateField
 } from "./types";
@@ -536,6 +540,106 @@ export const isSameFilters = (a: EmailClientFilter[], b: EmailClientFilter[]) =>
       filter.operator === b[index].operator &&
       filter.value === b[index].value
   );
+
+const RULE_TEXT_OPERATORS: readonly Choice[] = [
+  ["contains", "contains"],
+  ["excludes", "doesn't contain"],
+  ["is", "is"],
+  ["is-not", "is not"],
+  ["starts", "begins with"],
+  ["ends", "ends with"]
+];
+
+/**
+ * The fields a filter rule's conditions can test: each one's label and
+ * comparators (the first is the default). `text` fields compare with a value.
+ */
+export const EMAIL_CLIENT_FILTER_RULE_FIELDS: Record<
+  EmailClientFilterRuleField,
+  { label: string; operators: readonly Choice[]; type?: "text" }
+> = {
+  sender: { label: "Sender", operators: RULE_TEXT_OPERATORS, type: "text" },
+  recipient: {
+    label: "Recipient",
+    operators: RULE_TEXT_OPERATORS,
+    type: "text"
+  },
+  subject: { label: "Subject", operators: RULE_TEXT_OPERATORS, type: "text" },
+  attachments: {
+    label: "Attachments",
+    operators: [
+      ["has", "are included"],
+      ["has-not", "aren't included"]
+    ]
+  }
+};
+
+/** What a filter rule can mark emails as, with their labels. */
+export const EMAIL_CLIENT_FILTER_RULE_MARKS: readonly (readonly [
+  EmailClientFilterRuleMark,
+  string
+])[] = [
+  ["read", "Read"],
+  ["starred", "Starred"],
+  ["pinned", "Pinned"]
+];
+
+/** A rule condition's parts as text, such as `["Sender", "contains", "news@"]`. */
+export const describeFilterRuleCondition = ({
+  field,
+  operator,
+  value
+}: EmailClientFilterRuleCondition) => {
+  const spec = EMAIL_CLIENT_FILTER_RULE_FIELDS[field];
+
+  return [
+    spec.label,
+    choiceLabel(spec.operators, operator),
+    spec.type ? value : ""
+  ] as const;
+};
+
+/** The steps of the Create filter dialog, in order. */
+export const EMAIL_CLIENT_FILTER_RULE_STEPS = [
+  "name",
+  "conditions",
+  "actions",
+  "preview"
+] as const;
+
+export type EmailClientFilterRuleStep =
+  (typeof EMAIL_CLIENT_FILTER_RULE_STEPS)[number];
+
+/**
+ * The first step of the Create filter dialog the rule isn't complete for:
+ * `name` without a name, `conditions` without any (or with an unknown field
+ * or a text condition missing its value), `actions` without a folder to move
+ * to or a mark; `preview` once it is complete.
+ */
+export const getFilterRuleStep = (
+  rule: EmailClientFilterRule
+): EmailClientFilterRuleStep => {
+  if (!rule.name.trim()) {
+    return "name";
+  }
+  if (
+    rule.conditions.length === 0 ||
+    rule.conditions.some(condition => {
+      const spec = EMAIL_CLIENT_FILTER_RULE_FIELDS[condition.field] as
+        | (typeof EMAIL_CLIENT_FILTER_RULE_FIELDS)[EmailClientFilterRuleField]
+        | undefined;
+
+      return (
+        !spec?.operators.some(([key]) => key === condition.operator) ||
+        (spec.type === "text" && !condition.value.trim())
+      );
+    })
+  ) {
+    return "conditions";
+  }
+
+  return rule.moveTo || rule.markAs.length > 0 ? "preview" : "actions";
+};
 
 /** The views shown above a filterable list by default. */
 export const EMAIL_CLIENT_FILTER_PRESETS: EmailClientFilterPreset[] = [

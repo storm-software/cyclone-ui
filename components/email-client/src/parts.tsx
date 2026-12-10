@@ -220,16 +220,18 @@ export const EmailClientToggleItem = ({
 };
 
 /**
- * Focuses the first text field of the dialog it is rendered in. A dialog
- * focuses its own frame when it opens, so `autoFocus` has no effect; this
- * passive effect runs after that.
+ * Focuses the first field (a text field or a select) of the content it is
+ * rendered in, such as a dialog's or a dialog step's. A dialog focuses its
+ * own frame when it opens, so `autoFocus` has no effect; this passive effect
+ * runs after that.
  */
 export const EmailClientFocusFirstField = () => {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    ref.current
-      ?.closest('[role="dialog"], dialog')
-      ?.querySelector<HTMLElement>("input:not([disabled]), textarea")
+    ref.current?.parentElement
+      ?.querySelector<HTMLElement>(
+        'input:not([disabled]):not([type="hidden"]), textarea, [data-select-trigger]:not([disabled])'
+      )
       ?.focus();
   }, []);
 

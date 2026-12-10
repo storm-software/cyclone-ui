@@ -219,3 +219,34 @@ export interface EmailClientFilterPreset {
   label: string;
   filters: EmailClientFilter[];
 }
+
+/** What a filter rule's condition tests. */
+export type EmailClientFilterRuleField =
+  "sender" | "recipient" | "subject" | "attachments";
+
+/** One condition of a filter rule, such as "Sender contains `news@`". */
+export interface EmailClientFilterRuleCondition {
+  field: EmailClientFilterRuleField;
+  /** One of the field's comparators, such as `contains` or `starts`. */
+  operator: string;
+  /** The text to compare with. `attachments` conditions have none. */
+  value: string;
+}
+
+/** What a filter rule can mark the emails it matches as. */
+export type EmailClientFilterRuleMark = "read" | "starred" | "pinned";
+
+/**
+ * A filter rule: what to do with incoming emails that match its conditions,
+ * created from an email's Create filter button.
+ */
+export interface EmailClientFilterRule {
+  name: string;
+  /** Whether every condition has to match, or any one of them. */
+  match: "all" | "any";
+  conditions: EmailClientFilterRuleCondition[];
+  /** The id of the folder to move matching emails to. */
+  moveTo?: string;
+  /** What to mark matching emails as. */
+  markAs: EmailClientFilterRuleMark[];
+}

@@ -40,7 +40,7 @@ import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { Text, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
-import type { ComponentType } from "react";
+import type { ComponentType, Ref } from "react";
 import { useEffect, useState } from "react";
 import type { NotificationDay } from "./utils";
 import { formatNotificationTime, getNotificationDay } from "./utils";
@@ -72,6 +72,8 @@ export interface NotificationItem {
 }
 
 export interface NotificationsProps extends Omit<ViewProps, "children"> {
+  /** Forwarded to the root view (React 19 ref-as-prop). */
+  ref?: Ref<any>;
   /** The notifications, newest first. Makes the list controlled. */
   notifications?: NotificationItem[];
   /** The initial notifications when uncontrolled. */

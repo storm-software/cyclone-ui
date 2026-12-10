@@ -23,9 +23,11 @@ import { BodyText } from "@cyclone-ui/body-text";
 import type { ChangeTicketBaseProps } from "@cyclone-ui/change-ticket";
 import {
   ChangeTicketDrawer,
-  ChangeTicketPriorityLabel
+  ChangeTicketPriorityIcon,
+  getChangeTicketPriorityTone
 } from "@cyclone-ui/change-ticket";
 import { ChatRound, DragVertical } from "@cyclone-ui/icons";
+import { Tooltip } from "@cyclone-ui/tooltip";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import { withStaticProperties } from "@tamagui/helpers";
@@ -336,6 +338,7 @@ const KanbanBoardCard = ({
     assignee,
     comments = NONE
   } = ticket;
+  const tone = priority ? getChangeTicketPriorityTone(priority) : null;
   const isOpen = board.openTicketId === ticketId;
   const canDrag = board.canDrag && draggable;
   const isDragging = board.drag?.ticketId === ticketId;
@@ -414,7 +417,30 @@ const KanbanBoardCard = ({
           }
         }}>
         <View flexDirection="row" alignItems="center" gap="lg">
-          {priority ? <ChangeTicketPriorityLabel priority={priority} /> : null}
+          {priority && tone ? (
+            <Tooltip placement="top">
+              <Tooltip.Trigger
+                asChild={true}
+                disablePressTrigger={true}
+                aria-expanded={undefined}>
+                <View
+                  role="img"
+                  aria-label={`Priority: ${tone.label}`}>
+                  <ChangeTicketPriorityIcon priority={priority} />
+                </View>
+              </Tooltip.Trigger>
+              <Tooltip.Content>
+                <BodyText
+                  size="xs"
+                  theme={tone.theme}
+                  color={tone.color}
+                  paddingVertical="sm"
+                  paddingHorizontal="lg">
+                  {tone.label}
+                </BodyText>
+              </Tooltip.Content>
+            </Tooltip>
+          ) : null}
           <BodyText
             render="span"
             size="sm"

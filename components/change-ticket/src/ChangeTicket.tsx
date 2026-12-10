@@ -30,6 +30,10 @@ import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { Heading3Text } from "@cyclone-ui/heading-text";
 import {
   Alert,
+  ChevronDoubleUp,
+  ChevronDown,
+  ChevronTripleUp,
+  ChevronUp,
   ClipboardText,
   Close,
   Link as LinkIcon,
@@ -161,15 +165,58 @@ interface Tone {
   label: string;
   theme?: string;
   color: ColorTokens;
+  icon: typeof ChevronUp;
 }
 
 const PRIORITIES: Record<ChangeTicketPriority, Tone> = {
   // `danger`'s `primary` is under 4.5:1 on dark surfaces; its hovered shade
   // is over it on every surface in both modes.
-  urgent: { label: "Urgent", theme: "danger", color: "primary-hovered" },
-  high: { label: "High", theme: "warning", color: "primary" },
-  normal: { label: "Normal", color: "ink" },
-  low: { label: "Low", color: "ink" }
+  urgent: {
+    label: "Urgent",
+    theme: "danger",
+    color: "primary-hovered",
+    icon: ChevronTripleUp
+  },
+  high: {
+    label: "High",
+    theme: "warning",
+    color: "primary",
+    icon: ChevronDoubleUp
+  },
+  normal: { label: "Normal", color: "ink", icon: ChevronUp },
+  low: { label: "Low", color: "ink", icon: ChevronDown }
+};
+
+/** A priority's label, such as "Urgent", and the theme and color it shows in. */
+export const getChangeTicketPriorityTone = (
+  priority: ChangeTicketPriority
+): Omit<Tone, "icon"> => {
+  const { label, theme, color } = PRIORITIES[priority];
+
+  return { label, theme, color };
+};
+
+export interface ChangeTicketPriorityIconProps {
+  priority: ChangeTicketPriority;
+  /** @defaultValue 16 */
+  size?: number;
+}
+
+/**
+ * A priority's chevrons (bold), in its label's color. Decorative: pair it
+ * with the label, or give it an accessible name.
+ */
+export const ChangeTicketPriorityIcon = ({
+  priority,
+  size = 16
+}: ChangeTicketPriorityIconProps) => {
+  const { theme, color, icon: Icon } = PRIORITIES[priority];
+
+  return (
+    <Text display="flex" theme={theme} color={color} aria-hidden={true}>
+      <Icon variant="bold" size={size} color="currentColor" animated={false} />
+    </Text>
+  );
 };
 
 const LINK_KINDS: Record<
@@ -199,7 +246,9 @@ export type ChangeTicketPriorityLabelProps = Omit<BodyTextProps, "children"> & {
   priority: ChangeTicketPriority;
 };
 
-/** A priority's label, in red for `urgent` and yellow for `high`. */
+/**
+ * A priority's icon and label, in red for `urgent` and yellow for `high`.
+ */
 export const ChangeTicketPriorityLabel = ({
   priority,
   ...props
@@ -207,15 +256,18 @@ export const ChangeTicketPriorityLabel = ({
   const tone = PRIORITIES[priority];
 
   return (
-    <BodyText
-      render="span"
-      theme={tone.theme}
-      size="sm"
-      color={tone.color}
-      fontWeight="semibold"
-      {...props}>
-      {tone.label}
-    </BodyText>
+    <View flexDirection="row" alignItems="center" gap="xs">
+      <ChangeTicketPriorityIcon priority={priority} />
+      <BodyText
+        render="span"
+        theme={tone.theme}
+        size="sm"
+        color={tone.color}
+        fontWeight="semibold"
+        {...props}>
+        {tone.label}
+      </BodyText>
+    </View>
   );
 };
 

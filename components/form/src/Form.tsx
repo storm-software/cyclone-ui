@@ -84,13 +84,33 @@ export class FormSubmitError extends Error {
 }
 
 /**
+ * Shows a failed submit's messages on their fields (replacing the previous
+ * submit's) and, if there are any, counts another attempt so those fields
+ * shake. Both in one write, so a field is invalid by the time it sees the
+ * attempt.
+ */
+const useShowSubmitErrors = () => {
+  const form = FormApi.use();
+  const setResults = form.validationResultsFields.set();
+  const setSubmitAttempts = form.submitAttempts.set();
+
+  return useCallback(
+    (errors: FormErrors | undefined) => {
+      setResults(previous => applyServerErrors(previous, errors));
+      if (hasServerErrors(errors)) {
+        setSubmitAttempts(previous => previous + 1);
+      }
+    },
+    [setResults, setSubmitAttempts]
+  );
+};
+
+/**
  * Submits the form, settling a `FormSubmitError` from `onSubmit` instead of
  * rejecting. Resolves whether the form was submitted.
  */
 const useSubmit = () => {
-  const form = FormApi.use();
-  const setResults = form.validationResultsFields.set();
-  const setSubmitAttempts = form.submitAttempts.set();
+  const showSubmitErrors = useShowSubmitErrors();
   const { submit } = useFormActions();
 
   return useCallback(
@@ -103,16 +123,11 @@ const useSubmit = () => {
           throw error;
         }
 
-        // Replaces the previous submit's messages, if any.
-        setResults(previous => applyServerErrors(previous, error.errors));
-        if (hasServerErrors(error.errors)) {
-          // Counts as another attempt, so the fields now in error shake.
-          setSubmitAttempts(previous => previous + 1);
-        }
+        showSubmitErrors(error.errors);
         return false;
       }
     },
-    [setResults, setSubmitAttempts, submit]
+    [showSubmitErrors, submit]
   );
 };
 
@@ -141,6 +156,7 @@ const FormImpl = createStyledHOC(
     const { reset, resetAfterSubmit, validateFields, isSubmittable } =
       useFormActions();
     const submit = useSubmit();
+    const showSubmitErrors = useShowSubmitErrors();
     const formRef = useRef<TamaguiElement>(null);
     // React calls `form.reset()` once a function `action` settles, in the
     // same commit as the `errors` it returned. The form resets as after any
@@ -210,13 +226,18 @@ const FormImpl = createStyledHOC(
           actionPendingRef.current = false;
           if (!hasServerErrors(errors)) {
             resetAfterSubmit();
+          } else {
+            // Here rather than waiting for the provider's effect, which can
+            // run after the attempt is counted and so miss the shake.
+            showSubmitErrors(errors);
+            focusInvalid(event.currentTarget);
           }
           return;
         }
 
         reset();
       },
-      [errors, reset, resetAfterSubmit]
+      [errors, reset, resetAfterSubmit, showSubmitErrors]
     );
 
     return (

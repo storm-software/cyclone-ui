@@ -33,6 +33,7 @@ import {
   DocumentCode,
   Email,
   EmailOpenMultiple,
+  Filter,
   FolderArrowRight,
   Paperclip,
   Pencil,
@@ -52,6 +53,7 @@ import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
 import { useMemo, useState } from "react";
 import { EmailBody } from "./EmailBody";
+import { FilterRuleDrawer } from "./FilterRule";
 import {
   EmailClientAvatar,
   EmailClientBar,
@@ -63,6 +65,7 @@ import {
 import type {
   EmailClientAttachment,
   EmailClientEmail,
+  EmailClientFilterRule,
   EmailClientFolder
 } from "./types";
 import {
@@ -441,6 +444,16 @@ export interface EmailClientThreadProps extends ViewProps {
   /** Shows a pin or unpin button, beside mark read. */
   onTogglePin?: (email: EmailClientEmail) => void;
   onMove?: (email: EmailClientEmail, folder: string) => void;
+  /**
+   * Shows a Create filter button, which opens a drawer to create a filter
+   * rule starting from the sender of the last email received in the
+   * conversation. Return a promise to show "Saving..." until it settles; if
+   * it rejects, its message shows.
+   */
+  onCreateFilterRule?: (
+    rule: EmailClientFilterRule,
+    email: EmailClientEmail
+  ) => void | Promise<void>;
   onDelete?: (email: EmailClientEmail) => void;
   /** Sends a draft (an email in the `draft` folder). Return a promise to show "Sending...". */
   onSendDraft?: (draft: EmailClientEmail) => void | Promise<void>;
@@ -457,7 +470,7 @@ export interface EmailClientThreadProps extends ViewProps {
 
 /**
  * An open email or conversation: a toolbar (reply, reply all, forward, star,
- * mark read, move to a folder, view source, delete and close; send and edit
+ * mark read, move to a folder, create a filter, view source, delete and close; send and edit
  * in Drafts; Send now (or Retry) and Edit in the Outbox), the subject and
  * message count, why an Outbox email isn't sent yet, and the messages, each
  * with its sender, date, sandboxed body, attachments (which open in a preview
@@ -477,6 +490,7 @@ export const Thread = ({
   onToggleRead,
   onTogglePin,
   onMove,
+  onCreateFilterRule,
   onDelete,
   onSendDraft,
   onEditDraft,
@@ -497,6 +511,7 @@ export const Thread = ({
   const [source, setSource] = useState<EmailClientEmail | null>(null);
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [filtering, setFiltering] = useState(false);
 
   if (!email) {
     return (
@@ -700,6 +715,13 @@ export const Thread = ({
             </ContextMenu.Content>
           </ContextMenu>
         ) : null}
+        {onCreateFilterRule ? (
+          <EmailClientIconButton
+            label="Create filter"
+            onPress={() => setFiltering(true)}>
+            <Filter />
+          </EmailClientIconButton>
+        ) : null}
         <View flex={1} />
         <EmailClientIconButton
           label="View source"
@@ -745,7 +767,12 @@ export const Thread = ({
         {thread ? (
           <View flexDirection="row" alignItems="center" gap="lg">
             <Text display="flex" color="subtle">
-              <ChatRound aria-hidden={true} size={14} color="currentColor" variant="filled" />
+              <ChatRound
+                aria-hidden={true}
+                size={14}
+                color="currentColor"
+                variant="filled"
+              />
             </Text>
             <BodyText size="xs" color="subtle">
               {sorted.length} messages in this thread
@@ -830,6 +857,15 @@ export const Thread = ({
           </View>
         )}
       </ScrollView>
+      {onCreateFilterRule ? (
+        <FilterRuleDrawer
+          open={filtering}
+          onOpenChange={setFiltering}
+          email={replyTo}
+          folders={folders.length > 0 ? folders : undefined}
+          onSave={rule => onCreateFilterRule(rule, replyTo)}
+        />
+      ) : null}
       <Modal
         open={source !== null}
         onOpenChange={open => !open && setSource(null)}>

@@ -20,12 +20,14 @@ import type { EmailClientEmail, EmailClientFilter } from "./types";
 import {
   createFilter,
   describeFilter,
+  describeFilterRuleCondition,
   EMAIL_CLIENT_FILTER_PRESETS,
   filterEmails,
   formatListDateTime,
   formatParticipants,
   getComposeValues,
   getDisplayName,
+  getFilterRuleStep,
   getSnippetText,
   getSourceHeaders,
   getTemplateFields,
@@ -53,7 +55,10 @@ describe("email client utils", () => {
   it("formats wide list dates with the time, and today as Today", () => {
     const now = new Date(2026, 3, 15, 18, 0);
     const time = (date: Date) =>
-      date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      date.toLocaleTimeString(undefined, {
+        hour: "numeric",
+        minute: "2-digit"
+      });
     const today = new Date(2026, 3, 15, 9, 5);
     const earlier = new Date(2026, 0, 2, 9, 5);
     const lastYear = new Date(2025, 0, 2, 9, 5);
@@ -308,5 +313,54 @@ describe("email client filters", () => {
       })
     ).toEqual({ invoiceNumber: "INV-7", amount: 12.5, paid: false });
     expect(getTemplateFields({ ...template, schema: undefined })).toEqual([]);
+  });
+});
+
+describe("email client filter rules", () => {
+  const rule = {
+    name: "Newsletters",
+    match: "all" as const,
+    conditions: [
+      { field: "sender" as const, operator: "contains", value: "news@" },
+      { field: "attachments" as const, operator: "has-not", value: "" }
+    ],
+    moveTo: "archive",
+    markAs: []
+  };
+
+  it("finds the first step the rule isn't complete for", () => {
+    expect(getFilterRuleStep(rule)).toBe("preview");
+    expect(getFilterRuleStep({ ...rule, name: " " })).toBe("name");
+    expect(getFilterRuleStep({ ...rule, conditions: [] })).toBe("conditions");
+    // A text condition needs a value; the operator must be the field's.
+    expect(
+      getFilterRuleStep({
+        ...rule,
+        conditions: [{ field: "subject", operator: "is", value: "" }]
+      })
+    ).toBe("conditions");
+    expect(
+      getFilterRuleStep({
+        ...rule,
+        conditions: [{ field: "sender", operator: "has", value: "x" }]
+      })
+    ).toBe("conditions");
+    expect(getFilterRuleStep({ ...rule, moveTo: undefined })).toBe("actions");
+    expect(
+      getFilterRuleStep({ ...rule, moveTo: undefined, markAs: ["read"] })
+    ).toBe("preview");
+  });
+
+  it("describes conditions", () => {
+    expect(describeFilterRuleCondition(rule.conditions[0]!)).toEqual([
+      "Sender",
+      "contains",
+      "news@"
+    ]);
+    expect(describeFilterRuleCondition(rule.conditions[1]!)).toEqual([
+      "Attachments",
+      "aren't included",
+      ""
+    ]);
   });
 });

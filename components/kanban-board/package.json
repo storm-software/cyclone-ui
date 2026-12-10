@@ -22,6 +22,7 @@
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/change-ticket": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/tooltip": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/helpers": "catalog:"
   },

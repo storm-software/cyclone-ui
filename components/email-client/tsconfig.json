@@ -42,6 +42,18 @@
       "path": "../../packages/state"
     },
     {
+      "path": "../stepper"
+    },
+    {
+      "path": "../drawer"
+    },
+    {
+      "path": "../next-button"
+    },
+    {
+      "path": "../previous-button"
+    },
+    {
       "path": "../spinner"
     },
     {

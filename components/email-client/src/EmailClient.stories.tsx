@@ -46,6 +46,7 @@ import type {
   EmailClientContact,
   EmailClientEmail,
   EmailClientFilter,
+  EmailClientFilterRule,
   EmailClientFolder,
   EmailClientMailbox,
   EmailClientTemplate
@@ -572,6 +573,9 @@ const MCP_URL = "https://inbox.northwind.example/mcp";
 /** How long a sent email waits in the Outbox before it is delivered. */
 const DELIVERY_DELAY = 4000;
 
+// A server would start applying the rule to incoming email.
+const onFilterRuleSaved = fn();
+
 const Demo = (props: DemoProps) => {
   const [screen, setScreen] = useState(props.screen ?? "mailbox");
   const [mailboxes, setMailboxes] = useState(MAILBOXES);
@@ -637,6 +641,13 @@ const Demo = (props: DemoProps) => {
     );
   const remove = (id: string) =>
     setEmails(list => list.filter(email => email.id !== id));
+  const createFilterRule = async (
+    rule: EmailClientFilterRule,
+    email: EmailClientEmail
+  ) => {
+    await delay(400);
+    onFilterRuleSaved(rule, email);
+  };
   const threadOf = (email: EmailClientEmail) =>
     emails.filter(
       item =>
@@ -798,6 +809,7 @@ const Demo = (props: DemoProps) => {
         update([email.id], { folder: target });
         close();
       }}
+      onCreateFilterRule={createFilterRule}
       onDelete={email => {
         if (email.folder === "trash") remove(email.id);
         else update([email.id], { folder: "trash" });
@@ -931,6 +943,8 @@ const Demo = (props: DemoProps) => {
             )
           }
           onDelete={email => update([email.id], { folder: "trash" })}
+          onCreateFilterRule={createFilterRule}
+          folders={allFolders}
         />
       )}
     </EmailClient.SplitView>
@@ -1129,6 +1143,94 @@ export const TopographicChrome: Story = {
  * Deleting, discarding and clearing ask first, in a `danger` dialog about 30%
  * of the screen wide. Cancel keeps the email; Delete moves it to the trash.
  */
+/**
+ * Create filter, in an email's hover buttons or the open email's toolbar,
+ * opens a drawer that steps through the filter's name, its conditions
+ * (starting from the email's sender), its actions and a preview to save.
+ * Next stays on a step until it's complete.
+ */
+export const FilterRules: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    // The list's pages have a Next button too.
+    const drawer = () =>
+      within(body.getByRole("dialog", { name: "Create filter" }));
+    const tab = (name: string) => drawer().getByRole("tab", { name });
+    const next = () => drawer().getByRole("button", { name: "Next" });
+
+    onFilterRuleSaved.mockClear();
+    const row = canvas
+      .getAllByRole("listitem")
+      .find(item => item.textContent?.includes("Q3 vendor renewal"))!;
+    await userEvent.click(
+      within(row).getByRole("button", { name: "Create filter" })
+    );
+    await expect(
+      await body.findByRole("dialog", { name: "Create filter" })
+    ).toBeInTheDocument();
+
+    // A name is required before the conditions.
+    await userEvent.click(next());
+    await expect(tab("Name")).toHaveAttribute("aria-selected", "true");
+    await userEvent.type(
+      await drawer().findByRole("textbox", { name: /Filter name/ }),
+      "Vendor mail"
+    );
+    await userEvent.click(next());
+    await waitFor(async () =>
+      expect(tab("Conditions")).toHaveAttribute("aria-selected", "true")
+    );
+    // The first condition matches the email's sender.
+    await expect(
+      await drawer().findByDisplayValue("priya@vendorco.example")
+    ).toBeVisible();
+
+    // Something has to happen to the emails.
+    await userEvent.click(next());
+    await waitFor(async () =>
+      expect(tab("Actions")).toHaveAttribute("aria-selected", "true")
+    );
+    await userEvent.click(next());
+    await expect(await drawer().findByRole("alert")).toHaveTextContent(
+      /Pick a folder/
+    );
+    await userEvent.click(drawer().getByRole("button", { name: "Starred" }));
+    await userEvent.click(next());
+    await waitFor(async () =>
+      expect(tab("Preview")).toHaveAttribute("aria-selected", "true")
+    );
+    await expect(await drawer().findByText("Mark as Starred")).toBeVisible();
+
+    await userEvent.click(
+      drawer().getByRole("button", { name: "Save filter" })
+    );
+    await waitFor(async () =>
+      expect(onFilterRuleSaved).toHaveBeenCalledWith(
+        {
+          name: "Vendor mail",
+          match: "all",
+          conditions: [
+            {
+              field: "sender",
+              operator: "contains",
+              value: "priya@vendorco.example"
+            }
+          ],
+          moveTo: undefined,
+          markAs: ["starred"]
+        },
+        expect.objectContaining({ subject: "Re: Q3 vendor renewal" })
+      )
+    );
+    await waitFor(async () =>
+      expect(
+        body.queryByRole("dialog", { name: "Create filter" })
+      ).not.toBeInTheDocument()
+    );
+  }
+};
+
 /**
  * Pin an email from its row's hover buttons or the open email's toolbar: it
  * lists first, on the first page, with a pin marker, until it's unpinned.
