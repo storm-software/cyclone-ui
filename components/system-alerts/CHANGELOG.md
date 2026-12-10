@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - System Alerts
 
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.16) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.141**
+- Updated **button** to **v0.6.150**
+- Updated **empty** to **v0.0.23**
+- Updated **icons** to **v0.0.144**
+- Updated **link** to **v0.5.150**
+- Updated **search-input** to **v0.1.155**
+- Updated **toggle** to **v0.0.138**
+- Updated **toggle-group** to **v0.0.138**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.15) (12/10/2026)
 
 ### Updated Dependencies

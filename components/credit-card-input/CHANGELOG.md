@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Credit Card Input
 
+## [0.0.137](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.137) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **eyebrow-text** to **v0.5.141**
+- Updated **field** to **v0.5.153**
+- Updated **form** to **v0.9.145**
+- Updated **heading-text** to **v0.5.142**
+- Updated **helpers** to **v0.3.143**
+- Updated **input** to **v0.6.153**
+- Updated **password-input** to **v0.0.152**
+
 ## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/credit-card-input%400.0.136) (12/10/2026)
 
 ### Updated Dependencies

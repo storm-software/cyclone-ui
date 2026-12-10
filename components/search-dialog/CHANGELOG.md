@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Search Dialog
 
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/search-dialog%400.0.131) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.141**
+- Updated **button** to **v0.6.150**
+- Updated **dialog** to **v0.3.151**
+- Updated **empty** to **v0.0.23**
+- Updated **icons** to **v0.0.144**
+- Updated **input** to **v0.6.153**
+- Updated **kbd** to **v0.0.97**
+- Updated **toggle-group** to **v0.0.138**
+- Updated **visually-hidden** to **v0.5.141**
+
 ## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/search-dialog%400.0.130) (12/10/2026)
 
 ### Updated Dependencies

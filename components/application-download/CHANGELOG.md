@@ -1,0 +1,19 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Application Download
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/application-download%400.0.2) (12/10/2026)
+
+### Features
+
+- **application-download:** Initial check-in of the `ApplicationDownload` component package ([052302a3b](https://github.com/storm-software/cyclone-ui/commit/052302a3b))
+
+### Updated Dependencies
+
+- Updated **accordion** to **v0.3.149**
+- Updated **body-text** to **v0.5.141**
+- Updated **button** to **v0.6.150**
+- Updated **heading-text** to **v0.5.142**
+- Updated **icons** to **v0.0.144**
+- Updated **link** to **v0.5.150**
+- Updated **tag** to **v0.0.144**

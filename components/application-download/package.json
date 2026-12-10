@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/application-download",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "description": "A download page for an application: its icon, name and a button for the visitor's own operating system, then an accordion of releases, each with a card of download links per operating system. The card matching the visitor's device (or the closest one) is marked Suggested for you.",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "components/application-download"
   },
   "private": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",

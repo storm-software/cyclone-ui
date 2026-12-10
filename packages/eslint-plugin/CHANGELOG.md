@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.131) (12/10/2026)
+
+### Features
+
+- **application-download:** Initial check-in of the `ApplicationDownload` component package ([052302a3b](https://github.com/storm-software/cyclone-ui/commit/052302a3b))
+
 ## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.130) (12/10/2026)
 
 ### Features

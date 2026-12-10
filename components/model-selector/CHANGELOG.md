@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Model Selector
 
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.43) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.150**
+- Updated **context-menu** to **v0.0.142**
+- Updated **eyebrow-text** to **v0.5.141**
+- Updated **icons** to **v0.0.144**
+
 ## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.42) (12/10/2026)
 
 ### Updated Dependencies
