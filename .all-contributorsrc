@@ -23,7 +23,8 @@
         "code",
         "tool",
         "doc",
-        "test"
+        "test",
+        "maintenance"
       ]
     },
     {
