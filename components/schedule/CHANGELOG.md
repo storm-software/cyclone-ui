@@ -2,6 +2,64 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.38) (12/10/2026)
+
+### Features
+
+- **currency-amount-input:** Added icons for potential currencies in `CurrencyAmountInput` field ([6e9d35802](https://github.com/storm-software/cyclone-ui/commit/6e9d35802))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.155**
+- Updated **attachment** to **v0.0.36**
+- Updated **body-text** to **v0.5.144**
+- Updated **button** to **v0.6.153**
+- Updated **date-picker** to **v0.5.158**
+- Updated **drawer** to **v0.1.155**
+- Updated **field** to **v0.5.156**
+- Updated **file-picker** to **v0.5.157**
+- Updated **file-viewer-dialog** to **v0.0.47**
+- Updated **form** to **v0.9.148**
+- Updated **icons** to **v0.0.147**
+- Updated **input** to **v0.6.156**
+- Updated **modal** to **v0.0.120**
+- Updated **scroll-view** to **v0.5.152**
+- Updated **state** to **v0.0.148**
+- Updated **text-area** to **v0.1.157**
+- Updated **time-picker** to **v0.0.143**
+- Updated **toggle** to **v0.0.141**
+- Updated **toggle-group** to **v0.0.141**
+- Updated **topographic-background** to **v0.0.75**
+- Updated **user-picker** to **v0.0.16**
+
+## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.37) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve issue with React compiler caching hooks ([6689f5ab8](https://github.com/storm-software/cyclone-ui/commit/6689f5ab8))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.154**
+- Updated **body-text** to **v0.5.143**
+- Updated **button** to **v0.6.152**
+- Updated **date-picker** to **v0.5.157**
+- Updated **drawer** to **v0.1.154**
+- Updated **field** to **v0.5.155**
+- Updated **file-picker** to **v0.5.156**
+- Updated **form** to **v0.9.147**
+- Updated **icons** to **v0.0.146**
+- Updated **input** to **v0.6.155**
+- Updated **modal** to **v0.0.119**
+- Updated **scroll-view** to **v0.5.151**
+- Updated **state** to **v0.0.147**
+- Updated **text-area** to **v0.1.156**
+- Updated **time-picker** to **v0.0.142**
+- Updated **toggle** to **v0.0.140**
+- Updated **toggle-group** to **v0.0.140**
+- Updated **topographic-background** to **v0.0.74**
+- Updated **user-picker** to **v0.0.15**
+
 ## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.36) (12/10/2026)
 
 ### Updated Dependencies

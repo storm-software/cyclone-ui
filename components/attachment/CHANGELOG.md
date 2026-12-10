@@ -2,6 +2,34 @@
 
 # Changelog for Cyclone UI - Attachment
 
+## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.36) (12/10/2026)
+
+### Features
+
+- **currency-amount-input:** Added icons for potential currencies in `CurrencyAmountInput` field ([6e9d35802](https://github.com/storm-software/cyclone-ui/commit/6e9d35802))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.144**
+- Updated **button** to **v0.6.153**
+- Updated **bytes-text** to **v0.5.144**
+- Updated **file-viewer-dialog** to **v0.0.47**
+- Updated **helpers** to **v0.3.146**
+- Updated **icons** to **v0.0.147**
+- Updated **state** to **v0.0.148**
+
+## [0.0.35](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.35) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.143**
+- Updated **button** to **v0.6.152**
+- Updated **bytes-text** to **v0.5.143**
+- Updated **file-viewer-dialog** to **v0.0.46**
+- Updated **helpers** to **v0.3.145**
+- Updated **icons** to **v0.0.146**
+- Updated **state** to **v0.0.147**
+
 ## [0.0.34](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.34) (12/10/2026)
 
 ### Updated Dependencies

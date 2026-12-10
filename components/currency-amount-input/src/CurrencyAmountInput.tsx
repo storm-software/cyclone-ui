@@ -56,6 +56,7 @@ import {
   useMemo,
   useState
 } from "react";
+import { getIconByCurrency } from "./currency-icons";
 
 /**
  * An amount of money in a currency.
@@ -173,15 +174,27 @@ const FORMATS_DECIMAL_STRINGS =
 /** A `Number` holds this many significant decimal digits exactly. */
 const EXACT_NUMBER_DIGITS = 15;
 
-/** The trigger's currency code is 14px semibold at the `md` size. */
+/** The trigger's currency code is 16px semibold at the `md` size. */
 const getCodeFontSize = (size: FormControlSize): number =>
-  14 * getFormFontScale(size);
+  16 * getFormFontScale(size);
 
-/** The trigger button fits any three-letter code (`MMK`, `WST`). */
+/** The trigger's text fits any three-letter code (`MMK`, `WST`). */
 const CODE_TRIGGER_WIDTH_EM = 3.1;
 
-const getCodeTriggerWidth = (size: FormControlSize): number =>
-  Math.ceil(getCodeFontSize(size) * CODE_TRIGGER_WIDTH_EM);
+/** The currency icons are 18px at the `md` size. */
+const getCurrencyIconSize = (size: FormControlSize): number =>
+  18 * getFormFontScale(size);
+
+/** The space between the trigger's currency icon and code. */
+const getTriggerGap = (size: FormControlSize): number =>
+  4 * getFormFontScale(size);
+
+const getTriggerWidth = (size: FormControlSize): number =>
+  Math.ceil(
+    getCurrencyIconSize(size) +
+      getTriggerGap(size) +
+      getCodeFontSize(size) * CODE_TRIGGER_WIDTH_EM
+  );
 
 /** The integer and fraction digits as an amount with `decimals` places. */
 const joinAmount = (
@@ -287,11 +300,16 @@ const getCurrencyOptions = (
       ? new Intl.DisplayNames(locale, { type: "currency" })
       : undefined;
 
-  return currencies.map(code => ({
-    code,
-    name: displayNames?.of(code) ?? code,
-    symbol: getCurrencySymbol(code, locale)
-  }));
+  return currencies.map(code => {
+    const name = displayNames?.of(code) ?? code;
+
+    return {
+      code,
+      // `Intl` abbreviates the English name; other languages keep their own.
+      name: name === "US Dollar" ? "United States Dollar" : name,
+      symbol: getCurrencySymbol(code, locale)
+    };
+  });
 };
 
 interface CurrencyAmountContextValue {
@@ -400,11 +418,12 @@ type CurrencyAmountInputGroupProps = Omit<
 
 interface CurrencyListItemProps {
   currency: CurrencyOption;
+  iconSize: number;
   onSelect: (currency: string) => void;
 }
 
 const CurrencyListItem = memo(
-  ({ currency, onSelect }: CurrencyListItemProps): JSX.Element => {
+  ({ currency, iconSize, onSelect }: CurrencyListItemProps): JSX.Element => {
     const handlePress = useCallback(
       (): void => onSelect(currency.code),
       [currency, onSelect]
@@ -414,6 +433,15 @@ const CurrencyListItem = memo(
       <ContextMenu.Item
         aria-label={`${currency.name} (${currency.code})`}
         onPress={handlePress}>
+        <ContextMenu.Item.Icon>
+          {/* Still: the menu shows some 160 of these at once. */}
+          {getIconByCurrency({
+            currency: currency.code,
+            size: iconSize,
+            color: "currentColor",
+            animated: false
+          })}
+        </ContextMenu.Item.Icon>
         <ContextMenu.Item.Label>{currency.name}</ContextMenu.Item.Label>
         <ContextMenu.Item.Text
           flexShrink={0}
@@ -499,7 +527,7 @@ const CurrencySelector = (): JSX.Element => {
         <Input.Trigger
           disabled={disabled}
           aria-label={label}
-          width={getCodeTriggerWidth(size)}>
+          width={getTriggerWidth(size)}>
           <CurrencyCodeText
             position="absolute"
             width={1}
@@ -508,13 +536,25 @@ const CurrencySelector = (): JSX.Element => {
             opacity={0}>
             {label}
           </CurrencyCodeText>
-          <CurrencyCodeText
+          <View
             aria-hidden={true}
-            fontSize={getCodeFontSize(size)}
-            fontWeight="600"
-            numberOfLines={1}>
-            {currency}
-          </CurrencyCodeText>
+            flexDirection="row"
+            alignItems="center"
+            gap={getTriggerGap(size)}>
+            {getIconByCurrency({
+              currency,
+              size: getCurrencyIconSize(size),
+              color: "ink",
+              // Nearer the weight of the semibold code.
+              variant: "bold"
+            })}
+            <CurrencyCodeText
+              fontSize={getCodeFontSize(size)}
+              fontWeight="600"
+              numberOfLines={1}>
+              {currency}
+            </CurrencyCodeText>
+          </View>
         </Input.Trigger>
       </ContextMenu.Trigger>
 
@@ -539,6 +579,7 @@ const CurrencySelector = (): JSX.Element => {
             <CurrencyListItem
               key={option.code}
               currency={option}
+              iconSize={getCurrencyIconSize(size)}
               onSelect={handleSelect}
             />
           ))}
@@ -672,11 +713,11 @@ const CurrencyAmountInputGroup = createStyledHOC(
       () => ({
         variant: "floating" as const,
         floatingLabelLeft:
-          // The trigger's frame: the code's button and its `xl` padding, at
+          // The trigger's frame: its button and the `xl` padding, at
           // least as wide as a square trigger.
           Math.max(
             getSized(getFormSizeToken(size)),
-            getCodeTriggerWidth(size) + 2 * getSpaced("xl")
+            getTriggerWidth(size) + 2 * getSpaced("xl")
           ) + (underlined ? 0 : 1 + getSpaced("4xl") * getFormSizeScale(size))
       }),
       [size, underlined]

@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1113 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1184 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -144,7 +144,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1113 icons. 681 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1106, `bold` 1106, `loop` 88, `filled` 446, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1184 icons. 752 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1177, `bold` 1177, `loop` 88, `filled` 446, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -471,6 +471,77 @@ The catalog has 1113 icons. 681 of them (marked *) are drawn for Cyclone UI in t
 | `CreditCardX` *                |     ✓     |   ✓    |        |          |               |
 | `Curl` *                       |     ✓     |   ✓    |        |          |               |
 | `Currency` *                   |     ✓     |   ✓    |        |    ✓     |               |
+| `CurrencyAfghani` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyAustralianDollar` *   |     ✓     |   ✓    |        |          |               |
+| `CurrencyBahrainiDinar` *      |     ✓     |   ✓    |        |          |               |
+| `CurrencyBaht` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyBalboa` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyBelarusianRuble` *    |     ✓     |   ✓    |        |          |               |
+| `CurrencyBolivar` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyBoliviano` *          |     ✓     |   ✓    |        |          |               |
+| `CurrencyBruneiDollar` *       |     ✓     |   ✓    |        |          |               |
+| `CurrencyCanadianDollar` *     |     ✓     |   ✓    |        |          |               |
+| `CurrencyCedi` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyColon` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyConvertibleMark` *    |     ✓     |   ✓    |        |          |               |
+| `CurrencyCordoba` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyDalasi` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyDirham` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyDollar` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyDong` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyDram` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyEuro` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyFlorin` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyForint` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyFranc` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyGourde` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyGuarani` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyGuyaneseDollar` *     |     ✓     |   ✓    |        |          |               |
+| `CurrencyHryvnia` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyIndianRupee` *        |     ✓     |   ✓    |        |          |               |
+| `CurrencyKip` *                |     ✓     |   ✓    |        |          |               |
+| `CurrencyKoruna` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyKrone` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyKuwaitiDinar` *       |     ✓     |   ✓    |        |          |               |
+| `CurrencyKwacha` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyLari` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyLempira` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyLev` *                |     ✓     |   ✓    |        |          |               |
+| `CurrencyLibyanDinar` *        |     ✓     |   ✓    |        |          |               |
+| `CurrencyLilangeni` *          |     ✓     |   ✓    |        |          |               |
+| `CurrencyManat` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyNaira` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyPaanga` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyPeso` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyPound` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyPula` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyQuetzal` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyRand` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyReal` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyRial` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyRiel` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyRinggit` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyRuble` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyRufiyaa` *            |     ✓     |   ✓    |        |          |               |
+| `CurrencyRupee` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyRupiah` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencySaudiRiyal` *         |     ✓     |   ✓    |        |          |               |
+| `CurrencyShekel` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyShilling` *           |     ✓     |   ✓    |        |          |               |
+| `CurrencySign` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencySingaporeDollar` *    |     ✓     |   ✓    |        |          |               |
+| `CurrencySol` *                |     ✓     |   ✓    |        |          |               |
+| `CurrencySom` *                |     ✓     |   ✓    |        |          |               |
+| `CurrencyTaka` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyTenge` *              |     ✓     |   ✓    |        |          |               |
+| `CurrencyTugrik` *             |     ✓     |   ✓    |        |          |               |
+| `CurrencyTurkishLira` *        |     ✓     |   ✓    |        |          |               |
+| `CurrencyUruguayanPeso` *      |     ✓     |   ✓    |        |          |               |
+| `CurrencyWon` *                |     ✓     |   ✓    |        |          |               |
+| `CurrencyYen` *                |     ✓     |   ✓    |        |          |               |
+| `CurrencyYuan` *               |     ✓     |   ✓    |        |          |               |
+| `CurrencyZimbabweanDollar` *   |     ✓     |   ✓    |        |          |               |
+| `CurrencyZloty` *              |     ✓     |   ✓    |        |          |               |
 | `CursorAi` *                   |     ✓     |   ✓    |        |    ✓     |               |
 | `CustomerService` *            |     ✓     |   ✓    |        |    ✓     |               |
 | `CustomerService2` *           |     ✓     |   ✓    |        |    ✓     |               |
@@ -1274,4 +1345,4 @@ The catalog has 1113 icons. 681 of them (marked *) are drawn for Cyclone UI in t
 
 The line-md icon artwork is © Vjacheslav Trushkin. It is licensed under the [MIT License](https://github.com/cyberalien/line-md/blob/main/license.txt).
 
-The icons drawn after other sets keep their shapes: [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC, © Lucide Contributors), [Tabler Icons](https://github.com/tabler/tabler-icons/blob/master/LICENSE) (MIT, © Paweł Kuna), [Solar](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0, © 480 Design; `Contrast`), [Remix Icon](https://github.com/Remix-Design/RemixIcon/blob/master/License) (Remix Icon License v1.0, © Remix Design) [Flowbite Icons](https://github.com/themesberg/flowbite-icons/blob/main/LICENSE) (MIT, © Themesberg; `Paragraph`), [Material Symbols](https://github.com/google/material-design-icons/blob/master/LICENSE) (Apache-2.0, © Google; the `Email*` icons, `MailboxUnread`, `ArrowInsert`, `ArrowOutward`, `Pen`, and `Signature`), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE) (MIT, © Microsoft Corporation; `Send`), [uiw icons](https://github.com/uiwjs/icons/blob/master/LICENSE) (MIT, © uiw; the regular `EmailAlt`), [Ionicons](https://github.com/ionic-team/ionicons/blob/main/LICENSE) (MIT, © Ionic; the filled `EmailAlt`), [MingCute](https://github.com/Richard9394/MingCute/blob/main/LICENSE) (Apache-2.0, © MingCute Design; `PenAlt`), and [Material Design Icons](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE) (Apache-2.0, © Pictogrammers; `Mail`).
+The icons drawn after other sets keep their shapes: [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC, © Lucide Contributors), [Tabler Icons](https://github.com/tabler/tabler-icons/blob/master/LICENSE) (MIT, © Paweł Kuna), [andrsrxn/icons](https://github.com/andrsrxn/icons/blob/main/LICENSE) (MIT, © Andrés Raxón; most `Currency*` icons), [Solar](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0, © 480 Design; `Contrast`), [Remix Icon](https://github.com/Remix-Design/RemixIcon/blob/master/License) (Remix Icon License v1.0, © Remix Design) [Flowbite Icons](https://github.com/themesberg/flowbite-icons/blob/main/LICENSE) (MIT, © Themesberg; `Paragraph`), [Material Symbols](https://github.com/google/material-design-icons/blob/master/LICENSE) (Apache-2.0, © Google; the `Email*` icons, `MailboxUnread`, `ArrowInsert`, `ArrowOutward`, `Pen`, and `Signature`), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE) (MIT, © Microsoft Corporation; `Send`), [uiw icons](https://github.com/uiwjs/icons/blob/master/LICENSE) (MIT, © uiw; the regular `EmailAlt`), [Ionicons](https://github.com/ionic-team/ionicons/blob/main/LICENSE) (MIT, © Ionic; the filled `EmailAlt`), [MingCute](https://github.com/Richard9394/MingCute/blob/main/LICENSE) (Apache-2.0, © MingCute Design; `PenAlt`), and [Material Design Icons](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE) (Apache-2.0, © Pictogrammers; `Mail`).

@@ -17,6 +17,9 @@
  ------------------------------------------------------------------- */
 
 "use client";
+// React Compiler doesn't see the molecules' `.get()`s and `.set()`s as hooks: it
+// caches them, so re-renders skip hooks and React throws (hook order changed).
+"use no memo";
 
 import { Alert } from "@cyclone-ui/alert";
 import { BodyText } from "@cyclone-ui/body-text";

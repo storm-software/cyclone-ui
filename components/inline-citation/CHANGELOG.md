@@ -2,6 +2,26 @@
 
 # Changelog for Cyclone UI - Inline Citation
 
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/inline-citation%400.0.46) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.144**
+- Updated **button** to **v0.6.153**
+- Updated **icons** to **v0.0.147**
+- Updated **popover** to **v0.5.155**
+- Updated **trace** to **v0.0.46**
+
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/inline-citation%400.0.45) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.143**
+- Updated **button** to **v0.6.152**
+- Updated **icons** to **v0.0.146**
+- Updated **popover** to **v0.5.154**
+- Updated **trace** to **v0.0.45**
+
 ## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/inline-citation%400.0.44) (12/10/2026)
 
 ### Updated Dependencies

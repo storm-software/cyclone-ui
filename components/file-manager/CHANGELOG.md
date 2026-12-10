@@ -2,6 +2,60 @@
 
 # Changelog for Cyclone UI - File Manager
 
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.38) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.154**
+- Updated **alert-dialog** to **v0.4.155**
+- Updated **body-text** to **v0.5.144**
+- Updated **breadcrumb** to **v0.4.157**
+- Updated **button** to **v0.6.153**
+- Updated **data-table** to **v0.6.158**
+- Updated **empty** to **v0.0.26**
+- Updated **field** to **v0.5.156**
+- Updated **file-picker** to **v0.5.157**
+- Updated **file-viewer-dialog** to **v0.0.47**
+- Updated **form** to **v0.9.148**
+- Updated **icons** to **v0.0.147**
+- Updated **input** to **v0.6.156**
+- Updated **modal** to **v0.0.120**
+- Updated **navigation-sidebar** to **v0.0.89**
+- Updated **progress** to **v0.5.144**
+- Updated **scroll-view** to **v0.5.152**
+- Updated **spinner** to **v0.5.144**
+- Updated **state** to **v0.0.148**
+- Updated **table** to **v0.4.148**
+- Updated **toggle-group** to **v0.0.141**
+- Updated **topographic-background** to **v0.0.75**
+
+## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.37) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.153**
+- Updated **alert-dialog** to **v0.4.154**
+- Updated **body-text** to **v0.5.143**
+- Updated **breadcrumb** to **v0.4.156**
+- Updated **button** to **v0.6.152**
+- Updated **data-table** to **v0.6.157**
+- Updated **empty** to **v0.0.25**
+- Updated **field** to **v0.5.155**
+- Updated **file-picker** to **v0.5.156**
+- Updated **file-viewer-dialog** to **v0.0.46**
+- Updated **form** to **v0.9.147**
+- Updated **icons** to **v0.0.146**
+- Updated **input** to **v0.6.155**
+- Updated **modal** to **v0.0.119**
+- Updated **navigation-sidebar** to **v0.0.88**
+- Updated **progress** to **v0.5.143**
+- Updated **scroll-view** to **v0.5.151**
+- Updated **spinner** to **v0.5.143**
+- Updated **state** to **v0.0.147**
+- Updated **table** to **v0.4.147**
+- Updated **toggle-group** to **v0.0.140**
+- Updated **topographic-background** to **v0.0.74**
+
 ## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.36) (12/10/2026)
 
 ### Features

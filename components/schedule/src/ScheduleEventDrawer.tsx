@@ -19,10 +19,13 @@
 "use client";
 
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
+import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
 import { ActionButtons, Button } from "@cyclone-ui/button";
 import { Drawer } from "@cyclone-ui/drawer";
+import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
 import { Trash } from "@cyclone-ui/icons";
+import type { ClientFileResult } from "@cyclone-ui/state";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import { View } from "@tamagui/core";
@@ -63,9 +66,9 @@ const Detail = ({
 
 /**
  * An event's details in a drawer: its name, date and times, attendees, meeting
- * link, notes and attachments. Edit opens the Edit appointment form, and
- * Remove asks before removing the event; the drawer comes back when either is
- * canceled or saved. `Schedule` opens it when an event is pressed.
+ * link, notes and attachments. Edit opens the Edit appointment form,
+ * Remove asks before removing the event, and an attachment opens in the file
+ * viewer; the drawer comes back when any of them closes. `Schedule` opens it when an event is pressed.
  */
 export const ScheduleEventDrawer = ({
   event,
@@ -76,12 +79,13 @@ export const ScheduleEventDrawer = ({
   locale,
   users
 }: ScheduleEventDrawerProps) => {
-  // Edit and Remove take the drawer's place (a dialog over the open drawer
+  // Edit, Remove and the file viewer take the drawer's place (a dialog over the open drawer
   // would fight its focus trap), and it comes back when they close.
-  const [step, setStep] = useState<"edit" | "remove" | null>(null);
+  const [step, setStep] = useState<"edit" | "remove" | "file" | null>(null);
+  const [file, setFile] = useState<ClientFileResult>();
   // Opened without a trigger, focus would land on the page when it closes.
   // What had focus when it opened for this event gets it back once the
-  // drawer closes for good, not when Edit or Remove takes its place (the
+  // drawer closes for good, not when one of those takes its place (the
   // drawer's close handler runs before an effect could see the new `step`).
   const returnFocusRef = useRef<{ id: string; element: HTMLElement }>(null);
   const stepRef = useRef(step);
@@ -180,9 +184,24 @@ export const ScheduleEventDrawer = ({
             ) : null}
             {attachments?.length ? (
               <Detail label="Attachments">
-                <BodyText size="sm">
-                  {attachments.map(file => file.name).join(", ")}
-                </BodyText>
+                <View role="list" gap="lg">
+                  {attachments.map(attachment => {
+                    const { id, ...fields } = attachment;
+
+                    return (
+                      <View key={id} role="listitem">
+                        <Attachment
+                          {...fields}
+                          controlSize="sm"
+                          onOpen={() => {
+                            setFile(attachment);
+                            goTo("file");
+                          }}
+                        />
+                      </View>
+                    );
+                  })}
+                </View>
               </Detail>
             ) : null}
           </Drawer.Content>
@@ -213,6 +232,14 @@ export const ScheduleEventDrawer = ({
         onOpenChange={next => !next && goTo(null)}
         onSave={onSave}
         users={users}
+      />
+      <FileViewerDialog
+        open={open && step === "file"}
+        onOpenChange={(next: boolean) => !next && goTo(null)}
+        uri={file?.uri}
+        name={file?.name}
+        mimeType={file?.mimeType}
+        size={file?.size}
       />
       <AlertDialog
         theme="danger"

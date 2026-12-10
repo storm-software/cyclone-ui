@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/api-key-table",
-  "version": "0.0.28",
+  "version": "0.0.30",
   "type": "module",
   "description": "A table for managing API keys built on the Cyclone UI DataTable. Each row shows the key's name and environment, its masked value with buttons to reveal and copy it, its scope, when it was created and when it was last used, and an actions menu with Rotate and Revoke. Service key rows keep their key masked, with no reveal or copy button, so their full value never needs to reach the browser. The header has a Create key button, and the footer counts the keys. The key cells (APIKeyNameCell, APIKeyValueCell) work in any DataTable.",
   "repository": {

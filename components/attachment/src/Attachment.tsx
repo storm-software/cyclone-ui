@@ -53,6 +53,11 @@ export type AttachmentProps = Omit<ViewProps, "children"> &
      * file uploads. Falls back to `onRemove`.
      */
     onCancel?: () => void;
+    /**
+     * Called when it's pressed, instead of opening its own `FileViewerDialog`,
+     * such as to close a dialog or drawer it's in before opening one.
+     */
+    onOpen?: () => void;
   };
 
 const TITLE_SIZE = { xs: "xxs", sm: "xs", md: "sm", lg: "md" } as const;
@@ -113,6 +118,7 @@ export const Attachment = ({
   disabled = false,
   onRemove,
   onCancel,
+  onOpen,
   lastModified: _lastModified,
   ...props
 }: AttachmentProps) => {
@@ -230,11 +236,7 @@ export const Attachment = ({
             objectFit="cover"
           />
         ) : (
-          <FileIcon
-            fileName={name}
-            size={20 * scale}
-            color="subtle"
-          />
+          <FileIcon fileName={name} size={20 * scale} color="subtle" />
         )}
       </View>
 
@@ -265,7 +267,7 @@ export const Attachment = ({
           borderWidth={0}
           cursor="pointer"
           boxShadow="none focus-visible:ring-offset"
-          onPress={() => setViewerOpen(true)}
+          onPress={onOpen ?? (() => setViewerOpen(true))}
         />
       )}
 
@@ -330,7 +332,7 @@ export const Attachment = ({
 
       {/* Inside the card, so clicks in the (portaled) dialog bubble through
           it like the rest of the attachment. */}
-      {uri && (
+      {uri && !onOpen && (
         <FileViewerDialog
           open={viewerOpen}
           onOpenChange={setViewerOpen}
