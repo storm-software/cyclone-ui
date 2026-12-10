@@ -255,7 +255,7 @@ const ToolbarToggle = ({
           display="flex"
           active={pressed}
           {...(!pressed && { color: "primary" })}>
-          <Icon aria-hidden={true} size={16} color="currentColor" variant={pressed ? "bold" : "regular"} />
+          <Icon aria-hidden={true} size={pressed ? 20 : 16} color="currentColor" variant={pressed ? "bold" : "regular"} />
         </ToggleText>
       </Toggle>
     </Tooltip.Trigger>
@@ -318,6 +318,9 @@ const BlockMenu = ({
         </Button>
       </ContextMenu.Trigger>
       <ContextMenu.Content
+        // Half again its content width, so the selected item's check mark
+        // sits clear of its icon.
+        width={104}
         onCloseAutoFocus={event => {
           if (pickedRef.current) {
             pickedRef.current = false;
@@ -335,7 +338,7 @@ const BlockMenu = ({
             <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
               <ContextMenu.Item aria-label={name} value={value}>
                 <ContextMenu.Item.Icon marginRight={0}>
-                  <OptionIcon size={16} color="currentColor" />
+                  <OptionIcon size={16} color="currentColor" variant="bold" />
                 </ContextMenu.Item.Icon>
               </ContextMenu.Item>
             </Tooltip.Trigger>

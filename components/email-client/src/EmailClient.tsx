@@ -525,6 +525,15 @@ const EmailClientHeader = ({
           marginLeft="auto"
           flexShrink={0}>
           {children}
+          {onSettings ? (
+            <EmailClientIconToggle
+              label="Settings"
+              pressed={settingsActive}
+              disabled={settingsDisabled}
+              icon={Cog}
+              onPressedChange={() => onSettings()}
+            />
+          ) : null}
           {onAgentOpenChange ? (
             <View display="flex max-lg:none">
               <EmailClientIconToggle
@@ -534,15 +543,6 @@ const EmailClientHeader = ({
                 onPressedChange={onAgentOpenChange}
               />
             </View>
-          ) : null}
-          {onSettings ? (
-            <EmailClientIconToggle
-              label="Settings"
-              pressed={settingsActive}
-              disabled={settingsDisabled}
-              icon={Cog}
-              onPressedChange={() => onSettings()}
-            />
           ) : null}
         </View>
       </View>

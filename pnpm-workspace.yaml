@@ -29,12 +29,12 @@ catalog:
   "@shell-shock/eslint-plugin": ^0.0.101
   "@shell-shock/nx": ^0.0.110
   "@shell-shock/preset-cli": ^0.9.49
-  "@storm-software/eslint-plugin-pnpm": ^0.0.123
+  "@storm-software/eslint-plugin-pnpm": ^0.0.124
   "@storybook/addon-docs": ^10.6.10
   "@storybook/addon-vitest": ^10.6.10
   "@storybook/react": ^10.6.10
   "@storybook/react-vite": ^10.6.10
-  "@stryke/date": ^0.0.29
+  "@stryke/date": ^0.0.30
   "@tamagui/accordion": 3.3.2
   "@tamagui/adapt": 3.3.2
   "@tamagui/animate-presence": 3.3.2
@@ -90,10 +90,10 @@ catalog:
   "@tamagui/vite-plugin": 3.3.2
   "@tamagui/web": 3.3.2
   "@taplo/cli": ^0.7.0
-  "@tiptap/extensions": ^3.35.1
-  "@tiptap/pm": ^3.35.1
-  "@tiptap/react": ^3.35.1
-  "@tiptap/starter-kit": ^3.35.1
+  "@tiptap/extensions": ^3.35.2
+  "@tiptap/pm": ^3.35.2
+  "@tiptap/react": ^3.35.2
+  "@tiptap/starter-kit": ^3.35.2
   "@nx/devkit": 24.0.3
   "@nx/eslint-plugin": 24.0.3
   "@nx/js": 24.0.3
@@ -113,34 +113,34 @@ catalog:
   "@razorwind/shell-shock": ^0.0.32
   "@razorwind/tailwindcss": ^0.0.109
   "@razorwind/tamagui": ^0.0.117
-  "@storm-software/cloudflare-tools": ^0.71.312
-  "@storm-software/config": ^1.138.96
-  "@storm-software/config-tools": ^1.190.160
-  "@storm-software/cspell": ^0.46.227
-  "@storm-software/eslint-config-react": ^0.0.118
-  "@storm-software/eslint-plugin-tsdoc": ^0.0.123
-  "@storm-software/git-tools": ^2.133.6
-  "@storm-software/linting-tools": ^1.134.91
-  "@storm-software/markdownlint": ^0.30.315
-  "@storm-software/pnpm-tools": ^0.7.174
-  "@storm-software/prettier": ^0.59.213
-  "@storm-software/tsconfig": ^0.48.226
-  "@storm-software/untyped": ^0.24.302
-  "@storm-software/workspace-tools": ^1.297.32
-  "@stryke/async": ^0.1.45
-  "@stryke/env": ^0.20.136
-  "@stryke/helpers": ^0.10.57
-  "@stryke/hooks": ^0.4.134
-  "@stryke/json": ^0.15.41
-  "@stryke/path": ^0.29.44
-  "@stryke/string-format": ^0.17.59
-  "@stryke/type-checks": ^0.6.50
-  "@stryke/types": ^0.12.45
+  "@storm-software/cloudflare-tools": ^0.71.313
+  "@storm-software/config": ^1.138.97
+  "@storm-software/config-tools": ^1.190.161
+  "@storm-software/cspell": ^0.46.228
+  "@storm-software/eslint-config-react": ^0.0.119
+  "@storm-software/eslint-plugin-tsdoc": ^0.0.124
+  "@storm-software/git-tools": ^2.133.7
+  "@storm-software/linting-tools": ^1.134.92
+  "@storm-software/markdownlint": ^0.30.316
+  "@storm-software/pnpm-tools": ^0.7.175
+  "@storm-software/prettier": ^0.59.214
+  "@storm-software/tsconfig": ^0.48.227
+  "@storm-software/untyped": ^0.24.303
+  "@storm-software/workspace-tools": ^1.297.33
+  "@stryke/async": ^0.1.46
+  "@stryke/env": ^0.20.137
+  "@stryke/helpers": ^0.10.58
+  "@stryke/hooks": ^0.4.135
+  "@stryke/json": ^0.15.42
+  "@stryke/path": ^0.29.45
+  "@stryke/string-format": ^0.17.60
+  "@stryke/type-checks": ^0.6.51
+  "@stryke/types": ^0.12.46
   "@swc-node/register": 1.11.1
   "@swc/core": 1.15.41
   "@swc/helpers": 0.5.23
-  "@trpc/client": ^11.36.6
-  "@trpc/server": ^11.36.6
+  "@trpc/client": ^11.36.8
+  "@trpc/server": ^11.36.8
   "@types/chroma-js": ^2.4.5
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
@@ -163,7 +163,7 @@ catalog:
   glob: 13.0.6
   jotai: ^2.20.3
   jotai-optics: ^0.4.0
-  lefthook: ^2.3.1
+  lefthook: ^2.3.2
   log4brains: ^1.1.0
   marked: ^15.0.12
   nx: 24.0.3
@@ -185,7 +185,7 @@ catalog:
   "@react-email/ui": ^6.11.19
   "@opentelemetry/api": ^1.10.0
   motion: ^11.18.2
-  next: ^16.5.0
+  next: ^16.5.1
   sherif: ^1.13.0
   storybook: ^10.6.10
   tailwindcss: 4.3.0
@@ -194,7 +194,7 @@ catalog:
   tsdown: ^0.22.14
   copyfiles: ^2.4.1
   verdaccio: 6.7.2
-  vite: ^8.4.1
+  vite: ^8.4.2
   vite-plugin-react-native-web: ^1.2.0
   vitest: ~4.1.12
   untyped: ^2.0.0
@@ -202,7 +202,7 @@ catalog:
   wrangler: ^3.114.17
   zod: ^3.25.76
   zx: ^8.8.5
-  "@storm-software/tsdoc": ^0.13.312
+  "@storm-software/tsdoc": ^0.13.313
   playwright: ^1.65.2
   style-dictionary: ^5.8.0
   "@maskito/phone": 3.11.1

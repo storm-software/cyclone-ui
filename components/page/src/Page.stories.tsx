@@ -115,6 +115,11 @@ export const Base: Story = {
   }
 };
 
+export const FullScreen: Story = {
+  args: { fullScreen: true },
+  render: Base.render
+};
+
 export const DefaultTab: Story = {
   render: args => (
     <Page {...args}>

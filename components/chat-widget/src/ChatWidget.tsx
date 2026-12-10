@@ -448,7 +448,8 @@ export const ChatWidget = ({
                   <Badge
                     key={chat.id}
                     badgeContent={unread}
-                    color="error"
+                    theme="brand"
+                    color="primary"
                     overlap="circular"
                     // Its ring over the next avatar.
                     {...(expanded ? { zIndex: 1 } : {})}>
@@ -490,7 +491,8 @@ export const ChatWidget = ({
                   }}>
                   <Badge
                     badgeContent={hiddenUnread}
-                    color="error"
+                    theme="brand"
+                    color="primary"
                     overlap="circular">
                     <ContextMenu.Trigger asChild={true}>
                       <Button
@@ -541,7 +543,8 @@ export const ChatWidget = ({
                               // Red, like the avatars' badges.
                               <ContextMenu.Item.Badge
                                 badgeContent={unread}
-                                color="error"
+                                theme="brand"
+                                color="primary"
                               />
                             ) : null}
                           </ContextMenu.Item>

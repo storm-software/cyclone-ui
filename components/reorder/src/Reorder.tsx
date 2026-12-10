@@ -126,6 +126,37 @@ const getDropIndex = (list: HTMLElement, clientY: number, value: string) => {
   return index === -1 ? others.length : index;
 };
 
+/**
+ * A semi-transparent copy of `item` for the drag image that follows the
+ * pointer, until the next frame. Chrome leaves the dragged element's own
+ * opacity out of its drag image, so the copy is wrapped and the wrapper
+ * dragged. It sits under the item, in the list so it keeps the theme.
+ */
+const createDragGhost = (item: HTMLElement) => {
+  const { left, top, width, height } = item.getBoundingClientRect();
+  const ghost = document.createElement("div");
+  ghost.setAttribute("aria-hidden", "true");
+  Object.assign(ghost.style, {
+    position: "fixed",
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+    zIndex: "-1",
+    pointerEvents: "none"
+  });
+  const copy = item.cloneNode(true) as HTMLElement;
+  copy.removeAttribute(ITEM_ATTRIBUTE);
+  for (const element of [copy, ...copy.querySelectorAll("[id]")]) {
+    element.removeAttribute("id");
+  }
+  Object.assign(copy.style, { width: "100%", height: "100%", opacity: "0.5" });
+  ghost.append(copy);
+  item.parentElement?.append(ghost);
+
+  return ghost;
+};
+
 const ReorderItemText = styled(BodyText, {
   displayName: "ReorderItemText",
   color: "emphasis",
@@ -267,23 +298,21 @@ const ReorderItem = createStyledHOC(
               const item = event.currentTarget.closest<HTMLElement>(
                 `[${ITEM_ATTRIBUTE}]`
               );
-              if (item) {
+              const ghost = item ? createDragGhost(item) : null;
+              if (item && ghost) {
                 const { left, top } = item.getBoundingClientRect();
                 event.dataTransfer.setDragImage(
-                  item,
+                  ghost,
                   event.clientX - left,
                   event.clientY - top
                 );
-                // The browser takes its drag image once this handler returns:
-                // the copy that follows the pointer is semi-transparent.
-                item.style.opacity = "0.5";
               }
 
               // After the browser takes its drag image, which would otherwise
               // show the placeholder, and Chrome cancels a drag whose element
               // changes as it starts.
               requestAnimationFrame(() => {
-                if (item) item.style.opacity = "";
+                ghost?.remove();
                 reorder.startDrag(value);
               });
             },

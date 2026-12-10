@@ -35,6 +35,7 @@ import type { TagProps } from "@cyclone-ui/tag";
 import { Tag } from "@cyclone-ui/tag";
 import type { GetProps } from "@tamagui/core";
 import {
+  createStyledContext,
   createStyledHOC,
   getConfig,
   getTokens,
@@ -52,15 +53,40 @@ import { Children, cloneElement, isValidElement } from "react";
  */
 export const PAGE_HEADING_MIN_WIDTH = 320;
 
+const PageContext = createStyledContext<{ fullScreen?: boolean }>({
+  fullScreen: false
+});
+
+/**
+ * The extra side padding of a full-screen page's header and tabs: a share of
+ * the page's width (`%` padding is relative to it), so only wide pages get
+ * it, up to 48px. None on small screens.
+ */
+const getPageInset = (fullScreen?: boolean) =>
+  fullScreen ? "clamp(0px, 4% - 16px, 48px) max-md:0px" : undefined;
+
 const PageFrame = styled(View, {
   displayName: "Page",
+  context: PageContext,
   flexDirection: "column",
   gap: "8xl max-md:7xl",
   width: "100%",
   minWidth: 0,
   boxSizing: "border-box",
   paddingHorizontal: "8xl max-md:4xl",
-  paddingVertical: "12xl max-md:10xl"
+  paddingVertical: "12xl max-md:10xl",
+
+  variants: {
+    /**
+     * Fills a wide app window: narrower side padding, and the tabs'
+     * underline only as long as the tabs. Small screens are unchanged.
+     */
+    fullScreen: {
+      true: {
+        paddingHorizontal: "4xl"
+      }
+    }
+  } as const
 });
 
 export type PageProps = GetProps<typeof PageFrame>;
@@ -277,6 +303,7 @@ const getPageHeaderSlot = (child: ReactNode): PageHeaderSlot => {
 const PageHeader = createStyledHOC(
   PageHeaderFrame,
   ({ children, ...props }: PageHeaderProps, forwardedRef) => {
+    const { fullScreen } = PageContext.useStyledContext();
     const slots: Record<PageHeaderSlot, ReactNode[]> = {
       breadcrumb: [],
       media: [],
@@ -311,7 +338,10 @@ const PageHeader = createStyledHOC(
       slots.actions.length > 0;
 
     return (
-      <PageHeaderFrame ref={forwardedRef} {...props}>
+      <PageHeaderFrame
+        ref={forwardedRef}
+        paddingHorizontal={getPageInset(fullScreen)}
+        {...props}>
         {slots.breadcrumb}
         {hasRow && (
           <PageHeaderRow>
@@ -369,15 +399,23 @@ const PageTabsScroller = styled(View, {
 
 export type PageTabsProps = GetProps<typeof TabsHeaderList>;
 
-const PageTabsImpl = ({ children, ...props }: PageTabsProps) => (
-  <PageTabsScroller>
-    {/* At least the page's width, so its underline runs across the page. */}
-    <TabsHeaderList alignSelf="flex-start" minWidth="100%" {...props}>
-      {/* Keyed, since the items animate in an `AnimatePresence`. */}
-      {Children.toArray(children)}
-    </TabsHeaderList>
-  </PageTabsScroller>
-);
+const PageTabsImpl = ({ children, ...props }: PageTabsProps) => {
+  const { fullScreen } = PageContext.useStyledContext();
+
+  return (
+    <PageTabsScroller paddingHorizontal={getPageInset(fullScreen)}>
+      {/* At least the page's width, so its underline runs across the page
+          (only under the tabs on a wide full-screen page). */}
+      <TabsHeaderList
+        alignSelf="flex-start"
+        minWidth={fullScreen ? "0px max-md:100%" : "100%"}
+        {...props}>
+        {/* Keyed, since the items animate in an `AnimatePresence`. */}
+        {Children.toArray(children)}
+      </TabsHeaderList>
+    </PageTabsScroller>
+  );
+};
 
 export type PageTabsItemProps = GetProps<typeof TabsHeaderItem>;
 

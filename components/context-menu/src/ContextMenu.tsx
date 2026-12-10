@@ -255,6 +255,8 @@ const ContextMenuContent = ({
       maxHeight="calc(var(--tamagui-popper-available-height, 100vh) - 10px)"
       // Without separators, item highlights run edge to edge.
       paddingHorizontal={separator ? contentHorizontalPadding : 0}
+      // ...so clip them to the menu's rounded border.
+      {...(!separator && { overflow: "hidden" })}
       paddingVertical={contentVerticalPadding}
       {...props}>
       {/* Adapted to a sheet, only the children render, so they carry the

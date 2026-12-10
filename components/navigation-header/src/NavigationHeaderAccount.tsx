@@ -152,7 +152,8 @@ export const NavigationHeaderAccountMenu = ({
       onValueChange={() => setOpen(false)}>
       <Badge
         variant="dot"
-        color="error"
+        theme="brand"
+        color="primary"
         overlap="circular"
         invisible={unread === 0}>
         <ContextMenu.Trigger asChild={true}>

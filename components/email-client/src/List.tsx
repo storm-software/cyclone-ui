@@ -18,6 +18,7 @@
 
 "use client";
 
+import { Avatar, AvatarGroup } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import type { IconProps } from "@cyclone-ui/icons";
@@ -78,6 +79,7 @@ import {
   hasAttachments,
   hasUnread,
   sortPinnedFirst,
+  splitEmailList,
   splitHighlights
 } from "./utils";
 
@@ -181,6 +183,16 @@ const Row = ({
     ? getDisplayName(email.sender)
     : formatParticipants(email);
   const attached = hasAttachments(email);
+  // One avatar per person in the conversation (the sender when there's no
+  // list). Plain avatars: a details card would nest a button in the row's.
+  const people = [
+    ...new Set(
+      (search ? [] : splitEmailList(email.participants)).map(getDisplayName)
+    )
+  ];
+  if (people.length === 0) {
+    people.push(getDisplayName(email.sender));
+  }
 
   return (
     <View
@@ -214,8 +226,9 @@ const Row = ({
         role="button"
         flex={1}
         minWidth={0}
-        flexDirection="column"
-        gap="lg"
+        flexDirection="row"
+        alignItems="center"
+        gap="2xl"
         paddingVertical="3xl"
         paddingLeft="4xl"
         paddingRight="4xl"
@@ -229,143 +242,158 @@ const Row = ({
         aria-current={selected || undefined}
         {...({ type: "button" } as object)}
         onPress={() => onSelect?.(email)}>
-        <View flexDirection="row" alignItems="center" gap="xl">
-          <BodyText
-            size="sm"
-            numberOfLines={1}
-            flexShrink={1}
-            color={unread ? "emphasis" : "ink"}
-            fontWeight={unread ? "600" : undefined}>
-            <Highlighted text={sender} query={query} />
-          </BodyText>
-          {count > 1 ? (
-            <EmailClientPill
-              icon={ChatRound}
-              iconVariant="filled"
-              backgroundColor="secondary"
-              borderWidth={1}
-              borderColor="hairline"
-              aria-label={`${count} messages`}>
-              {count}
-            </EmailClientPill>
-          ) : null}
-          {search && email.folder ? (
-            <EmailClientPill>{getFolderName(email.folder)}</EmailClientPill>
-          ) : null}
-          {email.hasDraft ? (
-            <BodyText
-              theme="warning"
-              size="xs"
-              color="primary"
-              fontWeight="600">
-              Draft
-            </BodyText>
-          ) : email.needsReply ? (
-            <Text
-              theme="warning"
-              display="flex"
-              color="primary"
-              role="img"
-              aria-label="Needs reply">
-              <Exclamation
-                aria-hidden={true}
-                size={14}
-                color="data-red-emphasis"
-                variant="filled"
-              />
-            </Text>
-          ) : null}
-          {attached ? (
-            <Text
-              display="flex"
-              color="subtle"
-              marginLeft="auto"
-              role="img"
-              aria-label="Has attachments">
-              <Paperclip aria-hidden={true} size={14} color="currentColor" />
-            </Text>
-          ) : null}
-          {email.pinned ? (
-            <Text
-              display="flex"
-              color="subtle"
-              marginLeft={attached ? undefined : "auto"}
-              role="img"
-              aria-label="Pinned">
-              <Pin
-                aria-hidden={true}
-                size={14}
-                color="currentColor"
-                variant="filled"
-              />
-            </Text>
-          ) : null}
-          {email.starred ? (
-            <Text
-              theme="warning"
-              display="flex"
-              color="primary"
-              marginLeft={attached || email.pinned ? undefined : "auto"}
-              role="img"
-              aria-label="Starred">
-              <Star
-                aria-hidden={true}
-                size={14}
-                color="currentColor"
-                variant="filled"
-              />
-            </Text>
-          ) : null}
-          <BodyText
-            size="xs"
-            color={unread ? "emphasis" : "subtle"}
-            fontWeight={unread ? "600" : undefined}
-            flexShrink={0}
-            marginLeft={
-              attached || email.pinned || email.starred ? undefined : "auto"
-            }
-            paddingLeft="lg"
-            fontVariant={["tabular-nums"]}>
-            <Text render="span" className="cyclone-email-date-short">
-              {formatListDate(email.date)}
-            </Text>
-            <Text render="span" className="cyclone-email-date-long">
-              {formatListDateTime(email.date)}
-            </Text>
-          </BodyText>
-        </View>
-        {search ? (
-          <>
+        {people.length > 1 ? (
+          <AvatarGroup size="sm" max={2} aria-hidden={true}>
+            {people.map(person => (
+              <Avatar key={person} name={person} />
+            ))}
+          </AvatarGroup>
+        ) : (
+          <Avatar size="sm" name={people[0]} aria-hidden={true} />
+        )}
+        <View flex={1} minWidth={0} flexDirection="column" gap="lg">
+          <View flexDirection="row" alignItems="center" gap="xl">
             <BodyText
               size="sm"
               numberOfLines={1}
-              textAlign="left"
+              flexShrink={1}
               color={unread ? "emphasis" : "ink"}
-              fontWeight={unread ? "500" : undefined}>
-              <Highlighted text={email.subject} query={query} />
+              fontWeight={unread ? "600" : undefined}>
+              <Highlighted text={sender} query={query} />
             </BodyText>
-            {snippet ? (
-              <BodyText
-                size="xs"
-                numberOfLines={1}
-                color="subtle"
-                textAlign="left">
-                <Highlighted text={snippet} query={query} />
-              </BodyText>
+            {count > 1 ? (
+              <EmailClientPill
+                icon={ChatRound}
+                iconVariant="filled"
+                backgroundColor="secondary"
+                borderWidth={1}
+                borderColor="hairline"
+                aria-label={`${count} messages`}>
+                {count}
+              </EmailClientPill>
             ) : null}
-          </>
-        ) : (
-          <BodyText size="sm" numberOfLines={1} color="subtle" textAlign="left">
+            {search && email.folder ? (
+              <EmailClientPill>{getFolderName(email.folder)}</EmailClientPill>
+            ) : null}
+            {email.hasDraft ? (
+              <BodyText
+                theme="warning"
+                size="xs"
+                color="primary"
+                fontWeight="600">
+                Draft
+              </BodyText>
+            ) : email.needsReply ? (
+              <Text
+                theme="warning"
+                display="flex"
+                color="primary"
+                role="img"
+                aria-label="Needs reply">
+                <Exclamation
+                  aria-hidden={true}
+                  size={14}
+                  color="data-red-emphasis"
+                  variant="filled"
+                />
+              </Text>
+            ) : null}
+            {attached ? (
+              <Text
+                display="flex"
+                color="subtle"
+                marginLeft="auto"
+                role="img"
+                aria-label="Has attachments">
+                <Paperclip aria-hidden={true} size={14} color="currentColor" />
+              </Text>
+            ) : null}
+            {email.pinned ? (
+              <Text
+                display="flex"
+                color="subtle"
+                marginLeft={attached ? undefined : "auto"}
+                role="img"
+                aria-label="Pinned">
+                <Pin
+                  aria-hidden={true}
+                  size={14}
+                  color="currentColor"
+                  variant="filled"
+                />
+              </Text>
+            ) : null}
+            {email.starred ? (
+              <Text
+                theme="warning"
+                display="flex"
+                color="primary"
+                marginLeft={attached || email.pinned ? undefined : "auto"}
+                role="img"
+                aria-label="Starred">
+                <Star
+                  aria-hidden={true}
+                  size={14}
+                  color="currentColor"
+                  variant="filled"
+                />
+              </Text>
+            ) : null}
             <BodyText
-              render="span"
-              size="sm"
-              color={unread ? "emphasis" : "ink"}
-              fontWeight={unread ? "500" : undefined}>
-              {email.subject}
+              size="xs"
+              color={unread ? "emphasis" : "subtle"}
+              fontWeight={unread ? "600" : undefined}
+              flexShrink={0}
+              marginLeft={
+                attached || email.pinned || email.starred ? undefined : "auto"
+              }
+              paddingLeft="lg"
+              fontVariant={["tabular-nums"]}>
+              <Text render="span" className="cyclone-email-date-short">
+                {formatListDate(email.date)}
+              </Text>
+              <Text render="span" className="cyclone-email-date-long">
+                {formatListDateTime(email.date)}
+              </Text>
             </BodyText>
-            {snippet ? ` — ${snippet}` : null}
-          </BodyText>
-        )}
+          </View>
+          {search ? (
+            <>
+              <BodyText
+                size="sm"
+                numberOfLines={1}
+                textAlign="left"
+                color={unread ? "emphasis" : "ink"}
+                fontWeight={unread ? "500" : undefined}>
+                <Highlighted text={email.subject} query={query} />
+              </BodyText>
+              {snippet ? (
+                <BodyText
+                  size="xs"
+                  numberOfLines={1}
+                  color="subtle"
+                  textAlign="left">
+                  <Highlighted text={snippet} query={query} />
+                </BodyText>
+              ) : null}
+            </>
+          ) : (
+            <BodyText
+              size="sm"
+              numberOfLines={1}
+              color="subtle"
+              textAlign="left">
+              <BodyText
+                render="span"
+                size="sm"
+                color={unread ? "emphasis" : "ink"}
+                fontWeight={unread ? "500" : undefined}>
+                {email.subject}
+              </BodyText>
+              {snippet ? ` — ${snippet}` : null}
+            </BodyText>
+          )}
+        </View>
       </View>
       {onToggleRead ||
       onTogglePin ||

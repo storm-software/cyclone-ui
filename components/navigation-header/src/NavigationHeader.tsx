@@ -530,6 +530,14 @@ const NavigationHeaderAccountFrame = styled(View, {
   flexShrink: 0
 });
 
+// Rightmost on wide screens (after the actions and account); just left of the
+// menu button on compact screens, which sits at `order` 2.
+const NavigationHeaderThemeTogglerFrame = styled(View, {
+  displayName: "NavigationHeaderThemeToggler",
+  order: "0 max-xl:1",
+  flexShrink: 0
+});
+
 // Kept separate from the animated panel so inline animation styles cannot
 // override responsive visibility.
 const NavigationHeaderMobileLayer = styled(View, {
@@ -1087,15 +1095,6 @@ const NavigationHeaderRoot = createStyledHOC(
             <SearchDialog {...search.props} y="1px max-xl:0" tight={true} />
           </Suspense>
         )}
-        {themeToggler && (
-          <ThemeToggler
-            size="9xl"
-            flexGrow={0}
-            y="1px max-xl:0"
-            tight={true}
-            {...themeToggler.props}
-          />
-        )}
       </NavigationHeaderCenter>
     );
 
@@ -1169,6 +1168,17 @@ const NavigationHeaderRoot = createStyledHOC(
                 <NavigationHeaderAccountMenu {...account.props} />
               </Suspense>
             </NavigationHeaderAccountFrame>
+          )}
+
+          {themeToggler && (
+            <NavigationHeaderThemeTogglerFrame>
+              <ThemeToggler
+                size="9xl"
+                flexGrow={0}
+                tight={true}
+                {...themeToggler.props}
+              />
+            </NavigationHeaderThemeTogglerFrame>
           )}
 
           <NavigationHeaderMenuButtonSlot>
