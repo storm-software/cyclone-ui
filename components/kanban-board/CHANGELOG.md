@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Kanban Board
 
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.5) (12/09/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up typescript issues ([ad81f026e](https://github.com/storm-software/cyclone-ui/commit/ad81f026e))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.76**
+- Updated **body-text** to **v0.5.137**
+- Updated **change-ticket** to **v0.0.5**
+- Updated **icons** to **v0.0.140**
+- Updated **tooltip** to **v0.5.145**
+
 ## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.4) (12/09/2026)
 
 ### Updated Dependencies

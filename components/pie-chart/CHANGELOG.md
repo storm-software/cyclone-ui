@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Pie Chart
 
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/pie-chart%400.0.109) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.109**
+
 ## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/pie-chart%400.0.108) (12/09/2026)
 
 ### Updated Dependencies
