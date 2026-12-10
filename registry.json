@@ -1477,6 +1477,35 @@
       ]
     },
     {
+      "name": "@cyclone-ui/currency-amount-input",
+      "type": "registry:component",
+      "title": "@cyclone-ui/currency-amount-input",
+      "description": "A headless currency amount input built on Input that adds a searchable currency picker in a menu, with the ISO code on its trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.",
+      "dependencies": [
+        "@maskito/core@^3.11.1",
+        "@maskito/kit@^3.11.1",
+        "@tamagui/core@3.3.2",
+        "@tamagui/text@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/input",
+        "@cyclone-ui/search-input"
+      ],
+      "files": [
+        {
+          "path": "components/currency-amount-input/src/CurrencyAmountInput.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/data-table",
       "type": "registry:component",
       "title": "@cyclone-ui/data-table",

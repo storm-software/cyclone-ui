@@ -563,7 +563,9 @@ const InputTrigger = createStyledHOC(
     return (
       <XGroup.Item flexShrink={0}>
         <View
-          width={frameSize}
+          // A trigger given its own `width` (such as a text label wider than
+          // an icon) widens the square frame around it, padding included.
+          width={props.width === undefined ? frameSize : undefined}
           minWidth={frameSize}
           paddingHorizontal="xl"
           display="flex"

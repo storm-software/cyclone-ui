@@ -86,7 +86,7 @@ Add a trigger after the text box.
 | `Input.TextBox` | A Tamagui `XStack` in an `XGroup.Item` | Holds the value and any icons. It fills the free width. After its children, it renders the field's clear and status icons, unless an end `Field.Button` renders them. |
 | `Input.TextBox.Value` | An `<input>`, or a `<textarea>` with `render="textarea"`. On native, a React Native `TextInput`. | The text control. Inside a `Field`, it gets the field `id`, `required`, the field constraints, `aria-invalid`, and `aria-describedby`. |
 | `Input.Separator` | A 1px Tamagui `View` in an `XGroup.Item` | A vertical line between parts. Its color follows the focus and validation state. It fades in over 200ms. |
-| `Input.Trigger` | A `View` frame as wide as the control is high, that holds a [Button](./button.md) with `variant="link"` | A button in the input. It is disabled when the field is disabled. |
+| `Input.Trigger` | A `View` frame as wide as the control is high, that holds a [Button](./button.md) with `variant="link"` | A button in the input. It is disabled when the field is disabled. Given a `width` (such as for a text label), the frame widens around the button. |
 | `Input.Trigger.Icon`, `Input.Trigger.Text` | `Button.Icon` and `Button.Text` | The icon and label of the trigger. |
 
 `InputTextBox`, `InputValue`, `InputSeparator`, `InputTrigger`, `InputTriggerIcon`, and `InputTriggerText` are also exported by name. Use them in React Server Components, which cannot read `Input.TextBox` from a client module.
