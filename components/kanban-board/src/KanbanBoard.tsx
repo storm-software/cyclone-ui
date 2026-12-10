@@ -55,7 +55,7 @@ export type KanbanBoardTicket = Omit<
   ChangeTicketBaseProps,
   "status" | "statuses" | "onStatusChange"
 > & {
-  /** The ticket's reference, such as "CDR-118"; unique on the board. */
+  /** The ticket's reference, such as "BUG-118"; unique on the board. */
   ticketId: string;
 };
 

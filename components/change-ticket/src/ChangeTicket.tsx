@@ -96,7 +96,7 @@ export type ChangeTicketLinkKind = "ticket" | "incident";
 /** Another ticket or an incident the change is linked to. */
 export interface ChangeTicketLink {
   /**
-   * The linked item's reference, such as "CDR-104" or "INC-2841"; unique
+   * The linked item's reference, such as "BUG-104" or "INC-2841"; unique
    * among the links.
    */
   reference: string;
@@ -108,7 +108,7 @@ export interface ChangeTicketLink {
 
 /** A ticket's details, and the callbacks that make parts of it editable. */
 export interface ChangeTicketBaseProps {
-  /** The ticket's reference, such as "CDR-118". */
+  /** The ticket's reference, such as "BUG-118". */
   ticketId?: string;
   /** The headline, such as "Recover partial uploads after a dropped connection". */
   title: string;

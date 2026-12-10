@@ -46,7 +46,7 @@ interface Ticket extends KanbanBoardTicket {
 const TICKETS: Ticket[] = [
   {
     lane: "todo",
-    ticketId: "CDR-109",
+    ticketId: "BUG-109",
     title: "Expire shared dashboard links after 30 days",
     priority: "normal",
     estimate: 3,
@@ -56,7 +56,7 @@ const TICKETS: Ticket[] = [
   },
   {
     lane: "todo",
-    ticketId: "CDR-98",
+    ticketId: "BUG-98",
     title: "Log every change to an API key's scopes",
     priority: "high",
     estimate: 8,
@@ -64,7 +64,7 @@ const TICKETS: Ticket[] = [
   },
   {
     lane: "in-progress",
-    ticketId: "CDR-118",
+    ticketId: "BUG-118",
     title: "Rotate TLS certificates on the edge proxies",
     priority: "urgent",
     estimate: 8,
@@ -106,7 +106,7 @@ const TICKETS: Ticket[] = [
   },
   {
     lane: "in-progress",
-    ticketId: "CDR-114",
+    ticketId: "BUG-114",
     title: "Raise the orders database connection pool to 240",
     priority: "high",
     estimate: 5,
@@ -122,7 +122,7 @@ const TICKETS: Ticket[] = [
   },
   {
     lane: "in-review",
-    ticketId: "CDR-104",
+    ticketId: "BUG-104",
     title: "Alert 14 days before a certificate expires",
     priority: "normal",
     estimate: 5,
@@ -138,7 +138,7 @@ const TICKETS: Ticket[] = [
   },
   {
     lane: "done",
-    ticketId: "CDR-96",
+    ticketId: "BUG-96",
     title: "Drain the EU region before patching the kernel",
     priority: "normal",
     estimate: 2,
@@ -146,7 +146,7 @@ const TICKETS: Ticket[] = [
   },
   {
     lane: "done",
-    ticketId: "CDR-92",
+    ticketId: "BUG-92",
     title: "Move webhook retries to the queue",
     priority: "low",
     estimate: 2,
@@ -286,7 +286,7 @@ export const Base: Story = {
       laneCards(canvasElement, "In progress").map(item =>
         item.getAttribute("data-kanban-card")
       )
-    ).toEqual(["CDR-118", "CDR-114"]);
+    ).toEqual(["BUG-118", "BUG-114"]);
 
     // Dropped below the last card, a card goes to the end of the lane.
     const done = canvas.getByRole("group", { name: "Done" });
@@ -300,7 +300,7 @@ export const Base: Story = {
         laneCards(canvasElement, "Done").map(item =>
           item.getAttribute("data-kanban-card")
         )
-      ).toEqual(["CDR-96", "CDR-92", "CDR-109"])
+      ).toEqual(["BUG-96", "BUG-92", "BUG-109"])
     );
 
     // Dropped over the top half of a card, it goes before that card.
@@ -315,11 +315,11 @@ export const Base: Story = {
         laneCards(canvasElement, "In review").map(item =>
           item.getAttribute("data-kanban-card")
         )
-      ).toEqual(["CDR-114", "CDR-104"])
+      ).toEqual(["BUG-114", "BUG-104"])
     );
 
     // Pressing a card opens its ticket in a drawer.
-    await userEvent.click(canvas.getByRole("button", { name: /CDR-118/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /BUG-118/ }));
     const drawer = within(
       await page.findByRole("dialog", {
         name: "Rotate TLS certificates on the edge proxies"
@@ -339,7 +339,7 @@ export const Base: Story = {
     );
     await expect(laneCards(canvasElement, "Done").at(-1)).toHaveAttribute(
       "data-kanban-card",
-      "CDR-118"
+      "BUG-118"
     );
 
     // A comment shows in the drawer and counts on the card.
@@ -364,7 +364,7 @@ export const Base: Story = {
       expect(page.queryByRole("dialog")).not.toBeInTheDocument()
     );
     await waitFor(async () =>
-      expect(canvas.getByRole("button", { name: /CDR-118/ })).toHaveFocus()
+      expect(canvas.getByRole("button", { name: /BUG-118/ })).toHaveFocus()
     );
   }
 };
@@ -385,7 +385,7 @@ export const DraggingDisabled: Story = {
       }
     }
 
-    await userEvent.click(canvas.getByRole("button", { name: /CDR-104/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /BUG-104/ }));
     const drawer = within(await page.findByRole("dialog"));
     await expect(drawer.getByRole("group", { name: "Move to" })).toBeVisible();
   }
@@ -393,7 +393,7 @@ export const DraggingDisabled: Story = {
 
 /** `draggable={false}` on one card: the done tickets stay put. */
 export const LockedCards: Story = {
-  render: args => <Board {...args} locked={["CDR-96", "CDR-92"]} />,
+  render: args => <Board {...args} locked={["BUG-96", "BUG-92"]} />,
   play: async ({ canvasElement }) => {
     const [first, second] = laneCards(canvasElement, "Done");
     await expect(first).not.toHaveAttribute("draggable");

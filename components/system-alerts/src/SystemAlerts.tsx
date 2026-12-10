@@ -21,7 +21,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Empty } from "@cyclone-ui/empty";
-import { BellOff, ChevronRight, Confirm } from "@cyclone-ui/icons";
+import { BellOff, ChevronRight, Confirm, Dot } from "@cyclone-ui/icons";
 import { Link } from "@cyclone-ui/link";
 import { SearchInput } from "@cyclone-ui/search-input";
 import { ToggleText } from "@cyclone-ui/toggle";
@@ -235,6 +235,7 @@ const Row = ({
       marginTop={-1}>
       <View
         position="relative"
+        isolation="isolate"
         flexDirection="row"
         alignItems="center"
         gap="2xl"
@@ -255,6 +256,7 @@ const Row = ({
             left={0}
             right={0}
             bottom={0}
+            zIndex={-1}
             cursor="pointer"
             borderWidth={0}
             backgroundColor="transparent hover:floating-hovered"
@@ -288,11 +290,13 @@ const Row = ({
             <BodyText id={`${id}-title`} color="emphasis" fontWeight="medium">
               {alert.title}
             </BodyText>
+            <Dot variant="filled" animated={false} size={16} color="subtle" />
             <BodyText
               id={`${id}-severity`}
               render="span"
               theme={tone.theme}
               size="sm"
+              fontWeight="medium"
               color={tone.color}>
               {tone.label}
             </BodyText>
@@ -399,7 +403,7 @@ const Row = ({
             <View flexDirection="row" flexWrap="wrap" gap="lg">
               {resolve ? (
                 <Button
-                  variant="outlined"
+                  variant="quaternary"
                   size="sm"
                   flexGrow={0}
                   onPress={() => resolve(alert)}>
@@ -411,7 +415,7 @@ const Row = ({
               ) : null}
               {silence ? (
                 <Button
-                  variant="outlined"
+                  variant="quaternary"
                   size="sm"
                   flexGrow={0}
                   onPress={() => silence(alert)}>

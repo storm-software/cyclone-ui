@@ -78,7 +78,7 @@ const links: ChangeTicketLink[] = [
     href: "#INC-2841"
   },
   {
-    reference: "CDR-104",
+    reference: "BUG-104",
     kind: "ticket",
     title: "Alert 14 days before a certificate expires"
   }
@@ -87,7 +87,7 @@ const links: ChangeTicketLink[] = [
 const linkOptions: ChangeTicketLink[] = [
   ...links,
   {
-    reference: "CDR-121",
+    reference: "BUG-121",
     kind: "ticket",
     title: "Pin the intermediate CA in the mobile apps"
   },
@@ -97,7 +97,7 @@ const linkOptions: ChangeTicketLink[] = [
     title: "Handshake failures from older Android clients"
   },
   {
-    reference: "CDR-118",
+    reference: "BUG-118",
     kind: "ticket",
     title: "Rotate TLS certificates on the edge proxies"
   }
@@ -108,7 +108,7 @@ const meta = {
   component: ChangeTicket,
   tags: ["autodocs"],
   args: {
-    ticketId: "CDR-118",
+    ticketId: "BUG-118",
     title: "Rotate TLS certificates on the edge proxies",
     status: "in-progress",
     statuses,
@@ -215,14 +215,14 @@ export const Base: Story = {
     // The menu fades in.
     await waitFor(async () =>
       expect(
-        page.getByRole("button", { name: /^Ticket CDR-121/ })
+        page.getByRole("button", { name: /^Ticket BUG-121/ })
       ).toBeVisible()
     );
     await expect(
       page.queryByRole("button", { name: /^Incident INC-2841/ })
     ).not.toBeInTheDocument();
     await expect(
-      page.queryByRole("button", { name: /^Ticket CDR-118/ })
+      page.queryByRole("button", { name: /^Ticket BUG-118/ })
     ).not.toBeInTheDocument();
     await userEvent.click(
       page.getByRole("button", { name: /^Incident INC-2852/ })
@@ -235,10 +235,10 @@ export const Base: Story = {
 
     // Unlinking and removing take the item off.
     await userEvent.click(
-      canvas.getByRole("button", { name: "Unlink CDR-104" })
+      canvas.getByRole("button", { name: "Unlink BUG-104" })
     );
     await waitFor(async () =>
-      expect(canvas.queryByText("CDR-104")).not.toBeInTheDocument()
+      expect(canvas.queryByText("BUG-104")).not.toBeInTheDocument()
     );
     await userEvent.click(
       canvas.getByRole("button", { name: "Remove staging-renewal.log" })
@@ -273,7 +273,7 @@ export const ReadOnly: Story = {
 /** A new ticket with nothing attached, linked or said yet. */
 export const Empty: Story = {
   args: {
-    ticketId: "CDR-130",
+    ticketId: "BUG-130",
     title: "Move the status page to the new CDN",
     status: "todo",
     priority: "low",
@@ -309,7 +309,7 @@ export const InDrawer: Story = {
     return (
       <>
         <Button onPress={() => setOpen(true)}>
-          <Button.Text>Open CDR-118</Button.Text>
+          <Button.Text>Open BUG-118</Button.Text>
         </Button>
         <ChangeTicketDrawer {...ticket} open={open} onOpenChange={setOpen} />
       </>
@@ -318,7 +318,7 @@ export const InDrawer: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
-    const trigger = canvas.getByRole("button", { name: "Open CDR-118" });
+    const trigger = canvas.getByRole("button", { name: "Open BUG-118" });
 
     await userEvent.click(trigger);
     const drawer = within(

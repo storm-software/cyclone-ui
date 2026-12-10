@@ -69,7 +69,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 ## Quick Features
 
-- A reference such as `CDR-118`, a status tag, and the title
+- A reference such as `BUG-118`, a status tag, and the title
 - Assignee, Priority, and Estimate details, with Urgent priorities in red and High in yellow
 - Move to buttons, one per status, when you pass `statuses` and `onStatusChange`
 - Attachment chips that open a preview, with an Attach button on the web and remove buttons when you pass `onAttach` and `onRemoveAttachment`
@@ -100,7 +100,7 @@ pnpm add @cyclone-ui/change-ticket
 import { ChangeTicket } from "@cyclone-ui/change-ticket";
 
 <ChangeTicket
-  ticketId="CDR-118"
+  ticketId="BUG-118"
   title="Rotate TLS certificates on the edge proxies"
   status="in-progress"
   statuses={[

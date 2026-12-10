@@ -669,9 +669,6 @@ export const SearchDialog = createStyledHOC(
                       <ToggleGroup.Item
                         key={option.value}
                         value={option.value}
-                        // Separate chips, on the group's borderless frame.
-                        borderWidth={1}
-                        borderColor="hairline"
                         pressedBackgroundColor="hairline">
                         {option.label}
                       </ToggleGroup.Item>

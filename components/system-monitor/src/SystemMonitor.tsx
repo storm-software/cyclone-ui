@@ -22,7 +22,7 @@ import { AreaChart } from "@cyclone-ui/area-chart";
 import { Badge } from "@cyclone-ui/badge";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { ArrowOutward, Update } from "@cyclone-ui/icons";
+import { ArrowOutward, Refresh } from "@cyclone-ui/icons";
 import type { SystemStatusService } from "@cyclone-ui/system-status";
 import { SystemStatus } from "@cyclone-ui/system-status";
 import { ToggleText } from "@cyclone-ui/toggle";
@@ -354,7 +354,7 @@ export const SystemMonitor = ({
                 {title}
               </BodyText>
               {live ? (
-                <View flexDirection="row" alignItems="center" gap="lg">
+                <View flexDirection="row" alignItems="center" gap="xl">
                   <Badge
                     variant="dot"
                     color="success"
@@ -373,7 +373,7 @@ export const SystemMonitor = ({
               </BodyText>
             ) : null}
           </View>
-          <View flexDirection="row" alignItems="center" gap="lg" flexShrink={0}>
+          <View flexDirection="row" alignItems="center" gap="xl" flexShrink={0}>
             {ranges.length > 1 ? (
               <ToggleGroup
                 aria-label="Window"
@@ -394,7 +394,7 @@ export const SystemMonitor = ({
             ) : null}
             {onRefresh ? (
               <Button
-                variant="outlined"
+                variant="ghost"
                 size="sm"
                 circular={true}
                 flexGrow={0}
@@ -402,7 +402,7 @@ export const SystemMonitor = ({
                 aria-label="Refresh"
                 onPress={onRefresh}>
                 <Button.Icon>
-                  <Update />
+                  <Refresh />
                 </Button.Icon>
               </Button>
             ) : null}
@@ -523,8 +523,6 @@ export const SystemMonitor = ({
         <SystemStatus
           services={services}
           fullScreen={fullScreen}
-          // One surface, split by a hairline instead of the gap.
-          {...(fullScreen && { borderTopWidth: 1 })}
         />
       ) : null}
     </View>

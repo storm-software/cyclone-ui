@@ -172,7 +172,7 @@ const Row = ({ service, range }: RowProps) => {
         alignItems="center"
         gap="xl"
         paddingVertical="sm"
-        paddingHorizontal="sm"
+        paddingHorizontal="xl"
         cursor="pointer"
         borderWidth={0}
         borderRadius="trigger"

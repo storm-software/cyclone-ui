@@ -551,10 +551,10 @@ export const UserProfile = ({
                 </Tabs.Header.Item>
               ))}
             </Tabs.Header>
-            <Tabs.Content paddingTop="2xl">
-              <Tabs.Content.Item value="profile">{profile}</Tabs.Content.Item>
+            <Tabs.Content>
+              <Tabs.Content.Item value="profile" paddingTop="2xl">{profile}</Tabs.Content.Item>
               {tabs.map(tab => (
-                <Tabs.Content.Item key={tab.value} value={tab.value}>
+                <Tabs.Content.Item key={tab.value} value={tab.value} paddingTop="2xl">
                   {tab.content}
                 </Tabs.Content.Item>
               ))}

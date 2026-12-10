@@ -13,7 +13,7 @@ component:
 
 # Change Ticket
 
-`ChangeTicket` collects the details of one change to a system. The header has the reference (such as `CDR-118`), a tag with the status, and the title. Under it, the Assignee, Priority, and Estimate rows describe who owns the change, how soon it needs doing, and its size in points.
+`ChangeTicket` collects the details of one change to a system. The header has the reference (such as `BUG-118`), a tag with the status, and the title. Under it, the Assignee, Priority, and Estimate rows describe who owns the change, how soon it needs doing, and its size in points.
 
 The rest of the ticket is the description, the files attached to it, the tickets and incidents it is linked to, and the activity: the comments on it, oldest first, each with its author's avatar and name and a relative time such as "2 days ago".
 
@@ -59,7 +59,7 @@ const comments: ChangeTicketComment[] = [
 ];
 
 <ChangeTicket
-  ticketId="CDR-118"
+  ticketId="BUG-118"
   title="Rotate TLS certificates on the edge proxies"
   status="in-progress"
   statuses={[
@@ -105,19 +105,19 @@ const [attachments, setAttachments] = useState(initialAttachments);
 const [links, setLinks] = useState(initialLinks);
 
 <ChangeTicket
-  ticketId="CDR-118"
+  ticketId="BUG-118"
   title="Rotate TLS certificates on the edge proxies"
   status={status}
   statuses={statuses}
   onStatusChange={setStatus}
   comments={comments}
   onComment={async message => {
-    const comment = await postComment("CDR-118", message);
+    const comment = await postComment("BUG-118", message);
     setComments(current => [...current, comment]);
   }}
   attachments={attachments}
   onAttach={async files => {
-    const uploaded = await upload("CDR-118", files);
+    const uploaded = await upload("BUG-118", files);
     setAttachments(current => [...current, ...uploaded]);
   }}
   onRemoveAttachment={attachment =>
@@ -147,7 +147,7 @@ const [links, setLinks] = useState(initialLinks);
 const [open, setOpen] = useState(false);
 
 <Button onPress={() => setOpen(true)}>
-  <Button.Text>Open CDR-118</Button.Text>
+  <Button.Text>Open BUG-118</Button.Text>
 </Button>
 <ChangeTicketDrawer {...ticket} open={open} onOpenChange={setOpen} />;
 ```
@@ -210,7 +210,7 @@ The examples are the stories in [`ChangeTicket.stories.tsx`](../../../components
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `title` | `string` | Required | The headline, such as "Rotate TLS certificates on the edge proxies". |
-| `ticketId` | `string` | None | The reference, such as "CDR-118". |
+| `ticketId` | `string` | None | The reference, such as "BUG-118". |
 | `status` | `string` | None | The `value` of the current status in `statuses`. |
 | `statuses` | `ChangeTicketStatusOption[]` | `[]` | The statuses the ticket can be in, in order: `{ value, label }`. |
 | `onStatusChange` | `(status: string) => void` | None | Adds Move to buttons, one per status, which call this with its value. |
@@ -250,7 +250,7 @@ An `id` with the [Attachment](./attachment.md) props that describe a file:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `reference` | `string` | Yes | The linked item's reference, such as "CDR-104" or "INC-2841". Unique among the links. |
+| `reference` | `string` | Yes | The linked item's reference, such as "BUG-104" or "INC-2841". Unique among the links. |
 | `kind` | `"ticket" \| "incident"` | Yes | What is linked. Sets the icon. |
 | `title` | `string` | Yes | The linked item's title. |
 | `href` | `string` | No | Opens the linked item. Without it, the title is plain text. |
