@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/run-log",
-  "version": "0.0.36",
+  "version": "0.0.37",
   "type": "module",
   "description": "RunLog, a Cyclone UI block for an agent or pipeline run: a header with the run's title, status (running, done, failed or stopped), elapsed time and a Stop button, and Steps and Log tabs. Steps lists each step with a status icon (done, running, failed or pending) and its duration. Log is a terminal-style stream in the code font, with each line's time, level, source and message, that follows new lines while scrolled to the end; All, Error, Warn, Info and Debug filters narrow it by level, and error lines are highlighted.",
   "repository": {

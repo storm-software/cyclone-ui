@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Kanban Board
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.10) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve spacing/display issues in block components ([574cbafde](https://github.com/storm-software/cyclone-ui/commit/574cbafde))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.81**
+- Updated **body-text** to **v0.5.142**
+- Updated **change-ticket** to **v0.0.10**
+- Updated **icons** to **v0.0.145**
+- Updated **tooltip** to **v0.5.150**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.9) (12/10/2026)
 
 ### Updated Dependencies

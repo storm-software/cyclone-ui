@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - Change Ticket
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.10) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve spacing/display issues in block components ([574cbafde](https://github.com/storm-software/cyclone-ui/commit/574cbafde))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.34**
+- Updated **avatar** to **v0.0.81**
+- Updated **body-text** to **v0.5.142**
+- Updated **button** to **v0.6.151**
+- Updated **context-menu** to **v0.0.143**
+- Updated **drawer** to **v0.1.153**
+- Updated **eyebrow-text** to **v0.5.142**
+- Updated **heading-text** to **v0.5.143**
+- Updated **helpers** to **v0.3.144**
+- Updated **icons** to **v0.0.145**
+- Updated **link** to **v0.5.151**
+- Updated **prompt-input** to **v0.0.45**
+- Updated **tag** to **v0.0.145**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.9) (12/10/2026)
 
 ### Updated Dependencies

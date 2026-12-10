@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/schedule",
-  "version": "0.0.35",
+  "version": "0.0.36",
   "type": "module",
   "description": "A large week calendar with an hour rail. Events are blocks sized to their times, side by side where they overlap, colored by an optional theme, and a line marks the current time. The header pages between weeks (or days), jumps to today, switches between Day and Week views, and a New button opens the New appointment form in a modal (name, attendees, date, start and end times with duration presets, attachments, meeting link and notes), which adds the event. Pressing an event opens its details in a drawer, where Edit opens the same form to change it and Remove takes it off after a confirmation. Events, date and view are each controlled or uncontrolled.",
   "repository": {

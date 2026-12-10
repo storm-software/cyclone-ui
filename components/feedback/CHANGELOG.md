@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Feedback
 
+## [0.0.146](https://github.com/storm-software/cyclone-ui/releases/tag/feedback%400.0.146) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.151**
+- Updated **divider** to **v0.0.138**
+- Updated **field** to **v0.5.154**
+- Updated **form** to **v0.9.146**
+- Updated **helpers** to **v0.3.144**
+- Updated **icons** to **v0.0.145**
+- Updated **like-button** to **v0.0.139**
+- Updated **popover** to **v0.5.153**
+- Updated **text-area** to **v0.1.155**
+- Updated **toggle** to **v0.0.139**
+
 ## [0.0.145](https://github.com/storm-software/cyclone-ui/releases/tag/feedback%400.0.145) (12/10/2026)
 
 ### Updated Dependencies

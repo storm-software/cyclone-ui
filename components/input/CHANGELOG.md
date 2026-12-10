@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.154](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.154) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.151**
+- Updated **field** to **v0.5.154**
+- Updated **form** to **v0.9.146**
+- Updated **helpers** to **v0.3.144**
+- Updated **icons** to **v0.0.145**
+- Updated **submit-button** to **v0.0.84**
+
 ## [0.6.153](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.153) (12/10/2026)
 
 ### Updated Dependencies

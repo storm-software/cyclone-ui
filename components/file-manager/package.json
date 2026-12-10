@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/file-manager",
-  "version": "0.0.35",
+  "version": "0.0.36",
   "type": "module",
   "description": "A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sidebar shows the bucket's name, a folder tree that loads each folder's subfolders as it opens, and a storage meter. Beside it, a toolbar with a search box, New folder and Upload buttons sits over the open folder's path, its subfolders as cards, and a table of its files (type icon, name, type, size and last modified date) that sorts by column, selects rows to delete them together, and opens a menu to download or delete each one. Files drop onto the page to upload, after asking before replacing a file of the same name; a tray shows each upload's percentage and status, and pressing a file previews it. Long folders load more on demand. The bucket is reached through a small adapter whose list, put and delete methods match an R2 bucket binding's, so a Worker can forward each call to the binding. Without put or delete the bucket is read-only.",
   "repository": {
