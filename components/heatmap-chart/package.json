@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/heatmap-chart",
-  "version": "0.0.19",
+  "version": "0.0.20",
   "type": "module",
   "description": "A GitHub-style calendar heatmap built on Recharts and the shared Cyclone chart parts: one square per day, weeks as columns, and the color from a theme ramp by value. It takes a year, month or date range, a Sunday or Monday week start, quantile, linear or explicit threshold levels, and fitted or fixed cell sizes with rounded corners and gaps. It also supports month and weekday labels, a hover tooltip, a Less to More legend, keyboard day selection, a column-by-column intro and a loading skeleton. Use it to show daily activity over a year, such as contributions, workouts or sales.",
   "repository": {

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Confetti Burst
 
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.130) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.129**
+
 ## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.129) (12/10/2026)
 
 ### Updated Dependencies

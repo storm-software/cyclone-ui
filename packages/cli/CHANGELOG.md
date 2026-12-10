@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.132](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.132) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up component usage after merge ([14534d738](https://github.com/storm-software/cyclone-ui/commit/14534d738))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.140**
+- Updated **theme-builder** to **v0.0.130**
+
 ## [0.6.131](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.131) (12/10/2026)
 
 ### Updated Dependencies

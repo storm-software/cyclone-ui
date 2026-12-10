@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.130](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.130) (12/10/2026)
+
+### Features
+
+- **currency-amount-input:** Initial check-in of the CurrencyAmountInput component package ([3f7749beb](https://github.com/storm-software/cyclone-ui/commit/3f7749beb))
+
 ## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.128) (12/10/2026)
 
 ### Features

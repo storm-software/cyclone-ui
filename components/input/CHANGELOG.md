@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.152](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.152) (12/10/2026)
+
+### Features
+
+- **currency-amount-input:** Initial check-in of the CurrencyAmountInput component package ([3f7749beb](https://github.com/storm-software/cyclone-ui/commit/3f7749beb))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.149**
+- Updated **field** to **v0.5.152**
+- Updated **form** to **v0.9.144**
+- Updated **helpers** to **v0.3.142**
+- Updated **icons** to **v0.0.143**
+- Updated **submit-button** to **v0.0.82**
+
 ## [0.6.151](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.151) (12/10/2026)
 
 ### Updated Dependencies

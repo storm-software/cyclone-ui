@@ -11,7 +11,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "storm-sans";
-  version = "1.0.113";
+  version = "1.0.114";
 
   src = fetchFromGitHub {
     owner = "storm-software";

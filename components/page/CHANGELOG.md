@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Page
 
+## [0.0.145](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.145) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up component usage after merge ([14534d738](https://github.com/storm-software/cyclone-ui/commit/14534d738))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.79**
+- Updated **body-text** to **v0.5.140**
+- Updated **breadcrumb** to **v0.4.153**
+- Updated **button** to **v0.6.149**
+- Updated **heading-text** to **v0.5.141**
+- Updated **icons** to **v0.0.143**
+- Updated **tabs** to **v0.3.147**
+- Updated **tag** to **v0.0.143**
+
 ## [0.0.144](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.144) (12/10/2026)
 
 ### Updated Dependencies

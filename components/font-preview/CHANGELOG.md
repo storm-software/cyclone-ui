@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Font Preview
 
+## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/font-preview%400.0.54) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.140**
+- Updated **field** to **v0.5.152**
+- Updated **form** to **v0.9.144**
+- Updated **input** to **v0.6.152**
+- Updated **select** to **v0.6.154**
+- Updated **slider** to **v0.0.148**
+- Updated **state** to **v0.0.144**
+
 ## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/font-preview%400.0.53) (12/10/2026)
 
 ### Updated Dependencies
