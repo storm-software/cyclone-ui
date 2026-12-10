@@ -4189,6 +4189,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/application-download",
+      jsx: ["ApplicationDownload"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/area-chart",
       jsx: ["AreaChart"],
       roles: []

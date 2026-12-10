@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/badge": "workspace:*",
+    "@cyclone-ui/banner": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",

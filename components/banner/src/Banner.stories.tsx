@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
 import type { ComponentProps } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Banner } from "./Banner";
@@ -91,6 +92,33 @@ export const Discovery: Story = {
   args: {
     type: "discovery",
     icon: true
+  }
+};
+
+/** `chromeColor` replaces the type's background. */
+export const ChromeColor: Story = {
+  args: {
+    type: "brand",
+    icon: true,
+    chromeColor: "sunken"
+  }
+};
+
+/** `chromeBackground` is drawn under the content, over `chromeColor`. */
+export const ChromeBackground: Story = {
+  args: {
+    type: "brand",
+    icon: true,
+    chromeBackground: (
+      <View
+        flex={1}
+        // Raw CSS, since Tamagui parses color words in gradients as tokens.
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, var(--secondary), var(--secondary-hovered), var(--secondary))"
+        }}
+      />
+    )
   }
 };
 

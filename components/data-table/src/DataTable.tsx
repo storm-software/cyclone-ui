@@ -1153,6 +1153,14 @@ export interface DataTableSelectionActionProps<TData extends RowData> {
   disabled?: boolean;
 
   /**
+   * Colors the icon and label with this theme, such as `danger` for Delete.
+   */
+  theme?: ThemeName;
+
+  /** Icon and label color. Defaults to the variant's color (`primary`). */
+  color?: string;
+
+  /**
    * Called with the selected rows (across every page) when pressed.
    */
   onAction: (rows: Row<TData>[]) => void;
@@ -1162,13 +1170,16 @@ export function DataTableSelectionAction<TData extends RowData>({
   icon,
   children,
   disabled,
+  theme = "base",
+  color,
   onAction
 }: DataTableSelectionActionProps<TData>) {
   const { selectedRows } = DataTableContext.useStyledContext();
 
   return (
     <Button
-      theme="base"
+      theme={theme}
+      color={color}
       variant="quaternary"
       size="sm"
       disabled={disabled}

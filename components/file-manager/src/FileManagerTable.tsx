@@ -259,7 +259,14 @@ export const FileManagerTable = ({
         ? [{ value: "download", label: "Download", icon: <Download /> }]
         : []),
       ...(onDelete
-        ? [{ value: "delete", label: "Delete", icon: <Trash /> }]
+        ? [
+            {
+              value: "delete",
+              label: "Delete",
+              icon: <Trash />,
+              theme: "danger"
+            }
+          ]
         : [])
     ],
     [onDownload, onDelete]
@@ -298,6 +305,8 @@ export const FileManagerTable = ({
       }}>
       {onDelete ? (
         <DataTable.SelectionAction<FileManagerObject>
+          theme="danger"
+          color="primary"
           icon={<Trash />}
           onAction={rows => onDelete(rows.map(row => row.original))}>
           Delete

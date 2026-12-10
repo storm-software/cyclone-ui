@@ -626,6 +626,9 @@
     },
     {
       "path": "./components/currency-amount-input"
+    },
+    {
+      "path": "./components/application-download"
     }
   ],
   "files": []

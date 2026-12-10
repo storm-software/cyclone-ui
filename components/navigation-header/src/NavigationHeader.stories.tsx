@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Banner } from "@cyclone-ui/banner";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { Account, Discord, Github, Logout } from "@cyclone-ui/icons";
@@ -432,6 +433,62 @@ export const NotFixed: Story = {
     await waitFor(async () =>
       expect(header.getBoundingClientRect().top).toBe(-200)
     );
+    page.scrollTo(0, 0);
+  }
+};
+
+/** A banner above the bar, cut off from the top as the page scrolls down. */
+export const WithBanner: Story = {
+  render: args => (
+    <StoryPage>
+      <NavigationHeader {...args}>
+        <NavigationHeader.Banner type="brand">
+          <Banner.Icon />
+          <Banner.Message>
+            <Banner.Message.Title>Fernhill 4.0 is here.</Banner.Message.Title>
+            Faster builds and a new theme editor.
+          </Banner.Message>
+          <Banner.Link href="#">Read the release</Banner.Link>
+          <Banner.Close />
+        </NavigationHeader.Banner>
+        <NavigationHeader.Logo>
+          <StoryLogo />
+        </NavigationHeader.Logo>
+        {storyNavigation}
+        {storySearch}
+        <NavigationHeader.ThemeToggler />
+        <NavigationHeader.Actions>{storyActions}</NavigationHeader.Actions>
+      </NavigationHeader>
+    </StoryPage>
+  ),
+  play: async ({ canvasElement }) => {
+    // Story tsconfigs have no DOM lib.
+    type Box = {
+      getBoundingClientRect: () => {
+        top: number;
+        bottom: number;
+        height: number;
+      };
+    };
+    const header = (
+      canvasElement as unknown as { querySelector: (selector: string) => Box }
+    ).querySelector("header");
+    const link = within(canvasElement).getByText(
+      "Read the release"
+    ) as unknown as Box;
+    const page = globalThis as unknown as {
+      scrollTo: (x: number, y: number) => void;
+    };
+    // The header slides up with the page, up to the banner's height.
+    page.scrollTo(0, 10);
+    await waitFor(async () =>
+      expect(header.getBoundingClientRect().top).toBeCloseTo(-10, 0)
+    );
+    page.scrollTo(0, 1000);
+    await waitFor(async () => {
+      expect(header.getBoundingClientRect().top).toBeLessThan(-10);
+      expect(link.getBoundingClientRect().bottom).toBeLessThanOrEqual(0);
+    });
     page.scrollTo(0, 0);
   }
 };

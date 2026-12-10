@@ -7,7 +7,7 @@
       "title": "@cyclone-ui/accordion",
       "description": "A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. It supports single or multiple open items, the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) and ghost, shadow, glass, noise and accented options, separated and borderless layouts, numbered headers, toggle or chevron icons with a configurable side, and an up or down direction. Use it for FAQs or grouped sections that users expand.",
       "dependencies": [
-        "@stryke/type-checks@^0.6.50",
+        "@stryke/type-checks@^0.6.51",
         "@tamagui/accordion@3.3.2",
         "@tamagui/collapsible@3.3.2",
         "@tamagui/core@3.3.2",
@@ -278,6 +278,34 @@
           "path": "components/api-key-table/src/utils.ts",
           "type": "registry:file",
           "target": "components/api-key-table/src/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/application-download",
+      "type": "registry:component",
+      "title": "@cyclone-ui/application-download",
+      "description": "A download page for an application: its icon, name and a button for the visitor's own operating system, then an accordion of releases, each with a card of download links per operating system. The card matching the visitor's device (or the closest one) is marked Suggested for you.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/accordion",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/link",
+        "@cyclone-ui/tag"
+      ],
+      "files": [
+        {
+          "path": "components/application-download/src/ApplicationDownload.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -594,7 +622,7 @@
       "type": "registry:component",
       "title": "@cyclone-ui/bytes-text",
       "description": "A BodyText-based text component that renders a numeric byte count as a human-readable size (such as 1.5 kB) using pretty-bytes. Children that are not numbers are shown as 0. Use it to display file sizes, upload sizes or storage usage.",
-      "dependencies": ["@stryke/string-format@^0.17.59", "@tamagui/core@3.3.2"],
+      "dependencies": ["@stryke/string-format@^0.17.60", "@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
         "react@^19.3.1",
@@ -1511,10 +1539,10 @@
       "title": "@cyclone-ui/data-table",
       "description": "A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes, expandable rows that show details in a full-width row under them, and resizable columns. Use it to display large, interactive datasets. Helper cells add an avatar with a name, a copyable value, and a View button (or a whole View column) that opens a row's detail view through a callback or a link.",
       "dependencies": [
-        "@stryke/helpers@^0.10.57",
-        "@stryke/string-format@^0.17.59",
-        "@stryke/type-checks@^0.6.50",
-        "@stryke/types@^0.12.45",
+        "@stryke/helpers@^0.10.58",
+        "@stryke/string-format@^0.17.60",
+        "@stryke/type-checks@^0.6.51",
+        "@stryke/types@^0.12.46",
         "@tamagui/core@3.3.2",
         "@tamagui/helpers@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -1566,7 +1594,7 @@
       "dependencies": [
         "@maskito/core@^3.11.1",
         "@maskito/kit@^3.11.1",
-        "@stryke/date@^0.0.29",
+        "@stryke/date@^0.0.30",
         "@tamagui/core@3.3.2"
       ],
       "devDependencies": [
@@ -1730,7 +1758,7 @@
       "title": "@cyclone-ui/email-client",
       "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (participants, message count, draft, needs-reply, attachment, pin and star markers, snippet, hover actions, a Create filter drawer that steps through a filter rule's name, conditions, actions and preview, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject, a Template picker for pre-configured emails such as React Email templates, with fields for the picked one's parameters from its Standard JSON Schema and a preview, a rich text editor, and a Send split button with Save as Draft and Schedule Send, which picks the date and time in a dialog, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
       "dependencies": [
-        "@stryke/string-format@^0.17.59",
+        "@stryke/string-format@^0.17.60",
         "@tamagui/core@3.3.2",
         "dompurify@^3.5.1"
       ],
@@ -1964,7 +1992,7 @@
       "title": "@cyclone-ui/field",
       "description": "A form field wrapper that connects a control to Cyclone UI form state and provides Field.Label, Field.Link, Field.Details, Field.Icon and Field.ThemeIcon parts. It shows validation messages automatically and supports normal, floating and underline label variants. Use it as the base for building labeled form inputs.",
       "dependencies": [
-        "@stryke/types@^0.12.45",
+        "@stryke/types@^0.12.46",
         "@tamagui/core@3.3.2",
         "@tamagui/get-font-sized@3.3.2",
         "@tamagui/label@3.3.2",
@@ -1999,7 +2027,7 @@
       "title": "@cyclone-ui/file",
       "description": "A file card that shows a file's name, size, modified date and MIME type over an image, text, PDF or Office preview, with download and remove buttons. The name opens the file in a FileViewerDialog. While an upload is underway, it shows an inline progress bar with the uploaded percentage.",
       "dependencies": [
-        "@stryke/date@^0.0.29",
+        "@stryke/date@^0.0.30",
         "@tamagui/core@3.3.2",
         "@tamagui/image@3.3.2",
         "@tamagui/linear-gradient@3.3.2",
@@ -2047,7 +2075,7 @@
       "title": "@cyclone-ui/file-manager",
       "description": "A FileManager block: a drive explorer for a remote Cloudflare R2 bucket. A sidebar shows the bucket's name, a folder tree that loads each folder's subfolders as it opens, and a storage meter. Beside it, a toolbar with a search box, New folder and Upload buttons sits over the open folder's path, its subfolders as cards, and a table of its files (type icon, name, type, size and last modified date) that sorts by column, selects rows to delete them together, and opens a menu to download or delete each one. Files drop onto the page to upload, after asking before replacing a file of the same name; a tray shows each upload's percentage and status, and pressing a file previews it. Long folders load more on demand. The bucket is reached through a small adapter whose list, put and delete methods match an R2 bucket binding's, so a Worker can forward each call to the binding. Without put or delete the bucket is read-only.",
       "dependencies": [
-        "@stryke/string-format@^0.17.59",
+        "@stryke/string-format@^0.17.60",
         "@tamagui/core@3.3.2",
         "@tamagui/use-controllable-state@3.3.2",
         "@tanstack/react-table@^8.21.3"
@@ -2120,8 +2148,8 @@
       "title": "@cyclone-ui/file-picker",
       "description": "A file and image picker with a dashed drop zone that supports drag and drop on the web and the native document picker on mobile. It has a configurable media type and maximum file count, a Trigger.Button, and a Files list that shows each file's name, size, date and MIME type over an image, text or PDF preview. When wrapped in a Field it connects to the form, storing the picked files as the field's value.",
       "dependencies": [
-        "@stryke/hooks@^0.4.134",
-        "@stryke/types@^0.12.45",
+        "@stryke/hooks@^0.4.135",
+        "@stryke/types@^0.12.46",
         "@tamagui/animate-presence@3.3.2",
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -2226,7 +2254,7 @@
       "title": "@cyclone-ui/file-viewer-dialog",
       "description": "A Modal that previews a file, with its name, MIME type and size in the header and a download button in the footer. Images and text show on every platform; on the web, PDFs show one page at a time with page buttons, Word, Excel and PowerPoint files open in File Viewer, and video and audio play in the browser's player. Other files show a message to download them. It also exports getFilePreviewKind, which sorts a file by its MIME type and extension.",
       "dependencies": [
-        "@stryke/string-format@^0.17.59",
+        "@stryke/string-format@^0.17.60",
         "@tamagui/core@3.3.2",
         "@tamagui/image@3.3.2",
         "@tamagui/stacks@3.3.2"
@@ -7377,7 +7405,7 @@
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
-        "@stryke/types@^0.12.45",
+        "@stryke/types@^0.12.46",
         "react@^19.3.1",
         "react-dom@^19.3.1",
         "react-native@^0.87.1"
@@ -7742,6 +7770,7 @@
       "registryDependencies": [
         "@cyclone-ui/avatar",
         "@cyclone-ui/badge",
+        "@cyclone-ui/banner",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/context-menu",
@@ -7797,7 +7826,7 @@
       "title": "@cyclone-ui/next-button",
       "description": "A Button preset labeled \"Next\" by default, with a right-arrow icon that animates on hover. It accepts all Button props plus hideText to show only the icon and animateShrink for the arrow. Use it for forward navigation in steps or flows.",
       "dependencies": [
-        "@stryke/hooks@^0.4.134",
+        "@stryke/hooks@^0.4.135",
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2"
       ],
@@ -8113,8 +8142,8 @@
       "title": "@cyclone-ui/pdf-document-display",
       "description": "Renders one page of a PDF from a URL or FileResult using react-pdf, with a spinner and PDF icon placeholder while loading or after an error. It exposes load progress, success and error callbacks, a pageNumber prop, and an option to disable the context menu.",
       "dependencies": [
-        "@stryke/type-checks@^0.6.50",
-        "@stryke/types@^0.12.45",
+        "@stryke/type-checks@^0.6.51",
+        "@stryke/types@^0.12.46",
         "@tamagui/core@3.3.2",
         "pdfjs-dist@4.8.69",
         "react-pdf@^9.2.1"
@@ -8269,7 +8298,7 @@
       "title": "@cyclone-ui/previous-button",
       "description": "A button with an animated left-arrow icon and a default \"Previous\" label. The label can be hidden with hideText, and the arrow can shrink when animateShrink is set. Use it for back navigation in wizards, steppers and paginated flows.",
       "dependencies": [
-        "@stryke/hooks@^0.4.134",
+        "@stryke/hooks@^0.4.135",
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2"
       ],
@@ -8470,7 +8499,7 @@
       "title": "@cyclone-ui/radio-group",
       "description": "A RadioGroup compound component (RadioGroup.Item) built on Tamagui's radio group. Each item shows a label and an optional description next to its radio indicator. It supports form control sizes, disabled and required states, validation-aware styling, and controlled or default values. Wrapped in a Field, it connects to the form: it reads its value, size and disabled state from the field, renders the field items as options when given no children, and reports changes to it.",
       "dependencies": [
-        "@stryke/types@^0.12.45",
+        "@stryke/types@^0.12.46",
         "@tamagui/core@3.3.2",
         "@tamagui/label@3.3.2",
         "@tamagui/radio-group@3.3.2",
@@ -8591,10 +8620,10 @@
       "description": "A rich text editor built on Tiptap: a toolbar with a block menu (paragraph, headings, quote, bulleted and numbered lists), bold, italic, strikethrough, inline code and link toggles, undo, redo and a save status, over a centered page with an optional header (such as a title and byline), and a footer with the word and character counts and reading time. Markdown shortcuts (such as `# `, `- ` and `**bold**`) format as you type. The value is HTML; links that would run script are refused.",
       "dependencies": [
         "@tamagui/core@3.3.2",
-        "@tiptap/extensions@^3.35.1",
-        "@tiptap/pm@^3.35.1",
-        "@tiptap/react@^3.35.1",
-        "@tiptap/starter-kit@^3.35.1"
+        "@tiptap/extensions@^3.35.2",
+        "@tiptap/pm@^3.35.2",
+        "@tiptap/react@^3.35.2",
+        "@tiptap/starter-kit@^3.35.2"
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
@@ -8860,7 +8889,7 @@
       "title": "@cyclone-ui/select",
       "description": "A dropdown select with Select.TextBox, Select.TextBox.Value and Select.Items subcomponents. The items open in a ContextMenu: a popover on large screens and a bottom Sheet on small screens, with a check mark beside the selected item and a lock beside disabled ones. It supports default, floating and underline variants, sizes, disabled state, and validation colors. Wrapped in a Field, it connects to the form: it takes its name, value, items, size, disabled and focus state from the field, floats the field label by default, and renders the field's items with a placeholder when given no children.",
       "dependencies": [
-        "@stryke/types@^0.12.45",
+        "@stryke/types@^0.12.46",
         "@tamagui/core@3.3.2",
         "@tamagui/group@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -9156,7 +9185,7 @@
       "title": "@cyclone-ui/submit-button",
       "description": "A Button preset labeled \"Submit\" by default, with a right-arrow icon that animates on hover. When onPress returns a promise, the label and arrow slide away into a spinner and \"Submitting\", then into a success or error state with its own text, icon and theme. The state can also be controlled with status. It accepts all Button props plus hideText to show only the icon and animateShrink for the arrow. Use it for submitting forms.",
       "dependencies": [
-        "@stryke/hooks@^0.4.134",
+        "@stryke/hooks@^0.4.135",
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2"
       ],
@@ -10027,7 +10056,7 @@
       "title": "@cyclone-ui/validation-text",
       "description": "A ValidationText component that shows field validation messages in caption text with an enter/exit animation. A single message is shown as plain text. Multiple messages are shown as a bulleted list under a heading that depends on the theme (errors, warnings or success), and a default notice is shown when the field is disabled. Use it below form fields.",
       "dependencies": [
-        "@stryke/types@^0.12.45",
+        "@stryke/types@^0.12.46",
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2"
       ],

@@ -18,6 +18,8 @@
 
 "use client";
 
+import type { BannerProps } from "@cyclone-ui/banner";
+import { Banner } from "@cyclone-ui/banner";
 import { Button } from "@cyclone-ui/button";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
@@ -48,6 +50,7 @@ import {
   Suspense,
   useEffect,
   useId,
+  useRef,
   useState,
   useSyncExternalStore
 } from "react";
@@ -719,6 +722,124 @@ export interface NavigationHeaderProps extends Omit<
   fixed?: boolean;
 }
 
+export type NavigationHeaderBannerProps = BannerProps;
+
+/**
+ * A `Banner` above the bar. It shows at the top of the page and is cut off
+ * from the top as the page scrolls down, until only the bar is left.
+ */
+const NavigationHeaderBannerSlot = (_: NavigationHeaderBannerProps) => null;
+
+// The header slides up by the scroll offset, up to the banner's height
+// (`--cyclone-nh-banner`), so the viewport's top edge cuts the banner off. A
+// scroll-driven animation of `translate` runs in step with the scroll, on the
+// compositor; elsewhere, a scroll listener sets `--cyclone-nh-shift`. The
+// mobile menu layer grows by the same amount, so it still reaches the bottom.
+const BANNER_SCROLL_CSS = `
+.cyclone-nh-banner {
+  translate: 0 calc(-1 * var(--cyclone-nh-shift, 0px));
+}
+
+.cyclone-nh-banner .cyclone-nh-layer {
+  height: calc(100dvh - 100% + var(--cyclone-nh-shift, 0px));
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes cyclone-nh-banner-shift {
+    from { translate: 0 0; }
+    to { translate: 0 calc(-1 * var(--cyclone-nh-banner, 0px)); }
+  }
+
+  @keyframes cyclone-nh-layer-grow {
+    from { height: calc(100dvh - 100%); }
+    to { height: calc(100dvh - 100% + var(--cyclone-nh-banner, 0px)); }
+  }
+
+  .cyclone-nh-banner,
+  .cyclone-nh-banner .cyclone-nh-layer {
+    animation: cyclone-nh-banner-shift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px var(--cyclone-nh-banner, 0px);
+  }
+
+  .cyclone-nh-banner .cyclone-nh-layer {
+    animation-name: cyclone-nh-layer-grow;
+  }
+}
+`;
+
+// Story and component tsconfigs have no DOM lib.
+interface BannerElement {
+  offsetHeight: number;
+  parentElement: {
+    style: { setProperty: (name: string, value: string) => void };
+  } | null;
+}
+
+declare const ResizeObserver: new (callback: () => void) => {
+  observe: (target: unknown) => void;
+  disconnect: () => void;
+};
+
+const NavigationHeaderBanner = (props: NavigationHeaderBannerProps) => {
+  const ref = useRef<BannerElement>(null);
+
+  // Writes to the header's style, not React state, so scrolling never
+  // re-renders.
+  useEffect(() => {
+    const element = ref.current;
+    const header = element?.parentElement;
+    const browserWindow = getBrowserWindow();
+
+    if (!element || !header || !browserWindow) {
+      return;
+    }
+
+    const scrollDriven = (
+      globalThis as { CSS?: { supports: (query: string) => boolean } }
+    ).CSS?.supports("animation-timeline: scroll()");
+    let height = element.offsetHeight;
+
+    const update = () =>
+      header.style.setProperty(
+        "--cyclone-nh-shift",
+        `${Math.min(Math.max(0, browserWindow.scrollY), height)}px`
+      );
+    const measure = () => {
+      height = element.offsetHeight;
+      header.style.setProperty("--cyclone-nh-banner", `${height}px`);
+      if (!scrollDriven) {
+        update();
+      }
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+
+    if (scrollDriven) {
+      return () => observer.disconnect();
+    }
+
+    browserWindow.addEventListener("scroll", update, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      browserWindow.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  return (
+    // Positioned, so it paints above `NavigationHeaderBackground`.
+    <View ref={ref as never} position="relative" zIndex={0}>
+      <style href="cyclone-nh-banner" precedence="cyclone-ui">
+        {BANNER_SCROLL_CSS}
+      </style>
+      <Banner {...props} />
+    </View>
+  );
+};
+
 export interface NavigationHeaderLogoProps {
   children: ReactNode;
 }
@@ -954,6 +1075,10 @@ const NavigationHeaderRoot = createStyledHOC(
       children,
       NavigationHeaderAccountSlot
     );
+    const banner = getSlot<NavigationHeaderBannerProps>(
+      children,
+      NavigationHeaderBannerSlot
+    );
     const menuButton = getSlot<NavigationHeaderMenuButtonProps>(
       children,
       NavigationHeaderMenuButtonSlotComponent
@@ -1114,6 +1239,12 @@ const NavigationHeaderRoot = createStyledHOC(
         ref={forwardedRef}
         position={fixed ? "fixed" : "absolute"}
         {...props}
+        // A header that scrolls away with the page needn't slide.
+        className={
+          banner && fixed
+            ? [props.className, "cyclone-nh-banner"].filter(Boolean).join(" ")
+            : props.className
+        }
         onMouseLeave={event => {
           onMouseLeave?.(event);
           setOpenItemIndex(null);
@@ -1143,6 +1274,8 @@ const NavigationHeaderRoot = createStyledHOC(
           }
           transition={prefersReducedMotion ? "none" : "400ms"}
         />
+
+        {banner && <NavigationHeaderBanner {...banner.props} />}
 
         <NavigationHeaderBar>
           <NavigationHeaderLogo>
@@ -1302,6 +1435,7 @@ const NavigationHeaderRoot = createStyledHOC(
 
         <NavigationHeaderMobileLayer
           id={mobileNavigationId}
+          className="cyclone-nh-layer"
           // Stays mounted so it can fade out; `inert` (untyped in Tamagui)
           // drops the hidden links from focus and the accessibility tree.
           {...{ inert: !menuOpen }}
@@ -1405,6 +1539,7 @@ const NavigationHeaderRoot = createStyledHOC(
 );
 
 export const NavigationHeader = withStaticProperties(NavigationHeaderRoot, {
+  Banner: NavigationHeaderBannerSlot,
   Logo: NavigationHeaderLogoSlot,
   Navigation: withStaticProperties(NavigationHeaderNavigationSlot, {
     Item: withStaticProperties(NavigationHeaderItemSlot, {
@@ -1429,6 +1564,7 @@ export const NavigationHeader = withStaticProperties(NavigationHeaderRoot, {
 export {
   NavigationHeaderAccountSlot,
   NavigationHeaderActionsSlot,
+  NavigationHeaderBannerSlot,
   NavigationHeaderGroupSlot,
   NavigationHeaderItemSlot,
   NavigationHeaderLinkSlot,

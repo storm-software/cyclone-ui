@@ -41,10 +41,14 @@ import {
   withStaticProperties
 } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
+import type { ReactNode } from "react";
 import { createContext, use, useState } from "react";
 
 /** Starts the banner's exit animation; called by `Banner.Close`. */
 const BannerDismissContext = createContext<(() => void) | undefined>(undefined);
+
+/** Whether `chromeColor` or `chromeBackground` replaced the surface. */
+const BannerChromeContext = createContext(false);
 
 /**
  * The text and icon color on the banner's `secondary` surface, in the banner's
@@ -65,6 +69,18 @@ export type BannerProps = Omit<ContainerProps, "variant"> & {
    * state that rendered it here (for example, remember the dismissal).
    */
   onDismiss?: () => void;
+
+  /**
+   * The banner's background color, in place of the `type`'s `secondary`
+   * surface. A color token or a CSS color.
+   */
+  chromeColor?: string;
+
+  /**
+   * Drawn behind the content, over `chromeColor`, such as a
+   * `<TopographicBackground />` or an SVG.
+   */
+  chromeBackground?: ReactNode;
 };
 
 const BannerFrame = ({
@@ -72,53 +88,71 @@ const BannerFrame = ({
   theme,
   type,
   onDismiss,
+  chromeColor,
+  chromeBackground,
   ...props
 }: BannerProps) => {
   const [dismissed, setDismissed] = useState(false);
 
   return (
     <BannerDismissContext value={() => setDismissed(true)}>
-      <AnimatePresence onExitComplete={onDismiss}>
-        {!dismissed && (
-          <View
-            key="banner"
-            width="100%"
-            overflow="hidden"
-            // Fades in on mount. When dismissed it fades and collapses, so the
-            // content below slides up instead of jumping. Naming `exit` keeps
-            // `createComponent` off its `avoidReRenders` path, so the exit
-            // timing is used.
-            transition={{ duration: "300ms", exit: "300ms ease-out" }}
-            opacity="enter:0 exit:0"
-            height="exit:0px">
-            <Container
-              {...props}
-              theme={type ?? theme}
-              variant="secondary"
-              tight={true}
-              borderRadius={0}
-              borderTopWidth={0}
-              borderLeftWidth={0}
-              borderRightWidth={0}
-              borderBottomWidth={1}>
-              <XStack
-                position="relative"
-                minHeight={48}
-                alignItems="center"
-                justifyContent="center"
-                flexWrap="wrap"
-                columnGap="4xl"
-                rowGap="lg"
-                paddingVertical="lg"
-                // Symmetric, so the content stays centered beside the
-                // absolutely positioned `Banner.Close`.
-                paddingHorizontal="10xl">
-                {children}
-              </XStack>
-            </Container>
-          </View>
-        )}
-      </AnimatePresence>
+      <BannerChromeContext value={Boolean(chromeColor || chromeBackground)}>
+        <AnimatePresence onExitComplete={onDismiss}>
+          {!dismissed && (
+            <View
+              key="banner"
+              width="100%"
+              overflow="hidden"
+              // Fades in on mount. When dismissed it fades and collapses, so the
+              // content below slides up instead of jumping. Naming `exit` keeps
+              // `createComponent` off its `avoidReRenders` path, so the exit
+              // timing is used.
+              transition={{ duration: "300ms", exit: "300ms ease-out" }}
+              opacity="enter:0 exit:0"
+              height="exit:0px">
+              <Container
+                {...props}
+                theme={type ?? theme}
+                variant="secondary"
+                tight={true}
+                borderRadius={0}
+                borderTopWidth={0}
+                borderLeftWidth={0}
+                borderRightWidth={0}
+                borderBottomWidth={1}
+                // An explicit color beats the variant's.
+                {...(chromeColor && { backgroundColor: chromeColor as never })}
+                // Positions the `chromeBackground` layer.
+                position="relative">
+                {chromeBackground ? (
+                  <View
+                    aria-hidden={true}
+                    position="absolute"
+                    inset={0}
+                    overflow="hidden"
+                    pointerEvents="none">
+                    {chromeBackground}
+                  </View>
+                ) : null}
+                <XStack
+                  position="relative"
+                  minHeight={48}
+                  alignItems="center"
+                  justifyContent="center"
+                  flexWrap="wrap"
+                  columnGap="4xl"
+                  rowGap="lg"
+                  paddingVertical="lg"
+                  // Symmetric, so the content stays centered beside the
+                  // absolutely positioned `Banner.Close`.
+                  paddingHorizontal="10xl">
+                  {children}
+                </XStack>
+              </Container>
+            </View>
+          )}
+        </AnimatePresence>
+      </BannerChromeContext>
     </BannerDismissContext>
   );
 };
@@ -247,12 +281,15 @@ const BannerLink = createStyledHOC(
 
 /**
  * Dismisses the banner. A `secondary` button with no border: it matches the
- * banner at rest and shows the theme's hovered shade on hover.
+ * banner at rest and shows the theme's hovered shade on hover. On a custom
+ * `chromeColor` or `chromeBackground`, a `ghost` button.
  */
 const BannerClose = createStyledHOC(
   Button,
   ({ children, onPress, ...props }, forwardedRef) => {
     const dismiss = use(BannerDismissContext);
+    // On a custom chrome, the `secondary` fill would no longer match.
+    const chrome = use(BannerChromeContext);
     const foreground = useBannerForeground();
 
     return (
@@ -264,7 +301,7 @@ const BannerClose = createStyledHOC(
         justifyContent="center">
         <Button
           ref={forwardedRef}
-          variant="secondary"
+          variant={chrome ? "ghost" : "secondary"}
           shadowStyle="flat"
           circular={true}
           tight={true}
