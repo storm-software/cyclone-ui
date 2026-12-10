@@ -2,7 +2,7 @@
   "name": "@cyclone-ui/reorder",
   "version": "0.0.1",
   "type": "module",
-  "description": "A Reorder list compound component (Reorder.Item) for putting items in order. Each item shows any content between a drag handle on its left and, when removable, a remove (X) button on its right that appears on hover. Items are dragged by the handle on the web, or moved with the Up and Down arrow keys, and the new position is announced to screen readers. Its value is the ordered item values. Wrapped in a Field, it connects to the form: it reads its value, size, disabled and read-only state from the field, renders the field items when given no children, and reports changes to it.",
+  "description": "A Reorder list compound component (Reorder.Item) for putting items in order. Each item shows any content between a drag handle on its left and, when removable, a remove (X) button on its right that appears on hover. Items are dragged by the handle on the web, or moved with the Up and Down arrow keys; on touch screens, small screens and React Native, up and down buttons replace the handle. The new position is announced to screen readers. Its value is the ordered item values. Wrapped in a Field, it connects to the form: it reads its value, size, disabled and read-only state from the field, renders the field items when given no children, and reports changes to it.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",

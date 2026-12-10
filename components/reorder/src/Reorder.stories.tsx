@@ -220,6 +220,61 @@ export const Dragging: Story = {
   }
 };
 
+export const Mobile: Story = {
+  args: { removable: true },
+  globals: { viewport: { value: "mobile2" } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Up and down buttons take the drag handle's place.
+    await expect(
+      canvas.queryByRole("button", { name: "Move Status" })
+    ).not.toBeInTheDocument();
+    await expect(
+      canvas.getByRole("button", { name: "Move Name up" })
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole("button", { name: "Move Last Sign In down" })
+    ).toBeDisabled();
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Move Status up" })
+    );
+    await waitFor(() =>
+      expect(getSubmitted(canvasElement)).toEqual([
+        "Status",
+        "Name",
+        "User Roles",
+        "Email",
+        "Phone",
+        "Last Sign In"
+      ])
+    );
+    // At the top its up button turns off, so focus moves to the down button.
+    await expect(
+      canvas.getByRole("button", { name: "Move Status down" })
+    ).toHaveFocus();
+    await expect(
+      canvas.getByText("Status moved to position 1 of 6.")
+    ).toBeInTheDocument();
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Move Status down" })
+    );
+    await waitFor(() => expect(getOrder(canvasElement)).toEqual(columns));
+    await expect(
+      canvas.getByRole("button", { name: "Move Status down" })
+    ).toHaveFocus();
+
+    // Removing the first item focuses the new first item's down button.
+    await userEvent.click(canvas.getByRole("button", { name: "Remove Name" }));
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: "Move Status down" })
+      ).toHaveFocus()
+    );
+  }
+};
+
 export const DefaultValue: Story = {
   args: {
     // Phone and Email are left out, so they are not shown.

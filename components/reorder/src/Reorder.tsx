@@ -32,7 +32,7 @@ import {
   useFieldHasValidationMessage,
   useFormControl
 } from "@cyclone-ui/helpers";
-import { Close, DragVertical } from "@cyclone-ui/icons";
+import { ChevronDown, ChevronUp, Close, DragVertical } from "@cyclone-ui/icons";
 import { VisuallyHidden } from "@cyclone-ui/visually-hidden";
 import type { GetProps } from "@tamagui/core";
 import {
@@ -63,7 +63,18 @@ import {
 } from "react";
 
 const ITEM_ATTRIBUTE = "data-reorder-item";
-const HANDLE_ATTRIBUTE = "data-reorder-handle";
+const CONTROL_ATTRIBUTE = "data-reorder-control";
+
+/** An item's controls that move it, and can take focus after a change. */
+type ReorderControl = "handle" | "up" | "down";
+
+// Touch and small screens get up and down buttons in place of the drag
+// handle: browsers drag poorly, if at all, with a finger.
+const HANDLE_DISPLAY = "flex touchable:none max-sm:none";
+const ARROWS_DISPLAY = "none touchable:flex max-sm:flex";
+
+// The smallest target a finger can press (WCAG 2.5.8), at any `size`.
+const MIN_TARGET_SIZE = 24;
 
 interface ReorderContextValue {
   size: FormControlSize;
@@ -82,8 +93,11 @@ interface ReorderContextValue {
   startDrag: (value: string) => void;
   /** Ends a drag, dropped or not. */
   endDrag: () => void;
-  /** Moves the item at `from` to `to`, its index among the other items. */
-  move: (from: number, to: number, keepFocus?: boolean) => void;
+  /**
+   * Moves the item at `from` to `to`, its index among the other items, then
+   * focuses the first of its `focus` controls that can take focus.
+   */
+  move: (from: number, to: number, focus?: readonly ReorderControl[]) => void;
   remove: (index: number) => void;
 }
 
@@ -224,6 +238,7 @@ const ReorderItem = createStyledHOC(
     const scale = getFormSizeScale(size);
     const inset = getSpaced("xl") * scale;
     const controlSize = getSized("8xl") * scale;
+    const arrowSize = Math.max(getSized("6xl") * scale, MIN_TARGET_SIZE);
 
     const dragHandlers =
       interactive && isWeb
@@ -274,38 +289,86 @@ const ReorderItem = createStyledHOC(
           paddingVertical={inset}
           paddingHorizontal={inset}
           opacity={isDragging ? 0 : 1}>
+          {isWeb && (
+            <View
+              {...{ [CONTROL_ATTRIBUTE]: "handle" }}
+              display={HANDLE_DISPLAY}
+              role="button"
+              tabIndex={interactive ? 0 : undefined}
+              aria-label={`Move ${label}`}
+              aria-describedby={
+                interactive ? reorder.instructionsId : undefined
+              }
+              aria-disabled={interactive ? undefined : true}
+              flexShrink={0}
+              width={getSized("6xl") * scale}
+              height={controlSize}
+              alignItems="center"
+              justifyContent="center"
+              borderRadius="control"
+              cursor={
+                interactive ? "grab" : disabled ? "not-allowed" : "default"
+              }
+              outlineStyle="none"
+              boxShadow="none focus-visible:ring-offset"
+              transition="200ms"
+              onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
+                if (!interactive) return;
+                const to =
+                  event.key === "ArrowUp"
+                    ? index - 1
+                    : event.key === "ArrowDown"
+                      ? index + 1
+                      : null;
+                if (to === null) return;
+                // The arrow keys would also scroll the page.
+                event.preventDefault();
+                reorder.move(index, to, ["handle"]);
+              }}
+              {...(dragHandlers as object)}>
+              <DragVertical size={getSized("4xl") * scale} color="ink" />
+            </View>
+          )}
+
           <View
-            {...{ [HANDLE_ATTRIBUTE]: "" }}
-            role="button"
-            tabIndex={interactive ? 0 : undefined}
-            aria-label={`Move ${label}`}
-            aria-describedby={interactive ? reorder.instructionsId : undefined}
-            aria-disabled={interactive ? undefined : true}
+            display={isWeb ? ARROWS_DISPLAY : "flex"}
             flexShrink={0}
-            width={getSized("6xl") * scale}
-            height={controlSize}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius="control"
-            cursor={interactive ? "grab" : disabled ? "not-allowed" : "default"}
-            outlineStyle="none"
-            boxShadow="none focus-visible:ring-offset"
-            transition="200ms"
-            onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
-              if (!interactive) return;
-              const to =
-                event.key === "ArrowUp"
-                  ? index - 1
-                  : event.key === "ArrowDown"
-                    ? index + 1
-                    : null;
-              if (to === null) return;
-              // The arrow keys would also scroll the page.
-              event.preventDefault();
-              reorder.move(index, to, true);
-            }}
-            {...(dragHandlers as object)}>
-            <DragVertical size={getSized("4xl") * scale} color="ink" />
+            flexDirection="column"
+            alignItems="center">
+            {(["up", "down"] as const).map(direction => {
+              const to = direction === "up" ? index - 1 : index + 1;
+              const off = !interactive || to < 0 || to >= values.length;
+              const Icon = direction === "up" ? ChevronUp : ChevronDown;
+
+              return (
+                <Button
+                  key={direction}
+                  {...{ [CONTROL_ATTRIBUTE]: direction }}
+                  aria-label={`Move ${label} ${direction}`}
+                  variant="ghost"
+                  size={arrowSize}
+                  width={arrowSize}
+                  tight={true}
+                  disabled={off}
+                  onPress={() =>
+                    // At the end of the list, the pressed button turns off:
+                    // focus moves to the other one.
+                    reorder.move(
+                      index,
+                      to,
+                      direction === "up" ? ["up", "down"] : ["down", "up"]
+                    )
+                  }>
+                  {/* `Button.Icon` would shrink it to fit a text button. */}
+                  <Icon
+                    size={arrowSize * 0.75}
+                    color="ink"
+                    // The disabled colors are darker than `ink` in light mode.
+                    opacity={off ? 0.4 : 1}
+                  />
+                </Button>
+              );
+            })}
           </View>
 
           <View flex={1} minWidth={0}>
@@ -332,7 +395,7 @@ const ReorderItem = createStyledHOC(
                 circular={true}
                 onPress={() => reorder.remove(index)}>
                 <Button.Icon>
-                  <Close variant="bold" color="currentColor" />
+                  <Close variant="bold" />
                 </Button.Icon>
               </Button>
             </View>
@@ -503,9 +566,13 @@ const ReorderImpl = createStyledHOC(
     const [dragging, setDragging] = useState<string | null>(null);
     const [dropIndex, setDropIndex] = useState<number | null>(null);
     const [announcement, setAnnouncement] = useState("");
-    // The item whose handle takes focus after the next render, or "" for the
-    // list itself.
-    const focusTargetRef = useRef<string | null>(null);
+    // What takes focus after the next render: the first of an item's controls
+    // that can (a hidden handle or a turned off button can't), otherwise the
+    // list. An empty `value` is the list.
+    const focusTargetRef = useRef<{
+      value: string;
+      controls: readonly ReorderControl[];
+    } | null>(null);
     const listRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -515,11 +582,21 @@ const ReorderImpl = createStyledHOC(
       focusTargetRef.current = null;
       // A moved item's element can lose focus as the browser moves it.
       const item = getItemElements(list).find(
-        element => element.getAttribute(ITEM_ATTRIBUTE) === target
+        element => element.getAttribute(ITEM_ATTRIBUTE) === target.value
       );
-      (
-        item?.querySelector<HTMLElement>(`[${HANDLE_ATTRIBUTE}]`) ?? list
-      ).focus();
+      const control = target.controls
+        .map(name =>
+          item?.querySelector<HTMLElement>(`[${CONTROL_ATTRIBUTE}="${name}"]`)
+        )
+        // Not `activeElement`: a focused button that turns off keeps focus
+        // until the browser next renders, then loses it.
+        .find(
+          element =>
+            element &&
+            !element.matches(":disabled") &&
+            element.getClientRects().length > 0
+        );
+      (control ?? list).focus();
     });
 
     const labelOf = (value: string) => {
@@ -535,7 +612,11 @@ const ReorderImpl = createStyledHOC(
       setAnnouncement(announce);
     };
 
-    const move = (from: number, to: number, keepFocus = false) => {
+    const move = (
+      from: number,
+      to: number,
+      focus?: readonly ReorderControl[]
+    ) => {
       const value = values[from];
       if (
         !interactive ||
@@ -549,7 +630,7 @@ const ReorderImpl = createStyledHOC(
 
       const next = values.filter((_, i) => i !== from);
       next.splice(to, 0, value);
-      if (keepFocus) focusTargetRef.current = value;
+      if (focus) focusTargetRef.current = { value, controls: focus };
       commit(
         next,
         `${labelOf(value)} moved to position ${to + 1} of ${next.length}.`
@@ -562,7 +643,10 @@ const ReorderImpl = createStyledHOC(
 
       const next = values.filter((_, i) => i !== index);
       // The remove button leaves with its item: focus the next one.
-      focusTargetRef.current = next[index] ?? next[index - 1] ?? "";
+      focusTargetRef.current = {
+        value: next[index] ?? next[index - 1] ?? "",
+        controls: ["handle", "up", "down"]
+      };
       commit(next, `${labelOf(value)} removed.`);
     };
 

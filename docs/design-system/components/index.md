@@ -58,7 +58,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Rich Text Editor](./rich-text-editor.md) | A rich text editor built on Tiptap, with a block menu, format toggles, a link popover, Markdown shortcuts, and live word, character and reading-time counts. |
 | [Checkbox](./checkbox.md) | A themed checkbox built on the Tamagui Checkbox, showing a check or a minus indicator for the indeterminate state. |
 | [Radio Group](./radio-group.md) | A RadioGroup compound component (RadioGroup.Item) built on Tamagui's radio group. |
-| [Reorder](./reorder.md) | A list of items with any content that the user puts in order by dragging their handles or with the arrow keys, and can remove with an X button that shows on hover. |
+| [Reorder](./reorder.md) | A list of items with any content that the user puts in order by dragging their handles, with the arrow keys, or with up and down buttons on mobile, and can remove with an X button that shows on hover. |
 | [Switch](./switch.md) | A toggle switch with an animated thumb, sm, md and lg sizes, and a disabled state. |
 | [Select](./select.md) | A dropdown select with Select.TextBox, Select.TextBox.Value and Select.Items subcomponents. |
 | [Theme Select](./theme-select.md) | A Select preloaded with each color theme, each option in its theme's `primary` color. |

@@ -71,7 +71,7 @@ A package containing the Reorder component used by Storm Software
 
 - `Reorder` with `Reorder.Item` parts: a list the user puts in order.
 - Items show any content between a drag handle on the left and an optional remove (X) button on the right that appears on hover.
-- Drag an item by its handle on the web, or focus the handle and press the Up and Down arrow keys. Moves and removals are announced to screen readers.
+- Drag an item by its handle on the web, or focus the handle and press the Up and Down arrow keys. On touch screens, small screens, and React Native, up and down buttons replace the handle. Moves and removals are announced to screen readers.
 - The value is the ordered item values: children can come in any order, and items left out of the value are not shown.
 - `xs`, `sm`, `md`, and `lg` sizes, and disabled and read-only states.
 - Connects to forms: inside a `Field`, it reads and writes the field's value, and shows the field's items when given no children.
