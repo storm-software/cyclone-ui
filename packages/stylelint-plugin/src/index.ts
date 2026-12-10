@@ -4779,6 +4779,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/reorder",
+      jsx: ["Reorder"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/rich-text-editor",
       jsx: ["RichTextEditor"],
       roles: []
