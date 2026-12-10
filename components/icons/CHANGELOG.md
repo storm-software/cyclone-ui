@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.147](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.147) (12/10/2026)
+
+### Features
+
+- **currency-amount-input:** Added icons for potential currencies in `CurrencyAmountInput` field ([6e9d35802](https://github.com/storm-software/cyclone-ui/commit/6e9d35802))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.146**
+
 ## [0.0.146](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.146) (12/10/2026)
 
 ### Updated Dependencies

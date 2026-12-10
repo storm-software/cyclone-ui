@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/user-profile",
-  "version": "0.0.22",
+  "version": "0.0.23",
   "type": "module",
   "description": "A profile card for a person: a cover image with an optional message button, a large avatar, follower counts and actions such as Follow, their name with a role badge, a headline, username and join date. Below, an About section, location, social links, skills (the first few, with a button that shows the rest) and work experience with each role's dates and tenure. Extra tabs, such as Posts or Images, sit beside Profile when given.",
   "repository": {

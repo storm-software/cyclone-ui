@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "type": "module",
   "description": "Workflow, the Cyclone UI canvas for workflow builders: a React Flow (`@xyflow/react`) canvas whose background, edges, handles, selection box, controls, minimap and edge labels take their colors from the active Cyclone theme through React Flow's `--xy-*` variables, in light and dark mode. Edges default to rounded smoothstep paths that end in an arrow in the edge's color, and take the hairline `-hovered` color under the pointer and the `-active` color while selected or focused. Workflow.Background draws a dot grid; Workflow.Controls, Workflow.MiniMap and Workflow.Panel are React Flow's, restyled. Web only.",
   "repository": {

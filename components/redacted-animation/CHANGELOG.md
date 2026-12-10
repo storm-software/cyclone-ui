@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Redacted Animation
 
+## [0.0.142](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.142) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.145**
+
 ## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.141) (12/10/2026)
 
 ### Updated Dependencies
