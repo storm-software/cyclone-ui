@@ -341,6 +341,77 @@ import { CreditCardReader } from "./icons/CreditCardReader";
 import { CreditCardX } from "./icons/CreditCardX";
 import { Curl } from "./icons/Curl";
 import { Currency } from "./icons/Currency";
+import { CurrencyAfghani } from "./icons/CurrencyAfghani";
+import { CurrencyAustralianDollar } from "./icons/CurrencyAustralianDollar";
+import { CurrencyBahrainiDinar } from "./icons/CurrencyBahrainiDinar";
+import { CurrencyBaht } from "./icons/CurrencyBaht";
+import { CurrencyBalboa } from "./icons/CurrencyBalboa";
+import { CurrencyBelarusianRuble } from "./icons/CurrencyBelarusianRuble";
+import { CurrencyBolivar } from "./icons/CurrencyBolivar";
+import { CurrencyBoliviano } from "./icons/CurrencyBoliviano";
+import { CurrencyBruneiDollar } from "./icons/CurrencyBruneiDollar";
+import { CurrencyCanadianDollar } from "./icons/CurrencyCanadianDollar";
+import { CurrencyCedi } from "./icons/CurrencyCedi";
+import { CurrencyColon } from "./icons/CurrencyColon";
+import { CurrencyConvertibleMark } from "./icons/CurrencyConvertibleMark";
+import { CurrencyCordoba } from "./icons/CurrencyCordoba";
+import { CurrencyDalasi } from "./icons/CurrencyDalasi";
+import { CurrencyDirham } from "./icons/CurrencyDirham";
+import { CurrencyDollar } from "./icons/CurrencyDollar";
+import { CurrencyDong } from "./icons/CurrencyDong";
+import { CurrencyDram } from "./icons/CurrencyDram";
+import { CurrencyEuro } from "./icons/CurrencyEuro";
+import { CurrencyFlorin } from "./icons/CurrencyFlorin";
+import { CurrencyForint } from "./icons/CurrencyForint";
+import { CurrencyFranc } from "./icons/CurrencyFranc";
+import { CurrencyGourde } from "./icons/CurrencyGourde";
+import { CurrencyGuarani } from "./icons/CurrencyGuarani";
+import { CurrencyGuyaneseDollar } from "./icons/CurrencyGuyaneseDollar";
+import { CurrencyHryvnia } from "./icons/CurrencyHryvnia";
+import { CurrencyIndianRupee } from "./icons/CurrencyIndianRupee";
+import { CurrencyKip } from "./icons/CurrencyKip";
+import { CurrencyKoruna } from "./icons/CurrencyKoruna";
+import { CurrencyKrone } from "./icons/CurrencyKrone";
+import { CurrencyKuwaitiDinar } from "./icons/CurrencyKuwaitiDinar";
+import { CurrencyKwacha } from "./icons/CurrencyKwacha";
+import { CurrencyLari } from "./icons/CurrencyLari";
+import { CurrencyLempira } from "./icons/CurrencyLempira";
+import { CurrencyLev } from "./icons/CurrencyLev";
+import { CurrencyLibyanDinar } from "./icons/CurrencyLibyanDinar";
+import { CurrencyLilangeni } from "./icons/CurrencyLilangeni";
+import { CurrencyManat } from "./icons/CurrencyManat";
+import { CurrencyNaira } from "./icons/CurrencyNaira";
+import { CurrencyPaanga } from "./icons/CurrencyPaanga";
+import { CurrencyPeso } from "./icons/CurrencyPeso";
+import { CurrencyPound } from "./icons/CurrencyPound";
+import { CurrencyPula } from "./icons/CurrencyPula";
+import { CurrencyQuetzal } from "./icons/CurrencyQuetzal";
+import { CurrencyRand } from "./icons/CurrencyRand";
+import { CurrencyReal } from "./icons/CurrencyReal";
+import { CurrencyRial } from "./icons/CurrencyRial";
+import { CurrencyRiel } from "./icons/CurrencyRiel";
+import { CurrencyRinggit } from "./icons/CurrencyRinggit";
+import { CurrencyRuble } from "./icons/CurrencyRuble";
+import { CurrencyRufiyaa } from "./icons/CurrencyRufiyaa";
+import { CurrencyRupee } from "./icons/CurrencyRupee";
+import { CurrencyRupiah } from "./icons/CurrencyRupiah";
+import { CurrencySaudiRiyal } from "./icons/CurrencySaudiRiyal";
+import { CurrencyShekel } from "./icons/CurrencyShekel";
+import { CurrencyShilling } from "./icons/CurrencyShilling";
+import { CurrencySign } from "./icons/CurrencySign";
+import { CurrencySingaporeDollar } from "./icons/CurrencySingaporeDollar";
+import { CurrencySol } from "./icons/CurrencySol";
+import { CurrencySom } from "./icons/CurrencySom";
+import { CurrencyTaka } from "./icons/CurrencyTaka";
+import { CurrencyTenge } from "./icons/CurrencyTenge";
+import { CurrencyTugrik } from "./icons/CurrencyTugrik";
+import { CurrencyTurkishLira } from "./icons/CurrencyTurkishLira";
+import { CurrencyUruguayanPeso } from "./icons/CurrencyUruguayanPeso";
+import { CurrencyWon } from "./icons/CurrencyWon";
+import { CurrencyYen } from "./icons/CurrencyYen";
+import { CurrencyYuan } from "./icons/CurrencyYuan";
+import { CurrencyZimbabweanDollar } from "./icons/CurrencyZimbabweanDollar";
+import { CurrencyZloty } from "./icons/CurrencyZloty";
 import { CursorAi } from "./icons/CursorAi";
 import { CustomerService } from "./icons/CustomerService";
 import { CustomerService2 } from "./icons/CustomerService2";
@@ -1460,6 +1531,77 @@ export const allIcons: { [component: string]: IconComponent } = {
   CreditCardX,
   Curl,
   Currency,
+  CurrencyAfghani,
+  CurrencyAustralianDollar,
+  CurrencyBahrainiDinar,
+  CurrencyBaht,
+  CurrencyBalboa,
+  CurrencyBelarusianRuble,
+  CurrencyBolivar,
+  CurrencyBoliviano,
+  CurrencyBruneiDollar,
+  CurrencyCanadianDollar,
+  CurrencyCedi,
+  CurrencyColon,
+  CurrencyConvertibleMark,
+  CurrencyCordoba,
+  CurrencyDalasi,
+  CurrencyDirham,
+  CurrencyDollar,
+  CurrencyDong,
+  CurrencyDram,
+  CurrencyEuro,
+  CurrencyFlorin,
+  CurrencyForint,
+  CurrencyFranc,
+  CurrencyGourde,
+  CurrencyGuarani,
+  CurrencyGuyaneseDollar,
+  CurrencyHryvnia,
+  CurrencyIndianRupee,
+  CurrencyKip,
+  CurrencyKoruna,
+  CurrencyKrone,
+  CurrencyKuwaitiDinar,
+  CurrencyKwacha,
+  CurrencyLari,
+  CurrencyLempira,
+  CurrencyLev,
+  CurrencyLibyanDinar,
+  CurrencyLilangeni,
+  CurrencyManat,
+  CurrencyNaira,
+  CurrencyPaanga,
+  CurrencyPeso,
+  CurrencyPound,
+  CurrencyPula,
+  CurrencyQuetzal,
+  CurrencyRand,
+  CurrencyReal,
+  CurrencyRial,
+  CurrencyRiel,
+  CurrencyRinggit,
+  CurrencyRuble,
+  CurrencyRufiyaa,
+  CurrencyRupee,
+  CurrencyRupiah,
+  CurrencySaudiRiyal,
+  CurrencyShekel,
+  CurrencyShilling,
+  CurrencySign,
+  CurrencySingaporeDollar,
+  CurrencySol,
+  CurrencySom,
+  CurrencyTaka,
+  CurrencyTenge,
+  CurrencyTugrik,
+  CurrencyTurkishLira,
+  CurrencyUruguayanPeso,
+  CurrencyWon,
+  CurrencyYen,
+  CurrencyYuan,
+  CurrencyZimbabweanDollar,
+  CurrencyZloty,
   CursorAi,
   CustomerService,
   CustomerService2,

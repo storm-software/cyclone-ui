@@ -109,6 +109,7 @@ The examples are the stories in [`Attachment.stories.tsx`](../../../components/a
 | `disabled`    | `boolean`                                                | `false`     | Hides the remove button.                                                                                                               |
 | `onRemove`    | `() => void`                                             | -           | Called by the remove button. Without it, there is no remove button (except during an upload with `onCancel`).                          |
 | `onCancel`    | `() => void`                                             | -           | Called by the cancel button during an upload. Without it, the cancel button calls `onRemove`.                                          |
+| `onOpen`    | `() => void`                                             | -           | Called when the chip is pressed, instead of opening its own viewer. Use it inside a dialog or drawer, to close that first.             |
 
 ## States
 

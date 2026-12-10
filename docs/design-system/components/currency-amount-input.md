@@ -28,7 +28,7 @@ pnpm exec cyclone-ui add currency-amount-input
 pnpm install
 ```
 
-- **File:** `CurrencyAmountInput.tsx`. The CLI writes it to `<path>/currency-amount-input/`. `path` comes from `components.json` and defaults to `components`.
+- **Files:** `CurrencyAmountInput.tsx` and `currency-icons.tsx`. The CLI writes them to `<path>/currency-amount-input/`. `path` comes from `components.json` and defaults to `components`.
 - **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Container](./container.md), [Context Menu](./context-menu.md), [Field](./field.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Input](./input.md), [Link](./link.md), [Link Text](./link-text.md), [Popover](./popover.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Sheet](./sheet.md), [Spinner](./spinner.md), [Tooltip](./tooltip.md), and [Validation Text](./validation-text.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@maskito/core`, `@maskito/kit`, `@tamagui/core`, and `@tamagui/text`.
 
@@ -106,7 +106,7 @@ Amounts the input emits have exactly the currency's decimal places, so `BigInt(a
 | Part | Renders | Purpose |
 | --- | --- | --- |
 | `CurrencyAmountInput` | An [Input](./input.md) frame (a Tamagui `XStack`) | The root. It holds the currency, the mask, and the value. It adds the currency menu and an `Input.Separator` before its children. |
-| Currency menu (added for you) | An `Input.Trigger` (a `link` [Button](./button.md)) that opens a [Context menu](./context-menu.md) popover, which is a bottom sheet on small screens | Shows the ISO 4217 code of the selected currency, such as `USD`. The frame is wider than a square trigger so any code fits. The menu holds a [SearchInput](./search-input.md) and one `ContextMenu.Item` for each currency. |
+| Currency menu (added for you) | An `Input.Trigger` (a `link` [Button](./button.md)) that opens a [Context menu](./context-menu.md) popover, which is a bottom sheet on small screens | Shows the [icon](../icons/index.md) and ISO 4217 code of the selected currency, such as `$ USD`. The frame is wider than a square trigger so any code fits. The menu holds a [SearchInput](./search-input.md) and one `ContextMenu.Item` for each currency, with its icon before the name. |
 | `CurrencyAmountInput.TextBox` | `Input.TextBox`, a Tamagui `XStack` | The text box frame. It fills the free width. |
 | `CurrencyAmountInput.TextBox.Value` | `Input.TextBox.Value`, a native `<input type="text">` | The text entry. It sets `inputMode="decimal"`, or `"numeric"` for a currency without decimal places, and `autoComplete="off"`. Outside a `Field`, it applies the amount mask itself. |
 | `CurrencyAmountInput.Trigger` | `Input.Trigger`, a `link` [Button](./button.md) in a square frame (or wider, when given a `width`) | An optional extra trigger. |
@@ -165,7 +165,8 @@ interface CurrencyAmount {
 - **Currency of an empty field.** The value's currency wins. When the amount is cleared, the currency stays.
 - **Currency list.** The menu lists `currencies`, by default every currency the runtime supports. A runtime without `Intl.supportedValuesOf` lists only the selected currency (see [React Native](#react-native)).
 - The currency button opens a menu. A search box with the label `Search currencies` filters the list by name, code, or symbol.
-- Each currency row has the label `<name> (<code>)`, and shows the code and symbol.
+- Each currency row has the label `<name> (<code>)`, and shows an icon, the name, the code, and the symbol.
+- **Icons.** Each icon is the currency's sign. Currencies that share a sign share its icon, such as `$` (`CurrencyDollar`) for most dollars and pesos. A currency without an icon, or a code the input doesn't know such as `BTC`, shows the generic currency sign `¤` (`CurrencySign`).
 - Inside a `Field`, the label floats past the currency button.
 
 ## React Native
@@ -175,7 +176,7 @@ Hermes, React Native's JavaScript engine, implements the 2020 edition of `Intl` 
 | Missing in Hermes | Effect |
 | --- | --- |
 | `Intl.supportedValuesOf` | The menu lists only the selected currency, unless you pass `currencies`. |
-| `Intl.DisplayNames` | The menu and the trigger's label show codes (`USD`) instead of names (`US Dollar`). |
+| `Intl.DisplayNames` | The menu and the trigger's label show codes (`USD`) instead of names (`United States Dollar`). |
 | Formatting a decimal string exactly | On blur, an amount with more than 15 significant digits shows ungrouped. Shorter amounts format as usual, and the value is never affected. |
 
 The component does not call `Intl.NumberFormat.prototype.formatToParts`, which Hermes has only on Android.
@@ -211,7 +212,7 @@ The stories show the sizes `xs`, `sm`, `md`, and `lg`, and the states required, 
 
 ## Accessibility
 
-The currency button has the label `Select currency, currently <name> (<code>)`. The visible code is hidden from screen readers, as the label already says it. The search box is a `combobox` with the label `Search currencies`. Each currency item is a button. On touch devices, the text box opens the decimal keypad, or the numeric keypad for a currency without decimal places.
+The currency button has the label `Select currency, currently <name> (<code>)`. The visible icon and code are hidden from screen readers, as the label already says them. The search box is a `combobox` with the label `Search currencies`. Each currency item is a button. On touch devices, the text box opens the decimal keypad, or the numeric keypad for a currency without decimal places.
 
 ## Related
 

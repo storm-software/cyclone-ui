@@ -67,7 +67,7 @@ Currency Amount Input Form Field component for Cyclone UI
 
 ## Quick Features
 
-- Searchable currency picker that lists every currency the runtime supports (or the `currencies` you pass). Its trigger shows the ISO code, such as `USD`.
+- Searchable currency picker that lists every currency the runtime supports (or the `currencies` you pass). Each currency has an icon, and the trigger shows the selected one with its ISO code, such as `USD`.
 - While typing, the amount is masked with `maskito` for the currency's decimal places, which come from `Intl.NumberFormat` and can be overridden with `getDecimals` (for example from your payment provider's settings).
 - On blur, `Intl.NumberFormat` formats the amount for the `locale`, including Indian grouping (`12,34,567.50`) and native digits. Both `,` and `.` can be typed as the decimal separator unless one of them groups digits in that locale.
 - Works on React Native. Hermes needs `Intl` polyfills for currency names and the full currency list: see the [component reference](../../docs/design-system/components/currency-amount-input.md#react-native).

@@ -21,6 +21,9 @@
       "path": "../alert-dialog"
     },
     {
+      "path": "../attachment"
+    },
+    {
       "path": "../body-text"
     },
     {
@@ -37,6 +40,9 @@
     },
     {
       "path": "../file-picker"
+    },
+    {
+      "path": "../file-viewer-dialog"
     },
     {
       "path": "../form"

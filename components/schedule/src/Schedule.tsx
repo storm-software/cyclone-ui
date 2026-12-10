@@ -157,6 +157,10 @@ const HOUR_HEIGHT = 56;
 const RAIL_WIDTH = 56;
 // Room above the first hour for its label.
 const GRID_INSET = 12;
+// Event blocks shorter than this show the time beside the title.
+const TWO_LINE_HEIGHT = 40;
+// Event blocks shorter than this can't fit a line of text, so they show none.
+const ONE_LINE_HEIGHT = 20;
 
 const VIEWS: { value: ScheduleView; label: string }[] = [
   { value: "day", label: "Day" },
@@ -206,55 +210,65 @@ export const ScheduleHeaderAction = ({
 
 const EventBlock = ({
   layout: { event, top, height, lane, lanes },
-  short,
+  hours,
   time,
   onPress
 }: {
   layout: ScheduleEventLayout<ScheduleEvent>;
-  /** Too short for two lines, so the time follows the title. */
-  short: boolean;
+  /** How many hours the rail shows. */
+  hours: number;
   time: Intl.DateTimeFormat;
   onPress: (event: ScheduleEvent) => void;
-}) => (
-  <View
-    theme={event.theme ?? "base"}
-    position="absolute"
-    top={`calc(${top * 100}% + 1px)`}
-    height={`calc(${height * 100}% - 3px)`}
-    left={`calc(${(lane / lanes) * 100}% + 3px)`}
-    width={`calc(${100 / lanes}% - 6px)`}
-    flexDirection={short ? "row" : "column"}
-    alignItems="flex-start"
-    columnGap="md"
-    paddingVertical={4}
-    paddingHorizontal={8}
-    overflow="hidden"
-    borderRadius="xs"
-    backgroundColor="secondary hover:secondary-hovered"
-    {...pressable(
-      () => onPress(event),
-      `${event.title}, ${time.formatRange(new Date(event.start), new Date(event.end))}`
-    )}>
-    <BodyText
-      size="xs"
-      color="on-secondary"
-      fontWeight="medium"
-      numberOfLines={1}
-      flexShrink={0}
-      textAlign="left">
-      {event.title}
-    </BodyText>
-    <BodyText
-      size="xs"
-      color="on-secondary"
-      opacity={0.7}
-      numberOfLines={1}
-      flexShrink={0}
-      textAlign="left">
-      {time.format(new Date(event.start))}
-    </BodyText>
-  </View>
-);
+}) => {
+  const blockHeight = height * hours * HOUR_HEIGHT;
+  const short = blockHeight < TWO_LINE_HEIGHT;
+  const textless = blockHeight < ONE_LINE_HEIGHT;
+  const label = `${event.title}, ${time.formatRange(new Date(event.start), new Date(event.end))}`;
+
+  return (
+    <View
+      theme={event.theme ?? "base"}
+      position="absolute"
+      top={`calc(${top * 100}% + 1px)`}
+      height={`calc(${height * 100}% - 3px)`}
+      left={`calc(${(lane / lanes) * 100}% + 3px)`}
+      width={`calc(${100 / lanes}% - 6px)`}
+      flexDirection={short ? "row" : "column"}
+      alignItems={short ? "center" : "flex-start"}
+      columnGap="md"
+      paddingVertical={short ? 0 : 4}
+      paddingHorizontal={8}
+      overflow="hidden"
+      borderRadius="xs"
+      backgroundColor="secondary hover:secondary-hovered"
+      // With no text showing, hovering still tells what it is.
+      {...(textless && { title: label })}
+      {...pressable(() => onPress(event), label)}>
+      {textless ? null : (
+        <>
+          <BodyText
+            size="xs"
+            color="on-secondary"
+            fontWeight="medium"
+            numberOfLines={1}
+            flexShrink={0}
+            textAlign="left">
+            {event.title}
+          </BodyText>
+          <BodyText
+            size="xs"
+            color="on-secondary"
+            opacity={0.7}
+            numberOfLines={1}
+            flexShrink={0}
+            textAlign="left">
+            {time.format(new Date(event.start))}
+          </BodyText>
+        </>
+      )}
+    </View>
+  );
+};
 
 const ScheduleRoot = ({
   events: eventsProp,
@@ -544,7 +558,7 @@ const ScheduleRoot = ({
                   <EventBlock
                     key={layout.event.id}
                     layout={layout}
-                    short={layout.height * hours.length * HOUR_HEIGHT < 40}
+                    hours={hours.length}
                     time={time}
                     onPress={event => {
                       onEventPress?.(event);

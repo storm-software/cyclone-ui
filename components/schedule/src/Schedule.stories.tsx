@@ -46,7 +46,17 @@ const EVENTS: ScheduleEvent[] = [
     end: at(0, "12:30"),
     attendees: ["nadia@example.com", "Owen Park <owen@example.com>"],
     link: "https://meet.example.com/roadmap",
-    notes: "Bring the top three bets for next quarter."
+    notes: "Bring the top three bets for next quarter.",
+    attachments: [
+      {
+        id: 1,
+        name: "roadmap.svg",
+        status: "uploaded",
+        size: 18_432,
+        mimeType: "image/svg+xml",
+        uri: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23424264'/%3E%3C/svg%3E"
+      }
+    ]
   },
   {
     id: "3",
@@ -97,7 +107,8 @@ const EVENTS: ScheduleEvent[] = [
     title: "Customer demo",
     start: at(4, "14:00"),
     end: at(4, "15:00")
-  }
+  },
+  { id: "12", title: "Check-in", start: at(2, "11:00"), end: at(2, "11:15") }
 ];
 
 const USERS: UserPickerUser[] = [
@@ -145,6 +156,9 @@ export const Base: Story = {
     await expect(oneOnOne.getBoundingClientRect().right).toBeLessThanOrEqual(
       vendor.getBoundingClientRect().left
     );
+    // Too short for a line of text, an event shows none but keeps its name.
+    const checkIn = canvas.getByRole("button", { name: /^Check-in, 11:00/ });
+    await expect(checkIn.textContent).toBe("");
     // Pressing an event opens its details drawer.
     await userEvent.click(vendor);
     await expect(args.onEventPress).toHaveBeenCalledWith(EVENTS[3]);
@@ -226,9 +240,32 @@ export const Details: Story = {
       })
     ).toHaveAttribute("href", "https://meet.example.com/roadmap");
 
+    // Attachments open in the file viewer, in the drawer's place.
+    await userEvent.click(
+      within(drawer).getByRole("button", { name: "Open roadmap.svg" })
+    );
+    const viewer = await screen.findByRole("dialog", { name: /roadmap\.svg/ });
+    await waitFor(async () => expect(drawer).not.toBeInTheDocument(), {
+      timeout: 5000
+    });
+    await userEvent.click(
+      within(viewer).getByRole("button", { name: "Close" })
+    );
+    const reopened = await screen.findByRole(
+      "dialog",
+      { name: "Roadmap shaping" },
+      { timeout: 5000 }
+    );
+    await waitFor(
+      async () => expect(getComputedStyle(reopened).pointerEvents).toBe("auto"),
+      { timeout: 5000 }
+    );
+
     // Edit opens the form in the drawer's place, with the event's values.
     // Saving updates the block and brings the drawer back.
-    await userEvent.click(within(drawer).getByRole("button", { name: "Edit" }));
+    await userEvent.click(
+      within(reopened).getByRole("button", { name: "Edit" })
+    );
     const form = await screen.findByRole("dialog", {
       name: "Edit appointment"
     });

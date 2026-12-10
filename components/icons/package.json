@@ -1367,6 +1367,290 @@
       "import": "./dist/icons/Currency.mjs",
       "require": "./dist/icons/Currency.cjs"
     },
+    "./icons/CurrencyAfghani": {
+      "import": "./dist/icons/CurrencyAfghani.mjs",
+      "require": "./dist/icons/CurrencyAfghani.cjs"
+    },
+    "./icons/CurrencyAustralianDollar": {
+      "import": "./dist/icons/CurrencyAustralianDollar.mjs",
+      "require": "./dist/icons/CurrencyAustralianDollar.cjs"
+    },
+    "./icons/CurrencyBahrainiDinar": {
+      "import": "./dist/icons/CurrencyBahrainiDinar.mjs",
+      "require": "./dist/icons/CurrencyBahrainiDinar.cjs"
+    },
+    "./icons/CurrencyBaht": {
+      "import": "./dist/icons/CurrencyBaht.mjs",
+      "require": "./dist/icons/CurrencyBaht.cjs"
+    },
+    "./icons/CurrencyBalboa": {
+      "import": "./dist/icons/CurrencyBalboa.mjs",
+      "require": "./dist/icons/CurrencyBalboa.cjs"
+    },
+    "./icons/CurrencyBelarusianRuble": {
+      "import": "./dist/icons/CurrencyBelarusianRuble.mjs",
+      "require": "./dist/icons/CurrencyBelarusianRuble.cjs"
+    },
+    "./icons/CurrencyBolivar": {
+      "import": "./dist/icons/CurrencyBolivar.mjs",
+      "require": "./dist/icons/CurrencyBolivar.cjs"
+    },
+    "./icons/CurrencyBoliviano": {
+      "import": "./dist/icons/CurrencyBoliviano.mjs",
+      "require": "./dist/icons/CurrencyBoliviano.cjs"
+    },
+    "./icons/CurrencyBruneiDollar": {
+      "import": "./dist/icons/CurrencyBruneiDollar.mjs",
+      "require": "./dist/icons/CurrencyBruneiDollar.cjs"
+    },
+    "./icons/CurrencyCanadianDollar": {
+      "import": "./dist/icons/CurrencyCanadianDollar.mjs",
+      "require": "./dist/icons/CurrencyCanadianDollar.cjs"
+    },
+    "./icons/CurrencyCedi": {
+      "import": "./dist/icons/CurrencyCedi.mjs",
+      "require": "./dist/icons/CurrencyCedi.cjs"
+    },
+    "./icons/CurrencyColon": {
+      "import": "./dist/icons/CurrencyColon.mjs",
+      "require": "./dist/icons/CurrencyColon.cjs"
+    },
+    "./icons/CurrencyConvertibleMark": {
+      "import": "./dist/icons/CurrencyConvertibleMark.mjs",
+      "require": "./dist/icons/CurrencyConvertibleMark.cjs"
+    },
+    "./icons/CurrencyCordoba": {
+      "import": "./dist/icons/CurrencyCordoba.mjs",
+      "require": "./dist/icons/CurrencyCordoba.cjs"
+    },
+    "./icons/CurrencyDalasi": {
+      "import": "./dist/icons/CurrencyDalasi.mjs",
+      "require": "./dist/icons/CurrencyDalasi.cjs"
+    },
+    "./icons/CurrencyDirham": {
+      "import": "./dist/icons/CurrencyDirham.mjs",
+      "require": "./dist/icons/CurrencyDirham.cjs"
+    },
+    "./icons/CurrencyDollar": {
+      "import": "./dist/icons/CurrencyDollar.mjs",
+      "require": "./dist/icons/CurrencyDollar.cjs"
+    },
+    "./icons/CurrencyDong": {
+      "import": "./dist/icons/CurrencyDong.mjs",
+      "require": "./dist/icons/CurrencyDong.cjs"
+    },
+    "./icons/CurrencyDram": {
+      "import": "./dist/icons/CurrencyDram.mjs",
+      "require": "./dist/icons/CurrencyDram.cjs"
+    },
+    "./icons/CurrencyEuro": {
+      "import": "./dist/icons/CurrencyEuro.mjs",
+      "require": "./dist/icons/CurrencyEuro.cjs"
+    },
+    "./icons/CurrencyFlorin": {
+      "import": "./dist/icons/CurrencyFlorin.mjs",
+      "require": "./dist/icons/CurrencyFlorin.cjs"
+    },
+    "./icons/CurrencyForint": {
+      "import": "./dist/icons/CurrencyForint.mjs",
+      "require": "./dist/icons/CurrencyForint.cjs"
+    },
+    "./icons/CurrencyFranc": {
+      "import": "./dist/icons/CurrencyFranc.mjs",
+      "require": "./dist/icons/CurrencyFranc.cjs"
+    },
+    "./icons/CurrencyGourde": {
+      "import": "./dist/icons/CurrencyGourde.mjs",
+      "require": "./dist/icons/CurrencyGourde.cjs"
+    },
+    "./icons/CurrencyGuarani": {
+      "import": "./dist/icons/CurrencyGuarani.mjs",
+      "require": "./dist/icons/CurrencyGuarani.cjs"
+    },
+    "./icons/CurrencyGuyaneseDollar": {
+      "import": "./dist/icons/CurrencyGuyaneseDollar.mjs",
+      "require": "./dist/icons/CurrencyGuyaneseDollar.cjs"
+    },
+    "./icons/CurrencyHryvnia": {
+      "import": "./dist/icons/CurrencyHryvnia.mjs",
+      "require": "./dist/icons/CurrencyHryvnia.cjs"
+    },
+    "./icons/CurrencyIndianRupee": {
+      "import": "./dist/icons/CurrencyIndianRupee.mjs",
+      "require": "./dist/icons/CurrencyIndianRupee.cjs"
+    },
+    "./icons/CurrencyKip": {
+      "import": "./dist/icons/CurrencyKip.mjs",
+      "require": "./dist/icons/CurrencyKip.cjs"
+    },
+    "./icons/CurrencyKoruna": {
+      "import": "./dist/icons/CurrencyKoruna.mjs",
+      "require": "./dist/icons/CurrencyKoruna.cjs"
+    },
+    "./icons/CurrencyKrone": {
+      "import": "./dist/icons/CurrencyKrone.mjs",
+      "require": "./dist/icons/CurrencyKrone.cjs"
+    },
+    "./icons/CurrencyKuwaitiDinar": {
+      "import": "./dist/icons/CurrencyKuwaitiDinar.mjs",
+      "require": "./dist/icons/CurrencyKuwaitiDinar.cjs"
+    },
+    "./icons/CurrencyKwacha": {
+      "import": "./dist/icons/CurrencyKwacha.mjs",
+      "require": "./dist/icons/CurrencyKwacha.cjs"
+    },
+    "./icons/CurrencyLari": {
+      "import": "./dist/icons/CurrencyLari.mjs",
+      "require": "./dist/icons/CurrencyLari.cjs"
+    },
+    "./icons/CurrencyLempira": {
+      "import": "./dist/icons/CurrencyLempira.mjs",
+      "require": "./dist/icons/CurrencyLempira.cjs"
+    },
+    "./icons/CurrencyLev": {
+      "import": "./dist/icons/CurrencyLev.mjs",
+      "require": "./dist/icons/CurrencyLev.cjs"
+    },
+    "./icons/CurrencyLibyanDinar": {
+      "import": "./dist/icons/CurrencyLibyanDinar.mjs",
+      "require": "./dist/icons/CurrencyLibyanDinar.cjs"
+    },
+    "./icons/CurrencyLilangeni": {
+      "import": "./dist/icons/CurrencyLilangeni.mjs",
+      "require": "./dist/icons/CurrencyLilangeni.cjs"
+    },
+    "./icons/CurrencyManat": {
+      "import": "./dist/icons/CurrencyManat.mjs",
+      "require": "./dist/icons/CurrencyManat.cjs"
+    },
+    "./icons/CurrencyNaira": {
+      "import": "./dist/icons/CurrencyNaira.mjs",
+      "require": "./dist/icons/CurrencyNaira.cjs"
+    },
+    "./icons/CurrencyPaanga": {
+      "import": "./dist/icons/CurrencyPaanga.mjs",
+      "require": "./dist/icons/CurrencyPaanga.cjs"
+    },
+    "./icons/CurrencyPeso": {
+      "import": "./dist/icons/CurrencyPeso.mjs",
+      "require": "./dist/icons/CurrencyPeso.cjs"
+    },
+    "./icons/CurrencyPound": {
+      "import": "./dist/icons/CurrencyPound.mjs",
+      "require": "./dist/icons/CurrencyPound.cjs"
+    },
+    "./icons/CurrencyPula": {
+      "import": "./dist/icons/CurrencyPula.mjs",
+      "require": "./dist/icons/CurrencyPula.cjs"
+    },
+    "./icons/CurrencyQuetzal": {
+      "import": "./dist/icons/CurrencyQuetzal.mjs",
+      "require": "./dist/icons/CurrencyQuetzal.cjs"
+    },
+    "./icons/CurrencyRand": {
+      "import": "./dist/icons/CurrencyRand.mjs",
+      "require": "./dist/icons/CurrencyRand.cjs"
+    },
+    "./icons/CurrencyReal": {
+      "import": "./dist/icons/CurrencyReal.mjs",
+      "require": "./dist/icons/CurrencyReal.cjs"
+    },
+    "./icons/CurrencyRial": {
+      "import": "./dist/icons/CurrencyRial.mjs",
+      "require": "./dist/icons/CurrencyRial.cjs"
+    },
+    "./icons/CurrencyRiel": {
+      "import": "./dist/icons/CurrencyRiel.mjs",
+      "require": "./dist/icons/CurrencyRiel.cjs"
+    },
+    "./icons/CurrencyRinggit": {
+      "import": "./dist/icons/CurrencyRinggit.mjs",
+      "require": "./dist/icons/CurrencyRinggit.cjs"
+    },
+    "./icons/CurrencyRuble": {
+      "import": "./dist/icons/CurrencyRuble.mjs",
+      "require": "./dist/icons/CurrencyRuble.cjs"
+    },
+    "./icons/CurrencyRufiyaa": {
+      "import": "./dist/icons/CurrencyRufiyaa.mjs",
+      "require": "./dist/icons/CurrencyRufiyaa.cjs"
+    },
+    "./icons/CurrencyRupee": {
+      "import": "./dist/icons/CurrencyRupee.mjs",
+      "require": "./dist/icons/CurrencyRupee.cjs"
+    },
+    "./icons/CurrencyRupiah": {
+      "import": "./dist/icons/CurrencyRupiah.mjs",
+      "require": "./dist/icons/CurrencyRupiah.cjs"
+    },
+    "./icons/CurrencySaudiRiyal": {
+      "import": "./dist/icons/CurrencySaudiRiyal.mjs",
+      "require": "./dist/icons/CurrencySaudiRiyal.cjs"
+    },
+    "./icons/CurrencyShekel": {
+      "import": "./dist/icons/CurrencyShekel.mjs",
+      "require": "./dist/icons/CurrencyShekel.cjs"
+    },
+    "./icons/CurrencyShilling": {
+      "import": "./dist/icons/CurrencyShilling.mjs",
+      "require": "./dist/icons/CurrencyShilling.cjs"
+    },
+    "./icons/CurrencySign": {
+      "import": "./dist/icons/CurrencySign.mjs",
+      "require": "./dist/icons/CurrencySign.cjs"
+    },
+    "./icons/CurrencySingaporeDollar": {
+      "import": "./dist/icons/CurrencySingaporeDollar.mjs",
+      "require": "./dist/icons/CurrencySingaporeDollar.cjs"
+    },
+    "./icons/CurrencySol": {
+      "import": "./dist/icons/CurrencySol.mjs",
+      "require": "./dist/icons/CurrencySol.cjs"
+    },
+    "./icons/CurrencySom": {
+      "import": "./dist/icons/CurrencySom.mjs",
+      "require": "./dist/icons/CurrencySom.cjs"
+    },
+    "./icons/CurrencyTaka": {
+      "import": "./dist/icons/CurrencyTaka.mjs",
+      "require": "./dist/icons/CurrencyTaka.cjs"
+    },
+    "./icons/CurrencyTenge": {
+      "import": "./dist/icons/CurrencyTenge.mjs",
+      "require": "./dist/icons/CurrencyTenge.cjs"
+    },
+    "./icons/CurrencyTugrik": {
+      "import": "./dist/icons/CurrencyTugrik.mjs",
+      "require": "./dist/icons/CurrencyTugrik.cjs"
+    },
+    "./icons/CurrencyTurkishLira": {
+      "import": "./dist/icons/CurrencyTurkishLira.mjs",
+      "require": "./dist/icons/CurrencyTurkishLira.cjs"
+    },
+    "./icons/CurrencyUruguayanPeso": {
+      "import": "./dist/icons/CurrencyUruguayanPeso.mjs",
+      "require": "./dist/icons/CurrencyUruguayanPeso.cjs"
+    },
+    "./icons/CurrencyWon": {
+      "import": "./dist/icons/CurrencyWon.mjs",
+      "require": "./dist/icons/CurrencyWon.cjs"
+    },
+    "./icons/CurrencyYen": {
+      "import": "./dist/icons/CurrencyYen.mjs",
+      "require": "./dist/icons/CurrencyYen.cjs"
+    },
+    "./icons/CurrencyYuan": {
+      "import": "./dist/icons/CurrencyYuan.mjs",
+      "require": "./dist/icons/CurrencyYuan.cjs"
+    },
+    "./icons/CurrencyZimbabweanDollar": {
+      "import": "./dist/icons/CurrencyZimbabweanDollar.mjs",
+      "require": "./dist/icons/CurrencyZimbabweanDollar.cjs"
+    },
+    "./icons/CurrencyZloty": {
+      "import": "./dist/icons/CurrencyZloty.mjs",
+      "require": "./dist/icons/CurrencyZloty.cjs"
+    },
     "./icons/CursorAi": {
       "import": "./dist/icons/CursorAi.mjs",
       "require": "./dist/icons/CursorAi.cjs"

@@ -2,7 +2,7 @@
   "name": "@cyclone-ui/currency-amount-input",
   "version": "0.0.5",
   "type": "module",
-  "description": "A headless currency amount input built on Input that adds a searchable currency picker in a menu, with the ISO code on its trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.",
+  "description": "A headless currency amount input built on Input that adds a searchable currency picker in a menu, with an icon for each currency, and the selected one and its ISO code on the trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/search-input": "workspace:*",
     "@maskito/core": "catalog:",

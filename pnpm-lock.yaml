@@ -3112,6 +3112,9 @@ importers:
       '@cyclone-ui/helpers':
         specifier: workspace:*
         version: link:../../packages/helpers
+      '@cyclone-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@cyclone-ui/input':
         specifier: workspace:*
         version: link:../input
@@ -6570,6 +6573,9 @@ importers:
       '@cyclone-ui/alert-dialog':
         specifier: workspace:*
         version: link:../alert-dialog
+      '@cyclone-ui/attachment':
+        specifier: workspace:*
+        version: link:../attachment
       '@cyclone-ui/body-text':
         specifier: workspace:*
         version: link:../body-text
@@ -6588,6 +6594,9 @@ importers:
       '@cyclone-ui/file-picker':
         specifier: workspace:*
         version: link:../file-picker
+      '@cyclone-ui/file-viewer-dialog':
+        specifier: workspace:*
+        version: link:../file-viewer-dialog
       '@cyclone-ui/form':
         specifier: workspace:*
         version: link:../form

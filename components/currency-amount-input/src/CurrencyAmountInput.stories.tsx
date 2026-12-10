@@ -145,13 +145,14 @@ export const Base: Story = {
     await expect(input).toHaveAttribute("inputmode", "decimal");
     await expect(input).toHaveValue("");
 
-    // The trigger shows the currency code, in a frame wider than a square
-    // trigger: 14px text at `md`, in a 44px button.
+    // The trigger shows the currency's icon and code, in a frame wider than a
+    // square trigger: an 18px icon and 16px text at `md`, in a 72px button.
     const trigger = canvas.getByRole("button", {
-      name: "Select currency, currently US Dollar (USD)"
+      name: "Select currency, currently United States (USD)"
     });
     await expect(trigger).toHaveTextContent("USD");
-    await expect(trigger).toHaveStyle({ width: "44px" });
+    await expect(trigger).toHaveStyle({ width: "72px" });
+    await expect(trigger.querySelector("svg")).toHaveAttribute("width", "18");
 
     // Plain digits while typing; a third decimal place is rejected.
     await userEvent.type(input, "1234.567");
@@ -231,7 +232,7 @@ export const Controlled: Story = {
       canvas.getByText('Value: {"currency":"KWD","amount":"12.345"}')
     ).toBeVisible();
 
-    await selectCurrency(canvasElement, "US Dollar", /^US Dollar \(USD\)/);
+    await selectCurrency(canvasElement, "United States", /^United States \(USD\)/);
     await expect(
       canvas.getByText('Value: {"currency":"USD","amount":"12.35"}')
     ).toBeVisible();

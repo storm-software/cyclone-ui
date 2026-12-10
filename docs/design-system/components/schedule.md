@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `Schedule.tsx`, `ScheduleEventDrawer.tsx`, `ScheduleEventModal.tsx` and `utils.ts`. The CLI writes them to `<path>/schedule/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Alert Dialog](./alert-dialog.md), [Body Text](./body-text.md), [Button](./button.md), [Date Picker](./date-picker.md), [Drawer](./drawer.md), [Field](./field.md), [File Picker](./file-picker.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Scroll View](./scroll-view.md), [Tag Picker](./tag-picker.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Date Picker](./date-picker.md), [Drawer](./drawer.md), [Field](./field.md), [File Picker](./file-picker.md), [File Viewer Dialog](./file-viewer-dialog.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Scroll View](./scroll-view.md), [Tag Picker](./tag-picker.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core` and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -117,7 +117,7 @@ Pass an `event` to make it the Edit appointment form. The form starts with the e
 
 ### Event details
 
-`ScheduleEventDrawer` is the details drawer on its own: the event's name, date and times, attendees, meeting link, notes, and attachment names. Only `http` and `https` meeting links are links. Edit and Remove take the drawer's place while their dialog is open, and the drawer comes back when the form is saved or either dialog is canceled. `onSave` receives the edited event, and `onRemove` receives the event after the removal is confirmed.
+`ScheduleEventDrawer` is the details drawer on its own: the event's name, date and times, attendees, meeting link, notes, and attachments. Attachments show as [Attachment](./attachment.md) chips that open in a [File Viewer Dialog](./file-viewer-dialog.md). Only `http` and `https` meeting links are links. Edit, Remove, and the file viewer take the drawer's place while their dialog is open, and the drawer comes back when the form is saved or the dialog is closed. `onSave` receives the edited event, and `onRemove` receives the event after the removal is confirmed.
 
 ```tsx
 <ScheduleEventDrawer

@@ -1508,7 +1508,7 @@
       "name": "@cyclone-ui/currency-amount-input",
       "type": "registry:component",
       "title": "@cyclone-ui/currency-amount-input",
-      "description": "A headless currency amount input built on Input that adds a searchable currency picker in a menu, with the ISO code on its trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.",
+      "description": "A headless currency amount input built on Input that adds a searchable currency picker in a menu, with an icon for each currency, and the selected one and its ISO code on the trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.",
       "dependencies": [
         "@maskito/core@^3.11.1",
         "@maskito/kit@^3.11.1",
@@ -1523,12 +1523,17 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/context-menu",
+        "@cyclone-ui/icons",
         "@cyclone-ui/input",
         "@cyclone-ui/search-input"
       ],
       "files": [
         {
           "path": "components/currency-amount-input/src/CurrencyAmountInput.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/currency-amount-input/src/currency-icons.tsx",
           "type": "registry:component"
         }
       ]
@@ -3831,6 +3836,290 @@
         },
         {
           "path": "components/icons/src/icons/Currency.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyAfghani.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyAustralianDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBahrainiDinar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBaht.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBalboa.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBelarusianRuble.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBolivar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBoliviano.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyBruneiDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyCanadianDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyCedi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyColon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyConvertibleMark.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyCordoba.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyDalasi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyDirham.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyDong.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyDram.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyEuro.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyFlorin.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyForint.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyFranc.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyGourde.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyGuarani.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyGuyaneseDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyHryvnia.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyIndianRupee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyKip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyKoruna.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyKrone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyKuwaitiDinar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyKwacha.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyLari.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyLempira.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyLev.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyLibyanDinar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyLilangeni.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyManat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyNaira.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyPaanga.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyPeso.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyPound.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyPula.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyQuetzal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyReal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRial.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRiel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRinggit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRuble.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRufiyaa.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRupee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyRupiah.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencySaudiRiyal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyShekel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyShilling.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencySign.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencySingaporeDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencySol.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencySom.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyTaka.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyTenge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyTugrik.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyTurkishLira.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyUruguayanPeso.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyWon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyYen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyYuan.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyZimbabweanDollar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/CurrencyZloty.tsx",
           "type": "registry:component"
         },
         {
@@ -8744,12 +9033,14 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/attachment",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/date-picker",
         "@cyclone-ui/drawer",
         "@cyclone-ui/field",
         "@cyclone-ui/file-picker",
+        "@cyclone-ui/file-viewer-dialog",
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
