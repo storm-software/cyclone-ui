@@ -785,8 +785,8 @@ export const RichTextEditor = ({
           maxWidth={672}
           alignSelf="center"
           gap="7xl"
-          paddingHorizontal="7xl"
-          paddingVertical="8xl">
+          paddingHorizontal="2xl"
+          paddingVertical="4xl">
           {header}
           <BodyText
             render="div"

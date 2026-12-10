@@ -3303,6 +3303,14 @@
       "import": "./dist/icons/PeertubeAlt.mjs",
       "require": "./dist/icons/PeertubeAlt.cjs"
     },
+    "./icons/Pen": {
+      "import": "./dist/icons/Pen.mjs",
+      "require": "./dist/icons/Pen.cjs"
+    },
+    "./icons/PenAlt": {
+      "import": "./dist/icons/PenAlt.mjs",
+      "require": "./dist/icons/PenAlt.cjs"
+    },
     "./icons/Pencil": {
       "import": "./dist/icons/Pencil.mjs",
       "require": "./dist/icons/Pencil.cjs"
@@ -3802,6 +3810,10 @@
     "./icons/SignalZero": {
       "import": "./dist/icons/SignalZero.mjs",
       "require": "./dist/icons/SignalZero.cjs"
+    },
+    "./icons/Signature": {
+      "import": "./dist/icons/Signature.mjs",
+      "require": "./dist/icons/Signature.cjs"
     },
     "./icons/Sip": {
       "import": "./dist/icons/Sip.mjs",

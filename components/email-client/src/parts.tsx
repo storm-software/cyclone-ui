@@ -148,7 +148,6 @@ export const EmailClientIconToggle = ({
         aria-label={label}
         size="sm"
         borderless={true}
-        circular={true}
         hoveredBackgroundColor="surface-hovered"
         pressed={pressed}
         {...props}>

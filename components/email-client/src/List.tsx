@@ -30,7 +30,7 @@ import {
   Exclamation,
   File,
   Filter,
-  FilterOff,
+  FilterRemove,
   Inbox,
   Outbox,
   Paperclip,
@@ -741,7 +741,7 @@ export const List = ({
           <ListSkeleton />
         ) : filters.length > 0 ? (
           <EmailClientEmptyState
-            icon={FilterOff}
+            icon={FilterRemove}
             title="No matching conversations"
             description="Nothing here matches the filters. Change or remove one to see more."
             action={

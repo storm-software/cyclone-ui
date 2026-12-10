@@ -878,7 +878,13 @@ const TagPickerImpl = createStyledHOC(
             </View>
           </TagPickerContent>
           {children}
-          {formControl?.endAdornment}
+          {formControl?.endAdornment && (
+            // The field's icons size themselves at `height: 100%`, which only
+            // resolves against a definite height: this stretched row gives
+            // them the frame's full height, so the icon centers and its
+            // divider's 20% insets grow with the rows.
+            <XStack flexShrink={0}>{formControl.endAdornment}</XStack>
+          )}
           {variant === "underlined" && (
             <ControlUnderline
               bottom={-1}

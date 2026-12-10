@@ -106,7 +106,7 @@ The examples are the stories in [`Reorder.stories.tsx`](../../../components/reor
 | --- | --- |
 | `Base` | The arrow keys move the focused handle's item, focus stays on its handle, and the move is announced. |
 | `Removable` | Remove buttons that show on hover. Removing an item moves focus to the next item's handle. |
-| `Dragging` | Dragging an item by its handle: its place shows a dashed placeholder, and a line marks where it will land. |
+| `Dragging` | Dragging an item by its handle: a semi-transparent copy follows the pointer, its place shows a dashed placeholder, and a line marks where it will land. |
 | `Mobile` | The move buttons on a phone-sized viewport. The first item's up button and the last item's down button are off, and focus follows the moved item. |
 | `DefaultValue` | A starting order that leaves two columns out. |
 | `RichContent` | Items with a switch, a name, and an Edit split button. |

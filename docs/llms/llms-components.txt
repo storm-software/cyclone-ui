@@ -1859,6 +1859,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@cyclone-ui/previous-button`: `workspace:*`
 - `@cyclone-ui/prompt-input`: `workspace:*`
 - `@cyclone-ui/prompt-message`: `workspace:*`
+- `@cyclone-ui/reorder`: `workspace:*`
 - `@cyclone-ui/rich-text-editor`: `workspace:*`
 - `@cyclone-ui/scroll-view`: `workspace:*`
 - `@cyclone-ui/select`: `workspace:*`
@@ -1867,6 +1868,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@cyclone-ui/state`: `workspace:*`
 - `@cyclone-ui/stepper`: `workspace:*`
 - `@cyclone-ui/suggestion`: `workspace:*`
+- `@cyclone-ui/switch`: `workspace:*`
 - `@cyclone-ui/text-area`: `workspace:*`
 - `@cyclone-ui/time-picker`: `workspace:*`
 - `@cyclone-ui/toggle`: `workspace:*`
@@ -3384,6 +3386,8 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/PeanutOff.tsx` | `component` |  |
 | `../../components/icons/src/icons/Peertube.tsx` | `component` |  |
 | `../../components/icons/src/icons/PeertubeAlt.tsx` | `component` |  |
+| `../../components/icons/src/icons/Pen.tsx` | `component` |  |
+| `../../components/icons/src/icons/PenAlt.tsx` | `component` |  |
 | `../../components/icons/src/icons/Pencil.tsx` | `component` |  |
 | `../../components/icons/src/icons/Person.tsx` | `component` |  |
 | `../../components/icons/src/icons/PersonAdd.tsx` | `component` |  |
@@ -3509,6 +3513,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/SignalLow.tsx` | `component` |  |
 | `../../components/icons/src/icons/SignalMedium.tsx` | `component` |  |
 | `../../components/icons/src/icons/SignalZero.tsx` | `component` |  |
+| `../../components/icons/src/icons/Signature.tsx` | `component` |  |
 | `../../components/icons/src/icons/Sip.tsx` | `component` |  |
 | `../../components/icons/src/icons/Skull.tsx` | `component` |  |
 | `../../components/icons/src/icons/Slack.tsx` | `component` |  |

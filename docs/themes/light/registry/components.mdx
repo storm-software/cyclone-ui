@@ -2633,6 +2633,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@cyclone-ui/previous-button@0.5.146`
 - `@cyclone-ui/prompt-input@0.0.40`
 - `@cyclone-ui/prompt-message@0.0.40`
+- `@cyclone-ui/reorder@0.0.1`
 - `@cyclone-ui/rich-text-editor@0.0.22`
 - `@cyclone-ui/scroll-view@0.5.145`
 - `@cyclone-ui/select@0.6.151`
@@ -2641,6 +2642,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 - `@cyclone-ui/state@0.0.141`
 - `@cyclone-ui/stepper@0.3.147`
 - `@cyclone-ui/suggestion@0.0.40`
+- `@cyclone-ui/switch@0.5.149`
 - `@cyclone-ui/text-area@0.1.150`
 - `@cyclone-ui/time-picker@0.0.136`
 - `@cyclone-ui/toggle@0.0.134`
@@ -2763,6 +2765,7 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 | `open`           | `boolean`                                                | —       | Yes      | —                                                                                                                                    |
 | `onOpenChange`   | `(open: boolean) => void`                                | —       | Yes      | —                                                                                                                                    |
 | `email`          | `EmailClientEmail \| null`                               | —       | No       | The email the filter starts from: its first condition matches the email's sender.                                                    |
+| `rule`           | `EmailClientFilterRule \| null`                          | —       | No       | A saved filter to edit: the drawer starts with its values.                                                                           |
 | `folders`        | `EmailClientFolder[]`                                    | —       | No       | The folders the filter can move emails to. Sent, Drafts and the Outbox are left out. Defaults to the system folders.                 |
 | `onSave`         | `(rule: EmailClientFilterRule) => void \| Promise<void>` | —       | Yes      | Saves the filter. Return a promise to show "Saving..." until it settles; if it rejects, its message shows and the drawer stays open. |
 | `onCreateFolder` | `EmailClientCreateFolder`                                | —       | No       | Shows a New folder button under Move to, which opens the Create folder dialog. Return the new folder's id to move the emails to it.  |
@@ -2908,15 +2911,20 @@ An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClien
 
 #### `EmailClientSettingsProps`
 
-| Prop                | Type                                                           | Default | Required | Description                                                                                                                                   |
-| ------------------- | -------------------------------------------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mailbox`           | `EmailClientMailbox`                                           | —       | Yes      | —                                                                                                                                             |
-| `displayName`       | `string`                                                       | —       | No       | The current display name. Defaults to the mailbox's name.                                                                                     |
-| `agentPrompt`       | `string`                                                       | —       | No       | The agent's current system prompt; empty for the default.                                                                                     |
-| `promptPlaceholder` | `string`                                                       | —       | No       | Shown in the empty prompt box, such as a summary of the default.                                                                              |
-| `initialValues`     | `Record<string, unknown>`                                      | —       | No       | The starting values of custom fields passed as `children`, by field name.                                                                     |
-| `children`          | `ReactNode`                                                    | —       | No       | Custom fields (`Field`s, usually in a `Settings.Card`), shown after the built-in sections. Their values are passed to `onSave` by field name. |
-| `onSave`            | `(values: EmailClientSettingsValues) => void \| Promise<void>` | —       | Yes      | Saves the settings. Return a promise to show "Saving..." until it settles.                                                                    |
+| Prop                | Type                                                           | Default | Required | Description                                                                                                                                                           |
+| ------------------- | -------------------------------------------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mailbox`           | `EmailClientMailbox`                                           | —       | Yes      | —                                                                                                                                                                     |
+| `displayName`       | `string`                                                       | —       | No       | The current display name. Defaults to the mailbox's name.                                                                                                             |
+| `agentPrompt`       | `string`                                                       | —       | No       | The agent's current system prompt; empty for the default.                                                                                                             |
+| `promptPlaceholder` | `string`                                                       | —       | No       | Shown in the empty prompt box, such as a summary of the default.                                                                                                      |
+| `signature`         | `string`                                                       | —       | No       | The current signature's HTML; empty for none.                                                                                                                         |
+| `initialValues`     | `Record<string, unknown>`                                      | —       | No       | The starting values of custom fields passed as `children`, by field name.                                                                                             |
+| `filterRules`       | `EmailClientFilterRule[]`                                      | —       | No       | The saved filters, in the order they run. Shows a Filters section to add, edit, turn on or off, delete and reorder them; the changes reach `onSave` as `filterRules`. |
+| `folders`           | `EmailClientFolder[]`                                          | —       | No       | The folders a filter can move emails to. Defaults to the system folders.                                                                                              |
+| `onCreateFolder`    | `EmailClientCreateFolder`                                      | —       | No       | Shows a New folder button in the filter drawer.                                                                                                                       |
+| `onApplyFilterRule` | `(rule: EmailClientFilterRule) => void \| Promise<void>`       | —       | No       | Shows an "Apply to existing messages" item in each filter's menu.                                                                                                     |
+| `children`          | `ReactNode`                                                    | —       | No       | Custom fields (`Field`s, usually in a `Settings.Card`), shown after the built-in sections. Their values are passed to `onSave` by field name.                         |
+| `onSave`            | `(values: EmailClientSettingsValues) => void \| Promise<void>` | —       | Yes      | Saves the settings. Return a promise to show "Saving..." until it settles.                                                                                            |
 
 #### `EmailClientThreadProps`
 
@@ -4528,6 +4536,8 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/PeanutOff.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Peertube.tsx`                   | `component` | —      |
 | `components/icons/src/icons/PeertubeAlt.tsx`                | `component` | —      |
+| `components/icons/src/icons/Pen.tsx`                        | `component` | —      |
+| `components/icons/src/icons/PenAlt.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Pencil.tsx`                     | `component` | —      |
 | `components/icons/src/icons/Person.tsx`                     | `component` | —      |
 | `components/icons/src/icons/PersonAdd.tsx`                  | `component` | —      |
@@ -4653,6 +4663,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/SignalLow.tsx`                  | `component` | —      |
 | `components/icons/src/icons/SignalMedium.tsx`               | `component` | —      |
 | `components/icons/src/icons/SignalZero.tsx`                 | `component` | —      |
+| `components/icons/src/icons/Signature.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Sip.tsx`                        | `component` | —      |
 | `components/icons/src/icons/Skull.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Slack.tsx`                      | `component` | —      |
@@ -7094,12 +7105,13 @@ A Reorder list compound component (Reorder.Item) for putting items in order. Eac
 
 #### `ReorderItemProps`
 
-| Prop        | Type        | Default | Required | Description                                                                                                                                              |
-| ----------- | ----------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`     | `string`    | —       | Yes      | Identifies the item in the list's value. Unique in the list.                                                                                             |
-| `label`     | `string`    | —       | No       | The item's name for its handle, its remove button and the screen reader announcements. Defaults to `children` when it is a string, otherwise to `value`. |
-| `removable` | `boolean`   | —       | No       | Shows the remove button for this item, over the list's `removable`.                                                                                      |
-| `children`  | `ReactNode` | —       | No       | The item's content. A string is drawn as body text.                                                                                                      |
+| Prop          | Type        | Default | Required | Description                                                                                                                                              |
+| ------------- | ----------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `string`    | —       | Yes      | Identifies the item in the list's value. Unique in the list.                                                                                             |
+| `label`       | `string`    | —       | No       | The item's name for its handle, its remove button and the screen reader announcements. Defaults to `children` when it is a string, otherwise to `value`. |
+| `removable`   | `boolean`   | —       | No       | Shows the remove button for this item, over the list's `removable`.                                                                                      |
+| `description` | `ReactNode` | —       | No       | Text shown under the item's content, like a radio group item's.                                                                                          |
+| `children`    | `ReactNode` | —       | No       | The item's content. A string is drawn as body text.                                                                                                      |
 
 #### `ReorderProps`
 

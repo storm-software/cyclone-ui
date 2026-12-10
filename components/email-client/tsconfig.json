@@ -39,6 +39,9 @@
       "path": "../suggestion"
     },
     {
+      "path": "../switch"
+    },
+    {
       "path": "../../packages/state"
     },
     {
@@ -70,6 +73,9 @@
     },
     {
       "path": "../prompt-message"
+    },
+    {
+      "path": "../reorder"
     },
     {
       "path": "../prompt-input"

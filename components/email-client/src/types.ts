@@ -253,7 +253,11 @@ export type EmailClientFilterRuleMark = "read" | "starred" | "pinned";
  * created from an email's Create filter button.
  */
 export interface EmailClientFilterRule {
+  /** Identifies a saved filter. New filters have none until the app saves them. */
+  id?: string;
   name: string;
+  /** Whether the filter runs on new emails. Defaults to `true`. */
+  enabled?: boolean;
   /** Whether every condition has to match, or any one of them. */
   match: "all" | "any";
   conditions: EmailClientFilterRuleCondition[];

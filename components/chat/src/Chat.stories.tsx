@@ -420,7 +420,7 @@ const ScriptedChat = ({
 };
 
 const meta: Meta<ChatProps> = {
-  title: "AI/Chat",
+  title: "Blocks/Chat",
   component: Chat,
   tags: ["autodocs"],
   decorators: [

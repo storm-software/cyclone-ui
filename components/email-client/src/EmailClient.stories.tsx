@@ -20,8 +20,8 @@ import { AVATAR_COLORS } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Field } from "@cyclone-ui/field";
 import { Bell } from "@cyclone-ui/icons";
+import { Input } from "@cyclone-ui/input";
 import type { ChatStatus } from "@cyclone-ui/prompt-input";
-import { TextArea } from "@cyclone-ui/text-area";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -575,6 +575,48 @@ const DELIVERY_DELAY = 4000;
 
 // A server would start applying the rule to incoming email.
 const onFilterRuleSaved = fn();
+const onSettingsSaved = fn();
+const onFilterRuleApplied = fn();
+
+const FILTER_RULES: EmailClientFilterRule[] = [
+  {
+    id: "github",
+    name: "GitHub notifications",
+    match: "all",
+    conditions: [
+      {
+        field: "sender",
+        operator: "contains",
+        value: "notifications@github.com"
+      }
+    ],
+    moveTo: "receipts",
+    markAs: ["read"]
+  },
+  {
+    id: "npm",
+    name: "npm publish notices",
+    match: "any",
+    conditions: [
+      { field: "sender", operator: "contains", value: "npmjs.com" },
+      {
+        field: "subject",
+        operator: "contains",
+        value: "Successfully published"
+      }
+    ],
+    markAs: ["read"]
+  },
+  {
+    id: "invoices",
+    name: "Invoices",
+    enabled: false,
+    match: "all",
+    conditions: [{ field: "subject", operator: "contains", value: "Invoice" }],
+    moveTo: "receipts",
+    markAs: ["starred"]
+  }
+];
 
 const Demo = (props: DemoProps) => {
   const [screen, setScreen] = useState(props.screen ?? "mailbox");
@@ -589,7 +631,8 @@ const Demo = (props: DemoProps) => {
   const [profile, setProfile] = useState({
     displayName: MAILBOX.name,
     agentPrompt: "",
-    signature: ""
+    signature: "",
+    replyTo: ""
   });
   const [agentOpen, setAgentOpen] = useState(true);
   const [messages, setMessages] = useState(AGENT_MESSAGES);
@@ -597,6 +640,7 @@ const Demo = (props: DemoProps) => {
   const [pageIndex, setPageIndex] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const [filters, setFilters] = useState<EmailClientFilter[]>([]);
+  const [filterRules, setFilterRules] = useState(FILTER_RULES);
 
   const update = (ids: string[], patch: Partial<EmailClientEmail>) =>
     setEmails(list =>
@@ -653,6 +697,7 @@ const Demo = (props: DemoProps) => {
   ) => {
     await delay(400);
     onFilterRuleSaved(rule, email);
+    setFilterRules(list => [...list, { ...rule, id: crypto.randomUUID() }]);
   };
   const threadOf = (email: EmailClientEmail) =>
     emails.filter(
@@ -874,22 +919,39 @@ const Demo = (props: DemoProps) => {
       mailbox={MAILBOX}
       displayName={profile.displayName}
       agentPrompt={profile.agentPrompt}
-      initialValues={{ signature: profile.signature }}
+      signature={profile.signature}
+      initialValues={{ replyTo: profile.replyTo }}
+      filterRules={filterRules}
+      folders={allFolders}
+      onCreateFolder={createFolder}
+      onApplyFilterRule={onFilterRuleApplied}
       onSave={async values => {
         await delay(400);
+        onSettingsSaved(values);
+        setFilterRules(
+          (values.filterRules ?? []).map(rule => ({
+            ...rule,
+            id: rule.id ?? crypto.randomUUID()
+          }))
+        );
         setProfile({
           displayName: values.displayName,
           agentPrompt: values.agentPrompt,
-          signature: String(values.signature ?? "")
+          signature: values.signature,
+          replyTo: String(values.replyTo ?? "")
         });
       }}>
-      {/* A custom field: its value reaches onSave as `signature`. */}
-      <EmailClient.Settings.Card title="Signature">
-        <Field name="signature" size="sm">
-          <Field.Label>Signature</Field.Label>
-          <TextArea rows={4} minHeight={96} />
+      {/* A custom field: its value reaches onSave as `replyTo`. */}
+      <EmailClient.Settings.Card title="Reply-To">
+        <Field name="replyTo" size="sm">
+          <Field.Label>Reply-To Address</Field.Label>
+          <Input>
+            <Input.TextBox>
+              <Input.TextBox.Value />
+            </Input.TextBox>
+          </Input>
           <Field.Details>
-            Added to the end of the emails you send.
+            Where replies go, if not to this mailbox.
           </Field.Details>
         </Field>
       </EmailClient.Settings.Card>
@@ -1676,14 +1738,14 @@ export const EmptyFolder: Story = {
 };
 
 /**
- * The mailbox's settings: display name, the agent's prompt and a custom
- * Signature field passed as children.
+ * The mailbox's settings: display name, the agent's prompt, the signature
+ * and a custom Reply-To field passed as children.
  */
 export const Settings: Story = {
   render: () => <Demo settings={true} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const clear = canvas.getByRole("button", { name: "Clear" });
+    const clear = canvas.getByRole("button", { name: "Clear the prompt" });
     const prompt = canvas.getByRole("textbox", { name: /System prompt/ });
 
     // An empty prompt is the default, so there's nothing to clear.
@@ -1696,9 +1758,12 @@ export const Settings: Story = {
     await waitFor(async () => expect(prompt).toHaveValue(""));
     await expect(clear).toBeDisabled();
 
-    // The custom field is saved with the rest: reopening Settings restores it.
-    await userEvent.click(canvas.getByRole("textbox", { name: /Signature/ }));
+    // The signature and the custom field are saved with the rest: reopening
+    // Settings restores them.
+    await userEvent.click(canvas.getByRole("textbox", { name: "Signature" }));
     await userEvent.keyboard("Ana");
+    await userEvent.click(canvas.getByRole("textbox", { name: /Reply-To/ }));
+    await userEvent.keyboard("ana@northwind.example");
     await userEvent.click(canvas.getByRole("button", { name: "Save Changes" }));
     await canvas.findByRole("button", { name: "Saving..." });
     await canvas.findByRole(
@@ -1709,12 +1774,131 @@ export const Settings: Story = {
     const toggle = canvas.getByRole("button", { name: "Settings" });
     await userEvent.click(toggle);
     await waitFor(async () =>
-      expect(canvas.queryByRole("textbox", { name: /Signature/ })).toBeNull()
+      expect(canvas.queryByRole("textbox", { name: /Reply-To/ })).toBeNull()
     );
     await userEvent.click(toggle);
     await expect(
-      await canvas.findByRole("textbox", { name: /Signature/ })
-    ).toHaveValue("Ana");
+      await canvas.findByRole("textbox", { name: /Reply-To/ })
+    ).toHaveValue("ana@northwind.example");
+    await expect(
+      await canvas.findByRole("textbox", { name: "Signature" })
+    ).toHaveTextContent("Ana");
+  }
+};
+
+/**
+ * The Filters section of the settings: filters reorder by their handles (or
+ * the arrow keys), turn on and off, open in the filter drawer to edit, and
+ * apply or delete from their menus. Changes save with the rest.
+ */
+export const SettingsFilters: Story = {
+  render: () => <Demo settings={true} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const list = within(canvas.getByRole("list", { name: "Filters" }));
+    const order = () =>
+      list
+        .getAllByRole("switch")
+        .map(item => item.getAttribute("aria-label")?.replace("Enable ", ""));
+
+    onSettingsSaved.mockClear();
+    onFilterRuleApplied.mockClear();
+    await expect(order()).toEqual([
+      "GitHub notifications",
+      "npm publish notices",
+      "Invoices"
+    ]);
+
+    // The arrow keys move the focused handle's filter.
+    list.getByRole("button", { name: "Move Invoices" }).focus();
+    await userEvent.keyboard("{ArrowUp}{ArrowUp}");
+    await waitFor(async () =>
+      expect(order()).toEqual([
+        "Invoices",
+        "GitHub notifications",
+        "npm publish notices"
+      ])
+    );
+
+    await userEvent.click(
+      list.getByRole("switch", { name: "Enable npm publish notices" })
+    );
+    await expect(
+      list.getByRole("switch", { name: "Enable npm publish notices" })
+    ).toHaveAttribute("aria-checked", "false");
+
+    await userEvent.click(
+      list.getByRole("button", { name: "More options for npm publish notices" })
+    );
+    await userEvent.click(
+      await body.findByRole("button", { name: "Apply to existing messages" })
+    );
+    await waitFor(async () =>
+      expect(onFilterRuleApplied).toHaveBeenCalledWith(
+        expect.objectContaining({ name: "npm publish notices" })
+      )
+    );
+
+    await userEvent.click(
+      list.getByRole("button", {
+        name: "More options for GitHub notifications"
+      })
+    );
+    await userEvent.click(await body.findByRole("button", { name: "Delete" }));
+    await waitFor(async () =>
+      expect(order()).toEqual(["Invoices", "npm publish notices"])
+    );
+    await waitFor(async () =>
+      expect(canvas.getByRole("button", { name: "Add filter" })).toHaveFocus()
+    );
+
+    // Edit opens the filter drawer with the filter's values.
+    await userEvent.click(list.getByRole("button", { name: "Edit Invoices" }));
+    const drawer = within(
+      await body.findByRole("dialog", { name: "Edit filter" })
+    );
+    const name = await drawer.findByRole("textbox", { name: /Filter name/ });
+    await expect(name).toHaveValue("Invoices");
+    await userEvent.clear(name);
+    await userEvent.type(name, "Receipts");
+    // Its steps are complete: Next goes through them to the preview.
+    for (const step of ["Conditions", "Actions", "Preview"]) {
+      await userEvent.click(drawer.getByRole("button", { name: "Next" }));
+      await waitFor(async () =>
+        expect(
+          drawer.getByRole("tab", { name: new RegExp(step) })
+        ).toHaveAttribute("aria-selected", "true")
+      );
+    }
+    await userEvent.click(
+      await drawer.findByRole("button", { name: "Save filter" })
+    );
+    await waitFor(async () =>
+      expect(body.queryByRole("dialog", { name: "Edit filter" })).toBeNull()
+    );
+    await waitFor(async () =>
+      expect(order()).toEqual(["Receipts", "npm publish notices"])
+    );
+
+    await userEvent.click(canvas.getByRole("button", { name: "Save Changes" }));
+    await waitFor(
+      async () =>
+        expect(onSettingsSaved).toHaveBeenCalledWith(
+          expect.objectContaining({
+            filterRules: [
+              expect.objectContaining({
+                id: "invoices",
+                name: "Receipts",
+                enabled: false,
+                moveTo: "receipts"
+              }),
+              expect.objectContaining({ id: "npm", enabled: false })
+            ]
+          })
+        ),
+      { timeout: 3000 }
+    );
   }
 };
 

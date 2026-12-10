@@ -3487,6 +3487,9 @@ importers:
       '@cyclone-ui/prompt-message':
         specifier: workspace:*
         version: link:../prompt-message
+      '@cyclone-ui/reorder':
+        specifier: workspace:*
+        version: link:../reorder
       '@cyclone-ui/rich-text-editor':
         specifier: workspace:*
         version: link:../rich-text-editor
@@ -3511,6 +3514,9 @@ importers:
       '@cyclone-ui/suggestion':
         specifier: workspace:*
         version: link:../suggestion
+      '@cyclone-ui/switch':
+        specifier: workspace:*
+        version: link:../switch
       '@cyclone-ui/text-area':
         specifier: workspace:*
         version: link:../text-area

@@ -1742,6 +1742,7 @@
         "@cyclone-ui/previous-button",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
+        "@cyclone-ui/reorder",
         "@cyclone-ui/rich-text-editor",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/select",
@@ -1749,6 +1750,7 @@
         "@cyclone-ui/spinner",
         "@cyclone-ui/stepper",
         "@cyclone-ui/suggestion",
+        "@cyclone-ui/switch",
         "@cyclone-ui/text-area",
         "@cyclone-ui/time-picker",
         "@cyclone-ui/toggle",
@@ -5711,6 +5713,14 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Pen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/PenAlt.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Pencil.tsx",
           "type": "registry:component"
         },
@@ -6208,6 +6218,10 @@
         },
         {
           "path": "components/icons/src/icons/SignalZero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Signature.tsx",
           "type": "registry:component"
         },
         {

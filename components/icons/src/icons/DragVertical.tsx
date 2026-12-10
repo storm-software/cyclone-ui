@@ -32,69 +32,41 @@ export const DragVertical = createIcon("DragVertical", {
       props: { fill: "currentColor" },
       children: [
         {
-          type: "rect",
-          props: { x: 9, y: 3, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 8, cy: 4, r: 2, opacity: 0 },
           animations: [{ prop: "opacity", dur: 0.1, values: [1], freeze: true }]
         },
         {
-          type: "rect",
-          props: { x: 13, y: 3, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 16, cy: 4, r: 2, opacity: 0 },
           animations: [{ prop: "opacity", dur: 0.1, values: [1], freeze: true }]
         },
         {
-          type: "rect",
-          props: { x: 9, y: 7, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 8, cy: 12, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.1, dur: 0.1, values: [1], freeze: true }
           ]
         },
         {
-          type: "rect",
-          props: { x: 13, y: 7, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 16, cy: 12, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.1, dur: 0.1, values: [1], freeze: true }
           ]
         },
         {
-          type: "rect",
-          props: { x: 9, y: 11, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 8, cy: 20, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.2, dur: 0.1, values: [1], freeze: true }
           ]
         },
         {
-          type: "rect",
-          props: { x: 13, y: 11, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 16, cy: 20, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.2, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 9, y: 15, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.3, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 13, y: 15, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.3, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 9, y: 19, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.4, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 13, y: 19, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.4, dur: 0.1, values: [1], freeze: true }
           ]
         }
       ]
@@ -106,69 +78,41 @@ export const DragVertical = createIcon("DragVertical", {
       props: { fill: "currentColor" },
       children: [
         {
-          type: "rect",
-          props: { x: 9, y: 3, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 8, cy: 4, r: 2, opacity: 0 },
           animations: [{ prop: "opacity", dur: 0.1, values: [1], freeze: true }]
         },
         {
-          type: "rect",
-          props: { x: 13, y: 3, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 16, cy: 4, r: 2, opacity: 0 },
           animations: [{ prop: "opacity", dur: 0.1, values: [1], freeze: true }]
         },
         {
-          type: "rect",
-          props: { x: 9, y: 7, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 8, cy: 12, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.1, dur: 0.1, values: [1], freeze: true }
           ]
         },
         {
-          type: "rect",
-          props: { x: 13, y: 7, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 16, cy: 12, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.1, dur: 0.1, values: [1], freeze: true }
           ]
         },
         {
-          type: "rect",
-          props: { x: 9, y: 11, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 8, cy: 20, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.2, dur: 0.1, values: [1], freeze: true }
           ]
         },
         {
-          type: "rect",
-          props: { x: 13, y: 11, width: 2, height: 2, opacity: 0 },
+          type: "circle",
+          props: { cx: 16, cy: 20, r: 2, opacity: 0 },
           animations: [
             { prop: "opacity", begin: 0.2, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 9, y: 15, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.3, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 13, y: 15, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.3, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 9, y: 19, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.4, dur: 0.1, values: [1], freeze: true }
-          ]
-        },
-        {
-          type: "rect",
-          props: { x: 13, y: 19, width: 2, height: 2, opacity: 0 },
-          animations: [
-            { prop: "opacity", begin: 0.4, dur: 0.1, values: [1], freeze: true }
           ]
         }
       ]

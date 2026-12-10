@@ -2702,6 +2702,7 @@ const ChatClientRoot = ({
                           aria-hidden={true}
                           size={14}
                           color="currentColor"
+                          variant="filled"
                         />
                       </Text>
                     ) : null}

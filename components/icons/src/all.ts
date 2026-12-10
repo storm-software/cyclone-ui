@@ -825,6 +825,8 @@ import { Peanut } from "./icons/Peanut";
 import { PeanutOff } from "./icons/PeanutOff";
 import { Peertube } from "./icons/Peertube";
 import { PeertubeAlt } from "./icons/PeertubeAlt";
+import { Pen } from "./icons/Pen";
+import { PenAlt } from "./icons/PenAlt";
 import { Pencil } from "./icons/Pencil";
 import { Person } from "./icons/Person";
 import { PersonAdd } from "./icons/PersonAdd";
@@ -950,6 +952,7 @@ import { SignalHigh } from "./icons/SignalHigh";
 import { SignalLow } from "./icons/SignalLow";
 import { SignalMedium } from "./icons/SignalMedium";
 import { SignalZero } from "./icons/SignalZero";
+import { Signature } from "./icons/Signature";
 import { Sip } from "./icons/Sip";
 import { Skull } from "./icons/Skull";
 import { Slack } from "./icons/Slack";
@@ -1941,6 +1944,8 @@ export const allIcons: { [component: string]: IconComponent } = {
   PeanutOff,
   Peertube,
   PeertubeAlt,
+  Pen,
+  PenAlt,
   Pencil,
   Person,
   PersonAdd,
@@ -2066,6 +2071,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   SignalLow,
   SignalMedium,
   SignalZero,
+  Signature,
   Sip,
   Skull,
   Slack,

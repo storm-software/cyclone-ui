@@ -521,7 +521,7 @@ const EmailClientHeader = ({
         <View
           flexDirection="row"
           alignItems="center"
-          gap="lg"
+          gap="2xl"
           marginLeft="auto"
           flexShrink={0}>
           {children}

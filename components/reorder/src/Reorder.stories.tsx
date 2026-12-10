@@ -376,6 +376,43 @@ export const FieldItems: Story = {
   }
 };
 
+const fruits = [
+  {
+    name: "Apple",
+    value: "apple",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  },
+  {
+    name: "Pear",
+    value: "pear",
+    description: "Ut enim ad minim veniam, quis nostrud exercitation."
+  },
+  {
+    name: "Blackberry",
+    value: "blackberry",
+    description: "Duis aute irure dolor in reprehenderit in voluptate."
+  }
+];
+
+export const ItemDescriptions: Story = {
+  render: (_args, { id }) => (
+    <Form name={`formName-${id}`} initialValues={{ fruits: null }}>
+      <Field name="fruits" items={fruits}>
+        <Field.Label>Favorite fruits</Field.Label>
+        <Field.Details>Drag them into the order you like them.</Field.Details>
+        {/* Each field item's description shows under its name. */}
+        <Reorder width="480px" />
+      </Field>
+    </Form>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByText("Ut enim ad minim veniam, quis nostrud exercitation.")
+    ).toBeVisible();
+  }
+};
+
 const ControlledList = () => {
   const [value, setValue] = useState(columns);
 

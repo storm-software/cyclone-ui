@@ -23,7 +23,7 @@ import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Close, FilterPlus } from "@cyclone-ui/icons";
+import { Close, FilterAlt } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { Popover } from "@cyclone-ui/popover";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
@@ -330,7 +330,7 @@ export const EmailClientAddFilterButton = () => {
       <ContextMenu.Trigger asChild={true}>
         <Button variant="ghost" size="sm" circular={true} flexGrow={0} flexShrink={0}>
           <Button.Icon>
-            <FilterPlus />
+            <FilterAlt />
           </Button.Icon>
         </Button>
       </ContextMenu.Trigger>
@@ -400,6 +400,7 @@ export const FilterBar = ({
             <ToggleGroup
               aria-label="Views"
               size="sm"
+              variant="quaternary"
               alignSelf="flex-start"
               value={preset === -1 ? null : String(preset)}
               onValueChange={next => {

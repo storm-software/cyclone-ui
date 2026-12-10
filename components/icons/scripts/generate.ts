@@ -218,7 +218,7 @@ function parseName(
     return undefined;
   }
 
-  for (const variant of ["filled-loop", "filled", "loop"] as const) {
+  for (const variant of ["filled-loop", "filled", "loop", "bold"] as const) {
     if (name.endsWith(`-${variant}`)) {
       return { name: name.slice(0, -variant.length - 1), variant };
     }
@@ -727,7 +727,8 @@ async function readIcons(
       source,
       variants: {}
     };
-    if (icon.variants[parsed.variant]) {
+    // A `-bold` asset replaces the bold variant derived from the regular file.
+    if (parsed.variant !== "bold" && icon.variants[parsed.variant]) {
       throw new Error(
         `Duplicate ${parsed.variant} variant of ${parsed.name} in ${dir}`
       );
@@ -736,7 +737,7 @@ async function readIcons(
     const svg = await readFile(path, "utf8");
     icon.variants[parsed.variant] = parseSvg(svg, path);
     if (parsed.variant === "regular") {
-      icon.variants.bold = parseSvg(
+      icon.variants.bold ??= parseSvg(
         svg,
         path,
         BOLD_STROKE_SCALE[parsed.name] ?? 1

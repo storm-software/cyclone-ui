@@ -137,6 +137,18 @@ const ReorderItemText = styled(BodyText, {
   } as const
 });
 
+// Under the item's text, like a radio group item's description.
+const ReorderItemDetails = styled(BodyText, {
+  displayName: "ReorderItemDetails",
+  color: "ink",
+  fontSize: "md",
+  variants: {
+    size: styled.dynamic<FormControlSize>(
+      formSizeVariants((size, env) => getFormFontSize(size, env, "md"))
+    )
+  } as const
+});
+
 // A line with a ring at its start, across the edge of the item it's drawn on.
 // On the list's own edge it sits just inside, where the frame won't clip it.
 const ReorderDropLine = ({
@@ -198,6 +210,8 @@ export type ReorderItemProps = Omit<
    * Shows the remove button for this item, over the list's `removable`.
    */
   removable?: boolean;
+  /** Text shown under the item's content, like a radio group item's. */
+  description?: ReactNode;
   /** The item's content. A string is drawn as body text. */
   children?: ReactNode;
 };
@@ -220,6 +234,7 @@ const ReorderItem = createStyledHOC(
       value,
       label: labelProp,
       removable: removableProp,
+      description,
       children,
       ...props
     }: ReorderItemProps,
@@ -249,7 +264,9 @@ const ReorderItem = createStyledHOC(
               // Firefox won't start a drag without data.
               event.dataTransfer.setData("text/plain", label);
               // The whole item follows the pointer, not just the handle.
-              const item = event.currentTarget.closest(`[${ITEM_ATTRIBUTE}]`);
+              const item = event.currentTarget.closest<HTMLElement>(
+                `[${ITEM_ATTRIBUTE}]`
+              );
               if (item) {
                 const { left, top } = item.getBoundingClientRect();
                 event.dataTransfer.setDragImage(
@@ -257,12 +274,18 @@ const ReorderItem = createStyledHOC(
                   event.clientX - left,
                   event.clientY - top
                 );
+                // The browser takes its drag image once this handler returns:
+                // the copy that follows the pointer is semi-transparent.
+                item.style.opacity = "0.5";
               }
 
               // After the browser takes its drag image, which would otherwise
               // show the placeholder, and Chrome cancels a drag whose element
               // changes as it starts.
-              requestAnimationFrame(() => reorder.startDrag(value));
+              requestAnimationFrame(() => {
+                if (item) item.style.opacity = "";
+                reorder.startDrag(value);
+              });
             },
             onDragEnd: reorder.endDrag
           }
@@ -371,7 +394,7 @@ const ReorderItem = createStyledHOC(
             })}
           </View>
 
-          <View flex={1} minWidth={0}>
+          <View flex={1} minWidth={0} gap="md">
             {/* Controls in the item (a switch, say) are not this field's. */}
             <FormControlContext value={undefined}>
               {typeof children === "string" ? (
@@ -380,6 +403,9 @@ const ReorderItem = createStyledHOC(
                 children
               )}
             </FormControlContext>
+            {description != null && description !== "" && (
+              <ReorderItemDetails size={size}>{description}</ReorderItemDetails>
+            )}
           </View>
 
           {removable && (
@@ -546,7 +572,10 @@ const ReorderImpl = createStyledHOC(
     const elements: ItemElement[] =
       children == null
         ? (items ?? []).map(item => (
-            <ReorderItem key={String(item.value)} value={String(item.value)}>
+            <ReorderItem
+              key={String(item.value)}
+              value={String(item.value)}
+              description={item.description}>
               {item.name}
             </ReorderItem>
           ))
@@ -724,6 +753,9 @@ const ReorderImpl = createStyledHOC(
           ref={forwardedRef}
           disabled={disabled}
           borderColor={hasValidationMessage ? "primary" : "hairline"}
+          // A little more room below the field's label and details than the
+          // field's own gap: the list's top border reads as tight under them.
+          marginTop={formControl ? "lg" : undefined}
           {...rest}>
           <View
             ref={listRef as never}

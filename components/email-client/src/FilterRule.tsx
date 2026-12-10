@@ -146,7 +146,7 @@ const SelectField = ({
   options: ReadonlyArray<readonly [value: string, label: string]>;
   required?: boolean;
 }) => (
-  <Field name={name} size="sm" required={required}>
+  <Field name={name} required={required}>
     <Field.Label>{label}</Field.Label>
     <Select searchable={false}>
       <Select.TextBox>
@@ -241,7 +241,7 @@ const ConditionRow = ({
         </View>
         {spec?.type === "text" ? (
           <View flexGrow={2} flexBasis={180} minWidth={0}>
-            <Field name={fieldName(id, "value")} size="sm" required={true}>
+            <Field name={fieldName(id, "value")} required={true}>
               <Field.Label>Value</Field.Label>
               <Input>
                 <Input.TextBox>
@@ -572,7 +572,7 @@ const Steps = ({
       <Stepper.Content margin={-RING_INSET} padding={RING_INSET}>
         <Stepper.Content.Item value="name">
           <EmailClientFocusFirstField />
-          <Field name="name" size="sm" required={true}>
+          <Field name="name" required={true}>
             <Field.Label>Filter name</Field.Label>
             <Input>
               <Input.TextBox>
@@ -618,6 +618,8 @@ export interface EmailClientFilterRuleDrawerProps {
    * email's sender.
    */
   email?: EmailClientEmail | null;
+  /** A saved filter to edit: the drawer starts with its values. */
+  rule?: EmailClientFilterRule | null;
   /**
    * The folders the filter can move emails to. Sent, Drafts and the Outbox
    * are left out. Defaults to the system folders.
@@ -640,6 +642,7 @@ const SYSTEM_FOLDERS: EmailClientFolder[] = [...EMAIL_CLIENT_SYSTEM_FOLDERS];
 // Mounted while the drawer is open, so every opening starts over.
 const FilterRuleForm = ({
   email,
+  rule,
   folders = SYSTEM_FOLDERS,
   onOpenChange,
   onSave,
@@ -654,7 +657,9 @@ const FilterRuleForm = ({
   useEffect(() => {
     stepRef.current = step;
   }, [step, stepRef]);
-  const [ids, setIds] = useState(["0"]);
+  const [ids, setIds] = useState(() =>
+    rule?.conditions.length ? rule.conditions.map((_, i) => String(i)) : ["0"]
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [actionsAttempted, setActionsAttempted] = useState(false);
@@ -666,13 +671,30 @@ const FilterRuleForm = ({
     }
   }, [step]);
   const targets = folders.filter(folder => !NOT_MOVE_TARGETS.has(folder.id));
-  const [initialValues] = useState(() => ({
-    name: "",
-    match: "all",
-    ...newCondition("0", email ? parseAddress(email.sender).address : ""),
-    moveTo: "",
-    markAs: []
-  }));
+  const [initialValues] = useState(() =>
+    rule
+      ? {
+          name: rule.name,
+          match: rule.match,
+          ...Object.fromEntries(
+            rule.conditions.flatMap((condition, i) =>
+              (["field", "operator", "value"] as const).map(part => [
+                fieldName(String(i), part),
+                condition[part]
+              ])
+            )
+          ),
+          moveTo: rule.moveTo ?? "",
+          markAs: [...rule.markAs]
+        }
+      : {
+          name: "",
+          match: "all",
+          ...newCondition("0", email ? parseAddress(email.sender).address : ""),
+          moveTo: "",
+          markAs: []
+        }
+  );
 
   // `Form` keeps the `onSubmit` it mounted with, so it calls the latest
   // handler through this.
@@ -719,7 +741,7 @@ const FilterRuleForm = ({
     <>
       <Drawer.Content>
         <Drawer.Header closable={true}>
-          <Drawer.Title>Create filter</Drawer.Title>
+          <Drawer.Title>{rule ? "Edit filter" : "Create filter"}</Drawer.Title>
           <Drawer.Description>
             Act on new emails that match your conditions.
           </Drawer.Description>
@@ -842,8 +864,12 @@ export const FilterRuleDrawer = ({
         <EmailClientConfirm
           open={confirming}
           onOpenChange={setConfirming}
-          title="Discard filter"
-          description="Are you sure you want to close? The filter you're creating won't be saved."
+          title={props.rule ? "Discard changes" : "Discard filter"}
+          description={
+            props.rule
+              ? "Are you sure you want to close? Your changes to the filter won't be saved."
+              : "Are you sure you want to close? The filter you're creating won't be saved."
+          }
           action="Discard"
           // The drawer closes once the confirmation has: while it fades out,
           // it would keep the focus the drawer returns to its opener.
