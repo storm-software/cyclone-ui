@@ -528,6 +528,7 @@ export const Agent = ({
 }: EmailClientAgentProps) => {
   const [width, setWidth] = useEmailClientPanelWidth("agent", initialWidth);
   const [tab, setTab] = useState<"agent" | "mcp">("agent");
+  const [hovered, setHovered] = useState<"agent" | "mcp" | null>(null);
   const id = useId();
   const tabs = [
     { value: "agent", label: "Agent", icon: AiGenerate2Alt },
@@ -579,7 +580,17 @@ export const Agent = ({
                 borderRadius={0}
                 borderBottomWidth={2}
                 borderBottomColor={selected ? "primary" : "transparent"}
-                color={selected ? "emphasis" : "ink-inactive"}
+                // Hover by state, not Button.Text's `group-hover` clause: an
+                // icon's SVG color drops state clauses, so it wouldn't follow.
+                color={
+                  selected
+                    ? "emphasis"
+                    : hovered === item.value
+                      ? "primary"
+                      : "ink-inactive"
+                }
+                onMouseEnter={() => setHovered(item.value)}
+                onMouseLeave={() => setHovered(null)}
                 onPress={() => setTab(item.value)}>
                 <Button.Icon>
                   <Icon variant={selected ? "filled" : "regular"} />

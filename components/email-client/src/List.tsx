@@ -62,6 +62,7 @@ import {
   getFolderIcon
 } from "./parts";
 import type {
+  EmailClientCreateFolder,
   EmailClientEmail,
   EmailClientFilterRule,
   EmailClientFolder
@@ -630,6 +631,11 @@ export interface EmailClientListProps
   ) => void | Promise<void>;
   /** The folders a filter rule can move emails to. */
   folders?: EmailClientFolder[];
+  /**
+   * Shows a New folder button in the Create filter drawer, under Move to.
+   * Return the new folder's id to move the emails to it.
+   */
+  onCreateFolder?: EmailClientCreateFolder;
   /** Shows a Compose button in the inbox, sent and drafts empty states. */
   onCompose?: () => void;
   /** Replaces the empty state. */
@@ -661,6 +667,7 @@ export const List = ({
   onDelete,
   onCreateFilterRule,
   folders,
+  onCreateFolder,
   onCompose,
   empty,
   pageIndex,
@@ -789,6 +796,7 @@ export const List = ({
           onOpenChange={open => !open && setFiltering(null)}
           email={filtering}
           folders={folders}
+          onCreateFolder={onCreateFolder}
           onSave={async rule => {
             if (filtering) {
               await onCreateFilterRule(rule, filtering);

@@ -366,8 +366,6 @@ export const SystemStatus = ({
           <ToggleGroup
             aria-label="History"
             size="sm"
-            variant="elevated"
-            borderless={true}
             allowEmpty={false}
             flexShrink={0}
             value={String(range)}

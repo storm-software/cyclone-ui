@@ -67,7 +67,12 @@ import type {
   EmailClientTemplate,
   EmailClientTemplateField
 } from "./types";
-import { getTemplateFields, getTemplateProps, splitEmailList } from "./utils";
+import {
+  getRecipientNames,
+  getTemplateFields,
+  getTemplateProps,
+  splitEmailList
+} from "./utils";
 
 /** The form-control focus ring's reach (ring-offset), in px. */
 const RING_INSET = 7;
@@ -235,6 +240,41 @@ const SendTimeField = () => {
       <TimePicker />
     </Field>
   );
+};
+
+/** A template's properties for who the email is to, filled from To. */
+const RECIPIENT_NAME_KEYS = new Set(["name", "recipientName"]);
+
+// Picking a template fills its empty recipient name field from To. A draft's
+// template, picked before Compose opened, keeps its saved props.
+const RecipientNameDefault = ({
+  templateId,
+  fields
+}: {
+  templateId: string;
+  fields: EmailClientTemplateField[];
+}) => {
+  const setValues = FormApi.use().values.set();
+  const pickedRef = useRef(templateId);
+  useEffect(() => {
+    if (pickedRef.current === templateId) {
+      return;
+    }
+    pickedRef.current = templateId;
+    const field = fields.find(item => RECIPIENT_NAME_KEYS.has(item.key));
+    if (!field) {
+      return;
+    }
+    setValues(values => {
+      const to = (values.to as string[] | undefined) ?? [];
+
+      return to.length === 0 || values[field.name]
+        ? values
+        : { ...values, [field.name]: getRecipientNames(to) };
+    });
+  }, [templateId, fields, setValues]);
+
+  return null;
 };
 
 /** The template fields' values (named `template-…`), as JSON. */
@@ -503,7 +543,9 @@ export const Compose = ({
             </Alert.Content>
           </Alert>
         ) : null}
-        <View gap="lg">
+        {/* Spaced like the other fields: To, CC, BCC and the CC / BCC
+            toggle under them. */}
+        <View gap="4xl">
           <RecipientField
             name="to"
             label="To"
@@ -528,7 +570,7 @@ export const Compose = ({
                   CC / BCC
                 </Collapsible.Header.Heading>
               </Collapsible.Header>
-              <Collapsible.Content padding={RING_INSET} paddingBottom="md">
+              <Collapsible.Content padding={RING_INSET}>
                 <View gap="4xl">
                   <RecipientField name="cc" label="CC" contacts={contacts} />
                   <RecipientField name="bcc" label="BCC" contacts={contacts} />
@@ -553,6 +595,7 @@ export const Compose = ({
             ]}
           />
         ) : null}
+        <RecipientNameDefault templateId={templateId} fields={fields} />
         {fieldsError ? (
           <Alert type="danger">
             <Alert.Content>

@@ -641,6 +641,12 @@ const Demo = (props: DemoProps) => {
     );
   const remove = (id: string) =>
     setEmails(list => list.filter(email => email.id !== id));
+  const createFolder = (name: string, color?: string) => {
+    const id = name.toLowerCase().replaceAll(/\W+/g, "-");
+    setFolders(list => [...list, { id, name, color }]);
+
+    return id;
+  };
   const createFilterRule = async (
     rule: EmailClientFilterRule,
     email: EmailClientEmail
@@ -810,6 +816,7 @@ const Demo = (props: DemoProps) => {
         close();
       }}
       onCreateFilterRule={createFilterRule}
+      onCreateFolder={createFolder}
       onDelete={email => {
         if (email.folder === "trash") remove(email.id);
         else update([email.id], { folder: "trash" });
@@ -944,6 +951,7 @@ const Demo = (props: DemoProps) => {
           }
           onDelete={email => update([email.id], { folder: "trash" })}
           onCreateFilterRule={createFilterRule}
+          onCreateFolder={createFolder}
           folders={allFolders}
         />
       )}
@@ -974,12 +982,7 @@ const Demo = (props: DemoProps) => {
           setSettings(false);
           close();
         }}
-        onCreateFolder={(name, color) =>
-          setFolders(list => [
-            ...list,
-            { id: name.toLowerCase().replaceAll(/\W+/g, "-"), name, color }
-          ])
-        }
+        onCreateFolder={createFolder}
       />
       <EmailClient.Main>
         <EmailClient.Header
@@ -1146,8 +1149,9 @@ export const TopographicChrome: Story = {
 /**
  * Create filter, in an email's hover buttons or the open email's toolbar,
  * opens a drawer that steps through the filter's name, its conditions
- * (starting from the email's sender), its actions and a preview to save.
- * Next stays on a step until it's complete.
+ * (starting from the email's sender), its actions (with a New folder
+ * button) and a preview to save. Next stays on a step until it's complete,
+ * and closing past the name asks first.
  */
 export const FilterRules: Story = {
   play: async ({ canvasElement }) => {
@@ -1181,10 +1185,24 @@ export const FilterRules: Story = {
     await waitFor(async () =>
       expect(tab("Conditions")).toHaveAttribute("aria-selected", "true")
     );
-    // The first condition matches the email's sender.
+    // The first condition matches the email's sender. The only condition
+    // can't be removed.
     await expect(
       await drawer().findByDisplayValue("priya@vendorco.example")
     ).toBeVisible();
+    await expect(
+      drawer().queryByRole("button", { name: "Remove condition" })
+    ).not.toBeInTheDocument();
+
+    // Closing past the name asks first; Cancel keeps the filter.
+    await userEvent.click(drawer().getByRole("button", { name: "Close" }));
+    await userEvent.click(await body.findByRole("button", { name: "Cancel" }));
+    await waitFor(async () =>
+      expect(
+        body.queryByRole("button", { name: "Discard" })
+      ).not.toBeInTheDocument()
+    );
+    await expect(tab("Conditions")).toHaveAttribute("aria-selected", "true");
 
     // Something has to happen to the emails.
     await userEvent.click(next());
@@ -1196,11 +1214,28 @@ export const FilterRules: Story = {
       /Pick a folder/
     );
     await userEvent.click(drawer().getByRole("button", { name: "Starred" }));
+    // A new folder becomes the one the emails move to.
+    await userEvent.click(drawer().getByRole("button", { name: "New folder" }));
+    const folderDialog = within(
+      await body.findByRole("dialog", { name: "Create folder" })
+    );
+    await userEvent.type(
+      await folderDialog.findByRole("textbox", { name: /Folder name/ }),
+      "Vendors{Enter}"
+    );
+    await waitFor(async () =>
+      expect(
+        body.queryByRole("dialog", { name: "Create folder" })
+      ).not.toBeInTheDocument()
+    );
+    // Still on Actions: the folder's form didn't submit the filter's.
+    await expect(tab("Actions")).toHaveAttribute("aria-selected", "true");
     await userEvent.click(next());
     await waitFor(async () =>
       expect(tab("Preview")).toHaveAttribute("aria-selected", "true")
     );
     await expect(await drawer().findByText("Mark as Starred")).toBeVisible();
+    await expect(drawer().getByText("Move to Vendors")).toBeVisible();
 
     await userEvent.click(
       drawer().getByRole("button", { name: "Save filter" })
@@ -1217,7 +1252,7 @@ export const FilterRules: Story = {
               value: "priya@vendorco.example"
             }
           ],
-          moveTo: undefined,
+          moveTo: "vendors",
           markAs: ["starred"]
         },
         expect.objectContaining({ subject: "Re: Q3 vendor renewal" })
@@ -1648,22 +1683,18 @@ export const Settings: Story = {
   render: () => <Demo settings={true} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const defaultPrompt = canvas.getByRole("button", { name: "Default" });
-    const customPrompt = canvas.getByRole("button", { name: "Custom" });
-    // A floating label hides the placeholder until the box has focus.
+    const clear = canvas.getByRole("button", { name: "Clear" });
     const prompt = canvas.getByRole("textbox", { name: /System prompt/ });
 
-    await expect(defaultPrompt).toHaveAttribute("aria-pressed", "true");
-    // Custom moves to the prompt box; writing in it keeps Custom.
-    await userEvent.click(customPrompt);
-    await expect(customPrompt).toHaveAttribute("aria-pressed", "true");
-    await waitFor(async () => expect(prompt).toHaveFocus());
+    // An empty prompt is the default, so there's nothing to clear.
+    await expect(clear).toBeDisabled();
+    await userEvent.click(prompt);
     await userEvent.keyboard("Be brief.");
     await expect(prompt).toHaveValue("Be brief.");
-    // Default clears it.
-    await userEvent.click(defaultPrompt);
-    await expect(defaultPrompt).toHaveAttribute("aria-pressed", "true");
+    await waitFor(async () => expect(clear).toBeEnabled());
+    await userEvent.click(clear);
     await waitFor(async () => expect(prompt).toHaveValue(""));
+    await expect(clear).toBeDisabled();
 
     // The custom field is saved with the rest: reopening Settings restores it.
     await userEvent.click(canvas.getByRole("textbox", { name: /Signature/ }));
@@ -2094,13 +2125,17 @@ export const ComposeTemplate: Story = {
     await expect(
       body.queryByRole("textbox", { name: "Message" })
     ).not.toBeInTheDocument();
+    // Recipient name starts as the To recipient's name.
+    const recipientName = body.getByRole("textbox", {
+      name: /^Recipient name/
+    });
+    await expect(recipientName).toHaveValue("Ana");
+    await expectFrame("Welcome preview", "Welcome aboard, Ana");
+    await userEvent.clear(recipientName);
     await expect(
-      body.getByText("Fill in Recipient name to see the preview.")
+      await body.findByText("Fill in Recipient name to see the preview.")
     ).toBeVisible();
-    await userEvent.type(
-      body.getByRole("textbox", { name: /^Recipient name/ }),
-      "Ana"
-    );
+    await userEvent.type(recipientName, "Ana");
     await expectFrame("Welcome preview", "Welcome aboard, Ana");
 
     // Numbers and enums reach the template converted.

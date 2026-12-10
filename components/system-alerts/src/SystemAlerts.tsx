@@ -548,8 +548,6 @@ export const SystemAlerts = ({
         <ToggleGroup
           aria-label="Filter alerts"
           size="sm"
-          variant="elevated"
-          borderless={true}
           allowEmpty={false}
           alignSelf="flex-start"
           value={filter}

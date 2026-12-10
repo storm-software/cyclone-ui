@@ -19,9 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { AVATAR_COLORS } from "@cyclone-ui/avatar";
 import { Button } from "@cyclone-ui/button";
-import { ColorSwatches, formatColor } from "@cyclone-ui/color-swatches";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import type { Inbox } from "@cyclone-ui/icons";
@@ -36,7 +34,6 @@ import {
   Search
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
-import { Modal } from "@cyclone-ui/modal";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
@@ -77,7 +74,7 @@ import type {
 } from "./parts";
 import {
   EmailClientChromeBackground,
-  EmailClientFocusFirstField,
+  EmailClientCreateFolderModal,
   EmailClientIconButton,
   EmailClientIconToggle,
   EmailClientOverline,
@@ -87,7 +84,11 @@ import {
 } from "./parts";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
-import type { EmailClientFilterPreset, EmailClientFolder } from "./types";
+import type {
+  EmailClientCreateFolder,
+  EmailClientFilterPreset,
+  EmailClientFolder
+} from "./types";
 import { EMAIL_CLIENT_SYSTEM_FOLDERS } from "./utils";
 
 interface EmailClientContextValue {
@@ -211,7 +212,7 @@ export interface EmailClientSidebarProps extends ViewProps {
    * Shows a button that opens a dialog to create a folder, with its name and
    * an optional icon color (a theme key such as `data-blue-emphasis`).
    */
-  onCreateFolder?: (name: string, color?: string) => void | Promise<void>;
+  onCreateFolder?: EmailClientCreateFolder;
 }
 
 /**
@@ -234,14 +235,6 @@ const EmailClientSidebar = ({
   const overlay = useMedia()["max-md"] ?? false;
   const [width, setWidth] = useEmailClientPanelWidth("sidebar");
   const [creating, setCreating] = useState(false);
-  const [newColor, setNewColor] = useState<string | null>(null);
-  // The Form keeps its first onSubmit, so it reads the color from a ref.
-  const newColorRef = useRef<string | null>(null);
-  const pickColor = (color: string | null) => {
-    newColorRef.current = color;
-    setNewColor(color);
-  };
-  const formName = `email-client-folder-${useId()}`;
   // No count for 0.
   const unread = (id: string) => {
     const count = folders.find(item => item.id === id)?.unreadCount;
@@ -374,10 +367,7 @@ const EmailClientSidebar = ({
                       label="New folder"
                       // Muted at rest; full color on hover and press.
                       color="subtle"
-                      onPress={() => {
-                        pickColor(null);
-                        setCreating(true);
-                      }}>
+                      onPress={() => setCreating(true)}>
                       <Plus />
                     </EmailClientIconButton>
                   ) : null}
@@ -400,61 +390,11 @@ const EmailClientSidebar = ({
         )}
       </View>
       {onCreateFolder ? (
-        <Modal open={creating} onOpenChange={setCreating}>
-          <Modal.Frame>
-            <Modal.Content>
-              <Modal.Header closable={true}>
-                <Modal.Title>Create folder</Modal.Title>
-              </Modal.Header>
-              <EmailClientFocusFirstField />
-              <Form
-                name={formName}
-                initialValues={{ folderName: "" }}
-                onSubmit={async ({ get, atoms }) => {
-                  await onCreateFolder(
-                    String(get(atoms.values).folderName).trim(),
-                    newColorRef.current ?? undefined
-                  );
-                  setCreating(false);
-                }}>
-                <Field name="folderName" required={true}>
-                  <Field.Label>Folder name</Field.Label>
-                  <Input>
-                    <Input.TextBox>
-                      <Input.TextBox.Value placeholder="e.g. Projects" />
-                    </Input.TextBox>
-                  </Input>
-                </Field>
-              </Form>
-              <View gap="lg">
-                <BodyText size="sm" color="subtle">
-                  Color
-                </BodyText>
-                <ColorSwatches
-                  aria-label="Folder color"
-                  colors={AVATAR_COLORS}
-                  value={newColor}
-                  onChange={color => pickColor(formatColor(color))}
-                />
-              </View>
-            </Modal.Content>
-            <Modal.Footer>
-              <Modal.Footer.Actions.Secondary>
-                <Button variant="quaternary" onPress={() => setCreating(false)}>
-                  <Button.Text>Cancel</Button.Text>
-                </Button>
-              </Modal.Footer.Actions.Secondary>
-              <Modal.Footer.Actions.Primary>
-                <Button
-                  variant="primary"
-                  type="submit"
-                  {...({ form: formName } as object)}>
-                  <Button.Text>Create</Button.Text>
-                </Button>
-              </Modal.Footer.Actions.Primary>
-            </Modal.Footer>
-          </Modal.Frame>
-        </Modal>
+        <EmailClientCreateFolderModal
+          open={creating}
+          onOpenChange={setCreating}
+          onCreate={onCreateFolder}
+        />
       ) : null}
     </>
   );

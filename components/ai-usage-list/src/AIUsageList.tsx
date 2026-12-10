@@ -387,8 +387,6 @@ export function AIUsageList({
         <ToggleGroup
           aria-label="Filter requests"
           size="sm"
-          variant="elevated"
-          borderless={true}
           allowEmpty={false}
           value={filter}
           onValueChange={value => setFilter(value as AIUsageFilter)}>

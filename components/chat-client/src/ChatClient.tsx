@@ -45,6 +45,7 @@ import {
   Paperclip,
   Phone,
   Pin,
+  PinOff,
   Plus,
   Reply,
   Search,
@@ -1074,7 +1075,12 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
       {message.pinned ? (
         <View flexDirection="row" alignItems="center" gap="sm">
           <Text display="flex" color="subtle">
-            <Pin aria-hidden={true} size={12} color="currentColor" />
+            <Pin
+              aria-hidden={true}
+              size={12}
+              color="currentColor"
+              variant="filled"
+            />
           </Text>
           <BodyText size="xs" color="subtle">
             Pinned
@@ -1289,7 +1295,15 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
             <IconButton
               label={message.pinned ? "Unpin" : "Pin"}
               onPress={() => actions.pin?.(message)}>
-              <Pin />
+              {message.pinned ? (
+                <PinOff
+                  aria-hidden={true}
+                  size={12}
+                  color="currentColor"
+                />
+              ) : (
+                <Pin aria-hidden={true} size={12} color="currentColor" />
+              )}
             </IconButton>
           ) : null}
           {canReport ? (

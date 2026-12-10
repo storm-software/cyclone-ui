@@ -117,6 +117,7 @@ The examples are the stories in [`Dialog.stories.tsx`](../../../components/dialo
 | `Raised`, `Flat` | `shadowStyle` set to `"elevated"` and to `"flat"`. |
 | `Accented`, `Glass` | The `primary` border color, and the translucent frosted glass surface. |
 | `Noise` | A `primary` dialog with the film grain overlay. |
+| `NoOverlay` | `overlay={false}`. Its play function checks that a click outside leaves the dialog open and the corner X closes it. |
 
 ## Props
 
@@ -128,13 +129,13 @@ The examples are the stories in [`Dialog.stories.tsx`](../../../components/dialo
 | --- | --- | --- | --- |
 | `modal` | `boolean` | `true` | Makes the dialog modal. |
 | `theme` | `string` | `"base"` | The theme name applied to the dialog and its parts. |
-| `overlay` | `boolean` | `true` | Set to `false` to hide the overlay. |
+| `overlay` | `boolean` | `true` | Set to `false` to hide the overlay. A click outside then no longer closes the dialog, and `Dialog.Container` gets a close (X) button in its top-right corner. Escape still closes it. |
 | `variant` | [Container](./container.md) variant | `"elevated"` | The surface of `Dialog.Container`, which can also set its own. |
 | `shadowStyle`, `glass`, `noise`, `accented` | Container props | - | The rest of the surface, passed to `Dialog.Container` the same way. |
 
 ### `Dialog.Container`
 
-`Dialog.Container` accepts the [Container](./container.md) props and the Tamagui `DialogContent` props. A `variant`, `shadowStyle`, `glass`, `noise`, or `accented` that you set here overrides the value from `Dialog`. `maxWidth` applies to the outer dialog frame, so the area outside the visible container still closes the dialog on press.
+`Dialog.Container` accepts the [Container](./container.md) props and the Tamagui `DialogContent` props. A `variant`, `shadowStyle`, `glass`, `noise`, or `accented` that you set here overrides the value from `Dialog`. `maxWidth` applies to the outer dialog frame, so the area outside the visible container still closes the dialog on press. `closable` adds a close (X) button in the container's top-right corner; it defaults to `true` when `overlay` is `false`.
 
 ### `Dialog.Close` and `Dialog.Action`
 

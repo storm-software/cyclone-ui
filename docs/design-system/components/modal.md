@@ -140,6 +140,7 @@ The examples are the stories in [`Modal.stories.tsx`](../../../components/modal/
 | `FooterActions` | Secondary **Previous** and **Clear** buttons and a primary **Next** button, all the same width, in one row (stacked below `sm`). Its play function checks the widths and the order. |
 | `FooterActionsStacked` | Labels too long to share a row in the 480px modal, so the buttons stack at full width, primary first, on any screen size. Its play function checks the order. |
 | `Padding` | `FooterActionsStacked` with `padding="4xl"`. |
+| `NoOverlay` | `overlay={false}` and a header without `closable`, which still gets the close button. Its play function checks that a click outside leaves the modal open and the X closes it. |
 
 ## Props
 
@@ -155,7 +156,7 @@ The examples are the stories in [`Modal.stories.tsx`](../../../components/modal/
 | `padding` | space token | `"xl"` | The one spacing of the layout: between the frame and `Modal.Content` on every side, between `Modal.Content` and `Modal.Footer`, between the footer buttons, and from the buttons to the frame. |
 | `modal` | `boolean` | `true` | Makes the dialog modal. |
 | `theme` | `string` | `"base"` | The theme name applied to the modal and its parts. |
-| `overlay` | `boolean` | `true` | Set to `false` to hide the overlay. |
+| `overlay` | `boolean` | `true` | Set to `false` to hide the overlay. A click outside then no longer closes the modal, and `Modal.Header` always shows its close button. Without a `Modal.Header`, `Modal.Content` adds one that holds only the close button. |
 | `shadowStyle`, `glass`, `noise`, `accented` | Container props | - | The surface options of `Modal.Frame`. |
 
 ### `Modal.Frame`
@@ -175,7 +176,7 @@ The examples are the stories in [`Modal.stories.tsx`](../../../components/modal/
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `onBack` | `() => void` | - | Renders a back arrow button that calls this handler. |
-| `closable` | `boolean` | `false` | Renders an X button that closes the modal. |
+| `closable` | `boolean` | `false` | Renders an X button that closes the modal. Always on when the modal has no overlay. |
 
 ### Other parts
 

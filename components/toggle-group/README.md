@@ -67,10 +67,10 @@ A package containing the `ToggleGroup` component used by Storm Software
 
 ## Quick Features
 
-- Row of `ToggleGroup.Item` buttons in one shared frame
+- Row of `ToggleGroup.Item` buttons, optionally in one shared frame (`framed`)
 - Single selection by default, or several with `multiple`
 - Controlled (`value`) or uncontrolled (`defaultValue`), with `onValueChange` and `allowEmpty`
-- `sm`, `md`, and `lg` sizes, with `fluid`, `borderless`, `rounded`, `invalid`, and `disabled` options
+- `sm`, `md`, and `lg` sizes, with `framed`, `fluid`, `borderless`, `rounded`, `invalid`, and `disabled` options
 
 ## Installing
 

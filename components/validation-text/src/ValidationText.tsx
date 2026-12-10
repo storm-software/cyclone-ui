@@ -22,11 +22,18 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Dot } from "@cyclone-ui/icons";
 import type { ValidationDetail as ValidationDetails } from "@stryke/types/validations";
 import type { GetProps } from "@tamagui/core";
-import { createStyledHOC, styled, useThemeName } from "@tamagui/core";
-import { XStack, YStack } from "@tamagui/stacks";
+import { createStyledHOC, styled, useThemeName, View } from "@tamagui/core";
+import { XStack } from "@tamagui/stacks";
 
 const ValidationBodyText = styled(BodyText, {
-  fontFamily: "caption",
+  fontFamily: "caption"
+});
+
+// Only this wrapper animates. On an animated text the motion driver writes the
+// resolved style inline, BodyText's default `ink` included, and that beat a
+// `color` the stylesheet applies (one with a `group-hover/...` clause), so an
+// error could show in `ink` instead of its theme's color.
+const ValidationEnter = styled(View, {
   transition: "400ms",
   opacity: "enter:0 exit:0",
   y: "enter:10px exit:10px"
@@ -70,9 +77,11 @@ export const ValidationText = createStyledHOC(
           : messages[0]?.message;
 
       return (
-        <ValidationBodyText ref={forwardedRef} id={id} {...props}>
-          {message}
-        </ValidationBodyText>
+        <ValidationEnter>
+          <ValidationBodyText ref={forwardedRef} id={id} {...props}>
+            {message}
+          </ValidationBodyText>
+        </ValidationEnter>
       );
     } else if (messages.length === 0) {
       return null;
@@ -89,7 +98,7 @@ export const ValidationText = createStyledHOC(
 
     return (
       // The whole list is the element an `id` (for `aria-describedby`) names.
-      <YStack gap="xs" id={id}>
+      <ValidationEnter gap="xs" id={id}>
         <ValidationBodyText ref={forwardedRef} {...props}>
           {heading}
         </ValidationBodyText>
@@ -103,7 +112,7 @@ export const ValidationText = createStyledHOC(
               </ValidationBodyText>
             </XStack>
           ))}
-      </YStack>
+      </ValidationEnter>
     );
   }
 );

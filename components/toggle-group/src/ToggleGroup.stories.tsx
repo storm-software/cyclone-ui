@@ -38,6 +38,7 @@ const meta: Meta<typeof ToggleGroup> = {
     fluid: false,
     invalid: false,
     disabled: false,
+    framed: false,
     borderless: false,
     rounded: false,
     allowEmpty: true
@@ -49,7 +50,7 @@ const meta: Meta<typeof ToggleGroup> = {
     },
     variant: {
       control: "inline-radio",
-      options: ["primary", "secondary", "tertiary", "outlined"]
+      options: ["primary", "secondary", "tertiary", "quaternary", "outlined"]
     }
   },
   render: args => (
@@ -82,13 +83,6 @@ export const Base: Story = {
     await expect(left).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(center);
     await expect(center).toHaveAttribute("aria-pressed", "false");
-
-    const group = canvas.getByRole("group");
-    await expect(
-      Number.parseFloat(getComputedStyle(group).borderTopLeftRadius)
-    ).toBeGreaterThan(
-      Number.parseFloat(getComputedStyle(left).borderTopLeftRadius)
-    );
 
     // Only the outer corners are rounded, on the toggle and its indicator.
     const right = canvas.getByRole("button", { name: "Right" });
@@ -207,6 +201,25 @@ export const Fluid: Story = {
   args: {
     fluid: true,
     defaultValue: "left"
+  }
+};
+
+export const Framed: Story = {
+  args: {
+    framed: true,
+    defaultValue: "left"
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const group = canvas.getByRole("group");
+    const left = canvas.getByRole("button", { name: "Left" });
+
+    // The shared container wraps the items with rounder corners.
+    await expect(
+      Number.parseFloat(getComputedStyle(group).borderTopLeftRadius)
+    ).toBeGreaterThan(
+      Number.parseFloat(getComputedStyle(left).borderTopLeftRadius)
+    );
   }
 };
 

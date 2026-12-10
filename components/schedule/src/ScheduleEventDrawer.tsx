@@ -194,7 +194,7 @@ export const ScheduleEventDrawer = ({
                 size="sm"
                 onPress={() => goTo("remove")}>
                 <Button.Icon>
-                  <Trash color="currentColor" />
+                  <Trash />
                 </Button.Icon>
                 <Button.Text>Remove</Button.Text>
               </Button>

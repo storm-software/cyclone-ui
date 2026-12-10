@@ -887,8 +887,11 @@ const TabsContentList = styled(View, {
   context: TabsContext,
 
   position: "relative",
-  // Clips the switching panels as they slide in and out.
-  overflow: "hidden",
+  // Clips the switching panels as they slide in and out (vertically only, so
+  // a field's 7px focus ring isn't cut off at the sides). `clip`, unlike
+  // `hidden`, doesn't turn the visible axis into a scroller.
+  overflowX: "visible",
+  overflowY: "clip",
 
   variants: {
     orientation: {
@@ -922,7 +925,8 @@ const TabsContentList = styled(View, {
   }
 }).resolve(props => {
   if (props.tabStyle !== "tabbed") {
-    return undefined;
+    // Room for a field's ring above the first field and below the last.
+    return { paddingVertical: 8, marginVertical: -8 };
   }
 
   const horizontal = props.orientation !== "vertical";

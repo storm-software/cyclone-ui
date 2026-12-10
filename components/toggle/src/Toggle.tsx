@@ -43,12 +43,37 @@ import type { ReactNode } from "react";
 import { forwardRef, useCallback, useState } from "react";
 
 export type ToggleSize = FormControlSize;
-export type ToggleVariant = ContainerVariant;
+/** A `Container` variant, or `quaternary` (as on `Button`). */
+export type ToggleVariant = ContainerVariant | "quaternary";
+
+// `quaternary` (the default), as on `Button`: no fill and a `hairline`
+// border, hovering in the ghost shade. On, it fills with that shade. Drawn on
+// the indicator itself, since it has no `Container` variant.
+const getQuaternaryStyle = (
+  pressed: boolean,
+  borderless: boolean,
+  disabled: boolean,
+  pressedColor = "secondary-active",
+  hoveredColor = "secondary-active/75"
+) =>
+  pressed
+    ? {
+        backgroundColor: `${pressedColor} group-hover/toggle:${pressedColor}`,
+        borderColor: "hairline-active group-hover/toggle:hairline-active"
+      }
+    : {
+        backgroundColor: disabled
+          ? "transparent group-hover/toggle:transparent"
+          : `transparent group-hover/toggle:${hoveredColor}`,
+        borderColor: borderless
+          ? "transparent group-hover/toggle:transparent"
+          : "hairline group-hover/toggle:hairline"
+      };
 
 // The indicator's colors over its `Container` of the variant: the background
 // (or, when `outlined`, the border) in the color's `-inactive` shade while off
 // and `-active` while on.
-const getIndicatorColors = (variant: ToggleVariant, pressed: boolean) => {
+const getIndicatorColors = (variant: ContainerVariant, pressed: boolean) => {
   const state = pressed ? "active" : "inactive";
   if (variant === "outlined") {
     return {
@@ -79,10 +104,10 @@ const ToggleFrame = styled(View, {
   alignItems: "stretch",
   // Hug the content without overriding the parent's cross-axis alignment.
   width: "fit-content",
-  borderWidth: 1,
-  borderColor: "hairline",
-  backgroundColor: "sunken hover:sunken-hovered",
-  borderRadius: "tabs",
+  // No container unless `framed`: the indicator fills the control.
+  borderWidth: 0,
+  backgroundColor: "transparent",
+  borderRadius: "tab",
   outlineStyle: "none",
   boxShadow: "none focus-visible:ring-offset",
   cursor: "pointer",
@@ -97,8 +122,7 @@ const ToggleFrame = styled(View, {
 
         return {
           height,
-          minHeight: height,
-          padding: getToggleInset(size)
+          minHeight: height
         };
       })
     ),
@@ -122,11 +146,13 @@ const ToggleFrame = styled(View, {
       }
     },
 
-    // Keep the 1px border (transparent) so sizes match the bordered toggle.
-    borderless: {
+    // The sunken container around the indicator.
+    framed: {
       true: {
-        borderColor: "transparent hover:transparent",
-        backgroundColor: "transparent hover:transparent"
+        borderWidth: 1,
+        borderColor: "hairline",
+        backgroundColor: "sunken hover:sunken-hovered",
+        borderRadius: "tabs"
       }
     },
 
@@ -148,7 +174,7 @@ const ToggleFrame = styled(View, {
     fluid: false,
     invalid: false,
     disabled: false,
-    borderless: false,
+    framed: false,
     circular: false,
     rounded: false
   }
@@ -176,24 +202,6 @@ const ToggleIndicator = styled(View, {
   boxShadow: "none",
 
   variants: {
-    // On: the `-active` shades.
-    active: {
-      true: {
-        backgroundColor: "surface-active",
-        boxShadow: "sm",
-        borderWidth: 1,
-        borderColor: "hairline-active"
-      }
-    },
-
-    // No chrome until pressed (see `pressedBackgroundColor`) or hovered.
-    borderless: {
-      true: {
-        borderColor: "transparent group-hover/toggle:transparent",
-        backgroundColor: "transparent"
-      }
-    },
-
     circular: {
       true: {
         borderRadius: 1000_000_000,
@@ -209,8 +217,6 @@ const ToggleIndicator = styled(View, {
   } as const,
 
   defaultVariants: {
-    active: false,
-    borderless: false,
     circular: false,
     rounded: false
   }
@@ -221,7 +227,7 @@ export const ToggleText = styled(Text, {
   transition: "200ms",
   userSelect: "none",
   whiteSpace: "nowrap",
-  color: "ink-inactive group-hover/toggle:ink",
+  color: "emphasis group-hover/toggle:emphasis-hovered",
 
   variants: {
     textSize: styled.dynamic<FormControlSize>(
@@ -277,6 +283,16 @@ export interface ToggleProps extends Omit<
   GetProps<typeof ToggleFrame>,
   "children" | "role" | "onPress" | "frameSize"
 > {
+  /**
+   * Wrap the indicator in a sunken container (border, background and an
+   * inset). Off by default, so the indicator fills the control.
+   */
+  framed?: boolean;
+  /**
+   * Hide the indicator's border and background until it's pressed (see
+   * `pressedBackgroundColor`) or hovered (see `hoveredBackgroundColor`).
+   */
+  borderless?: boolean;
   /** Whether the toggle is on. Makes the toggle controlled. */
   pressed?: boolean;
   /** The initial state when uncontrolled. */
@@ -289,10 +305,11 @@ export interface ToggleProps extends Omit<
   size?: ToggleSize;
   /**
    * Draws the indicator as a `Container` of the variant (as `Button` does),
-   * inside the sunken frame (or alone when `borderless`). Its background (or,
+   * inside the sunken frame when `framed`. Its background (or,
    * when `outlined`, its border) is the color's `-inactive` shade while off
-   * and its `-active` shade while on. Unset shows a raised indicator only
-   * while on.
+   * and its `-active` shade while on. The default, `quaternary` (as on
+   * `Button`), has no fill and a `hairline` border while off, and fills with
+   * the ghost hover shade while on.
    */
   variant?: ToggleVariant;
   /** The indicator's shadow, while it shows. */
@@ -303,13 +320,13 @@ export interface ToggleProps extends Omit<
    */
   children?: ReactNode | ((pressed: boolean) => ReactNode);
   /**
-   * The indicator color while pressed and `borderless` without a `variant`.
-   * Defaults to `surface-active`.
+   * The `quaternary` indicator color while pressed. Defaults to
+   * `secondary-active`.
    */
   pressedBackgroundColor?: string;
   /**
-   * The indicator color while hovered, unpressed and `borderless` without a
-   * `variant`. Defaults to none.
+   * The `quaternary` indicator color while hovered and unpressed. Defaults to
+   * `secondary-active/75`.
    */
   hoveredBackgroundColor?: string;
   /**
@@ -322,7 +339,7 @@ export interface ToggleProps extends Omit<
 
 /**
  * A button that can be toggled on or off. The pressed state is shown by a
- * raised indicator inside a sunken frame.
+ * raised indicator, optionally inside a sunken frame (`framed`).
  */
 export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
   (
@@ -331,15 +348,16 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
       defaultPressed = false,
       onPressedChange,
       size = "md",
-      variant,
       shadowStyle,
       invalid = false,
       disabled: disabledProp,
       readOnly: readOnlyProp,
+      framed = false,
       borderless = false,
       circular = false,
       rounded = false,
-      pressedBackgroundColor = "surface-active",
+      variant = "quaternary",
+      pressedBackgroundColor,
       hoveredBackgroundColor,
       squareCorners,
       children,
@@ -372,12 +390,12 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
 
     const content =
       typeof children === "function" ? children(pressed) : children;
-    const foreground = variant
-      ? (getContainerForeground(
-          variant,
-          props.theme ?? (invalid ? "danger" : themeName)
-        ) ?? "primary")
-      : undefined;
+    const containerVariant = variant === "quaternary" ? undefined : variant;
+    const foreground =
+      getContainerForeground(
+        containerVariant,
+        props.theme ?? (invalid ? "danger" : themeName)
+      ) ?? "primary";
 
     return (
       <ToggleFrame
@@ -385,12 +403,13 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
         // Not typed on a styled View; keeps a toggle in a form from
         // submitting it (a `<button>`'s default type is `submit`).
         {...({ type: "button" } as object)}
+        padding={framed ? getToggleInset(size) : 0}
         {...props}
         ref={forwardedRef}
         frameSize={size}
         invalid={invalid}
         disabled={disabled}
-        borderless={borderless}
+        framed={framed}
         circular={circular}
         rounded={rounded}
         {...(circular && {
@@ -405,46 +424,30 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
         aria-invalid={invalid || undefined}
         onPress={disabled || readOnly ? undefined : handlePress}>
         <ToggleIndicator
-          // A variant shows the state through its color instead.
-          active={pressed && !variant}
-          borderless={borderless}
           circular={circular}
           rounded={rounded}
-          {...(variant
+          {...(containerVariant
             ? // The `Container` draws the border.
               { borderWidth: 0 }
-            : borderless &&
-              (pressed
-                ? {
-                    backgroundColor: `${pressedBackgroundColor} group-hover/toggle:${pressedBackgroundColor}`
-                  }
-                : hoveredBackgroundColor &&
-                  !disabled && {
-                    backgroundColor: `transparent group-hover/toggle:${hoveredBackgroundColor}`
-                  }))}
-          {...(shadowStyle &&
-            (variant || pressed) && {
-              boxShadow: containerShadows[shadowStyle]
-            })}
-          // Keeps the 1px width, so the indicator's size doesn't change.
-          {...(shadowStyle === "flat" &&
-            !variant && {
-              borderColor: "transparent group-hover/toggle:transparent"
-            })}
+            : getQuaternaryStyle(
+                pressed,
+                borderless,
+                disabled === true,
+                pressedBackgroundColor,
+                hoveredBackgroundColor
+              ))}
+          {...(shadowStyle && { boxShadow: containerShadows[shadowStyle] })}
           {...getSquareCornerStyle(squareCorners)}>
-          {variant && (
+          {containerVariant && (
             <ContainerBackground
-              variant={variant}
+              variant={containerVariant}
               shadowStyle={shadowStyle}
               transition="400ms"
-              {...getIndicatorColors(variant, pressed)}
+              {...getIndicatorColors(containerVariant, pressed)}
             />
           )}
           {typeof content === "string" || typeof content === "number" ? (
-            <ToggleText
-              textSize={size}
-              active={pressed}
-              {...(foreground && { color: foreground })}>
+            <ToggleText textSize={size} active={pressed} color={foreground}>
               {content}
             </ToggleText>
           ) : (

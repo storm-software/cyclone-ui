@@ -182,9 +182,11 @@ const AddressMapFrame = styled(View, {
   overflow: "hidden",
   height: 240,
   borderRadius: "control",
-  backgroundColor: "hairline",
+  borderWidth: 1,
+  borderColor: "hairline",
+  backgroundColor: "secondary",
   alignItems: "center",
-  justifyContent: "center"
+  justifyContent: "center",
 });
 
 // ponytail: a static map, no panning or zooming; set MapLibre's `interactive`

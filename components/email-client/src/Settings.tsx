@@ -22,16 +22,15 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { AiGenerate2Alt, Save } from "@cyclone-ui/icons";
+import { AiGenerate2Alt, Save, Trash } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { FormApi } from "@cyclone-ui/state/form";
 import { TextArea } from "@cyclone-ui/text-area";
-import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { Text, View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import type { EmailClientMailbox } from "./types";
 
 const PROMPT_PLACEHOLDER = `You are an email assistant that helps manage this inbox. You read emails, draft replies, and help organize conversations.
@@ -94,10 +93,6 @@ const PromptCard = ({ placeholder }: { placeholder: string }) => {
   const form = FormApi.use();
   const prompt = String(form.values.get().agentPrompt ?? "");
   const setValues = form.values.set();
-  const promptRef = useRef<HTMLElement>(null);
-  // Custom while the prompt has text, or once Custom is chosen to write one.
-  const [chosen, setChosen] = useState(false);
-  const custom = chosen || prompt.trim().length > 0;
 
   return (
     <SettingsCard
@@ -112,45 +107,38 @@ const PromptCard = ({ placeholder }: { placeholder: string }) => {
         </>
       }
       end={
-        <ToggleGroup
-          aria-label="Agent prompt"
+        <Button
+          theme="danger"
+          variant="ghost"
           size="sm"
-          allowEmpty={false}
-          value={custom ? "custom" : "default"}
-          borderless={true}
-          onValueChange={next => {
-            setChosen(next === "custom");
-            if (next === "custom") {
-              promptRef.current?.querySelector("textarea")?.focus();
-            } else {
-              // The default prompt is an empty one.
-              setValues(values => ({ ...values, agentPrompt: "" }));
-            }
-          }}>
-          <ToggleGroup.Item value="default">Default</ToggleGroup.Item>
-          <ToggleGroup.Item value="custom">Custom</ToggleGroup.Item>
-        </ToggleGroup>
+          circular={true}
+          flexGrow={0}
+          disabled={prompt.length === 0}
+          tooltip="Clear the prompt"
+          onPress={() => setValues(values => ({ ...values, agentPrompt: "" }))}>
+          <Button.Icon>
+            <Trash />
+          </Button.Icon>
+        </Button>
       }>
       <BodyText size="xs" color="subtle">
-        Customize how the AI agent behaves for this mailbox. Choose Default, or
-        leave the prompt empty, to use the built-in default prompt.
+        Customize how the AI agent behaves for this mailbox. Leave the prompt
+        empty to use the built-in default prompt.
       </BodyText>
-      <View ref={promptRef as never}>
-        <Field name="agentPrompt" size="sm">
-          <Field.Label>System prompt</Field.Label>
-          <TextArea
-            rows={12}
-            minHeight={240}
-            placeholder={placeholder}
-            fontFamily="code"
-            fontWeight="400"
-          />
-          <Field.Details>
-            The prompt is sent as the system message to the AI model. It
-            controls the agent's personality, writing style, and behavior rules.
-          </Field.Details>
-        </Field>
-      </View>
+      <Field name="agentPrompt" size="sm">
+        <Field.Label>System prompt</Field.Label>
+        <TextArea
+          rows={12}
+          minHeight={240}
+          placeholder={placeholder}
+          fontFamily="code"
+          fontWeight="400"
+        />
+        <Field.Details>
+          The prompt is sent as the system message to the AI model. It controls
+          the agent's personality, writing style, and behavior rules.
+        </Field.Details>
+      </Field>
     </SettingsCard>
   );
 };
@@ -178,7 +166,7 @@ export interface EmailClientSettingsProps extends ViewProps {
 
 /**
  * A mailbox's settings: its display name (the address can't change) and the
- * AI agent's system prompt, marked Custom or Default, with a reset button,
+ * AI agent's system prompt (empty for the default), with a Clear button,
  * followed by any custom fields passed as `children`.
  */
 const SettingsRoot = ({
@@ -197,7 +185,7 @@ const SettingsRoot = ({
   return (
     <View flex={1} minHeight={0} backgroundColor="canvas" {...props}>
       <ScrollView size="lg" flex={1} minHeight={0}>
-        <View maxWidth={720} padding="7xl max-md:4xl" gap="6xl">
+        <View width="100%" padding="7xl max-md:4xl" gap="6xl">
           <BodyText render="h1" size="lg" color="emphasis" fontWeight="600">
             Settings
           </BodyText>

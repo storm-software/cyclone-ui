@@ -417,8 +417,7 @@ const ScheduleRoot = ({
         <ToggleGroup
           aria-label="View"
           size="sm"
-          variant="surface"
-          borderless={true}
+          variant="quaternary"
           allowEmpty={false}
           value={view}
           onValueChange={value => setView(value as ScheduleView)}>

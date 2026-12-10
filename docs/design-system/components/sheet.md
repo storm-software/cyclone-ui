@@ -111,6 +111,7 @@ The examples are the stories in [`Sheet.stories.tsx`](../../../components/sheet/
 | `Floating`, `Raised`, `Flat`, `Accented` | The `floating` variant, `surface` with the `elevated` shadow, `secondary` with the `flat` shadow, and `elevated` with `accented`. |
 | `Glass`, `Noise` | `glass` on the default surface, and `primary` with `noise`. |
 | `Scrollable` | A `Sheet.ScrollView` with 64 paragraphs and `snapPoints={[90]}`. |
+| `NoOverlay`, `NoOverlayRight` | `overlay={false}` on a bottom and a right sheet. Their play functions check that a click outside leaves the sheet open and the corner X closes it. |
 
 ## Props
 
@@ -122,6 +123,7 @@ The examples are the stories in [`Sheet.stories.tsx`](../../../components/sheet/
 | `direction` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | The edge the sheet slides from. |
 | `size` | `"sm" \| "md" \| "lg"` | — | Sets the height (`top`, `bottom`) or width (`left`, `right`) to `30vw`, `60vw`, or `90vw`. Without `size`, a `top` sheet is `80vh` tall and a `left` or `right` sheet is `80vw` wide. |
 | `theme` | `string` | `"base"` | Theme name. |
+| `overlay` | `boolean` | `true` | When `false`, `Sheet.Overlay` renders nothing, a click outside no longer closes the sheet, and the frame gets a close (X) button in its top-right corner. Escape and dragging still close it. Turn the button off with `closable={false}` on `Sheet.Frame` or `Sheet.Container`. |
 | `variant` | [Container](./container.md) variant | — | The sheet surface. See [Variants](#variants). Unset keeps the borderless `elevated` surface. |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | — | The panel's shadow. |
 | `glass`, `noise`, `accented` | `boolean` | `false` | The [Container](./container.md) options: frosted glass, film grain, and a `primary` border. Any of them draws the surface with a Container. |

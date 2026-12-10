@@ -64,6 +64,7 @@ import {
 } from "./parts";
 import type {
   EmailClientAttachment,
+  EmailClientCreateFolder,
   EmailClientEmail,
   EmailClientFilterRule,
   EmailClientFolder
@@ -454,6 +455,11 @@ export interface EmailClientThreadProps extends ViewProps {
     rule: EmailClientFilterRule,
     email: EmailClientEmail
   ) => void | Promise<void>;
+  /**
+   * Shows a New folder button in the Create filter drawer, under Move to.
+   * Return the new folder's id to move the emails to it.
+   */
+  onCreateFolder?: EmailClientCreateFolder;
   onDelete?: (email: EmailClientEmail) => void;
   /** Sends a draft (an email in the `draft` folder). Return a promise to show "Sending...". */
   onSendDraft?: (draft: EmailClientEmail) => void | Promise<void>;
@@ -491,6 +497,7 @@ export const Thread = ({
   onTogglePin,
   onMove,
   onCreateFilterRule,
+  onCreateFolder,
   onDelete,
   onSendDraft,
   onEditDraft,
@@ -863,6 +870,7 @@ export const Thread = ({
           onOpenChange={setFiltering}
           email={replyTo}
           folders={folders.length > 0 ? folders : undefined}
+          onCreateFolder={onCreateFolder}
           onSave={rule => onCreateFilterRule(rule, replyTo)}
         />
       ) : null}
@@ -899,7 +907,9 @@ export const Thread = ({
                       fontFamily="code"
                       color="emphasis"
                       fontWeight="600"
-                      width={160}
+                      lineHeight={1.6}
+                      overflowWrap="anywhere"
+                      width={180}
                       flexShrink={0}>
                       {header.key}
                     </BodyText>
@@ -909,8 +919,10 @@ export const Thread = ({
                       fontFamily="code"
                       fontWeight="400"
                       color="subtle"
+                      lineHeight={1.6}
                       flex={1}
-                      wordBreak="break-all"
+                      minWidth={0}
+                      overflowWrap="anywhere"
                       margin={0}>
                       {header.value}
                     </BodyText>

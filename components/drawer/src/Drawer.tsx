@@ -76,7 +76,10 @@ export type DrawerFooterProps = SheetFooterProps;
 export type DrawerHeaderProps = SheetFooterProps & {
   /** Renders a back arrow button that calls this handler. */
   onBack?: () => void;
-  /** Renders an X button that closes the drawer. */
+  /**
+   * Renders an X button that closes the drawer. Always on when the drawer has
+   * no `overlay`.
+   */
   closable?: boolean;
 };
 
@@ -88,7 +91,14 @@ const DrawerContext = createContext<{
   /** Whether `Drawer.Frame` renders a `Drawer.Handle`. */
   hasHandle?: boolean;
   padding: DrawerProps["padding"];
-}>({ setOpen: () => {}, showGaps: false, direction: "right", padding: "xl" });
+  overlay: boolean;
+}>({
+  setOpen: () => {},
+  showGaps: false,
+  direction: "right",
+  padding: "xl",
+  overlay: true
+});
 
 // Mirrors Sheet's own size styles, which a media clause on the same prop would
 // otherwise replace.
@@ -174,6 +184,8 @@ const DrawerFrameImpl: FC<DrawerFrameProps> = ({
       // Portaled content inherits the text color (black by default), which
       // `currentColor` icons pick up.
       style={{ color: "var(--primary)" }}
+      // `Drawer.Header` draws the close button instead.
+      closable={false}
       {...props}>
       <DrawerContext.Provider value={{ ...context, hasHandle }}>
         {children}
@@ -194,7 +206,7 @@ const DrawerHeaderImpl: FC<DrawerHeaderProps> = ({
   closable = false,
   ...props
 }) => {
-  const { setOpen, padding } = use(DrawerContext);
+  const { setOpen, padding, overlay } = use(DrawerContext);
   const inset =
     typeof padding === "number"
       ? `${padding}px`
@@ -224,7 +236,7 @@ const DrawerHeaderImpl: FC<DrawerHeaderProps> = ({
       <YStack flex={1} gap="lg" alignSelf="center">
         {children}
       </YStack>
-      {closable && (
+      {(closable || !overlay) && (
         <Button
           aria-label="Close"
           tooltip="Close"
@@ -267,9 +279,15 @@ const isDrawerHeader = (child: ReactNode) =>
 // `Drawer.Header` children stay pinned, and the rest scrolls once it
 // outgrows the panel.
 const DrawerContent: FC<DrawerContentProps> = ({ children, ...props }) => {
-  const { padding } = use(DrawerContext);
+  const { padding, overlay } = use(DrawerContext);
   const items = Children.toArray(children);
   const header = items.filter(isDrawerHeader);
+
+  // Without an overlay the close button is the way out, and it lives in the
+  // header.
+  if (!overlay && header.length === 0) {
+    header.push(<DrawerHeaderImpl key="close" />);
+  }
 
   return (
     // On the handle side this sits past the frame's handle inset.
@@ -349,6 +367,7 @@ const DrawerImpl: FC<DrawerProps> = ({
   size,
   snapPoints,
   padding = "xl",
+  overlay = true,
   ...props
 }) => {
   const isSmall = useMedia()["max-sm"] ?? false;
@@ -369,9 +388,10 @@ const DrawerImpl: FC<DrawerProps> = ({
 
   return (
     <DrawerContext.Provider
-      value={{ setOpen, showGaps, direction, size, padding }}>
+      value={{ setOpen, showGaps, direction, size, padding, overlay }}>
       <Sheet
         direction={direction}
+        overlay={overlay}
         size={size}
         snapPoints={
           snapPoints ??

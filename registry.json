@@ -145,6 +145,7 @@
       "registryDependencies": [
         "@cyclone-ui/body-text",
         "@cyclone-ui/data-table",
+        "@cyclone-ui/eyebrow-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/progress",
         "@cyclone-ui/table",
@@ -1589,6 +1590,7 @@
         "@cyclone-ui/button",
         "@cyclone-ui/container",
         "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
         "@cyclone-ui/overlay"
       ],
       "files": [
@@ -1697,8 +1699,12 @@
       "name": "@cyclone-ui/email-client",
       "type": "registry:component",
       "title": "@cyclone-ui/email-client",
-      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (participants, message count, draft, needs-reply, attachment, pin and star markers, snippet, hover actions, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject, a Template picker for pre-configured emails such as React Email templates, with fields for the picked one's parameters from its Standard JSON Schema and a preview, a rich text editor, and a Send split button with Save as Draft and Schedule Send, which picks the date and time in a dialog, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
-      "dependencies": ["@tamagui/core@3.3.2", "dompurify@^3.5.1"],
+      "description": "An EmailClient block, a port of the UI of Cloudflare's Agentic Inbox. EmailClient lays out a Sidebar (the mailbox, a Compose button, the system folders with unread counts and custom folders with a New folder dialog), a Main column with a Header (search box, agent and settings buttons, a menu button for the sidebar on small screens) over a SplitView of a List or SearchResults (participants, message count, draft, needs-reply, attachment, pin and star markers, snippet, hover actions, a Create filter drawer that steps through a filter rule's name, conditions, actions and preview, skeleton, per-folder empty states and pages) beside a Thread (toolbar, collapsible messages, drafts, attachment chips that open in a preview dialog, view source) or Compose form (To, CC/BCC, Subject, a Template picker for pre-configured emails such as React Email templates, with fields for the picked one's parameters from its Standard JSON Schema and a preview, a rich text editor, and a Send split button with Save as Draft and Schedule Send, which picks the date and time in a dialog, as a panel or modal), and an Agent panel with the email agent's chat and an MCP tab. Email HTML is sanitized with DOMPurify and shown in a script-less sandboxed iframe. Mailboxes lists the mailboxes with create and delete dialogs, and Settings edits the display name and the agent's system prompt.",
+      "dependencies": [
+        "@stryke/string-format@^0.17.59",
+        "@tamagui/core@3.3.2",
+        "dompurify@^3.5.1"
+      ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
         "react@^19.3.1",
@@ -1721,6 +1727,7 @@
         "@cyclone-ui/context-menu",
         "@cyclone-ui/copy-button",
         "@cyclone-ui/date-picker",
+        "@cyclone-ui/drawer",
         "@cyclone-ui/dropdown-button",
         "@cyclone-ui/empty",
         "@cyclone-ui/field",
@@ -1729,8 +1736,10 @@
         "@cyclone-ui/input",
         "@cyclone-ui/modal",
         "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/next-button",
         "@cyclone-ui/pagination",
         "@cyclone-ui/popover",
+        "@cyclone-ui/previous-button",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
         "@cyclone-ui/rich-text-editor",
@@ -1738,6 +1747,7 @@
         "@cyclone-ui/select",
         "@cyclone-ui/skeleton",
         "@cyclone-ui/spinner",
+        "@cyclone-ui/stepper",
         "@cyclone-ui/suggestion",
         "@cyclone-ui/text-area",
         "@cyclone-ui/time-picker",
@@ -1762,6 +1772,10 @@
         },
         {
           "path": "components/email-client/src/EmailClient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/FilterRule.tsx",
           "type": "registry:component"
         },
         {
@@ -7363,7 +7377,8 @@
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/change-ticket",
-        "@cyclone-ui/icons"
+        "@cyclone-ui/icons",
+        "@cyclone-ui/tooltip"
       ],
       "files": [
         {
@@ -8853,8 +8868,10 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
         "@cyclone-ui/container",
         "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
         "@cyclone-ui/scroll-view"
       ],
       "files": [

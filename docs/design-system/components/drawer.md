@@ -127,6 +127,7 @@ The examples are the stories in [`Drawer.stories.tsx`](../../../components/drawe
 | `Uncontrolled` | A drawer that opens with `defaultOpen` and has no `open` state. The header close button closes it. |
 | `FooterActions` | A `md` drawer with secondary **Previous** and **Clear** buttons and a primary **Next** button, all the same width. Its play function checks the widths and the row or column order. |
 | `Padding` | `FooterActions` with `padding="4xl"`. |
+| `NoOverlay` | `overlay={false}` with no `Drawer.Header`, so `Drawer.Content` adds the close button. Its play function checks that a click outside leaves the drawer open and the X closes it. |
 | `Scrollable` | 64 paragraphs in `Drawer.Content` with `snapPoints={[90]}`. The header has back and close buttons. The header and footer stay visible while the body scrolls. |
 
 ## Footer actions
@@ -148,6 +149,7 @@ The buttons don't need `flexGrow={0}` in a group. `Drawer.Footer.Actions` is the
 | `direction` | `"top" \| "right" \| "bottom" \| "left"` | `"right"` | The edge the drawer slides in from. |
 | `size` | `"sm" \| "md" \| "lg"` | None | The drawer size. See [Sizes](#sizes). |
 | `padding` | space token | `"xl"` | The one spacing of the layout: between the frame and `Drawer.Content` on every side, between `Drawer.Content` and `Drawer.Footer`, between the footer buttons, and from the buttons to the frame. On the handle side it sits past the handle's inset. |
+| `overlay` | `boolean` | `true` | When `false`, `Drawer.Overlay` renders nothing, a click outside no longer closes the drawer, and `Drawer.Header` always shows its close button. Without a `Drawer.Header`, `Drawer.Content` adds one that holds only the close button. |
 | `showGaps` | `boolean` | `false` | When `true`, insets the frame from the viewport with an `lg` margin and rounds every corner with the `drawer` radius. When `false`, the frame sits flush against its edge with Sheet's radius, like [Sheet](./sheet.md). |
 | `open` | `boolean` | None | The controlled open state. |
 | `defaultOpen` | `boolean` | `false` | The initial open state when `open` is not set. |
@@ -161,7 +163,7 @@ The buttons don't need `flexGrow={0}` in a group. `Drawer.Footer.Actions` is the
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `onBack` | `() => void` | None | Adds a back arrow button that calls this handler. |
-| `closable` | `boolean` | `false` | Adds a close (X) button that closes the drawer. It also closes an uncontrolled drawer. |
+| `closable` | `boolean` | `false` | Adds a close (X) button that closes the drawer. It also closes an uncontrolled drawer. Always on when the drawer has no overlay. |
 
 The types `DrawerDirection`, `DrawerSize`, `DrawerProps`, `DrawerFrameProps`, `DrawerOverlayProps`, `DrawerHandleProps`, `DrawerScrollViewProps`, `DrawerContentProps`, `DrawerHeaderProps`, `DrawerFooterProps`, and `DrawerComponent` are exported.
 

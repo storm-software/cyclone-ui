@@ -61,6 +61,7 @@
     "@cyclone-ui/tooltip": "workspace:*",
     "@cyclone-ui/trace": "workspace:*",
     "@cyclone-ui/user-picker": "workspace:*",
+    "@stryke/string-format": "catalog:",
     "@tamagui/core": "catalog:",
     "dompurify": "catalog:"
   },

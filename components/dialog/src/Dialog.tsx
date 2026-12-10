@@ -23,6 +23,7 @@ import { Button } from "@cyclone-ui/button";
 import type { ContainerSurfaceProps } from "@cyclone-ui/container";
 import { Container, useContainerForeground } from "@cyclone-ui/container";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
+import { Close } from "@cyclone-ui/icons";
 import type { OverlayProps } from "@cyclone-ui/overlay";
 import { Overlay } from "@cyclone-ui/overlay";
 import type { GetProps } from "@tamagui/core";
@@ -58,6 +59,12 @@ import * as React from "react";
  */
 export interface DialogContextProps extends ContainerSurfaceProps {
   theme: string;
+  /**
+   * Draws `Dialog.Overlay` under the dialog and closes the dialog on a click
+   * outside it. When `false`, the page stays visible, outside clicks are
+   * ignored, and `Dialog.Container` gets a close button in its top-right
+   * corner (see its `closable`). Defaults to `true`.
+   */
   overlay: boolean;
 }
 
@@ -260,6 +267,32 @@ const DialogFrame: React.FC<
   );
 };
 
+// Inside `Container`, so it reads the filled variants' foreground.
+const DialogCornerClose = () => {
+  const foreground = useContainerForeground();
+
+  return (
+    <TamaguiDialogClose asChild={true} aria-label="Close">
+      <Button
+        aria-label="Close"
+        tooltip="Close"
+        variant="ghost"
+        size="sm"
+        circular={true}
+        flexGrow={0}
+        position="absolute"
+        top="2xl"
+        right="2xl"
+        zIndex={10}
+        {...(foreground && { color: foreground })}>
+        <Button.Icon>
+          <Close variant="bold" color="currentColor" />
+        </Button.Icon>
+      </Button>
+    </TamaguiDialogClose>
+  );
+};
+
 const DialogContainer = createStyledHOC(
   Container,
   (
@@ -279,12 +312,22 @@ const DialogContainer = createStyledHOC(
       onPointerDownOutside,
       onFocusOutside,
       onInteractOutside,
+      closable: closableProp,
       ...props
-    }: GetProps<typeof Container> & TamaguiDialogContentProps,
+    }: GetProps<typeof Container> &
+      TamaguiDialogContentProps & {
+        /**
+         * Renders an X button in the container's top-right corner that closes
+         * the dialog. Defaults to `true` when the dialog has no `overlay`,
+         * since clicking outside then no longer closes it.
+         */
+        closable?: boolean;
+      },
     forwardedRef
   ) => {
     const context = DialogContext.useStyledContext();
     const variant = variantProp ?? context.variant ?? "elevated";
+    const closable = closableProp ?? !context.overlay;
 
     return (
       <TamaguiDialogContent
@@ -293,7 +336,13 @@ const DialogContainer = createStyledHOC(
         onEscapeKeyDown={onEscapeKeyDown}
         onPointerDownOutside={onPointerDownOutside}
         onFocusOutside={onFocusOutside}
-        onInteractOutside={onInteractOutside}
+        onInteractOutside={event => {
+          onInteractOutside?.(event);
+          // Without an overlay, only a close button or Escape closes it.
+          if (!context.overlay) {
+            event.cancel();
+          }
+        }}
         // An outlined container is transparent; this opaque backing keeps its
         // content readable over the page, unlike `Button`'s `outlined`.
         backgroundColor={variant === "outlined" ? "elevated" : "transparent"}
@@ -327,6 +376,7 @@ const DialogContainer = createStyledHOC(
           noise={noise ?? context.noise}
           accented={accented ?? context.accented}>
           {children}
+          {closable && <DialogCornerClose />}
         </Container>
       </TamaguiDialogContent>
     );

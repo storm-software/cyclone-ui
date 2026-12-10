@@ -378,8 +378,6 @@ export const SystemMonitor = ({
               <ToggleGroup
                 aria-label="Window"
                 size="sm"
-                variant="elevated"
-                borderless={true}
                 allowEmpty={false}
                 value={range}
                 onValueChange={value => setRange(value as string)}>

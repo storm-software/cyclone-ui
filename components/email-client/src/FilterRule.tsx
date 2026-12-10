@@ -24,7 +24,14 @@ import { Button } from "@cyclone-ui/button";
 import { Drawer } from "@cyclone-ui/drawer";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { EmailOpenMultiple, Pin, Plus, Star, Trash } from "@cyclone-ui/icons";
+import {
+  EmailOpenMultiple,
+  FolderPlus,
+  Pin,
+  Plus,
+  Star,
+  Trash
+} from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
 import { NextButton } from "@cyclone-ui/next-button";
 import { PreviousButton } from "@cyclone-ui/previous-button";
@@ -35,14 +42,17 @@ import { Stepper } from "@cyclone-ui/stepper";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { TamaguiElement } from "@tamagui/core";
 import { View } from "@tamagui/core";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
+  EmailClientConfirm,
+  EmailClientCreateFolderModal,
   EmailClientFocusFirstField,
   EmailClientIconButton,
   EmailClientToggleItem
 } from "./parts";
 import type {
+  EmailClientCreateFolder,
   EmailClientEmail,
   EmailClientFilterRule,
   EmailClientFilterRuleField,
@@ -157,6 +167,13 @@ const SelectField = ({
   </Field>
 );
 
+/** A label in the steps: Match, the conditions' If / And / Or, Mark as. */
+const StepLabel = ({ children }: { children: ReactNode }) => (
+  <BodyText size="sm" color="emphasis" fontWeight="600">
+    {children}
+  </BodyText>
+);
+
 /** "If" before the first condition, then "And" or "Or" by the rule's match. */
 const conjunction = (index: number, match: EmailClientFilterRule["match"]) =>
   index === 0 ? "If" : match === "any" ? "Or" : "And";
@@ -199,9 +216,9 @@ const ConditionRow = ({
       gap="2xl">
       {/* As tall as a field, so it lines up with the first row of them. */}
       <View width={32} height={36} justifyContent="center" flexShrink={0}>
-        <BodyText size="sm" color="subtle" fontWeight="600">
+        <StepLabel>
           {conjunction(index, values.match === "any" ? "any" : "all")}
-        </BodyText>
+        </StepLabel>
       </View>
       <View flex={1} minWidth={0} flexDirection="row" flexWrap="wrap" gap="2xl">
         <View flexGrow={1} flexBasis={120} minWidth={0}>
@@ -239,10 +256,17 @@ const ConditionRow = ({
           </View>
         ) : null}
       </View>
-      <View height={36} justifyContent="center" flexShrink={0}>
+      {/* The only condition can't be removed: its button keeps its space,
+          so the fields line up with the others' once there are more. */}
+      <View
+        height={36}
+        justifyContent="center"
+        flexShrink={0}
+        visibility={removable ? "visible" : "hidden"}
+        aria-hidden={removable ? undefined : true}>
         <EmailClientIconButton
           label="Remove condition"
-          color="subtle"
+          theme="danger"
           disabled={!removable}
           onPress={onRemove}>
           <Trash />
@@ -267,9 +291,7 @@ const Conditions = ({
   return (
     <View gap="4xl">
       <View gap="lg">
-        <BodyText size="sm" color="subtle">
-          Match
-        </BodyText>
+        <StepLabel>Match</StepLabel>
         <ToggleGroup
           aria-label="Match"
           size="sm"
@@ -318,16 +340,19 @@ const Conditions = ({
 
 const Actions = ({
   folders,
-  attempted
+  attempted,
+  onCreateFolder
 }: {
   folders: EmailClientFolder[];
   /** Next was pressed on this step: say what's missing until it's picked. */
   attempted: boolean;
+  onCreateFolder?: EmailClientCreateFolder;
 }) => {
   const form = FormApi.use();
   const { moveTo, markAs } = form.values.get() as Values;
   const setValues = form.values.set();
   const marks = (markAs as string[] | undefined) ?? [];
+  const [creating, setCreating] = useState(false);
 
   return (
     <View gap="4xl">
@@ -339,10 +364,36 @@ const Actions = ({
           ...folders.map(folder => [folder.id, folder.name] as const)
         ]}
       />
+      {onCreateFolder ? (
+        <>
+          <Button
+            variant="ghost"
+            size="sm"
+            flexGrow={0}
+            alignSelf="flex-start"
+            // Tucked under the field it adds to.
+            marginTop="-xl"
+            onPress={() => setCreating(true)}>
+            <Button.Icon>
+              <FolderPlus />
+            </Button.Icon>
+            <Button.Text>New folder</Button.Text>
+          </Button>
+          <EmailClientCreateFolderModal
+            open={creating}
+            onOpenChange={setCreating}
+            onCreate={async (name, color) => {
+              const id = await onCreateFolder(name, color);
+              // Moves the emails to the new folder, once it has an id.
+              if (typeof id === "string") {
+                setValues(previous => ({ ...previous, moveTo: id }));
+              }
+            }}
+          />
+        </>
+      ) : null}
       <View gap="lg">
-        <BodyText size="sm" color="subtle">
-          Mark as
-        </BodyText>
+        <StepLabel>Mark as</StepLabel>
         <ToggleGroup
           aria-label="Mark as"
           size="sm"
@@ -475,6 +526,7 @@ interface StepsProps {
   onIdsChange: (ids: string[]) => void;
   folders: EmailClientFolder[];
   actionsAttempted: boolean;
+  onCreateFolder?: EmailClientCreateFolder;
   error: string | null;
 }
 
@@ -485,6 +537,7 @@ const Steps = ({
   onIdsChange,
   folders,
   actionsAttempted,
+  onCreateFolder,
   error
 }: StepsProps) => {
   const values = FormApi.use().values.get() as Values;
@@ -534,7 +587,11 @@ const Steps = ({
         </Stepper.Content.Item>
         <Stepper.Content.Item value="actions">
           <EmailClientFocusFirstField />
-          <Actions folders={folders} attempted={actionsAttempted} />
+          <Actions
+            folders={folders}
+            attempted={actionsAttempted}
+            onCreateFolder={onCreateFolder}
+          />
         </Stepper.Content.Item>
         <Stepper.Content.Item value="preview">
           <View gap="4xl">
@@ -571,6 +628,11 @@ export interface EmailClientFilterRuleDrawerProps {
    * if it rejects, its message shows and the drawer stays open.
    */
   onSave: (rule: EmailClientFilterRule) => void | Promise<void>;
+  /**
+   * Shows a New folder button under Move to, which opens the Create folder
+   * dialog. Return the new folder's id to move the emails to it.
+   */
+  onCreateFolder?: EmailClientCreateFolder;
 }
 
 const SYSTEM_FOLDERS: EmailClientFolder[] = [...EMAIL_CLIENT_SYSTEM_FOLDERS];
@@ -580,10 +642,18 @@ const FilterRuleForm = ({
   email,
   folders = SYSTEM_FOLDERS,
   onOpenChange,
-  onSave
-}: Omit<EmailClientFilterRuleDrawerProps, "open">) => {
+  onSave,
+  onCreateFolder,
+  stepRef
+}: Omit<EmailClientFilterRuleDrawerProps, "open"> & {
+  /** The current step, for the drawer's close confirmation. */
+  stepRef: RefObject<EmailClientFilterRuleStep>;
+}) => {
   const formName = `email-client-filter-rule-${useId()}`;
   const [step, setStep] = useState<EmailClientFilterRuleStep>("name");
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step, stepRef]);
   const [ids, setIds] = useState(["0"]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -666,6 +736,7 @@ const FilterRuleForm = ({
             onIdsChange={setIds}
             folders={targets}
             actionsAttempted={actionsAttempted}
+            onCreateFolder={onCreateFolder}
             error={error}
           />
         </Form>
@@ -730,9 +801,26 @@ export const FilterRuleDrawer = ({
       returnFocusRef.current = document.activeElement as HTMLElement | null;
     }
   }, [open]);
+  // Past the name, closing (the X, Escape or the overlay) asks first, so the
+  // filter isn't lost by accident. Saving closes it without asking.
+  const stepRef = useRef<EmailClientFilterRuleStep>("name");
+  const [confirming, setConfirming] = useState(false);
+  // Canceling returns focus where it was (the X, or a field on Escape).
+  const confirmFocusRef = useRef<HTMLElement | null>(null);
+  const discardingRef = useRef(false);
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
+    <Drawer
+      open={open}
+      onOpenChange={(next: boolean) => {
+        if (!next && stepRef.current !== "name") {
+          confirmFocusRef.current = document.activeElement as HTMLElement;
+          discardingRef.current = false;
+          setConfirming(true);
+          return;
+        }
+        onOpenChange(next);
+      }}>
       <Drawer.Overlay />
       <Drawer.Frame
         // Typed off `Drawer.Frame`, but passed on to the dialog content.
@@ -744,7 +832,33 @@ export const FilterRuleDrawer = ({
             }
           }
         } as object)}>
-        <FilterRuleForm onOpenChange={onOpenChange} {...props} />
+        <FilterRuleForm
+          onOpenChange={onOpenChange}
+          stepRef={stepRef}
+          {...props}
+        />
+        {/* In the drawer's tree: a dialog beside an open drawer can't take
+            the pointer or the focus. */}
+        <EmailClientConfirm
+          open={confirming}
+          onOpenChange={setConfirming}
+          title="Discard filter"
+          description="Are you sure you want to close? The filter you're creating won't be saved."
+          action="Discard"
+          // The drawer closes once the confirmation has: while it fades out,
+          // it would keep the focus the drawer returns to its opener.
+          onConfirm={() => {
+            discardingRef.current = true;
+          }}
+          onCloseAutoFocus={event => {
+            event.cancel();
+            if (discardingRef.current) {
+              onOpenChange(false);
+            } else {
+              confirmFocusRef.current?.focus();
+            }
+          }}
+        />
       </Drawer.Frame>
     </Drawer>
   );

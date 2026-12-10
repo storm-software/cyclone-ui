@@ -52,9 +52,6 @@ const ToggleGroupFrame = styled(View, {
   flexDirection: "row",
   alignItems: "stretch",
   width: "fit-content",
-  borderWidth: 1,
-  borderColor: "hairline",
-  backgroundColor: "sunken",
   borderRadius: "tabs",
   gap: "lg",
 
@@ -66,10 +63,12 @@ const ToggleGroupFrame = styled(View, {
       }
     },
 
-    borderless: {
+    // One sunken container shared by every item.
+    framed: {
       true: {
-        borderColor: "transparent",
-        backgroundColor: "transparent"
+        borderWidth: 1,
+        borderColor: "hairline",
+        backgroundColor: "sunken"
       }
     },
 
@@ -82,7 +81,7 @@ const ToggleGroupFrame = styled(View, {
 
   defaultVariants: {
     fluid: false,
-    borderless: false,
+    framed: false,
     rounded: false
   }
 });
@@ -97,6 +96,7 @@ interface ToggleGroupContextValue {
   invalid: boolean;
   disabled: boolean;
   readOnly: boolean;
+  framed: boolean;
   borderless: boolean;
   rounded: boolean;
 }
@@ -124,7 +124,7 @@ export const getItemSquareCorners = (
 
 export interface ToggleGroupProps extends Omit<
   GetProps<typeof ToggleGroupFrame>,
-  "defaultValue" | "fluid" | "borderless" | "rounded" | "variant"
+  "defaultValue" | "fluid" | "framed" | "rounded" | "variant"
 > {
   /**
    * Allow more than one toggle to be selected at a time. The value is then a
@@ -153,7 +153,9 @@ export interface ToggleGroupProps extends Omit<
   readOnly?: boolean;
   /** Span the parent's width, sharing it evenly between the toggles. */
   fluid?: boolean;
-  /** Drop the shared frame's border and background. */
+  /** Wrap the items in one shared sunken container (a segmented control). */
+  framed?: boolean;
+  /** Every item's chip style; see `Toggle`'s `borderless`. */
   borderless?: boolean;
   /** Use pill-shaped corners. */
   rounded?: boolean;
@@ -190,12 +192,13 @@ const ToggleGroupFrameImpl = forwardRef<TamaguiElement, ToggleGroupProps>(
       onValueChange,
       allowEmpty = true,
       size = "md",
-      variant,
+      variant = "quaternary",
       shadowStyle,
       fluid = false,
       invalid = false,
       disabled: disabledProp,
       readOnly: readOnlyProp,
+      framed = false,
       borderless = false,
       rounded = false,
       children,
@@ -242,18 +245,19 @@ const ToggleGroupFrameImpl = forwardRef<TamaguiElement, ToggleGroupProps>(
           invalid,
           disabled,
           readOnly,
+          framed,
           borderless,
           rounded
         }}>
         <ToggleGroupFrame
           theme={invalid ? "danger" : themeName}
           // Space the items like a toggle insets its indicator.
-          padding={getToggleInset(size)}
+          padding={framed ? getToggleInset(size) : 0}
           gap={getToggleInset(size)}
           {...props}
           ref={forwardedRef}
           fluid={fluid}
-          borderless={borderless}
+          framed={framed}
           rounded={rounded}
           aria-invalid={invalid || undefined}
           aria-disabled={disabled || undefined}
@@ -275,7 +279,7 @@ ToggleGroupFrameImpl.displayName = "ToggleGroup";
 
 export interface ToggleGroupItemProps extends Omit<
   ToggleProps,
-  "pressed" | "defaultPressed" | "onPressedChange" | "size" | "fluid"
+  "pressed" | "defaultPressed" | "onPressedChange" | "size" | "fluid" | "framed"
 > {
   /** The value this toggle adds to the group's selection. */
   value: string;
@@ -292,11 +296,12 @@ const ToggleGroupItem = forwardRef<TamaguiElement, ToggleGroupItemProps>(
       );
     }
 
-    // The group frame draws the border and inset, so the item is just its
-    // indicator, keeping the group as tall as a standalone toggle.
-    const height =
-      getSized(getFormSizeToken(group.size)) -
-      2 * (1 + getToggleInset(group.size));
+    // A framed group draws the border and inset, so its items shrink to
+    // keep the group as tall as a standalone toggle.
+    const height = group.framed
+      ? getSized(getFormSizeToken(group.size)) -
+        2 * (1 + getToggleInset(group.size))
+      : undefined;
 
     return (
       <Toggle
@@ -307,13 +312,8 @@ const ToggleGroupItem = forwardRef<TamaguiElement, ToggleGroupItemProps>(
         shadowStyle={group.shadowStyle}
         borderless={group.borderless}
         rounded={group.rounded}
-        borderWidth={0}
-        padding={0}
-        {...(!group.rounded && { borderRadius: "tab" })}
         squareCorners={squareCorners}
-        height={height}
-        minHeight={height}
-        backgroundColor="transparent"
+        {...(height !== undefined && { height, minHeight: height })}
         {...(group.fluid && { flexGrow: 1, flexBasis: 0, width: "auto" })}
         {...props}
         disabled={group.disabled || disabled}
@@ -328,8 +328,8 @@ const ToggleGroupItem = forwardRef<TamaguiElement, ToggleGroupItemProps>(
 ToggleGroupItem.displayName = "ToggleGroupItem";
 
 /**
- * A row of `Toggle` buttons sharing one sunken frame. Selects a single value
- * by default, or several with `multiple`.
+ * A row of `Toggle` buttons, optionally sharing one sunken frame (`framed`).
+ * Selects a single value by default, or several with `multiple`.
  */
 export const ToggleGroup = withStaticProperties(ToggleGroupFrameImpl, {
   Item: ToggleGroupItem

@@ -485,8 +485,6 @@ export const Notifications = ({
         <ToggleGroup
           aria-label="Filter notifications"
           size="sm"
-          variant="elevated"
-          borderless={true}
           allowEmpty={false}
           alignSelf="flex-start"
           value={filter}

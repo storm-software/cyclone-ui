@@ -69,7 +69,7 @@ A package containing the Toggle component used by Storm Software
 
 - Button that switches between pressed and not pressed
 - Controlled (`pressed`) or uncontrolled (`defaultPressed`), with `onPressedChange`
-- `sm`, `md`, and `lg` sizes, with `fluid`, `borderless`, `rounded`, and `circular` styles
+- `sm`, `md`, and `lg` sizes, with `framed`, `fluid`, `borderless`, `rounded`, and `circular` styles
 - `invalid` and `disabled` states
 - Children can be a function that receives the pressed state
 

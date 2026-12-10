@@ -20,6 +20,7 @@ import { Button } from "@cyclone-ui/button";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { YStack } from "@tamagui/stacks";
 import { useState } from "react";
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 import type { SheetProps } from "./Sheet";
 import { Sheet } from "./Sheet";
 
@@ -58,6 +59,52 @@ const meta: Meta<typeof Sheet> = {
 };
 
 export default meta;
+
+// Where the trigger sits: with no overlay, that is page, not panel. Fired
+// directly because the open dialog makes the page ignore pointer events.
+const clickOutside = (trigger: HTMLElement) => {
+  const { x, y, width, height } = trigger.getBoundingClientRect();
+  const target =
+    document.elementFromPoint(x + width / 2, y + height / 2) ?? document.body;
+  fireEvent.pointerDown(target, { button: 0, pointerType: "mouse" });
+  fireEvent.pointerUp(target, { button: 0, pointerType: "mouse" });
+  fireEvent.click(target);
+};
+
+// Clicking outside leaves it open; the corner X (an icon button, unlike any
+// "Close" text button) closes it.
+const playNoOverlay =
+  (triggerName: string, title: string) =>
+  async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const trigger = within(canvasElement).getByRole("button", {
+      name: triggerName
+    });
+    await userEvent.click(trigger);
+    const body = within(document.body);
+    await body.findByText(title);
+    // Past the enter transition.
+    await new Promise(resolve => setTimeout(resolve, 600));
+
+    clickOutside(trigger);
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await expect(body.getByText(title)).toBeVisible();
+
+    const close = (await body.findAllByRole("button", { name: "Close" })).find(
+      button => !button.textContent?.trim()
+    );
+    await expect(close).toBeDefined();
+    await userEvent.click(close!);
+    // Unmounted, or (a bottom sheet) parked below the viewport.
+    await waitFor(
+      () => {
+        const element = body.queryByText(title);
+        expect(
+          !element || element.getBoundingClientRect().top >= window.innerHeight
+        ).toBe(true);
+      },
+      { timeout: 3000 }
+    );
+  };
 
 type Story = StoryObj<typeof meta>;
 
@@ -223,5 +270,22 @@ export const Flat: Story = {
     ...Base.args,
     variant: "secondary",
     shadowStyle: "flat"
+  }
+};
+
+export const NoOverlay: Story = {
+  args: {
+    children:
+      "Without an overlay the page stays visible, clicking outside does nothing, and the X in the corner closes the sheet.",
+    overlay: false
+  },
+  play: playNoOverlay("Open Sheet", "Sheet heading")
+};
+
+export const NoOverlayRight: Story = {
+  ...NoOverlay,
+  args: {
+    ...NoOverlay.args,
+    direction: "right"
   }
 };

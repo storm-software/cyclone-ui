@@ -41,6 +41,7 @@ const meta: Meta<typeof Toggle> = {
     fluid: false,
     invalid: false,
     disabled: false,
+    framed: false,
     borderless: false,
     rounded: false,
     circular: false
@@ -52,7 +53,7 @@ const meta: Meta<typeof Toggle> = {
     },
     variant: {
       control: "inline-radio",
-      options: ["primary", "secondary", "tertiary", "outlined"]
+      options: ["primary", "secondary", "tertiary", "quaternary", "outlined"]
     }
   }
 };
@@ -74,16 +75,6 @@ export const Base: Story = {
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await userEvent.keyboard(" ");
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
-
-    const indicator = toggle.firstElementChild;
-    await expect(indicator).not.toBeNull();
-    await expect(
-      Number.parseFloat(getComputedStyle(toggle).borderTopLeftRadius)
-    ).toBeGreaterThan(
-      Number.parseFloat(
-        getComputedStyle(indicator as Element).borderTopLeftRadius
-      )
-    );
   }
 };
 
@@ -175,6 +166,28 @@ export const Fluid: Story = {
   }
 };
 
+export const Framed: Story = {
+  args: {
+    framed: true
+  },
+  play: async ({ canvasElement }) => {
+    const toggle = within(canvasElement).getByRole("button", {
+      name: "Toggle"
+    });
+    const indicator = toggle.firstElementChild;
+    await expect(indicator).not.toBeNull();
+
+    // The container wraps the indicator with rounder corners.
+    await expect(
+      Number.parseFloat(getComputedStyle(toggle).borderTopLeftRadius)
+    ).toBeGreaterThan(
+      Number.parseFloat(
+        getComputedStyle(indicator as Element).borderTopLeftRadius
+      )
+    );
+  }
+};
+
 export const Borderless: Story = {
   args: {
     borderless: true
@@ -262,6 +275,12 @@ export const TertiaryBorderless: Story = {
   args: {
     variant: "tertiary",
     borderless: true
+  }
+};
+
+export const Pressed: Story = {
+  args: {
+    defaultPressed: true
   }
 };
 

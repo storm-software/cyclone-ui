@@ -28,6 +28,7 @@ import {
   getComposeValues,
   getDisplayName,
   getFilterRuleStep,
+  getRecipientNames,
   getSnippetText,
   getSourceHeaders,
   getTemplateFields,
@@ -362,5 +363,23 @@ describe("email client filter rules", () => {
       "aren't included",
       ""
     ]);
+  });
+});
+
+describe("getRecipientNames", () => {
+  it("uses display names, else the title-cased local part without a +tag", () => {
+    expect(getRecipientNames(["Ada Lovelace <ada@example.com>"])).toBe(
+      "Ada Lovelace"
+    );
+    expect(getRecipientNames(["Mike.Johnson+twitter@Gmail.com"])).toBe(
+      "Mike Johnson"
+    );
+    expect(
+      getRecipientNames([
+        "Ada Lovelace <ada@example.com>",
+        "news@productdigest.example",
+        "priya+work@example.com"
+      ])
+    ).toBe("Ada Lovelace, News, and Priya");
   });
 });

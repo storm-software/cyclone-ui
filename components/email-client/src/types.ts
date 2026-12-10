@@ -97,6 +97,16 @@ export interface EmailClientEmail {
   sendFailed?: boolean;
 }
 
+/**
+ * Creates a folder from its name and optional icon color (a theme key such as
+ * `data-blue-emphasis`). Return the new folder's id (or a promise of it) for
+ * the Create filter drawer to move emails to it.
+ */
+export type EmailClientCreateFolder = (
+  name: string,
+  color?: string
+) => string | void | Promise<string | void>;
+
 /** A folder in the sidebar. */
 export interface EmailClientFolder {
   id: string;
@@ -165,7 +175,9 @@ export interface EmailClientTemplate<Props = any> {
    * The template's props, as an object schema. Picking the template adds a
    * field for each string, number, boolean or enum property (its `title`, or
    * the property's name, is the label and its `description` the details);
-   * `required` properties are required and `default`s fill the fields.
+   * `required` properties are required and `default`s fill the fields. A
+   * `name` or `recipientName` property, when empty, is filled with the To
+   * recipients' names as the template is picked.
    */
   schema?: EmailClientTemplateSchema<Props>;
   /**

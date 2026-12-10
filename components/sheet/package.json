@@ -19,8 +19,10 @@
   },
   "dependencies": {
     "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/container": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@tamagui/constants": "catalog:",
     "@tamagui/core": "catalog:",
@@ -30,7 +32,6 @@
     "@tamagui/stacks": "catalog:"
   },
   "devDependencies": {
-    "@cyclone-ui/button": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

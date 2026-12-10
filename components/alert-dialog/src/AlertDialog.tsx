@@ -139,10 +139,7 @@ const AlertDialogContent = createStyledHOC(
         size="lg">
         <YStack
           ref={forwardedRef}
-          paddingLeft="7xl"
-          // The stable scrollbar gutter (6px thumb + `lg`) takes the place of
-          // part of the right padding, so the content stays centered.
-          paddingRight="calc(var(--t-space-7xl) - 6px - var(--t-space-lg))"
+          paddingHorizontal="7xl"
           paddingTop="xl"
           paddingBottom="7xl"
           gap="3xl"

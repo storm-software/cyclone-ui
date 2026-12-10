@@ -1111,7 +1111,6 @@ export const FileManager = ({
           <ToggleGroup
             aria-label="View"
             size="sm"
-            borderless={true}
             allowEmpty={false}
             value={view}
             onValueChange={next => {

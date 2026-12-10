@@ -289,8 +289,6 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
         <ToggleGroup
           aria-label="Filter the log by level"
           size="sm"
-          variant="elevated"
-          borderless={true}
           allowEmpty={false}
           value={level}
           onValueChange={value => setLevel(value as LevelFilter)}>
@@ -461,11 +459,11 @@ export const RunLog = ({
           Log
         </Tabs.Header.Item>
       </Tabs.Header>
-      <Tabs.Content paddingTop="xl">
-        <Tabs.Content.Item value="steps">
+      <Tabs.Content>
+        <Tabs.Content.Item value="steps" paddingTop="xl">
           <Steps steps={steps} />
         </Tabs.Content.Item>
-        <Tabs.Content.Item value="log">
+        <Tabs.Content.Item value="log" paddingTop="xl">
           <Log lines={lines} />
         </Tabs.Content.Item>
       </Tabs.Content>

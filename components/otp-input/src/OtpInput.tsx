@@ -106,6 +106,14 @@ const OtpInputFrame = styled(View, {
   alignItems: "center"
 });
 
+interface OtpKeyEvent {
+  key?: string;
+  ctrlKey?: boolean;
+  metaKey?: boolean;
+  altKey?: boolean;
+  preventDefault?: () => void;
+}
+
 const noop = () => undefined;
 const digitsOnly = (value: string) => value.replace(/\D/g, "");
 const lettersAndDigits = (value: string) => value.replace(/[^a-z0-9]/gi, "");
@@ -278,7 +286,7 @@ export const OtpInput = createStyledHOC(
         );
     }, [applyInput, characters, length, name]);
     const handleKeyDown = useCallback(
-      (index: number, event: { key?: string; preventDefault?: () => void }) => {
+      (index: number, event: OtpKeyEvent) => {
         if (event.key === "Backspace") {
           event.preventDefault?.();
 
@@ -298,9 +306,19 @@ export const OtpInput = createStyledHOC(
         } else if (event.key === "ArrowRight") {
           event.preventDefault?.();
           focusInput(index + 1);
+        } else if (
+          event.key?.length === 1 &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        ) {
+          // Replace the box's character wherever the caret is: past a filled
+          // box, the browser would drop the keystroke at `maxLength` 1.
+          event.preventDefault?.();
+          applyInput(index, event.key);
         }
       },
-      [characters, focusInput, length, updateValue]
+      [applyInput, characters, focusInput, length, updateValue]
     );
     const handleBlur = useCallback(
       (event: FocusEvent<HTMLElement>) => {
@@ -371,7 +389,12 @@ export const OtpInput = createStyledHOC(
                     autoComplete={index === 0 ? "one-time-code" : "off"}
                     inputMode={numericOnly ? "numeric" : "text"}
                     enterKeyHint={index === length - 1 ? "done" : "next"}
-                    maxLength={length}
+                    // Only the first box takes a whole code (OS one-time-code
+                    // autofill). Password managers treat boxes as one split
+                    // code only when the rest are single-character; at
+                    // `length` each box looked like its own code field and got
+                    // its own autofill icon.
+                    maxLength={index === 0 ? length : 1}
                     pattern={numericOnly ? "[0-9]*" : "[a-zA-Z0-9]*"}
                     spellCheck={false}
                     type="text"
@@ -380,10 +403,17 @@ export const OtpInput = createStyledHOC(
                     paddingHorizontal="zero"
                     nativePaddingInline="0px"
                     tabIndex={0}
-                    onKeyDown={(event: {
-                      key?: string;
-                      preventDefault?: () => void;
-                    }) => handleKeyDown(index, event)}
+                    onKeyDown={(event: OtpKeyEvent) =>
+                      handleKeyDown(index, event)
+                    }
+                    // A tap on the focused box would place the caret past its
+                    // character (no focus event to select it), where touch
+                    // keyboards' keystrokes hit `maxLength` 1.
+                    onClick={(event: { currentTarget?: unknown }) =>
+                      (
+                        event.currentTarget as HTMLInputElement | null
+                      )?.select?.()
+                    }
                     onPaste={(event: ClipboardEvent<HTMLElement>) =>
                       handlePaste(index, event)
                     }

@@ -53,18 +53,28 @@ export type ModalFooterProps = GetProps<typeof XStack>;
 export type ModalHeaderProps = GetProps<typeof XStack> & {
   /** Renders a back arrow button that calls this handler. */
   onBack?: () => void;
-  /** Renders an X button that closes the modal. */
+  /**
+   * Renders an X button that closes the modal. Always on when the modal has
+   * no `overlay`.
+   */
   closable?: boolean;
 };
 export type ModalTitleProps = GetProps<typeof Dialog.Heading>;
 export type ModalDescriptionProps = GetProps<typeof Dialog.Body>;
 
-const ModalPaddingContext = createContext<ModalProps["padding"]>("xl");
+const ModalContext = createContext<{
+  padding: ModalProps["padding"];
+  overlay: boolean;
+}>({ padding: "xl", overlay: true });
 
-const ModalImpl: FC<ModalProps> = ({ padding = "xl", ...props }) => (
-  <ModalPaddingContext.Provider value={padding}>
-    <Dialog {...props} />
-  </ModalPaddingContext.Provider>
+const ModalImpl: FC<ModalProps> = ({
+  padding = "xl",
+  overlay = true,
+  ...props
+}) => (
+  <ModalContext.Provider value={{ padding, overlay }}>
+    <Dialog overlay={overlay} {...props} />
+  </ModalContext.Provider>
 );
 
 // The outer shell, portaled with the dialog's overlay. `Modal.Footer` sits on
@@ -83,6 +93,8 @@ const ModalFrameImpl: FC<ModalFrameProps> = ({
       padding={0}
       maxWidth={maxWidth}
       maxHeight={maxHeight}
+      // `Modal.Header` draws the close button instead.
+      closable={false}
       // Portaled inputs inherit the text color (black by default).
       style={{ color: "var(--primary)" }}
       {...props}>
@@ -97,7 +109,7 @@ const ModalHeaderImpl: FC<ModalHeaderProps> = ({
   closable = false,
   ...props
 }) => {
-  const padding = use(ModalPaddingContext);
+  const { padding, overlay } = use(ModalContext);
   const inset =
     typeof padding === "number"
       ? `${padding}px`
@@ -127,7 +139,7 @@ const ModalHeaderImpl: FC<ModalHeaderProps> = ({
       <YStack flex={1} gap="lg" alignSelf="center">
         {children}
       </YStack>
-      {closable && (
+      {(closable || !overlay) && (
         <DialogClose asChild={true}>
           <Button
             aria-label="Close"
@@ -170,11 +182,18 @@ const isModalHeader = (child: ReactNode) =>
 // The bordered inner panel. `Modal.Header` children stay pinned, and the rest
 // scrolls once the frame reaches its `maxHeight`.
 const ModalContent: FC<ModalContentProps> = ({ children, ...props }) => {
+  const { padding, overlay } = use(ModalContext);
   const items = Children.toArray(children);
   const header = items.filter(isModalHeader);
 
+  // Without an overlay the close button is the way out, and it lives in the
+  // header.
+  if (!overlay && header.length === 0) {
+    header.push(<ModalHeaderImpl key="close" />);
+  }
+
   return (
-    <ModalContentFrame margin={use(ModalPaddingContext)} {...props}>
+    <ModalContentFrame margin={padding} {...props}>
       {header.length > 0 && (
         <YStack flexShrink={0} paddingHorizontal="6xl">
           {header}
@@ -230,7 +249,7 @@ const ModalFooterFrame = styled(XStack, {
 // and stack them together (see `ActionButtons`).
 const ModalFooter = withStaticProperties(
   ({ children, ...props }: ModalFooterProps) => {
-    const padding = use(ModalPaddingContext);
+    const { padding } = use(ModalContext);
 
     return (
       // `Modal.Content`'s bottom margin is the space above the buttons, and

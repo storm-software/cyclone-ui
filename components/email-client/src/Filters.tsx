@@ -328,11 +328,10 @@ export const EmailClientAddFilterButton = () => {
         });
       }}>
       <ContextMenu.Trigger asChild={true}>
-        <Button variant="ghost" size="sm" flexGrow={0} flexShrink={0}>
+        <Button variant="ghost" size="sm" circular={true} flexGrow={0} flexShrink={0}>
           <Button.Icon>
             <FilterPlus />
           </Button.Icon>
-          <Button.Text>Add filter</Button.Text>
         </Button>
       </ContextMenu.Trigger>
       <ContextMenu.Content
@@ -402,7 +401,6 @@ export const FilterBar = ({
               aria-label="Views"
               size="sm"
               alignSelf="flex-start"
-              borderless={true}
               value={preset === -1 ? null : String(preset)}
               onValueChange={next => {
                 if (typeof next === "string") {

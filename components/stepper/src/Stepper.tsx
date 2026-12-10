@@ -19,7 +19,7 @@
 "use client";
 
 import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
-import { ConfirmCircle, Lock, Pencil } from "@cyclone-ui/icons";
+import { ConfirmCircle, Lock, Edit } from "@cyclone-ui/icons";
 import type { NextButtonProps } from "@cyclone-ui/next-button";
 import { NextButton } from "@cyclone-ui/next-button";
 import { NumberText } from "@cyclone-ui/number-text";
@@ -102,23 +102,23 @@ export interface StepperStep {
 
 // In px: the marker's diameter, the ring and line strokes, a vertical line's
 // length and the default icon size. Filled (primary-colored) rings and
-// lines are drawn a little thicker than the hairline under them.
+// lines are drawn 0.5px thicker than the hairline under them.
 const STEPPER_SIZES = {
   sm: {
     marker: 32,
     ring: 1.5,
-    filledRing: 2.25,
+    filledRing: 2,
     line: 2,
-    filledLine: 3,
+    filledLine: 2.5,
     length: 40,
     icon: 16
   },
   lg: {
     marker: 54,
     ring: 2,
-    filledRing: 3,
+    filledRing: 2.5,
     line: 3,
-    filledLine: 4,
+    filledLine: 3.5,
     length: 75,
     icon: 24
   }
@@ -146,7 +146,7 @@ const StepperText = styled(SizableText, {
 
 const STATUS_ICONS = {
   complete: ConfirmCircle,
-  current: Pencil,
+  current: Edit,
   visited: ConfirmCircle,
   locked: Lock
 } as const;
@@ -507,29 +507,6 @@ export const StepperHeaderList = createStyledHOC(
           </XStack>
         )}
 
-        {/* <AnimatePresence>
-          {intentAt && (
-            <StepperRovingIndicatorImpl
-              width={intentAt.width}
-              height={intentAt.height}
-              x={intentAt.x}
-              y={intentAt.y}
-              intent={true}
-            />
-          )}
-        </AnimatePresence>
-        <AnimatePresence>
-          {activeAt && (
-            <StepperRovingIndicatorImpl
-              width={activeAt.width}
-              height={activeAt.height}
-              x={activeAt.x}
-              y={activeAt.y}
-              active={true}
-            />
-          )}
-        </AnimatePresence> */}
-
         <TamaguiTabs.List
           loop={false}
           aria-label="Stepper"
@@ -823,7 +800,7 @@ export const StepperHeaderItem = createStyledHOC(
                 marker({ index: itemIndex, status, hovered, color })
               ) : (
                 <StepperMarker>
-                  <StatusIcon color={color} size={STEPPER_SIZES[size].icon} />
+                  <StatusIcon color={color} size={STEPPER_SIZES[size].icon} variant="filled" />
                 </StepperMarker>
               )}
             </Theme>
@@ -922,8 +899,14 @@ const PANEL_STYLE = {
 
 export const StepperContentList = styled(View, {
   position: "relative",
-  // Clips the switching steps as they slide in and out.
-  overflow: "hidden",
+  // Clips the switching steps as they slide in and out (vertically only, so a
+  // field's 7px focus ring isn't cut off at the sides). `clip`, unlike
+  // `hidden`, doesn't turn the visible axis into a scroller.
+  overflowX: "visible",
+  overflowY: "clip",
+  // Room for the ring above the first field and below the last.
+  paddingVertical: 8,
+  marginVertical: -8,
   flexGrow: 1,
   flexShrink: 1,
   minWidth: 0

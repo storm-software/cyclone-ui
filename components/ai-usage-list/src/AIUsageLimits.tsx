@@ -335,8 +335,6 @@ export function AIUsageLimits({
         <ToggleGroup
           aria-label="Provider"
           size="sm"
-          variant="elevated"
-          borderless={true}
           allowEmpty={false}
           alignSelf="flex-start"
           value={provider?.name}

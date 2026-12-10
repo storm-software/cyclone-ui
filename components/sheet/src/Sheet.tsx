@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
 import type {
   ContainerSurfaceProps,
   ContainerVariant
@@ -29,6 +30,7 @@ import {
   getContainerForeground
 } from "@cyclone-ui/container";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
+import { Close } from "@cyclone-ui/icons";
 import {
   SCROLL_VIEW_CLASS_NAME,
   SCROLL_VIEW_STYLES,
@@ -43,7 +45,10 @@ import {
   DialogOverlay as TamaguiDialogOverlay
 } from "@tamagui/dialog";
 import { withStaticProperties } from "@tamagui/helpers";
-import { Sheet as TamaguiSheet } from "@tamagui/sheet";
+import {
+  Sheet as TamaguiSheet,
+  useSheetContext as useTamaguiSheetContext
+} from "@tamagui/sheet";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { FC, ReactNode, PointerEvent as ReactPointerEvent } from "react";
 import {
@@ -102,6 +107,9 @@ interface SheetContextValue {
   setFrameSize: (size: number) => void;
   transition: SheetProps["transition"];
   surface: ContainerSurfaceProps;
+  overlay: boolean;
+  /** Closes the dialog-based directions; a bottom sheet owns its own state. */
+  setDialogOpen: (open: boolean) => void;
 }
 
 const SheetContext = createContext<SheetContextValue | null>(null);
@@ -380,15 +388,50 @@ const sheetFrameHandleInsetStyles: Record<
   left: { paddingRight: "3xl" }
 };
 
-export type SheetContainerProps = GetProps<typeof TamaguiSheet.Container>;
+export type SheetContainerProps = GetProps<typeof TamaguiSheet.Container> & {
+  /**
+   * Renders an X button in the frame's top-right corner that closes the sheet.
+   * Defaults to `true` when the sheet has no `overlay`, since clicking outside
+   * then no longer closes it.
+   */
+  closable?: boolean;
+};
 export type SheetBackgroundProps = GetProps<typeof TamaguiSheet.Background>;
 export type SheetFrameProps = SheetContainerProps;
 export type SheetOverlayProps = GetProps<typeof TamaguiSheet.Overlay>;
 export type SheetHandleProps = GetProps<typeof TamaguiSheet.Handle>;
 export type SheetScrollViewProps = GetProps<typeof TamaguiSheet.ScrollView>;
 
+const SheetCloseButton: FC = () => {
+  const { direction, setDialogOpen } = useSheetContext();
+  const { setOpen } = useTamaguiSheetContext();
+
+  return (
+    <Button
+      aria-label="Close"
+      tooltip="Close"
+      variant="ghost"
+      size="sm"
+      circular={true}
+      flexGrow={0}
+      position="absolute"
+      top="2xl"
+      right="2xl"
+      zIndex={10}
+      {...useSheetForeground()}
+      onPress={() =>
+        direction === "bottom" ? setOpen?.(false) : setDialogOpen(false)
+      }>
+      <Button.Icon>
+        <Close variant="bold" color="currentColor" />
+      </Button.Icon>
+    </Button>
+  );
+};
+
 const SheetDialogContainer: FC<SheetContainerProps> = ({
   children,
+  closable,
   ...props
 }) => {
   const {
@@ -398,7 +441,8 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
     dragging,
     setFrameSize,
     transition: sheetTransition,
-    surface
+    surface,
+    overlay
   } = useSheetContext();
   const {
     onLayout,
@@ -427,6 +471,10 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
       x={isVertical ? 0 : draggedOffset}
       y={isVertical ? draggedOffset : 0}
       transition={dragging ? "0ms" : transition}
+      // Without an overlay, only the close button, Escape or a drag closes it.
+      {...(!overlay && {
+        onInteractOutside: (event: { cancel: () => void }) => event.cancel()
+      })}
       onLayout={event => {
         const { height, width } = event.nativeEvent.layout;
         setFrameSize(isVertical ? height : width);
@@ -434,15 +482,24 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
       }}>
       {layer}
       {children}
+      {(closable ?? !overlay) && <SheetCloseButton />}
     </SheetDialogFrame>
   );
 };
 
-const SheetContainer: FC<SheetContainerProps> = ({ children, ...props }) => {
-  const { direction, size } = useSheetContext();
+const SheetContainer: FC<SheetContainerProps> = ({
+  children,
+  closable,
+  ...props
+}) => {
+  const { direction, size, overlay } = useSheetContext();
 
   if (direction !== "bottom") {
-    return <SheetDialogContainer {...props}>{children}</SheetDialogContainer>;
+    return (
+      <SheetDialogContainer closable={closable} {...props}>
+        {children}
+      </SheetDialogContainer>
+    );
   }
 
   return (
@@ -451,6 +508,7 @@ const SheetContainer: FC<SheetContainerProps> = ({ children, ...props }) => {
       {...(size ? sheetSizeStyles.bottom[size] : {})}
       {...props}>
       {children}
+      {(closable ?? !overlay) && <SheetCloseButton />}
     </SheetSheetContainer>
   );
 };
@@ -497,7 +555,11 @@ const SheetFrame: FC<SheetFrameProps> = ({ children, ...props }) => {
 };
 
 const SheetOverlay: FC<SheetOverlayProps> = props => {
-  const { direction } = useSheetContext();
+  const { direction, overlay } = useSheetContext();
+
+  if (!overlay) {
+    return null;
+  }
 
   if (direction === "bottom") {
     return <SheetSheetOverlay {...props} />;
@@ -658,6 +720,13 @@ export type SheetProps = Omit<GetProps<typeof TamaguiSheet>, "size"> & {
   theme?: string;
   direction?: SheetDirection;
   size?: SheetSize;
+  /**
+   * Draws `Sheet.Overlay` under the sheet and closes the sheet on a click
+   * outside it. When `false`, the page stays visible, outside clicks are
+   * ignored, and the frame gets a close button in its top-right corner (see
+   * `closable`). Defaults to `true`.
+   */
+  overlay?: boolean;
 } & ContainerSurfaceProps;
 
 const SNAP_POINTS = [80];
@@ -694,6 +763,7 @@ const SheetFrameImpl: FC<SheetProps> = ({
   accented,
   onOpenChange,
   open,
+  overlay = true,
   ...props
 }: SheetProps) => {
   const surface = useMemo(
@@ -893,7 +963,9 @@ const SheetFrameImpl: FC<SheetProps> = ({
       pointerHandlers,
       setFrameSize,
       transition,
-      surface
+      surface,
+      overlay,
+      setDialogOpen
     }),
     [
       direction,
@@ -904,7 +976,9 @@ const SheetFrameImpl: FC<SheetProps> = ({
       panHandlers,
       pointerHandlers,
       transition,
-      surface
+      surface,
+      overlay,
+      setDialogOpen
     ]
   );
   const deferPortal = !mounted && (modal || direction !== "bottom");

@@ -17,6 +17,8 @@
  ------------------------------------------------------------------- */
 
 import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
+import { list } from "@stryke/string-format/list";
+import { titleCase } from "@stryke/string-format/title-case";
 import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
@@ -205,6 +207,19 @@ export const getLocalPart = (value: string) => {
 /** A mailbox's display name, or its address's local part without one. */
 export const getDisplayName = (value: string) =>
   parseAddress(value).name ?? getLocalPart(value);
+
+/**
+ * What to call a mailbox in an email: its display name, or its address's
+ * local part without a `+tag`, title cased (`Mike.Johnson+x@gmail.com` is
+ * `Mike Johnson`).
+ */
+export const getRecipientName = (value: string) =>
+  parseAddress(value).name ??
+  titleCase(getLocalPart(value).replace(/\+.*$/, "").replaceAll(".", " "));
+
+/** Every recipient's name as a list: `Ada, Mike Johnson, and Grace`. */
+export const getRecipientNames = (values: string[]) =>
+  list(values.map(getRecipientName));
 
 /** A comma-separated address list by display name: `Ada Lovelace, john`. */
 export const formatRecipients = (value?: string | null) =>

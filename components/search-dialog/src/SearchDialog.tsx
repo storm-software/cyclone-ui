@@ -657,7 +657,6 @@ export const SearchDialog = createStyledHOC(
                     aria-label={filter.label}
                     size="sm"
                     multiple={true}
-                    borderless={true}
                     flexShrink={0}
                     value={filterValues[filter.name] ?? null}
                     onValueChange={value =>

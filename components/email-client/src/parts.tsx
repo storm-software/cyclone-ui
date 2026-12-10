@@ -20,12 +20,15 @@
 
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import type { AvatarProps } from "@cyclone-ui/avatar";
-import { Avatar } from "@cyclone-ui/avatar";
+import { Avatar, AVATAR_COLORS } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { ActionButtons, Button } from "@cyclone-ui/button";
+import { ColorSwatches, formatColor } from "@cyclone-ui/color-swatches";
 import type { EmptyProps } from "@cyclone-ui/empty";
 import { Empty } from "@cyclone-ui/empty";
+import { Field } from "@cyclone-ui/field";
+import { Form } from "@cyclone-ui/form";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
   Archive,
@@ -37,6 +40,8 @@ import {
   Send,
   Trash
 } from "@cyclone-ui/icons";
+import { Input } from "@cyclone-ui/input";
+import { Modal } from "@cyclone-ui/modal";
 import type { ToggleProps } from "@cyclone-ui/toggle";
 import { Toggle, ToggleText } from "@cyclone-ui/toggle";
 import type { ToggleGroupItemProps } from "@cyclone-ui/toggle-group";
@@ -54,6 +59,8 @@ import {
   cloneElement,
   isValidElement,
   useEffect,
+  useId,
+  useLayoutEffect,
   useRef,
   useState
 } from "react";
@@ -667,6 +674,8 @@ export interface EmailClientConfirmProps {
   /** The confirm button's text, such as "Delete". */
   action: string;
   onConfirm: () => void | Promise<void>;
+  /** Where focus goes once it closes; `event.cancel()` keeps the default. */
+  onCloseAutoFocus?: (event: { cancel: () => void }) => void;
 }
 
 /**
@@ -680,13 +689,16 @@ export const EmailClientConfirm = ({
   title,
   description,
   action,
-  onConfirm
+  onConfirm,
+  onCloseAutoFocus
 }: EmailClientConfirmProps) => {
   const wide = !(useMedia()["max-lg"] ?? false);
 
   return (
     <AlertDialog theme="danger" open={open} onOpenChange={onOpenChange}>
-      <AlertDialog.Container maxWidth={wide ? "30vw" : undefined}>
+      <AlertDialog.Container
+        maxWidth={wide ? "30vw" : undefined}
+        {...({ onCloseAutoFocus } as object)}>
         <AlertDialog.Container.Icon />
         <AlertDialog.Container.Content>
           <AlertDialog.Container.Content.Heading>
@@ -745,5 +757,115 @@ export const EmailClientAvatar = ({
       details={{ items: [{ icon: Email, label: address }] }}
       {...props}
     />
+  );
+};
+
+export interface EmailClientCreateFolderModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** Creates the folder; the dialog closes once it settles. */
+  onCreate: (name: string, color?: string) => unknown;
+}
+
+/** The Create folder dialog: the folder's name and an icon color. */
+export const EmailClientCreateFolderModal = ({
+  open,
+  onOpenChange,
+  onCreate
+}: EmailClientCreateFolderModalProps) => {
+  const [color, setColor] = useState<string | null>(null);
+  // Every opening starts without a color.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setColor(null);
+    }
+  }
+  // The Form keeps its first onSubmit, so it reads the color from a ref.
+  const colorRef = useRef(color);
+  useEffect(() => {
+    colorRef.current = color;
+  });
+  const formName = `email-client-folder-${useId()}`;
+  // Opened without a trigger, focus would land on the page when it closes.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (open && typeof document !== "undefined") {
+      returnFocusRef.current = document.activeElement as HTMLElement | null;
+    }
+  }, [open]);
+
+  return (
+    <Modal open={open} onOpenChange={onOpenChange}>
+      <Modal.Frame
+        onCloseAutoFocus={(event: { cancel: () => void }) => {
+          if (returnFocusRef.current?.isConnected) {
+            event.cancel();
+            returnFocusRef.current.focus();
+          }
+        }}>
+        <Modal.Content>
+          <Modal.Header closable={true}>
+            <Modal.Title>Create folder</Modal.Title>
+          </Modal.Header>
+          <EmailClientFocusFirstField />
+          {/* React passes events up through portals: inside another form
+              (such as the Create filter drawer's), this form's submit and
+              reset would reach that one too. */}
+          <View
+            {...({
+              onSubmit: (event: Event) => event.stopPropagation(),
+              onReset: (event: Event) => event.stopPropagation()
+            } as object)}>
+            <Form
+              name={formName}
+              initialValues={{ folderName: "" }}
+              onSubmit={async ({ get, atoms }) => {
+                await onCreate(
+                  String(get(atoms.values).folderName).trim(),
+                  colorRef.current ?? undefined
+                );
+                onOpenChange(false);
+              }}>
+              <Field name="folderName" required={true}>
+                <Field.Label>Folder name</Field.Label>
+                <Input>
+                  <Input.TextBox>
+                    <Input.TextBox.Value placeholder="e.g. Projects" />
+                  </Input.TextBox>
+                </Input>
+              </Field>
+            </Form>
+          </View>
+          <View gap="lg">
+            <BodyText size="sm" color="subtle">
+              Color
+            </BodyText>
+            <ColorSwatches
+              aria-label="Folder color"
+              colors={AVATAR_COLORS}
+              value={color}
+              onChange={next => setColor(formatColor(next))}
+            />
+          </View>
+        </Modal.Content>
+        <Modal.Footer>
+          <Modal.Footer.Actions.Secondary>
+            <Button variant="quaternary" onPress={() => onOpenChange(false)}>
+              <Button.Text>Cancel</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Secondary>
+          <Modal.Footer.Actions.Primary>
+            <Button
+              variant="primary"
+              type="submit"
+              {...({ form: formName } as object)}>
+              <Button.Text>Create</Button.Text>
+            </Button>
+          </Modal.Footer.Actions.Primary>
+        </Modal.Footer>
+      </Modal.Frame>
+    </Modal>
   );
 };
