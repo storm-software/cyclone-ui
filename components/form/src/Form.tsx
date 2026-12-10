@@ -90,6 +90,10 @@ export class FormSubmitError extends Error {
  * attempt.
  */
 const useShowSubmitErrors = () => {
+  // React Compiler doesn't see `FormApi.use()` and the `.set()`s as hooks:
+  // with no inputs it cached them behind a first-render check, so re-renders
+  // skipped them and React threw (hook order changed), crashing every form.
+  "use no memo";
   const form = FormApi.use();
   const setResults = form.validationResultsFields.set();
   const setSubmitAttempts = form.submitAttempts.set();
