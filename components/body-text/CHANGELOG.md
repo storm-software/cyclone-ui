@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Body Text
 
+## [0.5.138](https://github.com/storm-software/cyclone-ui/releases/tag/body-text%400.5.138) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of various design components ([9f7b3534e](https://github.com/storm-software/cyclone-ui/commit/9f7b3534e))
+
 ## [0.5.92](https://github.com/storm-software/cyclone-ui/releases/tag/body-text%400.5.92) (11/19/2026)
 
 ### Bug Fixes

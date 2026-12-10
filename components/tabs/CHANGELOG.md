@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.145](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.145) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of various design components ([9f7b3534e](https://github.com/storm-software/cyclone-ui/commit/9f7b3534e))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.138**
+- Updated **container** to **v0.6.145**
+- Updated **heading-text** to **v0.5.139**
+- Updated **helpers** to **v0.3.140**
+
 ## [0.3.144](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.144) (12/09/2026)
 
 ### Updated Dependencies

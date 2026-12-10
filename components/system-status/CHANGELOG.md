@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - System Status
 
+## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.13) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of various design components ([9f7b3534e](https://github.com/storm-software/cyclone-ui/commit/9f7b3534e))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.138**
+- Updated **heartbeat-chart** to **v0.0.18**
+- Updated **icons** to **v0.0.141**
+- Updated **link** to **v0.5.147**
+- Updated **toggle** to **v0.0.135**
+- Updated **toggle-group** to **v0.0.135**
+
 ## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.12) (12/09/2026)
 
 ### Updated Dependencies

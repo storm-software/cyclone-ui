@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - OTP Input
 
+## [0.0.151](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.151) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up display of various design components ([9f7b3534e](https://github.com/storm-software/cyclone-ui/commit/9f7b3534e))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.150**
+- Updated **form** to **v0.9.142**
+- Updated **helpers** to **v0.3.140**
+- Updated **input** to **v0.6.150**
+
 ## [0.0.150](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.150) (12/09/2026)
 
 ### Updated Dependencies

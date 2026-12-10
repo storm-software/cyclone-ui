@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.128) (12/10/2026)
+
+### Features
+
+- **reorder:** Initial check-in of the Reorder component package ([0bfe5f881](https://github.com/storm-software/cyclone-ui/commit/0bfe5f881))
+
 ## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.124) (12/09/2026)
 
 ### Features

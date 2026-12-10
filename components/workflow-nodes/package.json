@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-nodes",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "private": false,
   "description": "Ready-made React Flow nodes for workflow builders, built on WorkflowNode: WorkflowDatabaseSchemaNode (a table: its name over a full-width WorkflowNode.Body.Content with a row per column and labeled handles on the node's edges to connect columns) and WorkflowPlaceholderNode (a dashed stand-in that turns into a node when pressed). The Cyclone UI version of React Flow UI's Database Schema and Placeholder nodes; the Labeled Group node is @cyclone-ui/workflow-group-node. Web only.",
   "repository": {

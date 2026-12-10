@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-node",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "type": "module",
   "description": "WorkflowNode, a card for React Flow custom nodes in a workflow builder: a WorkflowNode.Tag tab on its top edge that names the node's kind (such as LLM or Output) in a theme color, a WorkflowNode.Header with Icon, Heading, an optional Tag and an Actions dots menu, a `description`, a WorkflowNode.Body inset panel with a Header label and Content (such as a prompt), WorkflowNode.Chip values (such as a model), a WorkflowNode.Footer of run statistics and a WorkflowNode.Appendix card beside it. The node's surface and border, and those of its tab, tags, body and chips, take the `-hovered` colors under the pointer and the `-active` colors while selected, focused or pressed; its text and icons take their `-active` colors only. `WorkflowNode.Body` takes a `horizontalMargin`, which at 0 spans the node's full width. A `status` draws a spinning, success or error ring around the node, and WorkflowNodeTooltip shows a tooltip that keeps its size as the canvas zooms. The Cyclone UI version of React Flow UI's Base Node, Node Status Indicator, Node Appendix and Node Tooltip. Web only.",
   "repository": {

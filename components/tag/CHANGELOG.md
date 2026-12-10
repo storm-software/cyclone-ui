@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Tag
 
+## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.141) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **container** to **v0.6.145**
+- Updated **icons** to **v0.0.141**
+- Updated **ripple-animation** to **v0.0.115**
+
 ## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.140) (12/09/2026)
 
 ### Updated Dependencies
