@@ -1583,6 +1583,39 @@ Credit card fields (card number, expiry date, security code and name on card) bu
 | --- | --- | --- |
 | `../../components/credit-card-input/src/CreditCardInput.tsx` | `component` |  |
 
+## @cyclone-ui/currency-amount-input
+
+A headless currency amount input built on Input that adds a searchable currency picker in a menu, with the ISO code on its trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.
+
+- **Name:** `@cyclone-ui/currency-amount-input`
+- **Type:** `component`
+- **Version:** `0.0.1`
+
+### Dependencies
+
+- `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/helpers`: `workspace:*`
+- `@cyclone-ui/input`: `workspace:*`
+- `@cyclone-ui/search-input`: `workspace:*`
+- `@maskito/core`: `catalog:`
+- `@maskito/kit`: `^3.11.1`
+- `@tamagui/core`: `catalog:`
+- `@tamagui/text`: `catalog:`
+
+### Development Dependencies
+
+- `@cyclone-ui/field`: `workspace:*`
+- `@cyclone-ui/form`: `workspace:*`
+- `@storybook/react-vite`: `catalog:`
+- `react`: `catalog:`
+- `react-dom`: `catalog:`
+- `react-native`: `catalog:`
+
+### Files
+| Path | Type | Target |
+| --- | --- | --- |
+| `../../components/currency-amount-input/src/CurrencyAmountInput.tsx` | `component` |  |
+
 ## @cyclone-ui/data-table
 
 A data grid built on TanStack Table and the Cyclone UI Table that takes table options (columns and data) and adds sorting, faceted column filtering, client-side pagination with a configurable page size, optional row selection checkboxes, expandable rows that show details in a full-width row under them, and resizable columns. Use it to display large, interactive datasets. Helper cells add an avatar with a name, a copyable value, and a View button (or a whole View column) that opens a row's detail view through a callback or a link.

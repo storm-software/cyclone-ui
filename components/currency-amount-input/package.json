@@ -1,0 +1,59 @@
+{
+  "name": "@cyclone-ui/currency-amount-input",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A headless currency amount input built on Input that adds a searchable currency picker in a menu, with the ISO code on its trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/currency-amount-input"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/context-menu": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/search-input": "workspace:*",
+    "@maskito/core": "catalog:",
+    "@maskito/kit": "^3.11.1",
+    "@tamagui/core": "catalog:",
+    "@tamagui/text": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./CurrencyAmountInput": {
+      "import": "./dist/CurrencyAmountInput.mjs",
+      "require": "./dist/CurrencyAmountInput.cjs"
+    },
+    "./*": "./*"
+  }
+}

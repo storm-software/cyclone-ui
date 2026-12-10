@@ -68,6 +68,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Search Input](./search-input.md) | A headless search text input with a magnifying-glass icon. |
 | [OTP Input](./otp-input.md) | A one-time passcode input that renders one numeric input per digit (4 by default). |
 | [Phone Number Input](./phone-number-input.md) | A headless phone number input built on Input that adds a searchable country-code picker with flags in a menu. |
+| [Currency Amount Input](./currency-amount-input.md) | A money amount input with a searchable currency menu. The amount is masked for the selected currency's decimal places while typing and formatted for the locale on blur, and its value is a currency code with a decimal string amount. |
 | [Address Input](./address-input.md) | An address search field: a SearchInput whose suggestions come from an address search API endpoint (GET <endpoint>?q=<text> returning label/latitude/longitude options), with a map of the chosen address. |
 | [Address Map](./address-map.md) | A static map centered on an address, with a marker and the tile attribution. Shared by Address Input and Manual Address Input. |
 | [Credit Card Input](./credit-card-input.md) | Credit card fields (card number, expiry date, security code and name on card) built on Input, with a card preview that follows what is entered. |

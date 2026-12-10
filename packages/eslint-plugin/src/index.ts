@@ -4396,6 +4396,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/currency-amount-input",
+      jsx: ["CurrencyAmountInput"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/data-table",
       jsx: ["DataTable"],
       roles: []

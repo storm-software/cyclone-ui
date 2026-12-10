@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Light)."
 
 # Components
 
-189 `component` items in the component registry.
+190 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -2266,6 +2266,42 @@ Credit card fields (card number, expiry date, security code and name on card) bu
 | Prop       | Type     | Default | Required | Description                                      |
 | ---------- | -------- | ------- | -------- | ------------------------------------------------ |
 | `bankName` | `string` | —       | No       | The card issuer's name, shown in the top corner. |
+
+## @cyclone-ui/currency-amount-input
+
+A headless currency amount input built on Input that adds a searchable currency picker in a menu, with the ISO code on its trigger. While typing, the amount is masked for the selected currency's decimal places, which come from Intl.NumberFormat and can be overridden with getDecimals. On blur, it is formatted for the locale, including Indian grouping and native digits. Switching currency rounds the amount to the new precision. Its value is { currency, amount } with amount as a decimal string, never a float. It has defaultCurrency, currencies, getDecimals and locale props and TextBox (with Value) and Trigger parts. Use it on its own or inside a Field to connect it to a form.
+
+- **Name:** `@cyclone-ui/currency-amount-input`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/context-menu@0.0.139`
+- `@cyclone-ui/helpers@0.3.140`
+- `@cyclone-ui/input@0.6.150`
+- `@cyclone-ui/search-input@0.1.152`
+- `@maskito/core@^3.11.1`
+- `@maskito/kit@^3.11.1`
+- `@tamagui/core@3.3.2`
+- `@tamagui/text@3.3.2`
+
+### Files
+
+| Path                                                           | Type        | Target |
+| -------------------------------------------------------------- | ----------- | ------ |
+| `components/currency-amount-input/src/CurrencyAmountInput.tsx` | `component` | —      |
+
+### Props
+
+| Prop              | Type                                        | Default | Required | Description                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `defaultCurrency` | `string`                                    | `"USD"` | No       | ISO 4217 code of the currency used until the value has one.                                                                                                                                                        |
+| `currencies`      | `readonly string[]`                         | —       | No       | ISO 4217 codes of the currencies listed in the menu. Defaults to every currency the runtime supports (`Intl.supportedValuesOf("currency")`).                                                                       |
+| `getDecimals`     | `(currency: string) => number \| undefined` | —       | No       | The decimal places of a currency, overriding the runtime's ISO 4217 data, for example where a payment provider expects other precision, or for crypto and unit prices. Return `undefined` to keep the runtime's.   |
+| `locale`          | `string`                                    | —       | No       | The locale for currency names, symbols, number separators, and the grouping and digits of the formatted amount; the runtime's by default. Set it when rendering on a server, so the client's first render matches. |
+| `value`           | `CurrencyAmount \| null`                    | —       | No       | The controlled value, or `null` for no amount. Inside a `Field`, the field's value is used.                                                                                                                        |
+| `defaultValue`    | `CurrencyAmount \| null`                    | —       | No       | The initial value when uncontrolled and outside a `Field`.                                                                                                                                                         |
+| `onChange`        | `(value: CurrencyAmount \| null) => void`   | —       | No       | Called with the new value, or `null` when the amount is cleared. When set, the enclosing field's value is not changed.                                                                                             |
 
 ## @cyclone-ui/data-table
 
