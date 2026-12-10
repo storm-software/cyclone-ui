@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Tooltip
 
+## [0.5.147](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.147) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.139**
+- Updated **container** to **v0.6.146**
+
 ## [0.5.146](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.146) (12/10/2026)
 
 ### Updated Dependencies

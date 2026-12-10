@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.142](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.142) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Merged in the Reorder component and updated Email Client's setting to include filters ([3fb8b3ee7](https://github.com/storm-software/cyclone-ui/commit/3fb8b3ee7))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.141**
+
 ## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.141) (12/10/2026)
 
 ### Updated Dependencies

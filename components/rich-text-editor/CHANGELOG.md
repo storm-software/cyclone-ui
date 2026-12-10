@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.24) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Merged in the Reorder component and updated Email Client's setting to include filters ([3fb8b3ee7](https://github.com/storm-software/cyclone-ui/commit/3fb8b3ee7))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.139**
+- Updated **button** to **v0.6.148**
+- Updated **context-menu** to **v0.0.140**
+- Updated **icons** to **v0.0.142**
+- Updated **input** to **v0.6.151**
+- Updated **popover** to **v0.5.150**
+- Updated **scroll-view** to **v0.5.147**
+- Updated **toggle** to **v0.0.136**
+- Updated **tooltip** to **v0.5.147**
+
 ## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.23) (12/10/2026)
 
 ### Updated Dependencies

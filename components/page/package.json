@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/page",
-  "version": "0.0.143",
+  "version": "0.0.144",
   "type": "module",
   "description": "A Page layout compound component for the content of an application page. A Header holds a Breadcrumb, a Title with Meta tags beside it, a subtle Description and Actions aligned to the end of the row, and a Content area holds underlined Tabs that switch between Body sections. Every part is optional, and the layout wraps to fit any screen size.",
   "repository": {

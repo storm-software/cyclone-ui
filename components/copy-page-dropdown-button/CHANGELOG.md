@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Copy Page Dropdown Button
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.90) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.148**
+- Updated **context-menu** to **v0.0.140**
+- Updated **copy-button** to **v0.0.60**
+- Updated **dropdown-button** to **v0.0.91**
+- Updated **icons** to **v0.0.142**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.89) (12/10/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Context
 
+## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/context%400.0.42) (12/10/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.139**
+- Updated **button** to **v0.6.148**
+- Updated **circular-progress** to **v0.0.137**
+- Updated **popover** to **v0.5.150**
+- Updated **progress** to **v0.5.139**
+- Updated **text-area** to **v0.1.152**
+
 ## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/context%400.0.41) (12/10/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Tag Picker
 
+## [0.0.147](https://github.com/storm-software/cyclone-ui/releases/tag/tag-picker%400.0.147) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Merged in the Reorder component and updated Email Client's setting to include filters ([3fb8b3ee7](https://github.com/storm-software/cyclone-ui/commit/3fb8b3ee7))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.151**
+- Updated **form** to **v0.9.143**
+- Updated **helpers** to **v0.3.141**
+- Updated **input** to **v0.6.151**
+- Updated **tag** to **v0.0.142**
+
 ## [0.0.146](https://github.com/storm-software/cyclone-ui/releases/tag/tag-picker%400.0.146) (12/10/2026)
 
 ### Updated Dependencies

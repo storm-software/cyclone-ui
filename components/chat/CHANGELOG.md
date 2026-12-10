@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Chat
 
+## [0.0.34](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.34) (12/10/2026)
+
+### Bug Fixes
+
+- **monorepo:** Merged in the Reorder component and updated Email Client's setting to include filters ([3fb8b3ee7](https://github.com/storm-software/cyclone-ui/commit/3fb8b3ee7))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.31**
+- Updated **body-text** to **v0.5.139**
+- Updated **button** to **v0.6.148**
+- Updated **empty** to **v0.0.21**
+- Updated **icons** to **v0.0.142**
+- Updated **prompt-input** to **v0.0.42**
+- Updated **prompt-message** to **v0.0.42**
+- Updated **scroll-view** to **v0.5.147**
+- Updated **suggestion** to **v0.0.42**
+- Updated **trace** to **v0.0.41**
+
 ## [0.0.33](https://github.com/storm-software/cyclone-ui/releases/tag/chat%400.0.33) (12/10/2026)
 
 ### Updated Dependencies
