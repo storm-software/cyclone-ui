@@ -84,6 +84,14 @@ const CONTEXT_MENU_STYLES = `
   justify-content: center;
   text-align: center;
 }
+
+/* Once any row shows an indicator, the rest reserve its space, so text at the
+   end of the rows stays aligned. */
+[data-context-menu-content]:has([data-context-menu-item-adorned]) [data-context-menu-item]:not([data-context-menu-item-adorned]) [data-context-menu-item-group]::after {
+  content: "";
+  flex: 0 0 var(--context-menu-indicator-width);
+  margin-left: auto;
+}
 `;
 
 const ENABLED_ITEM_SELECTOR =
@@ -226,8 +234,12 @@ const ContextMenuContent = ({
   ...props
 }: ContextMenuContentProps): JSX.Element => {
   const { size, separator } = ContextMenuContext.useStyledContext();
-  const { contentHorizontalPadding, contentVerticalPadding, contentGap } =
-    getContextMenuSize(size);
+  const {
+    contentHorizontalPadding,
+    contentVerticalPadding,
+    contentGap,
+    indicatorWidth
+  } = getContextMenuSize(size);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const [narrow, setNarrow] = useState(false);
 
@@ -262,6 +274,12 @@ const ContextMenuContent = ({
       {/* Adapted to a sheet, only the children render, so they carry the
           layout, styles and keyboard navigation. */}
       <View
+        data-context-menu-content
+        style={
+          {
+            "--context-menu-indicator-width": `${indicatorWidth}px`
+          } as object
+        }
         data-context-menu-narrow={narrow ? "" : undefined}
         gap={contentGap}
         width="100%"

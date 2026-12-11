@@ -693,10 +693,11 @@ const Demo = (props: DemoProps) => {
   };
   const createFilterRule = async (
     rule: EmailClientFilterRule,
-    email: EmailClientEmail
+    email: EmailClientEmail,
+    applyToExisting: boolean
   ) => {
     await delay(400);
-    onFilterRuleSaved(rule, email);
+    onFilterRuleSaved(rule, email, applyToExisting);
     setFilterRules(list => [...list, { ...rule, id: crypto.randomUUID() }]);
   };
   const threadOf = (email: EmailClientEmail) =>
@@ -1276,6 +1277,9 @@ export const FilterRules: Story = {
       /Pick a folder/
     );
     await userEvent.click(drawer().getByRole("button", { name: "Starred" }));
+    await expect(
+      drawer().getByRole("checkbox", { name: /Apply to existing messages/ })
+    ).toHaveAttribute("aria-checked", "true");
     // A new folder becomes the one the emails move to.
     await userEvent.click(drawer().getByRole("button", { name: "New folder" }));
     const folderDialog = within(
@@ -1317,7 +1321,8 @@ export const FilterRules: Story = {
           moveTo: "vendors",
           markAs: ["starred"]
         },
-        expect.objectContaining({ subject: "Re: Q3 vendor renewal" })
+        expect.objectContaining({ subject: "Re: Q3 vendor renewal" }),
+        true
       )
     );
     await waitFor(async () =>

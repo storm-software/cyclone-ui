@@ -335,3 +335,63 @@ export const Badges: Story = {
     ).toBeLessThan(2);
   }
 };
+
+const WORKSPACES = [
+  { name: "Halcyon", seats: "24 seats" },
+  { name: "Halcyon Labs", seats: "6 seats" },
+  { name: "Personal", seats: "1 seat" }
+];
+
+/**
+ * Text at the end of each item stays aligned when one of them is selected:
+ * the other items reserve the check mark's space.
+ */
+export const TrailingText: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    const [selected, setSelected] = useState("Halcyon");
+
+    return (
+      <ContextMenu
+        {...args}
+        open={open}
+        onOpenChange={setOpen}
+        value={selected}
+        onValueChange={value => {
+          setSelected(value);
+          setOpen(false);
+        }}>
+        <ContextMenu.Trigger asChild={true}>
+          <Button>Workspace</Button>
+        </ContextMenu.Trigger>
+        <ContextMenu.Content width={320}>
+          <ContextMenu.Content.ScrollView>
+            {WORKSPACES.map(({ name, seats }) => (
+              <ContextMenu.Item key={name} aria-label={name} value={name}>
+                <ContextMenu.Item.Label>{name}</ContextMenu.Item.Label>
+                <ContextMenu.Item.Text color="subtle" fontWeight="normal">
+                  {seats}
+                </ContextMenu.Item.Text>
+              </ContextMenu.Item>
+            ))}
+          </ContextMenu.Content.ScrollView>
+        </ContextMenu.Content>
+      </ContextMenu>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const document = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Workspace" }));
+    await document.findByText("24 seats");
+    await waitFor(async () => {
+      const [first, ...rest] = WORKSPACES.map(
+        ({ seats }) => document.getByText(seats).getBoundingClientRect().right
+      );
+      for (const right of rest) {
+        await expect(Math.abs(right - first!)).toBeLessThan(1);
+      }
+    });
+  }
+};

@@ -22,7 +22,13 @@ import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
-import { ArrowsVertical, Confirm, Lock, Security } from "@cyclone-ui/icons";
+import {
+  ArrowsVertical,
+  Confirm,
+  DotsHorizontal,
+  Lock,
+  Security
+} from "@cyclone-ui/icons";
 import { CheckCircle } from "@cyclone-ui/icons/vectors/CheckCircle";
 import { SubmitButton } from "@cyclone-ui/submit-button";
 import type { ViewProps } from "@tamagui/core";
@@ -110,7 +116,7 @@ const WorkspaceTrigger = styled(View, {
   flexDirection: "row",
   alignItems: "center",
   gap: "2xl",
-  paddingVertical: "lg",
+  paddingVertical: "xl",
   paddingHorizontal: "2xl",
   cursor: "pointer",
   backgroundColor: "surface",
@@ -123,21 +129,6 @@ const WorkspaceTrigger = styled(View, {
 
 const Logo = ({ party }: { party: OAuthConsentParty }) => (
   <Avatar size="md" circular={false} name={party.name} src={party.logo} />
-);
-
-/** Three dots between the app's and the provider's logos. */
-const Link = () => (
-  <View aria-hidden={true} flexDirection="row" gap="sm">
-    {[0, 1, 2].map(index => (
-      <View
-        key={index}
-        width={4}
-        height={4}
-        borderRadius="xs"
-        backgroundColor="subtle"
-      />
-    ))}
-  </View>
 );
 
 const Heading = ({ children }: { children: ReactNode }) => (
@@ -157,8 +148,8 @@ const Detail = ({
   children,
   ...props
 }: ViewProps & { icon: ReactNode }) => (
-  <View flexDirection="row" alignItems="flex-start" gap="lg" {...props}>
-    <Text display="flex" color="subtle" marginTop={2} flexShrink={0}>
+  <View flexDirection="row" alignItems="center" gap="2xl" {...props}>
+    <Text display="flex" color="subtle" flexShrink={0}>
       {icon}
     </Text>
     <BodyText size="sm" color="subtle">
@@ -209,7 +200,7 @@ export const OAuthConsent = ({
       borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
       borderRadius={fullScreen ? 0 : "container"}
-      backgroundColor="elevated"
+      backgroundColor="surface"
       {...props}>
       {authorized ? (
         <View role="status" alignItems="center" gap="5xl">
@@ -235,21 +226,21 @@ export const OAuthConsent = ({
           <View gap="4xl" alignItems="center">
             <View flexDirection="row" alignItems="center" gap="2xl">
               <Logo party={app} />
-              <Link />
+              <DotsHorizontal color="subtle" />
               <Logo party={provider} />
             </View>
-            <View alignItems="center" gap="lg">
+            <View alignItems="center" gap="2xl">
               <Heading>
                 {app.name} wants access to your {provider.name}
                 {workspaces.length > 0 ? " workspace" : " account"}
               </Heading>
               <BodyText size="sm" color="subtle" textAlign="center">
-                Review what {app.name} will be able to do before you continue.
+                Please review the level of access you will grant to {app.name} before you continue.
               </BodyText>
             </View>
           </View>
           {workspace ? (
-            <View gap="lg">
+            <View gap="xl">
               <BodyText
                 id={labelId}
                 render="span"
@@ -335,7 +326,9 @@ export const OAuthConsent = ({
               margin={0}
               padding="4xl"
               borderRadius="lg"
-              backgroundColor="secondary">
+              borderWidth={1}
+              borderColor="hairline"
+              backgroundColor="elevated">
               {scopes.map(scope => (
                 <View
                   key={scope.title}
@@ -344,11 +337,7 @@ export const OAuthConsent = ({
                   alignItems="flex-start"
                   gap="2xl">
                   <Text display="flex" theme="success" marginTop={3}>
-                    <Confirm
-                      aria-hidden={true}
-                      size={14}
-                      color="primary"
-                    />
+                    <Confirm aria-hidden={true} size={14} color="primary" />
                   </Text>
                   <View flex={1} minWidth={0} gap="xs">
                     <BodyText size="sm" color="emphasis" fontWeight="medium">
@@ -365,7 +354,7 @@ export const OAuthConsent = ({
             </View>
           ) : null}
           {note ? (
-            <Detail icon={<Security size={14} color="currentColor" />}>
+            <Detail icon={<Security size={24} color="currentColor" variant="filled" />}>
               {note}
             </Detail>
           ) : null}
@@ -393,7 +382,7 @@ export const OAuthConsent = ({
             </View>
             {redirectTo ? (
               <Detail
-                icon={<Lock size={12} color="currentColor" />}
+                icon={<Lock size={16} color="currentColor" variant="filled" />}
                 alignSelf="center"
                 alignItems="center">
                 Redirects to {redirectTo}

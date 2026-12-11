@@ -132,6 +132,9 @@
       "path": "../chat"
     },
     {
+      "path": "../checkbox"
+    },
+    {
       "path": "../button"
     },
     {

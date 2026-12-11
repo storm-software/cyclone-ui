@@ -26,6 +26,7 @@
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/chat": "workspace:*",
+    "@cyclone-ui/checkbox": "workspace:*",
     "@cyclone-ui/collapsible": "workspace:*",
     "@cyclone-ui/color-swatches": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",

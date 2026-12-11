@@ -3513,6 +3513,9 @@ importers:
       '@cyclone-ui/chat':
         specifier: workspace:*
         version: link:../chat
+      '@cyclone-ui/checkbox':
+        specifier: workspace:*
+        version: link:../checkbox
       '@cyclone-ui/collapsible':
         specifier: workspace:*
         version: link:../collapsible

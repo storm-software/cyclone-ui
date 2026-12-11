@@ -659,10 +659,12 @@ export interface EmailClientListProps
    * Shows a Create filter button on hover, which opens a drawer to create a
    * filter rule starting from the email's sender. Return a promise to show
    * "Saving..." until it settles; if it rejects, its message shows.
+   * `applyToExisting` is the drawer's "Apply to existing messages" checkbox.
    */
   onCreateFilterRule?: (
     rule: EmailClientFilterRule,
-    email: EmailClientEmail
+    email: EmailClientEmail,
+    applyToExisting: boolean
   ) => void | Promise<void>;
   /** The folders a filter rule can move emails to. */
   folders?: EmailClientFolder[];
@@ -832,9 +834,9 @@ export const List = ({
           email={filtering}
           folders={folders}
           onCreateFolder={onCreateFolder}
-          onSave={async rule => {
+          onSave={async (rule, applyToExisting) => {
             if (filtering) {
-              await onCreateFilterRule(rule, filtering);
+              await onCreateFilterRule(rule, filtering, applyToExisting);
             }
           }}
         />

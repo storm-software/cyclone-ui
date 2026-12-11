@@ -72,6 +72,11 @@ export interface EmailClientSettingsValues {
    * filters have no `id`; deleted ones are left out.
    */
   filterRules?: EmailClientFilterRule[];
+  /**
+   * The new filters (also in `filterRules`) to run on the emails already
+   * received, once they're saved. Each is listed for one save only.
+   */
+  applyFilterRules?: EmailClientFilterRule[];
   /** The values of custom fields passed as `children`, by field name. */
   [name: string]: unknown;
 }
@@ -209,6 +214,8 @@ const SignatureCard = () => {
 // The form keeps the filters' order (the Reorder field's value, by key) and,
 // apart from the fields, the filters themselves by key.
 const FILTER_DATA = "filterRuleData";
+// The keys of the new filters to run on existing emails once saved.
+const FILTER_APPLY = "filterRuleApply";
 type FilterRules = Record<string, EmailClientFilterRule>;
 
 interface FiltersCardProps {
@@ -236,11 +243,17 @@ const FiltersCard = ({
   const deletingRef = useRef<string | null>(null);
   const addRef = useRef<TamaguiElement>(null);
 
-  const update = (next: { order?: string[]; rules?: FilterRules }) =>
+  const apply = (values[FILTER_APPLY] as string[] | undefined) ?? [];
+  const update = (next: {
+    order?: string[];
+    rules?: FilterRules;
+    apply?: string[];
+  }) =>
     setValues(previous => ({
       ...previous,
       ...(next.order && { filterRules: next.order }),
-      ...(next.rules && { [FILTER_DATA]: next.rules })
+      ...(next.rules && { [FILTER_DATA]: next.rules }),
+      ...(next.apply && { [FILTER_APPLY]: next.apply })
     }));
   const open = (key: string | null) => {
     setEditing(key);
@@ -367,7 +380,7 @@ const FiltersCard = ({
           rule={editing === null ? null : rules[editing]}
           folders={folders}
           onCreateFolder={onCreateFolder}
-          onSave={rule => {
+          onSave={(rule, applyToExisting) => {
             if (editing !== null) {
               update({
                 rules: { ...rules, [editing]: { ...rules[editing], ...rule } }
@@ -377,7 +390,8 @@ const FiltersCard = ({
             const key = `new-${(nextKeyRef.current += 1)}`;
             update({
               order: [...order, key],
-              rules: { ...rules, [key]: { ...rule, enabled: true } }
+              rules: { ...rules, [key]: { ...rule, enabled: true } },
+              ...(applyToExisting && { apply: [...apply, key] })
             });
           }}
         />
@@ -475,27 +489,38 @@ const SettingsRoot = ({
               signature
             }}
             resetOnSubmit={false}
-            onSubmit={async ({ get, atoms }) => {
+            onSubmit={async ({ get, set, atoms }) => {
               // The address is shown read only, not saved.
               const {
                 email: _email,
                 filterRules: order,
                 [FILTER_DATA]: rules,
+                [FILTER_APPLY]: apply,
                 ...values
               } = get(atoms.values);
+              const toRules = (keys: string[]) =>
+                keys.flatMap(key => (rules as FilterRules)[key] ?? []);
+              const keys = (order as string[] | null) ?? [];
               setSaving(true);
               try {
                 await onSave({
                   ...values,
                   ...(filterRules && {
-                    filterRules: ((order as string[] | null) ?? []).flatMap(
-                      key => (rules as FilterRules)[key] ?? []
+                    filterRules: toRules(keys),
+                    applyFilterRules: toRules(
+                      keys.filter(key =>
+                        (apply as string[] | undefined)?.includes(key)
+                      )
                     )
                   }),
                   displayName: String(values.displayName ?? "").trim(),
                   agentPrompt: String(values.agentPrompt ?? "").trim(),
                   signature: String(values.signature ?? "")
                 });
+                set(atoms.values, previous => ({
+                  ...previous,
+                  [FILTER_APPLY]: []
+                }));
               } finally {
                 setSaving(false);
               }

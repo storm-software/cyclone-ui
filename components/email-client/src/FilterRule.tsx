@@ -24,6 +24,7 @@
 import { Alert } from "@cyclone-ui/alert";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { Checkbox } from "@cyclone-ui/checkbox";
 import { Drawer } from "@cyclone-ui/drawer";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
@@ -344,9 +345,12 @@ const Conditions = ({
 const Actions = ({
   folders,
   attempted,
+  creating: isNew,
   onCreateFolder
 }: {
   folders: EmailClientFolder[];
+  /** A new filter, which can also run on the emails already received. */
+  creating: boolean;
   /** Next was pressed on this step: say what's missing until it's picked. */
   attempted: boolean;
   onCreateFolder?: EmailClientCreateFolder;
@@ -425,6 +429,16 @@ const Actions = ({
           Pick a folder to move the emails to, or something to mark them as.
         </BodyText>
       ) : null}
+      {isNew ? (
+        <Field name="applyToExisting" size="sm">
+          <View flexDirection="row" alignItems="center" gap="lg">
+            <Checkbox />
+            <Field.Label paddingBottom={0}>
+              Apply to existing messages
+            </Field.Label>
+          </View>
+        </Field>
+      ) : null}
     </View>
   );
 };
@@ -432,9 +446,11 @@ const Actions = ({
 /** The rule's name, conditions and actions as a list of terms. */
 const Preview = ({
   rule,
-  folders
+  folders,
+  applyToExisting
 }: {
   rule: EmailClientFilterRule;
+  applyToExisting: boolean;
   folders: EmailClientFolder[];
 }) => {
   const marks = EMAIL_CLIENT_FILTER_RULE_MARKS.filter(([value]) =>
@@ -478,7 +494,8 @@ const Preview = ({
         rule.moveTo
           ? `Move to ${folders.find(folder => folder.id === rule.moveTo)?.name ?? getFolderName(rule.moveTo)}`
           : null,
-        marks.length > 0 ? `Mark as ${marks.join(", ")}` : null
+        marks.length > 0 ? `Mark as ${marks.join(", ")}` : null,
+        applyToExisting ? "Apply to existing messages" : null
       ]
         .filter(Boolean)
         .map(text => (
@@ -529,6 +546,7 @@ interface StepsProps {
   onIdsChange: (ids: string[]) => void;
   folders: EmailClientFolder[];
   actionsAttempted: boolean;
+  creating: boolean;
   onCreateFolder?: EmailClientCreateFolder;
   error: string | null;
 }
@@ -540,6 +558,7 @@ const Steps = ({
   onIdsChange,
   folders,
   actionsAttempted,
+  creating,
   onCreateFolder,
   error
 }: StepsProps) => {
@@ -593,6 +612,7 @@ const Steps = ({
           <Actions
             folders={folders}
             attempted={actionsAttempted}
+            creating={creating}
             onCreateFolder={onCreateFolder}
           />
         </Stepper.Content.Item>
@@ -609,7 +629,11 @@ const Steps = ({
                 </Alert.Content>
               </Alert>
             ) : null}
-            <Preview rule={toRule(values, ids)} folders={folders} />
+            <Preview
+              rule={toRule(values, ids)}
+              folders={folders}
+              applyToExisting={values.applyToExisting === true}
+            />
           </View>
         </Stepper.Content.Item>
       </Stepper.Content>
@@ -635,8 +659,14 @@ export interface EmailClientFilterRuleDrawerProps {
   /**
    * Saves the filter. Return a promise to show "Saving..." until it settles;
    * if it rejects, its message shows and the drawer stays open.
+   * `applyToExisting` is whether to run a new filter on the emails already
+   * received too (the Actions step's checkbox, checked to start with); it's
+   * always `false` for an edited one.
    */
-  onSave: (rule: EmailClientFilterRule) => void | Promise<void>;
+  onSave: (
+    rule: EmailClientFilterRule,
+    applyToExisting: boolean
+  ) => void | Promise<void>;
   /**
    * Shows a New folder button under Move to, which opens the Create folder
    * dialog. Return the new folder's id to move the emails to it.
@@ -699,7 +729,8 @@ const FilterRuleForm = ({
           match: "all",
           ...newCondition("0", email ? parseAddress(email.sender).address : ""),
           moveTo: "",
-          markAs: []
+          markAs: [],
+          applyToExisting: true
         }
   );
 
@@ -710,7 +741,8 @@ const FilterRuleForm = ({
   >(async () => {});
   useEffect(() => {
     submitRef.current = async ({ get, set, atoms }) => {
-      const rule = toRule(get(atoms.values), ids);
+      const values = get(atoms.values);
+      const rule = toRule(values, ids);
       const missing = getFilterRuleStep(rule);
       if (step === "actions" && missing === "actions") {
         setActionsAttempted(true);
@@ -731,7 +763,7 @@ const FilterRuleForm = ({
       setSaving(true);
       setError(null);
       try {
-        await onSave(rule);
+        await onSave(rule, values.applyToExisting === true);
         onOpenChange(false);
       } catch (caught) {
         setError(
@@ -765,6 +797,7 @@ const FilterRuleForm = ({
             onIdsChange={setIds}
             folders={targets}
             actionsAttempted={actionsAttempted}
+            creating={!rule}
             onCreateFolder={onCreateFolder}
             error={error}
           />

@@ -449,11 +449,13 @@ export interface EmailClientThreadProps extends ViewProps {
    * Shows a Create filter button, which opens a drawer to create a filter
    * rule starting from the sender of the last email received in the
    * conversation. Return a promise to show "Saving..." until it settles; if
-   * it rejects, its message shows.
+   * it rejects, its message shows. `applyToExisting` is the drawer's "Apply to existing
+   * messages" checkbox.
    */
   onCreateFilterRule?: (
     rule: EmailClientFilterRule,
-    email: EmailClientEmail
+    email: EmailClientEmail,
+    applyToExisting: boolean
   ) => void | Promise<void>;
   /**
    * Shows a New folder button in the Create filter drawer, under Move to.
@@ -871,7 +873,9 @@ export const Thread = ({
           email={replyTo}
           folders={folders.length > 0 ? folders : undefined}
           onCreateFolder={onCreateFolder}
-          onSave={rule => onCreateFilterRule(rule, replyTo)}
+          onSave={(rule, applyToExisting) =>
+            onCreateFilterRule(rule, replyTo, applyToExisting)
+          }
         />
       ) : null}
       <Modal
