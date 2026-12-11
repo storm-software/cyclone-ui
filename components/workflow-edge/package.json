@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-edge",
-  "version": "0.0.23",
+  "version": "0.0.24",
   "type": "module",
   "description": "Custom React Flow edges for workflow builders in the Cyclone theme's colors: WorkflowButtonEdge (a button, such as remove, at the edge's midpoint), WorkflowDataEdge (a label that shows a value from the source node's data and follows it) and WorkflowAnimatedSvgEdge (a dot or a package that moves along the edge, forward, backward or back and forth). Their labels follow the edge's hovered and active colors (their text, and the animated shapes, its active colors) and stay above a selected edge. Each takes bezier, smoothstep, step or straight paths; getWorkflowEdgePath picks one. The Cyclone UI version of React Flow UI's Edge with Button, Edge with Node Data and Animated SVG Edge. Web only.",
   "repository": {
