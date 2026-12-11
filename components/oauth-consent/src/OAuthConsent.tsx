@@ -358,10 +358,10 @@ export const OAuthConsent = ({
               {note}
             </Detail>
           ) : null}
-          <View gap="3xl">
+          <View gap="6xl">
             {/* Equal halves in a row; stacked, Authorize first, on small
                 screens, where the row can't fit both labels. */}
-            <View flexDirection="row max-sm:column-reverse" gap="2xl">
+            <View flexDirection="row max-sm:column-reverse" gap="4xl">
               <Button
                 variant="quaternary"
                 flexBasis="zero max-sm:auto"
