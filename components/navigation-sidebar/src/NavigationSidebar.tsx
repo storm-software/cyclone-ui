@@ -331,7 +331,10 @@ const NavigationSidebarItemFrame = styled(View, {
   paddingVertical: "xl",
   borderRadius: "lg",
   cursor: "pointer",
-  backgroundColor: "transparent hover:secondary-hovered press:secondary-active",
+  // Stacking context so the hover fill (zIndex -1) sits behind the content.
+  position: "relative",
+  zIndex: 0,
+  backgroundColor: "transparent",
   borderWidth: 0,
   boxShadow: "focus-visible:ring-offset",
   outlineWidth: 0,
@@ -351,6 +354,22 @@ const NavigationSidebarItemFrame = styled(View, {
       }
     }
   } as const
+});
+
+// Wipes in from the left on hover and back out on leave.
+const NavigationSidebarItemHover = styled(View, {
+  displayName: "NavigationSidebarItemHover",
+  position: "absolute",
+  top: 0,
+  bottom: 0,
+  left: 0,
+  zIndex: -1,
+  width: "0% group-hover/navigationSidebarItem:100%",
+  borderRadius: "lg",
+  backgroundColor:
+    "secondary-hovered group-press/navigationSidebarItem:secondary-active",
+  pointerEvents: "none",
+  transition: "width 250ms ease-out, background-color 150ms"
 });
 
 const NavigationSidebarItemEnd = styled(Text, {
@@ -400,6 +419,7 @@ const NavigationSidebarItem = createStyledHOC(
   ) => (
     <NavigationSidebarItemFrame
       ref={forwardedRef}
+      group="navigationSidebarItem"
       {...(href && !disabled
         ? { href }
         : { render: "button", role: "button", type: "button" })}
@@ -409,6 +429,7 @@ const NavigationSidebarItem = createStyledHOC(
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : undefined}
       {...props}>
+      {active ? null : <NavigationSidebarItemHover aria-hidden={true} />}
       {icon ? (
         <NavigationSidebarIcon active={active}>{icon}</NavigationSidebarIcon>
       ) : null}

@@ -183,6 +183,23 @@ export const Disabled: Story = {
   }
 };
 
+export const OnlySuggestionsAllowed: Story = {
+  args: {
+    allowAllValues: false,
+    description: "Only fruits from the list can be added"
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("combobox");
+
+    await userEvent.type(input, "Dragon fruit{Enter}");
+    await expect(canvas.queryByText("Dragon fruit")).not.toBeInTheDocument();
+
+    await userEvent.type(input, "mango{Enter}");
+    await expect(canvas.getByText("Mango")).toBeInTheDocument();
+  }
+};
+
 export const Floating: Story = {
   args: {
     labelVariant: "floating",

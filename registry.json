@@ -2579,6 +2579,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Admin.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Ai.tsx",
           "type": "registry:component"
         },
@@ -5984,6 +5988,10 @@
         },
         {
           "path": "components/icons/src/icons/Oxc.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Package.tsx",
           "type": "registry:component"
         },
         {

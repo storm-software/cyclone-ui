@@ -54,6 +54,12 @@ type Story = StoryObj<BannerStoryArgs>;
 
 export const Base: Story = {};
 
+export const AnimatedBorder: Story = {
+  args: {
+    animatedBorder: true
+  }
+};
+
 export const Brand: Story = {
   args: {
     type: "brand"

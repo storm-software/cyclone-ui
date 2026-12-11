@@ -2653,6 +2653,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/AccountRemove.tsx` | `component` |  |
 | `../../components/icons/src/icons/AccountSmall.tsx` | `component` |  |
 | `../../components/icons/src/icons/Ad.tsx` | `component` |  |
+| `../../components/icons/src/icons/Admin.tsx` | `component` |  |
 | `../../components/icons/src/icons/Ai.tsx` | `component` |  |
 | `../../components/icons/src/icons/AiAgent.tsx` | `component` |  |
 | `../../components/icons/src/icons/AiGenerate2.tsx` | `component` |  |
@@ -3505,6 +3506,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/icons/Outbox.tsx` | `component` |  |
 | `../../components/icons/src/icons/Owasp.tsx` | `component` |  |
 | `../../components/icons/src/icons/Oxc.tsx` | `component` |  |
+| `../../components/icons/src/icons/Package.tsx` | `component` |  |
 | `../../components/icons/src/icons/Paintbrush.tsx` | `component` |  |
 | `../../components/icons/src/icons/PaintbrushVertical.tsx` | `component` |  |
 | `../../components/icons/src/icons/PaintDrop.tsx` | `component` |  |

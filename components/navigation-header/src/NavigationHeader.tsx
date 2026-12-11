@@ -240,7 +240,7 @@ const NavigationHeaderBar = styled(View, {
   boxSizing: "border-box",
   marginHorizontal: "auto",
   paddingHorizontal: "8xl max-md:4xl",
-  paddingVertical: "lg max-md:md",
+  paddingVertical: "xl max-md:lg",
   alignItems: "center",
   flexDirection: "row",
   // Tight on compact screens so logo, search and menu fit in 320px.

@@ -30,6 +30,41 @@ import { useCallback, useEffect, useId, useMemo, useState } from "react";
 const NO_VALUES: string[] = [];
 const NO_SUGGESTIONS: readonly string[] = [];
 
+// Drop typed text that isn't a suggestion. A rejected edit (a suggestion
+// swapped for free text) keeps the current list.
+const withoutCustomValues = (
+  next: readonly string[],
+  current: readonly string[],
+  suggestions: readonly string[]
+): readonly string[] => {
+  let rejected = false;
+  const resolved: string[] = [];
+
+  for (const item of next) {
+    if (current.includes(item)) {
+      resolved.push(item);
+      continue;
+    }
+
+    const match = suggestions.find(
+      suggestion =>
+        suggestion.toLocaleLowerCase() === item.trim().toLocaleLowerCase()
+    );
+    if (match && !resolved.includes(match)) {
+      resolved.push(match);
+      continue;
+    }
+
+    rejected = true;
+  }
+
+  if (rejected && current.some(item => !resolved.includes(item))) {
+    return current;
+  }
+
+  return resolved;
+};
+
 const renderSuggestionText = (suggestion: string, query: string) => (
   <ContextMenu.Item.Text whiteSpace="nowrap" color="ink">
     {highlightMatches(suggestion, query)}
@@ -70,6 +105,14 @@ export interface MultiInputOwnProps {
    * @defaultValue the suggestion on one line, with the typed words highlighted
    */
   renderSuggestion?: (suggestion: string, query: string) => ReactNode;
+
+  /**
+   * Allow values that are not in the suggestions list. When false, Enter,
+   * paste, and blur only add a suggestion (matched without regard to case).
+   *
+   * @defaultValue true
+   */
+  allowAllValues?: boolean;
 }
 
 export type MultiInputProps = Omit<
@@ -88,6 +131,7 @@ const MultiInputImpl = createStyledHOC(
       value: valueProp,
       defaultValue,
       onChange: onChangeProp,
+      allowAllValues = true,
       ...props
     }: MultiInputProps,
     forwardedRef
@@ -111,10 +155,29 @@ const MultiInputImpl = createStyledHOC(
     // `TagPicker` also passes its changes to the field.
     const handleChange = useCallback(
       (next: string[]) => {
-        setUncontrolledValues(next);
-        onChangeProp?.(next);
+        const resolved = allowAllValues
+          ? next
+          : withoutCustomValues(next, values, suggestions);
+        // TagPicker writes the typed text into the field before this runs.
+        if (
+          formControl &&
+          (resolved.length !== next.length ||
+            resolved.some((item, index) => item !== next[index]))
+        ) {
+          formControl.onChange?.(resolved);
+        }
+
+        if (
+          resolved.length === values.length &&
+          resolved.every((item, index) => item === values[index])
+        ) {
+          return;
+        }
+
+        setUncontrolledValues(resolved as string[]);
+        onChangeProp?.(resolved as string[]);
       },
-      [onChangeProp]
+      [allowAllValues, formControl, onChangeProp, suggestions, values]
     );
 
     const listBoxId = `${useId()}-suggestions`;
@@ -281,8 +344,9 @@ const MultiInputImpl = createStyledHOC(
  * click to add, Escape to dismiss).
  *
  * @remarks
- * Enter adds the typed text as is, so values aren't limited to the
- * suggestions; ArrowDown in an empty text box lists every suggestion left.
+ * Enter adds the typed text as is unless `allowAllValues` is false, in which
+ * case only a suggestion is added. ArrowDown in an empty text box lists every
+ * suggestion left.
  * Uncontrolled on its own (or controlled with `value`/`onChange`); wrap it in
  * a `Field` to connect it to a form.
  */

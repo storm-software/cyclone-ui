@@ -679,7 +679,8 @@ export const FileManager = ({
     typeOfPicker: "file",
     mediaTypes: ["All"],
     multiple: true,
-    onPick: ({ webFiles }: { webFiles: File[] }) => startUpload(webFiles ?? [])
+    onPick: ({ webFiles }: { webFiles: File[] | null }) =>
+      startUpload(webFiles ?? [])
   });
   // The folder only takes drops: the Upload button opens the picker from the
   // keyboard. So it isn't focusable, and react-dropzone's focus and key

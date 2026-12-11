@@ -26,6 +26,7 @@ import { AccountDelete } from "./icons/AccountDelete";
 import { AccountRemove } from "./icons/AccountRemove";
 import { AccountSmall } from "./icons/AccountSmall";
 import { Ad } from "./icons/Ad";
+import { Admin } from "./icons/Admin";
 import { Ai } from "./icons/Ai";
 import { AiAgent } from "./icons/AiAgent";
 import { AiGenerate2 } from "./icons/AiGenerate2";
@@ -878,6 +879,7 @@ import { OrganizationChart } from "./icons/OrganizationChart";
 import { Outbox } from "./icons/Outbox";
 import { Owasp } from "./icons/Owasp";
 import { Oxc } from "./icons/Oxc";
+import { Package } from "./icons/Package";
 import { Paintbrush } from "./icons/Paintbrush";
 import { PaintbrushVertical } from "./icons/PaintbrushVertical";
 import { PaintDrop } from "./icons/PaintDrop";
@@ -1216,6 +1218,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   AccountRemove,
   AccountSmall,
   Ad,
+  Admin,
   Ai,
   AiAgent,
   AiGenerate2,
@@ -2068,6 +2071,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Outbox,
   Owasp,
   Oxc,
+  Package,
   Paintbrush,
   PaintbrushVertical,
   PaintDrop,

@@ -81,6 +81,36 @@ export type BannerProps = Omit<ContainerProps, "variant"> & {
    * `<TopographicBackground />` or an SVG.
    */
   chromeBackground?: ReactNode;
+
+  /**
+   * On hover, a glowing line sweeps out from the center along the bottom
+   * border (as on effect.website).
+   */
+  animatedBorder?: boolean;
+};
+
+/** The `animatedBorder` glow, drawn over the bottom border. */
+const BannerBorderGlow = () => {
+  const foreground = useBannerForeground();
+
+  return (
+    <View
+      aria-hidden={true}
+      position="absolute"
+      left={0}
+      right={0}
+      bottom={-1}
+      height={1}
+      pointerEvents="none"
+      transition="500ms ease-out"
+      opacity="0 group-hover/banner:1"
+      scaleX="0 group-hover/banner:1"
+      style={{
+        backgroundImage: `linear-gradient(90deg, transparent, var(--${foreground}), transparent)`,
+        boxShadow: `0 0 8px var(--${foreground})`
+      }}
+    />
+  );
 };
 
 const BannerFrame = ({
@@ -90,6 +120,7 @@ const BannerFrame = ({
   onDismiss,
   chromeColor,
   chromeBackground,
+  animatedBorder,
   ...props
 }: BannerProps) => {
   const [dismissed, setDismissed] = useState(false);
@@ -123,7 +154,8 @@ const BannerFrame = ({
                 // An explicit color beats the variant's.
                 {...(chromeColor && { backgroundColor: chromeColor as never })}
                 // Positions the `chromeBackground` layer.
-                position="relative">
+                position="relative"
+                {...(animatedBorder && { group: "banner" as never })}>
                 {chromeBackground ? (
                   <View
                     aria-hidden={true}
@@ -148,6 +180,7 @@ const BannerFrame = ({
                   paddingHorizontal="10xl">
                   {children}
                 </XStack>
+                {animatedBorder ? <BannerBorderGlow /> : null}
               </Container>
             </View>
           )}

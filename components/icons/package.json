@@ -107,6 +107,10 @@
       "import": "./dist/icons/Ad.mjs",
       "require": "./dist/icons/Ad.cjs"
     },
+    "./icons/Admin": {
+      "import": "./dist/icons/Admin.mjs",
+      "require": "./dist/icons/Admin.cjs"
+    },
     "./icons/Ai": {
       "import": "./dist/icons/Ai.mjs",
       "require": "./dist/icons/Ai.cjs"
@@ -3514,6 +3518,10 @@
     "./icons/Oxc": {
       "import": "./dist/icons/Oxc.mjs",
       "require": "./dist/icons/Oxc.cjs"
+    },
+    "./icons/Package": {
+      "import": "./dist/icons/Package.mjs",
+      "require": "./dist/icons/Package.cjs"
     },
     "./icons/Paintbrush": {
       "import": "./dist/icons/Paintbrush.mjs",
