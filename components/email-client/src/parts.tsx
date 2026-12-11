@@ -57,7 +57,9 @@ import type {
 } from "react";
 import {
   cloneElement,
+  createContext,
   isValidElement,
+  use,
   useEffect,
   useId,
   useLayoutEffect,
@@ -732,6 +734,19 @@ export const EmailClientConfirm = ({
   );
 };
 
+/** Picture URLs by lowercase address: the client's `pictures`. */
+export const EmailClientPicturesContext = createContext<
+  Readonly<Record<string, string>>
+>({});
+
+/** Looks up the picture of a mailbox (`Name <address>` or a bare address). */
+export const useEmailClientPictures = () => {
+  const pictures = use(EmailClientPicturesContext);
+
+  return (mailbox: string): string | undefined =>
+    pictures[parseAddress(mailbox).address.toLowerCase()];
+};
+
 export interface EmailClientAvatarProps extends Omit<
   AvatarProps,
   "name" | "details"
@@ -741,17 +756,20 @@ export interface EmailClientAvatarProps extends Omit<
 }
 
 /**
- * A person's avatar from their mailbox: initials of the display name (or the
- * address's local part), and a details card with the address on hover.
+ * A person's avatar from their mailbox: their picture (the client's
+ * `pictures`), else initials of the display name (or the address's local
+ * part), and a details card with the address on hover.
  */
 export const EmailClientAvatar = ({
   mailbox,
   ...props
 }: EmailClientAvatarProps) => {
   const { name, address } = parseAddress(mailbox);
+  const picture = useEmailClientPictures();
 
   return (
     <Avatar
+      src={picture(mailbox)}
       name={name ?? getLocalPart(address)}
       details={{ items: [{ icon: Email, label: address }] }}
       {...props}

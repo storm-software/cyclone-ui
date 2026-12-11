@@ -181,7 +181,7 @@ export interface DataTableProps<TData extends RowData> extends TableProps {
 
   /**
    * Adds a trailing column whose button opens a menu of these actions, or of
-   * the actions returned for each row.
+   * the actions returned for each row. Rows without any actions show no button.
    */
   rowActions?:
     DataTableRowAction[] | ((row: Row<TData>) => DataTableRowAction[]);
@@ -281,6 +281,10 @@ const DataTableRowActions = <TData extends RowData>({
   onAction?: (value: string, row: Row<TData>) => void;
 }) => {
   const [open, setOpen] = useState(false);
+
+  if (actions.length === 0) {
+    return null;
+  }
 
   return (
     <View width="100%" alignItems="flex-end" justifyContent="center">

@@ -119,6 +119,20 @@ export const Icon: Story = {
   args: { src: undefined, name: undefined }
 };
 
+/** A picture has no fallback, or its color, behind its transparent parts. */
+export const TransparentImage: Story = {
+  args: {
+    src: `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="50"/><path d="M55 15 25 55h22l-4 30 32-42H52z" fill="#fff"/></svg>')}`,
+    circular: false
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("img", { name: "Ada Lovelace" }).tagName
+    ).toBe("IMG");
+  }
+};
+
 export const BrokenImage: Story = {
   args: { src: "https://example.invalid/missing.png" }
 };
@@ -295,9 +309,8 @@ export const GroupMax: Story = {
     await expect(group.getByRole("img", { name: "4 more" })).toHaveTextContent(
       "+4"
     );
-    // A photo avatar is two images (the photo and its fallback) while it loads.
     await expect(
-      group.getAllByRole("img", { name: "Grace Hopper" })[0]
+      group.getByRole("img", { name: "Grace Hopper" })
     ).toBeVisible();
     await expect(
       group.queryAllByRole("img", { name: "Linus Torvalds" })

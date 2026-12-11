@@ -20,7 +20,7 @@ component:
 - undo and redo;
 - an optional `status`, such as "Saving…" or "Saved".
 
-The document sits in a centered column (672px at most), under an optional `header` such as a title and byline. The footer counts the words and characters, estimates the reading time, and notes that Markdown shortcuts are on.
+The document fills the editor's width, under an optional `header` such as a title and byline. The footer counts the words and characters, estimates the reading time, and notes that Markdown shortcuts are on.
 
 `RichTextEditor` is web only: Tiptap edits the browser's DOM. It renders on the client, so server rendering shows the frame and toolbar with an empty page.
 
@@ -116,7 +116,7 @@ The editor reads HTML through its schema, so anything else it is given, such as 
 | Toggles      | [Toggle](./toggle.md)s named Bold, Italic, Strikethrough, Code, and Link, with tooltips        | Pressed where the selection has the format.                                  |
 | Link popover | A [Popover](./popover.md) with a text box named "Link URL", Apply, and Remove                  | Sets or removes the selection's link.                                        |
 | Status       | A `status` region at the end of the toolbar                                                    | Announces changes such as "Saving…" and "Saved".                             |
-| Page         | A [Scroll View](./scroll-view.md) with the `header` above a `textbox`                          | The document, centered at 672px wide.                                        |
+| Page         | A [Scroll View](./scroll-view.md) with the `header` above a `textbox`                          | The document, filling the editor's width.                                    |
 | Footer       | A `<footer>` with the word, character and reading-time counts, and "Markdown shortcuts are on" | Counts the document. Read-only editors leave out the shortcut note.          |
 
 ## Accessibility

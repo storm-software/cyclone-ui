@@ -127,6 +127,8 @@ export interface EmailClientMailbox {
   id: string;
   email: string;
   name: string;
+  /** Its picture's URL, in place of initials. */
+  image?: string | null;
 }
 
 /** What a compose form sends or saves as a draft. */

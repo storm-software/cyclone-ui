@@ -127,7 +127,7 @@ const LEVELS: { value: LevelFilter; label: string }[] = [
 const LEVEL_COLORS: Record<RunLogLevel, { theme?: string; color: string }> = {
   error: { theme: "danger", color: "primary" },
   warn: { theme: "warning", color: "primary" },
-  info: { color: "subtle" },
+  info: { theme: "info", color: "primary" },
   debug: { color: "subtle" }
 };
 
@@ -153,7 +153,7 @@ const StatusIcon = ({
   <Text
     display="flex"
     theme={
-      status === "error" ? "danger" : status === "done" ? "success" : undefined
+      status === "error" ? "danger" : undefined
     }
     color={status === "error" || status === "done" ? "primary" : "subtle"}>
     {STATUS_ICONS[status]}

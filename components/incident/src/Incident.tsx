@@ -31,7 +31,8 @@ import {
   Confirm,
   Person,
   Radar,
-  Security
+  Security,
+  Dot as DotIcon
 } from "@cyclone-ui/icons";
 import { Progress } from "@cyclone-ui/progress";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
@@ -151,7 +152,7 @@ const SEVERITIES: Record<IncidentSeverity, Tone> = {
 
 // Matches HeartbeatChart: degraded is yellow, down is red.
 const COMPONENT_STATUSES: Record<IncidentComponentStatus, Tone> = {
-  operational: { label: "Operational", theme: "base", color: "subtle" },
+  operational: { label: "Operational", theme: "success", color: "primary" },
   degraded: { label: "Degraded", theme: "warning", color: "primary" },
   recovering: { label: "Recovering", theme: "info", color: "primary" },
   outage: { label: "Outage", theme: "danger", color: "primary" }
@@ -175,7 +176,12 @@ const useNow = () => {
 };
 
 const ToneText = ({ tone }: { tone: Tone }) => (
-  <BodyText render="span" theme={tone.theme} size="sm" color={tone.color}>
+  <BodyText
+    render="span"
+    theme={tone.theme}
+    size="sm"
+    fontWeight="medium"
+    color={tone.color}>
     {tone.label}
   </BodyText>
 );
@@ -203,7 +209,7 @@ const StatusTrigger = styled(View, {
   paddingVertical: "lg",
   paddingHorizontal: "2xl",
   cursor: "pointer",
-  backgroundColor: "surface",
+  backgroundColor: "transparent",
   borderWidth: 1,
   borderColor: "hairline hover:primary-hovered focus-visible:primary-active",
   borderRadius: "control",
@@ -292,7 +298,7 @@ const Milestone = ({
           animated={false}
         />
       </Text>
-      <BodyText render="span" size="xs" color="subtle">
+      <BodyText render="span" size="xs" color="subtle" fontWeight="medium">
         {label}
       </BodyText>
     </View>
@@ -301,7 +307,7 @@ const Milestone = ({
       marginLeft={0}
       color="emphasis"
       fontFamily="code"
-      fontWeight="normal"
+      fontWeight="medium"
       lineHeight={1.6}>
       {value ?? "—"}
     </BodyText>
@@ -427,7 +433,7 @@ export const Incident = ({
       borderRadius={fullScreen ? 0 : "container"}
       borderWidth={fullScreen ? 0 : 1}
       borderColor="hairline"
-      backgroundColor="elevated"
+      backgroundColor="surface"
       overflow="hidden"
       {...props}>
       <View
@@ -444,9 +450,10 @@ export const Incident = ({
           <View theme={accent.theme} paddingTop="xs">
             <Alert
               aria-hidden={true}
-              size={20}
+              size={24}
               color={accent.color}
               animated={false}
+              variant="bold"
             />
           </View>
           <View gap="xs" flexShrink={1} minWidth={0}>
@@ -461,26 +468,49 @@ export const Incident = ({
               flexDirection="row"
               flexWrap="wrap"
               alignItems="center"
-              columnGap="2xl"
+              columnGap="xl"
               rowGap="xs">
               {incidentId ? (
+                <>
+                  <BodyText
+                    render="span"
+                    size="sm"
+                    color="subtle"
+                    fontFamily="code"
+                    fontWeight="medium"
+                    lineHeight={1.6}>
+                    {incidentId}
+                  </BodyText>
+                  <DotIcon size={12} variant="filled" color="subtle" />
+                </>
+              ) : null}
+              {severity ? (
+                <>
+                  <ToneText tone={SEVERITIES[severity]} />
+                  <DotIcon size={12} variant="filled" color="subtle" />
+                </>
+              ) : null}
+
+              <BodyText render="span" size="sm" color="subtle">
+                opened at{" "}
                 <BodyText
                   render="span"
                   size="sm"
-                  color="subtle"
-                  fontFamily="code"
-                  fontWeight="normal"
-                  lineHeight={1.6}>
-                  {incidentId}
+                  color="emphasis"
+                  fontWeight="bold">
+                  {time(detected)}
                 </BodyText>
-              ) : null}
-              {severity ? <ToneText tone={SEVERITIES[severity]} /> : null}
-              <BodyText render="span" size="sm" color="subtle">
-                opened {time(detected)}
               </BodyText>
               {team ? (
                 <BodyText render="span" size="sm" color="subtle">
-                  {team}
+                  by{" "}
+                  <BodyText
+                    render="span"
+                    size="sm"
+                    color="emphasis"
+                    fontWeight="bold">
+                    {team}
+                  </BodyText>
                 </BodyText>
               ) : null}
             </View>
@@ -491,12 +521,13 @@ export const Incident = ({
             <StatusMenu status={status} onStatusChange={onStatusChange} />
             {status === "resolved" ? null : (
               <Button
+                theme="success"
                 variant="quaternary"
                 size="sm"
                 flexGrow={0}
                 onPress={() => onStatusChange("resolved")}>
                 <Button.Icon>
-                  <Confirm />
+                  <Confirm variant="bold" />
                 </Button.Icon>
                 <Button.Text>Resolve</Button.Text>
               </Button>
@@ -522,8 +553,6 @@ export const Incident = ({
         rowGap="3xl"
         paddingHorizontal="5xl"
         paddingBottom="3xl"
-        borderBottomWidth={1}
-        borderColor="hairline"
         backgroundColor="floating">
         <Milestone icon={Radar} label="Detected" value={time(detected)} />
         <Milestone
@@ -546,7 +575,8 @@ export const Incident = ({
       </View>
       <View flexDirection="row max-md:column">
         {/* A zero basis beside the side panel; stacked, `auto` keeps its
-            height. */}
+            height. The top border is here rather than on the header so the side
+            panel runs into it. */}
         <View
           flexGrow={1}
           flexShrink={1}
@@ -554,7 +584,9 @@ export const Incident = ({
           minWidth={0}
           gap="4xl"
           paddingHorizontal="5xl"
-          paddingVertical="4xl">
+          paddingVertical="4xl"
+          borderTopWidth={1}
+          borderColor="hairline">
           <Section title="Updates">
             {updates.length === 0 ? (
               <BodyText size="sm" color="subtle">
@@ -609,19 +641,23 @@ export const Incident = ({
             gap="5xl"
             paddingHorizontal="5xl"
             paddingVertical="4xl"
+            backgroundColor="floating"
             borderColor="hairline"
             borderLeftWidth="1px max-md:0px"
             borderTopWidth="0px max-md:1px">
             {affectedComponents.length > 0 ? (
               <Section title="Affected components">
-                <View role="list" gap="lg">
-                  {affectedComponents.map(component => (
+                <View role="list">
+                  {affectedComponents.map((component, index) => (
                     <View
                       key={component.name}
                       role="listitem"
                       flexDirection="row"
                       justifyContent="space-between"
-                      gap="2xl">
+                      gap="2xl"
+                      paddingVertical="lg"
+                      borderTopWidth={index > 0 ? 1 : 0}
+                      borderColor="hairline">
                       <BodyText size="sm" color="ink" flexShrink={1}>
                         {component.name}
                       </BodyText>

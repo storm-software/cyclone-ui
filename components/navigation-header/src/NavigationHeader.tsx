@@ -190,6 +190,7 @@ const NavigationHeaderFrame = styled(View, {
   right: 0,
   zIndex: "40",
   width: "100%",
+  minHeight: "14xl",
   // The variant's look comes from `NavigationHeaderBackground`.
   backgroundColor: "transparent hover:canvas"
 });

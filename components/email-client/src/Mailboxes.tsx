@@ -208,6 +208,7 @@ export const Mailboxes = ({
                       {...({ type: "button" } as object)}
                       onPress={() => onOpen?.(mailbox)}>
                       <Avatar
+                        src={mailbox.image}
                         name={mailbox.name}
                         size="md"
                         showName={true}

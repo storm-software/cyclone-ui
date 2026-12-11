@@ -60,7 +60,8 @@ import {
   EmailClientEmptyState,
   EmailClientIconButton,
   EmailClientPill,
-  getFolderIcon
+  getFolderIcon,
+  useEmailClientPictures
 } from "./parts";
 import type {
   EmailClientCreateFolder,
@@ -185,14 +186,15 @@ const Row = ({
   const attached = hasAttachments(email);
   // One avatar per person in the conversation (the sender when there's no
   // list). Plain avatars: a details card would nest a button in the row's.
+  const picture = useEmailClientPictures();
+  const participants = search ? [] : splitEmailList(email.participants);
   const people = [
-    ...new Set(
-      (search ? [] : splitEmailList(email.participants)).map(getDisplayName)
+    ...new Map(
+      (participants.length > 0 ? participants : [email.sender]).map(
+        mailbox => [getDisplayName(mailbox), mailbox] as const
+      )
     )
   ];
-  if (people.length === 0) {
-    people.push(getDisplayName(email.sender));
-  }
 
   return (
     <View
@@ -244,12 +246,17 @@ const Row = ({
         onPress={() => onSelect?.(email)}>
         {people.length > 1 ? (
           <AvatarGroup size="sm" max={2} aria-hidden={true}>
-            {people.map(person => (
-              <Avatar key={person} name={person} />
+            {people.map(([name, mailbox]) => (
+              <Avatar key={name} src={picture(mailbox)} name={name} />
             ))}
           </AvatarGroup>
         ) : (
-          <Avatar size="sm" name={people[0]} aria-hidden={true} />
+          <Avatar
+            size="sm"
+            src={picture(people[0]![1])}
+            name={people[0]![0]}
+            aria-hidden={true}
+          />
         )}
         <View flex={1} minWidth={0} flexDirection="column" gap="lg">
           <View flexDirection="row" alignItems="center" gap="xl">

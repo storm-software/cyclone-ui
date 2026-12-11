@@ -39,9 +39,10 @@ import {
   ListNumbered,
   Paragraph,
   Strikethrough,
+  Trash,
   Undo2
 } from "@cyclone-ui/icons";
-import { InputValue } from "@cyclone-ui/input/InputValue";
+import { Input } from "@cyclone-ui/input";
 import { Popover } from "@cyclone-ui/popover";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { ToggleProps } from "@cyclone-ui/toggle";
@@ -400,7 +401,7 @@ const LinkControl = ({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen} placement="bottom-start">
+    <Popover open={open} onOpenChange={setOpen} placement="bottom-start" offset={8}>
       <Popover.Anchor>
         <ToolbarToggle
           label="Link"
@@ -422,32 +423,29 @@ const LinkControl = ({
         <View
           flexDirection="row"
           alignItems="center"
-          gap="lg"
-          width={340}
+          gap="2xl"
+          width={380}
           maxWidth="100%">
-          <View
-            flex={1}
-            minWidth={0}
-            borderWidth={1}
-            borderColor="hairline"
-            borderRadius="control"
-            backgroundColor="sunken">
-            <InputValue
-              aria-label="Link URL"
-              size="sm"
-              placeholder="https://example.com"
-              value={url}
-              onChange={(event: CustomEvent<string>) => setUrl(event.detail)}
-              // Typed for web and native at once, as in `ContextMenu`.
-              onKeyDown={(event: any) => {
-                if (event.key === "Enter") {
-                  // Enter applies the link, and never submits a form the
-                  // editor sits in.
-                  event.preventDefault();
-                  apply();
-                }
-              }}
-            />
+          <View flex={1} minWidth={0}>
+            <Input size="sm">
+              <Input.TextBox>
+                <Input.TextBox.Value
+                  aria-label="Link URL"
+                  placeholder="https://example.com"
+                  value={url}
+                  onChange={(event: CustomEvent<string>) => setUrl(event.detail)}
+                  // Typed for web and native at once, as in `ContextMenu`.
+                  onKeyDown={(event: any) => {
+                    if (event.key === "Enter") {
+                      // Enter applies the link, and never submits a form the
+                      // editor sits in.
+                      event.preventDefault();
+                      apply();
+                    }
+                  }}
+                />
+              </Input.TextBox>
+            </Input>
           </View>
           <Button
             variant="primary"
@@ -458,8 +456,18 @@ const LinkControl = ({
             <Button.Text>Apply</Button.Text>
           </Button>
           {active ? (
-            <Button variant="ghost" size="sm" flexGrow={0} onPress={remove}>
-              <Button.Text>Remove</Button.Text>
+            <Button
+              aria-label="Remove"
+              tooltip="Remove link"
+              variant="ghost"
+              size="sm"
+              tight={true}
+              aspectRatio={1}
+              flexGrow={0}
+              onPress={remove}>
+              <Button.Icon>
+                <Trash />
+              </Button.Icon>
             </Button>
           ) : null}
         </View>
@@ -664,7 +672,7 @@ export interface RichTextEditorProps extends Omit<ViewProps, "children"> {
  * the selected blocks into a paragraph, heading, quote or list, shown as
  * icons named on hover; bold, italic,
  * strikethrough, code and link toggles; undo and redo; and the `status`. The
- * page is a centered column under an optional `header`, and the footer shows
+ * page fills the editor's width under an optional `header`, and the footer shows
  * the word and character counts and reading time. Markdown shortcuts (such as
  * `# `, `- `, `> ` and `**bold**`) format as you type. Web only.
  */
@@ -785,10 +793,8 @@ export const RichTextEditor = ({
         <View
           flexGrow={1}
           width="100%"
-          maxWidth={672}
-          alignSelf="center"
           gap="7xl"
-          paddingHorizontal="2xl"
+          paddingHorizontal="5xl"
           paddingVertical="4xl">
           {header}
           <BodyText

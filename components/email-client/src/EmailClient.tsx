@@ -78,6 +78,7 @@ import {
   EmailClientIconButton,
   EmailClientIconToggle,
   EmailClientOverline,
+  EmailClientPicturesContext,
   EmailClientSplitter,
   getFolderIcon,
   getFrameEdges
@@ -104,7 +105,15 @@ const EmailClientContext = createContext<EmailClientContextValue>({
 });
 
 export interface EmailClientProps
-  extends ViewProps, EmailClientChromeProps, EmailClientFiltersProps {}
+  extends ViewProps, EmailClientChromeProps, EmailClientFiltersProps {
+  /**
+   * People's picture URLs by lowercase address, such as
+   * `{ "ada@example.com": "/ada.png" }`. Anyone else shows their initials.
+   */
+  pictures?: Readonly<Record<string, string>>;
+}
+
+const NO_PICTURES = {};
 
 /**
  * The email client's frame: a row of the `Sidebar`, the `Main` column (the
@@ -124,6 +133,7 @@ const EmailClientRoot = ({
   filters,
   defaultFilters,
   onFiltersChange,
+  pictures = NO_PICTURES,
   children,
   ...props
 }: EmailClientProps) => {
@@ -150,25 +160,27 @@ const EmailClientRoot = ({
   return (
     <EmailClientContext value={value}>
       <EmailClientWidthsContext value={widthsValue}>
-        <EmailClientFiltersContext value={filtersValue}>
-          <View
-            position="relative"
-            // A stacking context, so the background paints under the panes.
-            zIndex={0}
-            flexDirection="row"
-            flex={1}
-            minHeight={0}
-            overflow="hidden"
-            {...getFrameEdges(fullScreen)}
-            borderColor="hairline"
-            backgroundColor={chromeColor as never}
-            {...props}>
-            <EmailClientChromeBackground>
-              {chromeBackground}
-            </EmailClientChromeBackground>
-            {children}
-          </View>
-        </EmailClientFiltersContext>
+        <EmailClientPicturesContext value={pictures}>
+          <EmailClientFiltersContext value={filtersValue}>
+            <View
+              position="relative"
+              // A stacking context, so the background paints under the panes.
+              zIndex={0}
+              flexDirection="row"
+              flex={1}
+              minHeight={0}
+              overflow="hidden"
+              {...getFrameEdges(fullScreen)}
+              borderColor="hairline"
+              backgroundColor={chromeColor as never}
+              {...props}>
+              <EmailClientChromeBackground>
+                {chromeBackground}
+              </EmailClientChromeBackground>
+              {children}
+            </View>
+          </EmailClientFiltersContext>
+        </EmailClientPicturesContext>
       </EmailClientWidthsContext>
     </EmailClientContext>
   );

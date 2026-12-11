@@ -68,11 +68,12 @@ A package containing the Avatar component used by Storm Software
 
 ## Quick Features
 
-- Shows an image at a fixed size. While it loads, or when it is missing or fails, the initials of `name` or a person icon show instead. `fallback` replaces both.
+- Shows an image at a fixed size. When it is missing or fails, the initials of `name` or a person icon show instead. `fallback` replaces both.
 - Seven sizes: `2xs`, `xs`, `sm`, `md` (default), `lg`, `xl` and `2xl`. `2xs` fits a pill in a small form control, such as a `MultiInput`'s.
 - Round by default. `circular={false}` gives rounded corners.
 - The fallback gets a color from the avatar palette, picked from `name`, so the same name always gets the same color. `color={false}` gives a plain `surface-active` fallback, and any other `color` value (a hex or a color token) is used as is.
 - `status` adds a presence dot in any `Badge` color. `statusLabel` describes it to screen readers.
+- Keeps the background transparent behind an image, so the fallback's color never shows through it.
 - Hides a broken image, so the browser's broken-image icon does not show over the fallback.
 - `details` shows a card about the person when the avatar is hovered, focused or pressed: a status message, the username and name, a bio, facts with icons (such as the teams they belong to), and an action such as Follow. `Enter` moves keyboard focus into the card.
 - `showName` puts the name beside the avatar at a matching size, with an optional `description` line under it. Hovering the name opens the `details` card too, and `onClick` (such as opening the person's profile) makes the name a button that turns `emphasis-hovered` on hover.

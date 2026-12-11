@@ -541,7 +541,11 @@ export const Compose = ({
       <View gap="4xl" width="100%">
         {error ? (
           <Alert type="danger">
+            <Alert.Icon />
             <Alert.Content>
+              <Alert.Content.Heading>
+                Unable to send or save this email
+              </Alert.Content.Heading>
               <Alert.Content.Body>{error}</Alert.Content.Body>
             </Alert.Content>
           </Alert>
@@ -601,7 +605,9 @@ export const Compose = ({
         <RecipientNameDefault templateId={templateId} fields={fields} />
         {fieldsError ? (
           <Alert type="danger">
+            <Alert.Icon />
             <Alert.Content>
+              <Alert.Content.Heading>Invalid template</Alert.Content.Heading>
               <Alert.Content.Body>{fieldsError}</Alert.Content.Body>
             </Alert.Content>
           </Alert>
@@ -652,7 +658,9 @@ export const Compose = ({
             </BodyText>
           ) : preview?.error ? (
             <Alert type="danger">
+              <Alert.Icon />
               <Alert.Content>
+                <Alert.Content.Heading>Preview failed</Alert.Content.Heading>
                 <Alert.Content.Body>{preview.error}</Alert.Content.Body>
               </Alert.Content>
             </Alert>

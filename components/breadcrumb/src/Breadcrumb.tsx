@@ -347,22 +347,14 @@ const BreadcrumbImpl = createStyledHOC(
   }
 );
 
+// Types and static config only: the item renders `Link` itself, as a `render`
+// element (such as Next's `<Link>`) given to a `styled()` over an HOC replaces
+// the HOC, so the link lost all its styles.
 const BreadcrumbLink = styled(Link, {
   displayName: "BreadcrumbItem",
   context: BreadcrumbContext,
 
   transition: "200ms"
-});
-
-// A block, so the row fills the menu width and long names end in an ellipsis.
-const BreadcrumbMenuLink = styled(Link, {
-  displayName: "BreadcrumbMenuItem",
-  display: "block",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  borderRadius: "button",
-  paddingHorizontal: "3xl",
-  paddingVertical: "xl"
 });
 
 const BreadcrumbItemImpl = createStyledHOC(
@@ -383,8 +375,16 @@ const BreadcrumbItemImpl = createStyledHOC(
 
     if (closeMenu) {
       return (
-        <BreadcrumbMenuLink
+        // A block, so the row fills the menu width and long names end in an
+        // ellipsis.
+        <Link
           ref={forwardRef}
+          display="block"
+          overflow="hidden"
+          textOverflow="ellipsis"
+          borderRadius="button"
+          paddingHorizontal="3xl"
+          paddingVertical="xl"
           size={linkSize}
           variant={variant}
           mixed={mixed}
@@ -398,15 +398,16 @@ const BreadcrumbItemImpl = createStyledHOC(
             closeMenu();
           }}>
           {children}
-        </BreadcrumbMenuLink>
+        </Link>
       );
     }
 
     return (
       <XGroup.Item>
         <View display="block">
-          <BreadcrumbLink
+          <Link
             ref={forwardRef}
+            transition="200ms"
             size={linkSize}
             variant={variant}
             mixed={mixed}
@@ -415,7 +416,7 @@ const BreadcrumbItemImpl = createStyledHOC(
             themed={themed}
             {...props}>
             {children}
-          </BreadcrumbLink>
+          </Link>
         </View>
 
         <BreadcrumbSeparator />

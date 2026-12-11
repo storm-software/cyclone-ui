@@ -32,6 +32,7 @@ import {
   createContext,
   isValidElement,
   use,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -242,7 +243,7 @@ export interface AvatarProps extends Omit<
    */
   onClick?: () => void;
 
-  /** The image URL. The fallback shows while it loads, and when it is missing or fails. */
+  /** The image URL. The fallback shows when it is missing or fails. */
   src?: string | null;
 
   /** The person's name: the image's alt text, and the source of the fallback initials. */
@@ -346,6 +347,14 @@ export const Avatar = ({
     setPreview(undefined);
   }
 
+  // A server-rendered image can fail before hydration attaches `onError`.
+  const imageRef = useCallback((element: unknown) => {
+    const image = element as HTMLImageElement | null;
+    if (image?.complete && image.naturalWidth === 0) {
+      setFailedSrc(image.getAttribute("src") ?? undefined);
+    }
+  }, []);
+
   useEffect(
     () => (preview ? () => URL.revokeObjectURL(preview) : undefined),
     [preview]
@@ -366,6 +375,7 @@ export const Avatar = ({
   };
 
   const imageSrc = preview ?? src ?? undefined;
+  const hasImage = Boolean(imageSrc) && imageSrc !== failedSrc;
   const sizes = AVATAR_SIZES[size];
   const initials = name ? getAvatarInitials(name) : "";
   const color =
@@ -442,43 +452,49 @@ export const Avatar = ({
         : { ...props, ...unhide })}>
       <TamaguiAvatar.Image
         {...layer}
+        ref={imageRef}
         src={imageSrc}
         alt={label}
         // Tamagui leaves a failed image showing the browser's broken-image
         // icon and alt text over the fallback.
-        {...(imageSrc === failedSrc ? { display: "none" } : {})}
+        {...(hasImage ? {} : { display: "none" })}
         onLoadingStatusChange={status => {
           if (status === "error") {
             setFailedSrc(imageSrc);
           }
         }}
       />
-      <TamaguiAvatar.Fallback
-        {...layer}
-        alignItems="center"
-        justifyContent="center"
-        backgroundColor={color?.background ?? "surface-active"}
-        {...(label
-          ? { role: "img", "aria-label": label }
-          : { "aria-hidden": true })}>
-        {fallback ??
-          (initials ? (
-            <BodyText
-              render="span"
-              size={sizes.text}
-              color={color?.color ?? "ink"}
-              fontWeight="semibold"
-              aria-hidden={true}>
-              {initials}
-            </BodyText>
-          ) : (
-            <Account
-              size={sizes.icon}
-              color={color?.color ?? "subtle"}
-              animated={false}
-            />
-          ))}
-      </TamaguiAvatar.Fallback>
+      {/* Never behind a picture, whose transparent or antialiased edges would
+          show its color. Tamagui only removes it on the `load` event, which a
+          server-rendered image can fire before hydration. */}
+      {!hasImage && (
+        <TamaguiAvatar.Fallback
+          {...layer}
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor={color?.background ?? "surface-active"}
+          {...(label
+            ? { role: "img", "aria-label": label }
+            : { "aria-hidden": true })}>
+          {fallback ??
+            (initials ? (
+              <BodyText
+                render="span"
+                size={sizes.text}
+                color={color?.color ?? "ink"}
+                fontWeight="semibold"
+                aria-hidden={true}>
+                {initials}
+              </BodyText>
+            ) : (
+              <Account
+                size={sizes.icon}
+                color={color?.color ?? "subtle"}
+                animated={false}
+              />
+            ))}
+        </TamaguiAvatar.Fallback>
+      )}
       {editable && (
         <>
           <input

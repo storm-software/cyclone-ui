@@ -600,7 +600,11 @@ const Steps = ({
           <View gap="4xl">
             {error ? (
               <Alert type="danger">
+                <Alert.Icon />
                 <Alert.Content>
+                  <Alert.Content.Heading>
+                    Saving the filter failed
+                  </Alert.Content.Heading>
                   <Alert.Content.Body>{error}</Alert.Content.Body>
                 </Alert.Content>
               </Alert>
