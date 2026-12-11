@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Modal
 
+## [0.0.124](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.124) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.147**
+- Updated **button** to **v0.6.156**
+- Updated **dialog** to **v0.3.157**
+- Updated **field** to **v0.5.160**
+- Updated **form** to **v0.9.152**
+- Updated **icons** to **v0.0.150**
+- Updated **input** to **v0.6.160**
+- Updated **scroll-view** to **v0.5.155**
+- Updated **select** to **v0.6.162**
+
 ## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.123) (12/11/2026)
 
 ### Updated Dependencies

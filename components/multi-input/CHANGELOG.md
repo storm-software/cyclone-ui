@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Multi Input
 
+## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/multi-input%400.0.29) (12/11/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update header spacing scale ([7fe097ac9](https://github.com/storm-software/cyclone-ui/commit/7fe097ac9))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.87**
+- Updated **context-menu** to **v0.0.148**
+- Updated **field** to **v0.5.160**
+- Updated **form** to **v0.9.152**
+- Updated **helpers** to **v0.3.149**
+- Updated **search-input** to **v0.1.162**
+- Updated **tag-picker** to **v0.0.156**
+
 ## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/multi-input%400.0.28) (12/11/2026)
 
 ### Updated Dependencies

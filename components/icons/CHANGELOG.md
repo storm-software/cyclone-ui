@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.150](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.150) (12/11/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update header spacing scale ([7fe097ac9](https://github.com/storm-software/cyclone-ui/commit/7fe097ac9))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.149**
+
 ## [0.0.149](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.149) (12/11/2026)
 
 ### Updated Dependencies

@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/user-picker",
-  "version": "0.0.19",
+  "version": "0.0.20",
   "type": "module",
   "description": "A UserPicker form control for choosing people: a MultiInput of addresses, one pill each, that suggests `users` by name or address with their avatar. A value that is a user's address (or `Name <address>`) shows their avatar in its pill, which opens a card about them on hover, and just their name when the address doesn't fit. Commas and semicolons separate values, and text typed without Enter is added on blur. Wrapped in a Field, it connects to the form. Use it for recipients, assignees, attendees or any list of people.",
   "repository": {

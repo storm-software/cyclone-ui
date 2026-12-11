@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - File Viewer Dialog
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer-dialog%400.0.51) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.147**
+- Updated **button** to **v0.6.156**
+- Updated **file-viewer** to **v0.0.48**
+- Updated **icons** to **v0.0.150**
+- Updated **modal** to **v0.0.124**
+- Updated **pdf-document-display** to **v0.5.154**
+
 ## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer-dialog%400.0.50) (12/11/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Bar Chart
 
+## [0.0.119](https://github.com/storm-software/cyclone-ui/releases/tag/bar-chart%400.0.119) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.119**
+
 ## [0.0.118](https://github.com/storm-software/cyclone-ui/releases/tag/bar-chart%400.0.118) (12/11/2026)
 
 ### Updated Dependencies

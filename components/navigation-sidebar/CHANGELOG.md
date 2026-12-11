@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Navigation Sidebar
 
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.93) (12/11/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update header spacing scale ([7fe097ac9](https://github.com/storm-software/cyclone-ui/commit/7fe097ac9))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.87**
+- Updated **body-text** to **v0.5.147**
+- Updated **icons** to **v0.0.150**
+- Updated **kbd** to **v0.0.103**
+- Updated **scroll-view** to **v0.5.155**
+
 ## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.92) (12/11/2026)
 
 ### Updated Dependencies

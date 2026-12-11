@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Alert
 
+## [0.4.157](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.157) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.147**
+- Updated **button** to **v0.6.156**
+- Updated **collapsible** to **v0.3.151**
+- Updated **container** to **v0.6.154**
+- Updated **heading-text** to **v0.5.148**
+- Updated **icons** to **v0.0.150**
+
 ## [0.4.156](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.156) (12/11/2026)
 
 ### Updated Dependencies

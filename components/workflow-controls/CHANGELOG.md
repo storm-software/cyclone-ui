@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Workflow Controls
 
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-controls%400.0.26) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.147**
+- Updated **button** to **v0.6.156**
+- Updated **context-menu** to **v0.0.148**
+- Updated **icons** to **v0.0.150**
+- Updated **search-input** to **v0.1.162**
+- Updated **select** to **v0.6.162**
+- Updated **slider** to **v0.0.156**
+- Updated **workflow** to **v0.0.25**
+
 ## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-controls%400.0.25) (12/11/2026)
 
 ### Updated Dependencies
