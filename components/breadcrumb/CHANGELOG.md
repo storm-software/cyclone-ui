@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Breadcrumb
 
+## [0.4.158](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.158) (12/11/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up of component display ([7f43bda0d](https://github.com/storm-software/cyclone-ui/commit/7f43bda0d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.154**
+- Updated **icons** to **v0.0.148**
+- Updated **link** to **v0.5.154**
+- Updated **link-text** to **v0.5.147**
+- Updated **popover** to **v0.5.156**
+
 ## [0.4.157](https://github.com/storm-software/cyclone-ui/releases/tag/breadcrumb%400.4.157) (12/10/2026)
 
 ### Updated Dependencies

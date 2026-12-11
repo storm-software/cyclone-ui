@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - User Picker
 
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/user-picker%400.0.18) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.85**
+- Updated **context-menu** to **v0.0.146**
+- Updated **field** to **v0.5.158**
+- Updated **form** to **v0.9.150**
+- Updated **icons** to **v0.0.148**
+- Updated **multi-input** to **v0.0.27**
+
 ## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/user-picker%400.0.17) (12/10/2026)
 
 ### Updated Dependencies

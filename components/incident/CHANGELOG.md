@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Incident
 
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.21) (12/11/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up of component display ([7f43bda0d](https://github.com/storm-software/cyclone-ui/commit/7f43bda0d))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.85**
+- Updated **body-text** to **v0.5.145**
+- Updated **button** to **v0.6.154**
+- Updated **context-menu** to **v0.0.146**
+- Updated **icons** to **v0.0.148**
+- Updated **progress** to **v0.5.145**
+- Updated **prompt-input** to **v0.0.49**
+- Updated **timeline** to **v0.0.143**
+
 ## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.20) (12/10/2026)
 
 ### Updated Dependencies

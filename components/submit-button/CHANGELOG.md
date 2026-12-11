@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Submit Button
 
+## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/submit-button%400.0.87) (12/11/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.154**
+- Updated **icons** to **v0.0.148**
+
 ## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/submit-button%400.0.86) (12/10/2026)
 
 ### Updated Dependencies

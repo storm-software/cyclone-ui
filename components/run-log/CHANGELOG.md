@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Run Log
 
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.40) (12/11/2026)
+
+### Bug Fixes
+
+- **monorepo:** Clean up of component display ([7f43bda0d](https://github.com/storm-software/cyclone-ui/commit/7f43bda0d))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.145**
+- Updated **button** to **v0.6.154**
+- Updated **icons** to **v0.0.148**
+- Updated **scroll-view** to **v0.5.153**
+- Updated **tabs** to **v0.3.152**
+- Updated **toggle** to **v0.0.142**
+- Updated **toggle-group** to **v0.0.142**
+
 ## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.39) (12/10/2026)
 
 ### Updated Dependencies

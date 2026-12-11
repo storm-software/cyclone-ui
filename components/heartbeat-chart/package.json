@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/heartbeat-chart",
-  "version": "0.0.24",
+  "version": "0.0.25",
   "type": "module",
   "description": "A row of uptime bars, one per tick (such as a day), colored by a monitored service's health: up, degraded, down or no data. Hovering, focusing or pressing a bar opens one shared popover card with that tick's status and date, a title, a description and an optional action such as a link to the incident. The arrow keys, Home and End move between bars and Enter moves focus into the card. Use it for status pages and monitor lists.",
   "repository": {
