@@ -25,7 +25,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Page } from "./Page";
 
 const meta = {
-  title: "Blocks/Page",
+  title: "Containers/Page",
   component: Page,
   tags: ["autodocs"],
   parameters: {
@@ -150,6 +150,7 @@ export const DefaultTab: Story = {
 
 interface StoryElement {
   getBoundingClientRect: () => { height: number; width: number; bottom: number };
+  getAttribute: (name: string) => string | null;
   parentElement: StoryElement | null;
   querySelector: (selector: string) => StoryElement | null;
 }
@@ -158,15 +159,16 @@ const getStyle = (element: StoryElement) =>
   (
     globalThis as unknown as {
       getComputedStyle: (element: StoryElement) => {
+        borderTopWidth: string;
         lineHeight: string;
+        marginTop: string;
         rowGap: string;
       };
     }
   ).getComputedStyle(element);
 
-// The media is a square as tall as a line of the title, the gap and a line of
-// the description, filled by its icon or avatar, and the text never overflows
-// the heading.
+// An avatar is a square as tall as a line of the title, the gap and a line of
+// the description, and the text never overflows the heading.
 const expectMediaFillsHeading = async (canvasElement: HTMLElement) => {
   const canvas = within(canvasElement);
   const root = canvasElement as unknown as StoryElement;
@@ -203,7 +205,7 @@ export const WithIcon: Story = {
           <Page.Breadcrumb.Item href="#">Infrastructure</Page.Breadcrumb.Item>
         </Page.Breadcrumb>
         <Page.Media data-page-media="">
-          <Server color="primary" />
+          <Server />
         </Page.Media>
         <Page.Title>Servers</Page.Title>
         <Page.Meta>
@@ -221,7 +223,23 @@ export const WithIcon: Story = {
       </Page.Body>
     </Page>
   ),
-  play: async ({ canvasElement }) => expectMediaFillsHeading(canvasElement)
+  play: async ({ canvasElement }) => {
+    const root = canvasElement as unknown as StoryElement;
+    const mediaElement = root.querySelector("[data-page-media]")!;
+    const media = mediaElement.getBoundingClientRect();
+    const icon = root
+      .querySelector("[data-page-media] svg")!
+      .getBoundingClientRect();
+
+    // The same 56px tile and 32px glyph as `Empty.Media` with `variant="icon"`.
+    await expect(media.width).toBeCloseTo(56, 0);
+    await expect(media.height).toBeCloseTo(56, 0);
+    await expect(icon.width).toBeCloseTo(32, 0);
+    await expect(icon.height).toBeCloseTo(32, 0);
+    await expect(getStyle(mediaElement).borderTopWidth).toBe("1px");
+    await expect(getStyle(mediaElement).marginTop).toBe("7px");
+    await expect(mediaElement.getAttribute("aria-hidden")).toBe("true");
+  }
 };
 
 export const WithAvatar: Story = {
@@ -320,7 +338,7 @@ export const Overflowing: Story = {
           <Page.Breadcrumb.Item href="#">Planning</Page.Breadcrumb.Item>
         </Page.Breadcrumb>
         <Page.Media>
-          <Server color="primary" />
+          <Server />
         </Page.Media>
         <Page.Title>{LONG_TITLE}</Page.Title>
         <Page.Meta>

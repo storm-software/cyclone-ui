@@ -33,7 +33,6 @@ import {
   useThemeName,
   withStaticProperties
 } from "@tamagui/core";
-import { LinearGradient } from "@tamagui/linear-gradient";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 
@@ -50,30 +49,6 @@ export const CalloutContext = createStyledContext<CalloutContextProps, "theme">(
   }
 );
 
-// `LinearGradient` is not a plain styled view; v3 `styled()` only keeps style
-// defaults for it, so the gradient geometry is passed as props at the call site.
-const CalloutBackgroundLowGradient = styled(LinearGradient, {
-  displayName: "Callout",
-  position: "absolute",
-  inset: 0,
-  flexDirection: "row",
-  transition: "200ms",
-  overflow: "hidden",
-  opacity: 1,
-  zIndex: 0
-});
-
-const CalloutBackgroundHighGradient = styled(LinearGradient, {
-  displayName: "Callout",
-  position: "absolute",
-  inset: 0,
-  flexDirection: "row",
-  transition: "200ms",
-  overflow: "hidden",
-  opacity: 0.1,
-  zIndex: "10"
-});
-
 const CalloutBackgroundDiagonal = styled(YStack, {
   displayName: "Callout",
   position: "absolute",
@@ -83,16 +58,8 @@ const CalloutBackgroundDiagonal = styled(YStack, {
   left: 0,
   overflow: "hidden",
   pointerEvents: "none",
-  zIndex: "10"
-});
-
-const CalloutBackgroundOverlay = styled(LinearGradient, {
-  displayName: "Callout",
-  position: "absolute",
-  inset: 0,
-  opacity: 0.85,
-  pointerEvents: "none",
-  zIndex: "25"
+  zIndex: "10",
+  opacity: 0.03
 });
 
 const CalloutContent = styled(YStack, {
@@ -123,49 +90,18 @@ const CalloutFrameImpl = createStyledHOC(
           {...rest}
           theme={theme}
           position="relative"
-
-          // Clip the background layers to the padding box so their corners
-          // follow the border's inner radius.
           overflow="hidden"
-          variant="outlined"
-          backgroundColor="primary">
-          <CalloutBackgroundLowGradient
-            theme={theme}
-            start={[1.0, 1.0]}
-            end={[0, 0]}
-            colors={["primary", "transparent"]}
-          />
-          {/* Plain `LinearGradient`: a `styled()` wrapper parses `start`/`end`
-              as logical insets, so the gradient always ran top to bottom. */}
-          <LinearGradient
-            theme={theme}
-            position="absolute"
-            inset={0}
-            zIndex="20"
-            locations={[0, 0.6]}
-            start={[0, 0.5]}
-            end={[1, 0.5]}
-            colors={["primary", "transparent"]}
-          />
-          <CalloutBackgroundHighGradient
-            theme={theme}
-            start={[0, 1.0]}
-            end={[0, 1.0]}
-            colors={["transparent", "secondary"]}
-          />
+          // Blurs whatever sits behind the frame. `filter` would blur the
+          // callout's own content.
+          backdropFilter="blur(10px)"
+          variant="outlined">
           <CalloutBackgroundDiagonal theme={theme}>
             <Diagonal
               color="primary"
               height="100%"
-              opacity={0.05}
               width="100%"
             />
           </CalloutBackgroundDiagonal>
-          <CalloutBackgroundOverlay
-            start={[1.0, 1.0]}
-            end={[0, 0]}
-            colors={["transparent", "#000"]}
-          />
           <CalloutContent>{children}</CalloutContent>
         </Container>
       </CalloutContext.Provider>
@@ -194,7 +130,7 @@ const CalloutIcon = ({ children, ...props }: ThemeableIconProps) => {
   }
 
   return (
-    <ThemeableIcon theme={theme} {...props} size="13xl" color="secondary">
+    <ThemeableIcon theme={theme} {...props} size="13xl" color="primary">
       {icon}
     </ThemeableIcon>
   );
@@ -223,7 +159,7 @@ const CalloutHeadingImpl = createStyledHOC(
 
 const CalloutEyebrow = styled(EyebrowText, {
   displayName: "CalloutEyebrow",
-  color: "secondary",
+  color: "primary",
   fontWeight: "bold",
   fontSize: "md",
   zIndex: "20"
@@ -245,8 +181,8 @@ const CalloutEyebrowImpl = createStyledHOC(
 
 const CalloutBody = styled(BodyText, {
   displayName: "CalloutBody",
-  color: "emphasis",
-  fontWeight: "medium",
+  color: "ink",
+  fontWeight: "normal",
   fontSize: "md",
   zIndex: "20",
   paddingVertical: 0

@@ -23,6 +23,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Breadcrumb } from "@cyclone-ui/breadcrumb";
 import { HeadingTitleText } from "@cyclone-ui/heading-text";
+import { ThemeableIcon } from "@cyclone-ui/icons";
 import type { TabsProps } from "@cyclone-ui/tabs";
 import {
   Tabs,
@@ -250,20 +251,65 @@ const PAGE_MEDIA_FILL = {
 } as const;
 
 /**
- * An icon or an `Avatar` before the title and description, stretched to fill
- * the square (unless it sets its own size props).
+ * Cyclone icons carry the variants they were drawn with. An avatar or image
+ * does not, so the media can tell an icon from other content.
+ */
+const isIconElement = (child: ReactNode): child is ReactElement => {
+  if (!isValidElement(child)) {
+    return false;
+  }
+
+  const type = child.type as { variants?: unknown };
+
+  return (
+    (typeof type === "function" ||
+      (typeof type === "object" && type !== null)) &&
+    Array.isArray(type.variants)
+  );
+};
+
+/** The same tile `Empty.Media` uses for `variant="icon"`. */
+const PAGE_ICON_TILE = {
+  width: 56,
+  height: 56,
+  borderRadius: "lg",
+  borderWidth: 1,
+  borderColor: "hairline",
+  backgroundColor: "elevated"
+} as const;
+
+/**
+ * An icon or an `Avatar` before the title and description. An icon is drawn
+ * at 32px in the `emphasis` color inside a tile (the same as `Empty.Media`
+ * with `variant="icon"`), and the tile is hidden from screen readers. An
+ * avatar or image fills the square (unless it sets its own size props).
  */
 const PageMedia = createStyledHOC(
   PageMediaFrame,
-  ({ children, ...props }: PageMediaProps, forwardedRef) => (
-    <PageMediaFrame ref={forwardedRef} {...props}>
-      {Children.map(children, child =>
-        isValidElement<Record<string, unknown>>(child)
-          ? cloneElement(child, { ...PAGE_MEDIA_FILL, ...child.props })
-          : child
-      )}
-    </PageMediaFrame>
-  ),
+  ({ children, ...props }: PageMediaProps, forwardedRef) => {
+    const contents = Children.toArray(children);
+    const isIcon = contents.length > 0 && contents.every(isIconElement);
+
+    return (
+      <PageMediaFrame
+        ref={forwardedRef}
+        aria-hidden={isIcon || undefined}
+        {...props}
+        {...(isIcon ? PAGE_ICON_TILE : null)}>
+        {isIcon ? (
+          <ThemeableIcon color="emphasis" size={32}>
+            {children}
+          </ThemeableIcon>
+        ) : (
+          Children.map(children, child =>
+            isValidElement<Record<string, unknown>>(child)
+              ? cloneElement(child, { ...PAGE_MEDIA_FILL, ...child.props })
+              : child
+          )
+        )}
+      </PageMediaFrame>
+    );
+  },
   { displayName: "PageMedia" }
 );
 
@@ -326,11 +372,10 @@ const PageHeader = createStyledHOC(
       );
     }
 
-    const mediaSize = getPageMediaSize(
-      slots.heading.some(
-        child => isValidElement(child) && child.type === PageDescription
-      )
+    const hasDescription = slots.heading.some(
+      child => isValidElement(child) && child.type === PageDescription
     );
+    const mediaSize = getPageMediaSize(hasDescription);
     const hasRow =
       slots.media.length > 0 ||
       slots.title.length > 0 ||
@@ -346,12 +391,22 @@ const PageHeader = createStyledHOC(
         {hasRow && (
           <PageHeaderRow>
             <PageHeading>
-              {slots.media.map(child =>
-                cloneElement(child as ReactElement<PageMediaProps>, {
+              {slots.media.map(child => {
+                const contents = Children.toArray(
+                  (child as ReactElement<{ children?: ReactNode }>).props
+                    .children
+                );
+                const isIcon =
+                  contents.length > 0 && contents.every(isIconElement);
+
+                return cloneElement(child as ReactElement<PageMediaProps>, {
                   height: mediaSize,
+                  // The tile is shorter than the title plus a description, so
+                  // it drops by the gap between them to sit with the title.
+                  ...(hasDescription && isIcon ? { marginTop: "xl" } : null),
                   ...(child as ReactElement<PageMediaProps>).props
-                })
-              )}
+                });
+              })}
               <PageHeadingText>
                 {slots.title.length > 0 && (
                   <PageTitleRow>{slots.title}</PageTitleRow>
@@ -474,10 +529,11 @@ const PageBody = ({ value, ...props }: PageBodyProps) => {
 /**
  * The layout of a page's content area. Every part is optional:
  *
- * - `Page.Header`: the `Breadcrumb`, then an icon or avatar `Media` as tall
- *   as the `Title` (with its `Meta` tags beside it, or below when they don't
- *   fit) and the `Description` in subtle text, and the `Actions` at the end
- *   of the row (or below the heading on narrow pages).
+ * - `Page.Header`: the `Breadcrumb`, then a `Media` icon on the same tile as
+ *   `Empty` (or an avatar as tall as the `Title` and `Description`), with
+ *   `Meta` tags beside the `Title` (or below when they don't fit) and the
+ *   `Description` in subtle text, and the `Actions` at the end of the row
+ *   (or below the heading on narrow pages).
  * - `Page.Content`: underlined `Page.Tabs` (of `Page.Tabs.Item`) that switch
  *   the `Page.Body` with the matching `value`, or a single `Page.Body`.
  */

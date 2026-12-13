@@ -5632,6 +5632,9 @@ importers:
       '@cyclone-ui/heading-text':
         specifier: workspace:*
         version: link:../heading-text
+      '@cyclone-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@cyclone-ui/tabs':
         specifier: workspace:*
         version: link:../tabs
@@ -5648,9 +5651,6 @@ importers:
       '@cyclone-ui/button':
         specifier: workspace:*
         version: link:../button
-      '@cyclone-ui/icons':
-        specifier: workspace:*
-        version: link:../icons
       '@storybook/react-vite':
         specifier: 'catalog:'
         version: 10.6.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.70.2)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))

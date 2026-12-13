@@ -21,6 +21,7 @@
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/breadcrumb": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/tabs": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
     "@tamagui/core": "catalog:"
@@ -28,7 +29,6 @@
   "devDependencies": {
     "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
-    "@cyclone-ui/icons": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
