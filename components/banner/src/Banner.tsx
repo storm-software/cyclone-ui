@@ -42,7 +42,15 @@ import {
 } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
 import type { ReactNode } from "react";
-import { createContext, use, useState } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  use,
+  useEffect,
+  useRef,
+  useState
+} from "react";
 
 /** Starts the banner's exit animation; called by `Banner.Close`. */
 const BannerDismissContext = createContext<(() => void) | undefined>(undefined);
@@ -87,6 +95,151 @@ export type BannerProps = Omit<ContainerProps, "variant"> & {
    * border (as on effect.website).
    */
   animatedBorder?: boolean;
+
+  /**
+   * Scrolls the content (all but `Banner.Close`) like a ticker. By default it
+   * scrolls only when the content doesn't fit on one line. It pauses on
+   * hover and focus, and with reduced motion the content scrolls by hand
+   * instead. Web only.
+   */
+  marquee?: boolean;
+};
+
+/** Ticker speed, in pixels per second. */
+const MARQUEE_SPEED = 40;
+
+const MARQUEE_CSS = `
+@keyframes cyclone-banner-marquee {
+  to {
+    transform: translateX(calc(-100% / var(--cyclone-banner-marquee-copies)));
+  }
+}
+
+.cyclone-banner-marquee {
+  animation: cyclone-banner-marquee var(--cyclone-banner-marquee-duration) linear infinite;
+}
+
+.cyclone-banner-marquee:hover,
+.cyclone-banner-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-banner-marquee {
+    animation: none;
+  }
+
+  .cyclone-banner-viewport {
+    overflow-x: auto !important;
+  }
+}
+`;
+
+/**
+ * The content row. It stays on one line; when it scrolls, it is repeated
+ * enough times to fill the row, and the track moves by one copy per cycle.
+ */
+const BannerContent = ({
+  children,
+  marquee
+}: {
+  children: ReactNode;
+  marquee?: boolean;
+}) => {
+  const viewportRef = useRef<HTMLElement>(null);
+  const copyRef = useRef<HTMLElement>(null);
+  // The content's one-line width and the room for it, in pixels.
+  const [size, setSize] = useState({ content: 0, room: 0 });
+
+  const items = Children.toArray(children);
+  const closes = items.filter(
+    child => isValidElement(child) && child.type === BannerClose
+  );
+  const content = items.filter(child => !closes.includes(child));
+  const scrolls =
+    process.env.TAMAGUI_TARGET === "web" &&
+    (marquee ?? size.content > size.room);
+  const copies = scrolls
+    ? Math.max(2, Math.ceil(size.room / Math.max(size.content, 1)) + 1)
+    : 1;
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const copy = copyRef.current;
+    if (!viewport || !copy || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    // 0.5px of slack, so subpixel noise doesn't flip the mode.
+    const measure = () =>
+      setSize({
+        content: Math.ceil(copy.offsetWidth - 0.5),
+        room: viewport.clientWidth
+      });
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(copy);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const copy = (index: number) => (
+    <XStack
+      key={index}
+      ref={index === 0 ? (copyRef as never) : undefined}
+      flexShrink={0}
+      alignItems="center"
+      columnGap="4xl"
+      // The space between repeats; inside the copy's share of the track.
+      {...(scrolls && { marginRight: "4xl" })}>
+      {content}
+    </XStack>
+  );
+
+  return (
+    <>
+      {scrolls ? <style>{MARQUEE_CSS}</style> : null}
+      <View
+        ref={viewportRef as never}
+        className="cyclone-banner-viewport"
+        flex={1}
+        overflow="hidden"
+        flexDirection="row"
+        justifyContent={scrolls ? "flex-start" : "center"}
+        style={{
+          whiteSpace: "nowrap",
+          ...(scrolls && {
+            maskImage:
+              "linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent)"
+          })
+        }}>
+        <View
+          flexDirection="row"
+          flexShrink={0}
+          {...(scrolls && {
+            className: "cyclone-banner-marquee",
+            style: {
+              "--cyclone-banner-marquee-copies": copies,
+              "--cyclone-banner-marquee-duration": `${Math.max(size.content, 1) / MARQUEE_SPEED}s`
+            } as never
+          })}>
+          {copy(0)}
+          {/* The repeats are decoration: hidden from assistive technology
+              and out of the tab order. */}
+          {Array.from({ length: copies - 1 }, (_, index) => (
+            <div
+              key={index}
+              aria-hidden={true}
+              inert={true}
+              style={{ display: "flex", flexShrink: 0 }}>
+              {copy(index + 1)}
+            </div>
+          ))}
+        </View>
+      </View>
+      {closes}
+    </>
+  );
 };
 
 /** The `animatedBorder` glow, drawn over the bottom border. */
@@ -121,6 +274,7 @@ const BannerFrame = ({
   chromeColor,
   chromeBackground,
   animatedBorder,
+  marquee,
   ...props
 }: BannerProps) => {
   const [dismissed, setDismissed] = useState(false);
@@ -170,15 +324,11 @@ const BannerFrame = ({
                   position="relative"
                   minHeight={48}
                   alignItems="center"
-                  justifyContent="center"
-                  flexWrap="wrap"
-                  columnGap="4xl"
-                  rowGap="lg"
                   paddingVertical="lg"
                   // Symmetric, so the content stays centered beside the
                   // absolutely positioned `Banner.Close`.
                   paddingHorizontal="10xl">
-                  {children}
+                  <BannerContent marquee={marquee}>{children}</BannerContent>
                 </XStack>
                 {animatedBorder ? <BannerBorderGlow /> : null}
               </Container>

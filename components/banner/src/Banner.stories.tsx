@@ -128,6 +128,30 @@ export const ChromeBackground: Story = {
   }
 };
 
+/** Content too wide for one line scrolls like a ticker. */
+export const Marquee: Story = {
+  render: args => (
+    <Banner {...args}>
+      <Banner.Message>
+        <Banner.Message.Title>
+          This website is currently under construction.
+        </Banner.Message.Title>
+        Sign up for our newsletter to find out when it's done, and when the
+        next release lands.
+      </Banner.Message>
+      <Banner.Link href="#">Sign up</Banner.Link>
+      <Banner.Close />
+    </Banner>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // The repeats are hidden, so there is still one link and one button.
+    await expect(canvas.getAllByRole("link")).toHaveLength(1);
+    await expect(canvas.getAllByRole("button")).toHaveLength(1);
+  }
+};
+
 export const Dismiss: Story = {
   args: {
     type: "brand"
