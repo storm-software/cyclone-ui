@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.141) (12/13/2026)
+
+### Bug Fixes
+
+- **story:** Added the "Show code" panel to component ([5db3ea6c7](https://github.com/storm-software/cyclone-ui/commit/5db3ea6c7))
+
 ## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.132) (12/10/2026)
 
 ### Features

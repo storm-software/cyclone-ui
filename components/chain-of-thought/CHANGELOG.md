@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Chain of Thought
 
+## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.53) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.151**
+- Updated **code-block** to **v0.6.162**
+- Updated **icons** to **v0.0.154**
+- Updated **illustrations** to **v0.0.80**
+- Updated **tag** to **v0.0.154**
+- Updated **task** to **v0.0.53**
+- Updated **trace** to **v0.0.53**
+
 ## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.52) (12/13/2026)
 
 ### Updated Dependencies

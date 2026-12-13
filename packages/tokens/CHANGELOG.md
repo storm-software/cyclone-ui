@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.140](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.140) (12/13/2026)
+
+### Bug Fixes
+
+- **story:** Added the "Show code" panel to component ([5db3ea6c7](https://github.com/storm-software/cyclone-ui/commit/5db3ea6c7))
+
 ## [0.3.107](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.107) (12/05/2026)
 
 ### Miscellaneous

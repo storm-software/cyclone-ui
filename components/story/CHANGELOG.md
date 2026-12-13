@@ -2,6 +2,30 @@
 
 # Changelog for Cyclone UI - Story
 
+## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.66) (12/13/2026)
+
+### Bug Fixes
+
+- **story:** Added the "Show code" panel to component ([5db3ea6c7](https://github.com/storm-software/cyclone-ui/commit/5db3ea6c7))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.151**
+- Updated **button** to **v0.6.160**
+- Updated **copy-button** to **v0.0.72**
+- Updated **field** to **v0.5.164**
+- Updated **form** to **v0.9.156**
+- Updated **heading-text** to **v0.5.152**
+- Updated **icons** to **v0.0.154**
+- Updated **input** to **v0.6.164**
+- Updated **kbd** to **v0.0.107**
+- Updated **number-input** to **v0.0.165**
+- Updated **scroll-view** to **v0.5.159**
+- Updated **select** to **v0.6.166**
+- Updated **skeleton** to **v0.0.135**
+- Updated **switch** to **v0.5.164**
+- Updated **theme-select** to **v0.0.67**
+
 ## [0.0.65](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.65) (12/13/2026)
 
 ### Updated Dependencies
