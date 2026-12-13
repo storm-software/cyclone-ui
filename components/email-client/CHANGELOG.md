@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.50) (12/13/2026)
+
+### Bug Fixes
+
+- **email-client:** Added support for closing the sidebar ([031e42793](https://github.com/storm-software/cyclone-ui/commit/031e42793))
+
 ## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.49) (12/12/2026)
 
 ### Updated Dependencies
