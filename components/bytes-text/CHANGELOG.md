@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Bytes Text
 
+## [0.5.149](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.149) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.149**
+
 ## [0.5.148](https://github.com/storm-software/cyclone-ui/releases/tag/bytes-text%400.5.148) (12/12/2026)
 
 ### Updated Dependencies

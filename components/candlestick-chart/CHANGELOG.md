@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Candlestick Chart
 
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.47) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.149**
+- Updated **chart** to **v0.0.121**
+
 ## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.46) (12/12/2026)
 
 ### Updated Dependencies

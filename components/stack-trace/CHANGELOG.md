@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Stack Trace
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/stack-trace%400.0.51) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.160**
+- Updated **copy-button** to **v0.0.70**
+- Updated **icons** to **v0.0.152**
+- Updated **trace** to **v0.0.51**
+
 ## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/stack-trace%400.0.50) (12/12/2026)
 
 ### Updated Dependencies
