@@ -190,7 +190,6 @@ const NavigationHeaderFrame = styled(View, {
   right: 0,
   zIndex: "40",
   width: "100%",
-  minHeight: "14xl",
   // The variant's look comes from `NavigationHeaderBackground`.
   backgroundColor: "transparent hover:canvas"
 });
@@ -240,7 +239,9 @@ const NavigationHeaderBar = styled(View, {
   boxSizing: "border-box",
   marginHorizontal: "auto",
   paddingHorizontal: "8xl max-md:4xl",
-  paddingVertical: "xl max-md:lg",
+  // Padding, not a min height on the frame, so the items stay centered on the
+  // bar with or without a banner above it.
+  paddingVertical: "3xl max-md:2xl",
   alignItems: "center",
   flexDirection: "row",
   // Tight on compact screens so logo, search and menu fit in 320px.

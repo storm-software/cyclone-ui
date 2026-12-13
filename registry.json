@@ -1529,11 +1529,11 @@
       ],
       "files": [
         {
-          "path": "components/currency-amount-input/src/CurrencyAmountInput.tsx",
+          "path": "components/currency-amount-input/src/currency-icons.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/currency-amount-input/src/currency-icons.tsx",
+          "path": "components/currency-amount-input/src/CurrencyAmountInput.tsx",
           "type": "registry:component"
         }
       ]
@@ -1552,7 +1552,7 @@
         "@tamagui/helpers@3.3.2",
         "@tamagui/stacks@3.3.2",
         "@tanstack/react-table@^8.21.3",
-        "@tanstack/react-virtual@^3.14.32",
+        "@tanstack/react-virtual@^3.14.33",
         "@tanstack/table-core@^8.21.3"
       ],
       "devDependencies": [
@@ -1784,6 +1784,7 @@
         "@cyclone-ui/heading-text",
         "@cyclone-ui/button",
         "@cyclone-ui/chat",
+        "@cyclone-ui/checkbox",
         "@cyclone-ui/collapsible",
         "@cyclone-ui/color-swatches",
         "@cyclone-ui/context-menu",
@@ -10239,7 +10240,7 @@
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2",
-        "lightweight-charts@^5.3.0"
+        "lightweight-charts@^5.4.0"
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
