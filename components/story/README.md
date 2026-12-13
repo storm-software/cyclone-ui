@@ -74,7 +74,8 @@ A documentation block that displays a component and lets the reader change its p
 - **Fixed props.** Props in `fixed` (on the story or a variant) are passed to the component and get no control.
 - **Compound components.** `render` builds the display from the args, for components whose parts are composed as children.
 - **Loading.** A `skeleton` stands in for the display while `loading` is set or the display suspends, such as a `lazy` component loading.
-- **Reset and errors.** Reset restores the initial args. An error boundary keeps a failing render inside the preview, with an error icon, and the preview renders again once the args change.
+- **Reset, refresh, and errors.** Reset appears when a prop differs from its default and restores the initial args. Refresh remounts the display without changing the args, and its icon rotates once. An error boundary keeps a failing render inside the preview, with an error icon, and the preview renders again once the args change or Refresh is pressed.
+- **Show code.** A footer stays collapsed until it is opened, then shows the source of the displayed component. It follows the current props. Pass `code` for a custom snippet, or `code={false}` to hide the footer.
 
 ## Installation
 

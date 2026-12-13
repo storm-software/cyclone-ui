@@ -7099,6 +7099,9 @@ importers:
       '@cyclone-ui/button':
         specifier: workspace:*
         version: link:../button
+      '@cyclone-ui/copy-button':
+        specifier: workspace:*
+        version: link:../copy-button
       '@cyclone-ui/field':
         specifier: workspace:*
         version: link:../field
@@ -7117,6 +7120,9 @@ importers:
       '@cyclone-ui/number-input':
         specifier: workspace:*
         version: link:../number-input
+      '@cyclone-ui/scroll-view':
+        specifier: workspace:*
+        version: link:../scroll-view
       '@cyclone-ui/select':
         specifier: workspace:*
         version: link:../select

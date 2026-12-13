@@ -1,6 +1,6 @@
 ---
 title: Story
-description: Reference for the Story component, a documentation block that displays a component with a title, a description, variants, and a Props panel of controls that update the display.
+description: Reference for the Story component, a documentation block that displays a component with a title, a description, variants, a Props panel of controls that update the display, and a Show code footer.
 documentType: reference
 tags: [component, story, docs, controls, playground]
 component:
@@ -13,7 +13,7 @@ component:
 
 # Story
 
-`Story` displays a component on a documentation page and lets the reader change its props. It renders the component in a preview. Under the preview, a Props panel holds one control for each prop: a text input, a number input, a switch, or a select. Each change renders the preview again.
+`Story` displays a component on a documentation page and lets the reader change its props. It renders the component in a preview. Under the preview, a Props panel holds one control for each prop: a text input, a number input, a switch, or a select. Each change renders the preview again. A Show code footer at the bottom of the block stays collapsed until it is opened, then shows the source of the component the preview is displaying.
 
 It is like [Fumadocs Story](https://www.fumadocs.dev/docs/next/integrations/story), built from Cyclone UI parts. Fumadocs Story builds its controls from the component's TypeScript props at build time. `Story` builds them at run time from the initial `args` and the `controls` that you declare, so it needs no build plugin.
 
@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **File:** `Story.tsx`. The CLI writes it to `<path>/story/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Field](./field.md), [Form](./form.md), [Heading Text](./heading-text.md), [Input](./input.md), [Number Input](./number-input.md), [Select](./select.md), [Switch](./switch.md), [Theme Select](./theme-select.md), and the components that they need.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Field](./field.md), [Form](./form.md), [Heading Text](./heading-text.md), [Input](./input.md), [Number Input](./number-input.md), [Select](./select.md), [Switch](./switch.md), [Theme Select](./theme-select.md), the Copy Button, and the components that they need.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/stacks`.
 
 ## Import
@@ -95,7 +95,9 @@ In an MDX page, render the story like any other component.
 <Story>
   {/* StoryHeader: title, description, variant select */}
   {/* StoryPreview > StoryCanvas: the component */}
-  {/* StoryControls: Props heading, Reset, a Form of Fields */}
+  {/* StoryControls: Props heading, Reset, Refresh, a Form of Fields */}
+  {/* StoryCodeToggle: Show code / Hide code */}
+  {/* StoryCode: the source, while the footer is open */}
 </Story>
 ```
 
@@ -105,7 +107,9 @@ In an MDX page, render the story like any other component.
 | `StoryHeader`   | An `XStack` with a `hairline` bottom border                                             | The `title` as `HeadingSmallText`, the `description` and the selected variant's description as subtle `sm` `BodyText`, the theme select (with `themeSelect`), and the variant select. It renders only when there is a title, a description, `themeSelect`, or more than one variant. |
 | `StoryPreview`  | A `View` with a `canvas` background, `3xl` padding, and a minimum height of 160 px      | Centers the display. With `themeSelect`, it renders in a Tamagui `Theme` of the selected theme, its canvas included. An error boundary inside it catches a render that throws, and a `Suspense` boundary shows the skeleton while it loads.                                                                                    |
 | `StoryCanvas`   | A `View` with `maxWidth: "100%"`                                                        | Sizes the display to its content, so that a child with `flexGrow: 1` (such as a `Button`) does not fill the preview.                                                                                                           |
-| `StoryControls` | A `YStack` with a `hairline` top border                                                 | A "Props" heading, a ghost `sm` Reset `Button`, and a `Form` with one `Field` for each control. It renders only when there is at least one control.                                                                            |
+| `StoryControls` | A `YStack` with a `hairline` top border                                                 | A "Props" heading, a ghost `sm` Refresh `Button`, a ghost `sm` danger Reset `Button` once a prop differs from its default, and a `Form` with one `Field` for each control. It renders only when there is at least one control. |
+| `StoryCodeToggle` | A full-width button, 48 px tall, with a `hairline` top border, the `card` radius, and an `elevated` background | The footer. A chevron points right beside "Show code". Opening it points the chevron down, the label becomes "Hide code", and a `hairline` bottom border separates the bar from the source. The frame's border is the outer edge, so the corners show `surface`. It renders only when there is source to show. |
+| `StoryCode`   | A scrollable block under the toggle, at most 480 px tall                                | The source of the displayed component, with line numbers and a copy button. It is hidden until the footer is opened, and it updates when the props change.                                                                    |
 
 ## Examples
 
@@ -138,6 +142,7 @@ The examples are the stories in [`Story.stories.tsx`](../../../components/story/
 | `loading`     | `boolean`                         | `false` | Shows the skeleton in place of the display, such as while data it needs loads.                                                       |
 | `skeleton`    | `ReactNode`                       | -       | The placeholder shown while the display loads or suspends. Shape it like the component. Defaults to a 240 × 40 px `Skeleton`.        |
 | `themeSelect` | `boolean`                         | `false` | Shows a [Theme Select](./theme-select.md) in the header. The preview renders in the selected color theme, `base` at first. Reset does not change it. |
+| `code`        | `string \| ((args: TProps) => string) \| false` | - | The source in the footer. A string is shown as given. A function is called with the current args, so the source follows the displayed props. When omitted, the source is the JSX element of `component` built from those args. `false` hides the footer. A story that uses only `render` has no footer until `code` is set. |
 
 ### `StoryControl`
 
@@ -173,16 +178,19 @@ Each control is a `Field`, with its `description` as `Field.Details`. The label 
 - **Args.** The display receives the story `args`, then the variant `args`, then the values of the controls, then the story `fixed` props, then the variant `fixed` props. A later source wins.
 - **Order.** The controls follow the order of the args, then the order of `controls` for props without an initial value.
 - **Updates.** A control updates the display 100 ms after the last change (the field `debounceMs`).
-- **Reset.** Reset restores the initial args of the selected variant and remounts the controls. Choosing a variant does the same for the new variant.
+- **Reset.** Reset is shown when a control value differs from the initial args of the selected variant. It restores those args and remounts the controls. Choosing a variant does the same for the new variant.
+- **Refresh.** Refresh remounts the display from scratch and leaves the current args in place. It also clears a caught render error. The icon rotates once on each press.
 - **Snapshot.** `Story` reads `args`, `fixed`, `controls`, and `variants` when it mounts and on each reset. A change to these props after that shows after the next reset.
 - **Loading.** While `loading` is `true`, or while the display suspends (such as a `lazy` component loading), the preview shows the `skeleton`. The controls stay usable, and the display shows their values once it loads.
 - **Errors.** When the display throws, the preview shows an animated `ErrorCircle` icon, "The component failed to render." and the error message, in the `danger` theme. React logs the error. The display renders again when the args change.
+- **Show code.** The footer starts collapsed. Opening it shows the source under the button. With `component` and no `code`, that source is the element for the current args, including fixed props: a string prop is an attribute, a string or number `children` is the element's text, `true` is a boolean attribute, and `false` is `{false}`. Functions and elements are left out. A `code` function is called with the same args. The copy button copies that text. Reset and a variant change update the open source.
 
 ## Accessibility
 
 - Each control has a `Field.Label` that names it. Screen readers read the label and its `Field.Details` description.
-- The variant select has the label "Variant". The Reset button has the text "Reset".
+- The variant select has the label "Variant". The Reset button has the text "Reset". The Refresh button has the text "Refresh".
 - The error message in the preview has `role="alert"`, so screen readers announce it. Its icon is hidden from screen readers.
+- The footer button is named "Show code" or "Hide code" and exposes `aria-expanded`. The source region is named "Source code" and is hidden from the accessibility tree while collapsed. Its chevron is hidden from screen readers. The copy button is named "Copy to clipboard".
 - While `loading` is `true`, the preview content has `aria-busy`. The default skeleton is hidden from screen readers.
 - `Story` does not label the preview region. Give the displayed component its own accessible name, as it would have on a page.
 

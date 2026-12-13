@@ -20,19 +20,24 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { CopyButton } from "@cyclone-ui/copy-button";
 import type { FieldProps } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
+import { ChevronDown } from "@cyclone-ui/icons/icons/ChevronDown";
+import { Refresh } from "@cyclone-ui/icons/icons/Refresh";
+import { Trash } from "@cyclone-ui/icons/icons/Trash";
 import { ErrorCircle } from "@cyclone-ui/icons/vectors";
 import { Input } from "@cyclone-ui/input";
 import { NumberInput } from "@cyclone-ui/number-input";
+import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Select } from "@cyclone-ui/select";
 import { Skeleton } from "@cyclone-ui/skeleton";
 import { Switch } from "@cyclone-ui/switch";
 import { ThemeSelect } from "@cyclone-ui/theme-select";
 import type { ViewProps } from "@tamagui/core";
-import { styled, Theme, View } from "@tamagui/core";
+import { styled, Text, Theme, View } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { ComponentType, ReactNode } from "react";
 import { Component, Suspense, useId, useState } from "react";
@@ -121,6 +126,13 @@ export type StoryProps<TProps extends object> = Omit<
    * selected color theme (`base` at first).
    */
   themeSelect?: boolean;
+  /**
+   * The source in the Show code footer. A string is shown as given. A
+   * function is called with the current args, so the source follows the
+   * displayed props. When omitted, the source is the component element built
+   * from those args. `false` hides the footer.
+   */
+  code?: string | ((args: TProps) => string) | false;
 };
 
 type Args = Record<string, unknown>;
@@ -175,6 +187,285 @@ const fromFieldValue = (control: StoryControl, value: unknown) => {
   return value;
 };
 
+const CODE_KEYWORDS = new Set([
+  "as",
+  "async",
+  "await",
+  "break",
+  "case",
+  "catch",
+  "class",
+  "const",
+  "continue",
+  "default",
+  "else",
+  "export",
+  "extends",
+  "false",
+  "from",
+  "function",
+  "if",
+  "import",
+  "in",
+  "interface",
+  "let",
+  "new",
+  "null",
+  "of",
+  "return",
+  "static",
+  "switch",
+  "throw",
+  "true",
+  "try",
+  "type",
+  "typeof",
+  "undefined",
+  "var",
+  "while",
+  "yield"
+]);
+
+type CodeTokenKind =
+  | "plain"
+  | "comment"
+  | "string"
+  | "keyword"
+  | "number"
+  | "tag"
+  | "attr"
+  | "function"
+  | "value";
+
+interface CodeToken {
+  kind: CodeTokenKind;
+  text: string;
+}
+
+const isReactElement = (value: unknown) =>
+  typeof value === "object" && value !== null && "$$typeof" in value;
+
+// Props that can be written as JSX. Functions and elements are left out.
+const formatAttribute = (key: string, value: unknown) => {
+  if (typeof value === "boolean") {
+    return value ? key : `${key}={false}`;
+  }
+  if (
+    value === undefined ||
+    typeof value === "function" ||
+    isReactElement(value)
+  ) {
+    return undefined;
+  }
+  if (typeof value === "string") return `${key}=${JSON.stringify(value)}`;
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? `${key}={${value}}` : undefined;
+  }
+  if (value === null) return `${key}={null}`;
+
+  try {
+    return `${key}={${JSON.stringify(value)}}`;
+  } catch {
+    return undefined;
+  }
+};
+
+/** The component element for the current args, as it would be written in JSX. */
+const toComponentSource = (name: string, props: Args) => {
+  const { children, ...rest } = props;
+  const attributes = Object.entries(rest).flatMap(([key, value]) => {
+    const attribute = formatAttribute(key, value);
+
+    return attribute ? [attribute] : [];
+  });
+  const child =
+    typeof children === "string" || typeof children === "number"
+      ? String(children)
+      : undefined;
+  const oneLine =
+    attributes.length <= 3 &&
+    attributes.every(attribute => attribute.length < 48) &&
+    (child === undefined || (child.length < 40 && !child.includes("\n")));
+
+  if (child === undefined) {
+    if (attributes.length === 0) return `<${name} />`;
+    if (oneLine) return `<${name} ${attributes.join(" ")} />`;
+
+    return `<${name}\n${attributes.map(attribute => `  ${attribute}`).join("\n")}\n/>`;
+  }
+  if (attributes.length === 0) return `<${name}>${child}</${name}>`;
+  if (oneLine) return `<${name} ${attributes.join(" ")}>${child}</${name}>`;
+
+  return `<${name}\n${attributes.map(attribute => `  ${attribute}`).join("\n")}\n>\n  ${child}\n</${name}>`;
+};
+
+const componentName = (
+  component: { displayName?: string; name?: string },
+  title: string | undefined
+) => {
+  const named = component;
+  const name = named.displayName || named.name;
+  if (name && name !== "Lazy" && !name.startsWith("styled(")) return name;
+
+  return title?.replace(/\s+/g, "") || "Component";
+};
+
+// A small scanner, enough for the generated element and a passed snippet.
+const tokenizeSource = (source: string): CodeToken[][] => {
+  const tokens: CodeToken[] = [];
+  let index = 0;
+  let inTag = false;
+  const push = (kind: CodeTokenKind, text: string) => {
+    if (text) tokens.push({ kind, text });
+  };
+
+  while (index < source.length) {
+    const rest = source.slice(index);
+    if (rest.startsWith("//")) {
+      const end = rest.indexOf("\n");
+      const text = end === -1 ? rest : rest.slice(0, end);
+      push("comment", text);
+      index += text.length;
+      continue;
+    }
+    if (rest.startsWith("/*")) {
+      const end = rest.indexOf("*/");
+      const text = end === -1 ? rest : rest.slice(0, end + 2);
+      push("comment", text);
+      index += text.length;
+      continue;
+    }
+
+    const quote = rest[0];
+    if (quote === '"' || quote === "'" || quote === "`") {
+      let end = 1;
+      while (end < rest.length) {
+        if (rest[end] === "\\") {
+          end += 2;
+          continue;
+        }
+        if (rest[end] === "\n" && quote !== "`") break;
+        if (rest[end] === quote) {
+          end += 1;
+          break;
+        }
+        end += 1;
+      }
+      push(inTag ? "value" : "string", rest.slice(0, end));
+      index += end;
+      continue;
+    }
+
+    const tag = /^<\/?[A-Z][\w$.]*/i.exec(rest);
+    if (tag) {
+      push("tag", tag[0]);
+      index += tag[0].length;
+      inTag = true;
+      continue;
+    }
+    if (inTag && (rest[0] === ">" || rest.startsWith("/>"))) {
+      const text = rest.startsWith("/>") ? "/>" : ">";
+      push("plain", text);
+      index += text.length;
+      inTag = false;
+      continue;
+    }
+
+    const word = /^[A-Z_$][\w$]*/i.exec(rest);
+    if (word) {
+      const text = word[0];
+      const after = source.slice(index + text.length);
+      const kind: CodeTokenKind = CODE_KEYWORDS.has(text)
+        ? "keyword"
+        : inTag
+          ? "attr"
+          : /^\s*\(/.test(after)
+            ? "function"
+            : /^[A-Z]/.test(text)
+              ? "tag"
+              : "plain";
+      push(kind, text);
+      index += text.length;
+      continue;
+    }
+
+    const number = /^\d+(?:\.\d+)?/.exec(rest);
+    if (number) {
+      push("number", number[0]);
+      index += number[0].length;
+      continue;
+    }
+
+    push("plain", rest[0]!);
+    index += 1;
+  }
+
+  const lines: CodeToken[][] = [[]];
+  for (const token of tokens) {
+    const parts = token.text.split("\n");
+    parts.forEach((part, partIndex) => {
+      if (partIndex > 0) lines.push([]);
+      if (part) lines[lines.length - 1]!.push({ kind: token.kind, text: part });
+    });
+  }
+
+  return lines;
+};
+
+const STORY_REFRESH_STYLES = `
+@keyframes story-refresh-spin { to { transform: rotate(-360deg); } }
+.story-refresh-spin svg { animation: story-refresh-spin 600ms ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  .story-refresh-spin svg { animation: none; }
+}
+`;
+
+const STORY_CODE_STYLES = `
+
+.story-code-chevron { display: flex; transform: rotate(-90deg); transition: transform 150ms ease; }
+.story-code-chevron[data-open="true"] { transform: rotate(0deg); }
+.story-code-chevron svg path { stroke-width: 1.8; }
+.story-code-panel[data-lines="1"] .story-code-copy { top: 50%; transform: translateY(-50%); }
+.story-code-panel { display: grid !important; grid-template-rows: 0fr; transition: grid-template-rows 200ms ease; }
+.story-code-panel[data-open="true"] { grid-template-rows: 1fr; }
+.story-code-panel-clip { min-height: 0; overflow: hidden; }
+.story-code-source, .story-code-source span {
+  font-size: 13px !important;
+  line-height: 20px !important;
+}
+.story-code-keyword { color: #c43b78; }
+.story-code-string, .story-code-tag { color: #1a7f37; }
+.story-code-attr, .story-code-function { color: #8250df; }
+.story-code-number, .story-code-value { color: #0550ae; }
+.story-code-comment { color: #6e7781; }
+:is(.t_dark, [class*="t_dark"]) .story-code-keyword { color: #f75f8f; }
+:is(.t_dark, [class*="t_dark"]) .story-code-string,
+:is(.t_dark, [class*="t_dark"]) .story-code-tag { color: #62c073; }
+:is(.t_dark, [class*="t_dark"]) .story-code-attr,
+:is(.t_dark, [class*="t_dark"]) .story-code-function { color: #bf7af0; }
+:is(.t_dark, [class*="t_dark"]) .story-code-number,
+:is(.t_dark, [class*="t_dark"]) .story-code-value { color: #52a8ff; }
+:is(.t_dark, [class*="t_dark"]) .story-code-comment { color: #878787; }
+@media (prefers-color-scheme: dark) {
+  .story-code-keyword { color: #f75f8f; }
+  .story-code-string, .story-code-tag { color: #62c073; }
+  .story-code-attr, .story-code-function { color: #bf7af0; }
+  .story-code-number, .story-code-value { color: #52a8ff; }
+  .story-code-comment { color: #878787; }
+}
+:is(.t_light, [class*="t_light"]) .story-code-keyword { color: #c43b78; }
+:is(.t_light, [class*="t_light"]) .story-code-string,
+:is(.t_light, [class*="t_light"]) .story-code-tag { color: #1a7f37; }
+:is(.t_light, [class*="t_light"]) .story-code-attr,
+:is(.t_light, [class*="t_light"]) .story-code-function { color: #8250df; }
+:is(.t_light, [class*="t_light"]) .story-code-number,
+:is(.t_light, [class*="t_light"]) .story-code-value { color: #0550ae; }
+:is(.t_light, [class*="t_light"]) .story-code-comment { color: #6e7781; }
+@media (prefers-reduced-motion: reduce) {
+  .story-code-chevron, .story-code-panel { transition: none; }
+}
+`;
+
 const StoryFrame = styled(YStack, {
   name: "Story",
   width: "100%",
@@ -221,6 +512,55 @@ const StoryControlsPanel = styled(YStack, {
   borderColor: "hairline"
 });
 
+// The bar under the story, matching the Geist example footer: a full-width
+// disclosure, collapsed until the source is asked for.
+const StoryCodeToggle = styled(XStack, {
+  name: "StoryCodeToggle",
+  render: "button",
+  className: "story-code-toggle",
+
+  transition: "200ms ease",
+  width: "100%",
+  alignItems: "center",
+  justifyContent: "flex-start",
+  gap: "xl",
+  height: 48,
+  marginTop: "xl",
+  paddingHorizontal: "xl",
+  paddingVertical: 0,
+  // The frame already draws the side and bottom edges. A second border there
+  // stacks on it. The top border separates this bar from the surface above.
+  // The bottom border is added only while the source is open, where the bar
+  // meets that surface. The radius lets the frame's surface show in the
+  // corners, the same way a TypeTable row does.
+  overflow: "hidden",
+  borderWidth: 0,
+  borderTopWidth: 1,
+  borderBottomWidth: 0,
+  borderColor: "hairline",
+  borderRadius: "card",
+  backgroundColor: "elevated hover:elevated-hovered",
+  cursor: "pointer"
+});
+
+// `styled()` over `ScrollView` drops `className` and the `size` default, so
+// the body is the scroll view itself. Both axes scroll: the web scroll view
+// sets `overflowX: hidden` unless that inline style overrides it.
+const storyCodeBodyStyle = {
+  overflowX: "auto",
+  overflowY: "auto"
+} as const;
+
+const StoryCodeBody = ({ children }: { children: ReactNode }) => (
+  <ScrollView
+    size="lg"
+    maxHeight={480}
+    backgroundColor="surface"
+    style={storyCodeBodyStyle}>
+    {children}
+  </ScrollView>
+);
+
 const defaultSkeleton = <Skeleton width={240} height={40} borderRadius="md" />;
 
 interface StoryErrorBoundaryProps {
@@ -266,7 +606,11 @@ class StoryErrorBoundary extends Component<
           <BodyText fontWeight="medium" color="primary">
             The component failed to render
           </BodyText>
-          <BodyText size="sm" color="subtle" fontFamily="code" fontWeight="normal">
+          <BodyText
+            size="sm"
+            color="subtle"
+            fontFamily="code"
+            fontWeight="normal">
             {error instanceof Error ? error.message : String(error)}
           </BodyText>
         </YStack>
@@ -338,7 +682,8 @@ const StoryControlField = ({
 /**
  * Displays a component with documentation and controls that update its
  * props. Each string, number and boolean arg gets a control, `controls`
- * declares or overrides them, and `variants` are presets of args.
+ * declares or overrides them, and `variants` are presets of args. A Show
+ * code footer lists the source of what the preview is displaying.
  */
 export function Story<TProps extends object>({
   component: StoryComponent,
@@ -352,6 +697,7 @@ export function Story<TProps extends object>({
   loading = false,
   skeleton = defaultSkeleton,
   themeSelect = false,
+  code,
   ...props
 }: StoryProps<TProps>) {
   const id = useId();
@@ -382,6 +728,38 @@ export function Story<TProps extends object>({
   const current = { ...initial, ...values, ...locked } as TProps;
   const hasVariants = (variants?.length ?? 0) > 1;
   const [previewTheme, setPreviewTheme] = useState("base");
+  const [previewKey, setPreviewKey] = useState(0);
+  const [refreshSpin, setRefreshSpin] = useState(0);
+  const [codeOpen, setCodeOpen] = useState(false);
+  const propsChanged = entries.some(([name, control]) => {
+    if (!(name in values)) return false;
+    const initialValue = fromFieldValue(
+      control,
+      toFieldValue(control, initial[name])
+    );
+
+    return !Object.is(values[name], initialValue);
+  });
+  let source: string | undefined;
+  if (code !== false) {
+    try {
+      source =
+        typeof code === "function"
+          ? code(current)
+          : typeof code === "string"
+            ? code
+            : StoryComponent
+              ? toComponentSource(
+                  componentName(StoryComponent, title),
+                  current as Args
+                )
+              : undefined;
+    } catch (error) {
+      source = `// ${error instanceof Error ? error.message : String(error)}`;
+    }
+    if (source?.trim() === "") source = undefined;
+  }
+  const sourceLines = source === undefined ? [] : tokenizeSource(source);
 
   const reset = (name = snapshot.name) => {
     setSnapshot(resolve(name, revision + 1));
@@ -422,7 +800,9 @@ export function Story<TProps extends object>({
           </YStack>
           {themeSelect && (
             <View width="20xl" flexShrink={0}>
-              <Form name={`${id}-theme`} initialValues={{ theme: previewTheme }}>
+              <Form
+                name={`${id}-theme`}
+                initialValues={{ theme: previewTheme }}>
                 <Field
                   name="theme"
                   size="sm"
@@ -465,7 +845,7 @@ export function Story<TProps extends object>({
       {/* The theme applies to the whole preview, its canvas included. */}
       <Theme name={themeSelect ? previewTheme : null}>
         <StoryPreview>
-          <StoryErrorBoundary resetKey={current}>
+          <StoryErrorBoundary key={previewKey} resetKey={current}>
             <StoryCanvas aria-busy={loading || undefined}>
               {loading ? (
                 skeleton
@@ -484,16 +864,40 @@ export function Story<TProps extends object>({
       {entries.length > 0 && (
         <StoryControlsPanel>
           <XStack alignItems="center" justifyContent="space-between">
-            <BodyText size="sm" fontWeight="600">
+            <BodyText size="sm" color="subtle" fontWeight="normal">
               Props
             </BodyText>
-            <Button
-              size="sm"
-              variant="ghost"
-              flexGrow={0}
-              onPress={() => reset()}>
-              <Button.Text>Reset</Button.Text>
-            </Button>
+            <style>{STORY_REFRESH_STYLES}</style>
+            <XStack alignItems="center" gap="xl">
+              {propsChanged && (
+                <Button
+                  theme="danger"
+                  size="sm"
+                  variant="quaternary"
+                  flexGrow={0}
+                  onPress={() => reset()}>
+                  <Button.Icon>
+                    <Trash />
+                  </Button.Icon>
+                  <Button.Text>Reset</Button.Text>
+                </Button>
+              )}
+              <Button
+                key={refreshSpin}
+                className={refreshSpin > 0 ? "story-refresh-spin" : undefined}
+                size="sm"
+                variant="quaternary"
+                flexGrow={0}
+                onPress={() => {
+                  setRefreshSpin(spin => spin + 1);
+                  setPreviewKey(key => key + 1);
+                }}>
+                <Button.Icon>
+                  <Refresh animated={false} />
+                </Button.Icon>
+                <Button.Text>Refresh</Button.Text>
+              </Button>
+            </XStack>
           </XStack>
           <Form
             key={revision}
@@ -529,6 +933,105 @@ export function Story<TProps extends object>({
             </YStack>
           </Form>
         </StoryControlsPanel>
+      )}
+
+      {source !== undefined && (
+        <>
+          <style>{STORY_CODE_STYLES}</style>
+          <StoryCodeToggle
+            group="story-code-toggle"
+            borderBottomWidth={codeOpen ? 1 : 0}
+            // The stack props omit the DOM button `type`.
+            {...{ type: "button" }}
+            aria-expanded={codeOpen}
+            aria-controls={`${id}-source`}
+            onPress={() => setCodeOpen(open => !open)}>
+            <View
+              className="story-code-chevron"
+              data-open={codeOpen ? "true" : "false"}
+              width={16}
+              height={16}
+              color="emphasis"
+              aria-hidden={true}>
+              <ChevronDown size={16} color="currentColor" animated={false} />
+            </View>
+            <BodyText
+              size="sm"
+              color="emphasis"
+              fontWeight="medium">
+              {codeOpen ? "Hide code" : "Show code"}
+            </BodyText>
+          </StoryCodeToggle>
+          <View
+            id={`${id}-source`}
+            role="region"
+            aria-label="Source code"
+            aria-hidden={codeOpen ? undefined : true}
+            data-open={codeOpen ? "true" : "false"}
+            className="story-code-panel"
+            data-lines={sourceLines.length === 1 ? "1" : undefined}
+            pointerEvents={codeOpen ? "auto" : "none"}>
+            <View className="story-code-panel-clip" position="relative">
+              {codeOpen && (
+                <View
+                  className="story-code-copy"
+                  position="absolute"
+                  top={sourceLines.length === 1 ? undefined : "xl"}
+                  right="xl"
+                  zIndex={2}>
+                  <CopyButton
+                    value={source}
+                    size="sm"
+                    aria-label="Copy to clipboard"
+                  />
+                </View>
+              )}
+              <StoryCodeBody>
+                <View
+                  className="story-code-source"
+                  paddingVertical={sourceLines.length === 1 ? "4xl" : "xl"}
+                  width="max-content"
+                  minWidth="100%">
+                  {sourceLines.map((line, lineIndex) => (
+                    <View
+                      key={lineIndex}
+                      flexDirection="row"
+                      alignItems="flex-start"
+                      paddingHorizontal="xl"
+                      flexWrap="nowrap">
+                      <Text
+                        aria-hidden={true}
+                        userSelect="none"
+                        width={32}
+                        textAlign="right"
+                        paddingRight="2xl"
+                        fontFamily="code"
+                        color="subtle">
+                        {lineIndex + 1}
+                      </Text>
+                      <Text fontFamily="code" whiteSpace="pre" flexShrink={0}>
+                        {line.length === 0
+                          ? " "
+                          : line.map((token, tokenIndex) =>
+                              token.kind === "plain" ? (
+                                token.text
+                              ) : (
+                                <Text
+                                  key={tokenIndex}
+                                  className={`story-code-${token.kind}`}
+                                  fontFamily="code">
+                                  {token.text}
+                                </Text>
+                              )
+                            )}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </StoryCodeBody>
+            </View>
+          </View>
+        </>
       )}
     </StoryFrame>
   );

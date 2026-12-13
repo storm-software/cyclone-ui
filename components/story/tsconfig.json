@@ -24,6 +24,9 @@
       "path": "../button"
     },
     {
+      "path": "../copy-button"
+    },
+    {
       "path": "../field"
     },
     {
@@ -43,6 +46,9 @@
     },
     {
       "path": "../number-input"
+    },
+    {
+      "path": "../scroll-view"
     },
     {
       "path": "../select"

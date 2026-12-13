@@ -82,6 +82,15 @@ export const Base: StoryType = {
     await expect(canvas.getByText("Kbd")).toBeInTheDocument();
     await expect(preview()).toBe("Esc");
     await expect(canvas.getByText("The key label.")).toBeInTheDocument();
+    await expect(
+      canvas.queryByRole("button", { name: "Reset" })
+    ).not.toBeInTheDocument();
+    await expect(
+      canvas.getByRole("button", { name: "Refresh" })
+    ).toBeInTheDocument();
+    await expect(
+      canvas.queryByRole("region", { name: "Source code" })
+    ).not.toBeInTheDocument();
 
     const input = canvas.getByLabelText("Label");
     await userEvent.clear(input);
@@ -98,10 +107,41 @@ export const Base: StoryType = {
       { timeout: 3000 }
     );
 
-    // Reset restores the initial args and the controls showing them.
+    // The footer lists the element the preview is showing, and follows edits.
+    await userEvent.click(canvas.getByRole("button", { name: "Show code" }));
+    const source = canvas.getByRole("region", { name: "Source code" });
+    await expect(source).toHaveTextContent("<Kbd");
+    await expect(source).toHaveTextContent("Tab");
+    await expect(source).toHaveTextContent('size="lg"');
+
+    // Reset appears once a prop leaves its default, then restores the args.
+    await expect(
+      canvas.getByRole("button", { name: "Reset" })
+    ).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
     await waitFor(async () => expect(preview()).toBe("Esc"));
     await expect(canvas.getByLabelText("Label")).toHaveValue("Esc");
+    await expect(source).toHaveTextContent("Esc");
+    await expect(source).toHaveTextContent('size="md"');
+    await expect(
+      canvas.queryByRole("button", { name: "Reset" })
+    ).not.toBeInTheDocument();
+
+    // Refresh remounts the preview and leaves the current args in place.
+    const keycap = canvasElement.querySelector("kbd");
+    keycap?.setAttribute("data-mounted", "yes");
+    await userEvent.click(canvas.getByRole("button", { name: "Refresh" }));
+    await waitFor(async () =>
+      expect(
+        canvasElement.querySelector("kbd")?.getAttribute("data-mounted")
+      ).toBeNull()
+    );
+    await expect(preview()).toBe("Esc");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Hide code" }));
+    await expect(
+      canvas.queryByRole("region", { name: "Source code" })
+    ).not.toBeInTheDocument();
   }
 };
 
@@ -134,6 +174,9 @@ export const Variants: StoryType = {
           description: "Whether the button can be pressed."
         }
       }}
+      code={({ label, variant, size, disabled }) =>
+        `<Button variant="${variant}" size="${size}"${disabled ? " disabled" : ""}>\n  <Button.Text>${label}</Button.Text>\n</Button>`
+      }
       variants={[
         {
           name: "Primary",
@@ -175,6 +218,14 @@ export const Variants: StoryType = {
     );
     await expect(canvas.getByText("A secondary action.")).toBeInTheDocument();
     await expect(canvas.getByLabelText("label")).toHaveValue("Cancel");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show code" }));
+    await expect(
+      canvas.getByRole("region", { name: "Source code" })
+    ).toHaveTextContent("Cancel");
+    await expect(
+      canvas.getByRole("region", { name: "Source code" })
+    ).toHaveTextContent('variant="outlined"');
 
     // The controls stay mounted after the variant change, so a select opens.
     await userEvent.click(
