@@ -35,7 +35,7 @@ export const Close = createIcon("Close", {
         d: "M12 12l7 7M12 12l-7 -7M12 12l-7 7M12 12l7 -7",
         stroke: "currentColor",
         fill: "none",
-        strokeWidth: 1.5,
+        strokeWidth: 2.25,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         strokeDasharray: 12
@@ -52,7 +52,7 @@ export const Close = createIcon("Close", {
         d: "M12 12l7 7M12 12l-7 -7M12 12l-7 7M12 12l7 -7",
         stroke: "currentColor",
         fill: "none",
-        strokeWidth: 2,
+        strokeWidth: 3,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         strokeDasharray: 12

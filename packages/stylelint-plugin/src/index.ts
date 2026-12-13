@@ -4414,6 +4414,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/design-guideline",
+      jsx: ["DesignGuideline"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/dialog",
       jsx: ["Dialog"],
       roles: []
@@ -5099,7 +5104,14 @@ export const manifest: DesignSystemManifest = {
       roles: []
     }
   ],
-  fonts: [],
+  fonts: [
+    {
+      family: "Storm Sans"
+    },
+    {
+      family: "Storm Serif"
+    }
+  ],
   tailwind: {
     name: "cyclone-ui",
     version: "0.0.0",

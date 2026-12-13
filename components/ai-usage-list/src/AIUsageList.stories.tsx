@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { Claude, Deepseek, Openai } from "@cyclone-ui/icons";
+import { Claude, Deepseek, OpenAI } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 import type { AIUsageRequest } from "./AIUsageList";
@@ -52,7 +52,7 @@ const requests: AIUsageRequest[] = [
     date: at("14:31:41"),
     endpoint: "/v1/embeddings",
     model: "Embeddings",
-    modelIcon: Openai,
+    modelIcon: OpenAI,
     inputTokens: 48_000,
     outputTokens: 0,
     latency: 610,
@@ -99,7 +99,7 @@ const requests: AIUsageRequest[] = [
     date: at("14:30:12"),
     endpoint: "/v1/chat/completions",
     model: "GPT mini",
-    modelIcon: Openai,
+    modelIcon: OpenAI,
     inputTokens: 6_200,
     outputTokens: 800,
     latency: 2_030,
@@ -110,7 +110,7 @@ const requests: AIUsageRequest[] = [
     date: at("14:29:47"),
     endpoint: "/v1/embeddings",
     model: "Embeddings",
-    modelIcon: Openai,
+    modelIcon: OpenAI,
     inputTokens: 31_000,
     outputTokens: 0,
     latency: 520,

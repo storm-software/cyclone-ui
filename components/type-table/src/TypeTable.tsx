@@ -108,11 +108,10 @@ const TypeLink = styled(Link, {
 
 const ColumnLabel = styled(BodyText, {
   displayName: "TypeTableColumnLabel",
-  color: "emphasis",
+  color: "subtle",
   fontFamily: "display",
-  fontSize: "sm",
-  lineHeight: "sm",
-  fontWeight: "600"
+  size: "sm",
+  fontWeight: "normal"
 });
 
 const getItemId = (parentId: string | undefined, name: string) =>
@@ -237,7 +236,7 @@ export const TypeTable = ({ id, type, ...props }: TypeTableProps) => {
           <ColumnLabel width="25%" flexShrink={0}>
             Prop
           </ColumnLabel>
-          <TypeColumn>Type</TypeColumn>
+          <ColumnLabel display="max-sm:none">Type</ColumnLabel>
         </TypeTableRow>
         {/* ponytail: matches the 24px Collapsible chevron so columns align */}
         <View width={24} />

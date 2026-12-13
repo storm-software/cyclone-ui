@@ -103,6 +103,13 @@ export type BannerProps = Omit<ContainerProps, "variant"> & {
    * instead. Web only.
    */
   marquee?: boolean;
+
+  /**
+   * Holds the banner at zero height. When it turns `false`, the banner slides
+   * open and pushes the content below it down. Unlike the fade-in, it doesn't
+   * replay when the banner remounts. Web only.
+   */
+  collapsed?: boolean;
 };
 
 /** Ticker speed, in pixels per second. */
@@ -131,6 +138,30 @@ const MARQUEE_CSS = `
 
   .cyclone-banner-viewport {
     overflow-x: auto !important;
+  }
+}
+`;
+
+// Grid rows animate between `0fr` and `1fr`, which CSS can't do with `height`.
+const REVEAL_CSS = `
+.cyclone-banner-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 400ms ease-out;
+}
+
+.cyclone-banner-reveal[data-collapsed] {
+  grid-template-rows: 0fr;
+}
+
+.cyclone-banner-reveal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-banner-reveal {
+    transition: none;
   }
 }
 `;
@@ -275,9 +306,50 @@ const BannerFrame = ({
   chromeBackground,
   animatedBorder,
   marquee,
+  collapsed,
   ...props
 }: BannerProps) => {
   const [dismissed, setDismissed] = useState(false);
+
+  const surface = (
+    <Container
+      {...props}
+      theme={type ?? theme}
+      variant="secondary"
+      tight={true}
+      borderRadius={0}
+      borderTopWidth={0}
+      borderLeftWidth={0}
+      borderRightWidth={0}
+      borderBottomWidth={1}
+      // An explicit color beats the variant's.
+      {...(chromeColor && { backgroundColor: chromeColor as never })}
+      // Positions the `chromeBackground` layer.
+      position="relative"
+      {...(animatedBorder && { group: "banner" as never })}>
+      {chromeBackground ? (
+        <View
+          aria-hidden={true}
+          position="absolute"
+          inset={0}
+          overflow="hidden"
+          pointerEvents="none">
+          {chromeBackground}
+        </View>
+      ) : null}
+      <XStack
+        position="relative"
+        minHeight={48}
+        alignItems="center"
+        paddingVertical="lg"
+        // Symmetric, so the content stays centered beside the
+        // absolutely positioned `Banner.Close`.
+        paddingHorizontal="10xl">
+        <BannerContent marquee={marquee}>{children}</BannerContent>
+      </XStack>
+      {animatedBorder ? <BannerBorderGlow /> : null}
+    </Container>
+  );
 
   return (
     <BannerDismissContext value={() => setDismissed(true)}>
@@ -295,43 +367,18 @@ const BannerFrame = ({
               transition={{ duration: "300ms", exit: "300ms ease-out" }}
               opacity="enter:0 exit:0"
               height="exit:0px">
-              <Container
-                {...props}
-                theme={type ?? theme}
-                variant="secondary"
-                tight={true}
-                borderRadius={0}
-                borderTopWidth={0}
-                borderLeftWidth={0}
-                borderRightWidth={0}
-                borderBottomWidth={1}
-                // An explicit color beats the variant's.
-                {...(chromeColor && { backgroundColor: chromeColor as never })}
-                // Positions the `chromeBackground` layer.
-                position="relative"
-                {...(animatedBorder && { group: "banner" as never })}>
-                {chromeBackground ? (
-                  <View
-                    aria-hidden={true}
-                    position="absolute"
-                    inset={0}
-                    overflow="hidden"
-                    pointerEvents="none">
-                    {chromeBackground}
-                  </View>
-                ) : null}
-                <XStack
-                  position="relative"
-                  minHeight={48}
-                  alignItems="center"
-                  paddingVertical="lg"
-                  // Symmetric, so the content stays centered beside the
-                  // absolutely positioned `Banner.Close`.
-                  paddingHorizontal="10xl">
-                  <BannerContent marquee={marquee}>{children}</BannerContent>
-                </XStack>
-                {animatedBorder ? <BannerBorderGlow /> : null}
-              </Container>
+              {collapsed === undefined ? (
+                surface
+              ) : (
+                <div
+                  className="cyclone-banner-reveal"
+                  data-collapsed={collapsed || undefined}>
+                  <style href="cyclone-banner-reveal" precedence="cyclone-ui">
+                    {REVEAL_CSS}
+                  </style>
+                  <div>{surface}</div>
+                </div>
+              )}
             </View>
           )}
         </AnimatePresence>

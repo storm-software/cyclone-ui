@@ -27,7 +27,7 @@ import {
   FolderOpen as FolderOpenIcon,
   getIconByFileName
 } from "@cyclone-ui/icons";
-import { AnimatePresence } from "@tamagui/animate-presence";
+import { isWeb } from "@tamagui/core";
 import type { TailwindViewElement } from "@tamagui/tailwind";
 import { styled, Text, View } from "@tamagui/tailwind";
 import type { ComponentPropsWithoutRef, KeyboardEvent, ReactNode } from "react";
@@ -41,6 +41,21 @@ import {
   useState
 } from "react";
 
+// Same motion as FileTree.tsx. `grid-template-rows` interpolates the
+// content-sized height; a `height` transition cannot.
+const FILE_TREE_MOTION = `
+.file-tree-branch { display: grid !important; grid-template-rows: 0fr; transition: grid-template-rows 400ms ease; }
+.file-tree-branch[data-open="true"] { grid-template-rows: 1fr; }
+.file-tree-branch-clip { min-height: 0 !important; overflow: hidden !important; }
+.file-tree-chevron { display: flex; transition: rotate 400ms ease; }
+.file-tree-chevron[data-open="true"] { rotate: 90deg; }
+.file-tree-node { transition: background-color 400ms ease, outline-color 400ms ease; }
+.file-tree-label { transition: color 400ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .file-tree-branch, .file-tree-chevron, .file-tree-node, .file-tree-label { transition: none; }
+}
+`;
+
 const FileTreeFrame = styled(
   View,
   "w-full flex-col gap-lg rounded-container border-[1px] border-solid border-hairline bg-surface p-5xl",
@@ -49,13 +64,15 @@ const FileTreeFrame = styled(
 
 const TreeNode = styled(
   View,
-  "min-h-7xl flex-row items-center gap-xl rounded-sm px-lg py-xs hover:bg-secondary-hovered focus-visible:outline-[2px] focus-visible:outline-solid focus-visible:outline-primary-active",
+  "file-tree-node min-h-7xl flex-row items-center gap-xl rounded-sm px-lg py-xs hover:bg-secondary-hovered focus-visible:outline-[2px] focus-visible:outline-solid focus-visible:outline-primary-active",
   { displayName: "FileTreeNode" }
 );
 
-const TreeLabel = styled(Text, "font-code text-lg font-extralight", {
-  displayName: "FileTreeLabel"
-});
+const TreeLabel = styled(
+  Text,
+  "file-tree-label font-code text-lg font-extralight",
+  { displayName: "FileTreeLabel" }
+);
 
 const TreeChildren = styled(
   View,
@@ -158,6 +175,7 @@ export const Folder = ({
 
   return (
     <View role="none" className="flex-col">
+      {isWeb && <style>{FILE_TREE_MOTION}</style>}
       <TreeNode
         role="treeitem"
         aria-expanded={open}
@@ -167,13 +185,11 @@ export const Folder = ({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onKeyDown={event => onKeyDown(event)}>
-        <ChevronRight
-          transition="400ms"
-          color={color}
-          size="lg"
-          rotate={open ? "90deg" : "0deg"}
-          aria-hidden
-        />
+        <View
+          className="file-tree-chevron"
+          data-open={open ? "true" : undefined}>
+          <ChevronRight color={color} size="lg" aria-hidden />
+        </View>
         <View
           className="flex-row"
           aria-hidden
@@ -185,13 +201,13 @@ export const Folder = ({
         </View>
         <TreeLabel className={`text-${color}`}>{name}</TreeLabel>
       </TreeNode>
-      <AnimatePresence>
-        {open ? (
+      <View className="file-tree-branch" data-open={open ? "true" : undefined}>
+        <View className="file-tree-branch-clip" {...{ inert: !open }}>
           <FileTreeOpenContext.Provider value={open || parentOpen}>
             <TreeChildren role="group">{children}</TreeChildren>
           </FileTreeOpenContext.Provider>
-        ) : null}
-      </AnimatePresence>
+        </View>
+      </View>
     </View>
   );
 };

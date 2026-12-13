@@ -67,7 +67,7 @@ A package containing the PackageCommandCodeBlock component used by Storm Softwar
 
 ## Quick Features
 
-- Shows npm, pnpm, yarn, and bun tabs for one ni-style command.
+- Shows npm, pnpm, yarn, bun, deno, and vlt tabs for one ni-style command.
 - Supports the `ni`, `nr`, `nlx`, `nup`, `nun`, `nci`, `nd`, and `na` commands.
 - Each tab has a copy button.
 - Saves the chosen package manager and keeps all instances in sync.

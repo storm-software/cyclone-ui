@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1186 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1187 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -144,7 +144,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1186 icons. 754 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com), [Phosphor](https://phosphoricons.com), [EOS Icons](https://eos-icons.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1179, `bold` 1179, `loop` 88, `filled` 446, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1187 icons. 755 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com), [Phosphor](https://phosphoricons.com), [EOS Icons](https://eos-icons.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes. An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1180, `bold` 1180, `loop` 88, `filled` 445, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
@@ -990,7 +990,8 @@ The catalog has 1186 icons. 754 of them (marked *) are drawn for Cyclone UI in t
 | `Oauth` *                      |     ✓     |   ✓    |        |          |               |
 | `Omarchy` *                    |     ✓     |   ✓    |        |          |               |
 | `Onnx` *                       |     ✓     |   ✓    |        |          |               |
-| `Openai` *                     |     ✓     |   ✓    |        |    ✓     |               |
+| `OpenAI` *                     |     ✓     |   ✓    |        |          |               |
+| `OpenAIAlt` *                  |     ✓     |   ✓    |        |          |               |
 | `OpenapiInitiative` *          |     ✓     |   ✓    |        |          |               |
 | `Openbsd` *                    |     ✓     |   ✓    |        |          |               |
 | `OpenBugBounty` *              |     ✓     |   ✓    |        |          |               |

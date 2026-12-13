@@ -18,7 +18,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Anthropic, Claude, Deepseek, Openai, Wallet } from "@cyclone-ui/icons";
+import { Anthropic, Claude, Deepseek, OpenAI, Wallet } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { expect, userEvent, within } from "storybook/test";
@@ -66,12 +66,12 @@ const providers: AIUsageProvider[] = [
   },
   {
     name: "OpenAI",
-    icon: Openai,
+    icon: OpenAI,
     plan: "Pay as you go",
     limits: [
       {
         label: "GPT requests",
-        icon: Openai,
+        icon: OpenAI,
         used: 41_200,
         limit: 50_000,
         resetsAt,
@@ -79,11 +79,11 @@ const providers: AIUsageProvider[] = [
       },
       {
         label: "GPT mini requests",
-        icon: Openai,
+        icon: OpenAI,
         used: 12_480,
         limit: 10_000
       },
-      { label: "Embedding tokens", icon: Openai, used: 31_000_000 }
+      { label: "Embedding tokens", icon: OpenAI, used: 31_000_000 }
     ]
   },
   {
@@ -183,19 +183,19 @@ export const OverLimit: Story = {
     providers: [
       {
         name: "OpenAI",
-        icon: Openai,
+        icon: OpenAI,
         plan: "Pay as you go",
         limits: [
           {
             label: "GPT mini requests",
-            icon: Openai,
+            icon: OpenAI,
             used: 12_480,
             limit: 10_000,
             resetsAt
           },
           {
             label: "GPT requests",
-            icon: Openai,
+            icon: OpenAI,
             used: 46_100,
             limit: 50_000
           }

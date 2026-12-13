@@ -1,6 +1,6 @@
 ---
 title: Package Command Code Block
-description: A tabbed code block that shows the npm, pnpm, yarn, and bun form of an ni-style command, with a copy button.
+description: A tabbed code block that shows the npm, pnpm, yarn, bun, deno, and vlt form of an ni-style command, with a copy button.
 documentType: reference
 tags: [component, code, documentation, package-manager]
 component:
@@ -13,7 +13,7 @@ component:
 
 # Package Command Code Block
 
-`PackageCommandCodeBlock` shows one command in four tabs: `npm`, `pnpm`, `yarn`, and `bun`. Each tab has a copy button. Use it for install instructions in docs.
+`PackageCommandCodeBlock` shows one command in six tabs: `npm`, `pnpm`, `yarn`, `bun`, `deno`, and `vlt`. Each tab has a copy button. Use it for install instructions in docs.
 
 The component remembers the reader's choice. It stores the package manager in `localStorage` under `cyclone-ui.package-manager`. All instances on the page stay in sync. The default is `pnpm`.
 
@@ -76,7 +76,7 @@ The examples are the stories in [`PackageCommandCodeBlock.stories.tsx`](../../..
 
 | Stories                 | What they show                                                                                                  |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `Default`               | The install command: `npm i`, `pnpm add`, `yarn add`, and `bun add`.                                             |
+| `Default`               | The install command: `npm i`, `pnpm add`, `yarn add`, `bun add`, `deno add`, and `vlt install`.                  |
 | `DevelopmentDependency` | `dev`, which adds `-D` (`-d` for `bun`).                                                                        |
 | `SharedSelection`       | Two blocks. Select a package manager in one block, and the other block changes too.                             |
 | `NiAliases`             | One block for each of `nr dev --port=3000`, `nlx --local vitest`, `nup -i`, `nun -g eslint`, `nci`, `nd`, and `na run build`. |
@@ -94,7 +94,7 @@ The exported type is `PackageCommandCodeBlockProps`. The component accepts only 
 
 ### Types
 
-- `PackageManager`: `"npm" | "pnpm" | "yarn" | "bun"`.
+- `PackageManager`: `"npm" | "pnpm" | "yarn" | "bun" | "deno" | "vlt"`.
 - `NiCommand`: `"ni" | "nr" | "nlx" | "nup" | "nun" | "nci" | "nd" | "na"`.
 
 ## Commands
@@ -103,19 +103,19 @@ The exported type is `PackageCommandCodeBlockProps`. The component accepts only 
 | --- | --- |
 | `ni` | Install. With a package name, add the package. |
 | `nci` | Clean install from the lockfile (`--frozen`). |
-| `nr` | Run a script. For `npm`, extra arguments follow `--`. |
-| `nlx` | Run a package binary. `--local` uses `exec` for `pnpm` and `yarn`. `npm` uses `npx`. `bun` uses `bunx`. |
-| `nup` | Update. `-i` makes it interactive. |
+| `nr` | Run a script. For `npm`, extra arguments follow `--`. `deno` uses `deno task`. |
+| `nlx` | Run a package binary. `--local` uses `exec` for `pnpm`, `yarn`, and `vlt`. `npm` uses `npx`. `bun` uses `bunx`. `vlt` uses `vlx`. `deno` uses `deno run` with an `npm:` specifier. |
+| `nup` | Update. `-i` makes it interactive. Deno's interactive form is `deno outdated -i --update`. |
 | `nun` | Uninstall. `-g` removes a global package. |
 | `nd` | Dedupe. |
 | `na` | Run the package manager with the given arguments. |
 
 ## States and behavior
 
-- A tab is hidden when its package manager has no form of the command. For example, `nd` has no `bun` tab, and `nup -i` has no `npm` tab.
+- A tab is hidden when its package manager has no form of the command. `nd` has no `bun`, `deno`, or `vlt` tab. `nup -i` has no `npm` or `vlt` tab. `ni -P` has no `vlt` tab.
 - If the saved package manager has no tab for the command, the first available tab is selected.
 - The component renders nothing if no package manager supports the command.
-- The `-g` flag becomes the correct global form for each manager. `-D` becomes `-d` for `bun`. `-P` becomes `--omit=dev` for `npm` and `--production` for the others.
+- The `-g` flag becomes the correct global form for each manager. `-D` becomes `-d` for `bun`. `-P` becomes `--omit=dev` for `npm`, `--prod` for `deno`, and `--production` for `pnpm`, `yarn`, and `bun`.
 - Arguments that contain a space are wrapped in double quotes.
 - The first render uses `pnpm`. The saved package manager applies after the component mounts.
 - A change in another browser tab also updates the selection, through the `storage` event.

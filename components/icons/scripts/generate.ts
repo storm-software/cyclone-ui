@@ -55,6 +55,13 @@ const BOLD_STROKE_SCALE: Record<string, number> = {
 };
 
 /**
+ * Extra factor on top of the variant scale, for icons that still read too thin.
+ */
+const ICON_STROKE_SCALE: Record<string, number> = {
+  close: 1.5
+};
+
+/**
  * The stroke width of the visible lines in line-md.
  *
  * @remarks
@@ -196,6 +203,12 @@ const toPascalCase = (name: string) =>
     .split("-")
     .map(part => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
+
+/** Asset names whose component name is not the PascalCase of the file name. */
+const COMPONENT_NAMES: Record<string, string> = {
+  openai: "OpenAI",
+  "openai-alt": "OpenAIAlt"
+};
 
 const toCamelCase = (name: string) =>
   name.replace(/-(\w)/g, (_, char: string) => char.toUpperCase());
@@ -723,7 +736,7 @@ async function readIcons(
 
     const icon = icons.get(parsed.name) ?? {
       name: parsed.name,
-      component: toPascalCase(parsed.name),
+      component: COMPONENT_NAMES[parsed.name] ?? toPascalCase(parsed.name),
       source,
       variants: {}
     };
@@ -735,12 +748,13 @@ async function readIcons(
     }
     const path = join(dir, file);
     const svg = await readFile(path, "utf8");
-    icon.variants[parsed.variant] = parseSvg(svg, path);
+    const extra = ICON_STROKE_SCALE[parsed.name] ?? 1;
+    icon.variants[parsed.variant] = parseSvg(svg, path, STROKE_SCALE * extra);
     if (parsed.variant === "regular") {
       icon.variants.bold ??= parseSvg(
         svg,
         path,
-        BOLD_STROKE_SCALE[parsed.name] ?? 1
+        (BOLD_STROKE_SCALE[parsed.name] ?? 1) * extra
       );
     }
     icons.set(parsed.name, icon);

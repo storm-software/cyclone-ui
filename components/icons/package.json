@@ -3443,9 +3443,13 @@
       "import": "./dist/icons/Onnx.mjs",
       "require": "./dist/icons/Onnx.cjs"
     },
-    "./icons/Openai": {
-      "import": "./dist/icons/Openai.mjs",
-      "require": "./dist/icons/Openai.cjs"
+    "./icons/OpenAI": {
+      "import": "./dist/icons/OpenAI.mjs",
+      "require": "./dist/icons/OpenAI.cjs"
+    },
+    "./icons/OpenAIAlt": {
+      "import": "./dist/icons/OpenAIAlt.mjs",
+      "require": "./dist/icons/OpenAIAlt.cjs"
     },
     "./icons/OpenapiInitiative": {
       "import": "./dist/icons/OpenapiInitiative.mjs",

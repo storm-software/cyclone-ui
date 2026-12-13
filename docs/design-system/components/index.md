@@ -128,6 +128,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Tag](./tag.md) | A compact label chip with Tag.Text and Tag.Icon subcomponents. |
 | [Timeline](./timeline.md) | A Timeline that renders a list of events joined by a line, vertically or horizontally. |
 | [Type Table](./type-table.md) | A documentation table that lists properties with their types. |
+| [Design Guideline](./design-guideline.md) | A documentation block that pairs a "Do" example with an "Avoid" example, each with an image or preview and an explanation. |
 | [Story](./story.md) | A documentation block that displays a component with a Props panel of controls that update it, plus variants, fixed props, and a title and description. |
 | [File Tree](./file-tree.md) | A FileTree component that renders a hierarchical file structure using File leaves and expandable Folder branches. |
 | [File Manager](./file-manager.md) | A drive explorer for a remote Cloudflare R2 bucket, with a folder tree, a storage meter, folder cards, a sortable file table, uploads by button or drag and drop, previews, downloads, and deletes. |
@@ -205,7 +206,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | Component | Purpose |
 | --- | --- |
 | [Code Block](./code-block.md) | A figure that displays Shiki-highlighted code, with an optional title and icon, a copy-to-clipboard button, line numbers and a scrollable viewport. |
-| [Package Command Code Block](./package-command-code-block.md) | A tabbed code block that shows the equivalent npm, pnpm, yarn and bun command for an ni-style command (install, run, exec, uninstall and others), each with a copy button. |
+| [Package Command Code Block](./package-command-code-block.md) | A tabbed code block that shows the equivalent npm, pnpm, yarn, bun, deno, and vlt command for an ni-style command (install, run, exec, uninstall and others), each with a copy button. |
 | [PDF Document Display](./pdf-document-display.md) | Renders one page of a PDF from a URL or FileResult using react-pdf, with a spinner and PDF icon placeholder while loading or after an error. |
 | [Themeable Gradient](./themeable-gradient.md) | A ThemeableGradient component that renders a diagonal LinearGradient. |
 | [Confetti Burst](./confetti-burst.md) | An invisible anchor that bursts a ring of accent-colored confetti squares out of its position when its burst() handle is called. |

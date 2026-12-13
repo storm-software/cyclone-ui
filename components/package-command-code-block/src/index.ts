@@ -16,4 +16,9 @@
 
  ------------------------------------------------------------------- */
 
-export * from "./PackageCommandCodeBlock";
+export {
+  PackageCommandCodeBlock,
+  type NiCommand,
+  type PackageCommandCodeBlockProps,
+  type PackageManager
+} from "./PackageCommandCodeBlock";

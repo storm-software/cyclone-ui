@@ -460,6 +460,9 @@
       "path": "./components/font-preview"
     },
     {
+      "path": "./components/design-guideline"
+    },
+    {
       "path": "./components/address-map"
     },
     {

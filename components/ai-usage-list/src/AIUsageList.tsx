@@ -48,7 +48,7 @@ export interface AIUsageRequest {
   model: string;
   /**
    * Shown before the model's name, such as its logo from `@cyclone-ui/icons`
-   * (`Claude`, `Openai`, `Gemini`).
+   * (`Claude`, `OpenAI`, `Gemini`).
    */
   modelIcon?: ComponentType<IconProps>;
   /** @defaultValue "completed" */

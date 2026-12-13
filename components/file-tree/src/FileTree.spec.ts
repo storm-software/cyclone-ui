@@ -29,6 +29,17 @@ describe("FileTree color states", () => {
     expect(source).toContain("onMouseLeave={() => setHovered(false)}");
   });
 
+  it("animates folder height, row color, and hover background", () => {
+    expect(source).toContain("grid-template-rows: 0fr");
+    expect(source).toContain('grid-template-rows: 1fr');
+    expect(source).toContain('data-open={open ? "true" : undefined}');
+    expect(source).toContain('className: "file-tree-node"');
+    expect(source).toContain('className: "file-tree-label"');
+    expect(source).toContain("transition: rotate 400ms ease");
+    expect(source).toContain("transition: background-color 400ms ease");
+    expect(source).toContain("transition: color 400ms ease");
+  });
+
   it("colors rendered descendants as active while their folder is expanded", () => {
     expect(source).toContain(
       "const FileTreeOpenContext = createContext(false);"

@@ -41,7 +41,7 @@ pnpm install
 ```tsx
 import { AIUsageLimits, AIUsageList } from "@cyclone-ui/ai-usage-list";
 import type { AIUsageProvider, AIUsageRequest } from "@cyclone-ui/ai-usage-list";
-import { Anthropic, Claude, Deepseek, Openai, Wallet } from "@cyclone-ui/icons";
+import { Anthropic, Claude, Deepseek, OpenAI, Wallet } from "@cyclone-ui/icons";
 ```
 
 ## Usage
@@ -176,9 +176,9 @@ const providers: AIUsageProvider[] = [
   },
   {
     name: "OpenAI",
-    icon: Openai,
+    icon: OpenAI,
     plan: "Pay as you go",
-    limits: [{ label: "Embedding tokens", icon: Openai, used: 31_000_000 }]
+    limits: [{ label: "Embedding tokens", icon: OpenAI, used: 31_000_000 }]
   }
 ];
 
@@ -193,7 +193,7 @@ const providers: AIUsageProvider[] = [
 />;
 ```
 
-The icons are components that take `IconProps`, such as the brand logos in [Icons](../icons/index.md) (`Anthropic`, `Claude`, `Openai`, `Gemini`, `Deepseek`, `GrokAi`, `Meta`). The card sizes them to the text beside them, colors them with it (in a tab, they follow the tab's active and hover colors), and hides them from screen readers, because the text names the same thing. To show an image instead, pass a component that renders one at the `size` it receives.
+The icons are components that take `IconProps`, such as the brand logos in [Icons](../icons/index.md) (`Anthropic`, `Claude`, `OpenAI`, `Gemini`, `Deepseek`, `GrokAi`, `Meta`). The card sizes them to the text beside them, colors them with it (in a tab, they follow the tab's active and hover colors), and hides them from screen readers, because the text names the same thing. To show an image instead, pass a component that renders one at the `size` it receives.
 
 Amounts use grouped digits (`12,480`), or compact form (`9.6M`) when the amount or its limit reaches 100,000. Pass `format` (`Intl.NumberFormat` options) for other units, such as currency. Reset dates show as `Resets Dec 1`.
 

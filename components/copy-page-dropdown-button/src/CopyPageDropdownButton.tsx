@@ -25,11 +25,11 @@ import type { DropdownButtonProps } from "@cyclone-ui/dropdown-button";
 import { DropdownButton } from "@cyclone-ui/dropdown-button";
 import {
   Claude,
-  ClipboardText,
   ClipboardCheck,
+  ClipboardText,
   CursorAi,
   LanguageMarkdown,
-  Openai
+  OpenAI
 } from "@cyclone-ui/icons";
 import { View } from "@tamagui/core";
 import type { JSX, ReactNode } from "react";
@@ -73,7 +73,7 @@ const TARGETS: {
     value: "chatgpt",
     label: "Open in ChatGPT",
     description: "Ask questions about this page",
-    icon: <Openai size="4xl" color="currentColor" />,
+    icon: <OpenAI size="4xl" color="currentColor" />,
     href: url => `https://chatgpt.com/?hints=search&q=${ask(url)}`
   },
   {
@@ -185,7 +185,10 @@ export const CopyPageDropdownButton = ({
               paddingVertical={0}>
               {target.label}
             </ContextMenu.Item.Text>
-            <ContextMenu.Item.Text fontSize="0.875em" paddingVertical={0}>
+            <ContextMenu.Item.Text
+              fontSize="0.875em"
+              paddingVertical={0}
+              color="subtle">
               {target.description}
             </ContextMenu.Item.Text>
           </View>

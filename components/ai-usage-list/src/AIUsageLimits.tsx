@@ -60,7 +60,7 @@ export interface AIUsageProvider {
   /** The provider's name, which labels its tab. Unique. */
   name: string;
   /**
-   * The provider's logo, such as `Anthropic` or `Openai` from
+   * The provider's logo, such as `Anthropic` or `OpenAI` from
    * `@cyclone-ui/icons`, shown in its tab and before its name.
    */
   icon?: ComponentType<IconProps>;

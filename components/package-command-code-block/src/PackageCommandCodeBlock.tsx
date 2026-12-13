@@ -27,10 +27,11 @@ import {
   Pre
 } from "@cyclone-ui/code-block";
 import type { IconComponent } from "@cyclone-ui/icons";
-import { Bun, Npmjs, Pnpm, Yarn } from "@cyclone-ui/icons";
+import { Bun, Deno, Npmjs, Pnpm, Vlt, Yarn } from "@cyclone-ui/icons";
 import { useCallback, useEffect, useState } from "react";
+import type { ViewStyle } from "react-native";
 
-const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
+const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun", "deno", "vlt"] as const;
 const DEFAULT_PACKAGE_MANAGER: PackageManager = "pnpm";
 const PACKAGE_MANAGER_STORAGE_KEY = "cyclone-ui.package-manager";
 const PACKAGE_MANAGER_CHANGE_EVENT = "cyclone-ui:package-manager-change";
@@ -51,7 +52,9 @@ const PACKAGE_MANAGER_ICONS: Record<PackageManager, IconComponent> = {
   npm: Npmjs,
   pnpm: Pnpm,
   yarn: Yarn,
-  bun: Bun
+  bun: Bun,
+  deno: Deno,
+  vlt: Vlt
 };
 
 export interface PackageCommandCodeBlockProps {
@@ -72,7 +75,9 @@ export interface PackageCommandCodeBlockProps {
 }
 
 function isPackageManager(value: string | null): value is PackageManager {
-  return PACKAGE_MANAGERS.includes(value as "npm" | "pnpm" | "yarn" | "bun");
+  return (
+    value !== null && (PACKAGE_MANAGERS as readonly string[]).includes(value)
+  );
 }
 
 function getStoredPackageManager(): PackageManager {
@@ -112,13 +117,22 @@ function serializeCommand(command: readonly string[]): string {
 function getInstallCommand(
   packageManager: PackageManager,
   args: readonly string[]
-): string {
+): string | undefined {
+  // vlt's `-P` saves a production dependency. It does not skip devDependencies.
+  if (packageManager === "vlt" && args.includes("-P")) {
+    return undefined;
+  }
+
   const normalizedArgs = args.map(argument => {
     if (argument === "-D" && packageManager === "bun") {
       return "-d";
     }
 
     if (argument === "-P") {
+      if (packageManager === "deno") {
+        return "--prod";
+      }
+
       return packageManager === "npm" ? "--omit=dev" : "--production";
     }
 
@@ -136,6 +150,10 @@ function getInstallCommand(
         return serializeCommand(["yarn", "global", "add", ...withoutGlobal]);
       case "bun":
         return serializeCommand(["bun", "add", "-g", ...withoutGlobal]);
+      case "deno":
+        return serializeCommand(["deno", "install", "-g", ...withoutGlobal]);
+      case "vlt":
+        return serializeCommand(["vlt", "install", "-g", ...withoutGlobal]);
     }
   }
 
@@ -169,6 +187,15 @@ function getInstallCommand(
           "--frozen-lockfile",
           ...commandArgs
         ]);
+      case "deno":
+        return serializeCommand(["deno", "ci", ...commandArgs]);
+      case "vlt":
+        return serializeCommand([
+          "vlt",
+          "install",
+          "--frozen-lockfile",
+          ...commandArgs
+        ]);
     }
   }
 
@@ -182,12 +209,16 @@ function getInstallCommand(
 
   return serializeCommand([
     packageManager,
-    packageManager === "npm" ? "i" : "add",
+    packageManager === "npm"
+      ? "i"
+      : packageManager === "vlt"
+        ? "install"
+        : "add",
     ...commandArgs
   ]);
 }
 
-function getPackageCommand(
+export function getPackageCommand(
   packageManager: PackageManager,
   command: NiCommand,
   args: readonly string[]
@@ -208,6 +239,15 @@ function getPackageCommand(
           "run",
           ...(script ? [script] : []),
           ...(scriptArgs.length > 0 ? ["--", ...scriptArgs] : [])
+        ]);
+      }
+
+      if (packageManager === "deno") {
+        return serializeCommand([
+          "deno",
+          "task",
+          ...(script ? [script] : []),
+          ...scriptArgs
         ]);
       }
 
@@ -239,14 +279,34 @@ function getPackageCommand(
           ]);
         case "bun":
           return serializeCommand(["bunx", ...commandArgs]);
+        case "deno": {
+          const [bin, ...binArgs] = commandArgs;
+          const specifier =
+            bin && !bin.startsWith("-") && !bin.includes(":")
+              ? `npm:${bin}`
+              : bin;
+
+          return serializeCommand([
+            "deno",
+            "run",
+            ...(specifier ? [specifier] : []),
+            ...binArgs
+          ]);
+        }
+        case "vlt":
+          return local
+            ? serializeCommand(["vlt", "exec", ...commandArgs])
+            : serializeCommand(["vlx", ...commandArgs]);
       }
-      return undefined;
     }
     case "nup": {
       const interactive = args.includes("-i");
       const commandArgs = args.filter(argument => argument !== "-i");
 
-      if (packageManager === "npm" && interactive) {
+      if (
+        (packageManager === "npm" || packageManager === "vlt") &&
+        interactive
+      ) {
         return undefined;
       }
 
@@ -254,6 +314,16 @@ function getPackageCommand(
         return serializeCommand([
           "yarn",
           interactive ? "upgrade-interactive" : "upgrade",
+          ...commandArgs
+        ]);
+      }
+
+      if (packageManager === "deno" && interactive) {
+        return serializeCommand([
+          "deno",
+          "outdated",
+          "-i",
+          "--update",
           ...commandArgs
         ]);
       }
@@ -272,7 +342,9 @@ function getPackageCommand(
       if (!global) {
         return serializeCommand([
           packageManager,
-          packageManager === "npm" ? "uninstall" : "remove",
+          packageManager === "npm" || packageManager === "vlt"
+            ? "uninstall"
+            : "remove",
           ...commandArgs
         ]);
       }
@@ -286,11 +358,18 @@ function getPackageCommand(
           return serializeCommand(["yarn", "global", "remove", ...commandArgs]);
         case "bun":
           return serializeCommand(["bun", "remove", "-g", ...commandArgs]);
+        case "deno":
+          return serializeCommand(["deno", "uninstall", "-g", ...commandArgs]);
+        case "vlt":
+          return serializeCommand(["vlt", "uninstall", "-g", ...commandArgs]);
       }
-      return undefined;
     }
     case "nd":
-      if (packageManager === "bun") {
+      if (
+        packageManager === "bun" ||
+        packageManager === "deno" ||
+        packageManager === "vlt"
+      ) {
         return undefined;
       }
 
@@ -386,7 +465,14 @@ export function PackageCommandCodeBlock({
               borderTopRightRadius="tab"
               icon={
                 noIcons ? undefined : (
-                  <Icon aria-hidden={true} size={16} color="currentColor" />
+                  <Icon
+                    aria-hidden={true}
+                    size={16}
+                    color="currentColor"
+                    // The icon's own color transition restarts on every frame
+                    // of the label's, so the glyph finishes late.
+                    style={{ transition: "none" } as ViewStyle}
+                  />
                 )
               }>
               {availablePackageManager}

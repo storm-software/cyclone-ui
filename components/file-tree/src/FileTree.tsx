@@ -24,9 +24,8 @@ import {
   FolderOpen as FolderOpenIcon,
   getIconByFileName
 } from "@cyclone-ui/icons";
-import { AnimatePresence } from "@tamagui/animate-presence";
 import type { GetProps } from "@tamagui/core";
-import { styled } from "@tamagui/core";
+import { isWeb, styled } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import { SizableText } from "@tamagui/text";
 import type { KeyboardEvent, ReactNode } from "react";
@@ -38,6 +37,21 @@ import {
   useContext,
   useState
 } from "react";
+
+// `grid-template-rows` is what actually interpolates an auto height. A CSS
+// `height` transition cannot, because the open size is content-sized.
+const FILE_TREE_MOTION = `
+.file-tree-branch { display: grid !important; grid-template-rows: 0fr; transition: grid-template-rows 400ms ease; }
+.file-tree-branch[data-open="true"] { grid-template-rows: 1fr; }
+.file-tree-branch-clip { min-height: 0 !important; overflow: hidden !important; }
+.file-tree-chevron { display: flex; transition: rotate 400ms ease; }
+.file-tree-chevron[data-open="true"] { rotate: 90deg; }
+.file-tree-node { transition: background-color 400ms ease, outline-color 400ms ease; }
+.file-tree-label { transition: color 400ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .file-tree-branch, .file-tree-chevron, .file-tree-node, .file-tree-label { transition: none; }
+}
+`;
 
 const FileTreeFrame = styled(YStack, {
   displayName: "FileTree",
@@ -53,6 +67,7 @@ const FileTreeFrame = styled(YStack, {
 
 const TreeNode = styled(XStack, {
   displayName: "FileTreeNode",
+  className: "file-tree-node",
   alignItems: "center",
   minHeight: "7xl",
   gap: "xl",
@@ -67,6 +82,7 @@ const TreeNode = styled(XStack, {
 
 const TreeLabel = styled(SizableText, {
   displayName: "FileTreeLabel",
+  className: "file-tree-label",
   // Replaces SizableText's `color: "color"`, which isn't a Cyclone theme value.
   color: "subtle",
   fontFamily: "code",
@@ -175,6 +191,7 @@ export const Folder = ({
 
   return (
     <YStack role="none">
+      {isWeb && <style>{FILE_TREE_MOTION}</style>}
       <TreeNode
         role="treeitem"
         aria-expanded={open}
@@ -184,13 +201,11 @@ export const Folder = ({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onKeyDown={event => onKeyDown(event)}>
-        <ChevronRight
-          transition="400ms"
-          color={color}
-          size="lg"
-          rotate={open ? "90deg" : "0deg"}
-          aria-hidden
-        />
+        <XStack
+          className="file-tree-chevron"
+          data-open={open ? "true" : undefined}>
+          <ChevronRight color={color} size="lg" aria-hidden />
+        </XStack>
         <XStack
           aria-hidden
           data-file-tree-folder-icon={open ? "open" : "closed"}>
@@ -201,13 +216,17 @@ export const Folder = ({
         </XStack>
         <TreeLabel color={color}>{name}</TreeLabel>
       </TreeNode>
-      <AnimatePresence>
-        {open ? (
+      <YStack
+        className="file-tree-branch"
+        data-open={open ? "true" : undefined}>
+        {/* Stays mounted so the row can ease between 0fr and 1fr. `inert` is
+            untyped on YStack; it keeps collapsed rows out of the tab order. */}
+        <YStack className="file-tree-branch-clip" {...{ inert: !open }}>
           <FileTreeOpenContext.Provider value={open || parentOpen}>
             <TreeChildren>{children}</TreeChildren>
           </FileTreeOpenContext.Provider>
-        ) : null}
-      </AnimatePresence>
+        </YStack>
+      </YStack>
     </YStack>
   );
 };
