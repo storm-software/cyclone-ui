@@ -28,6 +28,7 @@ import {
   ChevronLeft,
   Cog,
   Folder,
+  LayoutLeft2,
   Menu,
   Pencil,
   Plus,
@@ -205,6 +206,10 @@ const EmailClientMain = (props: ViewProps) => {
 
 const NO_FOLDERS: EmailClientFolder[] = [];
 
+// The icons-only sidebar: a 36px item between 16px gutters, plus the border.
+const COLLAPSED_SIDEBAR_WIDTH = 69;
+const COLLAPSED_ITEM_PROPS = { gap: "zero", justifyContent: "center" } as const;
+
 export interface EmailClientSidebarProps extends ViewProps {
   /** The mailbox's display name and address, shown at the top. */
   mailbox: { name: string; email: string };
@@ -247,6 +252,9 @@ const EmailClientSidebar = ({
   const overlay = useMedia()["max-md"] ?? false;
   const [width, setWidth] = useEmailClientPanelWidth("sidebar");
   const [creating, setCreating] = useState(false);
+  const [collapsedState, setCollapsedState] = useState(false);
+  // Icons only; the overlay sidebar on small screens always opens in full.
+  const collapsed = collapsedState && !overlay;
   // No count for 0.
   const unread = (id: string) => {
     const count = folders.find(item => item.id === id)?.unreadCount;
@@ -278,9 +286,11 @@ const EmailClientSidebar = ({
         />
       }
       active={folder === id}
-      end={unread(id)}
-      onPress={() => select(id)}>
-      {name}
+      end={collapsed ? undefined : unread(id)}
+      onPress={() => select(id)}
+      {...(collapsed ? COLLAPSED_ITEM_PROPS : null)}
+      aria-label={collapsed ? name : undefined}>
+      {collapsed ? "" : name}
     </NavigationSidebar.Item>
   );
 
@@ -304,8 +314,12 @@ const EmailClientSidebar = ({
         bottom={0}
         left={0}
         zIndex={30}
-        width={width}
-        minWidth={EMAIL_CLIENT_PANEL_WIDTHS.sidebar.min}
+        width={collapsed ? COLLAPSED_SIDEBAR_WIDTH : width}
+        minWidth={
+          collapsed
+            ? COLLAPSED_SIDEBAR_WIDTH
+            : EMAIL_CLIENT_PANEL_WIDTHS.sidebar.min
+        }
         // Gives way to the main column, down to its minimum width.
         flexShrink={1}
         backgroundColor={(overlay ? chromeColor : "transparent") as never}
@@ -323,13 +337,19 @@ const EmailClientSidebar = ({
                       aria-hidden={true}
                       size={16}
                       color="currentColor"
+                      variant="bold"
                     />
                   }
-                  onPress={onBack}>
-                  Mailboxes
+                  onPress={onBack}
+                  {...(collapsed ? COLLAPSED_ITEM_PROPS : null)}
+                  aria-label={collapsed ? "Mailboxes" : undefined}>
+                  {collapsed ? "" : "Mailboxes"}
                 </NavigationSidebar.Item>
               ) : null}
-              <View gap="xs" paddingHorizontal="2xl">
+              <View
+                gap="xs"
+                paddingHorizontal="2xl"
+                display={collapsed ? "none" : "flex"}>
                 <BodyText
                   size="md"
                   color="emphasis"
@@ -346,6 +366,10 @@ const EmailClientSidebar = ({
               <Button
                 variant="primary"
                 size="sm"
+                circular={collapsed}
+                alignSelf={collapsed ? "center" : undefined}
+                aria-label={collapsed ? "Compose" : undefined}
+                tooltip={collapsed ? "Compose" : undefined}
                 onPress={() => {
                   onCompose();
                   setSidebarOpen(false);
@@ -353,7 +377,7 @@ const EmailClientSidebar = ({
                 <Button.Icon>
                   <Pencil />
                 </Button.Icon>
-                <Button.Text>Compose</Button.Text>
+                {collapsed ? null : <Button.Text>Compose</Button.Text>}
               </Button>
             ) : null}
           </NavigationSidebar.Header>
@@ -368,12 +392,14 @@ const EmailClientSidebar = ({
                 <View
                   flexDirection="row"
                   alignItems="center"
-                  justifyContent="space-between"
+                  justifyContent={collapsed ? "center" : "space-between"}
                   minHeight={32}
-                  paddingLeft="2xl"
+                  paddingLeft={collapsed ? "zero" : "2xl"}
                   paddingTop="4xl"
                   paddingBottom="md">
-                  <EmailClientOverline>Folders</EmailClientOverline>
+                  {collapsed ? null : (
+                    <EmailClientOverline>Folders</EmailClientOverline>
+                  )}
                   {onCreateFolder ? (
                     <EmailClientIconButton
                       label="New folder"
@@ -390,8 +416,19 @@ const EmailClientSidebar = ({
               </View>
             ) : null}
           </NavigationSidebar.Body>
+          {overlay ? null : (
+            <NavigationSidebar.Footer
+              alignItems={collapsed ? "center" : "flex-start"}>
+              <EmailClientIconButton
+                label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                color="subtle"
+                onPress={() => setCollapsedState(!collapsed)}>
+                <LayoutLeft2 variant={collapsed ? "filled" : "regular"} />
+              </EmailClientIconButton>
+            </NavigationSidebar.Footer>
+          )}
         </NavigationSidebar>
-        {overlay ? null : (
+        {overlay || collapsed ? null : (
           <EmailClientSplitter
             panel="sidebar"
             edge="end"
