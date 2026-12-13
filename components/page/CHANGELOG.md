@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Page
 
+## [0.0.156](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.156) (12/13/2026)
+
+### Bug Fixes
+
+- **callout:** Improve the overall display of the background ([40aa3333b](https://github.com/storm-software/cyclone-ui/commit/40aa3333b))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.90**
+- Updated **body-text** to **v0.5.150**
+- Updated **breadcrumb** to **v0.4.163**
+- Updated **button** to **v0.6.159**
+- Updated **heading-text** to **v0.5.151**
+- Updated **icons** to **v0.0.153**
+- Updated **tabs** to **v0.3.157**
+- Updated **tag** to **v0.0.153**
+
 ## [0.0.155](https://github.com/storm-software/cyclone-ui/releases/tag/page%400.0.155) (12/13/2026)
 
 ### Updated Dependencies

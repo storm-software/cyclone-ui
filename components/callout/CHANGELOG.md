@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Callout
 
+## [0.4.159](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.159) (12/13/2026)
+
+### Bug Fixes
+
+- **callout:** Improve the overall display of the background ([40aa3333b](https://github.com/storm-software/cyclone-ui/commit/40aa3333b))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.150**
+- Updated **container** to **v0.6.157**
+- Updated **eyebrow-text** to **v0.5.150**
+- Updated **heading-text** to **v0.5.151**
+- Updated **icons** to **v0.0.153**
+- Updated **state** to **v0.0.154**
+
 ## [0.4.158](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.158) (12/13/2026)
 
 ### Updated Dependencies

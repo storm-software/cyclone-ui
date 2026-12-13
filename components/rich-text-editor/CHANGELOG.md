@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.36](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.36) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.150**
+- Updated **button** to **v0.6.159**
+- Updated **context-menu** to **v0.0.151**
+- Updated **icons** to **v0.0.153**
+- Updated **input** to **v0.6.163**
+- Updated **popover** to **v0.5.161**
+- Updated **scroll-view** to **v0.5.158**
+- Updated **toggle** to **v0.0.147**
+- Updated **tooltip** to **v0.5.158**
+
 ## [0.0.35](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.35) (12/13/2026)
 
 ### Updated Dependencies

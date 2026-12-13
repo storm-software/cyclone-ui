@@ -2,6 +2,33 @@
 
 # Changelog for Cyclone UI - Chat Client
 
+## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/chat-client%400.0.43) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.161**
+- Updated **attachment** to **v0.0.43**
+- Updated **avatar** to **v0.0.90**
+- Updated **body-text** to **v0.5.150**
+- Updated **button** to **v0.6.159**
+- Updated **chat** to **v0.0.46**
+- Updated **context-menu** to **v0.0.151**
+- Updated **empty** to **v0.0.33**
+- Updated **field** to **v0.5.163**
+- Updated **form** to **v0.9.155**
+- Updated **icons** to **v0.0.153**
+- Updated **input** to **v0.6.163**
+- Updated **modal** to **v0.0.127**
+- Updated **navigation-sidebar** to **v0.0.96**
+- Updated **popover** to **v0.5.161**
+- Updated **prompt-input** to **v0.0.54**
+- Updated **prompt-message** to **v0.0.54**
+- Updated **state** to **v0.0.154**
+- Updated **switch** to **v0.5.163**
+- Updated **text-area** to **v0.1.164**
+- Updated **topographic-background** to **v0.0.81**
+- Updated **user-picker** to **v0.0.23**
+
 ## [0.0.42](https://github.com/storm-software/cyclone-ui/releases/tag/chat-client%400.0.42) (12/13/2026)
 
 ### Updated Dependencies

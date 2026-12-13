@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Suggestion
 
+## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/suggestion%400.0.54) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.159**
+- Updated **prompt-message** to **v0.0.54**
+- Updated **scroll-view** to **v0.5.158**
+
 ## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/suggestion%400.0.53) (12/13/2026)
 
 ### Updated Dependencies
