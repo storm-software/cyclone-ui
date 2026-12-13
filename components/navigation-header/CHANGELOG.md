@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Navigation Header
 
+## [0.0.162](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.162) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **banner** to **v0.0.20**
+
 ## [0.0.161](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.161) (12/12/2026)
 
 ### Bug Fixes

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Banner
 
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/banner%400.0.20) (12/13/2026)
+
+### Bug Fixes
+
+- **banner:** Added marquee animation display ([015a85931](https://github.com/storm-software/cyclone-ui/commit/015a85931))
+
 ## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/banner%400.0.19) (12/12/2026)
 
 ### Updated Dependencies
