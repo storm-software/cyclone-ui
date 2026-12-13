@@ -152,6 +152,10 @@ const Highlighted = ({ text, query }: { text: string; query?: string }) =>
       )
     : text;
 
+// The hover wash stays solid under the action buttons and fades out over this
+// distance to their left.
+const ACTIONS_FADE_PX = 96;
+
 interface RowProps {
   email: EmailClientEmail;
   selected: boolean;
@@ -418,15 +422,26 @@ const Row = ({
           paddingLeft="2xl"
           paddingRight="2xl"
           pointerEvents="box-none"
-          opacity="0 group-hover/row:1 focus-within:1"
-          backgroundColor="canvas">
-          {/* Opaque, over the date, in the row's tint. */}
+          opacity="0 group-hover/row:1 focus-within:1">
+          {/* Solid behind the buttons; fades out toward the left. */}
           <View
+            aria-hidden={true}
             position="absolute"
-            inset={0}
+            top={0}
+            right={0}
+            bottom={0}
+            left={-ACTIONS_FADE_PX}
             pointerEvents="none"
-            backgroundColor={selected ? "primary/10" : "primary/5"}
-          />
+            style={{
+              maskImage: `linear-gradient(to right, transparent, #000 ${ACTIONS_FADE_PX}px)`
+            }}>
+            <View position="absolute" inset={0} backgroundColor="canvas" />
+            <View
+              position="absolute"
+              inset={0}
+              backgroundColor={selected ? "primary/10" : "primary/5"}
+            />
+          </View>
           {onToggleRead ? (
             <EmailClientIconButton
               label={email.read ? "Mark unread" : "Mark read"}

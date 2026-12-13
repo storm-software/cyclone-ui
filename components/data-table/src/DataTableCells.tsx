@@ -25,6 +25,7 @@ import { Button } from "@cyclone-ui/button";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import { Watch } from "@cyclone-ui/icons";
 import { TableCellText, TableEmptyCell } from "@cyclone-ui/table";
+import { View } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
 import type { ColumnDef, Row, RowData } from "@tanstack/react-table";
 import type { ReactNode } from "react";
@@ -161,23 +162,26 @@ export function DataTableViewButton<TData extends RowData>({
   const url = typeof href === "function" ? href(row.original, row) : href;
 
   return (
-    <Button
-      theme="base"
-      variant="ghost"
-      ghostOpacity={0.4}
-      color="primary"
-      flexGrow={0}
-      {...(iconOnly
-        ? { circular: true, tight: true, size: "6xl", padding: "lg" }
-        : { size: "sm" })}
-      {...(url ? { render: "a", href: url } : {})}
-      aria-label={`${label} row ${row.index + 1}`}
-      tooltip={iconOnly ? label : undefined}
-      onPress={() => onView?.(row.original, row)}
-      {...props}>
-      <Button.Icon>{icon}</Button.Icon>
-      {!iconOnly && <Button.Text>{label}</Button.Text>}
-    </Button>
+    // The last column fills the table's spare width: keep the button at its end.
+    <View width="100%" alignItems="flex-end" justifyContent="center">
+      <Button
+        theme="base"
+        variant="ghost"
+        ghostOpacity={0.4}
+        color="primary"
+        flexGrow={0}
+        {...(iconOnly
+          ? { circular: true, tight: true, size: "6xl", padding: "lg" }
+          : { size: "sm" })}
+        {...(url ? { render: "a", href: url } : {})}
+        aria-label={`${label} row ${row.index + 1}`}
+        tooltip={iconOnly ? label : undefined}
+        onPress={() => onView?.(row.original, row)}
+        {...props}>
+        <Button.Icon>{icon}</Button.Icon>
+        {!iconOnly && <Button.Text>{label}</Button.Text>}
+      </Button>
+    </View>
   );
 }
 
