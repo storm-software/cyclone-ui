@@ -104,6 +104,22 @@ export const Discovery: Story = {
   }
 };
 
+export const WithoutClose: Story = {
+  args: {
+    children: bodyText,
+    type: "info"
+  },
+  render: ({ children, icon, theme, type, ...rest }: any) => (
+    <Alert {...rest} theme={theme} type={type}>
+      <Alert.Icon>{icon}</Alert.Icon>
+      <Alert.Content>
+        <Alert.Content.Heading>Alert Heading</Alert.Content.Heading>
+        <Alert.Content.Body>{children}</Alert.Content.Body>
+      </Alert.Content>
+    </Alert>
+  )
+};
+
 export const WithDetails: Story = {
   args: {
     children: bodyText,
