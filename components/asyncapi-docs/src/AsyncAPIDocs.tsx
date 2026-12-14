@@ -20,12 +20,12 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import {
+  Code,
   CodeBlock,
   CodeBlockTab,
   CodeBlockTabs,
   CodeBlockTabsList,
-  CodeBlockTabsTrigger,
-  Pre
+  CodeBlockTabsTrigger
 } from "@cyclone-ui/code-block";
 import {
   HeadingLargeText,
@@ -415,9 +415,7 @@ const OperationView = ({
             <AsideTitle>Code Sample</AsideTitle>
             {samples.map(sample => (
               <CodeBlock key={sample.id} allowCopy={true} margin={0}>
-                <Pre>
-                  <code>{sample.code}</code>
-                </Pre>
+                <Code lang={sample.language}>{sample.code}</Code>
               </CodeBlock>
             ))}
           </YStack>
@@ -456,9 +454,7 @@ const OperationView = ({
                       </View>
                     ) : (
                       <CodeBlock allowCopy={true}>
-                        <Pre>
-                          <code>{formatSample(sample)}</code>
-                        </Pre>
+                        <Code lang="json">{formatSample(sample)}</Code>
                       </CodeBlock>
                     )}
                   </CodeBlockTab>

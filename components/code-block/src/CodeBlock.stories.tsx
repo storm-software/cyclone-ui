@@ -25,6 +25,7 @@ import {
   CodeBlockTabs,
   CodeBlockTabsList,
   CodeBlockTabsTrigger,
+  Code,
   Pre
 } from "./CodeBlock";
 
@@ -255,4 +256,32 @@ export const CompoundCompatibility: Story = {
       <CodeBlock.Body>pnpm exec nx build code-block</CodeBlock.Body>
     </CodeBlock>
   )
+};
+
+const highlightedCode = `// Highlighted with the Cyclone Shiki theme for the active mode.
+import { CodeBlock } from "@cyclone-ui/code-block";
+
+export const greet = async (name: string): Promise<string> => {
+  const count = 42;
+
+  return \`Hello, \${name}! (\${count})\`;
+};
+`;
+
+export const Highlighted: Story = {
+  args: {
+    title: "greet.ts",
+    "data-line-numbers": true
+  },
+  render: args => (
+    <CodeBlock {...args}>
+      <Code lang="ts">{highlightedCode}</Code>
+    </CodeBlock>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const keyword = await canvas.findByText("import");
+
+    await expect(keyword.style.color).not.toBe("");
+  }
 };

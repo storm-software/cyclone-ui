@@ -208,6 +208,7 @@ catalog:
   "@maskito/phone": 3.11.1
   libphonenumber-js: 1.12.31
   "@razorwind/shiki": ^0.0.85
+  shiki: ^4.6.1
   "@razorwind/llms": ^0.0.47
   "@razorwind/maplibre": ^0.0.11
   maplibre-gl: ^5.24.1

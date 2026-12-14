@@ -1139,7 +1139,8 @@
         "@tamagui/group@3.3.2",
         "@tamagui/stacks@3.3.2",
         "@tamagui/tabs@3.3.2",
-        "@tamagui/web@3.3.2"
+        "@tamagui/web@3.3.2",
+        "shiki@^4.6.1"
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.10",
@@ -9620,6 +9621,7 @@
       "registryDependencies": [
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/code-block",
         "@cyclone-ui/copy-button",
         "@cyclone-ui/field",
         "@cyclone-ui/form",
@@ -10457,6 +10459,7 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/body-text",
+        "@cyclone-ui/code-block",
         "@cyclone-ui/collapsible",
         "@cyclone-ui/container",
         "@cyclone-ui/inline-code-text",

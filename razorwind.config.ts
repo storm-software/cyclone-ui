@@ -35,8 +35,8 @@ import tailwindcss from "@razorwind/tailwindcss/generate";
 import { tokenColors } from "./maps/styles/src/create-flavor";
 import { createStyle } from "./maps/styles/src/create-style";
 import { COMPONENT_PROTECTION_INSTRUCTIONS } from "./packages/cli/src/utilities/agent-guidance";
-import baseLight from "./packages/shiki/base-theme/light.json" with { type: "json" };
 import baseDark from "./packages/shiki/base-theme/dark.json" with { type: "json" };
+import baseLight from "./packages/shiki/base-theme/light.json" with { type: "json" };
 import generate from "./packages/theme-builder/src/generate";
 import preprocessor from "./packages/theme-builder/src/preprocessor";
 
@@ -130,18 +130,14 @@ export default defineConfig({
           "color.floating": ["#2d2d30", "#e6e8ee"],
           "color.hairline": ["#303340", "#525252", "#d9dbe5", "#b8b8b8"],
           "color.subtle": [
-            "#506477",
-            "#767c9d",
             "#7c7c7c",
             "#a0a0a0",
-            "#7390aa",
             "#8193a6",
             "#8a8fa8",
             "#9a9a9a",
-            "#8c8c8c",
-            "#6d849b"
+            "#8c8c8c"
           ],
-          "color.ink": ["#a6accd", "#4b5170"],
+          "color.ink": ["#a6accd"],
           "color.emphasis": [
             "#e3e4e2",
             "#e4f0fb",
@@ -159,12 +155,14 @@ export default defineConfig({
           ],
           "color.discovery.primary": ["#91b4d5", "#557aa0"],
           "color.base.link": ["#89ddff", "#0d8fbf"],
-          "color.success.primary": ["#5de4c7", "#7abd7a", "#1a9e83", "#3f8f3f"],
-          "color.data.green.emphasis": [
+          "color.success.primary": ["#7abd7a", "#3f8f3f"],
+          "color.brand.primary": [
             "#5fb3a1",
             "#42675a",
             "#2c7f6e",
-            "#6b9a89"
+            "#6b9a89",
+            "#5de4c7",
+            "#1a9e83"
           ],
           "color.danger.primary": ["#d0679d", "#b8407c"],
           "color.data.pink.emphasis": ["#f087bd", "#c9488d"],
@@ -181,9 +179,7 @@ export default defineConfig({
         const type = variant.startsWith("light") ? "light" : "dark";
 
         const theme = JSON.parse(
-          JSON.stringify(
-            type === "light" ? baseLight : baseDark
-          ).replace(
+          JSON.stringify(type === "light" ? baseLight : baseDark).replace(
             /#([\da-f]{6})([\da-f]{2})?\b/giu,
             (match, rgb: string, alpha = "") => {
               const path = tokenPaths[`#${rgb.toLowerCase()}`];

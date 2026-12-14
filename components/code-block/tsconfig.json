@@ -28,6 +28,9 @@
     },
     {
       "path": "../copy-button"
+    },
+    {
+      "path": "../../packages/shiki"
     }
   ],
   "files": [],

@@ -22,12 +22,14 @@
     "@cyclone-ui/copy-button": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
+    "@cyclone-ui/shiki": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/create-context": "catalog:",
     "@tamagui/group": "catalog:",
     "@tamagui/stacks": "catalog:",
     "@tamagui/tabs": "catalog:",
-    "@tamagui/web": "catalog:"
+    "@tamagui/web": "catalog:",
+    "shiki": "catalog:"
   },
   "devDependencies": {
     "@storybook/react-vite": "catalog:",

@@ -19,12 +19,12 @@
 "use client";
 
 import {
+  Code,
   CodeBlock,
   CodeBlockTab,
   CodeBlockTabs,
   CodeBlockTabsList,
-  CodeBlockTabsTrigger,
-  Pre
+  CodeBlockTabsTrigger
 } from "@cyclone-ui/code-block";
 import type { IconComponent } from "@cyclone-ui/icons";
 import { Bun, Deno, Npmjs, Pnpm, Vlt, Yarn } from "@cyclone-ui/icons";
@@ -483,9 +483,7 @@ export function PackageCommandCodeBlock({
       {packageCommands.map(({ packageManager, packageCommand }) => (
         <CodeBlockTab key={packageManager} value={packageManager}>
           <CodeBlock allowCopy={true}>
-            <Pre>
-              <code>{packageCommand}</code>
-            </Pre>
+            <Code lang="bash">{packageCommand}</Code>
           </CodeBlock>
         </CodeBlockTab>
       ))}

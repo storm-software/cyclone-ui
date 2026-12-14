@@ -1244,6 +1244,92 @@
       "settings": {
         "foreground": "#4b5170"
       }
+    },
+    {
+      "name": "GraphQL definition and operation keywords",
+      "scope": [
+        "keyword.operation.graphql",
+        "keyword.fragment.graphql",
+        "keyword.type.graphql",
+        "keyword.input.graphql",
+        "keyword.enum.graphql",
+        "keyword.interface.graphql",
+        "keyword.union.graphql",
+        "keyword.scalar.graphql",
+        "keyword.schema.graphql",
+        "keyword.directive.graphql"
+      ],
+      "settings": { "foreground": "#557aa0" }
+    },
+    {
+      "name": "GraphQL type condition and implements keywords",
+      "scope": ["keyword.on.graphql", "keyword.implements.graphql"],
+      "settings": { "foreground": "#1a9e83" }
+    },
+    {
+      "name": "GraphQL operation and fragment names",
+      "scope": [
+        "entity.name.function.graphql",
+        "entity.name.fragment.graphql",
+        "variable.fragment.graphql"
+      ],
+      "settings": { "foreground": "#2f6fb3" }
+    },
+    {
+      "name": "GraphQL type names",
+      "scope": [
+        "support.type.graphql",
+        "support.type.builtin.graphql",
+        "support.type.enum.graphql",
+        "entity.scalar.graphql"
+      ],
+      "settings": { "foreground": "#a68a00" }
+    },
+    {
+      "name": "GraphQL fields",
+      "scope": ["variable.graphql", "variable.arguments.graphql"],
+      "settings": { "foreground": "#1c2033" }
+    },
+    {
+      "name": "GraphQL arguments",
+      "scope": [
+        "meta.arguments.graphql variable.parameter.graphql",
+        "meta.type.object.graphql meta.variables.graphql variable.parameter.graphql"
+      ],
+      "settings": { "foreground": "#2f6fb3" }
+    },
+    {
+      "name": "GraphQL variables",
+      "scope": [
+        "meta.variables.graphql variable.parameter.graphql",
+        "meta.arguments.graphql variable.graphql",
+        "meta.listvalues.graphql variable.graphql",
+        "meta.objectvalues.graphql variable.graphql"
+      ],
+      "settings": { "foreground": "#c9488d" }
+    },
+    {
+      "name": "GraphQL directives",
+      "scope": ["entity.name.function.directive.graphql"],
+      "settings": { "foreground": "#0d8fbf" }
+    },
+    {
+      "name": "GraphQL enum values and directive locations",
+      "scope": [
+        "constant.character.enum.graphql",
+        "support.type.location.graphql"
+      ],
+      "settings": { "foreground": "#1a9e83" }
+    },
+    {
+      "name": "GraphQL operators",
+      "scope": [
+        "keyword.operator.nulltype.graphql",
+        "keyword.operator.spread.graphql",
+        "keyword.operator.logical.graphql",
+        "punctuation.or.graphql"
+      ],
+      "settings": { "foreground": "#557aa0" }
     }
   ],
   "type": "light"

@@ -24,6 +24,9 @@
       "path": "../button"
     },
     {
+      "path": "../code-block"
+    },
+    {
       "path": "../copy-button"
     },
     {

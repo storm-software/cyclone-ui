@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { Code, CodeBlock } from "@cyclone-ui/code-block";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
@@ -344,9 +344,7 @@ export const AsyncAPIPlayground = ({
                     </XStack>
                     {entry.kind === "sent" || entry.kind === "received" ? (
                       <CodeBlock allowCopy={true} margin={0}>
-                        <Pre>
-                          <code>{entry.text}</code>
-                        </Pre>
+                        <Code lang="json">{entry.text}</Code>
                       </CodeBlock>
                     ) : (
                       <BodyText

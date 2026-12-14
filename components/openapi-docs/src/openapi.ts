@@ -648,6 +648,8 @@ export interface CodeSample {
   id: string;
   /** Tab label, such as `cURL`. */
   label: string;
+  /** The language of the code, for syntax highlighting. */
+  language: string;
   code: string;
 }
 
@@ -715,9 +717,9 @@ export function getCodeSamples(request: ExampleRequest): CodeSample[] {
   ].join("\n");
 
   return [
-    { id: "curl", label: "cURL", code: curl },
-    { id: "javascript", label: "JavaScript", code: javascript },
-    { id: "python", label: "Python", code: python }
+    { id: "curl", label: "cURL", language: "bash", code: curl },
+    { id: "javascript", label: "JavaScript", language: "js", code: javascript },
+    { id: "python", label: "Python", language: "python", code: python }
   ];
 }
 

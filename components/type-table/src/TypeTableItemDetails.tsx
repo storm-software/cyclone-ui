@@ -19,9 +19,12 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import type { ThemedToken } from "@cyclone-ui/code-block";
+import { getTokenStyle, useCodeTokens } from "@cyclone-ui/code-block";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { styled, View } from "@tamagui/core";
 import type { ReactNode } from "react";
+import { Fragment } from "react";
 import type { TypeNode } from "./TypeTable";
 
 const TypeTableDetailsFrame = styled(View, {
@@ -91,6 +94,52 @@ export const hasTypeTableItemDetails = (item: TypeNode) =>
 const renderValue = (value: ReactNode): ReactNode =>
   typeof value === "boolean" ? String(value) : value;
 
+// Highlighted as the right side of a type alias so `string` reads as a type.
+const TYPE_PREFIX = "type _ = ";
+
+// Drops the first `count` characters of a token line.
+const dropPrefix = (line: ThemedToken[], count: number) =>
+  line.reduce<{ skip: number; tokens: ThemedToken[] }>(
+    ({ skip, tokens }, token) => ({
+      skip: Math.max(0, skip - token.content.length),
+      tokens: [...tokens, { ...token, content: token.content.slice(skip) }]
+    }),
+    { skip: count, tokens: [] }
+  ).tokens;
+
+const HighlightedCode = ({ code, type }: { code: string; type?: boolean }) => {
+  const [first = [], ...rest] = useCodeTokens(
+    type ? TYPE_PREFIX + code : code,
+    "ts"
+  );
+  const lines = [type ? dropPrefix(first, TYPE_PREFIX.length) : first, ...rest];
+
+  return lines.map((line, lineIndex) => (
+    // eslint-disable-next-line react/no-array-index-key
+    <Fragment key={lineIndex}>
+      {lineIndex > 0 ? "\n" : null}
+      {line.map((token, tokenIndex) =>
+        token.content ? (
+          // eslint-disable-next-line react/no-array-index-key
+          <span key={tokenIndex} style={getTokenStyle(token)}>
+            {token.content}
+          </span>
+        ) : null
+      )}
+    </Fragment>
+  ));
+};
+
+/** Code strings are highlighted; other nodes render as they are. */
+const renderCode = (value: ReactNode, type?: boolean): ReactNode =>
+  typeof value === "string" ? (
+    <ParameterCode color="ink">
+      <HighlightedCode code={value} type={type} />
+    </ParameterCode>
+  ) : (
+    renderValue(value)
+  );
+
 export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => {
   if (!hasTypeTableItemDetails(item)) {
     return null;
@@ -104,13 +153,13 @@ export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => {
       {hasValue(item.typeDescription) ? (
         <DetailRow>
           <DetailLabel>Type</DetailLabel>
-          <DetailValue>{renderValue(item.typeDescription)}</DetailValue>
+          <DetailValue>{renderCode(item.typeDescription, true)}</DetailValue>
         </DetailRow>
       ) : null}
       {hasValue(item.default) ? (
         <DetailRow>
           <DetailLabel>Default</DetailLabel>
-          <DetailValue>{renderValue(item.default)}</DetailValue>
+          <DetailValue>{renderCode(item.default)}</DetailValue>
         </DetailRow>
       ) : null}
       {item.parameters && item.parameters.length > 0 ? (
@@ -128,7 +177,11 @@ export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => {
                   {hasValue(parameter.type) ? (
                     <ParameterCode color="subtle" fontWeight="400">
                       {": "}
-                      {renderValue(parameter.type)}
+                      {typeof parameter.type === "string" ? (
+                        <HighlightedCode code={parameter.type} type={true} />
+                      ) : (
+                        renderValue(parameter.type)
+                      )}
                     </ParameterCode>
                   ) : null}
                 </View>
@@ -145,7 +198,7 @@ export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => {
       {hasValue(item.returns) ? (
         <DetailRow>
           <DetailLabel>Returns</DetailLabel>
-          <DetailValue>{renderValue(item.returns)}</DetailValue>
+          <DetailValue>{renderCode(item.returns, true)}</DetailValue>
         </DetailRow>
       ) : null}
       {hasValue(item.children) ? <View>{item.children}</View> : null}

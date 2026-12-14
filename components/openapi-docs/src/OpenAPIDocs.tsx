@@ -20,12 +20,12 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import {
+  Code,
   CodeBlock,
   CodeBlockTab,
   CodeBlockTabs,
   CodeBlockTabsList,
-  CodeBlockTabsTrigger,
-  Pre
+  CodeBlockTabsTrigger
 } from "@cyclone-ui/code-block";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import {
@@ -648,9 +648,7 @@ const OperationView = ({
             {samples.map(sample => (
               <CodeBlockTab key={sample.id} value={sample.id}>
                 <CodeBlock allowCopy={true}>
-                  <Pre>
-                    <code>{sample.code}</code>
-                  </Pre>
+                  <Code lang={sample.language}>{sample.code}</Code>
                 </CodeBlock>
               </CodeBlockTab>
             ))}
@@ -685,9 +683,7 @@ const OperationView = ({
                       </View>
                     ) : (
                       <CodeBlock allowCopy={true}>
-                        <Pre>
-                          <code>{formatSample(sample)}</code>
-                        </Pre>
+                        <Code lang="json">{formatSample(sample)}</Code>
                       </CodeBlock>
                     )}
                   </CodeBlockTab>

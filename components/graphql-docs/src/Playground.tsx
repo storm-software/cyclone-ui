@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { Code, CodeBlock } from "@cyclone-ui/code-block";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
@@ -277,9 +277,7 @@ export const GraphQLPlayground = ({
                 </View>
               ) : result.body ? (
                 <CodeBlock allowCopy={true} margin={0}>
-                  <Pre>
-                    <code>{result.body}</code>
-                  </Pre>
+                  <Code lang="json">{result.body}</Code>
                 </CodeBlock>
               ) : (
                 <BodyText color="subtle" paddingVertical={0}>

@@ -20,6 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { getTokenStyle, useCodeTokens } from "@cyclone-ui/code-block";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import type { FieldProps } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
@@ -187,61 +188,6 @@ const fromFieldValue = (control: StoryControl, value: unknown) => {
   return value;
 };
 
-const CODE_KEYWORDS = new Set([
-  "as",
-  "async",
-  "await",
-  "break",
-  "case",
-  "catch",
-  "class",
-  "const",
-  "continue",
-  "default",
-  "else",
-  "export",
-  "extends",
-  "false",
-  "from",
-  "function",
-  "if",
-  "import",
-  "in",
-  "interface",
-  "let",
-  "new",
-  "null",
-  "of",
-  "return",
-  "static",
-  "switch",
-  "throw",
-  "true",
-  "try",
-  "type",
-  "typeof",
-  "undefined",
-  "var",
-  "while",
-  "yield"
-]);
-
-type CodeTokenKind =
-  | "plain"
-  | "comment"
-  | "string"
-  | "keyword"
-  | "number"
-  | "tag"
-  | "attr"
-  | "function"
-  | "value";
-
-interface CodeToken {
-  kind: CodeTokenKind;
-  text: string;
-}
-
 const isReactElement = (value: unknown) =>
   typeof value === "object" && value !== null && "$$typeof" in value;
 
@@ -310,108 +256,6 @@ const componentName = (
   return title?.replace(/\s+/g, "") || "Component";
 };
 
-// A small scanner, enough for the generated element and a passed snippet.
-const tokenizeSource = (source: string): CodeToken[][] => {
-  const tokens: CodeToken[] = [];
-  let index = 0;
-  let inTag = false;
-  const push = (kind: CodeTokenKind, text: string) => {
-    if (text) tokens.push({ kind, text });
-  };
-
-  while (index < source.length) {
-    const rest = source.slice(index);
-    if (rest.startsWith("//")) {
-      const end = rest.indexOf("\n");
-      const text = end === -1 ? rest : rest.slice(0, end);
-      push("comment", text);
-      index += text.length;
-      continue;
-    }
-    if (rest.startsWith("/*")) {
-      const end = rest.indexOf("*/");
-      const text = end === -1 ? rest : rest.slice(0, end + 2);
-      push("comment", text);
-      index += text.length;
-      continue;
-    }
-
-    const quote = rest[0];
-    if (quote === '"' || quote === "'" || quote === "`") {
-      let end = 1;
-      while (end < rest.length) {
-        if (rest[end] === "\\") {
-          end += 2;
-          continue;
-        }
-        if (rest[end] === "\n" && quote !== "`") break;
-        if (rest[end] === quote) {
-          end += 1;
-          break;
-        }
-        end += 1;
-      }
-      push(inTag ? "value" : "string", rest.slice(0, end));
-      index += end;
-      continue;
-    }
-
-    const tag = /^<\/?[A-Z][\w$.]*/i.exec(rest);
-    if (tag) {
-      push("tag", tag[0]);
-      index += tag[0].length;
-      inTag = true;
-      continue;
-    }
-    if (inTag && (rest[0] === ">" || rest.startsWith("/>"))) {
-      const text = rest.startsWith("/>") ? "/>" : ">";
-      push("plain", text);
-      index += text.length;
-      inTag = false;
-      continue;
-    }
-
-    const word = /^[A-Z_$][\w$]*/i.exec(rest);
-    if (word) {
-      const text = word[0];
-      const after = source.slice(index + text.length);
-      const kind: CodeTokenKind = CODE_KEYWORDS.has(text)
-        ? "keyword"
-        : inTag
-          ? "attr"
-          : /^\s*\(/.test(after)
-            ? "function"
-            : /^[A-Z]/.test(text)
-              ? "tag"
-              : "plain";
-      push(kind, text);
-      index += text.length;
-      continue;
-    }
-
-    const number = /^\d+(?:\.\d+)?/.exec(rest);
-    if (number) {
-      push("number", number[0]);
-      index += number[0].length;
-      continue;
-    }
-
-    push("plain", rest[0]!);
-    index += 1;
-  }
-
-  const lines: CodeToken[][] = [[]];
-  for (const token of tokens) {
-    const parts = token.text.split("\n");
-    parts.forEach((part, partIndex) => {
-      if (partIndex > 0) lines.push([]);
-      if (part) lines[lines.length - 1]!.push({ kind: token.kind, text: part });
-    });
-  }
-
-  return lines;
-};
-
 const STORY_REFRESH_STYLES = `
 @keyframes story-refresh-spin { to { transform: rotate(-360deg); } }
 .story-refresh-spin svg { animation: story-refresh-spin 600ms ease-in-out; }
@@ -433,34 +277,6 @@ const STORY_CODE_STYLES = `
   font-size: 13px !important;
   line-height: 20px !important;
 }
-.story-code-keyword { color: #c43b78; }
-.story-code-string, .story-code-tag { color: #1a7f37; }
-.story-code-attr, .story-code-function { color: #8250df; }
-.story-code-number, .story-code-value { color: #0550ae; }
-.story-code-comment { color: #6e7781; }
-:is(.t_dark, [class*="t_dark"]) .story-code-keyword { color: #f75f8f; }
-:is(.t_dark, [class*="t_dark"]) .story-code-string,
-:is(.t_dark, [class*="t_dark"]) .story-code-tag { color: #62c073; }
-:is(.t_dark, [class*="t_dark"]) .story-code-attr,
-:is(.t_dark, [class*="t_dark"]) .story-code-function { color: #bf7af0; }
-:is(.t_dark, [class*="t_dark"]) .story-code-number,
-:is(.t_dark, [class*="t_dark"]) .story-code-value { color: #52a8ff; }
-:is(.t_dark, [class*="t_dark"]) .story-code-comment { color: #878787; }
-@media (prefers-color-scheme: dark) {
-  .story-code-keyword { color: #f75f8f; }
-  .story-code-string, .story-code-tag { color: #62c073; }
-  .story-code-attr, .story-code-function { color: #bf7af0; }
-  .story-code-number, .story-code-value { color: #52a8ff; }
-  .story-code-comment { color: #878787; }
-}
-:is(.t_light, [class*="t_light"]) .story-code-keyword { color: #c43b78; }
-:is(.t_light, [class*="t_light"]) .story-code-string,
-:is(.t_light, [class*="t_light"]) .story-code-tag { color: #1a7f37; }
-:is(.t_light, [class*="t_light"]) .story-code-attr,
-:is(.t_light, [class*="t_light"]) .story-code-function { color: #8250df; }
-:is(.t_light, [class*="t_light"]) .story-code-number,
-:is(.t_light, [class*="t_light"]) .story-code-value { color: #0550ae; }
-:is(.t_light, [class*="t_light"]) .story-code-comment { color: #6e7781; }
 @media (prefers-reduced-motion: reduce) {
   .story-code-chevron, .story-code-panel { transition: none; }
 }
@@ -759,7 +575,8 @@ export function Story<TProps extends object>({
     }
     if (source?.trim() === "") source = undefined;
   }
-  const sourceLines = source === undefined ? [] : tokenizeSource(source);
+  const tokenLines = useCodeTokens(source ?? "", "tsx");
+  const sourceLines = source === undefined ? [] : tokenLines;
 
   const reset = (name = snapshot.name) => {
     setSnapshot(resolve(name, revision + 1));
@@ -1010,20 +827,16 @@ export function Story<TProps extends object>({
                         {lineIndex + 1}
                       </Text>
                       <Text fontFamily="code" whiteSpace="pre" flexShrink={0}>
-                        {line.length === 0
+                        {!line.some(token => token.content)
                           ? " "
-                          : line.map((token, tokenIndex) =>
-                              token.kind === "plain" ? (
-                                token.text
-                              ) : (
-                                <Text
-                                  key={tokenIndex}
-                                  className={`story-code-${token.kind}`}
-                                  fontFamily="code">
-                                  {token.text}
-                                </Text>
-                              )
-                            )}
+                          : line.map((token, tokenIndex) => (
+                              // eslint-disable-next-line react/no-array-index-key
+                              <span
+                                key={tokenIndex}
+                                style={getTokenStyle(token)}>
+                                {token.content}
+                              </span>
+                            ))}
                       </Text>
                     </View>
                   ))}

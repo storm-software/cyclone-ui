@@ -27,6 +27,7 @@ import {
   createStyledHOC,
   styled,
   Text,
+  useThemeName,
   View,
   withStaticProperties
 } from "@tamagui/core";
@@ -43,9 +44,15 @@ import {
   Children,
   cloneElement,
   forwardRef,
+  Fragment,
   isValidElement,
-  useRef
+  useEffect,
+  useRef,
+  useState
 } from "react";
+import type { HighlighterGeneric, ThemedToken } from "shiki";
+
+export type { ThemedToken };
 
 const CODE_BLOCK_STYLES = `
 .cyclone-code-block-tabs .cyclone-code-block.cyclone-code-block { width: 100%; height: 100%; margin: 0; border-width: 0; border-radius: 0; }
@@ -61,6 +68,7 @@ const CODE_BLOCK_STYLES = `
 .cyclone-code-block-viewport pre > code { display: grid; min-width: 100%; }
 .cyclone-code-block pre code { font-family: inherit; }
 .cyclone-code-block-viewport pre > code:not(:has(> [data-line])) { padding-inline: 1rem 4rem; }
+.cyclone-code-block-viewport [data-line]:empty::after { content: "\\200b"; }
 .cyclone-code-block-viewport [data-line] { position: relative; display: inline-block; min-width: 100%; padding-inline: 1rem 4rem; }
 .cyclone-code-block[data-line-numbers] .cyclone-code-block-viewport [data-line] { padding-inline-start: 3.5rem; }
 .cyclone-code-block[data-line-numbers] .cyclone-code-block-viewport [data-line]::before { position: absolute; left: 0; width: 2.75rem; padding-right: .75rem; color: currentColor; text-align: right; opacity: .45; content: counter(line); counter-increment: line; user-select: none; }
@@ -196,6 +204,128 @@ export type PreProps = GetProps<typeof CodeBlockPre>;
 export const Pre = createStyledHOC(CodeBlockPre, (props, forwardedRef) => (
   <CodeBlockPre ref={forwardedRef} {...props} />
 ));
+
+let highlighter: Promise<HighlighterGeneric<string, string>> | undefined;
+
+// Loaded on first use so pages without code never download Shiki.
+const getHighlighter = () =>
+  (highlighter ??= Promise.all([
+    import("shiki/bundle/web"),
+    import("shiki/engine/javascript"),
+    import("@cyclone-ui/shiki/light/theme.json"),
+    import("@cyclone-ui/shiki/dark/theme.json")
+  ]).then(
+    ([{ createHighlighter }, { createJavaScriptRegexEngine }, light, dark]) =>
+      createHighlighter({
+        themes: [light.default, dark.default] as any,
+        langs: [],
+        engine: createJavaScriptRegexEngine()
+      }) as Promise<HighlighterGeneric<string, string>>
+  ));
+
+const highlight = async (code: string, lang: string, dark: boolean) => {
+  const [instance, { bundledLanguages }] = await Promise.all([
+    getHighlighter(),
+    import("shiki/bundle/web")
+  ]);
+  if (!(lang in bundledLanguages)) {
+    return null;
+  }
+
+  await instance.loadLanguage(lang);
+
+  return instance.codeToTokensBase(code, {
+    lang,
+    theme: dark ? "cyclone-dark" : "cyclone-light"
+  });
+};
+
+/** Inline styles for a Shiki token (`FontStyle` is a bit field). */
+export const getTokenStyle = ({ color, fontStyle = 0 }: ThemedToken) => ({
+  color,
+  fontStyle: fontStyle & 1 ? "italic" : undefined,
+  fontWeight: fontStyle & 2 ? "bold" : undefined,
+  textDecoration:
+    [fontStyle & 4 && "underline", fontStyle & 8 && "line-through"]
+      .filter(Boolean)
+      .join(" ") || undefined
+});
+
+/**
+ * Splits `code` into lines of Shiki tokens colored with the Cyclone theme for
+ * the active light/dark mode. Returns uncolored lines on the server, until
+ * Shiki loads, and for unknown languages.
+ */
+export const useCodeTokens = (code: string, lang = "text"): ThemedToken[][] => {
+  const dark = !useThemeName().startsWith("light");
+  const [result, setResult] = useState<{
+    code: string;
+    lang: string;
+    tokens: ThemedToken[][] | null;
+  }>();
+
+  useEffect(() => {
+    let cancelled = false;
+    void highlight(code, lang, dark).then(
+      tokens => !cancelled && setResult({ code, lang, tokens }),
+      () => !cancelled && setResult(undefined)
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [code, lang, dark]);
+
+  // Tokens for a previous `code` would show the wrong text until Shiki is done.
+  return (
+    (result?.code === code && result.lang === lang ? result.tokens : null) ??
+    code.split("\n").map(content => [{ content } as ThemedToken])
+  );
+};
+
+export interface CodeProps extends Omit<PreProps, "children"> {
+  /** The source code to display. */
+  children: string;
+
+  /**
+   * A Shiki language id or alias (`ts`, `json`, `bash`, …). Unknown
+   * languages render as plain text. @defaultValue "text"
+   */
+  lang?: string;
+}
+
+/**
+ * A `<pre>` that highlights `children` with the Cyclone Shiki themes. It
+ * renders plain text on the server and until Shiki loads in the browser.
+ */
+export const Code = ({ children, lang = "text", ...props }: CodeProps) => {
+  // Template literals usually end with a newline that would show as an empty line.
+  const lines = useCodeTokens(children.replace(/\n$/, ""), lang);
+
+  return (
+    <Pre data-language={lang} {...props}>
+      <code>
+        {lines.map((line, index) => (
+          // Lines are positional and never reorder.
+          // eslint-disable-next-line react/no-array-index-key
+          <Fragment key={index}>
+            {index > 0 ? "\n" : null}
+            <span data-line="">
+              {line.map((token, tokenIndex) =>
+                token.content ? (
+                  // eslint-disable-next-line react/no-array-index-key
+                  <span key={tokenIndex} style={getTokenStyle(token)}>
+                    {token.content}
+                  </span>
+                ) : null
+              )}
+            </span>
+          </Fragment>
+        ))}
+      </code>
+    </Pre>
+  );
+};
 
 export interface CodeBlockCopyButtonProps extends Omit<
   CopyButtonProps,
@@ -509,8 +639,9 @@ export type CodeBlockHeaderHeadingProps = GetProps<
 >;
 
 /**
- * A Shiki/rehype-code presentation component. Syntax highlighting is expected
- * to be performed before render; CodeBlock owns framing and interaction.
+ * A Shiki/rehype-code presentation component. Pass pre-highlighted HTML in
+ * `CodeBlock.Pre`, or a plain string in `CodeBlock.Code` to highlight it with
+ * the Cyclone Shiki themes; CodeBlock owns framing and interaction.
  */
 export const CodeBlock = withStaticProperties(CodeBlockImpl, {
   Header: withStaticProperties(CodeBlockHeader, {
@@ -519,6 +650,7 @@ export const CodeBlock = withStaticProperties(CodeBlockImpl, {
   }),
   Body: Pre,
   Pre,
+  Code,
   CopyButton: CodeBlockCopyButton,
   Tabs: withStaticProperties(CodeBlockTabs, {
     List: CodeBlockTabsList,
