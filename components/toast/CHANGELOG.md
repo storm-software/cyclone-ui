@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Toast
 
+## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.75) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.154**
+- Updated **button** to **v0.6.163**
+- Updated **icons** to **v0.0.157**
+- Updated **visually-hidden** to **v0.5.154**
+
 ## [0.0.74](https://github.com/storm-software/cyclone-ui/releases/tag/toast%400.0.74) (12/13/2026)
 
 ### Updated Dependencies

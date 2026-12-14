@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Workflow Handle
 
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-handle%400.0.32) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.154**
+- Updated **button** to **v0.6.163**
+- Updated **icons** to **v0.0.157**
+- Updated **workflow** to **v0.0.32**
+
 ## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-handle%400.0.31) (12/13/2026)
 
 ### Updated Dependencies

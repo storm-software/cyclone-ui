@@ -2,6 +2,30 @@
 
 # Changelog for Cyclone UI - Openapi Docs
 
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.4) (12/13/2026)
+
+### Features
+
+- **monorepo:** Update the workspaces Shiki themes to include full TM grammars ([5a3678bcc](https://github.com/storm-software/cyclone-ui/commit/5a3678bcc))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.154**
+- Updated **button** to **v0.6.163**
+- Updated **code-block** to **v0.6.165**
+- Updated **copy-button** to **v0.0.75**
+- Updated **field** to **v0.5.167**
+- Updated **form** to **v0.9.159**
+- Updated **heading-text** to **v0.5.155**
+- Updated **inline-code-text** to **v0.5.153**
+- Updated **input** to **v0.6.167**
+- Updated **markdown-editor** to **v0.0.43**
+- Updated **modal** to **v0.0.131**
+- Updated **text-area** to **v0.1.168**
+- Updated **toggle** to **v0.0.151**
+- Updated **toggle-group** to **v0.0.151**
+- Updated **type-table** to **v0.0.160**
+
 ## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.3) (12/13/2026)
 
 ### Features

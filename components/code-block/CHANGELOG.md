@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.165](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.165) (12/13/2026)
+
+### Features
+
+- **monorepo:** Update the workspaces Shiki themes to include full TM grammars ([5a3678bcc](https://github.com/storm-software/cyclone-ui/commit/5a3678bcc))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.163**
+- Updated **copy-button** to **v0.0.75**
+- Updated **icons** to **v0.0.157**
+- Updated **scroll-view** to **v0.5.162**
+- Updated **shiki** to **v0.0.144**
+
 ## [0.6.164](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.164) (12/13/2026)
 
 ### Updated Dependencies

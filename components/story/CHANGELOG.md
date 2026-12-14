@@ -2,6 +2,31 @@
 
 # Changelog for Cyclone UI - Story
 
+## [0.0.69](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.69) (12/13/2026)
+
+### Features
+
+- **monorepo:** Update the workspaces Shiki themes to include full TM grammars ([5a3678bcc](https://github.com/storm-software/cyclone-ui/commit/5a3678bcc))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.154**
+- Updated **button** to **v0.6.163**
+- Updated **code-block** to **v0.6.165**
+- Updated **copy-button** to **v0.0.75**
+- Updated **field** to **v0.5.167**
+- Updated **form** to **v0.9.159**
+- Updated **heading-text** to **v0.5.155**
+- Updated **icons** to **v0.0.157**
+- Updated **input** to **v0.6.167**
+- Updated **kbd** to **v0.0.110**
+- Updated **number-input** to **v0.0.168**
+- Updated **scroll-view** to **v0.5.162**
+- Updated **select** to **v0.6.169**
+- Updated **skeleton** to **v0.0.138**
+- Updated **switch** to **v0.5.167**
+- Updated **theme-select** to **v0.0.70**
+
 ## [0.0.68](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.68) (12/13/2026)
 
 ### Updated Dependencies

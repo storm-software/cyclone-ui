@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Shiki
 
+## [0.0.144](https://github.com/storm-software/cyclone-ui/releases/tag/shiki%400.0.144) (12/13/2026)
+
+### Features
+
+- **monorepo:** Update the workspaces Shiki themes to include full TM grammars ([5a3678bcc](https://github.com/storm-software/cyclone-ui/commit/5a3678bcc))
+
 ## [0.0.143](https://github.com/storm-software/cyclone-ui/releases/tag/shiki%400.0.143) (12/13/2026)
 
 ### Features

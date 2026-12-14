@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Docs Page
 
+## [0.0.142](https://github.com/storm-software/cyclone-ui/releases/tag/docs-page%400.0.142) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **admin-page** to **v0.0.53**
+- Updated **body-text** to **v0.5.154**
+- Updated **breadcrumb** to **v0.4.167**
+- Updated **button** to **v0.6.163**
+- Updated **divider** to **v0.0.150**
+- Updated **heading-text** to **v0.5.155**
+- Updated **icons** to **v0.0.157**
+- Updated **inline-code-text** to **v0.5.153**
+- Updated **navigation-sidebar** to **v0.0.100**
+- Updated **table-of-contents** to **v0.0.158**
+
 ## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/docs-page%400.0.141) (12/13/2026)
 
 ### Updated Dependencies

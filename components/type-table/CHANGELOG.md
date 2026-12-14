@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.160](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.160) (12/13/2026)
+
+### Features
+
+- **monorepo:** Update the workspaces Shiki themes to include full TM grammars ([5a3678bcc](https://github.com/storm-software/cyclone-ui/commit/5a3678bcc))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.154**
+- Updated **code-block** to **v0.6.165**
+- Updated **collapsible** to **v0.3.158**
+- Updated **container** to **v0.6.161**
+- Updated **inline-code-text** to **v0.5.153**
+- Updated **link** to **v0.5.163**
+- Updated **tokens** to **v0.3.143**
+
 ## [0.0.159](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.159) (12/13/2026)
 
 ### Features
