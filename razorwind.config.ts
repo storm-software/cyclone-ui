@@ -35,6 +35,8 @@ import tailwindcss from "@razorwind/tailwindcss/generate";
 import { tokenColors } from "./maps/styles/src/create-flavor";
 import { createStyle } from "./maps/styles/src/create-style";
 import { COMPONENT_PROTECTION_INSTRUCTIONS } from "./packages/cli/src/utilities/agent-guidance";
+import baseLight from "./packages/shiki/base-theme/light.json" with { type: "json" };
+import baseDark from "./packages/shiki/base-theme/dark.json" with { type: "json" };
 import generate from "./packages/theme-builder/src/generate";
 import preprocessor from "./packages/theme-builder/src/preprocessor";
 
@@ -90,160 +92,117 @@ export default defineConfig({
             ? (token as Record<string, unknown>)
             : {};
 
-        const resolveTokenValue = (
-          value: string,
+        const tokenColor = (
+          path: string,
           resolvedPaths = new Set<string>()
-        ): string | undefined => {
-          const reference = /^\{([^{}]+)\}$/u.exec(value)?.[1];
-
-          if (!reference) {
-            return value;
+        ): string => {
+          if (resolvedPaths.has(path)) {
+            throw new Error(`Circular Shiki color token reference: ${path}`);
           }
 
-          if (resolvedPaths.has(reference)) {
-            return undefined;
+          let token: unknown = spec.tokens;
+          for (const pathPart of path.split(".")) {
+            token = tokenGroup(token)[pathPart];
           }
 
-          let referencedToken: unknown = spec.tokens;
-
-          for (const pathPart of reference.split(".")) {
-            referencedToken = tokenGroup(referencedToken)[pathPart];
+          const value = tokenGroup(token).$value;
+          const reference =
+            typeof value === "string"
+              ? /^\{([^{}]+)\}$/u.exec(value)?.[1]
+              : undefined;
+          if (reference) {
+            return tokenColor(reference, new Set([...resolvedPaths, path]));
           }
 
-          if (
-            typeof referencedToken !== "object" ||
-            referencedToken === null ||
-            !("$value" in referencedToken) ||
-            typeof referencedToken.$value !== "string"
-          ) {
-            return undefined;
+          if (typeof value !== "string" || !/^#[\da-f]{6}/iu.test(value)) {
+            throw new Error(
+              `Shiki color token "${path}" (${String(spec.theme)}) is not a hex color`
+            );
           }
 
-          return resolveTokenValue(
-            referencedToken.$value,
-            new Set([...resolvedPaths, reference])
-          );
+          return value.slice(0, 7);
         };
 
-        const tokenValue = (token: unknown, fallback: string) => {
-          if (
-            typeof token === "object" &&
-            token !== null &&
-            "$value" in token &&
-            typeof token.$value === "string"
-          ) {
-            return resolveTokenValue(token.$value) ?? fallback;
-          }
-
-          return fallback;
+        // Cyclone color token -> the base theme (dark and light) colors it replaces; alpha suffixes are kept
+        const palette: Record<string, string[]> = {
+          "color.surface": ["#1b1e28", "#f9f9fb"],
+          "color.elevated": ["#202430", "#eef0f5"],
+          "color.floating": ["#2d2d30", "#e6e8ee"],
+          "color.hairline": ["#303340", "#525252", "#d9dbe5", "#b8b8b8"],
+          "color.subtle": [
+            "#506477",
+            "#767c9d",
+            "#7c7c7c",
+            "#a0a0a0",
+            "#7390aa",
+            "#8193a6",
+            "#8a8fa8",
+            "#9a9a9a",
+            "#8c8c8c",
+            "#6d849b"
+          ],
+          "color.ink": ["#a6accd", "#4b5170"],
+          "color.emphasis": [
+            "#e3e4e2",
+            "#e4f0fb",
+            "#ffffff",
+            "#2b2d34",
+            "#1c2033",
+            "#0b0c10"
+          ],
+          "color.info.primary": [
+            "#add7ff",
+            "#264f78",
+            "#717cb4",
+            "#2f6fb3",
+            "#9cc3ec"
+          ],
+          "color.discovery.primary": ["#91b4d5", "#557aa0"],
+          "color.base.link": ["#89ddff", "#0d8fbf"],
+          "color.success.primary": ["#5de4c7", "#7abd7a", "#1a9e83", "#3f8f3f"],
+          "color.data.green.emphasis": [
+            "#5fb3a1",
+            "#42675a",
+            "#2c7f6e",
+            "#6b9a89"
+          ],
+          "color.danger.primary": ["#d0679d", "#b8407c"],
+          "color.data.pink.emphasis": ["#f087bd", "#c9488d"],
+          "color.warning.primary": ["#fffac2", "#ffff00", "#a68a00", "#e0c000"]
         };
+        const tokenPaths = Object.fromEntries(
+          Object.entries(palette).flatMap(([path, colors]) =>
+            colors.map(color => [color, path])
+          )
+        );
 
-        const mapTheme = (theme: "dark" | "light"): ShikiTheme => {
-          const color = tokenGroup(tokenGroup(spec.tokens).color);
+        const variant = String(spec.theme ?? "dark");
+        const words = variant.replace(/([a-z\d])([A-Z])/gu, "$1 $2").split(" ");
+        const type = variant.startsWith("light") ? "light" : "dark";
 
-          const base = tokenValue(
-            color.emphasis,
-            theme === "dark" ? "#222222" : "#fafafa"
-          );
-          const body = tokenValue(color.ink, base);
-          const subtleInk = tokenValue(color.subtle, body);
-          const info = tokenValue(tokenGroup(color.info).primary, body);
-          const danger = tokenValue(tokenGroup(color.danger).primary, info);
-          const warning = tokenValue(tokenGroup(color.warning).primary, info);
-          const success = tokenValue(tokenGroup(color.success).primary, info);
-          const discovery = tokenValue(
-            tokenGroup(color.discovery).primary,
-            info
-          );
-          const surface = tokenValue(
-            color.surface,
-            theme === "dark" ? "#222222" : "#fafafa"
-          );
-          const elevated = tokenValue(color.elevated, surface);
-          const selection = tokenValue(
-            color.emphasis,
-            color.elevated as string
-          );
-          const onSelection = surface;
-          const border = tokenValue(color.hairline, subtleInk);
+        const theme = JSON.parse(
+          JSON.stringify(
+            type === "light" ? baseLight : baseDark
+          ).replace(
+            /#([\da-f]{6})([\da-f]{2})?\b/giu,
+            (match, rgb: string, alpha = "") => {
+              const path = tokenPaths[`#${rgb.toLowerCase()}`];
 
-          return {
-            name: `cyclone-${theme
-              .replace(/([a-z0-9])([A-Z])/gu, "$1-$2")
-              .toLowerCase()}`,
-            displayName: `Cyclone ${theme === "dark" ? "Dark" : "Light"}`,
-            type: theme,
-            bg: surface,
-            fg: base,
-            colors: {
-              "editor.background": surface,
-              "editor.foreground": base,
-              "editorCursor.foreground": info,
-              "editor.selectionBackground": selection,
-              "editor.selectionForeground": onSelection,
-              "editor.inactiveSelectionBackground": elevated,
-              "editorLineNumber.foreground": subtleInk,
-              "editorLineNumber.activeForeground": body,
-              "editorIndentGuide.background1": border,
-              "editorIndentGuide.activeBackground1": subtleInk,
-              "editorWhitespace.foreground": subtleInk
-            },
-            settings: [
-              {
-                scope: ["comment", "punctuation.definition.comment"],
-                settings: { foreground: subtleInk, fontStyle: "italic" }
-              },
-              {
-                scope: ["string", "constant.other.symbol"],
-                settings: { foreground: success }
-              },
-              {
-                scope: ["constant", "constant.numeric", "constant.language"],
-                settings: { foreground: warning }
-              },
-              {
-                scope: ["keyword", "storage", "storage.type"],
-                settings: { foreground: info }
-              },
-              {
-                scope: ["entity.name.function", "support.function"],
-                settings: { foreground: info }
-              },
-              {
-                scope: [
-                  "entity.name.type",
-                  "entity.other.inherited-class",
-                  "support.type"
-                ],
-                settings: { foreground: discovery }
-              },
-              {
-                scope: ["entity.name.tag", "meta.tag"],
-                settings: { foreground: info }
-              },
-              {
-                scope: ["entity.other.attribute-name", "support.constant"],
-                settings: { foreground: info }
-              },
-              {
-                scope: ["variable", "identifier"],
-                settings: { foreground: body }
-              },
-              {
-                scope: ["punctuation", "meta.brace"],
-                settings: { foreground: subtleInk }
-              },
-              {
-                scope: ["invalid", "invalid.illegal"],
-                settings: { foreground: danger }
-              }
-            ]
-          };
+              return path ? `${tokenColor(path)}${alpha}` : match;
+            }
+          )
+        ) as Required<Pick<ShikiTheme, "colors">> & ShikiTheme;
+
+        return {
+          ...theme,
+          name: `cyclone-${words.join("-").toLowerCase()}`,
+          displayName: `Cyclone ${words
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ")}`,
+          type,
+          bg: theme.colors["editor.background"],
+          fg: theme.colors["editor.foreground"]
         };
-
-        return spec.theme
-          ? mapTheme(spec.theme as "dark" | "light")
-          : [mapTheme("dark"), mapTheme("light")];
       }
     }),
     docgen({

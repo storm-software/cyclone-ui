@@ -34,6 +34,8 @@ import {
 
 export interface ParameterNode {
   name: string;
+  /** Shown after the name, such as `OrderStatus`. */
+  type?: ReactNode;
   description: ReactNode;
 }
 

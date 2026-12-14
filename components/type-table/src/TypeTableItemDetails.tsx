@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { styled, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import type { TypeNode } from "./TypeTable";
@@ -51,6 +52,15 @@ const DetailValue = styled(BodyText, {
   displayName: "TypeTableDetailValue",
   flex: 1,
   color: "ink"
+});
+
+const ParameterCode = styled(InlineCodeText, {
+  displayName: "TypeTableParameterCode",
+  size: "sm",
+  paddingHorizontal: 0,
+  paddingVertical: 0,
+  borderWidth: 0,
+  backgroundColor: "transparent"
 });
 
 const hasValue = (value: ReactNode) => {
@@ -104,14 +114,30 @@ export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => {
         </DetailRow>
       ) : null}
       {item.parameters && item.parameters.length > 0 ? (
-        <DetailRow>
+        // the label lines up with the first parameter's name
+        <DetailRow alignItems="baseline">
           <DetailLabel>Parameters</DetailLabel>
           <View flex={1} gap="2xl">
+            {/* the name and type on one line, the description under them, all flush left */}
             {item.parameters.map(parameter => (
-              <DetailRow key={parameter.name} gap="xl">
-                <DetailValue flex={0}>{parameter.name}</DetailValue>
-                <DetailValue>{renderValue(parameter.description)}</DetailValue>
-              </DetailRow>
+              <View key={parameter.name} gap="xs">
+                <View flexDirection="row" flexWrap="wrap" alignItems="baseline">
+                  <ParameterCode color="emphasis" fontWeight="700">
+                    {parameter.name}
+                  </ParameterCode>
+                  {hasValue(parameter.type) ? (
+                    <ParameterCode color="subtle" fontWeight="400">
+                      {": "}
+                      {renderValue(parameter.type)}
+                    </ParameterCode>
+                  ) : null}
+                </View>
+                {hasValue(parameter.description) ? (
+                  <DetailValue>
+                    {renderValue(parameter.description)}
+                  </DetailValue>
+                ) : null}
+              </View>
             ))}
           </View>
         </DetailRow>

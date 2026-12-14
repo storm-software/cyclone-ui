@@ -26,6 +26,7 @@
     "@cyclone-ui/form": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/inline-code-text": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/markdown-editor": "workspace:*",
     "@cyclone-ui/modal": "workspace:*",

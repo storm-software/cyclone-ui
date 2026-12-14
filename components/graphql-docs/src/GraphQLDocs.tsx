@@ -34,11 +34,14 @@ import {
   HeadingTitleText
 } from "@cyclone-ui/heading-text";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
+import { Link } from "@cyclone-ui/link";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { CodeTag, DataColorTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
   OpenAPIPanel,
-  OpenAPISection
+  OpenAPISection,
+  OpenAPITypeLinksContext,
+  useTypeLink
 } from "@cyclone-ui/openapi-docs/OpenAPIDocs";
 import type { TypeNode } from "@cyclone-ui/type-table";
 import { TypeTable } from "@cyclone-ui/type-table";
@@ -47,7 +50,7 @@ import { styled, withStaticProperties } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 import type { ReactNode } from "react";
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import type {
   GraphQLInputValue,
   GraphQLIntrospection,
@@ -177,8 +180,12 @@ export const GraphQLSignature = ({
   </OpenAPIPanel>
 );
 
-const inputNode = (value: GraphQLInputValue): TypeNode => ({
+const inputNode = (
+  value: GraphQLInputValue,
+  links: ReadonlyMap<string, string>
+): TypeNode => ({
   type: printTypeRef(value.type),
+  typeDescriptionLink: links.get(getNamedTypeRef(value.type).name ?? ""),
   description: withDeprecation(value.description, value.deprecationReason),
   default: value.defaultValue ?? undefined,
   required: isRequiredInput(value),
@@ -210,6 +217,7 @@ export const GraphQLTypeFields = ({
   hideDescription = false
 }: GraphQLTypeFieldsProps) => {
   const type = getType(introspection, getNamedTypeRef(ref).name);
+  const links = useContext(OpenAPITypeLinksContext);
   if (!type) {
     return null;
   }
@@ -268,7 +276,7 @@ export const GraphQLTypeFields = ({
       (type.inputFields ?? []).map(value => [
         value.name,
         {
-          ...inputNode(value),
+          ...inputNode(value, links),
           children: nested(value.type, `${id}-${value.name}`)
         }
       ])
@@ -279,6 +287,9 @@ export const GraphQLTypeFields = ({
         field.name,
         {
           type: printTypeRef(field.type),
+          typeDescriptionLink: links.get(
+            getNamedTypeRef(field.type).name ?? ""
+          ),
           description: withDeprecation(
             field.description,
             field.deprecationReason
@@ -288,7 +299,8 @@ export const GraphQLTypeFields = ({
           parameters:
             field.args.length > 0
               ? field.args.map(arg => ({
-                  name: `${arg.name}: ${printTypeRef(arg.type)}`,
+                  name: arg.name,
+                  type: printTypeRef(arg.type),
                   description: arg.description ?? ""
                 }))
               : undefined,
@@ -354,6 +366,13 @@ const OperationView = ({
   );
   const [language, setLanguage] = useState(samples[0]!.id);
   const returnType = getType(introspection, getNamedTypeRef(field.type).name);
+  const links = useContext(OpenAPITypeLinksContext);
+  const returnLink = useTypeLink(returnType?.name);
+  const returnTag = (
+    <DataColorTag colorKey={returnType?.name ?? ""}>
+      {printTypeRef(field.type)}
+    </DataColorTag>
+  );
 
   return (
     <XStack
@@ -395,6 +414,7 @@ const OperationView = ({
               <GraphQLPlayground
                 endpoint={endpoint}
                 title={field.name}
+                description={field.description}
                 query={example.query}
                 variables={example.variables}
               />
@@ -411,7 +431,7 @@ const OperationView = ({
                 field.args.map(arg => [
                   arg.name,
                   {
-                    ...inputNode(arg),
+                    ...inputNode(arg, links),
                     children: isCompositeKind(
                       getType(introspection, getNamedTypeRef(arg.type).name)
                         ?.kind
@@ -433,9 +453,17 @@ const OperationView = ({
           id={`${id}-returns`}
           title="Returns"
           label={
-            <DataColorTag colorKey={getNamedTypeRef(field.type).name ?? ""}>
-              {printTypeRef(field.type)}
-            </DataColorTag>
+            // documented under another operation: link there
+            returnLink && returnLink !== `#${id}-returns` ? (
+              <Link
+                href={returnLink}
+                textDecorationLine="none"
+                aria-label={`${returnType?.name} type`}>
+                {returnTag}
+              </Link>
+            ) : (
+              returnTag
+            )
           }
           description={
             returnType?.description ? (
@@ -523,6 +551,37 @@ export const GraphQLOperation = ({
   ) : null;
 };
 
+// Each type links to the first operation showing its fields: output types
+// under Returns, input types under Arguments.
+const getTypeLinks = (
+  introspection: GraphQLIntrospection,
+  operations: GraphQLOperationEntry[]
+) => {
+  const links = new Map<string, string>();
+  const add = (ref: GraphQLTypeRef, anchor: string) => {
+    const name = getNamedTypeRef(ref).name;
+    // scalars have no fields to show
+    if (
+      name &&
+      !links.has(name) &&
+      getType(introspection, name)?.kind !== "SCALAR"
+    ) {
+      links.set(name, anchor);
+    }
+  };
+
+  for (const { id, field } of operations) {
+    add(field.type, `#${id}-returns`);
+  }
+  for (const { id, field } of operations) {
+    for (const arg of field.args) {
+      add(arg.type, `#${id}-arguments`);
+    }
+  }
+
+  return links;
+};
+
 const GraphQLDocsFrame = styled(YStack, {
   name: "GraphQLDocs",
   width: "100%",
@@ -557,53 +616,59 @@ const GraphQLDocsImpl = ({
     () => getOperations(introspection),
     [introspection]
   );
+  const links = useMemo(
+    () => getTypeLinks(introspection, operations),
+    [introspection, operations]
+  );
 
   return (
-    <GraphQLDocsFrame {...props}>
-      {hideInfo ? null : (
-        <YStack render="header" gap="md">
-          <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-            <HeadingTitleText marginVertical={0}>{title}</HeadingTitleText>
-            {endpoint ? <CodeTag>{endpoint}</CodeTag> : null}
-          </XStack>
-          <Markdown
-            source={description ?? introspection.__schema.description}
-          />
-        </YStack>
-      )}
-      {(["query", "mutation", "subscription"] as const).map(kind => {
-        const items = operations.filter(item => item.kind === kind);
-        if (items.length === 0) {
-          return null;
-        }
-
-        return (
-          <YStack
-            key={kind}
-            render="section"
-            aria-label={KIND_TITLES[kind]}
-            gap="7xl">
-            <HeadingLargeText marginVertical={0}>
-              {KIND_TITLES[kind]}
-            </HeadingLargeText>
-            {items.map((entry, index) => (
-              <YStack
-                key={entry.id}
-                paddingTop={index > 0 ? "7xl" : 0}
-                borderTopWidth={index > 0 ? 1 : 0}
-                borderColor="hairline">
-                <OperationView
-                  introspection={introspection}
-                  entry={entry}
-                  endpoint={endpoint}
-                  playground={playground}
-                />
-              </YStack>
-            ))}
+    <OpenAPITypeLinksContext.Provider value={links}>
+      <GraphQLDocsFrame {...props}>
+        {hideInfo ? null : (
+          <YStack render="header" gap="md">
+            <XStack alignItems="center" flexWrap="wrap" gap="3xl">
+              <HeadingTitleText marginVertical={0}>{title}</HeadingTitleText>
+              {endpoint ? <CodeTag>{endpoint}</CodeTag> : null}
+            </XStack>
+            <Markdown
+              source={description ?? introspection.__schema.description}
+            />
           </YStack>
-        );
-      })}
-    </GraphQLDocsFrame>
+        )}
+        {(["query", "mutation", "subscription"] as const).map(kind => {
+          const items = operations.filter(item => item.kind === kind);
+          if (items.length === 0) {
+            return null;
+          }
+
+          return (
+            <YStack
+              key={kind}
+              render="section"
+              aria-label={KIND_TITLES[kind]}
+              gap="7xl">
+              <HeadingLargeText marginVertical={0}>
+                {KIND_TITLES[kind]}
+              </HeadingLargeText>
+              {items.map((entry, index) => (
+                <YStack
+                  key={entry.id}
+                  paddingTop={index > 0 ? "7xl" : 0}
+                  borderTopWidth={index > 0 ? 1 : 0}
+                  borderColor="hairline">
+                  <OperationView
+                    introspection={introspection}
+                    entry={entry}
+                    endpoint={endpoint}
+                    playground={playground}
+                  />
+                </YStack>
+              ))}
+            </YStack>
+          );
+        })}
+      </GraphQLDocsFrame>
+    </OpenAPITypeLinksContext.Provider>
   );
 };
 

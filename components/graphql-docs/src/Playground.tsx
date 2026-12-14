@@ -25,6 +25,7 @@ import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import { Input } from "@cyclone-ui/input";
+import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { Modal } from "@cyclone-ui/modal";
 import { CodeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import { TextArea } from "@cyclone-ui/text-area";
@@ -74,7 +75,7 @@ const TextField = ({
   placeholder?: string;
 }) => (
   <Field name={name} required={required}>
-    <Field.Label variant="above">{label}</Field.Label>
+    <Field.Label>{label}</Field.Label>
     <Input>
       <Input.TextBox>
         <Input.TextBox.Value placeholder={placeholder} />
@@ -89,6 +90,8 @@ export interface GraphQLPlaygroundProps {
   endpoint: string;
   /** The field's name, shown as the dialog title. */
   title: string;
+  /** Markdown shown under the title. */
+  description?: string | null;
   /** The initial operation document. */
   query: string;
   /** The initial variables. */
@@ -102,6 +105,7 @@ export interface GraphQLPlaygroundProps {
 export const GraphQLPlayground = ({
   endpoint,
   title,
+  description,
   query,
   variables
 }: GraphQLPlaygroundProps) => {
@@ -180,6 +184,12 @@ export const GraphQLPlayground = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>{title}</Modal.Title>
+            {description ? (
+              // a div: the Markdown renders blocks, which a <p> can't hold
+              <Modal.Description render="div">
+                <MarkdownPreview source={description} gap="xl" />
+              </Modal.Description>
+            ) : null}
           </Modal.Header>
           <XStack
             flexDirection="row max-md:column"
@@ -207,11 +217,11 @@ export const GraphQLPlayground = ({
                     placeholder="Bearer <token>"
                   />
                   <Field name="query" required={true}>
-                    <Field.Label variant="above">Operation</Field.Label>
+                    <Field.Label>Operation</Field.Label>
                     <TextArea rows={12} fontFamily="code" fontSize="sm" />
                   </Field>
                   <Field name="variables">
-                    <Field.Label variant="above">Variables</Field.Label>
+                    <Field.Label>Variables</Field.Label>
                     <TextArea rows={5} fontFamily="code" fontSize="sm" />
                   </Field>
                 </YStack>

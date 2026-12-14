@@ -33,13 +33,17 @@ import {
   HeadingTitleText
 } from "@cyclone-ui/heading-text";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
+import { Link } from "@cyclone-ui/link";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { CodeTag, ContentTypeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
+  getSchemaRefName,
   OpenAPIEndpoint,
   OpenAPIPanel,
   OpenAPISchemaFields,
-  OpenAPISection
+  OpenAPISection,
+  OpenAPITypeLinksContext,
+  useTypeLink
 } from "@cyclone-ui/openapi-docs/OpenAPIDocs";
 import { TypeTable } from "@cyclone-ui/type-table";
 import { styled, View, withStaticProperties } from "@tamagui/core";
@@ -136,6 +140,7 @@ export const AsyncAPIMessageView = ({
   id
 }: AsyncAPIMessageViewProps) => {
   const root = asSchemaRoot(document);
+  const link = useTypeLink(messageId);
 
   return (
     <YStack
@@ -154,7 +159,17 @@ export const AsyncAPIMessageView = ({
             paddingBottom={0}>
             {message.title ?? message.name ?? messageId}
           </BodyText>
-          <CodeTag>{messageId}</CodeTag>
+          {/* documented under another operation: link there */}
+          {link && link !== `#${id}-title` ? (
+            <Link
+              href={link}
+              textDecorationLine="none"
+              aria-label={`${messageId} message`}>
+              <CodeTag>{messageId}</CodeTag>
+            </Link>
+          ) : (
+            <CodeTag>{messageId}</CodeTag>
+          )}
           {message.contentType ? (
             <ContentTypeTag>{message.contentType}</ContentTypeTag>
           ) : null}
@@ -266,6 +281,11 @@ const OperationView = ({
                   protocol={server!.protocol}
                   url={getChannelUrl(document, entry)}
                   title={title}
+                  description={
+                    (operation.title ? operation.summary : undefined) ??
+                    operation.description ??
+                    channel.description
+                  }
                   message={
                     messages[0]
                       ? formatSample(
@@ -472,6 +492,31 @@ export const AsyncAPIOperation = ({
   ) : null;
 };
 
+// Each message, and each schema a message payload refers to, links to the
+// first operation showing it.
+const getTypeLinks = (
+  document: AsyncAPIDocument,
+  operations: AsyncAPIOperationEntry[]
+) => {
+  const root = asSchemaRoot(document);
+  const links = new Map<string, string>();
+  for (const { id, messages } of operations) {
+    for (const item of messages) {
+      const anchor = `#${id}-message-${item.id}-title`;
+      for (const name of [
+        item.id,
+        getSchemaRefName(root, item.message.payload)
+      ]) {
+        if (name && !links.has(name)) {
+          links.set(name, anchor);
+        }
+      }
+    }
+  }
+
+  return links;
+};
+
 const AsyncAPIDocsFrame = styled(YStack, {
   name: "AsyncAPIDocs",
   width: "100%",
@@ -494,50 +539,60 @@ const AsyncAPIDocsImpl = ({
   ...props
 }: AsyncAPIDocsProps) => {
   const groups = useMemo(() => groupOperationsByTag(document), [document]);
+  const links = useMemo(
+    () =>
+      getTypeLinks(
+        document,
+        groups.flatMap(group => group.operations)
+      ),
+    [document, groups]
+  );
 
   return (
-    <AsyncAPIDocsFrame {...props}>
-      {hideInfo ? null : (
-        <YStack render="header" gap="md">
-          <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-            <HeadingTitleText marginVertical={0}>
-              {document.info.title}
-            </HeadingTitleText>
-            <CodeTag>{`v${document.info.version}`}</CodeTag>
-          </XStack>
-          <Markdown source={document.info.description} />
-        </YStack>
-      )}
-      {groups.map(group => (
-        <YStack
-          key={group.tag ?? ""}
-          render="section"
-          aria-label={group.tag ?? "Operations"}
-          gap="7xl">
-          {group.tag ? (
-            <YStack gap="md">
-              <HeadingLargeText marginVertical={0}>
-                {group.tag}
-              </HeadingLargeText>
-              <Markdown source={group.description} />
-            </YStack>
-          ) : null}
-          {group.operations.map((entry, index) => (
-            <YStack
-              key={entry.id}
-              paddingTop={index > 0 ? "7xl" : 0}
-              borderTopWidth={index > 0 ? 1 : 0}
-              borderColor="hairline">
-              <OperationView
-                document={document}
-                entry={entry}
-                playground={playground}
-              />
-            </YStack>
-          ))}
-        </YStack>
-      ))}
-    </AsyncAPIDocsFrame>
+    <OpenAPITypeLinksContext.Provider value={links}>
+      <AsyncAPIDocsFrame {...props}>
+        {hideInfo ? null : (
+          <YStack render="header" gap="md">
+            <XStack alignItems="center" flexWrap="wrap" gap="3xl">
+              <HeadingTitleText marginVertical={0}>
+                {document.info.title}
+              </HeadingTitleText>
+              <CodeTag>{`v${document.info.version}`}</CodeTag>
+            </XStack>
+            <Markdown source={document.info.description} />
+          </YStack>
+        )}
+        {groups.map(group => (
+          <YStack
+            key={group.tag ?? ""}
+            render="section"
+            aria-label={group.tag ?? "Operations"}
+            gap="7xl">
+            {group.tag ? (
+              <YStack gap="md">
+                <HeadingLargeText marginVertical={0}>
+                  {group.tag}
+                </HeadingLargeText>
+                <Markdown source={group.description} />
+              </YStack>
+            ) : null}
+            {group.operations.map((entry, index) => (
+              <YStack
+                key={entry.id}
+                paddingTop={index > 0 ? "7xl" : 0}
+                borderTopWidth={index > 0 ? 1 : 0}
+                borderColor="hairline">
+                <OperationView
+                  document={document}
+                  entry={entry}
+                  playground={playground}
+                />
+              </YStack>
+            ))}
+          </YStack>
+        ))}
+      </AsyncAPIDocsFrame>
+    </OpenAPITypeLinksContext.Provider>
   );
 };
 

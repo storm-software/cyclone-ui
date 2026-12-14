@@ -26,6 +26,7 @@ import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { Input } from "@cyclone-ui/input";
+import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { Modal } from "@cyclone-ui/modal";
 import { TextArea } from "@cyclone-ui/text-area";
 import { View } from "@tamagui/core";
@@ -110,7 +111,7 @@ const TextField = ({
   placeholder?: string;
 }) => (
   <Field name={name} required={required}>
-    <Field.Label variant="above">{label}</Field.Label>
+    <Field.Label>{label}</Field.Label>
     <Input>
       <Input.TextBox>
         <Input.TextBox.Value placeholder={placeholder} />
@@ -245,6 +246,15 @@ export const OpenAPIPlayground = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>{title}</Modal.Title>
+            {entry.operation.description ? (
+              // a div: the Markdown renders blocks, which a <p> can't hold
+              <Modal.Description render="div">
+                <MarkdownPreview
+                  source={entry.operation.description}
+                  gap="xl"
+                />
+              </Modal.Description>
+            ) : null}
             <XStack alignItems="center" gap="2xl" minWidth={0} marginTop="lg">
               {/* same tag-to-path spacing as the endpoint bar */}
               <OpenAPIMethodLabel marginRight="lg">
@@ -330,7 +340,7 @@ export const OpenAPIPlayground = ({
                         <ContentTypeTag>{media[0]}</ContentTypeTag>
                       </XStack>
                       <Field name="body">
-                        <Field.Label variant="above">Request body</Field.Label>
+                        <Field.Label>Request body</Field.Label>
                         <TextArea rows={12} fontFamily="code" fontSize="sm" />
                       </Field>
                     </YStack>

@@ -44,7 +44,7 @@ import { styled, View, withStaticProperties } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 import type { ReactNode } from "react";
-import { Fragment, useMemo, useState } from "react";
+import { createContext, Fragment, useContext, useMemo, useState } from "react";
 import { CodeTag, ContentTypeTag, OpenAPIMethodLabel } from "./MethodLabel";
 import { OpenAPIPlayground } from "./Playground";
 import type {
@@ -66,11 +66,35 @@ import {
   getExampleRequest,
   getMediaSample,
   getOperations,
+  getReferenceName,
   getTypeLabel,
   groupOperationsByTag,
   pickMediaType,
   resolve
 } from "./openapi";
+
+/**
+ * Where each named type is documented on the page, as `#anchor`s keyed by
+ * type name. The docs components fill it, so type references link there.
+ */
+export const OpenAPITypeLinksContext = createContext<
+  ReadonlyMap<string, string>
+>(new Map());
+
+/** The `#anchor` where a named type is documented, if the page has one. */
+export const useTypeLink = (name: string | null | undefined) => {
+  const links = useContext(OpenAPITypeLinksContext);
+
+  return name ? links.get(name) : undefined;
+};
+
+/** The schema name a value refers to, directly or as an array's items. */
+export const getSchemaRefName = (
+  document: OpenAPIDocument,
+  raw: OpenAPISchema | OpenAPIReference | undefined
+) =>
+  getReferenceName(raw) ??
+  getReferenceName(resolve<OpenAPISchema>(document, raw)?.items);
 
 /** A bordered, rounded panel. */
 export const OpenAPIPanel = styled(View, {
@@ -267,6 +291,7 @@ export const OpenAPISchemaFields = ({
   seen = NO_REFS
 }: OpenAPISchemaFieldsProps) => {
   const fields = getFieldsSchema(document, raw);
+  const links = useContext(OpenAPITypeLinksContext);
 
   if (!fields?.schema?.properties) {
     const schema = resolve<OpenAPISchema>(document, raw);
@@ -302,6 +327,9 @@ export const OpenAPISchemaFields = ({
 
     type[name] = {
       type: getTypeLabel(document, rawProperty, 1),
+      typeDescriptionLink: links.get(
+        getSchemaRefName(document, rawProperty) ?? ""
+      ),
       typeDescription:
         constraints.length > 0 ? constraints.join(" · ") : undefined,
       description: property?.description,
@@ -696,6 +724,38 @@ export const OpenAPIOperation = ({
   ) : null;
 };
 
+// Each schema links to the first (default) response or request body showing it.
+const getTypeLinks = (
+  document: OpenAPIDocument,
+  operations: OperationEntry[]
+) => {
+  const links = new Map<string, string>();
+  const add = (
+    raw: OpenAPISchema | OpenAPIReference | undefined,
+    anchor: string
+  ) => {
+    const name = getSchemaRefName(document, raw);
+    if (name && !links.has(name)) {
+      links.set(name, anchor);
+    }
+  };
+
+  // responses first: request bodies leave out read-only fields
+  for (const { id, operation } of operations) {
+    const response = resolve<OpenAPIResponse>(
+      document,
+      Object.values(operation.responses ?? {})[0]
+    );
+    add(pickMediaType(response?.content)?.[1].schema, `#${id}-response-body`);
+  }
+  for (const { id, operation } of operations) {
+    const body = resolve<OpenAPIRequestBody>(document, operation.requestBody);
+    add(pickMediaType(body?.content)?.[1].schema, `#${id}-request-body`);
+  }
+
+  return links;
+};
+
 const OpenAPIDocsFrame = styled(YStack, {
   name: "OpenAPIDocs",
   width: "100%",
@@ -724,51 +784,61 @@ const OpenAPIDocsImpl = ({
   ...props
 }: OpenAPIDocsProps) => {
   const groups = useMemo(() => groupOperationsByTag(document), [document]);
+  const links = useMemo(
+    () =>
+      getTypeLinks(
+        document,
+        groups.flatMap(group => group.operations)
+      ),
+    [document, groups]
+  );
 
   return (
-    <OpenAPIDocsFrame {...props}>
-      {hideInfo ? null : (
-        <YStack render="header" gap="md">
-          <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-            <HeadingTitleText marginVertical={0}>
-              {document.info.title}
-            </HeadingTitleText>
-            <CodeTag>{`v${document.info.version}`}</CodeTag>
-          </XStack>
-          <Markdown source={document.info.description} />
-        </YStack>
-      )}
-      {groups.map(group => (
-        <YStack
-          key={group.tag ?? ""}
-          render="section"
-          aria-label={group.tag ?? "Operations"}
-          gap="7xl">
-          {group.tag ? (
-            <YStack gap="md">
-              <HeadingLargeText marginVertical={0}>
-                {group.tag}
-              </HeadingLargeText>
-              <Markdown source={group.description} />
-            </YStack>
-          ) : null}
-          {group.operations.map((entry, index) => (
-            <YStack
-              key={entry.id}
-              paddingTop={index > 0 ? "7xl" : 0}
-              borderTopWidth={index > 0 ? 1 : 0}
-              borderColor="hairline">
-              <OperationView
-                document={document}
-                entry={entry}
-                serverUrl={serverUrl}
-                playground={playground}
-              />
-            </YStack>
-          ))}
-        </YStack>
-      ))}
-    </OpenAPIDocsFrame>
+    <OpenAPITypeLinksContext.Provider value={links}>
+      <OpenAPIDocsFrame {...props}>
+        {hideInfo ? null : (
+          <YStack render="header" gap="md">
+            <XStack alignItems="center" flexWrap="wrap" gap="3xl">
+              <HeadingTitleText marginVertical={0}>
+                {document.info.title}
+              </HeadingTitleText>
+              <CodeTag>{`v${document.info.version}`}</CodeTag>
+            </XStack>
+            <Markdown source={document.info.description} />
+          </YStack>
+        )}
+        {groups.map(group => (
+          <YStack
+            key={group.tag ?? ""}
+            render="section"
+            aria-label={group.tag ?? "Operations"}
+            gap="7xl">
+            {group.tag ? (
+              <YStack gap="md">
+                <HeadingLargeText marginVertical={0}>
+                  {group.tag}
+                </HeadingLargeText>
+                <Markdown source={group.description} />
+              </YStack>
+            ) : null}
+            {group.operations.map((entry, index) => (
+              <YStack
+                key={entry.id}
+                paddingTop={index > 0 ? "7xl" : 0}
+                borderTopWidth={index > 0 ? 1 : 0}
+                borderColor="hairline">
+                <OperationView
+                  document={document}
+                  entry={entry}
+                  serverUrl={serverUrl}
+                  playground={playground}
+                />
+              </YStack>
+            ))}
+          </YStack>
+        ))}
+      </OpenAPIDocsFrame>
+    </OpenAPITypeLinksContext.Provider>
   );
 };
 

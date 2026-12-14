@@ -1610,6 +1610,9 @@ importers:
       '@cyclone-ui/input':
         specifier: workspace:*
         version: link:../input
+      '@cyclone-ui/link':
+        specifier: workspace:*
+        version: link:../link
       '@cyclone-ui/markdown-editor':
         specifier: workspace:*
         version: link:../markdown-editor
@@ -4546,6 +4549,9 @@ importers:
       '@cyclone-ui/input':
         specifier: workspace:*
         version: link:../input
+      '@cyclone-ui/link':
+        specifier: workspace:*
+        version: link:../link
       '@cyclone-ui/markdown-editor':
         specifier: workspace:*
         version: link:../markdown-editor

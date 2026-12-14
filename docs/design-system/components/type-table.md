@@ -125,7 +125,7 @@ The examples are the stories in [`TypeTable.stories.tsx`](../../../components/ty
 | `default` | `ReactNode` | The `Default` detail. |
 | `required` | `boolean` | When not `true`, the name shows a `?` suffix. |
 | `deprecated` | `boolean` | Shows the name in `subtle` with a line through it. |
-| `parameters` | `ParameterNode[]` | The `Parameters` detail. Each item has a `name` and a `description`. |
+| `parameters` | `ParameterNode[]` | The `Parameters` detail. Each item has a `name`, an optional `type` shown after it, and a `description` shown under them. |
 | `returns` | `ReactNode` | The `Returns` detail. |
 | `children` | `ReactNode` | Block content shown below the details, such as a nested `TypeTable` of an object's fields. |
 

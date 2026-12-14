@@ -25,6 +25,7 @@ import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import { Input } from "@cyclone-ui/input";
+import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { Modal } from "@cyclone-ui/modal";
 import { CodeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import { TextArea } from "@cyclone-ui/text-area";
@@ -70,6 +71,8 @@ export interface AsyncAPIPlaygroundProps {
   url: string;
   /** The operation's title, shown as the dialog title. */
   title: string;
+  /** Markdown shown under the title. */
+  description?: string;
   /** The initial message to send, over WebSocket. */
   message?: string;
 }
@@ -83,6 +86,7 @@ export const AsyncAPIPlayground = ({
   protocol,
   url,
   title,
+  description,
   message = ""
 }: AsyncAPIPlaygroundProps) => {
   const webSocket = /^wss?$/i.test(protocol);
@@ -197,6 +201,12 @@ export const AsyncAPIPlayground = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>{title}</Modal.Title>
+            {description ? (
+              // a div: the Markdown renders blocks, which a <p> can't hold
+              <Modal.Description render="div">
+                <MarkdownPreview source={description} gap="xl" />
+              </Modal.Description>
+            ) : null}
           </Modal.Header>
           <XStack
             flexDirection="row max-md:column"
@@ -219,7 +229,7 @@ export const AsyncAPIPlayground = ({
                 }>
                 <YStack gap="xl">
                   <Field name="url" required={true}>
-                    <Field.Label variant="above">URL</Field.Label>
+                    <Field.Label>URL</Field.Label>
                     <Input>
                       <Input.TextBox>
                         <Input.TextBox.Value />
@@ -263,20 +273,9 @@ export const AsyncAPIPlayground = ({
                   }>
                   <YStack gap="xl">
                     <Field name="message">
-                      <Field.Label variant="above">Message</Field.Label>
+                      <Field.Label>Message</Field.Label>
                       <TextArea rows={8} fontFamily="code" fontSize="sm" />
                     </Field>
-                    <XStack gap="lg">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        flexGrow={0}
-                        type="submit"
-                        disabled={status !== "open"}
-                        {...({ form: messageForm } as object)}>
-                        <Button.Text>Send</Button.Text>
-                      </Button>
-                    </XStack>
                   </YStack>
                 </Form>
               ) : null}
@@ -306,6 +305,16 @@ export const AsyncAPIPlayground = ({
                       ? "Connecting"
                       : "Disconnected"}
                 </CodeTag>
+                {log.length > 0 ? (
+                  <Button
+                    variant="quaternary"
+                    size="sm"
+                    flexGrow={0}
+                    marginLeft="auto"
+                    onPress={() => setLog([])}>
+                    <Button.Text>Clear</Button.Text>
+                  </Button>
+                ) : null}
               </XStack>
               {log.length === 0 ? (
                 <View
@@ -355,13 +364,8 @@ export const AsyncAPIPlayground = ({
         </Modal.Content>
         <Modal.Footer>
           <Modal.Footer.Actions.Secondary>
-            <Button variant="quaternary" size="sm" onPress={() => setLog([])}>
-              <Button.Text>Clear</Button.Text>
-            </Button>
-          </Modal.Footer.Actions.Secondary>
-          <Modal.Footer.Actions.Primary>
             <Button
-              variant="primary"
+              variant="quaternary"
               size="sm"
               onPress={() => {
                 disconnect();
@@ -369,7 +373,20 @@ export const AsyncAPIPlayground = ({
               }}>
               <Button.Text>Close</Button.Text>
             </Button>
-          </Modal.Footer.Actions.Primary>
+          </Modal.Footer.Actions.Secondary>
+          {/* Server-Sent Events only receive: nothing to send */}
+          {webSocket ? (
+            <Modal.Footer.Actions.Primary>
+              <Button
+                variant="primary"
+                size="sm"
+                type="submit"
+                disabled={status !== "open"}
+                {...({ form: messageForm } as object)}>
+                <Button.Text>Send</Button.Text>
+              </Button>
+            </Modal.Footer.Actions.Primary>
+          ) : null}
         </Modal.Footer>
       </Modal.Frame>
     </Modal>
