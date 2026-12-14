@@ -111,6 +111,7 @@ The examples are the stories in [`TypeTable.stories.tsx`](../../../components/ty
 | Prop | Type | Description |
 | --- | --- | --- |
 | `type` | `Record<string, TypeNode>` | The rows. The object key is the property name. |
+| `label` | `ReactNode` | The heading of the name column. Defaults to `"Prop"`. |
 | `id` | `string` | The table id. It is the base for row anchors. Without it, rows have no deep link. |
 
 ### `TypeNode`
@@ -126,6 +127,7 @@ The examples are the stories in [`TypeTable.stories.tsx`](../../../components/ty
 | `deprecated` | `boolean` | Shows the name in `subtle` with a line through it. |
 | `parameters` | `ParameterNode[]` | The `Parameters` detail. Each item has a `name` and a `description`. |
 | `returns` | `ReactNode` | The `Returns` detail. |
+| `children` | `ReactNode` | Block content shown below the details, such as a nested `TypeTable` of an object's fields. |
 
 ## Behavior
 

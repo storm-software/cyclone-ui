@@ -27,7 +27,10 @@ import type { ViewProps } from "@tamagui/core";
 import { styled, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
-import { TypeTableItemDetails } from "./TypeTableItemDetails";
+import {
+  hasTypeTableItemDetails,
+  TypeTableItemDetails
+} from "./TypeTableItemDetails";
 
 export interface ParameterNode {
   name: string;
@@ -44,10 +47,14 @@ export interface TypeNode {
   deprecated?: boolean;
   parameters?: ParameterNode[];
   returns?: ReactNode;
+  /** Block content shown below the details, such as a nested `TypeTable`. */
+  children?: ReactNode;
 }
 
 export interface TypeTableProps extends ViewProps {
   type: Record<string, TypeNode>;
+  /** The heading of the name column. @defaultValue "Prop" */
+  label?: ReactNode;
 }
 
 const TypeTableFrame = styled(Container, {
@@ -117,6 +124,9 @@ const ColumnLabel = styled(BodyText, {
 const getItemId = (parentId: string | undefined, name: string) =>
   parentId ? `${parentId}-${name}` : undefined;
 
+/** Matches the Collapsible chevron so columns line up when a row has none. */
+const CHEVRON_SLOT = 24;
+
 interface TypeTableWindow {
   history: {
     replaceState: (data: unknown, unused: string, url?: string) => void;
@@ -145,8 +155,13 @@ const TypeTableItem = ({
   onOpenChange: (name: string, open: boolean) => void;
 }) => {
   const id = getItemId(parentId, name);
+  const expandable = hasTypeTableItemDetails(item);
 
   useEffect(() => {
+    if (!expandable) {
+      return undefined;
+    }
+
     const currentWindow = getWindow();
 
     if (id && currentWindow?.location.hash === `#${id}`) {
@@ -156,7 +171,7 @@ const TypeTableItem = ({
     }
 
     return undefined;
-  }, [id, name, onOpenChange]);
+  }, [expandable, id, name, onOpenChange]);
 
   const handleValueChange = useCallback(
     (value: string | string[]) => {
@@ -172,6 +187,19 @@ const TypeTableItem = ({
     [id, name, onOpenChange]
   );
 
+  const heading = (
+    <TypeTableRow padding={0} flex={1}>
+      <PropertyColumn deprecated={item.deprecated}>
+        {`${name}${item.required ? "" : "?"}`}
+      </PropertyColumn>
+      {item.typeDescriptionLink ? (
+        <TypeLink href={item.typeDescriptionLink}>{item.type}</TypeLink>
+      ) : (
+        <TypeColumn>{item.type}</TypeColumn>
+      )}
+    </TypeTableRow>
+  );
+
   // Only the first row and rows directly below an expanded row round their
   // top corners; bottom corners stay square so stacked rows read as one block.
   return (
@@ -179,42 +207,52 @@ const TypeTableItem = ({
       overflow="hidden"
       borderTopLeftRadius={rounded ? "container" : 0}
       borderTopRightRadius={rounded ? "container" : 0}>
-      <Collapsible
-        id={id}
-        borderRadius={0}
-        borderless={true}
-        value={open}
-        variant="ghost"
-        onValueChange={handleValueChange}>
-        <Collapsible.Header
-          paddingHorizontal="3xl"
-          paddingVertical="2xl"
+      {expandable ? (
+        <Collapsible
+          id={id}
+          borderRadius={0}
+          borderless={true}
+          value={open}
+          variant="ghost"
+          onValueChange={handleValueChange}>
+          <Collapsible.Header
+            paddingHorizontal="3xl"
+            paddingVertical="2xl"
+            borderColor="hairline"
+            borderTopWidth={rounded ? 1 : 0}
+            borderBottomWidth={open ? 1 : 0}
+            borderTopLeftRadius={rounded ? "container" : 0}
+            borderTopRightRadius={rounded ? "container" : 0}
+            backgroundColor="floating hover:floating-hovered">
+            {heading}
+          </Collapsible.Header>
+          <Collapsible.Content padding={0} backgroundColor="surface">
+            <TypeTableItemDetails item={item} />
+          </Collapsible.Content>
+        </Collapsible>
+      ) : (
+        <TypeTableRow
+          id={id}
+          cursor="default"
           borderColor="hairline"
           borderTopWidth={rounded ? 1 : 0}
-          borderBottomWidth={open ? 1 : 0}
           borderTopLeftRadius={rounded ? "container" : 0}
           borderTopRightRadius={rounded ? "container" : 0}
-          backgroundColor="floating hover:floating-hovered">
-          <TypeTableRow padding={0} flex={1}>
-            <PropertyColumn deprecated={item.deprecated}>
-              {`${name}${item.required ? "" : "?"}`}
-            </PropertyColumn>
-            {item.typeDescriptionLink ? (
-              <TypeLink href={item.typeDescriptionLink}>{item.type}</TypeLink>
-            ) : (
-              <TypeColumn>{item.type}</TypeColumn>
-            )}
-          </TypeTableRow>
-        </Collapsible.Header>
-        <Collapsible.Content padding={0} backgroundColor="surface">
-          <TypeTableItemDetails item={item} />
-        </Collapsible.Content>
-      </Collapsible>
+          backgroundColor="floating">
+          {heading}
+          <View width={CHEVRON_SLOT} />
+        </TypeTableRow>
+      )}
     </View>
   );
 };
 
-export const TypeTable = ({ id, type, ...props }: TypeTableProps) => {
+export const TypeTable = ({
+  id,
+  type,
+  label = "Prop",
+  ...props
+}: TypeTableProps) => {
   const [openNames, setOpenNames] = useState<string[]>([]);
 
   const handleOpenChange = useCallback((name: string, open: boolean) => {
@@ -228,18 +266,21 @@ export const TypeTable = ({ id, type, ...props }: TypeTableProps) => {
   }, []);
 
   const names = Object.keys(type);
+  const isRowOpen = (rowName: string | undefined) =>
+    rowName != null &&
+    openNames.includes(rowName) &&
+    hasTypeTableItemDetails(type[rowName]!);
 
   return (
     <TypeTableFrame id={id} tight {...props}>
       <TypeTableRow>
         <TypeTableRow padding={0} flex={1}>
           <ColumnLabel width="25%" flexShrink={0}>
-            Prop
+            {label}
           </ColumnLabel>
           <ColumnLabel display="max-sm:none">Type</ColumnLabel>
         </TypeTableRow>
-        {/* ponytail: matches the 24px Collapsible chevron so columns align */}
-        <View width={24} />
+        <View width={CHEVRON_SLOT} />
       </TypeTableRow>
       {names.map((name, index) => (
         <TypeTableItem
@@ -247,8 +288,8 @@ export const TypeTable = ({ id, type, ...props }: TypeTableProps) => {
           item={type[name]!}
           name={name}
           parentId={id}
-          open={openNames.includes(name)}
-          rounded={index === 0 || openNames.includes(names[index - 1]!)}
+          open={isRowOpen(name)}
+          rounded={index === 0 || isRowOpen(names[index - 1])}
           onOpenChange={handleOpenChange}
         />
       ))}

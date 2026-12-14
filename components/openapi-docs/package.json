@@ -1,0 +1,79 @@
+{
+  "name": "@cyclone-ui/openapi-docs",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/openapi-docs"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/code-block": "workspace:*",
+    "@cyclone-ui/copy-button": "workspace:*",
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/inline-code-text": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/markdown-editor": "workspace:*",
+    "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/text-area": "workspace:*",
+    "@cyclone-ui/toggle": "workspace:*",
+    "@cyclone-ui/toggle-group": "workspace:*",
+    "@cyclone-ui/type-table": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/stacks": "catalog:",
+    "@tamagui/web": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./MethodLabel": {
+      "import": "./dist/MethodLabel.mjs",
+      "require": "./dist/MethodLabel.cjs"
+    },
+    "./openapi": {
+      "import": "./dist/openapi.mjs",
+      "require": "./dist/openapi.cjs"
+    },
+    "./OpenAPIDocs": {
+      "import": "./dist/OpenAPIDocs.mjs",
+      "require": "./dist/OpenAPIDocs.cjs"
+    },
+    "./Playground": {
+      "import": "./dist/Playground.mjs",
+      "require": "./dist/Playground.cjs"
+    },
+    "./*": "./*"
+  }
+}

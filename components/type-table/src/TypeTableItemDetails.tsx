@@ -53,46 +53,76 @@ const DetailValue = styled(BodyText, {
   color: "ink"
 });
 
-const hasValue = (value: ReactNode) => value !== undefined && value !== null;
+const hasValue = (value: ReactNode) => {
+  if (value == null) {
+    return false;
+  }
+
+  if (typeof value === "string") {
+    return value.trim().length > 0;
+  }
+
+  if (Array.isArray(value)) {
+    return value.some(hasValue);
+  }
+
+  return true;
+};
+
+/** True when the expanded row would render something besides its padding. */
+export const hasTypeTableItemDetails = (item: TypeNode) =>
+  hasValue(item.description) ||
+  hasValue(item.typeDescription) ||
+  hasValue(item.default) ||
+  (item.parameters?.length ?? 0) > 0 ||
+  hasValue(item.returns) ||
+  hasValue(item.children);
 
 const renderValue = (value: ReactNode): ReactNode =>
   typeof value === "boolean" ? String(value) : value;
 
-export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => (
-  <TypeTableDetailsFrame>
-    {hasValue(item.description) ? (
-      <DetailValue>{renderValue(item.description)}</DetailValue>
-    ) : null}
-    {hasValue(item.typeDescription) ? (
-      <DetailRow>
-        <DetailLabel>Type</DetailLabel>
-        <DetailValue>{renderValue(item.typeDescription)}</DetailValue>
-      </DetailRow>
-    ) : null}
-    {hasValue(item.default) ? (
-      <DetailRow>
-        <DetailLabel>Default</DetailLabel>
-        <DetailValue>{renderValue(item.default)}</DetailValue>
-      </DetailRow>
-    ) : null}
-    {item.parameters && item.parameters.length > 0 ? (
-      <DetailRow>
-        <DetailLabel>Parameters</DetailLabel>
-        <View flex={1} gap="2xl">
-          {item.parameters.map(parameter => (
-            <DetailRow key={parameter.name} gap="xl">
-              <DetailValue flex={0}>{parameter.name}</DetailValue>
-              <DetailValue>{renderValue(parameter.description)}</DetailValue>
-            </DetailRow>
-          ))}
-        </View>
-      </DetailRow>
-    ) : null}
-    {hasValue(item.returns) ? (
-      <DetailRow>
-        <DetailLabel>Returns</DetailLabel>
-        <DetailValue>{renderValue(item.returns)}</DetailValue>
-      </DetailRow>
-    ) : null}
-  </TypeTableDetailsFrame>
-);
+export const TypeTableItemDetails = ({ item }: { item: TypeNode }) => {
+  if (!hasTypeTableItemDetails(item)) {
+    return null;
+  }
+
+  return (
+    <TypeTableDetailsFrame>
+      {hasValue(item.description) ? (
+        <DetailValue>{renderValue(item.description)}</DetailValue>
+      ) : null}
+      {hasValue(item.typeDescription) ? (
+        <DetailRow>
+          <DetailLabel>Type</DetailLabel>
+          <DetailValue>{renderValue(item.typeDescription)}</DetailValue>
+        </DetailRow>
+      ) : null}
+      {hasValue(item.default) ? (
+        <DetailRow>
+          <DetailLabel>Default</DetailLabel>
+          <DetailValue>{renderValue(item.default)}</DetailValue>
+        </DetailRow>
+      ) : null}
+      {item.parameters && item.parameters.length > 0 ? (
+        <DetailRow>
+          <DetailLabel>Parameters</DetailLabel>
+          <View flex={1} gap="2xl">
+            {item.parameters.map(parameter => (
+              <DetailRow key={parameter.name} gap="xl">
+                <DetailValue flex={0}>{parameter.name}</DetailValue>
+                <DetailValue>{renderValue(parameter.description)}</DetailValue>
+              </DetailRow>
+            ))}
+          </View>
+        </DetailRow>
+      ) : null}
+      {hasValue(item.returns) ? (
+        <DetailRow>
+          <DetailLabel>Returns</DetailLabel>
+          <DetailValue>{renderValue(item.returns)}</DetailValue>
+        </DetailRow>
+      ) : null}
+      {hasValue(item.children) ? <View>{item.children}</View> : null}
+    </TypeTableDetailsFrame>
+  );
+};

@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+
 import { BodyText } from "@cyclone-ui/body-text";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import { Close, Confirm } from "@cyclone-ui/icons";
@@ -61,22 +62,21 @@ const DesignGuidelinePreview = styled(YStack, {
   minHeight: 192,
   padding: "8xl",
   borderWidth: 1,
-  borderColor: "primary",
+  borderColor: "secondary",
   borderRadius: "lg",
   backgroundColor: "canvas"
 });
 
 const DesignGuidelineCaption = styled(XStack, {
   name: "DesignGuidelineCaption",
-  alignItems: "center",
-  flexWrap: "wrap",
-  columnGap: "2xl",
-  rowGap: "lg"
+  alignItems: "flex-start",
+  gap: "2xl"
 });
 
 const DesignGuidelineLabel = styled(XStack, {
   name: "DesignGuidelineLabel",
   alignItems: "center",
+  flexShrink: 0,
   gap: "lg"
 });
 
@@ -88,7 +88,7 @@ export interface DesignGuidelineExampleProps
   src?: string;
   /** Alternative text for `src`. */
   alt?: string;
-  /** Overrides the default "Do" or "Avoid" label. */
+  /** Overrides the default "Prefer" or "Avoid" label. */
   label?: ReactNode;
   /** Rendered example shown in the preview panel. */
   children?: ReactNode;
@@ -131,7 +131,7 @@ const createExample = (
           </BodyText>
         </DesignGuidelineLabel>
         {description ? (
-          <BodyText color="subtle" paddingVertical={0}>
+          <BodyText color="subtle" flex={1} minWidth={0} paddingVertical={0}>
             {description}
           </BodyText>
         ) : null}
@@ -143,10 +143,10 @@ const createExample = (
   return Example;
 };
 
-const DesignGuidelineDo = createExample(
-  "DesignGuidelineDo",
+const DesignGuidelinePrefer = createExample(
+  "DesignGuidelinePrefer",
   "success",
-  "Do",
+  "Prefer",
   <Confirm size={16} color="primary" animated={false} variant="bold" />
 );
 
@@ -175,12 +175,12 @@ const DesignGuidelineImpl = ({
 );
 
 export const DesignGuideline = withStaticProperties(DesignGuidelineImpl, {
-  Do: DesignGuidelineDo,
+  Prefer: DesignGuidelinePrefer,
   Avoid: DesignGuidelineAvoid
 });
 
 /**
  * Flat named exports for React Server Components, which cannot dot into a
- * client module (`DesignGuideline.Do` is undefined on the server).
+ * client module (`DesignGuideline.Prefer` is undefined on the server).
  */
-export { DesignGuidelineAvoid, DesignGuidelineDo };
+export { DesignGuidelineAvoid, DesignGuidelinePrefer };

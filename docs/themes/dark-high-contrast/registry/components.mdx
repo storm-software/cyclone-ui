@@ -5,7 +5,7 @@ description: "Components available in the Cyclone UI (Dark High Contrast)."
 
 # Components
 
-192 `component` items in the component registry.
+195 `component` items in the component registry.
 
 ## @cyclone-ui/accordion
 
@@ -592,6 +592,76 @@ A sticky, horizontally scrolling strip of an article's section links, like a doc
 | Prop    | Type                             | Default | Required | Description                                                          |
 | ------- | -------------------------------- | ------- | -------- | -------------------------------------------------------------------- |
 | `items` | `readonly TableOfContentsItem[]` | —       | Yes      | The article's sections in document order; each `url` is a hash link. |
+
+## @cyclone-ui/asyncapi-docs
+
+An API reference generated from an AsyncAPI 3.x document. Each operation shows its send or receive action, channel address, servers, authorization, address, query and header parameters, and message payload and header schemas as expandable field tables, beside a WebSocket or Server-Sent Events code sample and example messages. A playground connects over WebSocket or Server-Sent Events to send and watch messages. Operations are grouped by tag. AsyncAPIDocs renders the whole document and AsyncAPIOperation renders one operation.
+
+- **Name:** `@cyclone-ui/asyncapi-docs`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.151`
+- `@cyclone-ui/button@0.6.160`
+- `@cyclone-ui/code-block@0.6.162`
+- `@cyclone-ui/field@0.5.164`
+- `@cyclone-ui/form@0.9.156`
+- `@cyclone-ui/heading-text@0.5.152`
+- `@cyclone-ui/inline-code-text@0.5.150`
+- `@cyclone-ui/input@0.6.164`
+- `@cyclone-ui/markdown-editor@0.0.40`
+- `@cyclone-ui/modal@0.0.128`
+- `@cyclone-ui/openapi-docs@0.0.1`
+- `@cyclone-ui/text-area@0.1.165`
+- `@cyclone-ui/type-table@0.0.157`
+- `@tamagui/core@3.3.2`
+- `@tamagui/stacks@3.3.2`
+- `@tamagui/web@3.3.2`
+
+### Files
+
+| Path                                            | Type        | Target |
+| ----------------------------------------------- | ----------- | ------ |
+| `components/asyncapi-docs/src/asyncapi.ts`      | `file`      | —      |
+| `components/asyncapi-docs/src/AsyncAPIDocs.tsx` | `component` | —      |
+| `components/asyncapi-docs/src/Playground.tsx`   | `component` | —      |
+
+### Props
+
+#### `AsyncAPIMessageViewProps`
+
+| Prop        | Type               | Default | Required | Description                                 |
+| ----------- | ------------------ | ------- | -------- | ------------------------------------------- |
+| `document`  | `AsyncAPIDocument` | —       | Yes      | —                                           |
+| `messageId` | `string`           | —       | Yes      | The message's key, such as `PlanetCreated`. |
+| `message`   | `AsyncAPIMessage`  | —       | Yes      | —                                           |
+| `id`        | `string`           | —       | Yes      | —                                           |
+
+#### `AsyncAPIOperationProps`
+
+| Prop          | Type               | Default | Required | Description                                                                                   |
+| ------------- | ------------------ | ------- | -------- | --------------------------------------------------------------------------------------------- |
+| `document`    | `AsyncAPIDocument` | —       | Yes      | A parsed AsyncAPI 3.x document. Only internal `$ref`s are followed.                           |
+| `operationId` | `string`           | —       | Yes      | The operation's key in `operations`.                                                          |
+| `playground`  | `boolean`          | —       | No       | Show a "Try it" button that connects over WebSocket or Server-Sent Events. @defaultValue true |
+
+#### `AsyncAPIDocsProps`
+
+| Prop         | Type               | Default | Required | Description                                                                               |
+| ------------ | ------------------ | ------- | -------- | ----------------------------------------------------------------------------------------- |
+| `document`   | `AsyncAPIDocument` | —       | Yes      | A parsed AsyncAPI 3.x document. Only internal `$ref`s are followed.                       |
+| `hideInfo`   | `boolean`          | —       | No       | Hide the document's title, version and description.                                       |
+| `playground` | `boolean`          | —       | No       | Show a "Try it" button on WebSocket and Server-Sent Events operations. @defaultValue true |
+
+#### `AsyncAPIPlaygroundProps`
+
+| Prop       | Type     | Default | Required | Description                                                                                |
+| ---------- | -------- | ------- | -------- | ------------------------------------------------------------------------------------------ |
+| `protocol` | `string` | —       | Yes      | The server's protocol: `ws`/`wss` use `WebSocket`, `http`/`https`/`sse` use `EventSource`. |
+| `url`      | `string` | —       | Yes      | The initial channel URL.                                                                   |
+| `title`    | `string` | —       | Yes      | The operation's title, shown as the dialog title.                                          |
+| `message`  | `string` | —       | No       | The initial message to send, over WebSocket.                                               |
 
 ## @cyclone-ui/attachment
 
@@ -2553,7 +2623,7 @@ A documentation block that pairs a "Do" example with an "Avoid" example under a 
 | `description` | `ReactNode` | —       | No       | Text explaining why this usage is proper or improper.                |
 | `src`         | `string`    | —       | No       | Image shown in the preview panel. Ignored when `children` is passed. |
 | `alt`         | `string`    | —       | No       | Alternative text for `src`.                                          |
-| `label`       | `ReactNode` | —       | No       | Overrides the default "Do" or "Avoid" label.                         |
+| `label`       | `ReactNode` | —       | No       | Overrides the default "Prefer" or "Avoid" label.                     |
 | `children`    | `ReactNode` | —       | No       | Rendered example shown in the preview panel.                         |
 
 #### `DesignGuidelineProps`
@@ -3702,6 +3772,93 @@ A decorative section divider that draws a ragged grid of seeded pseudo-random sq
 | `animate`      | `"never" \| "always" \| "scroll"` | —       | No       | Web animation mode. Defaults to scroll; native renders a still border.                |
 | ~~`animated`~~ | `boolean`                         | —       | No       | **Deprecated.**                                                                       |
 | `seed`         | `number`                          | —       | No       | Stable seed for the square pattern, including server rendering.                       |
+
+## @cyclone-ui/graphql-docs
+
+An API reference generated from a GraphQL schema's introspection result. Each query, mutation and subscription shows its signature, arguments and return type as expandable field tables, beside an example operation, variables, cURL and JavaScript requests and an example response. A playground sends queries and mutations to the endpoint. GraphQLDocs renders the whole schema and GraphQLOperation renders one root field.
+
+- **Name:** `@cyclone-ui/graphql-docs`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.151`
+- `@cyclone-ui/button@0.6.160`
+- `@cyclone-ui/code-block@0.6.162`
+- `@cyclone-ui/copy-button@0.0.72`
+- `@cyclone-ui/field@0.5.164`
+- `@cyclone-ui/form@0.9.156`
+- `@cyclone-ui/heading-text@0.5.152`
+- `@cyclone-ui/inline-code-text@0.5.150`
+- `@cyclone-ui/input@0.6.164`
+- `@cyclone-ui/markdown-editor@0.0.40`
+- `@cyclone-ui/modal@0.0.128`
+- `@cyclone-ui/openapi-docs@0.0.1`
+- `@cyclone-ui/text-area@0.1.165`
+- `@cyclone-ui/type-table@0.0.157`
+- `@tamagui/core@3.3.2`
+- `@tamagui/stacks@3.3.2`
+- `@tamagui/web@3.3.2`
+
+### Files
+
+| Path                                          | Type        | Target |
+| --------------------------------------------- | ----------- | ------ |
+| `components/graphql-docs/src/graphql.ts`      | `file`      | —      |
+| `components/graphql-docs/src/GraphQLDocs.tsx` | `component` | —      |
+| `components/graphql-docs/src/Playground.tsx`  | `component` | —      |
+
+### Props
+
+#### `GraphQLSignatureProps`
+
+| Prop         | Type                   | Default | Required | Description                                                              |
+| ------------ | ---------------------- | ------- | -------- | ------------------------------------------------------------------------ |
+| `kind`       | `GraphQLOperationKind` | —       | Yes      | —                                                                        |
+| `signature`  | `string`               | —       | Yes      | The signature, such as `customer(id: ID!): Customer`.                    |
+| `deprecated` | `boolean`              | —       | No       | —                                                                        |
+| `children`   | `ReactNode`            | —       | No       | Actions after the copy button, such as the playground's "Try it" button. |
+
+#### `GraphQLTypeFieldsProps`
+
+| Prop              | Type                   | Default | Required | Description                                                                 |
+| ----------------- | ---------------------- | ------- | -------- | --------------------------------------------------------------------------- |
+| `introspection`   | `GraphQLIntrospection` | —       | Yes      | —                                                                           |
+| `type`            | `GraphQLTypeRef`       | —       | Yes      | The type to show, under any list and non-null wrappers.                     |
+| `id`              | `string`               | —       | Yes      | —                                                                           |
+| `seen`            | `ReadonlySet<string>`  | —       | No       | Types already expanded above, so recursive types stop.                      |
+| `hideDescription` | `boolean`              | —       | No       | Leave out the type's description above the table, when the caller shows it. |
+
+#### `GraphQLOperationProps`
+
+| Prop            | Type                   | Default | Required | Description                                                                               |
+| --------------- | ---------------------- | ------- | -------- | ----------------------------------------------------------------------------------------- |
+| `introspection` | `GraphQLIntrospection` | —       | Yes      | The `data` of an introspection query.                                                     |
+| `kind`          | `GraphQLOperationKind` | —       | Yes      | The operation kind of the root field.                                                     |
+| `name`          | `string`               | —       | Yes      | The root field's name, such as `customer`.                                                |
+| `endpoint`      | `string`               | —       | No       | The GraphQL endpoint, for the cURL and JavaScript samples and the playground.             |
+| `playground`    | `boolean`              | —       | No       | Show a "Try it" button that sends queries and mutations to `endpoint`. @defaultValue true |
+| `depth`         | `number`               | —       | No       | How many object levels the example selection goes. @defaultValue 2                        |
+
+#### `GraphQLDocsProps`
+
+| Prop            | Type                   | Default | Required | Description                                                                                     |
+| --------------- | ---------------------- | ------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `introspection` | `GraphQLIntrospection` | —       | Yes      | The `data` of an introspection query.                                                           |
+| `title`         | `string`               | —       | No       | The reference's title. @defaultValue "GraphQL API"                                              |
+| `description`   | `string`               | —       | No       | Markdown shown under the title. Defaults to the schema's description.                           |
+| `endpoint`      | `string`               | —       | No       | The GraphQL endpoint, for the cURL and JavaScript samples and the playground.                   |
+| `hideInfo`      | `boolean`              | —       | No       | Hide the title and description.                                                                 |
+| `playground`    | `boolean`              | —       | No       | Show a "Try it" button on queries and mutations when there is an `endpoint`. @defaultValue true |
+
+#### `GraphQLPlaygroundProps`
+
+| Prop        | Type                      | Default | Required | Description                                  |
+| ----------- | ------------------------- | ------- | -------- | -------------------------------------------- |
+| `endpoint`  | `string`                  | —       | Yes      | The initial endpoint.                        |
+| `title`     | `string`                  | —       | Yes      | The field's name, shown as the dialog title. |
+| `query`     | `string`                  | —       | Yes      | The initial operation document.              |
+| `variables` | `Record<string, unknown>` | —       | No       | The initial variables.                       |
 
 ## @cyclone-ui/heading-text
 
@@ -6353,6 +6510,107 @@ An Onboarding block that walks new users through an application in a few steps. 
 | Prop     | Type     | Default | Required | Description                      |
 | -------- | -------- | ------- | -------- | -------------------------------- |
 | `number` | `number` | —       | No       | The number shown beside the tip. |
+
+## @cyclone-ui/openapi-docs
+
+An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A "Try it" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation.
+
+- **Name:** `@cyclone-ui/openapi-docs`
+- **Type:** `component`
+
+### Dependencies
+
+- `@cyclone-ui/body-text@0.5.151`
+- `@cyclone-ui/button@0.6.160`
+- `@cyclone-ui/code-block@0.6.162`
+- `@cyclone-ui/copy-button@0.0.72`
+- `@cyclone-ui/field@0.5.164`
+- `@cyclone-ui/form@0.9.156`
+- `@cyclone-ui/heading-text@0.5.152`
+- `@cyclone-ui/inline-code-text@0.5.150`
+- `@cyclone-ui/input@0.6.164`
+- `@cyclone-ui/markdown-editor@0.0.40`
+- `@cyclone-ui/modal@0.0.128`
+- `@cyclone-ui/text-area@0.1.165`
+- `@cyclone-ui/toggle@0.0.148`
+- `@cyclone-ui/toggle-group@0.0.148`
+- `@cyclone-ui/type-table@0.0.157`
+- `@tamagui/core@3.3.2`
+- `@tamagui/stacks@3.3.2`
+- `@tamagui/web@3.3.2`
+
+### Files
+
+| Path                                          | Type        | Target |
+| --------------------------------------------- | ----------- | ------ |
+| `components/openapi-docs/src/MethodLabel.tsx` | `component` | —      |
+| `components/openapi-docs/src/openapi.ts`      | `file`      | —      |
+| `components/openapi-docs/src/OpenAPIDocs.tsx` | `component` | —      |
+| `components/openapi-docs/src/Playground.tsx`  | `component` | —      |
+
+### Props
+
+#### `OpenAPIMethodLabelProps`
+
+| Prop       | Type     | Default | Required | Description                   |
+| ---------- | -------- | ------- | -------- | ----------------------------- |
+| `children` | `string` | —       | Yes      | The HTTP method, in any case. |
+
+#### `DataColorTagProps`
+
+| Prop       | Type     | Default | Required | Description                                                 |
+| ---------- | -------- | ------- | -------- | ----------------------------------------------------------- |
+| `children` | `string` | —       | Yes      | —                                                           |
+| `colorKey` | `string` | —       | No       | The string the color is picked from. @defaultValue children |
+
+#### `OpenAPIEndpointProps`
+
+| Prop         | Type        | Default | Required | Description                                                              |
+| ------------ | ----------- | ------- | -------- | ------------------------------------------------------------------------ |
+| `method`     | `string`    | —       | Yes      | —                                                                        |
+| `path`       | `string`    | —       | Yes      | The path template, such as `/planets/\{planetId}`.                       |
+| `serverUrl`  | `string`    | —       | No       | Prefixed to the path in the copied URL.                                  |
+| `deprecated` | `boolean`   | —       | No       | Strike the path through.                                                 |
+| `children`   | `ReactNode` | —       | No       | Actions after the copy button, such as the playground's "Try it" button. |
+
+#### `OpenAPISchemaFieldsProps`
+
+| Prop       | Type                                             | Default | Required | Description                                                |
+| ---------- | ------------------------------------------------ | ------- | -------- | ---------------------------------------------------------- |
+| `document` | `OpenAPIDocument`                                | —       | Yes      | —                                                          |
+| `schema`   | `OpenAPISchema \| OpenAPIReference \| undefined` | —       | Yes      | —                                                          |
+| `id`       | `string`                                         | —       | Yes      | —                                                          |
+| `mode`     | `SchemaMode`                                     | —       | Yes      | —                                                          |
+| `label`    | `string`                                         | —       | No       | The heading of the name column. @defaultValue "Field"      |
+| `seen`     | `ReadonlySet<string>`                            | —       | No       | `$ref`s already expanded above, so recursive schemas stop. |
+
+#### `OpenAPIOperationProps`
+
+| Prop         | Type              | Default | Required | Description                                                                       |
+| ------------ | ----------------- | ------- | -------- | --------------------------------------------------------------------------------- |
+| `document`   | `OpenAPIDocument` | —       | Yes      | The OpenAPI 3.x document, already parsed. Only internal `$ref`s are followed.     |
+| `path`       | `string`          | —       | Yes      | The path template, as written under `paths`.                                      |
+| `method`     | `HttpMethod`      | —       | Yes      | —                                                                                 |
+| `serverUrl`  | `string`          | —       | No       | Overrides the first `servers` URL used in the examples.                           |
+| `playground` | `boolean`         | —       | No       | Show the "Try it" button that sends requests from the browser. @defaultValue true |
+
+#### `OpenAPIDocsProps`
+
+| Prop         | Type              | Default | Required | Description                                                                       |
+| ------------ | ----------------- | ------- | -------- | --------------------------------------------------------------------------------- |
+| `document`   | `OpenAPIDocument` | —       | Yes      | The OpenAPI 3.x document, already parsed. Only internal `$ref`s are followed.     |
+| `serverUrl`  | `string`          | —       | No       | Overrides the first `servers` URL used in the examples.                           |
+| `hideInfo`   | `boolean`         | —       | No       | Hide the document's title, version and description.                               |
+| `playground` | `boolean`         | —       | No       | Show the "Try it" button that sends requests from the browser. @defaultValue true |
+
+#### `OpenAPIPlaygroundProps`
+
+| Prop        | Type              | Default | Required | Description                                       |
+| ----------- | ----------------- | ------- | -------- | ------------------------------------------------- |
+| `document`  | `OpenAPIDocument` | —       | Yes      | —                                                 |
+| `entry`     | `OperationEntry`  | —       | Yes      | —                                                 |
+| `serverUrl` | `string`          | —       | Yes      | The initial server URL.                           |
+| `title`     | `string`          | —       | Yes      | The operation's title, shown as the dialog title. |
 
 ## @cyclone-ui/otp-input
 
@@ -9290,9 +9548,10 @@ A documentation table that lists properties with their types. Each row expands t
 
 ### Props
 
-| Prop   | Type                       | Default | Required | Description |
-| ------ | -------------------------- | ------- | -------- | ----------- |
-| `type` | `Record<string, TypeNode>` | —       | Yes      | —           |
+| Prop    | Type                       | Default | Required | Description                                          |
+| ------- | -------------------------- | ------- | -------- | ---------------------------------------------------- |
+| `type`  | `Record<string, TypeNode>` | —       | Yes      | —                                                    |
+| `label` | `ReactNode`                | —       | No       | The heading of the name column. @defaultValue "Prop" |
 
 ## @cyclone-ui/user-picker
 

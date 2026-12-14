@@ -21,6 +21,25 @@ const renderDetails = async (item: Record<string, unknown>) => {
 };
 
 describe("TypeTable", () => {
+  it("treats a type-only row as having nothing to expand", async () => {
+    const { hasTypeTableItemDetails } = await import("./TypeTableItemDetails");
+
+    expect(hasTypeTableItemDetails({ type: "string" })).toBe(false);
+    expect(
+      hasTypeTableItemDetails({ description: "   ", type: "string" })
+    ).toBe(false);
+    expect(hasTypeTableItemDetails({ default: 0, type: "number" })).toBe(true);
+    expect(hasTypeTableItemDetails({ default: false, type: "boolean" })).toBe(
+      true
+    );
+    expect(
+      hasTypeTableItemDetails({
+        children: "nested",
+        type: "object"
+      })
+    ).toBe(true);
+  });
+
   it("provides the row-details renderer used by expanded items", async () => {
     const typeTableModule = await import("./TypeTableItemDetails");
 

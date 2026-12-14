@@ -379,6 +379,53 @@
       ]
     },
     {
+      "name": "@cyclone-ui/asyncapi-docs",
+      "type": "registry:component",
+      "title": "@cyclone-ui/asyncapi-docs",
+      "description": "An API reference generated from an AsyncAPI 3.x document. Each operation shows its send or receive action, channel address, servers, authorization, address, query and header parameters, and message payload and header schemas as expandable field tables, beside a WebSocket or Server-Sent Events code sample and example messages. A playground connects over WebSocket or Server-Sent Events to send and watch messages. Operations are grouped by tag. AsyncAPIDocs renders the whole document and AsyncAPIOperation renders one operation.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "@tamagui/web@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/field",
+        "@cyclone-ui/form",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/inline-code-text",
+        "@cyclone-ui/input",
+        "@cyclone-ui/markdown-editor",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/openapi-docs",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/type-table"
+      ],
+      "files": [
+        {
+          "path": "components/asyncapi-docs/src/asyncapi.ts",
+          "type": "registry:file",
+          "target": "components/asyncapi-docs/src/asyncapi.ts"
+        },
+        {
+          "path": "components/asyncapi-docs/src/AsyncAPIDocs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/asyncapi-docs/src/Playground.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/attachment",
       "type": "registry:component",
       "title": "@cyclone-ui/attachment",
@@ -2444,6 +2491,54 @@
       "files": [
         {
           "path": "components/glitch-separator/src/GlitchSeparator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/graphql-docs",
+      "type": "registry:component",
+      "title": "@cyclone-ui/graphql-docs",
+      "description": "An API reference generated from a GraphQL schema's introspection result. Each query, mutation and subscription shows its signature, arguments and return type as expandable field tables, beside an example operation, variables, cURL and JavaScript requests and an example response. A playground sends queries and mutations to the endpoint. GraphQLDocs renders the whole schema and GraphQLOperation renders one root field.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "@tamagui/web@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/field",
+        "@cyclone-ui/form",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/inline-code-text",
+        "@cyclone-ui/input",
+        "@cyclone-ui/markdown-editor",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/openapi-docs",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/type-table"
+      ],
+      "files": [
+        {
+          "path": "components/graphql-docs/src/graphql.ts",
+          "type": "registry:file",
+          "target": "components/graphql-docs/src/graphql.ts"
+        },
+        {
+          "path": "components/graphql-docs/src/GraphQLDocs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/graphql-docs/src/Playground.tsx",
           "type": "registry:component"
         }
       ]
@@ -8314,6 +8409,59 @@
       "files": [
         {
           "path": "components/onboarding/src/Onboarding.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/openapi-docs",
+      "type": "registry:component",
+      "title": "@cyclone-ui/openapi-docs",
+      "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "@tamagui/web@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/field",
+        "@cyclone-ui/form",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/inline-code-text",
+        "@cyclone-ui/input",
+        "@cyclone-ui/markdown-editor",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group",
+        "@cyclone-ui/type-table"
+      ],
+      "files": [
+        {
+          "path": "components/openapi-docs/src/MethodLabel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/openapi-docs/src/openapi.ts",
+          "type": "registry:file",
+          "target": "components/openapi-docs/src/openapi.ts"
+        },
+        {
+          "path": "components/openapi-docs/src/OpenAPIDocs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/openapi-docs/src/Playground.tsx",
           "type": "registry:component"
         }
       ]

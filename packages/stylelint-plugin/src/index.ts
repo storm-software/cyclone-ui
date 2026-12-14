@@ -4209,6 +4209,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/asyncapi-docs",
+      jsx: ["AsyncapiDocs"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/attachment",
       jsx: ["Attachment"],
       roles: []
@@ -4529,6 +4534,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/graphql-docs",
+      jsx: ["GraphqlDocs"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/heading-text",
       jsx: ["HeadingText"],
       roles: []
@@ -4671,6 +4681,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/onboarding",
       jsx: ["Onboarding"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/openapi-docs",
+      jsx: ["OpenapiDocs"],
       roles: []
     },
     {

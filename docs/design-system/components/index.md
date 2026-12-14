@@ -129,6 +129,9 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Timeline](./timeline.md) | A Timeline that renders a list of events joined by a line, vertically or horizontally. |
 | [Type Table](./type-table.md) | A documentation table that lists properties with their types. |
 | [Design Guideline](./design-guideline.md) | A documentation block that pairs a "Do" example with an "Avoid" example, each with an image or preview and an explanation. |
+| [OpenAPI Docs](./openapi-docs.md) | An API reference generated from an OpenAPI 3.x document, with parameters, request and response schemas, example requests and example responses. |
+| [GraphQL Docs](./graphql-docs.md) | An API reference generated from a GraphQL introspection result, with each query, mutation and subscription's signature, arguments and return type beside an example operation and response. |
+| [AsyncAPI Docs](./asyncapi-docs.md) | An API reference generated from an AsyncAPI 3.x document, with each operation's channel, servers, authorization, parameters and messages beside a code sample and example messages. |
 | [Story](./story.md) | A documentation block that displays a component with a Props panel of controls that update it, plus variants, fixed props, and a title and description. |
 | [File Tree](./file-tree.md) | A FileTree component that renders a hierarchical file structure using File leaves and expandable Folder branches. |
 | [File Manager](./file-manager.md) | A drive explorer for a remote Cloudflare R2 bucket, with a folder tree, a storage meter, folder cards, a sortable file table, uploads by button or drag and drop, previews, downloads, and deletes. |

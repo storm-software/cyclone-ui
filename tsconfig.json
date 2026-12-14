@@ -463,6 +463,9 @@
       "path": "./components/design-guideline"
     },
     {
+      "path": "./components/openapi-docs"
+    },
+    {
       "path": "./components/address-map"
     },
     {
@@ -632,6 +635,12 @@
     },
     {
       "path": "./components/application-download"
+    },
+    {
+      "path": "./components/graphql-docs"
+    },
+    {
+      "path": "./components/asyncapi-docs"
     }
   ],
   "files": []

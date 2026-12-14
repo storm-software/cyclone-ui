@@ -28,6 +28,9 @@ const meta: Meta<typeof TypeTable> = {
   args: {
     id: "type-table-example",
     type: {
+      id: {
+        type: "string"
+      },
       label: {
         description: "The text displayed inside the control.",
         required: true,
@@ -82,6 +85,17 @@ export const Details: Story = {
     const storyWindow = globalThis as typeof globalThis & {
       location: { hash: string };
     };
+    await expect(
+      canvas.queryByRole("button", { name: /id\?/i })
+    ).not.toBeInTheDocument();
+
+    const idLabel = canvas.getByText("id?");
+
+    await userEvent.click(idLabel);
+    await expect(
+      canvas.queryByRole("button", { name: /id\?/i })
+    ).not.toBeInTheDocument();
+
     const trigger = canvas.getByRole("button", {
       name: /percentage\?.*number/i
     });

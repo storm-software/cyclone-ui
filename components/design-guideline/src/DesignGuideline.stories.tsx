@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+
 import { BodyText } from "@cyclone-ui/body-text";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { XStack, YStack } from "@tamagui/stacks";
@@ -66,11 +67,11 @@ export const Base: Story = {
   args: {
     title: "Keep material shadows translucent",
     children: [
-      <DesignGuideline.Do
-        key="do"
+      <DesignGuideline.Prefer
+        key="prefer"
         description="Transparent shadows blend with the background.">
         <DeploymentCard boxShadow="0 8px 24px rgba(0, 0, 0, 0.35)" />
-      </DesignGuideline.Do>,
+      </DesignGuideline.Prefer>,
       <DesignGuideline.Avoid
         key="avoid"
         description="Opaque shadows leave a gray halo.">
@@ -83,7 +84,7 @@ export const Base: Story = {
     await expect(
       canvas.getByText("Keep material shadows translucent")
     ).toBeVisible();
-    await expect(canvas.getByText("Do")).toBeVisible();
+    await expect(canvas.getByText("Prefer")).toBeVisible();
     await expect(canvas.getByText("Avoid")).toBeVisible();
   }
 };
@@ -97,8 +98,8 @@ export const Images: Story = {
   args: {
     title: "Keep button labels legible",
     children: [
-      <DesignGuideline.Do
-        key="do"
+      <DesignGuideline.Prefer
+        key="prefer"
         src={swatch("#e5e5e5", "#111")}
         alt="A light button with dark label text"
         description="Use a label color with at least 4.5:1 contrast."
@@ -117,9 +118,9 @@ export const CustomLabels: Story = {
   args: {
     title: "Write button labels as verbs",
     children: [
-      <DesignGuideline.Do key="do" label="Prefer" description='"Save changes"'>
+      <DesignGuideline.Prefer key="prefer" label="Do" description='"Save changes"'>
         <BodyText color="emphasis">Save changes</BodyText>
-      </DesignGuideline.Do>,
+      </DesignGuideline.Prefer>,
       <DesignGuideline.Avoid key="avoid" label="Don't" description='"OK"'>
         <BodyText color="emphasis">OK</BodyText>
       </DesignGuideline.Avoid>

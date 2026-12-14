@@ -1,0 +1,70 @@
+{
+  "name": "@cyclone-ui/graphql-docs",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "An API reference generated from a GraphQL schema's introspection result. Each query, mutation and subscription shows its signature, arguments and return type as expandable field tables, beside an example operation, variables, cURL and JavaScript requests and an example response. A playground sends queries and mutations to the endpoint. GraphQLDocs renders the whole schema and GraphQLOperation renders one root field.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/graphql-docs"
+  },
+  "private": false,
+  "files": ["dist"],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/code-block": "workspace:*",
+    "@cyclone-ui/copy-button": "workspace:*",
+    "@cyclone-ui/field": "workspace:*",
+    "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/inline-code-text": "workspace:*",
+    "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/markdown-editor": "workspace:*",
+    "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/openapi-docs": "workspace:*",
+    "@cyclone-ui/text-area": "workspace:*",
+    "@cyclone-ui/type-table": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/stacks": "catalog:",
+    "@tamagui/web": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": ["*.css"],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./graphql": {
+      "import": "./dist/graphql.mjs",
+      "require": "./dist/graphql.cjs"
+    },
+    "./GraphQLDocs": {
+      "import": "./dist/GraphQLDocs.mjs",
+      "require": "./dist/GraphQLDocs.cjs"
+    },
+    "./Playground": {
+      "import": "./dist/Playground.mjs",
+      "require": "./dist/Playground.cjs"
+    },
+    "./*": "./*"
+  }
+}
