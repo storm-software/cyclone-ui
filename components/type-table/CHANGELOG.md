@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.158](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.158) (12/13/2026)
+
+### Features
+
+- **monorepo:** Added the OpenAPI, AsyncAPI, and GraphQL documentation ([e645362e1](https://github.com/storm-software/cyclone-ui/commit/e645362e1))
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.152**
+- Updated **collapsible** to **v0.3.156**
+- Updated **container** to **v0.6.159**
+- Updated **inline-code-text** to **v0.5.151**
+- Updated **link** to **v0.5.161**
+- Updated **tokens** to **v0.3.141**
+
 ## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.157) (12/13/2026)
 
 ### Updated Dependencies

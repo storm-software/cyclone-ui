@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.141](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.141) (12/13/2026)
+
+### Features
+
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
 ## [0.3.140](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.140) (12/13/2026)
 
 ### Bug Fixes

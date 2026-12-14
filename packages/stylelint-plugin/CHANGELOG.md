@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.142](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.142) (12/13/2026)
+
+### Features
+
+- **monorepo:** Added the OpenAPI, AsyncAPI, and GraphQL documentation ([e645362e1](https://github.com/storm-software/cyclone-ui/commit/e645362e1))
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
 ## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.141) (12/13/2026)
 
 ### Bug Fixes

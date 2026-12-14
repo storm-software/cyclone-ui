@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Package Command Code Block
 
+## [0.0.162](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.162) (12/13/2026)
+
+### Features
+
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.163**
+- Updated **icons** to **v0.0.155**
+
 ## [0.0.161](https://github.com/storm-software/cyclone-ui/releases/tag/package-command-code-block%400.0.161) (12/13/2026)
 
 ### Updated Dependencies
