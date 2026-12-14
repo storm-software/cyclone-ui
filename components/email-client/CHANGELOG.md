@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.57) (12/14/2026)
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.165**
+
 ## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.56) (12/13/2026)
 
 ### Updated Dependencies

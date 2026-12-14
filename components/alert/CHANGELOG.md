@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Alert
 
+## [0.4.165](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.165) (12/14/2026)
+
+### Bug Fixes
+
+- **alert:** Resolve padding issues ([#405](https://github.com/storm-software/cyclone-ui/pull/405))
+
 ## [0.4.164](https://github.com/storm-software/cyclone-ui/releases/tag/alert%400.4.164) (12/13/2026)
 
 ### Updated Dependencies
