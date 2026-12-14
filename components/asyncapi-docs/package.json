@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/asyncapi-docs",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "description": "An API reference generated from an AsyncAPI 3.x document. Each operation shows its send or receive action, channel address, servers, authorization, address, query and header parameters, and message payload and header schemas as expandable field tables, beside a WebSocket or Server-Sent Events code sample and example messages. A playground connects over WebSocket or Server-Sent Events to send and watch messages. Operations are grouped by tag. AsyncAPIDocs renders the whole document and AsyncAPIOperation renders one operation.",
   "repository": {

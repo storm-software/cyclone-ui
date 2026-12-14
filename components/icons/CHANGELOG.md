@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.156](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.156) (12/13/2026)
+
+### Features
+
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.155**
+
 ## [0.0.155](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.155) (12/13/2026)
 
 ### Features

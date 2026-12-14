@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - File Tree
 
+## [0.0.158](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.158) (12/13/2026)
+
+### Features
+
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.156**
+
 ## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.157) (12/13/2026)
 
 ### Features

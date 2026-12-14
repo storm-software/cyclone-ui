@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Design Guideline
 
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/design-guideline%400.0.3) (12/13/2026)
+
+### Features
+
+- **monorepo:** Added the OpenAPI, AsyncAPI, and GraphQL documentation ([e645362e1](https://github.com/storm-software/cyclone-ui/commit/e645362e1))
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.153**
+- Updated **heading-text** to **v0.5.154**
+- Updated **icons** to **v0.0.156**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/design-guideline%400.0.2) (12/13/2026)
 
 ### Features

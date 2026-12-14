@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.159](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.159) (12/13/2026)
+
+### Features
+
+- **shiki:** Added extra reference colors to the base Shiki themes ([cccdd9dee](https://github.com/storm-software/cyclone-ui/commit/cccdd9dee))
+- **monorepo:** Added the OpenAPI, AsyncAPI, and GraphQL documentation ([e645362e1](https://github.com/storm-software/cyclone-ui/commit/e645362e1))
+- **design-guideline:** Initial check-in of the `DesignGuideline` component package ([b45ddde22](https://github.com/storm-software/cyclone-ui/commit/b45ddde22))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.153**
+- Updated **collapsible** to **v0.3.157**
+- Updated **container** to **v0.6.160**
+- Updated **inline-code-text** to **v0.5.152**
+- Updated **link** to **v0.5.162**
+- Updated **tokens** to **v0.3.142**
+
 ## [0.0.158](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.158) (12/13/2026)
 
 ### Features

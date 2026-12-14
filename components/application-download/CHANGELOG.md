@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Application Download
 
+## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/application-download%400.0.14) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **accordion** to **v0.3.161**
+- Updated **body-text** to **v0.5.153**
+- Updated **button** to **v0.6.162**
+- Updated **heading-text** to **v0.5.154**
+- Updated **icons** to **v0.0.156**
+- Updated **link** to **v0.5.162**
+- Updated **tag** to **v0.0.156**
+
 ## [0.0.13](https://github.com/storm-software/cyclone-ui/releases/tag/application-download%400.0.13) (12/13/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Shiki
 
+## [0.0.143](https://github.com/storm-software/cyclone-ui/releases/tag/shiki%400.0.143) (12/13/2026)
+
+### Features
+
+- **shiki:** Added extra reference colors to the base Shiki themes ([cccdd9dee](https://github.com/storm-software/cyclone-ui/commit/cccdd9dee))
+
 ## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/shiki%400.0.82) (11/19/2026)
 
 ### Bug Fixes

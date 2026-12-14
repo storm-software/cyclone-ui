@@ -2,6 +2,31 @@
 
 # Changelog for Cyclone UI - Openapi Docs
 
+## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.3) (12/13/2026)
+
+### Features
+
+- **shiki:** Added extra reference colors to the base Shiki themes ([cccdd9dee](https://github.com/storm-software/cyclone-ui/commit/cccdd9dee))
+- **monorepo:** Added the OpenAPI, AsyncAPI, and GraphQL documentation ([e645362e1](https://github.com/storm-software/cyclone-ui/commit/e645362e1))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.153**
+- Updated **button** to **v0.6.162**
+- Updated **code-block** to **v0.6.164**
+- Updated **copy-button** to **v0.0.74**
+- Updated **field** to **v0.5.166**
+- Updated **form** to **v0.9.158**
+- Updated **heading-text** to **v0.5.154**
+- Updated **inline-code-text** to **v0.5.152**
+- Updated **input** to **v0.6.166**
+- Updated **markdown-editor** to **v0.0.42**
+- Updated **modal** to **v0.0.130**
+- Updated **text-area** to **v0.1.167**
+- Updated **toggle** to **v0.0.150**
+- Updated **toggle-group** to **v0.0.150**
+- Updated **type-table** to **v0.0.159**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.2) (12/13/2026)
 
 ### Features
