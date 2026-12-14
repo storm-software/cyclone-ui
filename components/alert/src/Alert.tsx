@@ -175,7 +175,12 @@ const AlertFrameImpl = ({
                         paddingLeft: "xs",
                         paddingRight: "md max-md:sm"
                       }
-                    : { paddingHorizontal: "md max-md:sm" })}>
+                    : {
+                        paddingLeft: "md max-md:sm",
+                        // Without the close button, mirror the icon-to-content
+                        // gap so the content doesn't run into the edge.
+                        paddingRight: "3xl max-md:lg"
+                      })}>
                   {children}
                 </XStack>
               </Theme>
