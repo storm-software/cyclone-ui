@@ -19,6 +19,10 @@
 
 🌀 A repository containing [Tamagui](https://github.com/tamagui/tamagui) based design components used by Storm Software. Like [shadcn/ui](https://github.com/shadcn-ui/ui), the components are copied into other repositories via the Cyclone CLI.
 
+<div align="center">
+<img src="./assets/showcase/components-dark.webp" width="100%" alt="A sample of Cyclone UI components in the dark theme: system status, OAuth consent, user profile, chat, notifications, charts, calendar, and form controls" />
+</div>
+
 ### 💻 Visit [stormsoftware.com](https://stormsoftware.com) to stay up to date with this developer
 
 <br />
