@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Plan
 
+## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/plan%400.0.57) (12/14/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.155**
+- Updated **button** to **v0.6.164**
+- Updated **icons** to **v0.0.158**
+- Updated **trace** to **v0.0.57**
+
 ## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/plan%400.0.56) (12/13/2026)
 
 ### Updated Dependencies

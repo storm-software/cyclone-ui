@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Design Guideline
 
+## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/design-guideline%400.0.5) (12/14/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.155**
+- Updated **heading-text** to **v0.5.156**
+- Updated **icons** to **v0.0.158**
+
 ## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/design-guideline%400.0.4) (12/13/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Oauth Consent
 
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/oauth-consent%400.0.47) (12/14/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.95**
+- Updated **body-text** to **v0.5.155**
+- Updated **button** to **v0.6.164**
+- Updated **context-menu** to **v0.0.156**
+- Updated **icons** to **v0.0.158**
+- Updated **submit-button** to **v0.0.97**
+
 ## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/oauth-consent%400.0.46) (12/13/2026)
 
 ### Updated Dependencies
