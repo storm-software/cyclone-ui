@@ -219,6 +219,11 @@ const EdgeLabel = ({
 export type WorkflowButtonEdgeProps = EdgeProps & {
   /** The button at the edge's midpoint, such as a `Button` that removes it. */
   children?: ReactNode;
+  /**
+   * Called when the pointer moves onto or off the edge or its button, such as
+   * to restyle the edge and its button together.
+   */
+  onHoverChange?: (hovered: boolean) => void;
 };
 
 /**
@@ -239,9 +244,16 @@ export const WorkflowButtonEdge = ({
   markerEnd,
   markerStart,
   interactionWidth,
-  children
+  children,
+  onHoverChange
 }: WorkflowButtonEdgeProps) => {
-  const { anchorRef, setLabelHovered } = useEdgeInteraction();
+  const { anchorRef, hovered, setLabelHovered } = useEdgeInteraction();
+  const onHoverChangeRef = useRef(onHoverChange);
+  onHoverChangeRef.current = onHoverChange;
+
+  useEffect(() => {
+    onHoverChangeRef.current?.(hovered);
+  }, [hovered]);
   const [path, labelX, labelY] = getBezierPath({
     sourceX,
     sourceY,
