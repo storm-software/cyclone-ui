@@ -25,7 +25,7 @@ vi.mock("@cyclone-ui/helpers", async () => ({
     ({ "8xl": 32, "10xl": 42, "12xl": 52 })[token]
 }));
 
-import { getContextMenuSize } from "./utilities";
+import { getContextMenuSize, getSubmenuLift } from "./utilities";
 
 describe("getContextMenuSize", () => {
   it("scales menu text, spacing and indicators with the control", () => {
@@ -47,5 +47,25 @@ describe("getContextMenuSize", () => {
 
   it("uses the small space token for option text vertical padding", () => {
     expect(getContextMenuSize("md").itemTextPaddingVertical).toBe("sm");
+  });
+});
+
+describe("getSubmenuLift", () => {
+  const offsets = [0, 32, 64, 96, 128];
+
+  it("stays in place when the submenu fits", () => {
+    expect(getSubmenuLift(offsets, 0, 300)).toBe(0);
+    expect(getSubmenuLift(offsets, -20, 300)).toBe(0);
+  });
+
+  it("rises by whole items so one lines up with the parent item", () => {
+    expect(getSubmenuLift(offsets, 1, 300)).toBe(32);
+    expect(getSubmenuLift(offsets, 40, 300)).toBe(64);
+    expect(getSubmenuLift(offsets, 96, 300)).toBe(96);
+  });
+
+  it("rises just enough when no item can line up within the viewport", () => {
+    expect(getSubmenuLift(offsets, 40, 50)).toBe(40);
+    expect(getSubmenuLift(offsets, 140, 300)).toBe(140);
   });
 });

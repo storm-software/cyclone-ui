@@ -55,7 +55,7 @@ import {
   useMemo,
   useState
 } from "react";
-import { getContextMenuSize } from "./utilities";
+import { getContextMenuSize, getSubmenuLift } from "./utilities";
 
 // Menus narrower than this center their item text, unless an item shows an
 // indicator (see `CONTEXT_MENU_STYLES`).
@@ -556,6 +556,53 @@ export type ContextMenuItemProps = Omit<
   items?: ReactNode;
 };
 
+// `stayInFrame`'s default padding from the viewport edge.
+const VIEWPORT_PADDING = 10;
+
+// Floating UI offset for a submenu (web only, as it measures the DOM). A
+// submenu that would run past the bottom of the viewport rises by whole items,
+// so one of its items lines up with the parent item (see `getSubmenuLift`).
+const getSubmenuOffset = ({
+  elements,
+  placement,
+  rects
+}: {
+  elements: {
+    floating: HTMLElement;
+    // An `Element` or Floating UI's `VirtualElement`.
+    reference: { getBoundingClientRect: () => { top: number } };
+  };
+  placement: string;
+  rects: { floating: { height: number } };
+}) => {
+  const mainAxis = getSpaced("2xl");
+  // Raising an `-end` placement (after a flip) would lower it.
+  if (!placement.endsWith("-start")) {
+    return mainAxis;
+  }
+
+  const top = elements.reference.getBoundingClientRect().top;
+  const bottom =
+    elements.floating.ownerDocument.documentElement.clientHeight -
+    VIEWPORT_PADDING;
+  // Differences between item tops, so the content's scroll position and enter
+  // transition cancel out.
+  const itemTops = Array.from(
+    elements.floating.querySelectorAll("[data-context-menu-item]"),
+    item => item.getBoundingClientRect().top
+  );
+  const itemOffsets = itemTops.map(itemTop => itemTop - itemTops[0]!);
+
+  return {
+    mainAxis,
+    alignmentAxis: -getSubmenuLift(
+      itemOffsets,
+      top + rects.floating.height - bottom,
+      top - VIEWPORT_PADDING
+    )
+  };
+};
+
 const ContextMenuItem = ({
   children,
   value,
@@ -735,7 +782,7 @@ const ContextMenuItem = ({
           variant={variant}
           size={getFormSizeToken(size)}
           placement="right-start"
-          offset={getSpaced("2xl")}
+          offset={isWeb ? getSubmenuOffset : getSpaced("2xl")}
           hoverable={true}
           // Opened by hover, press or `ArrowRight`, not by arrowing past it.
           disableFocus={true}
@@ -753,8 +800,12 @@ const ContextMenuItem = ({
               }
             }}>
             {/* Like the menu's items, inside a scroll view: the content's
-                `gap` would otherwise space every item apart. */}
-            <ContextMenuScrollView>{items}</ContextMenuScrollView>
+                `gap` would otherwise space every item apart. Not capped like
+                the menu: the submenu rises instead (see `getSubmenuOffset`),
+                and scrolls only when it is taller than the viewport. */}
+            <ContextMenuScrollView maxHeight="100%">
+              {items}
+            </ContextMenuScrollView>
           </ContextMenuContent>
         </Popover>
       ) : (
