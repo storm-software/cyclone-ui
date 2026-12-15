@@ -2,6 +2,36 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.53) (12/15/2026)
+
+### Features
+
+- **attachment:** Added the `unsafe` property for file previews ([23a6ee1a0](https://github.com/storm-software/cyclone-ui/commit/23a6ee1a0))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.169**
+- Updated **attachment** to **v0.0.51**
+- Updated **body-text** to **v0.5.158**
+- Updated **button** to **v0.6.167**
+- Updated **date-picker** to **v0.5.173**
+- Updated **drawer** to **v0.1.169**
+- Updated **field** to **v0.5.171**
+- Updated **file-picker** to **v0.5.172**
+- Updated **file-viewer-dialog** to **v0.0.62**
+- Updated **form** to **v0.9.163**
+- Updated **icons** to **v0.0.161**
+- Updated **input** to **v0.6.171**
+- Updated **modal** to **v0.0.135**
+- Updated **scroll-view** to **v0.5.166**
+- Updated **state** to **v0.0.162**
+- Updated **text-area** to **v0.1.172**
+- Updated **time-picker** to **v0.0.158**
+- Updated **toggle** to **v0.0.155**
+- Updated **toggle-group** to **v0.0.155**
+- Updated **topographic-background** to **v0.0.89**
+- Updated **user-picker** to **v0.0.31**
+
 ## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.52) (12/15/2026)
 
 ### Updated Dependencies

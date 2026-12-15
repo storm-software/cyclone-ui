@@ -2,6 +2,37 @@
 
 # Changelog for Cyclone UI - Chat Client
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/chat-client%400.0.51) (12/15/2026)
+
+### Features
+
+- **attachment:** Added the `unsafe` property for file previews ([23a6ee1a0](https://github.com/storm-software/cyclone-ui/commit/23a6ee1a0))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.169**
+- Updated **attachment** to **v0.0.51**
+- Updated **avatar** to **v0.0.98**
+- Updated **body-text** to **v0.5.158**
+- Updated **button** to **v0.6.167**
+- Updated **chat** to **v0.0.54**
+- Updated **context-menu** to **v0.0.159**
+- Updated **empty** to **v0.0.41**
+- Updated **field** to **v0.5.171**
+- Updated **form** to **v0.9.163**
+- Updated **icons** to **v0.0.161**
+- Updated **input** to **v0.6.171**
+- Updated **modal** to **v0.0.135**
+- Updated **navigation-sidebar** to **v0.0.104**
+- Updated **popover** to **v0.5.169**
+- Updated **prompt-input** to **v0.0.62**
+- Updated **prompt-message** to **v0.0.62**
+- Updated **state** to **v0.0.162**
+- Updated **switch** to **v0.5.171**
+- Updated **text-area** to **v0.1.172**
+- Updated **topographic-background** to **v0.0.89**
+- Updated **user-picker** to **v0.0.31**
+
 ## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/chat-client%400.0.50) (12/15/2026)
 
 ### Updated Dependencies

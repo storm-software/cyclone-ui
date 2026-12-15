@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - Change Ticket
 
+## [0.0.27](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.27) (12/15/2026)
+
+### Features
+
+- **attachment:** Added the `unsafe` property for file previews ([23a6ee1a0](https://github.com/storm-software/cyclone-ui/commit/23a6ee1a0))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.51**
+- Updated **avatar** to **v0.0.98**
+- Updated **body-text** to **v0.5.158**
+- Updated **button** to **v0.6.167**
+- Updated **context-menu** to **v0.0.159**
+- Updated **drawer** to **v0.1.169**
+- Updated **eyebrow-text** to **v0.5.158**
+- Updated **heading-text** to **v0.5.159**
+- Updated **helpers** to **v0.3.160**
+- Updated **icons** to **v0.0.161**
+- Updated **link** to **v0.5.167**
+- Updated **prompt-input** to **v0.0.62**
+- Updated **tag** to **v0.0.161**
+
 ## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.26) (12/15/2026)
 
 ### Updated Dependencies

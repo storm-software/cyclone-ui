@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Badge
 
+## [0.3.167](https://github.com/storm-software/cyclone-ui/releases/tag/badge%400.3.167) (12/15/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.167**
+- Updated **icons** to **v0.0.161**
+- Updated **state** to **v0.0.162**
+
 ## [0.3.166](https://github.com/storm-software/cyclone-ui/releases/tag/badge%400.3.166) (12/15/2026)
 
 ### Updated Dependencies

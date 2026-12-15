@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Attachment
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.51) (12/15/2026)
+
+### Features
+
+- **attachment:** Added the `unsafe` property for file previews ([23a6ee1a0](https://github.com/storm-software/cyclone-ui/commit/23a6ee1a0))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.158**
+- Updated **button** to **v0.6.167**
+- Updated **bytes-text** to **v0.5.158**
+- Updated **file-viewer-dialog** to **v0.0.62**
+- Updated **helpers** to **v0.3.160**
+- Updated **icons** to **v0.0.161**
+- Updated **state** to **v0.0.162**
+
 ## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.50) (12/15/2026)
 
 ### Updated Dependencies
