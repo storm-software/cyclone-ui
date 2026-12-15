@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Model Context Protocol Docs
 
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/model-context-protocol-docs%400.0.2) (12/15/2026)
+
+### Bug Fixes
+
+- **email-client:** Added the Quarantine menu ([dd4d35d58](https://github.com/storm-software/cyclone-ui/commit/dd4d35d58))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.157**
+- Updated **code-block** to **v0.6.168**
+- Updated **copy-button** to **v0.0.78**
+- Updated **heading-text** to **v0.5.158**
+- Updated **inline-code-text** to **v0.5.156**
+- Updated **markdown-editor** to **v0.0.46**
+- Updated **openapi-docs** to **v0.0.7**
+
 ## [0.0.1](https://github.com/storm-software/cyclone-ui/releases/tag/model-context-protocol-docs%400.0.1) (12/14/2026)
 
 ### Features

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.150](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.150) (12/15/2026)
+
+### Bug Fixes
+
+- **data-table:** Resolve issue with multiple data tables on a page ([914c0c92c](https://github.com/storm-software/cyclone-ui/commit/914c0c92c))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.157**
+- Updated **theme-builder** to **v0.0.147**
+
 ## [0.6.148](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.148) (12/14/2026)
 
 ### Updated Dependencies

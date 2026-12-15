@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.147](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.147) (12/15/2026)
+
+### Bug Fixes
+
+- **data-table:** Resolve issue with multiple data tables on a page ([914c0c92c](https://github.com/storm-software/cyclone-ui/commit/914c0c92c))
+
 ## [0.0.143](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.143) (12/13/2026)
 
 ### Features
