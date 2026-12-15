@@ -155,14 +155,15 @@ export default defineConfig({
           ],
           "color.discovery.primary": ["#91b4d5", "#557aa0"],
           "color.base.link": ["#89ddff", "#0d8fbf"],
-          "color.success.primary": ["#7abd7a", "#3f8f3f"],
           "color.brand.primary": [
             "#5fb3a1",
             "#42675a",
             "#2c7f6e",
             "#6b9a89",
             "#5de4c7",
-            "#1a9e83"
+            "#1a9e83",
+            "#7abd7a",
+            "#3f8f3f"
           ],
           "color.danger.primary": ["#d0679d", "#b8407c"],
           "color.data.pink.emphasis": ["#f087bd", "#c9488d"],

@@ -989,7 +989,7 @@
     "editor.findMatchBorder": "#45649b",
     "editor.findMatchHighlightBackground": "#45649b40",
     "editor.findRangeHighlightBackground": "#45649b40",
-    "editor.focusedStackFrameHighlightBackground": "#3e71604d",
+    "editor.focusedStackFrameHighlightBackground": "#449a934d",
     "editor.foldBackground": "#45649b0b",
     "editor.foreground": "#4b5170",
     "editor.hoverHighlightBackground": "#45649b40",

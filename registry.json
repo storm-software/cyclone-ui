@@ -8129,6 +8129,43 @@
       ]
     },
     {
+      "name": "@cyclone-ui/model-context-protocol-docs",
+      "type": "registry:component",
+      "title": "@cyclone-ui/model-context-protocol-docs",
+      "description": "A reference for a Model Context Protocol (MCP) server. It lists every tool the server offers, with its behavior hints and its input and output schemas as expandable field tables, beside an example `tools/call` request and result. A Connect section shows the server URL, OAuth 2.0 client credentials, and bearer token setup with ready-to-copy configuration for MCP clients such as Claude Code, Claude Desktop, Cursor, and VS Code. ModelContextProtocolDocs renders the whole server, ModelContextProtocolTool renders one tool, and ModelContextProtocolConnection renders the client setup.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "@tamagui/web@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/inline-code-text",
+        "@cyclone-ui/markdown-editor",
+        "@cyclone-ui/openapi-docs"
+      ],
+      "files": [
+        {
+          "path": "components/model-context-protocol-docs/src/mcp.ts",
+          "type": "registry:file",
+          "target": "components/model-context-protocol-docs/src/mcp.ts"
+        },
+        {
+          "path": "components/model-context-protocol-docs/src/ModelContextProtocolDocs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/model-selector",
       "type": "registry:component",
       "title": "@cyclone-ui/model-selector",
@@ -10669,6 +10706,29 @@
       "files": [
         {
           "path": "components/workflow-edge/src/WorkflowEdge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/workflow-edge-removable",
+      "type": "registry:component",
+      "title": "@cyclone-ui/workflow-edge-removable",
+      "description": "A React Flow edge for workflow builders with a remove button at its midpoint: a small X in a circle that grows to full size when the edge or the button is hovered (or the button has focus), and turns the X, its circle and the edge line the Cyclone theme's danger color. Pressing it deletes the edge through React Flow, so onEdgesChange and onDelete see the removal. Draws a bezier path, like WorkflowButtonEdge. Web only.",
+      "dependencies": ["@tamagui/core@3.3.2", "@xyflow/react@13.0.3"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/icons",
+        "@cyclone-ui/workflow-edge"
+      ],
+      "files": [
+        {
+          "path": "components/workflow-edge-removable/src/WorkflowEdgeRemovable.tsx",
           "type": "registry:component"
         }
       ]

@@ -214,6 +214,7 @@ const Row = ({
           </Text>
           {read ? null : (
             <View
+              theme="brand"
               role="img"
               aria-label="Unread"
               position="absolute"

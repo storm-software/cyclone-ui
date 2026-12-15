@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@powerlines/plugin-tsdown": "catalog:",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "tsdown": "catalog:",
     "tsx": "catalog:"
   }

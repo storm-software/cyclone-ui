@@ -4634,6 +4634,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/model-context-protocol-docs",
+      jsx: ["ModelContextProtocolDocs"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/model-selector",
       jsx: ["ModelSelector"],
       roles: []
@@ -5096,6 +5101,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/workflow-edge",
       jsx: ["WorkflowEdge"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/workflow-edge-removable",
+      jsx: ["WorkflowEdgeRemovable"],
       roles: []
     },
     {

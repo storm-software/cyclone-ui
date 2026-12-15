@@ -93,6 +93,7 @@ import {
   isValidElement,
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -1426,6 +1427,9 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
   }, [toggleSorting, clearSorting, desc]);
 
   const filterValues = (getFilterValue() ?? []) as any[];
+  // Unique per table: forms are scoped by name, and column ids repeat across
+  // tables on the same page.
+  const filterFormName = `${id}_filter-${useId()}`;
 
   const valuesMap = useMemo<Map<string, { value: any; count: number }>>(() => {
     const facetedUniqueValues = column.getFacetedUniqueValues();
@@ -1571,7 +1575,7 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
               minWidth="30xl"
               maxWidth="90vw"
               padding="xl">
-              <Form name={`${id}_filter`} initialValues={initialValues}>
+              <Form name={filterFormName} initialValues={initialValues}>
                 <DataTableHeaderFilterFields
                   valuesMap={valuesMap}
                   onSearchChange={handleSearchChange}
@@ -1612,6 +1616,9 @@ export function DataTablePagination<TData extends RowData>({
   ..._props
 }: DataTablePaginationProps<TData>) {
   const { setPagination } = DataTableContext.useStyledContext();
+  // Forms are scoped by name: a shared name makes every table on the page
+  // share (and overwrite) one page-size value.
+  const formName = `pageSizing-${useId()}`;
 
   const handlePageSizeChange = useCallback(
     ({ get, atoms }: CallbackContext<FieldAtoms<number>>) => {
@@ -1716,7 +1723,7 @@ export function DataTablePagination<TData extends RowData>({
         <XStack flexWrap="wrap" alignItems="center" gap="xl">
           <View width="30xl" flexShrink={0}>
             <Form
-              name="pageSizing"
+              name={formName}
               initialValues={{
                 pageSize
               }}>
