@@ -2,6 +2,26 @@
 
 # Changelog for Cyclone UI - Graphql Docs
 
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/graphql-docs%400.0.6) (12/14/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.156**
+- Updated **button** to **v0.6.165**
+- Updated **code-block** to **v0.6.167**
+- Updated **copy-button** to **v0.0.77**
+- Updated **field** to **v0.5.169**
+- Updated **form** to **v0.9.161**
+- Updated **heading-text** to **v0.5.157**
+- Updated **inline-code-text** to **v0.5.155**
+- Updated **input** to **v0.6.169**
+- Updated **link** to **v0.5.165**
+- Updated **markdown-editor** to **v0.0.45**
+- Updated **modal** to **v0.0.133**
+- Updated **openapi-docs** to **v0.0.6**
+- Updated **text-area** to **v0.1.170**
+- Updated **type-table** to **v0.0.162**
+
 ## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/graphql-docs%400.0.5) (12/14/2026)
 
 ### Updated Dependencies

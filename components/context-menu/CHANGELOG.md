@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.157) (12/14/2026)
+
+### Bug Fixes
+
+- **context-menu:** Try to move sub-context menus up before adding a scrollbar ([52620c0c7](https://github.com/storm-software/cyclone-ui/commit/52620c0c7))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.165**
+- Updated **body-text** to **v0.5.156**
+- Updated **button** to **v0.6.165**
+- Updated **container** to **v0.6.163**
+- Updated **helpers** to **v0.3.158**
+- Updated **icons** to **v0.0.159**
+- Updated **popover** to **v0.5.167**
+- Updated **tooltip** to **v0.5.164**
+
 ## [0.0.156](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.156) (12/14/2026)
 
 ### Updated Dependencies
