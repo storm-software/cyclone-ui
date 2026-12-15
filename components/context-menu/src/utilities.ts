@@ -83,3 +83,28 @@ export const getContextMenuSize = (val: FormControlSize = "md") => {
     gradientMargin: scaleMetric(1, scale)
   };
 };
+
+/**
+ * How far to raise a submenu that would run past the bottom of the viewport.
+ * It rises by whole items, so that one of its items lines up with the parent
+ * item. If no item can line up without pushing the top out of the viewport,
+ * it rises just enough to fit. A submenu taller than the viewport rises by its
+ * overflow; `stayInFrame` then pins it to the top, and it scrolls.
+ *
+ * @param itemOffsets - Each item's top, measured from the first item's top.
+ * @param overflow - How far the unraised submenu runs past the viewport.
+ * @param room - How far the submenu can rise before its top leaves the viewport.
+ */
+export const getSubmenuLift = (
+  itemOffsets: number[],
+  overflow: number,
+  room: number
+): number => {
+  if (overflow <= 0) {
+    return 0;
+  }
+
+  const aligned = itemOffsets.find(offset => offset >= overflow);
+
+  return aligned !== undefined && aligned <= room ? aligned : overflow;
+};
