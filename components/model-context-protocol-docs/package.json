@@ -1,0 +1,63 @@
+{
+  "name": "@cyclone-ui/model-context-protocol-docs",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A reference for a Model Context Protocol (MCP) server. It lists every tool the server offers, with its behavior hints and its input and output schemas as expandable field tables, beside an example `tools/call` request and result. A Connect section shows the server URL, OAuth 2.0 client credentials, and bearer token setup with ready-to-copy configuration for MCP clients such as Claude Code, Claude Desktop, Cursor, and VS Code. ModelContextProtocolDocs renders the whole server, ModelContextProtocolTool renders one tool, and ModelContextProtocolConnection renders the client setup.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/model-context-protocol-docs"
+  },
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/code-block": "workspace:*",
+    "@cyclone-ui/copy-button": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/inline-code-text": "workspace:*",
+    "@cyclone-ui/markdown-editor": "workspace:*",
+    "@cyclone-ui/openapi-docs": "workspace:*",
+    "@tamagui/core": "catalog:",
+    "@tamagui/stacks": "catalog:",
+    "@tamagui/web": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "module:jsx": "dist/jsx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./mcp": {
+      "import": "./dist/mcp.mjs",
+      "require": "./dist/mcp.cjs"
+    },
+    "./ModelContextProtocolDocs": {
+      "import": "./dist/ModelContextProtocolDocs.mjs",
+      "require": "./dist/ModelContextProtocolDocs.cjs"
+    },
+    "./*": "./*"
+  }
+}

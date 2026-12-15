@@ -644,6 +644,9 @@
     },
     {
       "path": "./components/workflow-edge-removable"
+    },
+    {
+      "path": "./components/model-context-protocol-docs"
     }
   ],
   "files": []
