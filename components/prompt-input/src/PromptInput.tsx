@@ -71,6 +71,11 @@ export interface PromptInputFile {
   mediaType: string;
   filename?: string;
   url: string;
+  /**
+   * Marks the file as potentially unsafe: its `Attachment` shows no thumbnail,
+   * and opening or downloading it asks for confirmation first.
+   */
+  unsafe?: boolean;
 }
 
 /** What `onSubmit` receives. */

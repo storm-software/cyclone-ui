@@ -18,6 +18,9 @@
       "path": "../../tools/config"
     },
     {
+      "path": "../alert-dialog"
+    },
+    {
       "path": "../body-text"
     },
     {

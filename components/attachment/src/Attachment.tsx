@@ -22,8 +22,10 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { BytesText } from "@cyclone-ui/bytes-text";
 import {
+  downloadFile,
   FileViewerDialog,
-  getFilePreviewKind
+  getFilePreviewKind,
+  useUnsafeFileConfirmation
 } from "@cyclone-ui/file-viewer-dialog";
 import type { FormControlSize } from "@cyclone-ui/helpers";
 import { getFormSizeScale } from "@cyclone-ui/helpers";
@@ -32,6 +34,7 @@ import {
   Close,
   Download,
   FileIcon,
+  Lock,
   Uploading
 } from "@cyclone-ui/icons";
 import type { ClientFileResult } from "@cyclone-ui/state";
@@ -58,6 +61,11 @@ export type AttachmentProps = Omit<ViewProps, "children"> &
      * such as to close a dialog or drawer it's in before opening one.
      */
     onOpen?: () => void;
+    /**
+     * Marks the file as potentially unsafe: no thumbnail is shown, and opening
+     * or downloading it asks for confirmation first.
+     */
+    unsafe?: boolean;
   };
 
 const TITLE_SIZE = { xs: "xxs", sm: "xs", md: "sm", lg: "md" } as const;
@@ -119,6 +127,7 @@ export const Attachment = ({
   onRemove,
   onCancel,
   onOpen,
+  unsafe = false,
   lastModified: _lastModified,
   ...props
 }: AttachmentProps) => {
@@ -131,6 +140,8 @@ export const Attachment = ({
   const [viewerOpen, setViewerOpen] = useState(false);
   // An image that fails to load shows the icon for its extension instead.
   const [brokenUri, setBrokenUri] = useState<string>();
+
+  const { confirm, dialog } = useUnsafeFileConfirmation(unsafe);
 
   const scale = getFormSizeScale(controlSize);
   const mediaSize = 40 * scale;
@@ -210,7 +221,7 @@ export const Attachment = ({
         justifyContent="center"
         overflow="hidden"
         borderRadius="md"
-        backgroundColor="sunken"
+        backgroundColor={unsafe ? "black" : "sunken"}
         aria-hidden={true}>
         {failed ? (
           <Theme name="danger">
@@ -227,6 +238,8 @@ export const Attachment = ({
           </Theme>
         ) : uploading ? (
           <Uploading variant="loop" size={20 * scale} color="subtle" />
+        ) : unsafe ? (
+          <Lock size={20 * scale} color="white" animated={false} />
         ) : isImage && uri && uri !== brokenUri ? (
           <Image
             src={uri}
@@ -267,7 +280,7 @@ export const Attachment = ({
           borderWidth={0}
           cursor="pointer"
           boxShadow="none focus-visible:ring-offset"
-          onPress={onOpen ?? (() => setViewerOpen(true))}
+          onPress={() => confirm(onOpen ?? (() => setViewerOpen(true)))}
         />
       )}
 
@@ -291,7 +304,13 @@ export const Attachment = ({
               variant="ghost"
               size={buttonSize}
               tight={true}
-              circular={true}>
+              circular={true}
+              onPress={(event: { preventDefault: () => void }) => {
+                if (unsafe) {
+                  event.preventDefault();
+                  confirm(() => downloadFile(uri!, name));
+                }
+              }}>
               <Button.Icon>
                 <Download />
               </Button.Icon>
@@ -342,6 +361,7 @@ export const Attachment = ({
           size={size}
         />
       )}
+      {dialog}
     </View>
   );
 };

@@ -165,3 +165,33 @@ export const OpensViewer: Story = {
     await waitFor(async () => expect(trigger).toHaveFocus());
   }
 };
+
+export const Unsafe: Story = {
+  args: {
+    name: "solid-md-dark.webp",
+    mimeType: "image/svg+xml",
+    uri: IMAGE,
+    unsafe: true
+  },
+  play: async ({ canvasElement }) => {
+    // No thumbnail.
+    await expect(canvasElement.querySelector("img")).toBeNull();
+
+    await userEvent.click(
+      within(canvasElement).getByRole("button", {
+        name: "Open solid-md-dark.webp"
+      })
+    );
+    const warning = await screen.findByText(/This file potentially may be unsafe/);
+    await waitFor(async () => expect(warning).toBeVisible());
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+
+    await expect(
+      await screen.findByRole("dialog", { name: "solid-md-dark.webp" })
+    ).toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(async () =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    );
+  }
+};

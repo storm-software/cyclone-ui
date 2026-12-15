@@ -96,12 +96,18 @@ const Attachments = ({
   attachments = NO_ATTACHMENTS,
   heading = false,
   blocked = false,
+  unsafe = false,
   ...props
 }: ViewProps & {
   attachments?: EmailClientAttachment[];
   heading?: boolean;
   /** Withholds the files' URLs, so they can't be opened or downloaded. */
   blocked?: boolean;
+  /**
+   * Marks every file as potentially unsafe, such as on a quarantined email.
+   * A file's own `unsafe` flag still applies when this is false.
+   */
+  unsafe?: boolean;
 }) => {
   const files = attachments.filter(file => file.disposition !== "inline");
   if (files.length === 0) {
@@ -128,6 +134,7 @@ const Attachments = ({
             name={file.filename}
             mimeType={file.mimetype}
             size={file.size}
+            unsafe={file.unsafe ?? unsafe}
           />
         ))}
       </View>
@@ -147,8 +154,10 @@ interface MessageProps {
   onSendDraft?: () => void;
   onEditDraft?: () => void;
   onDiscardDraft?: () => void;
-  /** Blocks the body's links and images. */
+  /** Blocks the body's links and images, and withholds attachment URLs. */
   blockContent?: boolean;
+  /** Marks the message's attachments as potentially unsafe. */
+  unsafeAttachments?: boolean;
 }
 
 const Message = ({
@@ -163,7 +172,8 @@ const Message = ({
   onSendDraft,
   onEditDraft,
   onDiscardDraft,
-  blockContent
+  blockContent,
+  unsafeAttachments
 }: MessageProps) => {
   const [discarding, setDiscarding] = useState(false);
   const mine = isSameAddress(email.sender, self);
@@ -329,6 +339,7 @@ const Message = ({
             <Attachments
               attachments={email.attachments}
               blocked={blockContent}
+              unsafe={unsafeAttachments}
             />
           </View>
         </View>
@@ -500,7 +511,9 @@ export interface EmailClientThreadProps extends ViewProps {
  * in Drafts; Send now (or Retry) and Edit in the Outbox), the subject and
  * message count, why an Outbox email isn't sent yet, and the messages, each
  * with its sender, date, sandboxed body, attachments (which open in a preview
- * dialog) and, for drafts, Send, Edit and Discard buttons.
+ * dialog; on a quarantined email they stay marked unsafe, so opening or
+ * downloading one asks for confirmation) and, for drafts, Send, Edit and
+ * Discard buttons.
  */
 export const Thread = ({
   email,
@@ -907,6 +920,7 @@ export const Thread = ({
                     : undefined
                 }
                 blockContent={blockContent}
+                unsafeAttachments={quarantined}
               />
             );
           })
@@ -937,6 +951,7 @@ export const Thread = ({
               attachments={email.attachments}
               heading={true}
               blocked={blockContent}
+              unsafe={quarantined}
             />
           </View>
         )}

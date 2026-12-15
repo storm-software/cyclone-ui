@@ -211,3 +211,21 @@ export const SimulatedUpload: Story = {
     );
   }
 };
+
+export const Unsafe: Story = {
+  args: { unsafe: true },
+  play: async ({ canvasElement }) => {
+    // No preview.
+    await expect(canvasElement.querySelector("img")).toBeNull();
+
+    await userEvent.click(
+      within(canvasElement).getByRole("link", { name: "sample.svg" })
+    );
+    const warning = await screen.findByText(/This file potentially may be unsafe/);
+    await waitFor(async () => expect(warning).toBeVisible());
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(async () =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    );
+  }
+};

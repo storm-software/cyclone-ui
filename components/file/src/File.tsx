@@ -23,8 +23,10 @@ import { Button } from "@cyclone-ui/button";
 import { BytesText } from "@cyclone-ui/bytes-text";
 import type { FilePreviewKind } from "@cyclone-ui/file-viewer-dialog";
 import {
+  downloadFile,
   FileViewerDialog,
-  getFilePreviewKind
+  getFilePreviewKind,
+  useUnsafeFileConfirmation
 } from "@cyclone-ui/file-viewer-dialog";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import type { FormControlSize, StyleEnv } from "@cyclone-ui/helpers";
@@ -40,6 +42,7 @@ import {
   Close,
   Download,
   getIconByTheme,
+  Lock,
   ThemeableIcon,
   Trash,
   Uploading
@@ -149,12 +152,14 @@ const fileTextOverflowStyle = {
 const FileViewLink = ({
   uri,
   size,
+  unsafe,
   onOpen,
   children,
   ...props
 }: PropsWithChildren<{
   uri?: string;
   size: FormControlSize;
+  unsafe: boolean;
   onOpen: () => void;
 }>) => {
   if (uri) {
@@ -172,10 +177,10 @@ const FileViewLink = ({
         target="_blank"
         onPress={(event: GestureResponderEvent) => {
           // On web this is the DOM click. Modified clicks keep the browser's
-          // new tab / window behavior.
+          // new tab / window behavior, unless the file must be confirmed.
           const { metaKey, ctrlKey, shiftKey, altKey } =
             event as unknown as MouseEvent;
-          if (!(metaKey || ctrlKey || shiftKey || altKey)) {
+          if (unsafe || !(metaKey || ctrlKey || shiftKey || altKey)) {
             event.preventDefault();
             onOpen();
           }
@@ -295,6 +300,11 @@ export type FileProps = PropsWithChildren<ClientFileResult> & {
    * file uploads. Falls back to `onRemove`.
    */
   onCancel?: () => void;
+  /**
+   * Marks the file as potentially unsafe: no preview is shown, and opening or
+   * downloading it asks for confirmation first.
+   */
+  unsafe?: boolean;
 };
 
 /**
@@ -324,8 +334,10 @@ export const File = ({
   issues,
   disabled = false,
   onRemove,
-  onCancel
+  onCancel,
+  unsafe = false
 }: FileProps) => {
+  const { confirm, dialog } = useUnsafeFileConfirmation(unsafe);
   const scale = getFormSizeScale(controlSize);
   const buttonSize = getSized("10xl") * scale;
   const buttonInset = 6 * scale;
@@ -439,6 +451,7 @@ export const File = ({
       position="relative"
       borderRadius="card"
       // The status outline overlays below stand in for the border.
+      backgroundColor={unsafe ? "black" : undefined}
       borderColor={
         failed || showSuccess
           ? "transparent"
@@ -495,7 +508,13 @@ export const File = ({
               ghostOpacity={0.75}
               size={buttonSize}
               tight={true}
-              circular={true}>
+              circular={true}
+              onPress={(event: { preventDefault: () => void }) => {
+                if (unsafe) {
+                  event.preventDefault();
+                  confirm(() => downloadFile(uri, name));
+                }
+              }}>
               <Button.Icon>
                 <Download />
               </Button.Icon>
@@ -572,11 +591,24 @@ export const File = ({
         alignItems="center"
         justifyContent="center">
         <YStack width="100%" gap="xl">
-          <View zIndex="30" justifyContent="center" alignItems="center">
+          <View
+            zIndex="30"
+            justifyContent="center"
+            alignItems="center"
+            gap="md">
+            {unsafe && (
+              <Lock
+                size={getSized("8xl") * scale}
+                color="white"
+                animated={false}
+                aria-hidden={true}
+              />
+            )}
             <FileViewLink
               uri={uri}
               size={controlSize}
-              onOpen={() => setViewerOpen(true)}>
+              unsafe={unsafe}
+              onOpen={() => confirm(() => setViewerOpen(true))}>
               {name || "Unnamed File"}
             </FileViewLink>
           </View>
@@ -759,13 +791,16 @@ export const File = ({
         // preview, and with GPU compositing it let the preview paint square
         // over the card's rounded corners.
         scale="1 group-hover/file:1.2">
-        <FileFilePreview
-          key={id}
-          kind={previewKind}
-          uri={uri}
-          name={name}
-          size={size}
-        />
+        {/* An unsafe file is never loaded for a preview. */}
+        {!unsafe && (
+          <FileFilePreview
+            key={id}
+            kind={previewKind}
+            uri={uri}
+            name={name}
+            size={size}
+          />
+        )}
       </View>
 
       {/* Inside the card, whose click handlers keep clicks in the (portaled)
@@ -780,6 +815,7 @@ export const File = ({
           size={size}
         />
       )}
+      {dialog}
     </View>
   );
 };

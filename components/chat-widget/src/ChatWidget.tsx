@@ -320,6 +320,7 @@ export const ChatWidget = ({
                                         uri={file.url}
                                         name={file.filename ?? "Attachment"}
                                         mimeType={file.mediaType}
+                                        unsafe={file.unsafe}
                                       />
                                     ))}
                                   </View>

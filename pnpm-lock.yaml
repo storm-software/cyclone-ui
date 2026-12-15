@@ -4303,6 +4303,9 @@ importers:
 
   components/file-viewer-dialog:
     dependencies:
+      '@cyclone-ui/alert-dialog':
+        specifier: workspace:*
+        version: link:../alert-dialog
       '@cyclone-ui/body-text':
         specifier: workspace:*
         version: link:../body-text

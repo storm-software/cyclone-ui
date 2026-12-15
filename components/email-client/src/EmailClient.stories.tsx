@@ -1616,8 +1616,10 @@ export const Outbox: Story = {
  * emails the system flagged as suspicious, apart from the inbox. An open
  * quarantined email warns and blocks its links and images until the user
  * shows them. Filters can move mail to Quarantine when it's in their
- * `folders`. Its attachments are held back too, and any email can be
- * quarantined by hand from its Quarantine button.
+ * `folders`. Its attachments are held back until then, and stay marked
+ * unsafe afterwards, so opening or downloading one still asks for
+ * confirmation. Any email can be quarantined by hand from its Quarantine
+ * button.
  */
 export const Quarantine: Story = {
   play: async ({ canvasElement }) => {
@@ -1707,6 +1709,24 @@ export const Quarantine: Story = {
         name: "Show links, images and attachments"
       })
     ).toBeNull();
+
+    // Shown, but still unsafe: no thumbnail, and opening asks first.
+    const open = canvas.getByRole("button", {
+      name: /^Open payroll-statement/
+    });
+    await expect(open.parentElement?.querySelector("img")).toBeNull();
+    await userEvent.click(open);
+    const body = within(canvasElement.ownerDocument.body);
+    const unsafeWarning = await body.findByText(
+      /This file potentially may be unsafe/
+    );
+    await waitFor(async () => expect(unsafeWarning).toBeVisible());
+    await userEvent.click(body.getByRole("button", { name: "Cancel" }));
+    await waitFor(async () =>
+      expect(
+        body.queryByText(/This file potentially may be unsafe/)
+      ).toBeNull()
+    );
   }
 };
 

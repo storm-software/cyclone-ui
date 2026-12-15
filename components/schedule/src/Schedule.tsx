@@ -64,8 +64,11 @@ export interface ScheduleEvent {
   link?: string;
   /** What to read before joining. */
   notes?: string;
-  /** The agenda or brief. */
-  attachments?: ClientFileResult[];
+  /**
+   * The agenda or brief. An `unsafe` file shows no thumbnail and asks for
+   * confirmation before it's opened or downloaded.
+   */
+  attachments?: (ClientFileResult & { unsafe?: boolean })[];
 }
 
 export interface ScheduleProps extends ViewProps {

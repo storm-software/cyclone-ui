@@ -1121,6 +1121,7 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
                   uri={file.url}
                   name={file.filename ?? "Attachment"}
                   mimeType={file.mediaType}
+                  unsafe={file.unsafe}
                 />
               ))}
             </View>

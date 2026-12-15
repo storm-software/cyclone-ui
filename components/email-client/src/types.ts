@@ -29,6 +29,11 @@ export interface EmailClientAttachment {
   url?: string;
   /** `inline` attachments are images shown in the body, not in the list. */
   disposition?: string;
+  /**
+   * Marks the file as potentially unsafe: no thumbnail is shown, and opening
+   * or downloading it asks for confirmation first.
+   */
+  unsafe?: boolean;
 }
 
 /** One email, or a conversation in a list. */

@@ -87,6 +87,7 @@ export type ChangeTicketAttachment = Pick<
   | "progress"
   | "status"
   | "issues"
+  | "unsafe"
 > & {
   id: string;
 };
