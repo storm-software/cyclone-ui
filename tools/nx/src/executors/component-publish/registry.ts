@@ -95,45 +95,42 @@ async function sourceFiles(
   return files;
 }
 
-// The email item holds the components, the theme they share, and its `?raw`
-// import declarations; the templates are previews and stay behind.
+// The email item holds the components and the theme they share; the
+// templates are previews and stay behind.
 async function emailSourceFiles(root: string) {
   const files = [
     ...(await sourceFiles(root, join(root, "components"))),
-    ...(await Promise.all(
-      ["css.d.ts", "theme.ts"].map(async path => ({
-        path,
-        type: "registry:lib",
-        content: await readFile(join(root, path), "utf8")
-      }))
-    ))
+    {
+      path: "theme.ts",
+      type: "registry:lib",
+      content: await readFile(join(root, "theme.ts"), "utf8")
+    }
   ];
-
-  // The theme imports the generated token CSS from outside the source root,
-  // so those stylesheets ship in the item and the imports point at them.
+  // The theme imports the generated token CSS from outside the source root
+  // with Vite's `?raw`. Bundlers without it (esbuild, Wrangler) can't, so each
+  // stylesheet ships as a module exporting its text, and the imports point at
+  // those.
   const stylesheets = new Map<string, string>();
   for (const file of files) {
     file.content = file.content.replace(
-      /(["'])(\.{1,2}\/[^"']+\.css)(\?(?:inline|raw))\1/g,
-      (match, quote: string, specifier: string, query: string) => {
-        const source = resolve(root, dirname(file.path), specifier);
+      /(["'])(\.{1,2}\/[^"']+)\.css\?(?:inline|raw)\1/g,
+      (match, quote: string, specifier: string) => {
+        const source = resolve(root, dirname(file.path), `${specifier}.css`);
         if (!relative(root, source).startsWith("..")) return match;
-
-        const path = `tailwindcss/${basename(source)}`;
+        const path = `tokens/${basename(specifier)}`;
         stylesheets.set(path, source);
         let target = posix.relative(posix.dirname(file.path), path);
         if (!target.startsWith(".")) target = `./${target}`;
-        return `${quote}${target}${query}${quote}`;
+        return `${quote}${target}${quote}`;
       }
     );
   }
   for (const [path, source] of stylesheets)
     files.push({
-      path,
-      type: "registry:file",
-      content: await readFile(source, "utf8")
+      path: `${path}.ts`,
+      type: "registry:lib",
+      content: `// Generated from ${basename(source)} by the email registry item.\nexport default ${JSON.stringify(await readFile(source, "utf8"))};\n`
     });
-
   return files;
 }
 

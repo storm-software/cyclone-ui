@@ -69,6 +69,7 @@ export const WelcomeEmail = ({
 
 WelcomeEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: {
     ...previewProps.footer,
     unsubscribeUrl: "https://stormsoftware.com/unsubscribe"

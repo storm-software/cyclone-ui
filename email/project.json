@@ -20,11 +20,16 @@
         "{projectRoot}/src/**/*",
         "{workspaceRoot}/packages/tokens/src/tailwindcss/*.css"
       ],
-      "outputs": ["{workspaceRoot}/dist/email"],
+      "outputs": [
+        "{workspaceRoot}/dist/email"
+      ],
       "options": {
         "command": "email export --dir src/templates --outDir ../dist/email",
         "cwd": "email"
       }
+    },
+    "nx-release-publish": {
+      "executor": "@cyclone-ui/tools-nx:component-publish"
     }
   }
 }

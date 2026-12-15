@@ -28,23 +28,8 @@ export type EmailMode = "light" | "dark";
 export type EmailTheme =
   "base" | "brand" | "danger" | "warning" | "info" | "success" | "discovery";
 
-// Tailwind reads font sizes from `--text-*` and radii from `--radius-*`, but
-// Razorwind names those tokens by path. Each size takes its
-// `line-height.<size>` token (`xxs` has none, so it borrows the `xs` leading).
-const sizes = ["xxs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl"];
-
-const aliases = (css: string) =>
-  [
-    "@theme {",
-    ...[...css.matchAll(/^\s*--border-radius-([\w-]+):/gm)].map(
-      ([, radius]) => `  --radius-${radius}: var(--border-radius-${radius});`
-    ),
-    ...sizes.flatMap(size => [
-      `  --text-${size}: var(--font-size-${size});`,
-      `  --text-${size}--line-height: var(--line-height-${size === "xxs" ? "xs" : size});`
-    ]),
-    "}"
-  ].join("\n");
+// `xxs` has no line-height token, so it borrows the `xs` leading.
+const xxsLeading = "@theme {\n  --text-xxs--line-height: var(--leading-xs);\n}";
 
 const declaration = /^(\s*(--[\w-]+):\s*)(\S.*);$/gm;
 
@@ -81,8 +66,8 @@ const flatten = (css: string) => {
  * default colors are cleared so only color tokens can be used.
  */
 export const themes: Record<EmailMode, string> = {
-  light: flatten(`@theme { --color-*: initial; }\n${light}\n${aliases(light)}`),
-  dark: flatten(`@theme { --color-*: initial; }\n${dark}\n${aliases(dark)}`)
+  light: flatten(`@theme { --color-*: initial; }\n${light}\n${xxsLeading}`),
+  dark: flatten(`@theme { --color-*: initial; }\n${dark}\n${xxsLeading}`)
 };
 
 const sans = ['"Storm Sans"', "Helvetica", "Arial", "sans-serif"];

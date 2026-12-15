@@ -125,6 +125,7 @@ export const ProductUpdateEmail = ({
 
 ProductUpdateEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: {
     ...previewProps.footer,
     unsubscribeUrl: "https://stormsoftware.com/unsubscribe"
