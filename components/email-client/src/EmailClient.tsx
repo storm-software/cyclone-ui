@@ -91,7 +91,10 @@ import type {
   EmailClientFilterPreset,
   EmailClientFolder
 } from "./types";
-import { EMAIL_CLIENT_SYSTEM_FOLDERS } from "./utils";
+import {
+  EMAIL_CLIENT_QUARANTINE_FOLDER,
+  EMAIL_CLIENT_SYSTEM_FOLDERS
+} from "./utils";
 
 interface EmailClientContextValue {
   sidebarOpen: boolean;
@@ -215,12 +218,17 @@ export interface EmailClientSidebarProps extends ViewProps {
   mailbox: { name: string; email: string };
   /**
    * The folders' unread counts and the custom folders. The system folders
-   * (inbox, sent, draft, outbox, archive and trash) are always listed; any other id
-   * is a custom folder.
+   * (inbox, sent, draft, outbox, archive and trash) are always listed, and
+   * `quarantine` with the `quarantine` prop; any other id is a custom folder.
    */
   folders?: EmailClientFolder[];
   /** The open folder's id. */
   folder?: string;
+  /**
+   * Lists a Quarantine folder (id `quarantine`), before Trash, for emails the
+   * system automatically flagged as suspicious.
+   */
+  quarantine?: boolean;
   onFolderChange?: (folder: string) => void;
   onCompose?: () => void;
   /** Shows a "Mailboxes" back button, to the list of mailboxes. */
@@ -240,6 +248,7 @@ const EmailClientSidebar = ({
   mailbox,
   folders = NO_FOLDERS,
   folder,
+  quarantine = false,
   onFolderChange,
   onCompose,
   onBack,
@@ -261,8 +270,17 @@ const EmailClientSidebar = ({
 
     return count === 0 ? undefined : count;
   };
+  type SystemFolder = { id: string; name: string };
+  const system: readonly SystemFolder[] = quarantine
+    ? EMAIL_CLIENT_SYSTEM_FOLDERS.flatMap<SystemFolder>(entry =>
+        entry.id === "trash" ? [EMAIL_CLIENT_QUARANTINE_FOLDER, entry] : [entry]
+      )
+    : EMAIL_CLIENT_SYSTEM_FOLDERS;
+  // Quarantine is never a custom folder, even while it's hidden.
   const custom = folders.filter(
-    item => !EMAIL_CLIENT_SYSTEM_FOLDERS.some(system => system.id === item.id)
+    item =>
+      item.id !== EMAIL_CLIENT_QUARANTINE_FOLDER.id &&
+      !EMAIL_CLIENT_SYSTEM_FOLDERS.some(entry => entry.id === item.id)
   );
   const select = (id: string) => {
     onFolderChange?.(id);
@@ -383,8 +401,8 @@ const EmailClientSidebar = ({
           </NavigationSidebar.Header>
           <NavigationSidebar.Body>
             <NavigationSidebar.Group>
-              {EMAIL_CLIENT_SYSTEM_FOLDERS.map(system =>
-                item(system.id, system.name, getFolderIcon(system.id))
+              {system.map(entry =>
+                item(entry.id, entry.name, getFolderIcon(entry.id))
               )}
             </NavigationSidebar.Group>
             {custom.length > 0 || onCreateFolder ? (

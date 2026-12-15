@@ -265,6 +265,30 @@ const EMAILS: EmailClientEmail[] = [
     body: paragraphs("Welcome aboard!")
   },
   {
+    id: "q1",
+    threadId: "q1",
+    folder: "quarantine",
+    subject: "Action required: verify your payroll account",
+    sender: "Payroll Team <payroll@n0rthwind-hr.example>",
+    recipient: SELF,
+    date: minutesAgo(60 * 5),
+    read: false,
+    starred: false,
+    body: `<img src="${PIXEL}" alt="Northwind Payroll" width="120" height="32">${paragraphs(
+      "Your payroll account will be suspended in 24 hours.",
+      'Sign in at <a href="https://n0rthwind-hr.example/login">northwind.example/payroll</a> to keep receiving payments.'
+    )}`,
+    attachments: [
+      {
+        id: "q1a",
+        filename: "payroll-statement.png",
+        mimetype: "image/png",
+        size: 68,
+        url: PIXEL
+      }
+    ]
+  },
+  {
     id: "rc1",
     threadId: "rc1",
     folder: "receipts",
@@ -741,7 +765,15 @@ const Demo = (props: DemoProps) => {
   const unreadIn = (id: string) =>
     emails.filter(email => email.folder === id && !email.read).length;
   const allFolders: EmailClientFolder[] = [
-    ...["inbox", "sent", "draft", "outbox", "archive", "trash"].map(id => ({
+    ...[
+      "inbox",
+      "sent",
+      "draft",
+      "outbox",
+      "archive",
+      "quarantine",
+      "trash"
+    ].map(id => ({
       id,
       name: getFolderName(id),
       unreadCount:
@@ -859,6 +891,13 @@ const Demo = (props: DemoProps) => {
       }
       onMove={(email, target) => {
         update([email.id], { folder: target });
+        close();
+      }}
+      onQuarantine={email => {
+        update(
+          threadOf(email).map(item => item.id),
+          { folder: "quarantine" }
+        );
         close();
       }}
       onCreateFilterRule={createFilterRule}
@@ -1013,6 +1052,12 @@ const Demo = (props: DemoProps) => {
             )
           }
           onDelete={email => update([email.id], { folder: "trash" })}
+          onQuarantine={email =>
+            update(
+              threadOf(email).map(item => item.id),
+              { folder: "quarantine" }
+            )
+          }
           onCreateFilterRule={createFilterRule}
           onCreateFolder={createFolder}
           folders={allFolders}
@@ -1036,6 +1081,7 @@ const Demo = (props: DemoProps) => {
         mailbox={{ name: profile.displayName, email: MAILBOX.email }}
         folders={allFolders}
         folder={folder}
+        quarantine={true}
         onBack={() => setScreen("mailboxes")}
         onCompose={() => startCompose("new")}
         onFolderChange={id => {
@@ -1562,6 +1608,105 @@ export const Outbox: Story = {
     await expect(
       await canvas.findByText("Outbox is empty", {}, { timeout: 10_000 })
     ).toBeVisible();
+  }
+};
+
+/**
+ * The optional Quarantine folder (the sidebar's `quarantine` prop) holds
+ * emails the system flagged as suspicious, apart from the inbox. An open
+ * quarantined email warns and blocks its links and images until the user
+ * shows them. Filters can move mail to Quarantine when it's in their
+ * `folders`. Its attachments are held back too, and any email can be
+ * quarantined by hand from its Quarantine button.
+ */
+export const Quarantine: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.queryByRole("button", { name: /^Payroll Team/ })
+    ).toBeNull();
+
+    // Any email can be quarantined by hand, from its hover buttons.
+    const row = canvas
+      .getAllByRole("listitem")
+      .find(item => item.textContent?.includes("Q3 vendor renewal"))!;
+    await userEvent.click(
+      within(row).getByRole("button", { name: "Quarantine" })
+    );
+    await waitFor(async () =>
+      expect(
+        canvas
+          .getAllByRole("listitem")
+          .some(item => item.textContent?.includes("Q3 vendor renewal"))
+      ).toBe(false)
+    );
+    const sidebar = within(canvas.getByRole("navigation", { name: "Folders" }));
+    await userEvent.click(sidebar.getByRole("button", { name: /^Quarantine/ }));
+    await expect(
+      await canvas.findByRole("heading", { name: "Quarantine" })
+    ).toBeVisible();
+    await expect(
+      await canvas.findByText("Q3 vendor renewal", { exact: false })
+    ).toBeVisible();
+    await userEvent.click(
+      await canvas.findByRole("button", { name: /^Payroll Team/ })
+    );
+    // Already quarantined, it has no Quarantine button (only the sidebar's).
+    await expect(
+      canvas
+        .queryAllByRole("button", { name: "Quarantine" })
+        .filter(button => !button.closest("nav"))
+    ).toHaveLength(0);
+    // The open email warns that it was flagged.
+    const warning = await canvas.findByText(/flagged as suspicious/);
+    await expect(warning).toBeVisible();
+    await expect(warning.closest('[role="alert"]')).not.toBeNull();
+
+    // Its links and images are blocked until the user shows them.
+    const frame = () =>
+      canvasElement.querySelector<HTMLIFrameElement>(
+        'iframe[title="Email content"]'
+      )!.contentDocument!;
+    const loaded = () => {
+      const image = frame().querySelector("img");
+
+      return Boolean(image?.complete && image.naturalWidth > 0);
+    };
+    await waitFor(async () => {
+      expect(frame().querySelector("a")).not.toBeNull();
+      expect(frame().querySelector("a")).not.toHaveAttribute("href");
+    });
+    await expect(frame().querySelector("a")).toHaveAttribute(
+      "title",
+      "https://n0rthwind-hr.example/login"
+    );
+    await expect(loaded()).toBe(false);
+    // Its attachment can't be opened or downloaded.
+    await expect(
+      canvas.queryByLabelText(/^Download payroll-statement/)
+    ).toBeNull();
+    await expect(
+      canvas.queryByRole("button", { name: /^Open payroll-statement/ })
+    ).toBeNull();
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show links, images and attachments" })
+    );
+    await waitFor(async () => {
+      expect(frame().querySelector("a")).toHaveAttribute(
+        "href",
+        "https://n0rthwind-hr.example/login"
+      );
+      expect(loaded()).toBe(true);
+    });
+    await expect(
+      canvas.getByLabelText(/^Download payroll-statement/)
+    ).toBeVisible();
+    await expect(
+      canvas.queryByRole("button", {
+        name: "Show links, images and attachments"
+      })
+    ).toBeNull();
   }
 };
 

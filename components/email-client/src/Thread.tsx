@@ -33,6 +33,7 @@ import {
   DocumentCode,
   Email,
   EmailOpenMultiple,
+  EmailShield,
   Filter,
   FolderArrowRight,
   Paperclip,
@@ -41,6 +42,8 @@ import {
   PinOff,
   Reply,
   ReplyAll,
+  Security,
+  SecurityOff,
   Send,
   Share,
   Star,
@@ -70,6 +73,7 @@ import type {
   EmailClientFolder
 } from "./types";
 import {
+  EMAIL_CLIENT_QUARANTINE_FOLDER,
   formatDetailDate,
   formatListDateTime,
   formatRecipients,
@@ -91,10 +95,13 @@ const BODY_INDENT = "42px max-md:0px";
 const Attachments = ({
   attachments = NO_ATTACHMENTS,
   heading = false,
+  blocked = false,
   ...props
 }: ViewProps & {
   attachments?: EmailClientAttachment[];
   heading?: boolean;
+  /** Withholds the files' URLs, so they can't be opened or downloaded. */
+  blocked?: boolean;
 }) => {
   const files = attachments.filter(file => file.disposition !== "inline");
   if (files.length === 0) {
@@ -117,7 +124,7 @@ const Attachments = ({
         {files.map(file => (
           <Attachment
             key={file.id}
-            uri={file.url}
+            uri={blocked ? undefined : file.url}
             name={file.filename}
             mimeType={file.mimetype}
             size={file.size}
@@ -140,6 +147,8 @@ interface MessageProps {
   onSendDraft?: () => void;
   onEditDraft?: () => void;
   onDiscardDraft?: () => void;
+  /** Blocks the body's links and images. */
+  blockContent?: boolean;
 }
 
 const Message = ({
@@ -153,7 +162,8 @@ const Message = ({
   onViewSource,
   onSendDraft,
   onEditDraft,
-  onDiscardDraft
+  onDiscardDraft,
+  blockContent
 }: MessageProps) => {
   const [discarding, setDiscarding] = useState(false);
   const mine = isSameAddress(email.sender, self);
@@ -261,7 +271,7 @@ const Message = ({
             </View>
           </View>
           <View gap="3xl" marginLeft={BODY_INDENT}>
-            <EmailBody html={email.body ?? ""} />
+            <EmailBody html={email.body ?? ""} blockContent={blockContent} />
             {draft && (onSendDraft || onEditDraft || onDiscardDraft) ? (
               <View flexDirection="row" flexWrap="wrap" gap="xl">
                 {onSendDraft ? (
@@ -316,7 +326,10 @@ const Message = ({
                 ) : null}
               </View>
             ) : null}
-            <Attachments attachments={email.attachments} />
+            <Attachments
+              attachments={email.attachments}
+              blocked={blockContent}
+            />
           </View>
         </View>
       ) : (
@@ -446,6 +459,11 @@ export interface EmailClientThreadProps extends ViewProps {
   onTogglePin?: (email: EmailClientEmail) => void;
   onMove?: (email: EmailClientEmail, folder: string) => void;
   /**
+   * Shows a Quarantine button (not in the Quarantine folder), to move a
+   * suspicious email there by hand.
+   */
+  onQuarantine?: (email: EmailClientEmail) => void;
+  /**
    * Shows a Create filter button, which opens a drawer to create a filter
    * rule starting from the sender of the last email received in the
    * conversation. Return a promise to show "Saving..." until it settles; if
@@ -498,6 +516,7 @@ export const Thread = ({
   onToggleRead,
   onTogglePin,
   onMove,
+  onQuarantine,
   onCreateFilterRule,
   onCreateFolder,
   onDelete,
@@ -521,6 +540,8 @@ export const Thread = ({
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [filtering, setFiltering] = useState(false);
+  // The quarantined email whose links and images the user chose to show.
+  const [unblockedId, setUnblockedId] = useState<string | null>(null);
 
   if (!email) {
     return (
@@ -530,6 +551,8 @@ export const Thread = ({
     );
   }
 
+  const quarantined = email.folder === EMAIL_CLIENT_QUARANTINE_FOLDER.id;
+  const blockContent = quarantined && unblockedId !== email.id;
   const isDraft = (message: EmailClientEmail) =>
     message.folder === "draft" || (draftFolder && message.id === email.id);
   const received = sorted.filter(message => !isDraft(message));
@@ -731,6 +754,14 @@ export const Thread = ({
             <Filter />
           </EmailClientIconButton>
         ) : null}
+        {onQuarantine && email.folder !== EMAIL_CLIENT_QUARANTINE_FOLDER.id ? (
+          <EmailClientIconButton
+            label="Quarantine"
+            theme="warning"
+            onPress={() => onQuarantine(email)}>
+            <Security />
+          </EmailClientIconButton>
+        ) : null}
         <View flex={1} />
         <EmailClientIconButton
           label="View source"
@@ -788,6 +819,45 @@ export const Thread = ({
             </BodyText>
           </View>
         ) : null}
+        {quarantined ? (
+          <View theme="warning" role="alert" gap="xl" marginTop="xl">
+            <View flexDirection="row" alignItems="center" gap="2xl">
+              <Text display="flex" color="primary">
+                <EmailShield
+                  aria-hidden={true}
+                  size={14}
+                  color="currentColor"
+                />
+              </Text>
+              <BodyText size="xs" color="primary" flex={1} minWidth={0}>
+                {blockContent
+                  ? "This email was flagged as suspicious, so its links, images and attachments are blocked. Don't reply with personal details unless you trust the sender."
+                  : "This email was flagged as suspicious. Don't open its links or attachments, or reply with personal details, unless you trust the sender."}
+              </BodyText>
+            </View>
+            {blockContent ? (
+              <View
+                flexDirection="row"
+                alignItems="center"
+                justifyContent="center"
+                gap="lg">
+                <Button
+                  theme="base"
+                  variant="link"
+                  size="xs"
+                  flexGrow={0}
+                  alignSelf="flex-start"
+                  marginLeft={24}
+                  onPress={() => setUnblockedId(email.id)}>
+                  <Button.Icon>
+                    <SecurityOff variant="filled" />
+                  </Button.Icon>
+                  <Button.Text>Show links, images and attachments</Button.Text>
+                </Button>
+              </View>
+            ) : null}
+          </View>
+        ) : null}
         {email.folder === "outbox" && email.sendError ? (
           <View
             theme={email.sendFailed ? "danger" : "warning"}
@@ -836,6 +906,7 @@ export const Thread = ({
                     ? () => onDiscardDraft(message)
                     : undefined
                 }
+                blockContent={blockContent}
               />
             );
           })
@@ -861,8 +932,12 @@ export const Thread = ({
                 {formatDetailDate(email.date)}
               </BodyText>
             </View>
-            <EmailBody html={email.body ?? ""} />
-            <Attachments attachments={email.attachments} heading={true} />
+            <EmailBody html={email.body ?? ""} blockContent={blockContent} />
+            <Attachments
+              attachments={email.attachments}
+              heading={true}
+              blocked={blockContent}
+            />
           </View>
         )}
       </ScrollView>

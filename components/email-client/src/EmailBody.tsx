@@ -32,7 +32,6 @@ const SHEET = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: cid: https:;">
 <base target="_blank">
 <style>
 * { box-sizing: border-box; }
@@ -56,6 +55,16 @@ ul, ol { padding-left: 20px; margin: 4px 0; }
 </style>
 `;
 
+// Remote images (and CSS backgrounds) load unless the content is blocked.
+const getPolicy = (blocked: boolean) =>
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src ${blocked ? "'none'" : "'self' data: cid: https:"};">`;
+
+// Blocked links keep their text, without an href, so they can't be
+// followed or focused.
+const BLOCKED_STYLE = `<style>
+a:not([href]) { color: inherit; text-decoration: underline dotted; cursor: not-allowed; }
+</style>`;
+
 // Theme colors for an email without its own, read from the frame element,
 // which inherits the theme's variables.
 const getPalette = (frame: HTMLElement) => {
@@ -77,6 +86,12 @@ export interface EmailBodyProps extends ViewProps {
   html: string;
   /** The frame's accessible name. */
   title?: string;
+  /**
+   * Blocks the email's images and links, such as for a suspicious email:
+   * images don't load and links can't be followed (each keeps its address
+   * as a tooltip).
+   */
+  blockContent?: boolean;
 }
 
 /**
@@ -89,12 +104,14 @@ export interface EmailBodyProps extends ViewProps {
  * The frame's sandbox leaves out `allow-scripts`, so nothing in the email
  * runs, even if it gets past the sanitizer; `allow-same-origin` only lets this
  * page measure the email's height. A Content Security Policy blocks remote
- * scripts, frames, fonts and stylesheets (remote images still load), and
+ * scripts, frames, fonts and stylesheets (remote images still load unless
+ * `blockContent` is set), and
  * links open in a new tab. On native, the email shows as plain text.
  */
 export const EmailBody = ({
   html,
   title = "Email content",
+  blockContent = false,
   ...props
 }: EmailBodyProps) => {
   const ref = useRef<HTMLIFrameElement>(null);
@@ -115,8 +132,16 @@ export const EmailBody = ({
         return;
       }
       for (const link of body.querySelectorAll("a")) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+        if (blockContent) {
+          const href = link.getAttribute("href");
+          if (href) {
+            link.title = href;
+          }
+          link.removeAttribute("href");
+        } else {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
       }
       observer?.disconnect();
       observer = new ResizeObserver(() =>
@@ -128,7 +153,7 @@ export const EmailBody = ({
     frame.addEventListener("load", handleLoad);
     // DOMPurify returns its input unchanged without a DOM, so this only runs
     // in the browser.
-    frame.srcdoc = `${SHEET}${plain ? getPalette(frame) : ""}</head><body>${DOMPurify.sanitize(
+    frame.srcdoc = `${SHEET}${getPolicy(blockContent)}${blockContent ? BLOCKED_STYLE : ""}${plain ? getPalette(frame) : ""}</head><body>${DOMPurify.sanitize(
       html,
       { USE_PROFILES: { html: true }, FORCE_BODY: true }
     )}</body></html>`;
@@ -137,7 +162,7 @@ export const EmailBody = ({
       frame.removeEventListener("load", handleLoad);
       observer?.disconnect();
     };
-  }, [html, plain, theme]);
+  }, [html, plain, theme, blockContent]);
 
   if (!isWeb) {
     return (
@@ -158,7 +183,11 @@ export const EmailBody = ({
       <iframe
         ref={ref}
         title={title}
-        sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        sandbox={
+          blockContent
+            ? "allow-same-origin"
+            : "allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        }
         style={{
           display: "block",
           width: "100%",

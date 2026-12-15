@@ -33,6 +33,7 @@ import type { IconProps } from "@cyclone-ui/icons";
 import {
   Archive,
   Email,
+  EmailShield,
   File,
   Folder,
   Inbox,
@@ -330,6 +331,7 @@ const FOLDER_ICONS: Record<string, typeof Folder> = {
   draft: File,
   outbox: Outbox,
   archive: Archive,
+  quarantine: EmailShield,
   trash: Trash
 };
 

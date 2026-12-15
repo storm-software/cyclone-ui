@@ -40,6 +40,7 @@ import {
   PinOff,
   Refresh,
   Search,
+  Security,
   Send,
   Star,
   Trash
@@ -70,6 +71,7 @@ import type {
   EmailClientFolder
 } from "./types";
 import {
+  EMAIL_CLIENT_QUARANTINE_FOLDER,
   filterEmails,
   formatListDate,
   formatListDateTime,
@@ -166,6 +168,7 @@ interface RowProps {
   onToggleRead?: (email: EmailClientEmail) => void;
   onTogglePin?: (email: EmailClientEmail) => void;
   onCreateFilter?: (email: EmailClientEmail) => void;
+  onQuarantine?: (email: EmailClientEmail) => void;
   onDelete?: (email: EmailClientEmail) => void;
 }
 
@@ -178,6 +181,7 @@ const Row = ({
   onToggleRead,
   onTogglePin,
   onCreateFilter,
+  onQuarantine,
   onDelete
 }: RowProps) => {
   const unread = hasUnread(email);
@@ -410,6 +414,7 @@ const Row = ({
       onTogglePin ||
       onToggleStar ||
       onCreateFilter ||
+      onQuarantine ||
       onDelete ? (
         <View
           position="absolute"
@@ -489,6 +494,15 @@ const Row = ({
               label="Create filter"
               onPress={() => onCreateFilter(email)}>
               <Filter />
+            </EmailClientIconButton>
+          ) : null}
+          {onQuarantine &&
+          email.folder !== EMAIL_CLIENT_QUARANTINE_FOLDER.id ? (
+            <EmailClientIconButton
+              label="Quarantine"
+              theme="warning"
+              onPress={() => onQuarantine(email)}>
+              <Security />
             </EmailClientIconButton>
           ) : null}
           {onDelete ? (
@@ -668,6 +682,11 @@ export interface EmailClientListProps
    * page; a paged consumer should sort them first before paging).
    */
   onTogglePin?: (email: EmailClientEmail) => void;
+  /**
+   * Shows a Quarantine button on hover (not in the Quarantine folder), to
+   * move a suspicious email there by hand.
+   */
+  onQuarantine?: (email: EmailClientEmail) => void;
   /** Shows a delete button on hover, which asks to confirm. */
   onDelete?: (email: EmailClientEmail) => void;
   /**
@@ -717,6 +736,7 @@ export const List = ({
   onToggleRead,
   onTogglePin,
   onDelete,
+  onQuarantine,
   onCreateFilterRule,
   folders,
   onCreateFolder,
@@ -778,6 +798,7 @@ export const List = ({
                 onToggleRead={onToggleRead}
                 onTogglePin={onTogglePin}
                 onCreateFilter={onCreateFilterRule ? setFiltering : undefined}
+                onQuarantine={onQuarantine}
                 onDelete={
                   onDelete
                     ? item => {

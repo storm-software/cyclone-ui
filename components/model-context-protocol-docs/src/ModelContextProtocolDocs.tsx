@@ -111,7 +111,7 @@ const CopyField = ({ label, value, secret = false }: CopyFieldProps) => {
   const id = useId();
 
   return (
-    <YStack gap="md">
+    <YStack gap="xl">
       <AsideTitle id={id}>{label}</AsideTitle>
       <OpenAPIPanel
         role="group"
@@ -334,10 +334,10 @@ export const ModelContextProtocolTool = ({
         minWidth={0}
         gap="5xl">
         <YStack gap="md">
-          <HeadingMediumText id={`${id}-title`} marginVertical={0}>
-            {title}
-          </HeadingMediumText>
           <XStack alignItems="center" flexWrap="wrap" gap="xl">
+            <HeadingMediumText id={`${id}-title`} marginVertical={0}>
+              {title}
+            </HeadingMediumText>
             <CodeTag>{tool.name}</CodeTag>
             {hints.map(hint => (
               <CodeTag key={hint} theme={HINT_THEMES[hint]}>

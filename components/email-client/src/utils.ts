@@ -44,10 +44,20 @@ export const EMAIL_CLIENT_SYSTEM_FOLDERS = [
   { id: "trash", name: "Trash" }
 ] as const;
 
+/**
+ * The optional folder for emails the system flagged as suspicious, listed
+ * before Trash when the sidebar's `quarantine` prop is set.
+ */
+export const EMAIL_CLIENT_QUARANTINE_FOLDER = {
+  id: "quarantine",
+  name: "Quarantine"
+} as const;
+
 /** A folder's display name, such as `Drafts` for `draft`. */
 export const getFolderName = (id: string) =>
-  EMAIL_CLIENT_SYSTEM_FOLDERS.find(folder => folder.id === id.toLowerCase())
-    ?.name ?? id.charAt(0).toUpperCase() + id.slice(1);
+  [...EMAIL_CLIENT_SYSTEM_FOLDERS, EMAIL_CLIENT_QUARANTINE_FOLDER].find(
+    folder => folder.id === id.toLowerCase()
+  )?.name ?? id.charAt(0).toUpperCase() + id.slice(1);
 
 const parseDate = (value: string) => {
   const date = new Date(value);

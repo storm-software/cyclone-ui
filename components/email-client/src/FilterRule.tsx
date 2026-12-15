@@ -653,7 +653,8 @@ export interface EmailClientFilterRuleDrawerProps {
   rule?: EmailClientFilterRule | null;
   /**
    * The folders the filter can move emails to. Sent, Drafts and the Outbox
-   * are left out. Defaults to the system folders.
+   * are left out. Defaults to the system folders; include
+   * `EMAIL_CLIENT_QUARANTINE_FOLDER` to offer Quarantine.
    */
   folders?: EmailClientFolder[];
   /**
