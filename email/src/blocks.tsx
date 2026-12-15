@@ -19,7 +19,6 @@
 import { Img, Section } from "react-email";
 import type { EmailLayoutProps } from "./components";
 import {
-  assetsUrl,
   BodyText,
   Divider,
   EyebrowText,
@@ -30,12 +29,19 @@ import {
 /** The layout props every template accepts. */
 export type BaseEmailProps = Pick<
   EmailLayoutProps,
-  "companyName" | "mode" | "footer"
+  "companyName" | "assetsUrl" | "logoUrl" | "mode" | "footer"
 >;
+
+/**
+ * Where the previews' `static/` is hosted. Empty in development, where the
+ * React Email preview server serves `src/templates/static`.
+ */
+const assetsUrl = process.env.EMAIL_ASSETS_URL ?? "";
 
 /** Shared `PreviewProps` for the React Email preview server. */
 export const previewProps = {
   companyName: "Storm Software",
+  assetsUrl,
   footer: {
     tagline: "Build faster with a design system that works everywhere.",
     links: [

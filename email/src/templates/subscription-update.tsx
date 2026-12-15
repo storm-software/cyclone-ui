@@ -63,6 +63,7 @@ export const SubscriptionUpdateEmail = ({
 
 SubscriptionUpdateEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: previewProps.footer,
   url: previewProps.url,
   userName: "Alex",

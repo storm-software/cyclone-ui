@@ -232,7 +232,7 @@ describe("public component publishing", () => {
     );
   });
 
-  it("publishes the email components as one item with their theme stylesheets", async () => {
+  it("publishes the email components as one item with their tokens as string modules", async () => {
     const { root, context } = await workspace();
     await mkdir(join(root, "email/src/components"), { recursive: true });
     await mkdir(join(root, "email/src/templates"), { recursive: true });
@@ -301,9 +301,9 @@ describe("public component publishing", () => {
       Object.fromEntries(item!.files.map(f => [f.path, f.content]))
     ).toEqual({
       "components/Button.tsx": 'import { cx } from "../theme";',
-      "css.d.ts": "declare module;",
-      "theme.ts": 'import light from "./tailwindcss/tokens-light.css?raw";',
-      "tailwindcss/tokens-light.css": "@theme {}"
+      "theme.ts": 'import light from "./tokens/tokens-light";',
+      "tokens/tokens-light.ts":
+        '// Generated from tokens-light.css by the email registry item.\nexport default "@theme {}";\n'
     });
   });
 

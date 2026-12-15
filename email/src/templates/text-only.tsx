@@ -62,6 +62,7 @@ export const TextOnlyEmail = ({ url, ...layout }: TextOnlyEmailProps) => (
 
 TextOnlyEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: {
     ...previewProps.footer,
     unsubscribeUrl: "https://stormsoftware.com/unsubscribe"

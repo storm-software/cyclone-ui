@@ -50,6 +50,7 @@ export const PasswordResetEmail = ({
 
 PasswordResetEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: previewProps.footer,
   url: previewProps.url
 } satisfies PasswordResetEmailProps;

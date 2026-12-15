@@ -33,12 +33,6 @@ import type { FooterProps } from "./Footer";
 import { Footer } from "./Footer";
 
 /**
- * Where `static/` is hosted. Empty in development, where the React Email
- * preview server serves `src/templates/static`.
- */
-export const assetsUrl = process.env.EMAIL_ASSETS_URL ?? "";
-
-/**
  * Markup only Outlook for Windows reads. React can't render a bare comment,
  * so it sits in an empty `div` (like the `mso` comments in React Email's
  * `Button`).
@@ -74,6 +68,14 @@ export interface EmailLayoutProps {
   /** The inbox preview text. */
   preview: string;
   companyName: string;
+  /**
+   * Where `static/` (the topography background tiles) is hosted. Empty, the
+   * default, suits the React Email preview server, which serves
+   * `src/templates/static`.
+   */
+  assetsUrl?: string;
+  /** The 32px square logo above the content; `static/logo.webp` by default. */
+  logoUrl?: string;
   mode?: EmailMode;
   footer?: Omit<FooterProps, "companyName">;
   children: ReactNode;
@@ -82,6 +84,8 @@ export interface EmailLayoutProps {
 export const EmailLayout = ({
   preview,
   companyName,
+  assetsUrl = "",
+  logoUrl = `${assetsUrl}/static/logo.webp`,
   mode = "light",
   footer,
   children
@@ -148,7 +152,7 @@ export const EmailLayout = ({
                 <Container className="mx-auto w-full max-w-[640px] rounded-2xl border border-solid border-hairline bg-surface">
                   <Section className="px-6 py-6">
                     <Img
-                      src={`${assetsUrl}/static/logo.webp`}
+                      src={logoUrl}
                       alt={companyName}
                       width="32"
                       height="32"

@@ -97,6 +97,7 @@ export const SubscriptionConfirmationEmail = ({
 
 SubscriptionConfirmationEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: previewProps.footer,
   heroImageUrl: previewProps.heroImageUrl,
   helpUrl: previewProps.helpUrl,

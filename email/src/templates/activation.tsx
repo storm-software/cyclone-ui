@@ -55,6 +55,7 @@ export const ActivationEmail = ({
 
 ActivationEmail.PreviewProps = {
   companyName: previewProps.companyName,
+  assetsUrl: previewProps.assetsUrl,
   footer: previewProps.footer,
   heroImageUrl: previewProps.heroImageUrl,
   url: previewProps.url
