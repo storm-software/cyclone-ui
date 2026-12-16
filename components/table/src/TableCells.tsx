@@ -19,10 +19,12 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { formatRelativeTime } from "@cyclone-ui/helpers";
 import { Close, Confirm } from "@cyclone-ui/icons";
+import type { LinkProps } from "@cyclone-ui/link";
+import { Link } from "@cyclone-ui/link";
 import type { ProgressProps } from "@cyclone-ui/progress";
 import { Progress } from "@cyclone-ui/progress";
-import { formatRelativeTime } from "@cyclone-ui/helpers";
 import type { GetProps, ThemeName } from "@tamagui/core";
 import { styled, View } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
@@ -438,5 +440,37 @@ export const TableTagsCell = ({
         </TablePill>
       )}
     </XStack>
+  );
+};
+
+export interface TableLinkCellProps extends LinkProps {
+  /**
+   * Show the text without the link: no navigation on click
+   *
+   * @defaultValue false
+   */
+  disabled?: boolean;
+}
+
+/**
+ * A link, such as to a record's page; the text defaults to the `href`. A
+ * cell with neither shows a `TableEmptyCell`.
+ */
+export const TableLinkCell = ({
+  href,
+  children = href,
+  disabled = false,
+  ...props
+}: TableLinkCellProps) => {
+  if (children == null || children === "") {
+    return <TableEmptyCell />;
+  }
+
+  return disabled ? (
+    <TableCellText>{children}</TableCellText>
+  ) : (
+    <Link size="xs" underline="hover" href={href} {...props}>
+      {children}
+    </Link>
   );
 };

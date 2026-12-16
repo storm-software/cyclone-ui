@@ -9956,6 +9956,7 @@
         "@cyclone-ui/body-text",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
+        "@cyclone-ui/link",
         "@cyclone-ui/progress"
       ],
       "files": [

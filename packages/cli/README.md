@@ -160,6 +160,13 @@ stylesheet isn't in a common place such as `src/index.css` or
 `app/globals.css`. Steps the CLI can't do are printed instead. See
 [Use Tailwind CSS with Cyclone UI](../../docs/packages/guides/tailwind.md).
 
+In a Tailwind project (the `tailwind` style, or `tailwindcss` in
+`package.json`), `init` and `add` also write `lib/utils.ts` (`src/lib/utils.ts`
+when the project has a `src` folder, the same place as shadcn/ui), which
+re-exports the [`cn`](https://www.npmjs.com/package/cn) class-name helper
+(`export { cn } from "cn";`), and add `cn` to `package.json`. An existing
+utils file is left unchanged, and `--dry-run`, `--diff`, and `--view` skip it.
+
 Registry authors add a Tailwind variant by placing `<Name>.tailwind.tsx` next to
 `<Name>.tsx` with the same exports.
 

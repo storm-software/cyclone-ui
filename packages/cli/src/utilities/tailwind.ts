@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { pathExists, resolveInside } from "./config";
 
@@ -201,4 +201,93 @@ export async function setupTailwind(
   }
 
   return { updated, todo };
+}
+
+/**
+ * Where shadcn/ui keeps its class-name helper (`@/lib/utils`): under `src/`
+ * when the project has one, otherwise at the root.
+ *
+ * @returns The path relative to `root`.
+ */
+export async function utilsFile(root: string): Promise<string> {
+  return (await pathExists(resolve(root, "src")))
+    ? "src/lib/utils.ts"
+    : "lib/utils.ts";
+}
+
+/** `cn` merges class names (clsx + tailwind-merge in one package). */
+export const UTILS_CONTENT = 'export { cn } from "cn";\n';
+
+/** The `cn` version range added to `package.json`. */
+export const CN_VERSION = "^0.5.2";
+
+interface PackageJson {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+}
+
+/**
+ * Whether the project uses Tailwind CSS: the `tailwind` Cyclone style, or
+ * `tailwindcss` listed in `package.json`.
+ */
+export async function usesTailwind(
+  root: string,
+  style?: "tamagui" | "tailwind"
+): Promise<boolean> {
+  if (style === "tailwind") return true;
+
+  const packagePath = resolve(root, "package.json");
+  if (!(await pathExists(packagePath))) return false;
+
+  const packageJson = JSON.parse(
+    await readFile(packagePath, "utf8")
+  ) as PackageJson;
+
+  return Boolean(
+    packageJson.dependencies?.tailwindcss ??
+    packageJson.devDependencies?.tailwindcss
+  );
+}
+
+/**
+ * Write the {@link utilsFile} helper (`cn`) and add `cn` to `package.json` in a
+ * Tailwind project. An existing utils file is left alone.
+ *
+ * @returns Files that were changed, relative to `root`.
+ */
+export async function setupTailwindUtils(
+  root: string,
+  style?: "tamagui" | "tailwind"
+): Promise<string[]> {
+  if (!(await usesTailwind(root, style))) return [];
+
+  const updated: string[] = [];
+  const file = await utilsFile(root);
+  const utilsPath = resolveInside(root, file);
+  if (!(await pathExists(utilsPath))) {
+    await mkdir(dirname(utilsPath), { recursive: true });
+    await writeFile(utilsPath, UTILS_CONTENT, "utf8");
+    updated.push(file);
+  }
+
+  const packagePath = resolve(root, "package.json");
+  if (await pathExists(packagePath)) {
+    const packageJson = JSON.parse(
+      await readFile(packagePath, "utf8")
+    ) as PackageJson;
+    if (!packageJson.dependencies?.cn && !packageJson.devDependencies?.cn) {
+      packageJson.dependencies = {
+        ...packageJson.dependencies,
+        cn: CN_VERSION
+      };
+      await writeFile(
+        packagePath,
+        `${JSON.stringify(packageJson, null, 2)}\n`,
+        "utf8"
+      );
+      updated.push("package.json");
+    }
+  }
+
+  return updated;
 }

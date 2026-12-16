@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -10,7 +10,11 @@ import {
   writeConfig
 } from "../../../src/utilities/config";
 
-vi.mock("shell-shock:console", () => ({ write: vi.fn(), success: vi.fn() }));
+vi.mock("shell-shock:console", () => ({
+  write: vi.fn(),
+  writeLine: vi.fn(),
+  success: vi.fn()
+}));
 vi.mock("../../../src/utilities/registry", async importOriginal => ({
   ...(await importOriginal<object>()),
   registryClient: () => ({
@@ -78,5 +82,41 @@ describe("RSC command options", () => {
       readFile(join(cwd, "components/button/Button.tsx"), "utf8")
     ).rejects.toMatchObject({ code: "ENOENT" });
     expect((await readConfig(cwd))?.components).toEqual({});
+  });
+});
+
+describe("Tailwind utils", () => {
+  it("writes lib/utils.ts and adds cn when the project uses tailwindcss", async () => {
+    const cwd = await project();
+    await writeFile(
+      join(cwd, "package.json"),
+      JSON.stringify({ devDependencies: { tailwindcss: "^4.0.0" } })
+    );
+    await writeConfig(cwd, createConfig());
+    await add({ cwd, silent: true }, ["button"]);
+
+    expect(await readFile(join(cwd, "lib/utils.ts"), "utf8")).toBe(
+      'export { cn } from "cn";\n'
+    );
+    expect(
+      JSON.parse(await readFile(join(cwd, "package.json"), "utf8")).dependencies
+        .cn
+    ).toBeDefined();
+  });
+
+  it("skips the helper on dry runs and in non-Tailwind projects", async () => {
+    const tailwind = await project();
+    await writeConfig(tailwind, createConfig({ style: "tailwind" }));
+    await add({ cwd: tailwind, dryRun: true, silent: true }, ["button"]);
+    await expect(
+      readFile(join(tailwind, "lib/utils.ts"), "utf8")
+    ).rejects.toThrow();
+
+    const plain = await project();
+    await writeConfig(plain, createConfig());
+    await add({ cwd: plain, silent: true }, ["button"]);
+    await expect(
+      readFile(join(plain, "lib/utils.ts"), "utf8")
+    ).rejects.toThrow();
   });
 });

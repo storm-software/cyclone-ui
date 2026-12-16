@@ -18,7 +18,7 @@
 
 import type { CommandMetadata } from "@shell-shock/core";
 import { resolve } from "node:path";
-import { write } from "shell-shock:console";
+import { write, writeLine } from "shell-shock:console";
 import { COMPONENT_PROTECTION_RULE } from "../../utilities/agent-guidance";
 import {
   applyInstallPlan,
@@ -28,6 +28,7 @@ import {
 } from "../../utilities/components";
 import { requireConfig } from "../../utilities/config";
 import { registryClient } from "../../utilities/registry";
+import { setupTailwindUtils } from "../../utilities/tailwind";
 
 export const metadata = {
   title: "Add",
@@ -99,6 +100,16 @@ async function handler(
     overwrite: options.overwrite,
     dryRun
   });
+
+  // Tailwind projects get the `cn` class-name helper.
+  if (!dryRun) {
+    const utils = await setupTailwindUtils(root, config.style);
+    if (!options.silent) {
+      for (const file of utils) {
+        writeLine(`Added the cn class-name helper in ${file}.`);
+      }
+    }
+  }
 }
 
 export default handler;

@@ -4,7 +4,9 @@ import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   enableTailwindOption,
-  setupTailwind
+  setupTailwind,
+  setupTailwindUtils,
+  UTILS_CONTENT
 } from "../../src/utilities/tailwind";
 
 const directories: string[] = [];
@@ -132,5 +134,54 @@ describe("setupTailwind", () => {
         'Add @import "@cyclone-ui/tokens/tailwind.css"; before @import "tailwindcss"; to the app stylesheet.'
       ]
     });
+  });
+});
+
+describe("setupTailwindUtils", () => {
+  it("writes the cn helper and dependency for the tailwind style", async () => {
+    const root = await project({ "package.json": "{}" });
+
+    expect(await setupTailwindUtils(root, "tailwind")).toEqual([
+      "lib/utils.ts",
+      "package.json"
+    ]);
+    expect(await readFile(join(root, "lib/utils.ts"), "utf8")).toBe(
+      UTILS_CONTENT
+    );
+    expect(
+      JSON.parse(await readFile(join(root, "package.json"), "utf8"))
+    ).toEqual({ dependencies: { cn: expect.any(String) } });
+    expect(await setupTailwindUtils(root, "tailwind")).toEqual([]);
+  });
+
+  it("detects tailwindcss in package.json and keeps an existing helper", async () => {
+    const root = await project({
+      "package.json": JSON.stringify({ dependencies: { tailwindcss: "^4" } }),
+      "lib/utils.ts": "export const cn = () => '';\n"
+    });
+
+    expect(await setupTailwindUtils(root)).toEqual(["package.json"]);
+    expect(await readFile(join(root, "lib/utils.ts"), "utf8")).toBe(
+      "export const cn = () => '';\n"
+    );
+  });
+
+  it("uses src/lib/utils.ts when the project has a src folder", async () => {
+    const root = await project({ "src/index.css": "", "package.json": "{}" });
+
+    expect(await setupTailwindUtils(root, "tailwind")).toEqual([
+      "src/lib/utils.ts",
+      "package.json"
+    ]);
+    expect(await readFile(join(root, "src/lib/utils.ts"), "utf8")).toBe(
+      UTILS_CONTENT
+    );
+  });
+
+  it("does nothing without Tailwind", async () => {
+    const root = await project({ "package.json": "{}" });
+
+    expect(await setupTailwindUtils(root, "tamagui")).toEqual([]);
+    expect(await readFile(join(root, "package.json"), "utf8")).toBe("{}");
   });
 });

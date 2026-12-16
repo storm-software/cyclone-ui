@@ -22,6 +22,7 @@
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
     "@cyclone-ui/progress": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/stacks": "catalog:",

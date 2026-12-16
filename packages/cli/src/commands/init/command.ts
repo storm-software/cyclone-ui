@@ -33,7 +33,7 @@ import {
   writeConfig
 } from "../../utilities/config";
 import { registryClient } from "../../utilities/registry";
-import { setupTailwind } from "../../utilities/tailwind";
+import { setupTailwind, setupTailwindUtils } from "../../utilities/tailwind";
 
 export const metadata = {
   title: "Initialize",
@@ -100,11 +100,16 @@ async function handler(
     config.style === "tailwind"
       ? await setupTailwind(root, options.css)
       : undefined;
+  // Tailwind projects get the `cn` class-name helper.
+  const utils = await setupTailwindUtils(root, config.style);
 
   if (!options.silent) {
     success(`Initialized Cyclone UI in ${root}.`);
     for (const file of tailwind?.updated ?? []) {
       writeLine(`Set up Tailwind CSS in ${file}.`);
+    }
+    for (const file of utils) {
+      writeLine(`Added the cn class-name helper in ${file}.`);
     }
     for (const step of tailwind?.todo ?? []) {
       writeLine(`To do: ${step}`);

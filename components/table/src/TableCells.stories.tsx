@@ -26,6 +26,7 @@ import {
   TableCellText,
   TableDateCell,
   TableEmptyCell,
+  TableLinkCell,
   TableNumberCell,
   TableProgressCell,
   TableStatusCell,
@@ -70,6 +71,7 @@ const meta = {
     TableDateCell,
     TableProgressCell,
     TableTagsCell,
+    TableLinkCell,
     TableEmptyCell
   } as Record<string, any>,
   tags: ["autodocs"]
@@ -315,6 +317,37 @@ export const TagsCell: Story = {
 
     await expect(canvas.getByText("+2")).toBeVisible();
     await expect(canvas.queryByText("DevOps")).not.toBeInTheDocument();
+  }
+};
+
+export const LinkCell: Story = {
+  render: () => (
+    <Examples
+      rows={{
+        'href="/invoices/1042"': (
+          <TableLinkCell href="/invoices/1042">INV-1042</TableLinkCell>
+        ),
+        'href="https://stormsoftware.com" external': (
+          <TableLinkCell href="https://stormsoftware.com" external={true} />
+        ),
+        disabled: (
+          <TableLinkCell href="/invoices/1043" disabled={true}>
+            INV-1043
+          </TableLinkCell>
+        ),
+        "(no href)": <TableLinkCell />
+      }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(
+      canvas.getByRole("link", { name: "INV-1042" })
+    ).toHaveAttribute("href", "/invoices/1042");
+    await expect(
+      canvas.queryByRole("link", { name: "INV-1043" })
+    ).not.toBeInTheDocument();
   }
 };
 

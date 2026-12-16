@@ -7828,6 +7828,9 @@ importers:
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
+      '@cyclone-ui/link':
+        specifier: workspace:*
+        version: link:../link
       '@cyclone-ui/progress':
         specifier: workspace:*
         version: link:../progress
