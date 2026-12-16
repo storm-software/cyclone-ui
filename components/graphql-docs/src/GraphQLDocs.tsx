@@ -38,6 +38,9 @@ import { Link } from "@cyclone-ui/link";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { CodeTag, DataColorTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
+  ApiDocsColumns,
+  DocsHeading,
+  DownloadSpecButton,
   OpenAPIPanel,
   OpenAPISection,
   OpenAPITypeLinksContext,
@@ -393,9 +396,11 @@ const OperationView = ({
         <YStack gap="4xl">
           <YStack gap="md">
             <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-              <HeadingMediumText id={`${id}-title`} marginVertical={0}>
-                {field.name}
-              </HeadingMediumText>
+              <DocsHeading id={`${id}-title`}>
+                <HeadingMediumText id={`${id}-title`} marginVertical={0}>
+                  {field.name}
+                </HeadingMediumText>
+              </DocsHeading>
               {field.isDeprecated ? (
                 <CodeTag theme="warning">DEPRECATED</CodeTag>
               ) : null}
@@ -516,9 +521,7 @@ const OperationView = ({
         <YStack gap="2xl">
           <AsideTitle>Example Response</AsideTitle>
           <CodeBlock allowCopy={true} margin={0}>
-            <Code lang="json">
-              {JSON.stringify(example.response, null, 2)}
-            </Code>
+            <Code lang="json">{JSON.stringify(example.response, null, 2)}</Code>
           </CodeBlock>
         </YStack>
       </YStack>
@@ -599,6 +602,8 @@ export interface GraphQLDocsProps extends GetProps<typeof GraphQLDocsFrame> {
   hideInfo?: boolean;
   /** Show a "Try it" button on queries and mutations when there is an `endpoint`. @defaultValue true */
   playground?: boolean;
+  /** Pin a table of contents of the operation kinds and fields to the right. */
+  tableOfContents?: boolean;
 }
 
 const GraphQLDocsImpl = ({
@@ -608,6 +613,7 @@ const GraphQLDocsImpl = ({
   endpoint,
   hideInfo = false,
   playground = true,
+  tableOfContents = false,
   ...props
 }: GraphQLDocsProps) => {
   const operations = useMemo(
@@ -618,54 +624,95 @@ const GraphQLDocsImpl = ({
     () => getTypeLinks(introspection, operations),
     [introspection, operations]
   );
+  const contents = useMemo(
+    () =>
+      tableOfContents
+        ? (["query", "mutation", "subscription"] as const).flatMap(kind => {
+            const items = operations.filter(item => item.kind === kind);
+            if (items.length === 0) {
+              return [];
+            }
+
+            return [
+              { title: KIND_TITLES[kind], url: `#${kind}`, depth: 2 },
+              ...items.map(entry => ({
+                title: entry.field.name,
+                url: `#${entry.id}`,
+                depth: 3
+              }))
+            ];
+          })
+        : undefined,
+    [operations, tableOfContents]
+  );
 
   return (
     <OpenAPITypeLinksContext.Provider value={links}>
-      <GraphQLDocsFrame {...props}>
-        {hideInfo ? null : (
-          <YStack render="header" gap="md">
-            <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-              <HeadingTitleText marginVertical={0}>{title}</HeadingTitleText>
-              {endpoint ? <CodeTag>{endpoint}</CodeTag> : null}
-            </XStack>
-            <Markdown
-              source={description ?? introspection.__schema.description}
-            />
-          </YStack>
-        )}
-        {(["query", "mutation", "subscription"] as const).map(kind => {
-          const items = operations.filter(item => item.kind === kind);
-          if (items.length === 0) {
-            return null;
-          }
-
-          return (
-            <YStack
-              key={kind}
-              render="section"
-              aria-label={KIND_TITLES[kind]}
-              gap="7xl">
-              <HeadingLargeText marginVertical={0}>
-                {KIND_TITLES[kind]}
-              </HeadingLargeText>
-              {items.map((entry, index) => (
-                <YStack
-                  key={entry.id}
-                  paddingTop={index > 0 ? "7xl" : 0}
-                  borderTopWidth={index > 0 ? 1 : 0}
-                  borderColor="hairline">
-                  <OperationView
-                    introspection={introspection}
-                    entry={entry}
-                    endpoint={endpoint}
-                    playground={playground}
-                  />
-                </YStack>
-              ))}
+      <ApiDocsColumns items={contents}>
+        <GraphQLDocsFrame {...props}>
+          {hideInfo ? null : (
+            <YStack render="header" gap="md">
+              <XStack width="100%" alignItems="center" gap="3xl">
+                <XStack
+                  alignItems="center"
+                  flex={1}
+                  minWidth={0}
+                  flexWrap="wrap"
+                  gap="3xl">
+                  <DocsHeading id="api-title">
+                    <HeadingTitleText id="api-title" marginVertical={0}>
+                      {title}
+                    </HeadingTitleText>
+                  </DocsHeading>
+                  {endpoint ? <CodeTag>{endpoint}</CodeTag> : null}
+                </XStack>
+                <DownloadSpecButton
+                  spec={introspection}
+                  name={title}
+                  label="Download GraphQL schema"
+                />
+              </XStack>
+              <Markdown
+                source={description ?? introspection.__schema.description}
+              />
             </YStack>
-          );
-        })}
-      </GraphQLDocsFrame>
+          )}
+          {(["query", "mutation", "subscription"] as const).map(kind => {
+            const items = operations.filter(item => item.kind === kind);
+            if (items.length === 0) {
+              return null;
+            }
+
+            return (
+              <YStack
+                key={kind}
+                render="section"
+                aria-label={KIND_TITLES[kind]}
+                gap="7xl">
+                <DocsHeading id={kind}>
+                  <HeadingLargeText id={kind} marginVertical={0}>
+                    {KIND_TITLES[kind]}
+                  </HeadingLargeText>
+                </DocsHeading>
+                {items.map((entry, index) => (
+                  <YStack
+                    key={entry.id}
+                    paddingTop={index > 0 ? "7xl" : 0}
+                    borderTopWidth={index > 0 ? 1 : 0}
+                    borderColor="hairline">
+                    <OperationView
+                      introspection={introspection}
+                      entry={entry}
+                      endpoint={endpoint}
+                      playground={playground}
+                    />
+                  </YStack>
+                ))}
+              </YStack>
+            );
+          })}
+        </GraphQLDocsFrame>
+      </ApiDocsColumns>
     </OpenAPITypeLinksContext.Provider>
   );
 };

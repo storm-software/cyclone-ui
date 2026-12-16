@@ -45,12 +45,44 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const WithTableOfContents: Story = {
+  args: { tableOfContents: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole("navigation", { name: "Table of contents" });
+
+    await expect(
+      within(nav).getByRole("link", { name: "Projects" })
+    ).toHaveAttribute("href", "#tag-projects");
+    await expect(
+      within(nav).getByRole("link", { name: "Receive Project Events" })
+    ).toHaveAttribute("href", "#receiveProjectEvents");
+    await expect(
+      canvas.getByRole("article", { name: "Receive Project Events" })
+    ).toHaveAttribute("id", "receiveProjectEvents");
+    const bounds = (element: HTMLElement): { left: number; right: number } =>
+      (
+        element as {
+          getBoundingClientRect: () => { left: number; right: number };
+        }
+      ).getBoundingClientRect();
+
+    await expect(
+      bounds(canvas.getByRole("article", { name: "Receive Project Events" }))
+        .right
+    ).toBeLessThan(bounds(nav).left);
+  }
+};
+
 export const Base: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     await expect(
       canvas.getByRole("heading", { name: "Launchpad Events" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Download AsyncAPI specification" })
     ).toBeVisible();
     for (const name of ["Projects", "Logs", "Builds"]) {
       await expect(canvas.getByRole("region", { name })).toBeVisible();

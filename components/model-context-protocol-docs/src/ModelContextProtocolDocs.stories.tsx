@@ -49,12 +49,45 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const WithTableOfContents: Story = {
+  args: { tableOfContents: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole("navigation", { name: "Table of contents" });
+
+    await expect(
+      within(nav).getByRole("link", { name: "Connect" })
+    ).toHaveAttribute("href", "#connect-title");
+    await expect(
+      within(nav).getByRole("link", { name: "Get Deployment" })
+    ).toHaveAttribute("href", "#tool-get_deployment");
+    await expect(
+      canvas.getByRole("article", { name: "Get Deployment" })
+    ).toHaveAttribute("id", "tool-get_deployment");
+    const bounds = (element: HTMLElement): { left: number; right: number } =>
+      (
+        element as {
+          getBoundingClientRect: () => { left: number; right: number };
+        }
+      ).getBoundingClientRect();
+
+    await expect(
+      bounds(canvas.getByRole("article", { name: "Get Deployment" })).right
+    ).toBeLessThan(bounds(nav).left);
+  }
+};
+
 export const Base: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     await expect(
       canvas.getByRole("heading", { name: "Launchpad MCP Server" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", {
+        name: "Download MCP server specification"
+      })
     ).toBeVisible();
     await expect(canvas.getByRole("region", { name: "Connect" })).toBeVisible();
     await expect(
@@ -84,7 +117,9 @@ export const Connection: StoryObj<typeof ModelContextProtocolConnection> = {
     await expect(oauth).not.toHaveTextContent("mcp_secret_");
 
     const bearer = canvas.getByRole("region", { name: "Bearer Token" });
-    await expect(bearer).toHaveTextContent('"Authorization": "Bearer lp_yourkey"');
+    await expect(bearer).toHaveTextContent(
+      '"Authorization": "Bearer lp_yourkey"'
+    );
     await userEvent.click(
       within(bearer).getByRole("tab", { name: "Claude Code" })
     );
@@ -103,7 +138,9 @@ export const OpenServer: StoryObj<typeof ModelContextProtocolConnection> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await expect(canvas.queryByRole("region", { name: "OAuth 2.0" })).toBeNull();
+    await expect(
+      canvas.queryByRole("region", { name: "OAuth 2.0" })
+    ).toBeNull();
     await expect(canvasElement).not.toHaveTextContent("Authorization");
   }
 };
@@ -111,9 +148,7 @@ export const OpenServer: StoryObj<typeof ModelContextProtocolConnection> = {
 export const Tool: StoryObj<typeof ModelContextProtocolTool> = {
   render: () => (
     <ModelContextProtocolTool
-      tool={exampleDocument.tools.find(
-        item => item.name === "get_deployment"
-      )!}
+      tool={exampleDocument.tools.find(item => item.name === "get_deployment")!}
     />
   ),
   play: async ({ canvasElement }) => {

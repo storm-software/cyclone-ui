@@ -139,14 +139,14 @@ const SPRING_CONFIG = { stiffness: 300, damping: 35, mass: 0.8 };
 // First-render size until the strip is measured (avoids Recharts' -1 warning)
 const MINI_CHART_SIZE = { width: 320, height: 56 };
 
-const DIM_STYLE: CSSProperties = {
+const DIM_STYLE = {
   position: "absolute",
   top: 0,
   bottom: 0,
   pointerEvents: "none",
   backgroundColor: "color-mix(in oklab, var(--elevated) 70%, transparent)",
   backdropFilter: "blur(2px)"
-};
+} as const satisfies CSSProperties;
 
 // ─── Pointer-capture drag ───────────────────────────────────────────────────
 // setPointerCapture routes every pointer event to the originating element, so

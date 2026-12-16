@@ -47,12 +47,43 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const WithTableOfContents: Story = {
+  args: { tableOfContents: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole("navigation", { name: "Table of contents" });
+
+    await expect(
+      within(nav).getByRole("link", { name: "Queries" })
+    ).toHaveAttribute("href", "#query");
+    await expect(
+      within(nav).getByRole("link", { name: "customer" })
+    ).toHaveAttribute("href", "#query-customer");
+    await expect(
+      canvas.getByRole("article", { name: "customer" })
+    ).toHaveAttribute("id", "query-customer");
+    const bounds = (element: HTMLElement): { left: number; right: number } =>
+      (
+        element as {
+          getBoundingClientRect: () => { left: number; right: number };
+        }
+      ).getBoundingClientRect();
+
+    await expect(
+      bounds(canvas.getByRole("article", { name: "customer" })).right
+    ).toBeLessThan(bounds(nav).left);
+  }
+};
+
 export const Base: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     await expect(
       canvas.getByRole("heading", { name: "Store API" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Download GraphQL schema" })
     ).toBeVisible();
     for (const name of ["Queries", "Mutations", "Subscriptions"]) {
       await expect(canvas.getByRole("region", { name })).toBeVisible();

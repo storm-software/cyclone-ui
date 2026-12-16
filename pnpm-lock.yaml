@@ -5808,6 +5808,9 @@ importers:
 
   components/openapi-docs:
     dependencies:
+      '@cyclone-ui/anchor':
+        specifier: workspace:*
+        version: link:../anchor
       '@cyclone-ui/body-text':
         specifier: workspace:*
         version: link:../body-text
@@ -5829,6 +5832,9 @@ importers:
       '@cyclone-ui/heading-text':
         specifier: workspace:*
         version: link:../heading-text
+      '@cyclone-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@cyclone-ui/inline-code-text':
         specifier: workspace:*
         version: link:../inline-code-text
@@ -5841,6 +5847,9 @@ importers:
       '@cyclone-ui/modal':
         specifier: workspace:*
         version: link:../modal
+      '@cyclone-ui/table-of-contents':
+        specifier: workspace:*
+        version: link:../table-of-contents
       '@cyclone-ui/text-area':
         specifier: workspace:*
         version: link:../text-area

@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { TableOfContents } from "./TableOfContents";
 
 const items = [
@@ -49,7 +50,24 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Base: Story = {};
+export const Base: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const toggle = canvas.getByRole("button", {
+      name: "Collapse table of contents"
+    });
+
+    await expect(canvas.getByRole("link", { name: "Overview" })).toBeVisible();
+    await userEvent.click(toggle);
+    await expect(canvas.queryByRole("link", { name: "Overview" })).toBeNull();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Expand table of contents" })
+    );
+    await waitFor(() =>
+      expect(canvas.getByRole("link", { name: "Overview" })).toBeVisible()
+    );
+  }
+};
 
 export const ScrollTracking: Story = {
   parameters: { layout: "fullscreen" },
@@ -57,17 +75,13 @@ export const ScrollTracking: Story = {
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "minmax(240px, 300px) minmax(0, 1fr)",
+        gridTemplateColumns: "minmax(0, 1fr) minmax(240px, 300px)",
         gap: 56,
         width: "min(920px, 100vw)",
         height: 560,
         padding: 40,
         overflowY: "auto"
       }}>
-      <aside style={{ position: "sticky", top: 0, alignSelf: "start" }}>
-        <TableOfContents {...args} />
-      </aside>
-
       <main style={{ minWidth: 0 }}>
         <section style={{ minHeight: 380 }}>
           <h2 id="overview">Overview</h2>
@@ -93,6 +107,9 @@ export const ScrollTracking: Story = {
           <p>Render structured content using the application theme.</p>
         </section>
       </main>
+      <aside style={{ position: "sticky", top: 0, alignSelf: "start" }}>
+        <TableOfContents {...args} />
+      </aside>
     </div>
   )
 };

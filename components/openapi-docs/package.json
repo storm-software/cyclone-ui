@@ -2,7 +2,7 @@
   "name": "@cyclone-ui/openapi-docs",
   "version": "0.0.11",
   "type": "module",
-  "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation.",
+  "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation. Set tableOfContents to pin the tags and operations to the right.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
@@ -18,6 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/anchor": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/code-block": "workspace:*",
@@ -25,10 +26,12 @@
     "@cyclone-ui/field": "workspace:*",
     "@cyclone-ui/form": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/inline-code-text": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/markdown-editor": "workspace:*",
     "@cyclone-ui/modal": "workspace:*",
+    "@cyclone-ui/table-of-contents": "workspace:*",
     "@cyclone-ui/text-area": "workspace:*",
     "@cyclone-ui/toggle": "workspace:*",
     "@cyclone-ui/toggle-group": "workspace:*",

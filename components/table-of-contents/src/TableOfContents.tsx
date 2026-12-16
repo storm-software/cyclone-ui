@@ -19,7 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { List } from "@cyclone-ui/icons";
+import { List, MenuUnfoldRight } from "@cyclone-ui/icons";
 import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, View } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
@@ -36,6 +36,26 @@ const RAIL_CURVE_RADIUS = 8;
 const ACTIVE_MARKER_SIZE = 7;
 const MOTION_DURATION = 240;
 const MOTION_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+// `grid-template-rows` interpolates an auto height. A CSS `height` transition cannot.
+const TABLE_OF_CONTENTS_MOTION = `
+.table-of-contents-panel { display: grid !important; grid-template-rows: 0fr; min-height: 0 !important; transition: grid-template-rows ${MOTION_DURATION}ms ${MOTION_EASING}; }
+.table-of-contents-panel[data-open="true"] { grid-template-rows: 1fr; }
+.table-of-contents-panel-clip { min-height: 0 !important; overflow: hidden !important; }
+.table-of-contents-heading { background-color: transparent !important; color: var(--subtle); transition: background-color 160ms ease, color 160ms ease; }
+@media (hover: hover) {
+  .table-of-contents-heading:hover { color: var(--subtle-hovered); }
+}
+.table-of-contents-heading:focus-visible,
+.table-of-contents-heading:active { color: var(--primary); }
+.table-of-contents-heading:active { background-color: var(--surface-active) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .table-of-contents-panel, .table-of-contents-heading { transition: none; }
+}
+`;
+
+const HEADING_COLOR =
+  "subtle group-hover/tableOfContentsHeading:primary group-press/tableOfContentsHeading:primary group-focus-visible/tableOfContentsHeading:primary";
 
 interface BrowserElement {
   getBoundingClientRect: () => { top: number };
@@ -132,20 +152,30 @@ const TableOfContentsFrame = styled(YStack, {
   render: "nav",
   width: "100%",
   minWidth: 240,
-  maxWidth: 360,
-  gap: "3xl"
+  maxWidth: 360
 });
 
 const TableOfContentsHeading = styled(XStack, {
+  render: "button",
   alignItems: "center",
   gap: "3xl",
-  minHeight: "7xl"
+  width: "100%",
+  minHeight: "7xl",
+  padding: 0,
+  borderWidth: 0,
+  backgroundColor: "transparent",
+  cursor: "pointer",
+  borderRadius: "xs",
+  outlineWidth: "focus-visible:0px",
+  boxShadow: "focus-visible:ring-subtle",
+  transition: "160ms"
 });
 
 const TableOfContentsHeadingText = styled(BodyText, {
   render: "span",
-  color: "subtle",
-  fontWeight: "normal"
+  color: HEADING_COLOR,
+  fontWeight: "normal",
+  transition: "160ms"
 });
 
 const TableOfContentsItems = styled(View, {
@@ -558,7 +588,7 @@ export function useActiveTableOfContentsItem(
       const activationLine = Math.min(browserWindow.innerHeight * 0.35, 180);
       let next = targets[0];
       const atEnd = !!scroller && isScrolledToEnd(scroller);
-      // eslint-disable-next-line react/set-state-in-effect
+
       setScrolledToEnd(atEnd);
 
       // The last headings can't scroll up to the activation line, so the
@@ -576,7 +606,7 @@ export function useActiveTableOfContentsItem(
       }
 
       if (next) {
-        // eslint-disable-next-line react/set-state-in-effect
+
         setActiveUrl(current => (current === next.url ? current : next.url));
       }
     };
@@ -624,6 +654,7 @@ export const TableOfContents = createStyledHOC(
     const { activeIndex, scrolledToEnd, setActiveUrl } =
       useActiveTableOfContentsItem(items);
     const prefersReducedMotion = usePrefersReducedMotion();
+    const [expanded, setExpanded] = useState(true);
     const minDepth = items.length ? Math.min(...items.map(getItemDepth)) : 0;
     const activePathIndexes = useMemo(() => {
       const result = new Set([activeIndex]);
@@ -648,45 +679,81 @@ export const TableOfContents = createStyledHOC(
         ref={forwardedRef}
         aria-label="Table of contents"
         {...props}>
-        <TableOfContentsHeading>
-          <List aria-hidden={true} color="subtle" size="5xl" />
+        <TableOfContentsHeading
+          group="tableOfContentsHeading"
+          // A styled stack does not type `type`; a button defaults to submit.
+          {...({ type: "button" } as object)}
+          className="table-of-contents-heading"
+          aria-expanded={expanded}
+          aria-label={
+            expanded ? "Collapse table of contents" : "Expand table of contents"
+          }
+          onPress={() => setExpanded(current => !current)}>
+          {expanded ? (
+            <List aria-hidden={true} color="currentColor" size="5xl" />
+          ) : (
+            <MenuUnfoldRight
+              aria-hidden={true}
+              color="currentColor"
+              size="5xl"
+            />
+          )}
           <TableOfContentsHeadingText>{children}</TableOfContentsHeadingText>
         </TableOfContentsHeading>
 
-        <TableOfContentsItems>
-          <TableOfContentsRail
-            items={items}
-            activeIndex={activeIndex}
-            minDepth={minDepth}
-            prefersReducedMotion={prefersReducedMotion}
-            scrolledToEnd={scrolledToEnd}
-          />
+        {Platform.OS === "web" ? (
+          <style>{TABLE_OF_CONTENTS_MOTION}</style>
+        ) : null}
+        {Platform.OS === "web" || expanded ? (
+          <View
+            className="table-of-contents-panel"
+            data-open={expanded ? "true" : undefined}
+            width="100%">
+            <View
+              className="table-of-contents-panel-clip"
+              width="100%"
+              pointerEvents={expanded ? "auto" : "none"}
+              {...{ inert: !expanded }}
+              aria-hidden={expanded ? undefined : true}>
+              <TableOfContentsItems marginTop="3xl">
+                <TableOfContentsRail
+                  items={items}
+                  activeIndex={activeIndex}
+                  minDepth={minDepth}
+                  prefersReducedMotion={prefersReducedMotion}
+                  scrolledToEnd={scrolledToEnd}
+                />
 
-          <TableOfContentsList style={{ listStyle: "none" }}>
-            {items.map((item, index) => {
-              const depth = getItemDepth(item) - minDepth;
-              const active = index === activeIndex;
+                <TableOfContentsList style={{ listStyle: "none" }}>
+                  {items.map((item, index) => {
+                    const depth = getItemDepth(item) - minDepth;
+                    const active = index === activeIndex;
 
-              return (
-                // eslint-disable-next-line react/no-array-index-key
-                <TableOfContentsListItem key={`${item.url}-${index}`}>
-                  <TableOfContentsLink
-                    group="tableOfContentsItem"
-                    href={item.url}
-                    aria-current={active ? "location" : undefined}
-                    paddingLeft={RAIL_LEFT + depth * LEVEL_INDENT + LABEL_GAP}
-                    onPress={() => setActiveUrl(item.url)}>
-                    <TableOfContentsLinkText
-                      active={activePathIndexes.has(index)}
-                      reducedMotion={prefersReducedMotion}>
-                      {item.title}
-                    </TableOfContentsLinkText>
-                  </TableOfContentsLink>
-                </TableOfContentsListItem>
-              );
-            })}
-          </TableOfContentsList>
-        </TableOfContentsItems>
+                    return (
+                      // eslint-disable-next-line react/no-array-index-key
+                      <TableOfContentsListItem key={`${item.url}-${index}`}>
+                        <TableOfContentsLink
+                          group="tableOfContentsItem"
+                          href={item.url}
+                          aria-current={active ? "location" : undefined}
+                          paddingLeft={
+                            RAIL_LEFT + depth * LEVEL_INDENT + LABEL_GAP
+                          }
+                          onPress={() => setActiveUrl(item.url)}>
+                          <TableOfContentsLinkText
+                            active={activePathIndexes.has(index)}
+                            reducedMotion={prefersReducedMotion}>
+                            {item.title}
+                          </TableOfContentsLinkText>
+                        </TableOfContentsLink>
+                      </TableOfContentsListItem>
+                    );
+                  })}
+                </TableOfContentsList>
+              </TableOfContentsItems>
+            </View>
+          </View>
+        ) : null}
       </TableOfContentsFrame>
     );
   },

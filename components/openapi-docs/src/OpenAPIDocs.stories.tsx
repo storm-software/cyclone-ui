@@ -45,6 +45,34 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+export const WithTableOfContents: Story = {
+  args: { tableOfContents: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole("navigation", { name: "Table of contents" });
+
+    await expect(
+      within(nav).getByRole("link", { name: "Deployments" })
+    ).toHaveAttribute("href", "#tag-deployments");
+    await expect(
+      within(nav).getByRole("link", { name: "Create a deployment" })
+    ).toHaveAttribute("href", "#createdeployment");
+    await expect(
+      canvas.getByRole("article", { name: "Create a deployment" })
+    ).toHaveAttribute("id", "createdeployment");
+    const bounds = (element: HTMLElement): { left: number; right: number } =>
+      (
+        element as {
+          getBoundingClientRect: () => { left: number; right: number };
+        }
+      ).getBoundingClientRect();
+
+    await expect(
+      bounds(canvas.getByRole("article", { name: "Create a deployment" })).right
+    ).toBeLessThan(bounds(nav).left);
+  }
+};
+
 export const Base: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -52,6 +80,36 @@ export const Base: Story = {
     await expect(
       canvas.getByRole("heading", { name: "Launchpad API" })
     ).toBeVisible();
+    const saved: { name: string; blob: Blob }[] = [];
+    const createObjectURL = URL.createObjectURL;
+    const click = HTMLAnchorElement.prototype.click;
+    URL.createObjectURL = (blob: Blob) => {
+      saved.push({ name: "", blob });
+      return createObjectURL.call(URL, blob);
+    };
+    HTMLAnchorElement.prototype.click = function clickDownload(
+      this: HTMLAnchorElement
+    ) {
+      const file = saved.at(-1);
+      if (this.download && file) {
+        file.name = this.download;
+        return;
+      }
+      click.call(this);
+    };
+    try {
+      await userEvent.click(
+        canvas.getByRole("button", { name: "Download OpenAPI specification" })
+      );
+      await expect(saved[0]?.name).toBe("launchpad-api.json");
+      await expect(await saved[0]?.blob.text()).toContain('"openapi": "3.1.0"');
+      await expect(await saved[0]?.blob.text()).toContain(
+        '"/projects/{projectId}/deployments"'
+      );
+    } finally {
+      URL.createObjectURL = createObjectURL;
+      HTMLAnchorElement.prototype.click = click;
+    }
     // operation and path-level parameters are merged
     const article = canvas.getByRole("article", {
       name: "Create a deployment"

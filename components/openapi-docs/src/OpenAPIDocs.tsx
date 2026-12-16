@@ -18,7 +18,9 @@
 
 "use client";
 
+import { Anchor } from "@cyclone-ui/anchor";
 import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
 import {
   Code,
   CodeBlock,
@@ -34,8 +36,11 @@ import {
   HeadingSmallText,
   HeadingTitleText
 } from "@cyclone-ui/heading-text";
+import { Download } from "@cyclone-ui/icons";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
+import type { TableOfContentsItem } from "@cyclone-ui/table-of-contents";
+import { TableOfContents } from "@cyclone-ui/table-of-contents";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { TypeNode } from "@cyclone-ui/type-table";
@@ -204,6 +209,19 @@ const SectionTitle = styled(HeadingSmallText, {
   marginVertical: 0
 });
 
+/** A heading with a permalink to its `id`. */
+export const DocsHeading = ({
+  id,
+  children
+}: {
+  id: string;
+  children: ReactNode;
+}) => (
+  <Anchor href={`#${id}`} permalinkLabel="Link to this section" direction="left">
+    {children}
+  </Anchor>
+);
+
 /** A titled `<section>` with an optional label next to the title and actions at the end. */
 export const OpenAPISection = ({
   id,
@@ -226,7 +244,9 @@ export const OpenAPISection = ({
   <YStack render="section" aria-labelledby={id} gap="4xl">
     <YStack gap="md">
       <XStack alignItems="center" flexWrap="wrap" gap="3xl" minHeight={32}>
-        <SectionTitle id={id}>{title}</SectionTitle>
+        <DocsHeading id={id}>
+          <SectionTitle id={id}>{title}</SectionTitle>
+        </DocsHeading>
         {label}
         {actions ? (
           <XStack alignItems="center" marginLeft="auto">
@@ -480,9 +500,11 @@ const OperationView = ({
         <YStack gap="4xl">
           <YStack gap="md">
             <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-              <HeadingMediumText id={`${id}-title`} marginVertical={0}>
-                {title}
-              </HeadingMediumText>
+              <DocsHeading id={`${id}-title`}>
+                <HeadingMediumText id={`${id}-title`} marginVertical={0}>
+                  {title}
+                </HeadingMediumText>
+              </DocsHeading>
               {operation.deprecated ? (
                 <OpenAPIMethodLabel theme="warning">
                   Deprecated
@@ -752,6 +774,107 @@ const getTypeLinks = (
   return links;
 };
 
+/** Anchor id for a tag heading, shared with the table of contents. */
+export const apiSectionId = (name: string) =>
+  `tag-${
+    name
+      .replace(/[^a-z0-9]+/gi, "-")
+      .replace(/^-|-$/g, "")
+      .toLowerCase() || "section"
+  }`;
+
+/**
+ * Pins a table of contents to the right of an API reference. It follows the
+ * page as it scrolls, and stacks above the reference below the `lg` breakpoint.
+ */
+export const ApiDocsColumns = ({
+  items,
+  children
+}: {
+  items?: readonly TableOfContentsItem[];
+  children: ReactNode;
+}) => {
+  if (!items?.length) {
+    return children;
+  }
+
+  return (
+    <XStack
+      width="100%"
+      alignItems="flex-start max-lg:stretch"
+      flexDirection="row-reverse max-lg:column"
+      gap="7xl max-lg:5xl">
+      <View
+        alignSelf="flex-start max-lg:stretch"
+        position="sticky max-lg:relative"
+        top="4xl max-lg:auto"
+        flexShrink={0}
+        width="280px max-lg:100%"
+        overflowY="auto"
+        style={{
+          maxHeight: "calc(100vh - 48px)",
+          scrollbarWidth: "none"
+        }}>
+        <TableOfContents items={items} minWidth={0} maxWidth="100%" />
+      </View>
+      <YStack flex={1} minWidth={0} width="100%">
+        {children}
+      </YStack>
+    </XStack>
+  );
+};
+
+/** Saves `spec` as a JSON file named after `name`. */
+const downloadSpecFile = (name: string, spec: unknown) => {
+  if (typeof document === "undefined") {
+    return;
+  }
+
+  const filename = `${
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "specification"
+  }.json`;
+  const url = URL.createObjectURL(
+    new Blob([`${JSON.stringify(spec, null, 2)}\n`], {
+      type: "application/json"
+    })
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+};
+
+/** A ghost icon button that downloads the document rendered beside it. */
+export const DownloadSpecButton = ({
+  spec,
+  name,
+  label
+}: {
+  spec: unknown;
+  /** Document title, used as the downloaded file name. */
+  name: string;
+  label: string;
+}) => (
+  <Button
+    variant="quaternary"
+    size="sm"
+    flexGrow={0}
+    tooltip={label}
+    aria-label={label}
+    onPress={() => downloadSpecFile(name, spec)}>
+    <Button.Icon>
+      <Download color="currentColor" />
+    </Button.Icon>
+    <Button.Text>Download</Button.Text>
+  </Button>
+);
+
 const OpenAPIDocsFrame = styled(YStack, {
   name: "OpenAPIDocs",
   width: "100%",
@@ -770,6 +893,8 @@ export interface OpenAPIDocsProps extends Omit<
   hideInfo?: boolean;
   /** Show the "Try it" button that sends requests from the browser. @defaultValue true */
   playground?: boolean;
+  /** Pin a table of contents of the tags and operations to the right. */
+  tableOfContents?: boolean;
 }
 
 const OpenAPIDocsImpl = ({
@@ -777,6 +902,7 @@ const OpenAPIDocsImpl = ({
   serverUrl,
   hideInfo = false,
   playground = true,
+  tableOfContents = false,
   ...props
 }: OpenAPIDocsProps) => {
   const groups = useMemo(() => groupOperationsByTag(document), [document]);
@@ -788,52 +914,97 @@ const OpenAPIDocsImpl = ({
       ),
     [document, groups]
   );
+  const contents = useMemo(
+    () =>
+      tableOfContents
+        ? groups.flatMap(group => [
+            ...(group.tag
+              ? [
+                  {
+                    title: group.tag,
+                    url: `#${apiSectionId(group.tag)}`,
+                    depth: 2
+                  }
+                ]
+              : []),
+            ...group.operations.map(entry => ({
+              title:
+                entry.operation.summary ??
+                entry.operation.operationId ??
+                `${entry.method.toUpperCase()} ${entry.path}`,
+              url: `#${entry.id}`,
+              depth: group.tag ? 3 : 2
+            }))
+          ])
+        : undefined,
+    [groups, tableOfContents]
+  );
 
   return (
     <OpenAPITypeLinksContext.Provider value={links}>
-      <OpenAPIDocsFrame {...props}>
-        {hideInfo ? null : (
-          <YStack render="header" gap="md">
-            <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-              <HeadingTitleText marginVertical={0}>
-                {document.info.title}
-              </HeadingTitleText>
-              <CodeTag>{`v${document.info.version}`}</CodeTag>
-            </XStack>
-            <Markdown source={document.info.description} />
-          </YStack>
-        )}
-        {groups.map(group => (
-          <YStack
-            key={group.tag ?? ""}
-            render="section"
-            aria-label={group.tag ?? "Operations"}
-            gap="7xl">
-            {group.tag ? (
-              <YStack gap="md">
-                <HeadingLargeText marginVertical={0}>
-                  {group.tag}
-                </HeadingLargeText>
-                <Markdown source={group.description} />
-              </YStack>
-            ) : null}
-            {group.operations.map((entry, index) => (
-              <YStack
-                key={entry.id}
-                paddingTop={index > 0 ? "7xl" : 0}
-                borderTopWidth={index > 0 ? 1 : 0}
-                borderColor="hairline">
-                <OperationView
-                  document={document}
-                  entry={entry}
-                  serverUrl={serverUrl}
-                  playground={playground}
+      <ApiDocsColumns items={contents}>
+        <OpenAPIDocsFrame {...props}>
+          {hideInfo ? null : (
+            <YStack render="header" gap="md">
+              <XStack width="100%" alignItems="center" gap="3xl">
+                <XStack
+                  alignItems="center"
+                  flex={1}
+                  minWidth={0}
+                  flexWrap="wrap"
+                  gap="3xl">
+                  <DocsHeading id="api-title">
+                    <HeadingTitleText id="api-title" marginVertical={0}>
+                      {document.info.title}
+                    </HeadingTitleText>
+                  </DocsHeading>
+                  <CodeTag>{`v${document.info.version}`}</CodeTag>
+                </XStack>
+                <DownloadSpecButton
+                  spec={document}
+                  name={document.info.title}
+                  label="Download OpenAPI specification"
                 />
-              </YStack>
-            ))}
-          </YStack>
-        ))}
-      </OpenAPIDocsFrame>
+              </XStack>
+              <Markdown source={document.info.description} />
+            </YStack>
+          )}
+          {groups.map(group => (
+            <YStack
+              key={group.tag ?? ""}
+              render="section"
+              aria-label={group.tag ?? "Operations"}
+              gap="7xl">
+              {group.tag ? (
+                <YStack gap="md">
+                  <DocsHeading id={apiSectionId(group.tag)}>
+                    <HeadingLargeText
+                      id={apiSectionId(group.tag)}
+                      marginVertical={0}>
+                      {group.tag}
+                    </HeadingLargeText>
+                  </DocsHeading>
+                  <Markdown source={group.description} />
+                </YStack>
+              ) : null}
+              {group.operations.map((entry, index) => (
+                <YStack
+                  key={entry.id}
+                  paddingTop={index > 0 ? "7xl" : 0}
+                  borderTopWidth={index > 0 ? 1 : 0}
+                  borderColor="hairline">
+                  <OperationView
+                    document={document}
+                    entry={entry}
+                    serverUrl={serverUrl}
+                    playground={playground}
+                  />
+                </YStack>
+              ))}
+            </YStack>
+          ))}
+        </OpenAPIDocsFrame>
+      </ApiDocsColumns>
     </OpenAPITypeLinksContext.Provider>
   );
 };

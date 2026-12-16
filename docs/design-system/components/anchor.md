@@ -16,7 +16,7 @@ component:
 
 # Anchor
 
-`Anchor` wraps its children and adds a link icon after them. The icon appears when the user hovers over the wrapper or focuses the icon. It is useful for headings that readers can link to.
+`Anchor` wraps its children and adds a link icon beside them. The icon appears when the user hovers over the wrapper or focuses the icon. It is useful for headings that readers can link to.
 
 Despite the name, it does not turn the children into a link. The link is the icon. To make the text itself a link, use [Link](./link.md).
 
@@ -70,8 +70,9 @@ The examples are the stories in [`Anchor.stories.tsx`](../../../components/ancho
 | ------------------------ | ------------------------------------------------------------ |
 | `Base`                   | The default `link` icon. Hover the heading to show the icon. |
 | `LinkIcon`, `AnchorIcon` | `icon="link"` and `icon="anchor"`.                           |
+| `SlideLeft`              | `direction="left"`. The icon is absolute, just left of the heading, and slides left. |
 
-[`Anchor.tailwind.stories.tsx`](../../../components/anchor/src/Anchor.tailwind.stories.tsx) (title: `Triggers/Anchor/Tailwind`) has one story, `Base`, which renders the Tailwind CSS version with the same args.
+[`Anchor.tailwind.stories.tsx`](../../../components/anchor/src/Anchor.tailwind.stories.tsx) (title: `Triggers/Anchor/Tailwind`) has `Base` and `SlideLeft`, which render the Tailwind CSS version with the same args.
 
 ## Props
 
@@ -85,12 +86,13 @@ The examples are the stories in [`Anchor.stories.tsx`](../../../components/ancho
 | `download`       | `string`               | -        | The download file name. Web only.                                            |
 | `permalinkLabel` | `string`               | -        | The accessible label and the title of the permalink.                         |
 | `icon`           | `"link" \| "anchor"`   | `"link"` | The permalink icon. The Tailwind CSS version has no `icon` prop and always shows the `link` icon. |
+| `direction`      | `"left" \| "right"`    | `"right"` | Which side the icon sits on, and which way it slides. `"left"` replaces the CSS `direction` style on this component. |
 
 ## Behavior
 
 - **Hidden.** The icon has opacity 0 and no offset.
-- **Hover or focus.** The icon fades in and moves 10 px to the right over 250ms.
-- **Touch.** With the `touchable` media condition, the icon always shows at the 10 px offset.
+- **Hover or focus.** The icon fades in and moves 10 px along `direction` over 250ms. `"right"` (the default) moves it right. `"left"` places it absolutely just left of the children, so the text stays put, and moves it left.
+- **Touch.** With the `touchable` media condition, the icon always shows at that 10 px offset.
 - **Icon hover.** The icon color changes from `neutral7` to `primary`.
 - **Native.** On native platforms, pressing the icon calls `Linking.openURL(href)`, after `onPress` if you set it.
 

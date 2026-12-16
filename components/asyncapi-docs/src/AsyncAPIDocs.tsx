@@ -37,6 +37,10 @@ import { Link } from "@cyclone-ui/link";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { CodeTag, ContentTypeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
+  ApiDocsColumns,
+  apiSectionId,
+  DocsHeading,
+  DownloadSpecButton,
   getSchemaRefName,
   OpenAPIEndpoint,
   OpenAPIPanel,
@@ -262,9 +266,11 @@ const OperationView = ({
         gap="5xl">
         <YStack gap="4xl">
           <YStack gap="md">
-            <HeadingMediumText id={`${id}-title`} marginVertical={0}>
-              {title}
-            </HeadingMediumText>
+            <DocsHeading id={`${id}-title`}>
+              <HeadingMediumText id={`${id}-title`} marginVertical={0}>
+                {title}
+              </HeadingMediumText>
+            </DocsHeading>
             {operation.title && operation.summary ? (
               <Muted>{operation.summary}</Muted>
             ) : null}
@@ -526,12 +532,15 @@ export interface AsyncAPIDocsProps extends GetProps<typeof AsyncAPIDocsFrame> {
   hideInfo?: boolean;
   /** Show a "Try it" button on WebSocket and Server-Sent Events operations. @defaultValue true */
   playground?: boolean;
+  /** Pin a table of contents of the tags and operations to the right. */
+  tableOfContents?: boolean;
 }
 
 const AsyncAPIDocsImpl = ({
   document,
   hideInfo = false,
   playground = true,
+  tableOfContents = false,
   ...props
 }: AsyncAPIDocsProps) => {
   const groups = useMemo(() => groupOperationsByTag(document), [document]);
@@ -543,51 +552,93 @@ const AsyncAPIDocsImpl = ({
       ),
     [document, groups]
   );
+  const contents = useMemo(
+    () =>
+      tableOfContents
+        ? groups.flatMap(group => [
+            ...(group.tag
+              ? [
+                  {
+                    title: group.tag,
+                    url: `#${apiSectionId(group.tag)}`,
+                    depth: 2
+                  }
+                ]
+              : []),
+            ...group.operations.map(entry => ({
+              title: getOperationTitle(entry),
+              url: `#${entry.id}`,
+              depth: group.tag ? 3 : 2
+            }))
+          ])
+        : undefined,
+    [groups, tableOfContents]
+  );
 
   return (
     <OpenAPITypeLinksContext.Provider value={links}>
-      <AsyncAPIDocsFrame {...props}>
-        {hideInfo ? null : (
-          <YStack render="header" gap="md">
-            <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-              <HeadingTitleText marginVertical={0}>
-                {document.info.title}
-              </HeadingTitleText>
-              <CodeTag>{`v${document.info.version}`}</CodeTag>
-            </XStack>
-            <Markdown source={document.info.description} />
-          </YStack>
-        )}
-        {groups.map(group => (
-          <YStack
-            key={group.tag ?? ""}
-            render="section"
-            aria-label={group.tag ?? "Operations"}
-            gap="7xl">
-            {group.tag ? (
-              <YStack gap="md">
-                <HeadingLargeText marginVertical={0}>
-                  {group.tag}
-                </HeadingLargeText>
-                <Markdown source={group.description} />
-              </YStack>
-            ) : null}
-            {group.operations.map((entry, index) => (
-              <YStack
-                key={entry.id}
-                paddingTop={index > 0 ? "7xl" : 0}
-                borderTopWidth={index > 0 ? 1 : 0}
-                borderColor="hairline">
-                <OperationView
-                  document={document}
-                  entry={entry}
-                  playground={playground}
+      <ApiDocsColumns items={contents}>
+        <AsyncAPIDocsFrame {...props}>
+          {hideInfo ? null : (
+            <YStack render="header" gap="md">
+              <XStack width="100%" alignItems="center" gap="3xl">
+                <XStack
+                  alignItems="center"
+                  flex={1}
+                  minWidth={0}
+                  flexWrap="wrap"
+                  gap="3xl">
+                  <DocsHeading id="api-title">
+                    <HeadingTitleText id="api-title" marginVertical={0}>
+                      {document.info.title}
+                    </HeadingTitleText>
+                  </DocsHeading>
+                  <CodeTag>{`v${document.info.version}`}</CodeTag>
+                </XStack>
+                <DownloadSpecButton
+                  spec={document}
+                  name={document.info.title}
+                  label="Download AsyncAPI specification"
                 />
-              </YStack>
-            ))}
-          </YStack>
-        ))}
-      </AsyncAPIDocsFrame>
+              </XStack>
+              <Markdown source={document.info.description} />
+            </YStack>
+          )}
+          {groups.map(group => (
+            <YStack
+              key={group.tag ?? ""}
+              render="section"
+              aria-label={group.tag ?? "Operations"}
+              gap="7xl">
+              {group.tag ? (
+                <YStack gap="md">
+                  <DocsHeading id={apiSectionId(group.tag)}>
+                    <HeadingLargeText
+                      id={apiSectionId(group.tag)}
+                      marginVertical={0}>
+                      {group.tag}
+                    </HeadingLargeText>
+                  </DocsHeading>
+                  <Markdown source={group.description} />
+                </YStack>
+              ) : null}
+              {group.operations.map((entry, index) => (
+                <YStack
+                  key={entry.id}
+                  paddingTop={index > 0 ? "7xl" : 0}
+                  borderTopWidth={index > 0 ? 1 : 0}
+                  borderColor="hairline">
+                  <OperationView
+                    document={document}
+                    entry={entry}
+                    playground={playground}
+                  />
+                </YStack>
+              ))}
+            </YStack>
+          ))}
+        </AsyncAPIDocsFrame>
+      </ApiDocsColumns>
     </OpenAPITypeLinksContext.Provider>
   );
 };

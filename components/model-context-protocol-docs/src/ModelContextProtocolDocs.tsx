@@ -37,6 +37,9 @@ import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
 import { CodeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
+  ApiDocsColumns,
+  DocsHeading,
+  DownloadSpecButton,
   OpenAPIPanel,
   OpenAPISchemaFields,
   OpenAPISection
@@ -335,9 +338,11 @@ export const ModelContextProtocolTool = ({
         gap="5xl">
         <YStack gap="md">
           <XStack alignItems="center" flexWrap="wrap" gap="xl">
-            <HeadingMediumText id={`${id}-title`} marginVertical={0}>
-              {title}
-            </HeadingMediumText>
+            <DocsHeading id={`${id}-title`}>
+              <HeadingMediumText id={`${id}-title`} marginVertical={0}>
+                {title}
+              </HeadingMediumText>
+            </DocsHeading>
             <CodeTag>{tool.name}</CodeTag>
             {hints.map(hint => (
               <CodeTag key={hint} theme={HINT_THEMES[hint]}>
@@ -417,58 +422,99 @@ export interface ModelContextProtocolDocsProps
   hideInfo?: boolean;
   /** Hide the Connect section. */
   hideConnection?: boolean;
+  /** Pin a table of contents of Connect, Tools, and each tool to the right. */
+  tableOfContents?: boolean;
 }
 
 const ModelContextProtocolDocsImpl = ({
   document,
   hideInfo = false,
   hideConnection = false,
+  tableOfContents = false,
   oauthActions,
   bearerActions,
   ...props
-}: ModelContextProtocolDocsProps) => (
-  <ModelContextProtocolDocsFrame {...props}>
-    {hideInfo ? null : (
-      <YStack render="header" gap="md">
-        <XStack alignItems="center" flexWrap="wrap" gap="3xl">
-          <HeadingTitleText marginVertical={0}>
-            {document.serverInfo.title ?? document.serverInfo.name}
-          </HeadingTitleText>
-          <CodeTag>{`v${document.serverInfo.version}`}</CodeTag>
-        </XStack>
-        <Markdown source={document.instructions} />
-      </YStack>
-    )}
-    {hideConnection ? null : (
-      <ModelContextProtocolConnection
-        document={document}
-        oauthActions={oauthActions}
-        bearerActions={bearerActions}
-      />
-    )}
-    <YStack render="section" aria-labelledby="tools-title" gap="7xl">
-      <YStack gap="md">
-        <HeadingLargeText id="tools-title" marginVertical={0}>
-          Tools
-        </HeadingLargeText>
-        <Muted>
-          {document.tools.length === 1
-            ? "1 tool is available."
-            : `${document.tools.length} tools are available.`}
-        </Muted>
-      </YStack>
-      {document.tools.map((tool, index) => (
-        <YStack
-          key={tool.name}
-          paddingTop={index > 0 ? "7xl" : 0}
-          borderTopWidth={index > 0 ? 1 : 0}
-          borderColor="hairline">
-          <ModelContextProtocolTool tool={tool} />
+}: ModelContextProtocolDocsProps) => {
+  const contents = useMemo(
+    () =>
+      tableOfContents
+        ? [
+            ...(hideConnection
+              ? []
+              : [{ title: "Connect", url: "#connect-title", depth: 2 }]),
+            { title: "Tools", url: "#tools-title", depth: 2 },
+            ...document.tools.map(tool => ({
+              title: getToolTitle(tool),
+              url: `#${getToolId(tool)}`,
+              depth: 3
+            }))
+          ]
+        : undefined,
+    [document.tools, hideConnection, tableOfContents]
+  );
+
+  return (
+    <ApiDocsColumns items={contents}>
+      <ModelContextProtocolDocsFrame {...props}>
+        {hideInfo ? null : (
+          <YStack render="header" gap="md">
+            <XStack width="100%" alignItems="center" gap="3xl">
+              <XStack
+                alignItems="center"
+                flex={1}
+                minWidth={0}
+                flexWrap="wrap"
+                gap="3xl">
+                <DocsHeading id="api-title">
+                  <HeadingTitleText id="api-title" marginVertical={0}>
+                    {document.serverInfo.title ?? document.serverInfo.name}
+                  </HeadingTitleText>
+                </DocsHeading>
+                <CodeTag>{`v${document.serverInfo.version}`}</CodeTag>
+              </XStack>
+              <DownloadSpecButton
+                spec={document}
+                name={document.serverInfo.title ?? document.serverInfo.name}
+                label="Download MCP server specification"
+              />
+            </XStack>
+            <Markdown source={document.instructions} />
+          </YStack>
+        )}
+        {hideConnection ? null : (
+          <ModelContextProtocolConnection
+            document={document}
+            oauthActions={oauthActions}
+            bearerActions={bearerActions}
+          />
+        )}
+        <YStack render="section" aria-labelledby="tools-title" gap="7xl">
+          <YStack gap="md">
+            <DocsHeading id="tools-title">
+              <HeadingLargeText id="tools-title" marginVertical={0}>
+                Tools
+              </HeadingLargeText>
+            </DocsHeading>
+            <Muted>
+              {document.tools.length === 1
+                ? "1 tool is available."
+                : `${document.tools.length} tools are available.`}
+            </Muted>
+          </YStack>
+          {document.tools.map((tool, index) => (
+            <YStack
+              key={tool.name}
+              paddingTop={index > 0 ? "7xl" : 0}
+              borderTopWidth={index > 0 ? 1 : 0}
+              borderColor="hairline">
+              <ModelContextProtocolTool tool={tool} />
+            </YStack>
+          ))}
         </YStack>
-      ))}
-    </YStack>
-  </ModelContextProtocolDocsFrame>
-);
+      </ModelContextProtocolDocsFrame>
+    </ApiDocsColumns>
+  );
+};
 
 export const ModelContextProtocolDocs = withStaticProperties(
   ModelContextProtocolDocsImpl,

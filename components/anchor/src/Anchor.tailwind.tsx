@@ -31,13 +31,19 @@ import { Linking, Platform } from "react-native";
 
 const isWeb = Platform.OS === "web";
 
-const AnchorFrame = styled(View, "flex flex-row items-center", {
+const AnchorFrame = styled(View, "relative flex flex-row items-center", {
   displayName: "Anchor"
 });
 
-const Permalink = styled(
+const PermalinkRight = styled(
   View,
   "ml-lg translate-x-[0px] items-center opacity-0 focus:translate-x-[10px] focus:opacity-100 group-hover/anchor:translate-x-[10px] group-hover/anchor:opacity-100 touchable:translate-x-[10px] touchable:opacity-100",
+  { displayName: "AnchorPermalink" }
+);
+
+const PermalinkLeft = styled(
+  View,
+  "absolute top-0 bottom-0 right-full mr-lg translate-x-[0px] items-center opacity-0 focus:translate-x-[-10px] focus:opacity-100 group-hover/anchor:translate-x-[-10px] group-hover/anchor:opacity-100 touchable:translate-x-[-10px] touchable:opacity-100",
   { displayName: "AnchorPermalink" }
 );
 
@@ -53,6 +59,8 @@ export interface AnchorExtraProps {
   rel?: string;
   download?: string;
   permalinkLabel?: string;
+  /** Side the permalink sits on, and the way it slides on hover. */
+  direction?: "left" | "right";
 }
 
 export interface AnchorProps
@@ -60,47 +68,61 @@ export interface AnchorProps
 
 export const Anchor = forwardRef<TailwindViewElement, AnchorProps>(
   (
-    { children, href, target, rel, download, permalinkLabel, ...props },
+    {
+      children,
+      href,
+      target,
+      rel,
+      download,
+      permalinkLabel,
+      direction = "right",
+      ...props
+    },
     forwardedRef
   ) => {
     // Themed icons don't accept flat state clauses (e.g.
     // `group-hover/anchorIcon:primary`), so track the permalink hover here.
     const [isIconHovered, setIconHovered] = useState(false);
 
+    const Permalink = direction === "left" ? PermalinkLeft : PermalinkRight;
+    const permalink = (
+      <Permalink
+        render="a"
+        {...reveal}
+        aria-label={href ? permalinkLabel : undefined}
+        {...(href &&
+          ({
+            title: permalinkLabel,
+            ...(isWeb
+              ? { href, target, rel, download }
+              : {
+                  onPress: (
+                    event: Parameters<NonNullable<typeof props.onPress>>[0]
+                  ) => {
+                    props.onPress?.(event);
+                    void Linking.openURL(href);
+                  }
+                })
+          } as any))}
+        className={href ? "cursor-pointer" : undefined}
+        group="anchorIcon"
+        onMouseEnter={() => setIconHovered(true)}
+        onMouseLeave={() => setIconHovered(false)}>
+        <AnchorIcon
+          aria-hidden={true}
+          transition="200ms"
+          color={isIconHovered ? "primary" : "neutral7"}
+          height="90%"
+          maxHeight="7xl"
+        />
+      </Permalink>
+    );
+
     return (
       <AnchorFrame render="span" group="anchor" ref={forwardedRef} {...props}>
+        {direction === "left" && permalink}
         {children}
-
-        <Permalink
-          render="a"
-          {...reveal}
-          aria-label={href ? permalinkLabel : undefined}
-          {...(href &&
-            ({
-              title: permalinkLabel,
-              ...(isWeb
-                ? { href, target, rel, download }
-                : {
-                    onPress: (
-                      event: Parameters<NonNullable<typeof props.onPress>>[0]
-                    ) => {
-                      props.onPress?.(event);
-                      void Linking.openURL(href);
-                    }
-                  })
-            } as any))}
-          className={href ? "cursor-pointer" : undefined}
-          group="anchorIcon"
-          onMouseEnter={() => setIconHovered(true)}
-          onMouseLeave={() => setIconHovered(false)}>
-          <AnchorIcon
-            aria-hidden={true}
-            transition="200ms"
-            color={isIconHovered ? "primary" : "neutral7"}
-            height="90%"
-            maxHeight="7xl"
-          />
-        </Permalink>
+        {direction === "right" && permalink}
       </AnchorFrame>
     );
   }

@@ -32,10 +32,11 @@ const AnchorFrame = styled(View, {
 
   alignItems: "center",
   display: "flex",
-  flexDirection: "row"
+  flexDirection: "row",
+  position: "relative"
 });
 
-const Permalink = styled(View, {
+const PermalinkRight = styled(View, {
   displayName: "AnchorPermalink",
   render: "a",
   alignItems: "center",
@@ -45,6 +46,20 @@ const Permalink = styled(View, {
   x: "0 focus:10px group-hover/anchor:10px touchable:10px"
 });
 
+const PermalinkLeft = styled(View, {
+  displayName: "AnchorPermalink",
+  render: "a",
+  alignItems: "center",
+  position: "absolute",
+  top: 0,
+  bottom: 0,
+  right: "100%",
+  marginRight: "lg",
+  opacity: "0 focus:1 group-hover/anchor:1 touchable:1",
+  transition: "opacity 250ms ease-out, transform 250ms ease-out",
+  x: "0 focus:-10px group-hover/anchor:-10px touchable:-10px"
+});
+
 export interface AnchorExtraProps {
   href?: string;
   target?: string;
@@ -52,6 +67,8 @@ export interface AnchorExtraProps {
   download?: string;
   permalinkLabel?: string;
   icon?: "link" | "anchor";
+  /** Side the permalink sits on, and the way it slides on hover. */
+  direction?: "left" | "right";
 }
 
 export const Anchor = createStyledHOC(
@@ -65,56 +82,62 @@ export const Anchor = createStyledHOC(
       download,
       permalinkLabel,
       icon = "link",
+      direction = "right",
       ...props
-    }: GetProps<typeof AnchorFrame> & AnchorExtraProps,
+    }: Omit<GetProps<typeof AnchorFrame>, "direction"> & AnchorExtraProps,
     forwardedRef
   ) => {
     // Themed icons don't accept flat state clauses (e.g.
     // `group-hover/anchorIcon:primary`), so track the permalink hover here.
     const [isIconHovered, setIconHovered] = useState(false);
 
-    return (
-      <AnchorFrame group="anchor" ref={forwardedRef} {...props}>
-        {children}
-
-        <Permalink
-          aria-label={href ? permalinkLabel : undefined}
-          {...(href &&
-            ({
-              cursor: "pointer",
-              title: permalinkLabel,
-              ...(isWeb
-                ? { href, target, rel, download }
-                : {
-                    onPress: (
-                      event: Parameters<NonNullable<typeof props.onPress>>[0]
-                    ) => {
-                      props.onPress?.(event);
-                      void Linking.openURL(href);
-                    }
-                  })
-            } as any))}
-          group="anchorIcon"
-          onMouseEnter={() => setIconHovered(true)}
-          onMouseLeave={() => setIconHovered(false)}>
-          {icon === "link" ? (
-            <LinkIcon
+    const Permalink = direction === "left" ? PermalinkLeft : PermalinkRight;
+    const permalink = (
+      <Permalink
+        aria-label={href ? permalinkLabel : undefined}
+        {...(href &&
+          ({
+            cursor: "pointer",
+            title: permalinkLabel,
+            ...(isWeb
+              ? { href, target, rel, download }
+              : {
+                  onPress: (
+                    event: Parameters<NonNullable<typeof props.onPress>>[0]
+                  ) => {
+                    props.onPress?.(event);
+                    void Linking.openURL(href);
+                  }
+                })
+          } as any))}
+        group="anchorIcon"
+        onMouseEnter={() => setIconHovered(true)}
+        onMouseLeave={() => setIconHovered(false)}>
+        {icon === "link" ? (
+          <LinkIcon
             aria-hidden={true}
             transition="200ms"
             color={isIconHovered ? "primary" : "neutral7"}
             height="90%"
             maxHeight="7xl"
           />
-          ) : (
-            <AnchorIcon
-              aria-hidden={true}
-              transition="200ms"
-              color={isIconHovered ? "primary" : "neutral7"}
-              height="90%"
-              maxHeight="7xl"
-            />
-          )}
-        </Permalink>
+        ) : (
+          <AnchorIcon
+            aria-hidden={true}
+            transition="200ms"
+            color={isIconHovered ? "primary" : "neutral7"}
+            height="90%"
+            maxHeight="7xl"
+          />
+        )}
+      </Permalink>
+    );
+
+    return (
+      <AnchorFrame group="anchor" ref={forwardedRef} {...props}>
+        {direction === "left" && permalink}
+        {children}
+        {direction === "right" && permalink}
       </AnchorFrame>
     );
   },

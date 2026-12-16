@@ -46,3 +46,9 @@ export const AnchorIcon: Story = {
     icon: "anchor"
   }
 };
+
+export const SlideLeft: Story = {
+  args: {
+    direction: "left"
+  }
+};

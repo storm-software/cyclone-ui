@@ -17,6 +17,9 @@
       "path": "../../tools/config"
     },
     {
+      "path": "../anchor"
+    },
+    {
       "path": "../body-text"
     },
     {
@@ -27,6 +30,9 @@
     },
     {
       "path": "../heading-text"
+    },
+    {
+      "path": "../icons"
     },
     {
       "path": "../inline-code-text"
@@ -57,6 +63,9 @@
     },
     {
       "path": "../modal"
+    },
+    {
+      "path": "../table-of-contents"
     },
     {
       "path": "../text-area"
