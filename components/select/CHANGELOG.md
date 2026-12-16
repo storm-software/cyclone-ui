@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Select
 
+## [0.6.178](https://github.com/storm-software/cyclone-ui/releases/tag/select%400.6.178) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.162**
+- Updated **context-menu** to **v0.0.164**
+- Updated **field** to **v0.5.175**
+- Updated **form** to **v0.9.167**
+- Updated **helpers** to **v0.3.164**
+- Updated **icons** to **v0.0.165**
+- Updated **input** to **v0.6.175**
+- Updated **search-input** to **v0.1.178**
+- Updated **tooltip** to **v0.5.170**
+
 ## [0.6.177](https://github.com/storm-software/cyclone-ui/releases/tag/select%400.6.177) (12/16/2026)
 
 ### Updated Dependencies

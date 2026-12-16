@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Card
 
+## [0.6.172](https://github.com/storm-software/cyclone-ui/releases/tag/card%400.6.172) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.162**
+- Updated **container** to **v0.6.169**
+- Updated **eyebrow-text** to **v0.5.162**
+- Updated **heading-text** to **v0.5.163**
+- Updated **helpers** to **v0.3.164**
+- Updated **icons** to **v0.0.165**
+- Updated **link** to **v0.5.171**
+- Updated **tag** to **v0.0.165**
+
 ## [0.6.171](https://github.com/storm-software/cyclone-ui/releases/tag/card%400.6.171) (12/16/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Prompt Input
 
+## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.67) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.56**
+- Updated **body-text** to **v0.5.162**
+- Updated **button** to **v0.6.171**
+- Updated **context** to **v0.0.67**
+- Updated **icons** to **v0.0.165**
+- Updated **input** to **v0.6.175**
+- Updated **model-selector** to **v0.0.65**
+
 ## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.66) (12/16/2026)
 
 ### Updated Dependencies

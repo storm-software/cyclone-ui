@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Area Chart
 
+## [0.0.134](https://github.com/storm-software/cyclone-ui/releases/tag/area-chart%400.0.134) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.134**
+
 ## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/area-chart%400.0.133) (12/16/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.168](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.168) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.103**
+- Updated **body-text** to **v0.5.162**
+- Updated **heading-text** to **v0.5.163**
+- Updated **helpers** to **v0.3.164**
+- Updated **icons** to **v0.0.165**
+- Updated **progress** to **v0.5.162**
+
 ## [0.4.167](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.167) (12/16/2026)
 
 ### Updated Dependencies
