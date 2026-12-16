@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Reasoning
 
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/reasoning%400.0.61) (12/15/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.162**
+- Updated **trace** to **v0.0.61**
+
 ## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/reasoning%400.0.60) (12/15/2026)
 
 ### Updated Dependencies

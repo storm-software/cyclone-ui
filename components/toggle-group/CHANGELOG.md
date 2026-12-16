@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Toggle Group
 
+## [0.0.156](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.156) (12/15/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.161**
+- Updated **icons** to **v0.0.162**
+- Updated **toggle** to **v0.0.156**
+- Updated **tokens** to **v0.3.148**
+
 ## [0.0.155](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.155) (12/15/2026)
 
 ### Updated Dependencies
