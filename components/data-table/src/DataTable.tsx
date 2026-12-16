@@ -1432,6 +1432,11 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
   const filterFormName = `${id}_filter-${useId()}`;
 
   const valuesMap = useMemo<Map<string, { value: any; count: number }>>(() => {
+    // A column without an accessor (buttons, links) has no unique values:
+    // TanStack reads `undefined.length` for it once there are rows.
+    if (!column.getCanFilter()) {
+      return new Map();
+    }
     const facetedUniqueValues = column.getFacetedUniqueValues();
 
     return Array.from(facetedUniqueValues.keys())

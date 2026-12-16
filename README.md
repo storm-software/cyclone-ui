@@ -20,7 +20,7 @@
 🌀 A repository containing [Tamagui](https://github.com/tamagui/tamagui) based design components used by Storm Software. Like [shadcn/ui](https://github.com/shadcn-ui/ui), the components are copied into other repositories via the Cyclone CLI.
 
 <div align="center">
-<img src="./assets/showcase/components-dark.webp" width="100%" alt="A sample of Cyclone UI components in the dark theme: system status, OAuth consent, user profile, chat, notifications, charts, calendar, and form controls" />
+<img src="./assets/showcase/components-dark.webp" width="94%" alt="A sample of Cyclone UI components in the dark theme: system status, OAuth consent, user profile, chat, notifications, charts, schedule, email, and form fields" />
 </div>
 
 ### 💻 Visit [stormsoftware.com](https://stormsoftware.com) to stay up to date with this developer
@@ -49,10 +49,13 @@
 
 ## Table of Contents
 
+- [Quick Features](#quick-features)
 - [Getting Started](#getting-started)
   - [Environment Configuration Help](#environment-configuration-help)
   - [Build](#build)
   - [Development Server](#development-server)
+- [Usage](#usage)
+  - [Agent Skills and Plugins](#agent-skills-and-plugins)
 - [Environment Configuration Help](#environment-configuration-help-1)
   - [Plug-Ins](#plug-ins)
   - [Generate an Application](#generate-an-application)
@@ -74,6 +77,10 @@
 <br />
 
 # Quick Features
+
+<div align="center">
+<img src="./assets/showcase/components-dark.webp" width="94%" alt="A sample of Cyclone UI components in the dark theme: system status, OAuth consent, user profile, chat, notifications, charts, schedule, email, and form fields" />
+</div>
 
 - **191 component packages** for [Tamagui](https://tamagui.dev), for web and React Native: forms, overlays, layout, navigation, data display, charts, AI chat and agent output, text, and motion. Each has a [catalog page](./docs/design-system/components/index.md) with installation, usage, anatomy, examples, and props.
 - **Copy-and-own installs.** Like shadcn/ui, the [`cyclone-ui` CLI](./docs/packages/cli.md) copies component source into your project and adds the packages it needs.
