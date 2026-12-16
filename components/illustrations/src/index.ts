@@ -37,6 +37,7 @@ export * from "./KeystoneIllustration";
 export * from "./LaptopIllustration";
 export * from "./LockersIllustration";
 export * from "./LoupeIllustration";
+export * from "./MailboxIllustration";
 export * from "./MisfitIllustration";
 export * from "./MissingIllustration";
 export * from "./PadlockIllustration";

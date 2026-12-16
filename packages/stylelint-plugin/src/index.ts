@@ -4464,6 +4464,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/error-state",
+      jsx: ["ErrorState"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/eyebrow-text",
       jsx: ["EyebrowText"],
       roles: []
@@ -4916,6 +4921,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/submit-button",
       jsx: ["SubmitButton"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/success-state",
+      jsx: ["SuccessState"],
       roles: []
     },
     {

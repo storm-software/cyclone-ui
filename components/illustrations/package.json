@@ -152,6 +152,10 @@
       "import": "./dist/LoupeIllustration.mjs",
       "require": "./dist/LoupeIllustration.cjs"
     },
+    "./MailboxIllustration": {
+      "import": "./dist/MailboxIllustration.mjs",
+      "require": "./dist/MailboxIllustration.cjs"
+    },
     "./MisfitIllustration": {
       "import": "./dist/MisfitIllustration.mjs",
       "require": "./dist/MisfitIllustration.cjs"

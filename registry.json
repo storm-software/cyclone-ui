@@ -2018,6 +2018,31 @@
       ]
     },
     {
+      "name": "@cyclone-ui/error-state",
+      "type": "registry:component",
+      "title": "@cyclone-ui/error-state",
+      "description": "An error state for a process or section that failed, such as an error boundary fallback inside a page: a title, an illustration (dominoes stopped at a gap by default), a description of the issue (ErrorState.Description), details of the failure (ErrorState.Detail, such as an error code link), suggested fixes and actions (ErrorState.Actions). Drawn in the danger theme, with the title announced as an alert.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/illustrations"
+      ],
+      "files": [
+        {
+          "path": "components/error-state/src/ErrorState.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/eyebrow-text",
       "type": "registry:component",
       "title": "@cyclone-ui/eyebrow-text",
@@ -9729,6 +9754,31 @@
       "files": [
         {
           "path": "components/submit-button/src/SubmitButton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/success-state",
+      "type": "registry:component",
+      "title": "@cyclone-ui/success-state",
+      "description": "A success state for the end of an in-app process, such as a submitted order: a title, an illustration (a flag run up its pole by default), details of the record that was made (SuccessState.Detail, such as an order ID link), notes about what happens next (SuccessState.Description) and actions (SuccessState.Actions). Drawn in the success theme, with the title announced as a status.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/illustrations"
+      ],
+      "files": [
+        {
+          "path": "components/success-state/src/SuccessState.tsx",
           "type": "registry:component"
         }
       ]

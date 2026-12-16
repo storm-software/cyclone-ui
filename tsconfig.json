@@ -565,6 +565,12 @@
       "path": "./components/empty"
     },
     {
+      "path": "./components/error-state"
+    },
+    {
+      "path": "./components/success-state"
+    },
+    {
       "path": "./components/heartbeat-chart"
     },
     {

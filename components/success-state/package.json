@@ -1,0 +1,53 @@
+{
+  "name": "@cyclone-ui/success-state",
+  "version": "0.0.0",
+  "private": false,
+  "description": "A success state for the end of an in-app process, such as a submitted order: a title, an illustration (a flag run up its pole by default), details of the record that was made (SuccessState.Detail, such as an order ID link), notes about what happens next (SuccessState.Description) and actions (SuccessState.Actions). Drawn in the success theme, with the title announced as a status.",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/cyclone-ui.git",
+    "directory": "components/success-state"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./SuccessState": {
+      "import": "./dist/SuccessState.mjs",
+      "require": "./dist/SuccessState.cjs"
+    },
+    "./*": "./*"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/empty": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/illustrations": "workspace:*",
+    "@tamagui/core": "catalog:"
+  },
+  "devDependencies": {
+    "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/link": "workspace:*",
+    "@storybook/react-vite": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

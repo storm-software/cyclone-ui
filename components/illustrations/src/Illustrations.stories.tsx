@@ -40,6 +40,7 @@ import { KeystoneIllustration } from "./KeystoneIllustration";
 import { LaptopIllustration } from "./LaptopIllustration";
 import { LockersIllustration } from "./LockersIllustration";
 import { LoupeIllustration } from "./LoupeIllustration";
+import { MailboxIllustration } from "./MailboxIllustration";
 import { MisfitIllustration } from "./MisfitIllustration";
 import { MissingIllustration } from "./MissingIllustration";
 import { PadlockIllustration } from "./PadlockIllustration";
@@ -84,6 +85,7 @@ const ILLUSTRATIONS = {
   laptop: LaptopIllustration,
   lockers: LockersIllustration,
   loupe: LoupeIllustration,
+  mailbox: MailboxIllustration,
   misfit: MisfitIllustration,
   missing: MissingIllustration,
   padlock: PadlockIllustration,
