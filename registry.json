@@ -382,7 +382,7 @@
       "name": "@cyclone-ui/asyncapi-docs",
       "type": "registry:component",
       "title": "@cyclone-ui/asyncapi-docs",
-      "description": "An API reference generated from an AsyncAPI 3.x document. Each operation shows its send or receive action, channel address, servers, authorization, address, query and header parameters, and message payload and header schemas as expandable field tables, beside a WebSocket or Server-Sent Events code sample and example messages. A playground connects over WebSocket or Server-Sent Events to send and watch messages. Operations are grouped by tag. AsyncAPIDocs renders the whole document and AsyncAPIOperation renders one operation.",
+      "description": "An API reference generated from an AsyncAPI 3.x document. Each operation shows its send or receive action, channel address, servers, authorization, address, query and header parameters, and message payload and header schemas as expandable field tables, beside a WebSocket or Server-Sent Events code sample and example messages. A playground connects over WebSocket or Server-Sent Events to send and watch messages. Operations are grouped by tag. AsyncAPIDocs renders the whole document and AsyncAPIOperation renders one operation. Set tableOfContents to pin the tags and operations to the right.",
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -2531,7 +2531,7 @@
       "name": "@cyclone-ui/graphql-docs",
       "type": "registry:component",
       "title": "@cyclone-ui/graphql-docs",
-      "description": "An API reference generated from a GraphQL schema's introspection result. Each query, mutation and subscription shows its signature, arguments and return type as expandable field tables, beside an example operation, variables, cURL and JavaScript requests and an example response. A playground sends queries and mutations to the endpoint. GraphQLDocs renders the whole schema and GraphQLOperation renders one root field.",
+      "description": "An API reference generated from a GraphQL schema's introspection result. Each query, mutation and subscription shows its signature, arguments and return type as expandable field tables, beside an example operation, variables, cURL and JavaScript requests and an example response. A playground sends queries and mutations to the endpoint. GraphQLDocs renders the whole schema and GraphQLOperation renders one root field. Set tableOfContents to pin the operation kinds and fields to the right.",
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -7674,6 +7674,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/illustrations/src/MailboxIllustration.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/illustrations/src/MisfitIllustration.tsx",
           "type": "registry:component"
         },
@@ -8162,7 +8166,7 @@
       "name": "@cyclone-ui/model-context-protocol-docs",
       "type": "registry:component",
       "title": "@cyclone-ui/model-context-protocol-docs",
-      "description": "A reference for a Model Context Protocol (MCP) server. It lists every tool the server offers, with its behavior hints and its input and output schemas as expandable field tables, beside an example `tools/call` request and result. A Connect section shows the server URL, OAuth 2.0 client credentials, and bearer token setup with ready-to-copy configuration for MCP clients such as Claude Code, Claude Desktop, Cursor, and VS Code. ModelContextProtocolDocs renders the whole server, ModelContextProtocolTool renders one tool, and ModelContextProtocolConnection renders the client setup.",
+      "description": "A reference for a Model Context Protocol (MCP) server. It lists every tool the server offers, with its behavior hints and its input and output schemas as expandable field tables, beside an example `tools/call` request and result. A Connect section shows the server URL, OAuth 2.0 client credentials, and bearer token setup with ready-to-copy configuration for MCP clients such as Claude Code, Claude Desktop, Cursor, and VS Code. ModelContextProtocolDocs renders the whole server, ModelContextProtocolTool renders one tool, and ModelContextProtocolConnection renders the client setup. Set tableOfContents to pin Connect, Tools, and each tool to the right.",
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -8487,7 +8491,7 @@
       "name": "@cyclone-ui/openapi-docs",
       "type": "registry:component",
       "title": "@cyclone-ui/openapi-docs",
-      "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation.",
+      "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation. Set tableOfContents to pin the tags and operations to the right.",
       "dependencies": [
         "@tamagui/core@3.3.2",
         "@tamagui/stacks@3.3.2",
@@ -8500,6 +8504,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
+        "@cyclone-ui/anchor",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/code-block",
@@ -8507,10 +8512,12 @@
         "@cyclone-ui/field",
         "@cyclone-ui/form",
         "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
         "@cyclone-ui/inline-code-text",
         "@cyclone-ui/input",
         "@cyclone-ui/markdown-editor",
         "@cyclone-ui/modal",
+        "@cyclone-ui/table-of-contents",
         "@cyclone-ui/text-area",
         "@cyclone-ui/toggle",
         "@cyclone-ui/toggle-group",

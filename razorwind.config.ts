@@ -123,6 +123,10 @@ export default defineConfig({
           return value.slice(0, 7);
         };
 
+        const variant = String(spec.theme ?? "dark");
+        const words = variant.replace(/([a-z\d])([A-Z])/gu, "$1 $2").split(" ");
+        const type = variant.startsWith("light") ? "light" : "dark";
+
         // Cyclone color token -> the base theme (dark and light) colors it replaces; alpha suffixes are kept
         const palette: Record<string, string[]> = {
           "color.surface": ["#1b1e28", "#f9f9fb"],
@@ -146,15 +150,16 @@ export default defineConfig({
             "#1c2033",
             "#0b0c10"
           ],
-          "color.info.primary": [
+          [type === "light" ? "#0ea5e9" : "#7dd3fc"]: [
             "#add7ff",
             "#264f78",
             "#717cb4",
             "#2f6fb3",
-            "#9cc3ec"
+            "#9cc3ec",
+            "#89ddff",
+            "#0d8fbf"
           ],
-          "color.discovery.primary": ["#91b4d5", "#557aa0"],
-          "color.base.link": ["#89ddff", "#0d8fbf"],
+          [type === "light" ? "#5b21b6" : "#a78bfa"]: ["#91b4d5", "#557aa0"],
           "color.brand.primary": [
             "#5fb3a1",
             "#42675a",
@@ -166,26 +171,24 @@ export default defineConfig({
             "#3f8f3f"
           ],
           "color.danger.primary": ["#d0679d", "#b8407c"],
-          "color.data.pink.emphasis": ["#f087bd", "#c9488d"],
+          [type === "light" ? "#ec4899" : "#f472b6"]: ["#f087bd", "#c9488d"],
           "color.warning.primary": ["#fffac2", "#ffff00", "#a68a00", "#e0c000"]
         };
+
         const tokenPaths = Object.fromEntries(
           Object.entries(palette).flatMap(([path, colors]) =>
             colors.map(color => [color, path])
           )
         );
 
-        const variant = String(spec.theme ?? "dark");
-        const words = variant.replace(/([a-z\d])([A-Z])/gu, "$1 $2").split(" ");
-        const type = variant.startsWith("light") ? "light" : "dark";
-
         const theme = JSON.parse(
           JSON.stringify(type === "light" ? baseLight : baseDark).replace(
             /#([\da-f]{6})([\da-f]{2})?\b/giu,
             (match, rgb: string, alpha = "") => {
               const path = tokenPaths[`#${rgb.toLowerCase()}`];
+              const color = path?.startsWith("#") ? path : path && tokenColor(path);
 
-              return path ? `${tokenColor(path)}${alpha}` : match;
+              return color ? `${color}${alpha}` : match;
             }
           )
         ) as Required<Pick<ShikiTheme, "colors">> & ShikiTheme;
