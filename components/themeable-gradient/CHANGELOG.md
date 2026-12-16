@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Themeable Gradient
 
+## [0.0.163](https://github.com/storm-software/cyclone-ui/releases/tag/themeable-gradient%400.0.163) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.162**
+
 ## [0.0.162](https://github.com/storm-software/cyclone-ui/releases/tag/themeable-gradient%400.0.162) (12/15/2026)
 
 ### Updated Dependencies

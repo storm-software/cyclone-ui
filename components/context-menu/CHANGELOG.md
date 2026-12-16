@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.162](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.162) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.169**
+- Updated **body-text** to **v0.5.160**
+- Updated **button** to **v0.6.169**
+- Updated **container** to **v0.6.167**
+- Updated **helpers** to **v0.3.162**
+- Updated **icons** to **v0.0.163**
+- Updated **popover** to **v0.5.172**
+- Updated **tooltip** to **v0.5.168**
+
 ## [0.0.161](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.161) (12/16/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Search Input
 
+## [0.1.176](https://github.com/storm-software/cyclone-ui/releases/tag/search-input%400.1.176) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **context-menu** to **v0.0.162**
+- Updated **field** to **v0.5.173**
+- Updated **form** to **v0.9.165**
+- Updated **helpers** to **v0.3.162**
+- Updated **icons** to **v0.0.163**
+- Updated **input** to **v0.6.173**
+
 ## [0.1.175](https://github.com/storm-software/cyclone-ui/releases/tag/search-input%400.1.175) (12/16/2026)
 
 ### Updated Dependencies

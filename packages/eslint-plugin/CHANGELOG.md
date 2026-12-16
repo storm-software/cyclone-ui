@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.150](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.150) (12/16/2026)
+
+### Features
+
+- **error-state:** Initial check-in of the `ErrorState` and `SuccessState` component packages ([79b2cbe1c](https://github.com/storm-software/cyclone-ui/commit/79b2cbe1c))
+
 ## [0.0.147](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.147) (12/15/2026)
 
 ### Bug Fixes

@@ -1,0 +1,18 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Success State
+
+## [0.0.1](https://github.com/storm-software/cyclone-ui/releases/tag/success-state%400.0.1) (12/16/2026)
+
+### Features
+
+- **error-state:** Initial check-in of the `ErrorState` and `SuccessState` component packages ([79b2cbe1c](https://github.com/storm-software/cyclone-ui/commit/79b2cbe1c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.160**
+- Updated **button** to **v0.6.169**
+- Updated **empty** to **v0.0.44**
+- Updated **heading-text** to **v0.5.161**
+- Updated **illustrations** to **v0.0.89**
+- Updated **link** to **v0.5.169**

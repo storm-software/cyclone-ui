@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Terrain Footer
 
+## [0.0.129](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.129) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.160**
+- Updated **footer** to **v0.0.168**
+- Updated **heading-text** to **v0.5.161**
+- Updated **icons** to **v0.0.163**
+- Updated **link** to **v0.5.169**
+
 ## [0.0.128](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.128) (12/15/2026)
 
 ### Updated Dependencies

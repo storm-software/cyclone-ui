@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Illustrations
 
+## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/illustrations%400.0.89) (12/16/2026)
+
+### Features
+
+- **error-state:** Initial check-in of the `ErrorState` and `SuccessState` component packages ([79b2cbe1c](https://github.com/storm-software/cyclone-ui/commit/79b2cbe1c))
+
 ## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/illustrations%400.0.58) (12/08/2026)
 
 ### Features
