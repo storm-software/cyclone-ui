@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Chart
 
+## [0.0.133](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.133) (12/16/2026)
+
+### Bug Fixes
+
+- **monorepo:** Cleaned up API reference documentation display ([647519d43](https://github.com/storm-software/cyclone-ui/commit/647519d43))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.161**
+- Updated **number-text** to **v0.5.161**
+- Updated **spinner** to **v0.5.161**
+
 ## [0.0.132](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.132) (12/16/2026)
 
 ### Updated Dependencies

@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/design-guideline",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "type": "module",
   "description": "A documentation block that pairs a \"Do\" example with an \"Avoid\" example under a guideline title. Each side shows an image or any rendered preview in a framed panel, with a themed check or cross label and text explaining the proper or improper usage. Compound parts are DesignGuideline.Do and DesignGuideline.Avoid.",
   "repository": {

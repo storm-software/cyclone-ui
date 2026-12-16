@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Trading View Chart
 
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.38) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.161**
+- Updated **chart** to **v0.0.133**
+
 ## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.37) (12/16/2026)
 
 ### Updated Dependencies

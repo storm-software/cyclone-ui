@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Workflow Nodes
 
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-nodes%400.0.40) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.161**
+- Updated **icons** to **v0.0.164**
+- Updated **workflow** to **v0.0.39**
+- Updated **workflow-handle** to **v0.0.39**
+- Updated **workflow-node** to **v0.0.40**
+
 ## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-nodes%400.0.39) (12/16/2026)
 
 ### Updated Dependencies

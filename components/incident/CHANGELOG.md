@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Incident
 
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.38) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.102**
+- Updated **body-text** to **v0.5.161**
+- Updated **button** to **v0.6.170**
+- Updated **context-menu** to **v0.0.163**
+- Updated **icons** to **v0.0.164**
+- Updated **progress** to **v0.5.161**
+- Updated **prompt-input** to **v0.0.66**
+- Updated **timeline** to **v0.0.159**
+
 ## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.37) (12/16/2026)
 
 ### Updated Dependencies

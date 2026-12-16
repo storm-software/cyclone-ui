@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Table of Contents
 
+## [0.0.165](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.165) (12/16/2026)
+
+### Bug Fixes
+
+- **monorepo:** Cleaned up API reference documentation display ([647519d43](https://github.com/storm-software/cyclone-ui/commit/647519d43))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.161**
+- Updated **icons** to **v0.0.164**
+
 ## [0.0.164](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.164) (12/16/2026)
 
 ### Updated Dependencies

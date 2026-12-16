@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Error State
 
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/error-state%400.0.2) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.161**
+- Updated **button** to **v0.6.170**
+- Updated **empty** to **v0.0.45**
+- Updated **heading-text** to **v0.5.162**
+- Updated **illustrations** to **v0.0.90**
+- Updated **link** to **v0.5.170**
+
 ## [0.0.1](https://github.com/storm-software/cyclone-ui/releases/tag/error-state%400.0.1) (12/16/2026)
 
 ### Features
