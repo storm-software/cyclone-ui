@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Date Picker
 
+## [0.5.175](https://github.com/storm-software/cyclone-ui/releases/tag/date-picker%400.5.175) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **popover** to **v0.5.171**
+
 ## [0.5.174](https://github.com/storm-software/cyclone-ui/releases/tag/date-picker%400.5.174) (12/15/2026)
 
 ### Updated Dependencies

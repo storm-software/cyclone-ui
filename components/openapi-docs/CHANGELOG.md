@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Openapi Docs
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.10) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **markdown-editor** to **v0.0.49**
+- Updated **modal** to **v0.0.137**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.9) (12/15/2026)
 
 ### Updated Dependencies

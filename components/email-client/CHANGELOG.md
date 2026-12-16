@@ -2,6 +2,32 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.63) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.171**
+- Updated **attachment** to **v0.0.53**
+- Updated **avatar** to **v0.0.100**
+- Updated **chat** to **v0.0.56**
+- Updated **context-menu** to **v0.0.161**
+- Updated **date-picker** to **v0.5.175**
+- Updated **drawer** to **v0.1.171**
+- Updated **dropdown-button** to **v0.0.112**
+- Updated **empty** to **v0.0.43**
+- Updated **modal** to **v0.0.137**
+- Updated **navigation-sidebar** to **v0.0.106**
+- Updated **popover** to **v0.5.171**
+- Updated **prompt-input** to **v0.0.64**
+- Updated **prompt-message** to **v0.0.64**
+- Updated **reorder** to **v0.0.25**
+- Updated **rich-text-editor** to **v0.0.46**
+- Updated **select** to **v0.6.175**
+- Updated **suggestion** to **v0.0.64**
+- Updated **time-picker** to **v0.0.160**
+- Updated **trace** to **v0.0.62**
+- Updated **user-picker** to **v0.0.33**
+
 ## [0.0.62](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.62) (12/15/2026)
 
 ### Updated Dependencies

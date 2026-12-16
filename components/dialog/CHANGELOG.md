@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.170](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.170) (12/16/2026)
+
+### Bug Fixes
+
+- **drawer:** Resolve issue causing unrelated close buttons to close everything ([9ca29f825](https://github.com/storm-software/cyclone-ui/commit/9ca29f825))
+
 ## [0.3.169](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.169) (12/15/2026)
 
 ### Updated Dependencies
