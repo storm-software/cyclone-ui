@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.156](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.156) (12/16/2026)
+
+### Features
+
+- **cli:** Updated `add` processing to install `cn` for Tailwindcss repositories ([222703250](https://github.com/storm-software/cyclone-ui/commit/222703250))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.163**
+- Updated **theme-builder** to **v0.0.153**
+
 ## [0.6.155](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.155) (12/16/2026)
 
 ### Updated Dependencies

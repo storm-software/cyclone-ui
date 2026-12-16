@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Scramble Animation
 
+## [0.0.127](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.127) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.164**
+
 ## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/scramble-animation%400.0.126) (12/16/2026)
 
 ### Updated Dependencies

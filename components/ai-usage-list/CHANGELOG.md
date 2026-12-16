@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - AI Usage List
 
+## [0.0.61](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.61) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.163**
+- Updated **button** to **v0.6.172**
+- Updated **data-table** to **v0.6.179**
+- Updated **eyebrow-text** to **v0.5.163**
+- Updated **icons** to **v0.0.166**
+- Updated **progress** to **v0.5.163**
+- Updated **table** to **v0.4.169**
+- Updated **toggle** to **v0.0.160**
+- Updated **toggle-group** to **v0.0.160**
+
 ## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.60) (12/16/2026)
 
 ### Updated Dependencies

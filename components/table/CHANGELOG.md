@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.169](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.169) (12/16/2026)
+
+### Features
+
+- **cli:** Updated `add` processing to install `cn` for Tailwindcss repositories ([222703250](https://github.com/storm-software/cyclone-ui/commit/222703250))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.104**
+- Updated **body-text** to **v0.5.163**
+- Updated **heading-text** to **v0.5.164**
+- Updated **helpers** to **v0.3.165**
+- Updated **icons** to **v0.0.166**
+- Updated **link** to **v0.5.172**
+- Updated **progress** to **v0.5.163**
+
 ## [0.4.168](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.168) (12/16/2026)
 
 ### Updated Dependencies
