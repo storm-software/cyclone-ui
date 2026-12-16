@@ -82,6 +82,20 @@ export const DialogContext = createStyledContext<
   }
 );
 
+/**
+ * Whether an outside press or focus landed in another floating layer (a
+ * dialog, drawer or message) rather than on the page or this layer's overlay.
+ * Closing that layer must not also dismiss this one, which is outside its
+ * React tree. Overlays sit outside their `role="dialog"` content.
+ */
+const isInOtherLayer = (event: { trigger?: unknown }) => {
+  const target = event.trigger as { closest?: (selector: string) => unknown };
+
+  return !!target?.closest?.(
+    '[role="dialog"], [role="alertdialog"], [aria-live]'
+  );
+};
+
 const DialogHeading = styled(HeadingLargeText, {
   displayName: "DialogHeading",
   context: DialogContext,
@@ -339,7 +353,7 @@ const DialogContainer = createStyledHOC(
         onInteractOutside={event => {
           onInteractOutside?.(event);
           // Without an overlay, only a close button or Escape closes it.
-          if (!context.overlay) {
+          if (!context.overlay || isInOtherLayer(event)) {
             event.cancel();
           }
         }}

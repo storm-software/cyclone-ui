@@ -429,6 +429,20 @@ const SheetCloseButton: FC = () => {
   );
 };
 
+/**
+ * Whether an outside press or focus landed in another floating layer (a
+ * dialog, drawer or message) rather than on the page or this layer's overlay.
+ * Closing that layer must not also dismiss this one, which is outside its
+ * React tree. Overlays sit outside their `role="dialog"` content.
+ */
+const isInOtherLayer = (event: { trigger?: unknown }) => {
+  const target = event.trigger as { closest?: (selector: string) => unknown };
+
+  return !!target?.closest?.(
+    '[role="dialog"], [role="alertdialog"], [aria-live]'
+  );
+};
+
 const SheetDialogContainer: FC<SheetContainerProps> = ({
   children,
   closable,
@@ -472,9 +486,12 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
       y={isVertical ? draggedOffset : 0}
       transition={dragging ? "0ms" : transition}
       // Without an overlay, only the close button, Escape or a drag closes it.
-      {...(!overlay && {
-        onInteractOutside: (event: { cancel: () => void }) => event.cancel()
-      })}
+      // Never closes for a press in another layer (a modal or message).
+      onInteractOutside={(event: { cancel: () => void; trigger?: unknown }) => {
+        if (!overlay || isInOtherLayer(event)) {
+          event.cancel();
+        }
+      }}
       onLayout={event => {
         const { height, width } = event.nativeEvent.layout;
         setFrameSize(isVertical ? height : width);
