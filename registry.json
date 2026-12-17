@@ -1910,6 +1910,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/email-client/src/ComposeAI.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/email-client/src/EmailBody.tsx",
           "type": "registry:component"
         },

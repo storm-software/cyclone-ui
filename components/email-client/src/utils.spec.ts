@@ -23,6 +23,7 @@ import {
   describeFilterRuleCondition,
   EMAIL_CLIENT_FILTER_PRESETS,
   filterEmails,
+  forceLightScheme,
   formatListDateTime,
   formatParticipants,
   getComposeValues,
@@ -166,6 +167,16 @@ describe("email client utils", () => {
     expect(hasOwnColors('<p style="color:#333">')).toBe(true);
     expect(hasOwnColors("<style>p{color:red}</style>")).toBe(true);
     expect(hasOwnColors('<font color="red">x</font>')).toBe(true);
+  });
+
+  it("pins prefers-color-scheme media queries to light", () => {
+    expect(
+      forceLightScheme(
+        "<style>@media (prefers-color-scheme: dark){p{color:#eee}} @media (PREFERS-COLOR-SCHEME:light){p{color:#111}}</style>"
+      )
+    ).toBe(
+      "<style>@media (prefers-color-scheme: never){p{color:#eee}} @media (min-width: 0px){p{color:#111}}</style>"
+    );
   });
 
   it("falls back to the email's fields for source headers", () => {

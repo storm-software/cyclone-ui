@@ -23,7 +23,7 @@ import type { ViewProps } from "@tamagui/core";
 import { isWeb, useThemeName, View } from "@tamagui/core";
 import DOMPurify from "dompurify";
 import { useEffect, useRef, useState } from "react";
-import { hasOwnColors, stripHtml } from "./utils";
+import { forceLightScheme, hasOwnColors, stripHtml } from "./utils";
 
 // An email that sets its own colors is written for a light page, so it gets
 // a light sheet even in dark mode; the palette below themes the rest.
@@ -153,9 +153,11 @@ export const EmailBody = ({
     frame.addEventListener("load", handleLoad);
     // DOMPurify returns its input unchanged without a DOM, so this only runs
     // in the browser.
-    frame.srcdoc = `${SHEET}${getPolicy(blockContent)}${blockContent ? BLOCKED_STYLE : ""}${plain ? getPalette(frame) : ""}</head><body>${DOMPurify.sanitize(
-      html,
-      { USE_PROFILES: { html: true }, FORCE_BODY: true }
+    frame.srcdoc = `${SHEET}${getPolicy(blockContent)}${blockContent ? BLOCKED_STYLE : ""}${plain ? getPalette(frame) : ""}</head><body>${forceLightScheme(
+      DOMPurify.sanitize(html, {
+        USE_PROFILES: { html: true },
+        FORCE_BODY: true
+      })
     )}</body></html>`;
 
     return () => {

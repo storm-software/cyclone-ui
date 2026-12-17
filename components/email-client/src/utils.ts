@@ -199,6 +199,21 @@ const OWN_COLORS =
 export const hasOwnColors = (html?: string | null) =>
   OWN_COLORS.test(html ?? "");
 
+/**
+ * An email's CSS with its `prefers-color-scheme` media queries pinned to
+ * light: `dark` never matches and `light` always does. Inside the frame those
+ * queries follow the browser's scheme, not the light sheet the email is shown
+ * on, so its dark-mode rules (light text, dark blocks) would land on white.
+ */
+export const forceLightScheme = (html: string) =>
+  html.replace(
+    /prefers-color-scheme\s*:\s*(dark|light)/gi,
+    (_, scheme: string) =>
+      scheme.toLowerCase() === "dark"
+        ? "prefers-color-scheme: never"
+        : "min-width: 0px"
+  );
+
 /** A body or snippet as one line of text, cut to `maxLength`. */
 export const getSnippetText = (html?: string | null, maxLength = 100) => {
   const text = stripHtml(html);
