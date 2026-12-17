@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Openapi Docs
 
+## [0.0.16](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.16) (12/17/2026)
+
+### Updated Dependencies
+
+- Updated **anchor** to **v0.0.172**
+- Updated **body-text** to **v0.5.165**
+- Updated **button** to **v0.6.174**
+- Updated **code-block** to **v0.6.176**
+- Updated **copy-button** to **v0.0.86**
+- Updated **field** to **v0.5.178**
+- Updated **form** to **v0.9.170**
+- Updated **heading-text** to **v0.5.166**
+- Updated **icons** to **v0.0.168**
+- Updated **inline-code-text** to **v0.5.164**
+- Updated **input** to **v0.6.178**
+- Updated **markdown-editor** to **v0.0.55**
+- Updated **modal** to **v0.0.143**
+- Updated **table-of-contents** to **v0.0.169**
+- Updated **text-area** to **v0.1.179**
+- Updated **toggle** to **v0.0.162**
+- Updated **toggle-group** to **v0.0.162**
+- Updated **type-table** to **v0.0.171**
+
 ## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.15) (12/16/2026)
 
 ### Updated Dependencies

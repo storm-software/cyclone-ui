@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Notifications
 
+## [0.0.64](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.64) (12/17/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.174**
+- Updated **body-text** to **v0.5.165**
+- Updated **button** to **v0.6.174**
+- Updated **empty** to **v0.0.49**
+- Updated **icons** to **v0.0.168**
+- Updated **popover** to **v0.5.177**
+- Updated **scroll-view** to **v0.5.173**
+- Updated **toggle** to **v0.0.162**
+- Updated **toggle-group** to **v0.0.162**
+
 ## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.63) (12/16/2026)
 
 ### Updated Dependencies

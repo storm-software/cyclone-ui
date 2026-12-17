@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.52) (12/17/2026)
+
+### Bug Fixes
+
+- **email-client:** Added send with AI feature ([649967698](https://github.com/storm-software/cyclone-ui/commit/649967698))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.165**
+- Updated **button** to **v0.6.174**
+- Updated **context-menu** to **v0.0.167**
+- Updated **icons** to **v0.0.168**
+- Updated **input** to **v0.6.178**
+- Updated **popover** to **v0.5.177**
+- Updated **scroll-view** to **v0.5.173**
+- Updated **toggle** to **v0.0.162**
+- Updated **tooltip** to **v0.5.173**
+
 ## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.51) (12/16/2026)
 
 ### Updated Dependencies
