@@ -480,9 +480,10 @@ interface ToolbarProps {
   editor: Editor | null;
   readOnly: boolean;
   status?: ReactNode;
+  actions?: ReactNode;
 }
 
-const Toolbar = ({ editor, readOnly, status }: ToolbarProps) => {
+const Toolbar = ({ editor, readOnly, status, actions }: ToolbarProps) => {
   const state = useEditorState({
     editor,
     selector: ({ editor: current }) => {
@@ -557,6 +558,12 @@ const Toolbar = ({ editor, readOnly, status }: ToolbarProps) => {
           </Button.Icon>
         </Button>
       ))}
+      {actions && !readOnly ? (
+        <>
+          <ToolbarDivider />
+          {actions}
+        </>
+      ) : null}
       {status === undefined ? null : (
         <View
           role="status"
@@ -654,6 +661,11 @@ export interface RichTextEditorProps extends Omit<ViewProps, "children"> {
    */
   status?: ReactNode;
   /**
+   * Buttons after undo and redo, such as one that writes the text with AI.
+   * Hidden while `readOnly`.
+   */
+  toolbarActions?: ReactNode;
+  /**
    * Shown above the text in the page's column, such as the document's title
    * and byline.
    */
@@ -684,6 +696,7 @@ export const RichTextEditor = ({
   placeholder = "Start writing…",
   readOnly = false,
   status,
+  toolbarActions,
   header,
   fullScreen = false,
   ...props
@@ -780,6 +793,7 @@ export const RichTextEditor = ({
         editor={editor}
         readOnly={readOnly}
         status={status}
+        actions={toolbarActions}
       />
       {/* As tall as the document where the editor's height is free (such as
           in a form), and scrolling where the editor is given a height. */}

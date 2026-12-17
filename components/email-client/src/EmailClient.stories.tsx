@@ -41,6 +41,8 @@ import type { EmailClientAgentMessage } from "./Agent";
 import type { EmailClientProps } from "./EmailClient";
 import { EmailClient } from "./EmailClient";
 import type {
+  EmailClientAIContext,
+  EmailClientAIRequest,
   EmailClientComposeMode,
   EmailClientComposeValues,
   EmailClientContact,
@@ -55,6 +57,7 @@ import {
   filterEmails,
   formatListDateTime,
   getComposeValues,
+  getDisplayName,
   getFolderName,
   sortPinnedFirst,
   splitHighlights
@@ -407,6 +410,54 @@ const delay = (ms: number) =>
     setTimeout(resolve, ms);
   });
 
+// A stand-in for an AI model: canned suggestions, expanded with the email's
+// details. Instructions containing "fail" reject, to show the error.
+const suggestMessages = async ({ mode }: EmailClientAIContext) => {
+  await delay(500);
+
+  return mode === "forward"
+    ? ["FYI", "Can you take a look?", "Please handle this"]
+    : ["Thanks!", "Sounds good", "Glad I could help", "Let me check"];
+};
+
+const EXPANSIONS: Record<string, (topic: string) => string> = {
+  "Thanks!": topic =>
+    `Thanks for the update on ${topic}. I appreciate you keeping me in the loop.`,
+  "Sounds good": topic =>
+    `That sounds good to me. Let's go ahead with ${topic} as you described.`,
+  "Glad I could help": () =>
+    "I'm glad I could help! Don't hesitate to reach out if anything else comes up.",
+  "Let me check": topic =>
+    `Let me check on ${topic} with the team, and I'll get back to you by the end of the week.`,
+  FYI: topic =>
+    `Forwarding this for your awareness about ${topic}. No action needed.`,
+  "Can you take a look?": topic =>
+    `Could you take a look at the message below about ${topic} and let me know what you think?`,
+  "Please handle this": topic =>
+    `Could you please handle the request below about ${topic}? Thanks for taking it on.`
+};
+
+const generateMessage = async ({
+  mode,
+  original,
+  values,
+  prompt
+}: EmailClientAIRequest) => {
+  await delay(800);
+  if (/fail/i.test(prompt)) {
+    throw new Error("The AI service is unavailable. Try again.");
+  }
+  const topic = `"${(original?.subject ?? values.subject).replace(/^(?:Re|Fwd): /, "")}"`;
+  const to =
+    mode === "forward" ? values.to.split(",")[0] : (original?.sender ?? "");
+  const name = to ? getDisplayName(to).split(" ")[0] : "there";
+  const text =
+    EXPANSIONS[prompt]?.(topic) ??
+    `About ${topic}: ${prompt.trim().replace(/\.?$/, ".")}`;
+
+  return `Hi ${name || "there"},\n\n${text}\n\nBest,\nDana`;
+};
+
 const paragraph = { margin: "0 0 12px", fontSize: 15, lineHeight: "24px" };
 
 /** A React Email template's layout: a heading, the copy and a button. */
@@ -609,6 +660,7 @@ interface ComposeState {
   values: Partial<EmailClientComposeValues>;
   draftId?: string;
   threadId?: string | null;
+  original?: EmailClientEmail | null;
 }
 
 interface DemoProps extends Pick<
@@ -793,6 +845,7 @@ const Demo = (props: DemoProps) => {
       title: draft ? "Edit Draft" : undefined,
       draftId: draft?.id,
       threadId: draft?.threadId ?? original?.threadId,
+      original,
       values: draft
         ? {
             to: draft.recipient,
@@ -871,6 +924,9 @@ const Demo = (props: DemoProps) => {
       initialValues={compose.values}
       templates={TEMPLATES}
       contacts={CONTACTS}
+      original={compose.original}
+      onSuggest={suggestMessages}
+      onGenerate={generateMessage}
       // All Mailboxes asks which address to send from.
       mailboxes={current ? undefined : mailboxes}
       onDiscard={() => setCompose(null)}
@@ -1617,6 +1673,65 @@ export const ResizePanels: Story = {
     agent.focus();
     await userEvent.keyboard("{Home}");
     await waitFor(async () => expect(widthOf(panelOf(agent))).toBe(280));
+  }
+};
+
+/**
+ * Write with AI, in the message's toolbar, offers suggested short replies and
+ * a prompt for instructions. AI writes the message from the pick and the
+ * email, above the quote.
+ */
+export const AIReply: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: /^Priya, dana/ }));
+    await canvas.findByRole("heading", { name: "Re: Q3 vendor renewal" });
+    await userEvent.click(canvas.getByRole("button", { name: "Reply" }));
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Write with AI" })
+    );
+
+    // A suggestion writes the message, keeping the quote under it.
+    const suggestions = await page.findByRole("group", { name: "Suggestions" });
+    await userEvent.click(
+      await within(suggestions).findByRole("button", { name: "Thanks!" })
+    );
+    const message = canvas
+      .getAllByRole("textbox", { name: "Message" })
+      .find(box => box.isContentEditable)!;
+    await waitFor(
+      async () => expect(message).toHaveTextContent(/^Hi Priya,Thanks for/),
+      { timeout: 5000 }
+    );
+    await expect(message).toHaveTextContent("wrote:");
+
+    // A failed request shows why and keeps the instructions to retry.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Write with AI" })
+    );
+    const instructions = await page.findByRole("textbox", {
+      name: "Instructions"
+    });
+    await userEvent.type(instructions, "fail please{Enter}");
+    const failure = await page.findByText(
+      "The AI service is unavailable. Try again."
+    );
+    // The alert fades in.
+    await waitFor(async () => expect(failure).toBeVisible());
+    await expect(instructions).toHaveValue("fail please");
+
+    // Instructions replace what was written, not the quote.
+    await userEvent.type(
+      instructions,
+      "{Control>}a{/Control}Ask for the signed copy{Enter}"
+    );
+    await waitFor(
+      async () => expect(message).toHaveTextContent("Ask for the signed copy."),
+      { timeout: 5000 }
+    );
+    await expect(message).not.toHaveTextContent("Thanks for");
+    await expect(message).toHaveTextContent("wrote:");
   }
 };
 

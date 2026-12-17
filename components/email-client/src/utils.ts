@@ -19,6 +19,7 @@
 import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import { list } from "@stryke/string-format/list";
 import { titleCase } from "@stryke/string-format/title-case";
+import DOMPurify from "dompurify";
 import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
@@ -344,12 +345,27 @@ export const getSourceHeaders = (email: EmailClientEmail) => {
 const prefixSubject = (subject: string, prefix: "Re" | "Fwd") =>
   subject.startsWith(`${prefix}: `) ? subject : `${prefix}: ${subject}`;
 
-const quoteBody = (body?: string | null) => escapeHtml(stripHtml(body));
+// The original's formatting (paragraphs, links, lists), sanitized. Without a
+// DOM to sanitize in, or for a plain-text body, it's quoted as escaped text.
+const quoteBody = (body?: string | null) => {
+  if (!body || !/<[a-z][\s\S]*>/i.test(body)) {
+    return escapeHtml(body ?? "").replaceAll("\n", "<br>");
+  }
+
+  return DOMPurify.isSupported
+    ? DOMPurify.sanitize(body, { FORBID_TAGS: ["style"] })
+        // The editor has no tables: a row becomes a line, its cells words.
+        .replace(/<(\/?)tr\b[^>]*>/gi, "<$1p>")
+        .replace(/<t[dh]\b[^>]*>/gi, "<span>")
+        .replace(/<\/t[dh]>/gi, " </span>")
+    : escapeHtml(stripHtml(body));
+};
 
 /**
  * The compose form's starting values for a reply, reply all or forward of
  * `original`: the recipients (reply all leaves out `self`), a `Re:` or `Fwd:`
- * subject and a quoted body. Quoted text is escaped, so it can't inject HTML.
+ * subject and a quoted body. The quote keeps the original's formatting and is
+ * sanitized, so it can't inject scripts.
  */
 export const getComposeValues = (
   mode: EmailClientComposeMode,
@@ -396,9 +412,45 @@ export const getComposeValues = (
     to: to.join(", "),
     cc: cc.join(", "),
     subject: prefixSubject(original.subject, "Re"),
-    body: `<p></p><blockquote>On ${formatQuotedDate(original.date)}, ${escapeHtml(original.sender)} wrote:<br><br>${quoteBody(original.body)}</blockquote>`
+    body: `<p></p><p>On ${formatQuotedDate(original.date)}, ${escapeHtml(original.sender)} wrote:</p><blockquote>${quoteBody(original.body)}</blockquote>`
   };
 };
+
+// The quote Reply/Forward adds: an optional "On …, X wrote:" line, then the
+// first blockquote. ponytail: a blockquote the user wrote themselves above
+// the quote counts as the quote; mark the quote with a class if that matters.
+const QUOTE_START =
+  /(?:<p[^>]*>(?:(?!<\/p>)[^\n])*wrote:<\/p>\s*)?<blockquote/i;
+
+const splitQuote = (body: string) => {
+  const index = QUOTE_START.exec(body)?.index ?? body.length;
+
+  return [body.slice(0, index), body.slice(index)] as const;
+};
+
+/** A message body's HTML without the quoted email under it. */
+export const getWrittenText = (body: string) => splitQuote(body)[0];
+
+/** Replaces what the user wrote above the quote with `html`. */
+export const replaceWrittenText = (body: string, html: string) =>
+  html + splitQuote(body)[1];
+
+/**
+ * AI output as message HTML: HTML is sanitized (in a browser), and plain
+ * text becomes escaped paragraphs, one per blank-line-separated block.
+ */
+export const toMessageHtml = (text: string) =>
+  /<[a-z][\s\S]*>/i.test(text)
+    ? DOMPurify.isSupported
+      ? DOMPurify.sanitize(text, { FORBID_TAGS: ["style"] })
+      : `<p>${escapeHtml(stripHtml(text))}</p>`
+    : text
+        .trim()
+        .split(/\n\s*\n/)
+        .map(
+          block => `<p>${escapeHtml(block.trim()).replaceAll("\n", "<br>")}</p>`
+        )
+        .join("");
 
 type Choice = readonly [value: string, label: string];
 

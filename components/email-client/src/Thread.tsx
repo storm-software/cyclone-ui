@@ -151,6 +151,10 @@ interface MessageProps {
   last: boolean;
   onToggle: () => void;
   onViewSource: () => void;
+  /** Answer or forward this message, rather than the thread's latest. */
+  onReply?: () => void;
+  onReplyAll?: () => void;
+  onForward?: () => void;
   onSendDraft?: () => void;
   onEditDraft?: () => void;
   onDiscardDraft?: () => void;
@@ -169,6 +173,9 @@ const Message = ({
   last,
   onToggle,
   onViewSource,
+  onReply,
+  onReplyAll,
+  onForward,
   onSendDraft,
   onEditDraft,
   onDiscardDraft,
@@ -341,6 +348,52 @@ const Message = ({
               blocked={blockContent}
               unsafe={unsafeAttachments}
             />
+            {onReply || onReplyAll || onForward ? (
+              <View flexDirection="row" flexWrap="wrap" gap="lg">
+                {onReply ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    flexGrow={0}
+                    paddingHorizontal="xl"
+                    aria-label="Reply to this message"
+                    onPress={onReply}>
+                    <Button.Icon>
+                      <Reply />
+                    </Button.Icon>
+                    <Button.Text>Reply</Button.Text>
+                  </Button>
+                ) : null}
+                {onReplyAll ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    flexGrow={0}
+                    paddingHorizontal="xl"
+                    aria-label="Reply all to this message"
+                    onPress={onReplyAll}>
+                    <Button.Icon>
+                      <ReplyAll />
+                    </Button.Icon>
+                    <Button.Text>Reply all</Button.Text>
+                  </Button>
+                ) : null}
+                {onForward ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    flexGrow={0}
+                    paddingHorizontal="xl"
+                    aria-label="Forward this message"
+                    onPress={onForward}>
+                    <Button.Icon>
+                      <Share />
+                    </Button.Icon>
+                    <Button.Text>Forward</Button.Text>
+                  </Button>
+                ) : null}
+              </View>
+            ) : null}
           </View>
         </View>
       ) : (
@@ -460,7 +513,10 @@ export interface EmailClientThreadProps extends ViewProps {
   /** The folders the email can be moved to. */
   folders?: EmailClientFolder[];
   onClose?: () => void;
-  /** Reply to the last email received in the conversation. */
+  /**
+   * Reply to an email: from the toolbar, the last one received in the
+   * conversation; from a message's header, that message.
+   */
   onReply?: (email: EmailClientEmail) => void;
   onReplyAll?: (email: EmailClientEmail) => void;
   onForward?: (email: EmailClientEmail) => void;
@@ -908,6 +964,12 @@ export const Thread = ({
                   setToggled(state => ({ ...state, [message.id]: !expanded }))
                 }
                 onViewSource={() => setSource(message)}
+                {...(!draft &&
+                  message.folder !== "outbox" && {
+                    onReply: onReply && (() => onReply(message)),
+                    onReplyAll: onReplyAll && (() => onReplyAll(message)),
+                    onForward: onForward && (() => onForward(message))
+                  })}
                 onSendDraft={
                   draft && sendDraft ? () => void sendDraft(message) : undefined
                 }

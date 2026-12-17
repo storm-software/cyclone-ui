@@ -33,11 +33,14 @@ import {
   getSourceHeaders,
   getTemplateFields,
   getTemplateProps,
+  getWrittenText,
   hasOwnColors,
   isSameAddress,
   isSameFilters,
   parseAddress,
-  splitHighlights
+  replaceWrittenText,
+  splitHighlights,
+  toMessageHtml
 } from "./utils";
 
 const original = {
@@ -381,5 +384,32 @@ describe("getRecipientNames", () => {
         "priya+work@example.com"
       ])
     ).toBe("Ada Lovelace, News, and Priya");
+  });
+});
+
+describe("AI message helpers", () => {
+  const reply = getComposeValues("reply", original).body;
+
+  it("splits what the user wrote from the reply quote", () => {
+    const body = `<p>Hi</p><p>Thanks!</p>${reply.slice("<p></p>".length)}`;
+    expect(getWrittenText(body)).toBe("<p>Hi</p><p>Thanks!</p>");
+    const replaced = replaceWrittenText(body, "<p>New</p>");
+    expect(replaced.startsWith("<p>New</p><p>On ")).toBe(true);
+    expect(replaced).toContain("wrote:</p><blockquote>");
+  });
+
+  it("keeps the forward quote and handles bodies without one", () => {
+    const forward = getComposeValues("forward", original).body;
+    expect(replaceWrittenText(forward, "<p>FYI</p>")).toBe(
+      `<p>FYI</p>${forward.slice("<p></p>".length)}`
+    );
+    expect(getWrittenText("<p>Just text</p>")).toBe("<p>Just text</p>");
+    expect(replaceWrittenText("<p>Old</p>", "<p>New</p>")).toBe("<p>New</p>");
+  });
+
+  it("turns plain text into escaped paragraphs", () => {
+    expect(toMessageHtml("Hi Ana,\n\nThanks <3\nBest")).toBe(
+      "<p>Hi Ana,</p><p>Thanks &lt;3<br>Best</p>"
+    );
   });
 });

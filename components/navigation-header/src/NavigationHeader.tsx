@@ -1130,6 +1130,12 @@ const NavigationHeaderRoot = createStyledHOC(
       transitionProperty: "scale",
       transitionDuration: prefersReducedMotion ? "0s" : scaleTransition
     };
+    // Scrolled, the bar also sheds vertical padding. Padding stays equal top
+    // and bottom, so the centered items keep their alignment as it shrinks.
+    const paddingTransitionProps = {
+      transitionProperty: "padding",
+      transitionDuration: scaleProps.transitionDuration
+    };
 
     const centerSlot = (
       <NavigationHeaderCenter key="center" {...scaleProps}>
@@ -1226,7 +1232,10 @@ const NavigationHeaderRoot = createStyledHOC(
     );
 
     const actionsSlot = actions ? (
-      <NavigationHeaderActions key="actions">
+      <NavigationHeaderActions
+        key="actions"
+        paddingVertical={isAtTop ? "2xl" : 0}
+        {...paddingTransitionProps}>
         <NavigationHeaderActionsContent>
           {actions}
         </NavigationHeaderActionsContent>
@@ -1279,7 +1288,9 @@ const NavigationHeaderRoot = createStyledHOC(
 
         {banner && <NavigationHeaderBanner {...banner.props} />}
 
-        <NavigationHeaderBar>
+        <NavigationHeaderBar
+          paddingVertical={isAtTop ? "3xl max-md:2xl" : "xl max-md:lg"}
+          {...paddingTransitionProps}>
           <NavigationHeaderLogo>
             <NavigationHeaderLogoContent {...scaleProps}>
               {logo}

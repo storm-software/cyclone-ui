@@ -160,6 +160,21 @@ export interface EmailClientComposeValues {
   scheduledAt?: string;
 }
 
+/** What Compose knows when asking AI for suggestions or a message. */
+export interface EmailClientAIContext {
+  mode: EmailClientComposeMode;
+  /** The email being replied to or forwarded. */
+  original?: EmailClientEmail | null;
+  /** The form's current values; `body` is only what the user wrote, without the quote. */
+  values: EmailClientComposeValues;
+}
+
+/** A request to write the message with AI. */
+export interface EmailClientAIRequest extends EmailClientAIContext {
+  /** A picked suggestion, such as "Thanks", or the user's own instructions. */
+  prompt: string;
+}
+
 /**
  * A [Standard JSON Schema](https://standardschema.dev/json-schema), such as a
  * Zod (4.2 or later) or ArkType schema, or a Valibot schema through

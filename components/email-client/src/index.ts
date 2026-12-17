@@ -18,6 +18,7 @@
 
 export * from "./Agent";
 export * from "./Compose";
+export * from "./ComposeAI";
 export * from "./EmailBody";
 export * from "./EmailClient";
 export * from "./FilterRule";

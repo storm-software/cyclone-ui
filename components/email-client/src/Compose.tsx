@@ -55,6 +55,8 @@ import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
 import type { ComponentType } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { EmailClientComposeAIProps } from "./ComposeAI";
+import { ComposeAI } from "./ComposeAI";
 import { EmailBody } from "./EmailBody";
 import {
   EmailClientBar,
@@ -67,6 +69,7 @@ import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
   EmailClientContact,
+  EmailClientEmail,
   EmailClientMailbox,
   EmailClientTemplate,
   EmailClientTemplateField
@@ -75,6 +78,8 @@ import {
   getRecipientNames,
   getTemplateFields,
   getTemplateProps,
+  getWrittenText,
+  replaceWrittenText,
   splitEmailList
 } from "./utils";
 
@@ -335,6 +340,17 @@ export interface EmailClientComposeProps extends ViewProps {
    * the first); the values' `from` is the picked address.
    */
   mailboxes?: EmailClientMailbox[];
+  /** The email being replied to or forwarded, for `onGenerate`. */
+  original?: EmailClientEmail | null;
+  /**
+   * Writes the message with AI. While set (and no template is picked), the
+   * message's toolbar has a Write with AI button whose popover offers
+   * `onSuggest`'s short replies and a prompt for instructions. The result
+   * (text or HTML) replaces what the user wrote above the quote.
+   */
+  onGenerate?: EmailClientComposeAIProps["onGenerate"];
+  /** Short replies the Write with AI popover offers, such as "Thanks". */
+  onSuggest?: EmailClientComposeAIProps["onSuggest"];
 }
 
 /**
@@ -355,6 +371,9 @@ export const Compose = ({
   onDiscard,
   contacts = NO_CONTACTS,
   mailboxes,
+  original,
+  onGenerate,
+  onSuggest,
   ...props
 }: EmailClientComposeProps) => {
   const formName = `email-client-compose-${useId()}`;
@@ -669,8 +688,37 @@ export const Compose = ({
             <RichTextEditor
               label="Message"
               placeholder="Write your message…"
-              defaultValue={body}
+              value={body}
               onValueChange={setBody}
+              toolbarActions={
+                onGenerate ? (
+                  <ComposeAI
+                    getContext={() => {
+                      const values = fieldsRef.current;
+                      const list = (value: unknown) =>
+                        ((value as string[] | undefined) ?? []).join(", ");
+
+                      return {
+                        mode,
+                        original,
+                        values: {
+                          ...(values.from ? { from: String(values.from) } : {}),
+                          to: list(values.to),
+                          cc: list(values.cc),
+                          bcc: list(values.bcc),
+                          subject: String(values.subject ?? ""),
+                          body: getWrittenText(body)
+                        }
+                      };
+                    }}
+                    onSuggest={onSuggest}
+                    onGenerate={onGenerate}
+                    onGenerated={html =>
+                      setBody(current => replaceWrittenText(current, html))
+                    }
+                  />
+                ) : undefined
+              }
             />
           ) : missing.length > 0 ? (
             <BodyText size="sm" color="subtle">
