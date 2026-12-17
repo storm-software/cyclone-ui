@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Article Page
 
+## [0.0.170](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.170) (12/17/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.108**
+- Updated **breadcrumb** to **v0.4.181**
+- Updated **button** to **v0.6.176**
+- Updated **card** to **v0.6.177**
+- Updated **copy-page-dropdown-button** to **v0.0.119**
+- Updated **feedback** to **v0.0.173**
+- Updated **icons** to **v0.0.170**
+- Updated **link** to **v0.5.176**
+- Updated **table-of-contents** to **v0.0.171**
+- Updated **tag** to **v0.0.170**
+- Updated **terrain-footer** to **v0.0.136**
+
 ## [0.0.169](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.169) (12/17/2026)
 
 ### Updated Dependencies

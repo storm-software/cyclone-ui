@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.169](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.169) (12/17/2026)
+
+### Bug Fixes
+
+- **monorepo:** Various component display issues ([0158c42e5](https://github.com/storm-software/cyclone-ui/commit/0158c42e5))
+
 ## [0.3.138](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.138) (12/09/2026)
 
 ### Bug Fixes

@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - API Key Table
 
+## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.55) (12/17/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.176**
+- Updated **copy-button** to **v0.0.88**
+- Updated **data-table** to **v0.6.183**
+- Updated **icons** to **v0.0.170**
+- Updated **table** to **v0.4.173**
+
 ## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.54) (12/17/2026)
 
 ### Updated Dependencies
