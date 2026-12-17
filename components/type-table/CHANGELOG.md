@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.170](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.170) (12/16/2026)
+
+### Bug Fixes
+
+- **email-client:** Added the "All Mailboxes" display to the client ([05ffef0c8](https://github.com/storm-software/cyclone-ui/commit/05ffef0c8))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.164**
+- Updated **code-block** to **v0.6.175**
+- Updated **collapsible** to **v0.3.168**
+- Updated **container** to **v0.6.171**
+- Updated **inline-code-text** to **v0.5.163**
+- Updated **link** to **v0.5.173**
+- Updated **tokens** to **v0.3.153**
+
 ## [0.0.169](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.169) (12/16/2026)
 
 ### Updated Dependencies

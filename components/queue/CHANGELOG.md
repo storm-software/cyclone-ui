@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Queue
 
+## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/queue%400.0.67) (12/16/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.173**
+- Updated **icons** to **v0.0.167**
+- Updated **trace** to **v0.0.67**
+
 ## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/queue%400.0.66) (12/16/2026)
 
 ### Updated Dependencies

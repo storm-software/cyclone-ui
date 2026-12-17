@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/workflow-edge-removable",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "type": "module",
   "description": "A React Flow edge for workflow builders with a remove button at its midpoint: a small X in a circle that grows to full size when the edge or the button is hovered (or the button has focus), and turns the X, its circle and the edge line the Cyclone theme's danger color. Pressing it deletes the edge through React Flow, so onEdgesChange and onDelete see the removal. Draws a bezier path, like WorkflowButtonEdge. Web only.",
   "repository": {

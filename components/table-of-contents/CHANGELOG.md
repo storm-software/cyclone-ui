@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Table of Contents
 
+## [0.0.168](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.168) (12/16/2026)
+
+### Bug Fixes
+
+- **table-of-contents:** Cast globalThis through unknown ([ad97effd7](https://github.com/storm-software/cyclone-ui/commit/ad97effd7))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.164**
+- Updated **icons** to **v0.0.167**
+
 ## [0.0.167](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.167) (12/16/2026)
 
 ### Updated Dependencies
