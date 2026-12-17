@@ -364,12 +364,17 @@ export const getComposeValues = (
   if (mode === "forward") {
     return {
       ...empty,
+      ...(original.mailbox && { from: original.mailbox }),
       subject: prefixSubject(original.subject, "Fwd"),
       body: `<p></p><blockquote><strong>Forwarded message:</strong><br><strong>From:</strong> ${escapeHtml(original.sender)}<br><strong>Date:</strong> ${formatQuotedDate(original.date)}<br><strong>Subject:</strong> ${escapeHtml(original.subject)}<br><br>${quoteBody(original.body)}</blockquote>`
     };
   }
 
-  const exclude = new Set([self && parseAddress(self).address.toLowerCase()]);
+  const exclude = new Set(
+    [self, original.mailbox].map(
+      address => address && parseAddress(address).address.toLowerCase()
+    )
+  );
   const unique = (addresses: string[]) =>
     addresses.filter(address => {
       const key = parseAddress(address).address.toLowerCase();
@@ -387,6 +392,7 @@ export const getComposeValues = (
 
   return {
     ...empty,
+    ...(original.mailbox && { from: original.mailbox }),
     to: to.join(", "),
     cc: cc.join(", "),
     subject: prefixSubject(original.subject, "Re"),

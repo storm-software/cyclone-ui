@@ -61,6 +61,11 @@ export interface EmailClientEmail {
    * its row shows the attachment indicator.
    */
   attachments?: EmailClientAttachment[];
+  /**
+   * The address of the mailbox the email belongs to, in a view of several
+   * mailboxes (such as All Mailboxes). `getComposeValues` replies from it.
+   */
+  mailbox?: string | null;
   /** The folder the email is in, such as `inbox` or `draft`. */
   folder?: string | null;
   threadId?: string | null;
@@ -138,6 +143,8 @@ export interface EmailClientMailbox {
 
 /** What a compose form sends or saves as a draft. */
 export interface EmailClientComposeValues {
+  /** The address to send from, when Compose has `mailboxes` to pick from. */
+  from?: string;
   /** Comma-separated addresses. */
   to: string;
   cc: string;

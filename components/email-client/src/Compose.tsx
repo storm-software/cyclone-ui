@@ -67,6 +67,7 @@ import type {
   EmailClientComposeMode,
   EmailClientComposeValues,
   EmailClientContact,
+  EmailClientMailbox,
   EmailClientTemplate,
   EmailClientTemplateField
 } from "./types";
@@ -328,6 +329,12 @@ export interface EmailClientComposeProps extends ViewProps {
    * card about them on hover.
    */
   contacts?: EmailClientContact[];
+  /**
+   * The mailboxes the user can send from, such as in All Mailboxes. With more
+   * than one, a From field picks one (starting at `initialValues.from`, else
+   * the first); the values' `from` is the picked address.
+   */
+  mailboxes?: EmailClientMailbox[];
 }
 
 /**
@@ -347,6 +354,7 @@ export const Compose = ({
   onSaveDraft,
   onDiscard,
   contacts = NO_CONTACTS,
+  mailboxes,
   ...props
 }: EmailClientComposeProps) => {
   const formName = `email-client-compose-${useId()}`;
@@ -380,6 +388,7 @@ export const Compose = ({
   });
   const [initial] = useState(() => {
     const values: Record<string, unknown> = {
+      from: initialValues?.from ?? mailboxes?.[0]?.email ?? "",
       // One recipient per pill.
       to: splitEmailList(initialValues?.to),
       cc: splitEmailList(initialValues?.cc),
@@ -489,6 +498,7 @@ export const Compose = ({
         field => !field.required || field.key in props
       );
       await action({
+        ...(values.from ? { from: String(values.from) } : {}),
         to: ((values.to as string[] | undefined) ?? []).join(", "),
         cc: ((values.cc as string[] | undefined) ?? []).join(", "),
         bcc: ((values.bcc as string[] | undefined) ?? []).join(", "),
@@ -549,6 +559,17 @@ export const Compose = ({
               <Alert.Content.Body>{error}</Alert.Content.Body>
             </Alert.Content>
           </Alert>
+        ) : null}
+        {mailboxes && mailboxes.length > 1 ? (
+          <SelectField
+            name="from"
+            label="From"
+            required={true}
+            options={mailboxes.map(mailbox => ({
+              value: mailbox.email,
+              label: `${mailbox.name} <${mailbox.email}>`
+            }))}
+          />
         ) : null}
         {/* Spaced like the other fields: To, CC, BCC and the CC / BCC
             toggle under them. */}

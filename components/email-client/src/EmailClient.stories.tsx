@@ -302,6 +302,40 @@ const EMAILS: EmailClientEmail[] = [
   }
 ];
 
+// The other mailboxes' mail, shown on their own or in All Mailboxes.
+const OTHER_EMAILS: EmailClientEmail[] = [
+  {
+    id: "support-1",
+    threadId: "support-1",
+    mailbox: "support@northwind.example",
+    folder: "inbox",
+    subject: "Can't reset my password",
+    sender: "Lena Fischer <lena@acme.example>",
+    recipient: "support@northwind.example",
+    date: minutesAgo(45),
+    read: false,
+    starred: false,
+    body: paragraphs(
+      "Hi,",
+      "The password reset link says it has expired every time I open it.",
+      "Lena"
+    )
+  },
+  {
+    id: "billing-1",
+    threadId: "billing-1",
+    mailbox: "billing@northwind.example",
+    folder: "inbox",
+    subject: "Invoice #4821 is overdue",
+    sender: "Accounts <ap@globex.example>",
+    recipient: "billing@northwind.example",
+    date: minutesAgo(130),
+    read: false,
+    starred: false,
+    body: paragraphs("Hello,", "Invoice #4821 was due last Friday.")
+  }
+];
+
 const AGENT_MESSAGES: EmailClientAgentMessage[] = [
   {
     id: "m1",
@@ -582,6 +616,8 @@ interface DemoProps extends Pick<
   "chromeColor" | "chromeBackground" | "fullScreen"
 > {
   screen?: "mailboxes" | "mailbox";
+  /** Opens All Mailboxes, every mailbox's mail in one inbox. */
+  allMailboxes?: boolean;
   folder?: string;
   query?: string;
   settings?: boolean;
@@ -645,7 +681,16 @@ const FILTER_RULES: EmailClientFilterRule[] = [
 const Demo = (props: DemoProps) => {
   const [screen, setScreen] = useState(props.screen ?? "mailbox");
   const [mailboxes, setMailboxes] = useState(MAILBOXES);
-  const [emails, setEmails] = useState(EMAILS);
+  const [allEmails, setEmails] = useState(() => [...EMAILS, ...OTHER_EMAILS]);
+  // The open mailbox, or null for All Mailboxes.
+  const [current, setCurrent] = useState<EmailClientMailbox | null>(
+    props.allMailboxes ? null : MAILBOX
+  );
+  const emails = current
+    ? allEmails.filter(email => (email.mailbox ?? SELF) === current.email)
+    : allEmails;
+  // The address an email was sent or received at.
+  const mailboxOf = (email?: EmailClientEmail | null) => email?.mailbox ?? SELF;
   const [folders, setFolders] = useState(CUSTOM_FOLDERS);
   const [folder, setFolder] = useState(props.folder ?? "inbox");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -757,9 +802,10 @@ const Demo = (props: DemoProps) => {
             body: draft.body ?? "",
             template: draft.template ?? undefined,
             templateProps: draft.templateProps ?? undefined,
-            scheduledAt: draft.scheduledAt ?? undefined
+            scheduledAt: draft.scheduledAt ?? undefined,
+            from: mailboxOf(draft)
           }
-        : getComposeValues(mode, original, SELF)
+        : getComposeValues(mode, original, mailboxOf(original))
     });
   };
   const unreadIn = (id: string) =>
@@ -794,7 +840,14 @@ const Demo = (props: DemoProps) => {
         fullScreen={props.fullScreen ?? true}
         mailboxes={mailboxes}
         domains={["northwind.example", "northwind.dev"]}
-        onOpen={() => setScreen("mailbox")}
+        onOpen={mailbox => {
+          setCurrent(mailbox);
+          setScreen("mailbox");
+        }}
+        onOpenAll={() => {
+          setCurrent(null);
+          setScreen("mailbox");
+        }}
         onCreate={async mailbox => {
           await delay(300);
           if (mailboxes.some(item => item.email === mailbox.email)) {
@@ -818,6 +871,8 @@ const Demo = (props: DemoProps) => {
       initialValues={compose.values}
       templates={TEMPLATES}
       contacts={CONTACTS}
+      // All Mailboxes asks which address to send from.
+      mailboxes={current ? undefined : mailboxes}
       onDiscard={() => setCompose(null)}
       onSaveDraft={async values => {
         await delay(400);
@@ -828,7 +883,8 @@ const Demo = (props: DemoProps) => {
             id,
             threadId: compose.threadId ?? id,
             folder: "draft",
-            sender: SELF,
+            mailbox: values.from ?? current?.email,
+            sender: values.from ?? current?.email ?? SELF,
             recipient: values.to,
             cc: values.cc,
             bcc: values.bcc,
@@ -856,7 +912,8 @@ const Demo = (props: DemoProps) => {
             id,
             threadId: compose.threadId ?? id,
             folder: "outbox",
-            sender: SELF,
+            mailbox: values.from ?? current?.email,
+            sender: values.from ?? current?.email ?? SELF,
             recipient: values.to,
             subject: values.subject,
             body: values.body,
@@ -874,7 +931,7 @@ const Demo = (props: DemoProps) => {
     <EmailClient.Thread
       email={selected}
       messages={threadOf(selected)}
-      self={SELF}
+      self={mailboxOf(selected)}
       draftFolder={folder === "draft"}
       folders={allFolders}
       onClose={close}
@@ -1078,7 +1135,15 @@ const Demo = (props: DemoProps) => {
         setPageIndex(0);
       }}>
       <EmailClient.Sidebar
-        mailbox={{ name: profile.displayName, email: MAILBOX.email }}
+        mailbox={
+          current
+            ? {
+                name:
+                  current.email === SELF ? profile.displayName : current.name,
+                email: current.email
+              }
+            : { name: "All Mailboxes", email: `${mailboxes.length} mailboxes` }
+        }
         folders={allFolders}
         folder={folder}
         quarantine={true}
@@ -1723,9 +1788,7 @@ export const Quarantine: Story = {
     await waitFor(async () => expect(unsafeWarning).toBeVisible());
     await userEvent.click(body.getByRole("button", { name: "Cancel" }));
     await waitFor(async () =>
-      expect(
-        body.queryByText(/This file potentially may be unsafe/)
-      ).toBeNull()
+      expect(body.queryByText(/This file potentially may be unsafe/)).toBeNull()
     );
   }
 };
@@ -2098,6 +2161,52 @@ export const Mailboxes: Story = {
     );
     await waitFor(async () =>
       expect(canvas.queryByText("billing@northwind.example")).toBeNull()
+    );
+  }
+};
+
+/**
+ * All Mailboxes (`onOpenAll`): every mailbox's mail in one inbox. Compose gets
+ * the `mailboxes`, so a From field picks the address to send from; a reply
+ * starts from the mailbox the email came to.
+ */
+export const AllMailboxes: Story = {
+  render: () => <Demo screen="mailboxes" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: /All Mailboxes/ })
+    );
+    // Mail from Dana's, Support's and Billing's inboxes.
+    await expect(
+      await canvas.findByText("Can't reset my password")
+    ).toBeVisible();
+    await expect(canvas.getByText("Invoice #4821 is overdue")).toBeVisible();
+    await expect(canvas.getByText(/Q3 vendor renewal/)).toBeVisible();
+
+    // A reply is sent from the mailbox the email came to.
+    await userEvent.click(canvas.getByText("Can't reset my password"));
+    await userEvent.click(
+      (await body.findAllByRole("button", { name: "Reply" })).at(-1)!
+    );
+    const from = await body.findByRole("combobox", { name: /^From/ });
+    await waitFor(async () =>
+      expect((from as HTMLInputElement).value).toContain(
+        "support@northwind.example"
+      )
+    );
+
+    // Pick another address to send from.
+    await userEvent.click(from);
+    await userEvent.click(
+      await body.findByRole("option", { name: /billing@northwind\.example/ })
+    );
+    await waitFor(async () =>
+      expect((from as HTMLInputElement).value).toContain(
+        "billing@northwind.example"
+      )
     );
   }
 };

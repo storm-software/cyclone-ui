@@ -104,7 +104,7 @@ const TypeColumn = styled(BodyText, {
   fontFamily: "display",
   fontSize: "sm",
   lineHeight: "sm",
-  fontWeight: "600",
+  fontWeight: "medium",
   display: "max-sm:none"
 });
 
@@ -119,8 +119,9 @@ const ColumnLabel = styled(BodyText, {
   displayName: "TypeTableColumnLabel",
   color: "subtle",
   fontFamily: "display",
-  size: "sm",
-  fontWeight: "normal"
+  size: "xxs",
+  fontWeight: "medium",
+  textTransform: "uppercase",
 });
 
 const getItemId = (parentId: string | undefined, name: string) =>

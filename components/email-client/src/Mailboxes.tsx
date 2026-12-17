@@ -20,11 +20,11 @@
 
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
-import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Button } from "@cyclone-ui/button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
-import { Email, Plus, Trash, Mail } from "@cyclone-ui/icons";
+import { HeadingLargeText } from "@cyclone-ui/heading-text";
+import { Email, Inbox, Mail, Plus, Trash } from "@cyclone-ui/icons";
 import { getInputSize, Input } from "@cyclone-ui/input";
 import { Modal } from "@cyclone-ui/modal";
 import { Select } from "@cyclone-ui/select";
@@ -50,6 +50,35 @@ const NO_DOMAINS: string[] = [];
 // the address fields lines up with their boxes, not with their messages.
 const CONTROL_HEIGHT = getInputSize("sm", { labelPlacement: "border" }).height;
 
+const MailboxButton = ({
+  onPress,
+  children
+}: {
+  onPress?: () => void;
+  children: ReactNode;
+}) => (
+  <View
+    render="button"
+    flex={1}
+    minWidth={0}
+    flexDirection="row"
+    alignItems="center"
+    gap="3xl"
+    paddingHorizontal="4xl"
+    paddingVertical="3xl"
+    cursor="pointer"
+    backgroundColor="transparent"
+    borderWidth={0}
+    outlineStyle="solid"
+    outlineColor="primary"
+    outlineOffset={-2}
+    outlineWidth="0px focus-visible:2px"
+    {...({ type: "button" } as object)}
+    onPress={onPress}>
+    {children}
+  </View>
+);
+
 export interface EmailClientMailboxesProps
   extends ViewProps, EmailClientChromeProps {
   mailboxes: EmailClientMailbox[];
@@ -58,6 +87,12 @@ export interface EmailClientMailboxesProps
   /** Shows a spinner instead of the list. */
   loading?: boolean;
   onOpen?: (mailbox: EmailClientMailbox) => void;
+  /**
+   * Adds an "All Mailboxes" row above the others (with two or more
+   * mailboxes), to open one inbox with every mailbox's mail. Give that view's
+   * `Compose` the `mailboxes`, so it asks which address to send from.
+   */
+  onOpenAll?: () => void;
   /**
    * Shows New Mailbox buttons, which open a dialog for the address (on one of
    * `domains`) and display name. A rejection's message shows in the dialog.
@@ -93,6 +128,7 @@ export const Mailboxes = ({
   domains = NO_DOMAINS,
   loading = false,
   onOpen,
+  onOpenAll,
   onCreate,
   onDelete,
   children,
@@ -118,6 +154,7 @@ export const Mailboxes = ({
   ) : null;
 
   const edges = getFrameEdges(fullScreen);
+  const all = Boolean(onOpenAll) && mailboxes.length > 1;
 
   return (
     <View
@@ -179,34 +216,35 @@ export const Mailboxes = ({
             overflow="hidden">
             {mailboxes.length > 0 ? (
               <View role="list" aria-label="Mailboxes">
+                {all ? (
+                  <View
+                    role="listitem"
+                    flexDirection="row"
+                    backgroundColor="transparent hover:primary/5">
+                    <MailboxButton onPress={onOpenAll}>
+                      <Avatar
+                        name="All Mailboxes"
+                        color="primary"
+                        fallback={<Inbox size={20} color="on-primary" />}
+                        size="md"
+                        showName={true}
+                        description={`${mailboxes.length} mailboxes`}
+                        flex={1}
+                      />
+                    </MailboxButton>
+                  </View>
+                ) : null}
                 {mailboxes.map((mailbox, index) => (
                   <View
                     key={mailbox.id}
                     role="listitem"
                     flexDirection="row"
                     alignItems="center"
-                    borderTopWidth={index === 0 ? 0 : 1}
+                    borderTopWidth={index === 0 && !all ? 0 : 1}
                     borderTopColor="hairline"
                     paddingRight={onDelete ? "3xl" : 0}
                     backgroundColor="transparent hover:primary/5">
-                    <View
-                      render="button"
-                      flex={1}
-                      minWidth={0}
-                      flexDirection="row"
-                      alignItems="center"
-                      gap="3xl"
-                      paddingHorizontal="4xl"
-                      paddingVertical="3xl"
-                      cursor="pointer"
-                      backgroundColor="transparent"
-                      borderWidth={0}
-                      outlineStyle="solid"
-                      outlineColor="primary"
-                      outlineOffset={-2}
-                      outlineWidth="0px focus-visible:2px"
-                      {...({ type: "button" } as object)}
-                      onPress={() => onOpen?.(mailbox)}>
+                    <MailboxButton onPress={() => onOpen?.(mailbox)}>
                       <Avatar
                         src={mailbox.image}
                         name={mailbox.name}
@@ -215,7 +253,7 @@ export const Mailboxes = ({
                         description={mailbox.email}
                         flex={1}
                       />
-                    </View>
+                    </MailboxButton>
                     {onDelete ? (
                       <EmailClientIconButton
                         theme="danger"
