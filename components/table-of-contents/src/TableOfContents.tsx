@@ -125,7 +125,7 @@ interface RailGeometry {
 }
 
 function getBrowserGlobals() {
-  return globalThis as typeof globalThis & {
+  return globalThis as unknown as {
     window?: BrowserWindow;
     document?: BrowserDocument;
   };
