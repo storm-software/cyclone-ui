@@ -31,6 +31,8 @@ import {
   getFormFocusRing,
   getFormFontScale,
   getFormSizeScale,
+  getFormSizeToken,
+  getSized,
   useFieldHasValidationMessage,
   useFieldLabelDefaults,
   useFieldLabelPlacement,
@@ -65,6 +67,11 @@ const MULTILINE_FRAME = { multiline: true } as const;
 
 const isFormControlSize = (value: unknown): value is FormControlSize =>
   value === "xs" || value === "sm" || value === "md" || value === "lg";
+
+/** The top padding centering the first line on a single-line control's box. */
+const getTextAreaFirstLineInset = (size: FormControlSize) =>
+  // Inside the 1px border; the line is 24px at `md` (see `InputValue`).
+  (getSized(getFormSizeToken(size)) - 24 * getFormFontScale(size)) / 2 - 1;
 
 const TextAreaFrame = styled(InputValue, {
   displayName: "TextArea",
@@ -153,10 +160,11 @@ const TextAreaFrame = styled(InputValue, {
       : undefined,
   // An underlined control's text starts flush with its left edge.
   paddingLeft: props.variant === "underlined" ? 0 : undefined,
-  // Drop the text under a floating label by the extra height an inset label
-  // adds over a border one (see `getFieldLabelInset`).
+  // The first line sits where a single-line control's text is, centered on
+  // the control's height (where a resting floating label rests), and drops
+  // under a label inset into the control (see `getFieldLabelInset`).
   paddingTop: props.labelPlacement
-    ? 10 * getFormSizeScale(props.size as FormControlSize | undefined) +
+    ? getTextAreaFirstLineInset((props.size ?? "md") as FormControlSize) +
       getFieldLabelInset(
         props.labelPlacement as FieldLabelPlacement,
         (props.size ?? "md") as FormControlSize

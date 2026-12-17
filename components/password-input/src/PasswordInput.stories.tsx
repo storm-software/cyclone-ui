@@ -119,8 +119,8 @@ export const Base: Story = {
     const input = canvas.getByLabelText("New Password");
     const strength = canvas.getByRole("meter", { name: "Password strength" });
 
-    // Floating is the default variant: a 45px frame, 43px inside its border.
-    await expect(input).toHaveStyle({ height: "43px" });
+    // As tall as a medium `Button` (42px), inside the 1px border.
+    await waitFor(() => expect(input).toHaveStyle({ height: "40px" }));
     await expect(input).toHaveAttribute("type", "password");
     await expect(
       canvas.getByRole("button", { name: "Show password" }).querySelector("svg")

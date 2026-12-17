@@ -18,10 +18,9 @@
 
 "use client";
 
-import type { FieldLabelPlacement, FormControlSize } from "@cyclone-ui/helpers";
+import type { FormControlSize } from "@cyclone-ui/helpers";
 import {
   formSizeVariants,
-  getFieldLabelInset,
   getFormFontScale,
   getFormFontSize,
   getFormSizeToken,
@@ -189,20 +188,16 @@ export const getInputValueTypography = (
   };
 };
 
+/**
+ * The text box geometry of a size: as tall as a `Button` of the same size,
+ * whatever the field's label placement (a floating label fits inside it).
+ */
 export const getInputSize = (
   val: FormControlSize,
-  {
-    labelPlacement,
-    circular
-  }: {
-    labelPlacement?: FieldLabelPlacement | null;
-    circular?: boolean | null;
-  } = {}
+  { circular }: { circular?: boolean | null } = {}
 ) => {
   const token = getFormSizeToken(val);
-  const height = labelPlacement
-    ? getSized(token) + getFieldLabelInset(labelPlacement, val)
-    : token;
+  const height = getSized(token);
 
   return {
     paddingHorizontal: getSpaced(token),

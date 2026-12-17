@@ -987,6 +987,19 @@ const FieldLabelText = styled(SizableText, {
     : undefined
 );
 
+/**
+ * Where a label floated inside an underlined or inlined control centers, in
+ * the row above its text. Controls are as tall as a `Button`, so the label
+ * text (which scales more gently than the height) rises at small sizes to
+ * clear the value.
+ */
+const insetFloatedLabelTop: Record<FormControlSize, number> = {
+  xs: 5,
+  sm: 9,
+  md: 13,
+  lg: 16
+};
+
 const FieldLabelPositioner = styled(View, {
   displayName: "FieldLabel",
 
@@ -1142,17 +1155,17 @@ const FieldLabelTextImpl = createStyledHOC(
         : undefined);
 
     const isFloatingVariant = labelVariant === "floating";
-    // A floated label sits on an outlined control's border, or in the row
-    // a underlined or inlined control adds above its text; a resting label is
-    // centered on the control, which is taller than the size token by the
-    // label's inset (see `getFieldLabelInset`). An underlined control's
-    // resting label drops onto its text line, which sits under the inset
-    // (see `InputValue`), so it reads as resting on the underline.
+    // A floated label sits at the top of the control, above its text; a
+    // resting label is centered on the control, which is as tall as the size
+    // token. An underlined control's resting label drops onto its text line,
+    // which sits under the inset (see `InputValue`), so it reads as resting
+    // on the underline.
     const labelTop = isFloatingVariant
       ? floating
-        ? (placement === "inset" ? 14 : 4) * getFormSizeScale(size)
+        ? placement === "inset"
+          ? insetFloatedLabelTop[size]
+          : 4 * getFormSizeScale(size)
         : (getSized(controlSize) +
-            getFieldLabelInset(placement, size) +
             (underlined
               ? 7 * getFormSizeScale(size) +
                 getFieldLabelInset(placement, size) -
@@ -1765,13 +1778,6 @@ const FieldButtonImpl = createStyledHOC(
     const scale = getFormSizeScale(size);
     const margin = getSpaced("lg") * scale;
     const underlined = formControl?.variant === "underlined";
-    // An underlined control grows by a row for its floating label. Its button
-    // drops under that row instead of filling it, keeping the outlined height.
-    const placement = useFieldLabelPlacement();
-    const underlinedOffset =
-      underlined && placement
-        ? getFieldLabelInset(placement, size) - getFieldLabelInset("border")
-        : 0;
     const [width, setWidth] = useState(0);
     const [focused, setFocused] = useState(false);
 
@@ -1855,7 +1861,7 @@ const FieldButtonImpl = createStyledHOC(
           position="relative"
           alignSelf="stretch"
           padding={margin}
-          paddingTop={margin + underlinedOffset}
+          paddingTop={margin}
           {...(underlined &&
             (position === "end" ? { paddingRight: 0 } : { paddingLeft: 0 }))}
           onLayout={event =>

@@ -18,8 +18,6 @@
 
 "use client";
 
-import type { FieldLabelPlacement } from "@cyclone-ui/field";
-import { getFieldLabelInset } from "@cyclone-ui/field";
 import type { FormControlSize } from "@cyclone-ui/helpers";
 import { getFormSizeToken, getSized } from "@cyclone-ui/helpers";
 import { createStyledContext } from "@tamagui/core";
@@ -106,22 +104,14 @@ export const SelectContext = createStyledContext<
 
 export const getSelectSize = (
   val: FormControlSize | undefined,
-  {
-    labelPlacement,
-    circular
-  }: {
-    labelPlacement?: FieldLabelPlacement | null;
-    circular?: boolean | null;
-  } = {}
+  { circular }: { circular?: boolean | null } = {}
 ) => {
   if (!val) {
     return;
   }
 
-  const size = getFormSizeToken(val);
-  const height = labelPlacement
-    ? getSized(size) + getFieldLabelInset(labelPlacement, val)
-    : size;
+  // As tall as a `Button` of the same size; a floating label fits inside.
+  const height = getSized(getFormSizeToken(val));
 
   return {
     height,

@@ -48,7 +48,7 @@ const NO_DOMAINS: string[] = [];
 
 // The height of a small text box with a floating label, so the "@" between
 // the address fields lines up with their boxes, not with their messages.
-const CONTROL_HEIGHT = getInputSize("sm", { labelPlacement: "border" }).height;
+const CONTROL_HEIGHT = getInputSize("sm").height;
 
 const MailboxButton = ({
   onPress,

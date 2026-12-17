@@ -190,10 +190,7 @@ const InputGroup = styled(XStack, {
   const variant = (props.variant ?? "outlined") as InputVariant;
   const frameSize = props.frameSize ?? "md";
   const sized = isFormControlSize(frameSize)
-    ? getInputSize(frameSize, {
-        labelPlacement: props.labelPlacement as FieldLabelPlacement | undefined,
-        circular: Boolean(props.circular)
-      })
+    ? getInputSize(frameSize, { circular: Boolean(props.circular) })
     : undefined;
   // `FieldNotchedOutline` draws a notched field's border instead; the
   // padding keeps the content where the border left it.

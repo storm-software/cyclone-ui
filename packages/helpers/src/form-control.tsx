@@ -349,13 +349,14 @@ export const getFormFocusRing = (
 };
 
 /**
- * Get the extra height (and top text inset) a control adds for a floating
- * label: a label floats onto an outlined control's border, so it only
- * needs a few pixels, but inside an underlined or inlined control it needs a row.
+ * Get how far a control drops its text for a floating label: a label floats
+ * onto an outlined control's border, so it only needs a few pixels, but inside
+ * an underlined or inlined control it needs a row. Controls stay as tall as a
+ * `Button` of the same size; the label fits inside them.
  *
  * @param placement - The field's label placement.
  * @param size - The control size.
- * @returns The extra height, in pixels.
+ * @returns The text inset, in pixels.
  */
 export const getFieldLabelInset = (
   placement: FieldLabelPlacement | undefined,

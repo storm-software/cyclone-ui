@@ -588,6 +588,12 @@ const ButtonFrame = styled(View, {
     // A circle keeps its square box instead of growing along the parent's
     // main axis.
     flexGrow: props.flexGrow ?? (props.circular ? 0 : undefined),
+    // `flexGrow: 1` fills a row's width, but in a column it would stretch the
+    // height: every variant stays at its size's height (the height of form
+    // controls of the same size) unless the caller sets a height.
+    maxHeight:
+      props.maxHeight ??
+      (props.height === undefined ? sized?.height : undefined),
 
     ...(props.disabled && {
       pointerEvents: "none",

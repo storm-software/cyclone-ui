@@ -1521,7 +1521,13 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
       position="static"
       // Reserves room for the absolutely positioned filter button.
       paddingRight={column.getCanFilter() ? "8xl" : "3xl"}>
-      <XStack gap="xl" flexShrink={0} cursor="pointer" onPress={handleSorting}>
+      <XStack
+        gap="xl"
+        flexShrink={0}
+        // Centers title against the taller sort icon (row default stretch pins text to top).
+        alignItems="center"
+        cursor="pointer"
+        onPress={handleSorting}>
         <Table.HeaderText transition="200ms" color={headingColor}>
           {titleCase(id)}
         </Table.HeaderText>

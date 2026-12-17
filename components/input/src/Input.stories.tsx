@@ -104,7 +104,8 @@ export const Base: Story = {
     const input = canvas.getByRole("textbox");
     const label = canvas.getByText("Label Text").closest("label");
 
-    await expect(input).toHaveStyle({ height: "43px" });
+    // As tall as a medium `Button` (42px), inside the 1px border.
+    await waitFor(() => expect(input).toHaveStyle({ height: "40px" }));
     await expect(label).not.toBeNull();
     await expect(
       Math.abs(
@@ -657,10 +658,9 @@ export const WithButton: Story = {
         getComputedStyle(button).borderTopLeftRadius
       );
 
-      // Fills the text box's height, inset by the 4px margin. An underlined
-      // button drops under the floating label's row (13px - 3px at md).
-      const topInset = buttonStyles[index]!.variant === "underlined" ? 14 : 4;
-      await expect(Math.abs(rect.top - box.top - topInset)).toBeLessThan(1);
+      // Fills the text box's height, inset by the 4px margin, in every
+      // style: the floating label fits inside the text box beside it.
+      await expect(Math.abs(rect.top - box.top - 4)).toBeLessThan(1);
       await expect(Math.abs(box.bottom - rect.bottom - 4)).toBeLessThan(1);
       if (buttonStyles[index]!.circular) {
         await expect(radius).toBeGreaterThanOrEqual(rect.height / 2);

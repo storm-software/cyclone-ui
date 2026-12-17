@@ -170,9 +170,7 @@ const TagPickerFrame = styled(XStack, {
 }).resolve(props => {
   const variant = (props.variant ?? "outlined") as InputVariant;
   const sized = isFormControlSize(props.frameSize)
-    ? getInputSize(props.frameSize, {
-        labelPlacement: props.labelPlacement as FieldLabelPlacement | undefined
-      })
+    ? getInputSize(props.frameSize)
     : undefined;
   // `FieldNotchedOutline` draws a notched field's border instead; the
   // padding keeps the content where the border left it.
@@ -819,15 +817,16 @@ const TagPickerImpl = createStyledHOC(
             padding={geometry.padding}
             // An underlined picker's content starts flush with its left edge.
             paddingLeft={variant === "underlined" ? 0 : geometry.padding}
-            // Frames with a floating label are taller (see `getInputSize`),
-            // which leaves room under the floated label. A label floated onto
-            // the border overhangs the first row, so pills drop a little
-            // further to clear it.
+            // Without tags, the text box sits where an `Input`'s would, so
+            // the frame is as tall as a `Button` of the same size. Pills drop
+            // under a floating label instead, growing the frame: a label
+            // floated onto the border overhangs the first row, so they drop
+            // a little further to clear it.
             paddingTop={
               geometry.padding +
-              getFieldLabelInset(labelPlacement, size) +
-              (labelPlacement === "border" && tags.length > 0
-                ? 6 * getFormSizeScale(size)
+              (tags.length > 0
+                ? getFieldLabelInset(labelPlacement, size) +
+                  (labelPlacement === "border" ? 6 * getFormSizeScale(size) : 0)
                 : 0)
             }>
             <AnimatePresence initial={false}>

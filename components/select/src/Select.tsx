@@ -218,10 +218,7 @@ const SelectGroup = styled(XStack, {
 }).resolve(props => {
   const sized = getSelectSize(
     (props.frameSize as FormControlSize | undefined) ?? "md",
-    {
-      labelPlacement: props.labelPlacement as FieldLabelPlacement | undefined,
-      circular: (props as { circular?: boolean }).circular
-    }
+    { circular: (props as { circular?: boolean }).circular }
   );
   // `FieldNotchedOutline` draws a notched field's border instead; the
   // padding keeps the content where the border left it.

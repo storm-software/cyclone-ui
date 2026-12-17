@@ -20,7 +20,7 @@ import type { FieldLabelVariant, FieldProps } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { NumberInputProps } from "./NumberInput";
 import { NumberInput } from "./NumberInput";
 
@@ -88,8 +88,8 @@ export const Base: Story = {
     const canvas = within(canvasElement);
 
     const input = canvas.getByRole("spinbutton");
-    // Floating is the default variant: a 45px frame, 43px inside its border.
-    await expect(input).toHaveStyle({ height: "43px" });
+    // As tall as a medium `Button` (42px), inside the 1px border.
+    await waitFor(() => expect(input).toHaveStyle({ height: "40px" }));
     await expect(input).toHaveAttribute("type", "number");
     const decreaseButton = canvas.getByRole("button", {
       name: "Decrease value"
