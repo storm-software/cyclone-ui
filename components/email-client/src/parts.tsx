@@ -70,6 +70,7 @@ import {
 import { flushSync } from "react-dom";
 import type { EmailClientPanel } from "./panels";
 import { EMAIL_CLIENT_PANEL_WIDTHS } from "./panels";
+import { SecurityLevel } from "./types";
 import { getLocalPart, parseAddress } from "./utils";
 
 /** How long the pointer rests on an icon button before its tooltip shows. */
@@ -740,6 +741,11 @@ export const EmailClientConfirm = ({
 export const EmailClientPicturesContext = createContext<
   Readonly<Record<string, string>>
 >({});
+
+/** The client's `securityLevel`, the default of each `Thread`'s. */
+export const EmailClientSecurityLevelContext = createContext<
+  SecurityLevel | `${SecurityLevel}`
+>(SecurityLevel.MEDIUM);
 
 /** Looks up the picture of a mailbox (`Name <address>` or a bare address). */
 export const useEmailClientPictures = () => {

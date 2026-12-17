@@ -500,7 +500,6 @@ const Row = ({
           email.folder !== EMAIL_CLIENT_QUARANTINE_FOLDER.id ? (
             <EmailClientIconButton
               label="Quarantine"
-              theme="warning"
               onPress={() => onQuarantine(email)}>
               <Security />
             </EmailClientIconButton>

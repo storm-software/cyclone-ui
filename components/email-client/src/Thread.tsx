@@ -54,7 +54,7 @@ import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Skeleton } from "@cyclone-ui/skeleton";
 import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
-import { useMemo, useState } from "react";
+import { use, useMemo, useState } from "react";
 import { EmailBody } from "./EmailBody";
 import { FilterRuleDrawer } from "./FilterRule";
 import {
@@ -63,7 +63,8 @@ import {
   EmailClientBarDivider,
   EmailClientConfirm,
   EmailClientIconButton,
-  EmailClientPill
+  EmailClientPill,
+  EmailClientSecurityLevelContext
 } from "./parts";
 import type {
   EmailClientAttachment,
@@ -72,6 +73,7 @@ import type {
   EmailClientFilterRule,
   EmailClientFolder
 } from "./types";
+import { SecurityLevel } from "./types";
 import {
   EMAIL_CLIENT_QUARANTINE_FOLDER,
   formatDetailDate,
@@ -512,6 +514,7 @@ export interface EmailClientThreadProps extends ViewProps {
   draftFolder?: boolean;
   /** The folders the email can be moved to. */
   folders?: EmailClientFolder[];
+  /** Closes the email. */
   onClose?: () => void;
   /**
    * Reply to an email: from the toolbar, the last one received in the
@@ -559,6 +562,13 @@ export interface EmailClientThreadProps extends ViewProps {
   onSendNow?: (email: EmailClientEmail) => void | Promise<void>;
   /** Takes an Outbox email back to Drafts, to edit it or undo the send. */
   onCancelSend?: (email: EmailClientEmail) => void;
+  /**
+   * How cautiously received emails are treated: `low` restricts only
+   * quarantined emails, `medium` also marks received attachments unsafe, and
+   * `high` also blocks received emails' links, images and attachments until
+   * the user shows them. Defaults to the `EmailClient`'s (`medium`).
+   */
+  securityLevel?: SecurityLevel | `${SecurityLevel}`;
 }
 
 /**
@@ -567,9 +577,9 @@ export interface EmailClientThreadProps extends ViewProps {
  * in Drafts; Send now (or Retry) and Edit in the Outbox), the subject and
  * message count, why an Outbox email isn't sent yet, and the messages, each
  * with its sender, date, sandboxed body, attachments (which open in a preview
- * dialog; on a quarantined email they stay marked unsafe, so opening or
- * downloading one asks for confirmation) and, for drafts, Send, Edit and
- * Discard buttons.
+ * dialog; on a quarantined email, and on received ones from the `medium`
+ * `securityLevel`, they're marked unsafe, so opening or downloading one asks
+ * for confirmation) and, for drafts, Send, Edit and Discard buttons.
  */
 export const Thread = ({
   email,
@@ -577,6 +587,7 @@ export const Thread = ({
   self,
   draftFolder = false,
   folders = NO_FOLDERS,
+  securityLevel: securityLevelProp,
   onClose,
   onReply,
   onReplyAll,
@@ -609,8 +620,10 @@ export const Thread = ({
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [filtering, setFiltering] = useState(false);
-  // The quarantined email whose links and images the user chose to show.
+  // The blocked email whose links and images the user chose to show.
   const [unblockedId, setUnblockedId] = useState<string | null>(null);
+  const securityLevel =
+    securityLevelProp ?? use(EmailClientSecurityLevelContext);
 
   if (!email) {
     return (
@@ -621,9 +634,24 @@ export const Thread = ({
   }
 
   const quarantined = email.folder === EMAIL_CLIENT_QUARANTINE_FOLDER.id;
-  const blockContent = quarantined && unblockedId !== email.id;
   const isDraft = (message: EmailClientEmail) =>
     message.folder === "draft" || (draftFolder && message.id === email.id);
+  // What the mailbox wrote itself isn't restricted, outside Quarantine.
+  const isOwn = (message: EmailClientEmail) =>
+    isDraft(message) ||
+    message.folder === "sent" ||
+    message.folder === "outbox" ||
+    isSameAddress(message.sender, self);
+  const isRestricted = (message: EmailClientEmail) =>
+    quarantined || (securityLevel === SecurityLevel.HIGH && !isOwn(message));
+  const hasUnsafeAttachments = (message: EmailClientEmail) =>
+    quarantined || (securityLevel !== SecurityLevel.LOW && !isOwn(message));
+  // Restricted only by the high security level, not by Quarantine.
+  const guarded = !quarantined && sorted.some(isRestricted);
+  const unblocked = unblockedId === email.id;
+  const isBlocked = (message: EmailClientEmail) =>
+    !unblocked && isRestricted(message);
+  const blockContent = isBlocked(email);
   const received = sorted.filter(message => !isDraft(message));
   const replyTo =
     received.find(message => !isSameAddress(message.sender, self)) ??
@@ -826,7 +854,6 @@ export const Thread = ({
         {onQuarantine && email.folder !== EMAIL_CLIENT_QUARANTINE_FOLDER.id ? (
           <EmailClientIconButton
             label="Quarantine"
-            theme="warning"
             onPress={() => onQuarantine(email)}>
             <Security />
           </EmailClientIconButton>
@@ -926,6 +953,39 @@ export const Thread = ({
               </View>
             ) : null}
           </View>
+        ) : guarded && !unblocked ? (
+          <View
+            role="status"
+            flexDirection="row"
+            flexWrap="wrap"
+            alignItems="center"
+            gap="xl"
+            marginTop="xl">
+            <View
+              flexDirection="row"
+              alignItems="center"
+              gap="2xl"
+              flex={1}
+              minWidth={0}>
+              <Text display="flex" color="subtle">
+                <Security aria-hidden={true} size={14} color="currentColor" />
+              </Text>
+              <BodyText size="xs" color="subtle" flex={1} minWidth={0}>
+                Links, images and attachments are blocked for your security.
+              </BodyText>
+            </View>
+            <Button
+              theme="base"
+              variant="link"
+              size="xs"
+              flexGrow={0}
+              onPress={() => setUnblockedId(email.id)}>
+              <Button.Icon>
+                <SecurityOff variant="filled" />
+              </Button.Icon>
+              <Button.Text>Show links, images and attachments</Button.Text>
+            </Button>
+          </View>
         ) : null}
         {email.folder === "outbox" && email.sendError ? (
           <View
@@ -981,8 +1041,8 @@ export const Thread = ({
                     ? () => onDiscardDraft(message)
                     : undefined
                 }
-                blockContent={blockContent}
-                unsafeAttachments={quarantined}
+                blockContent={isBlocked(message)}
+                unsafeAttachments={hasUnsafeAttachments(message)}
               />
             );
           })
@@ -1013,7 +1073,7 @@ export const Thread = ({
               attachments={email.attachments}
               heading={true}
               blocked={blockContent}
-              unsafe={quarantined}
+              unsafe={hasUnsafeAttachments(email)}
             />
           </View>
         )}

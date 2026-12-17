@@ -80,6 +80,7 @@ import {
   EmailClientIconToggle,
   EmailClientOverline,
   EmailClientPicturesContext,
+  EmailClientSecurityLevelContext,
   EmailClientSplitter,
   getFolderIcon,
   getFrameEdges
@@ -91,6 +92,7 @@ import type {
   EmailClientFilterPreset,
   EmailClientFolder
 } from "./types";
+import { SecurityLevel } from "./types";
 import {
   EMAIL_CLIENT_QUARANTINE_FOLDER,
   EMAIL_CLIENT_SYSTEM_FOLDERS
@@ -115,6 +117,14 @@ export interface EmailClientProps
    * `{ "ada@example.com": "/ada.png" }`. Anyone else shows their initials.
    */
   pictures?: Readonly<Record<string, string>>;
+  /**
+   * How cautiously `Thread`s treat received emails: `low` restricts only
+   * quarantined emails, `medium` (the default) also marks received
+   * attachments unsafe, and `high` also blocks received emails' links,
+   * images and attachments until the user shows them. A `Thread`'s own
+   * `securityLevel` overrides it.
+   */
+  securityLevel?: SecurityLevel | `${SecurityLevel}`;
 }
 
 const NO_PICTURES = {};
@@ -138,6 +148,7 @@ const EmailClientRoot = ({
   defaultFilters,
   onFiltersChange,
   pictures = NO_PICTURES,
+  securityLevel = SecurityLevel.MEDIUM,
   children,
   ...props
 }: EmailClientProps) => {
@@ -165,25 +176,27 @@ const EmailClientRoot = ({
     <EmailClientContext value={value}>
       <EmailClientWidthsContext value={widthsValue}>
         <EmailClientPicturesContext value={pictures}>
-          <EmailClientFiltersContext value={filtersValue}>
-            <View
-              position="relative"
-              // A stacking context, so the background paints under the panes.
-              zIndex={0}
-              flexDirection="row"
-              flex={1}
-              minHeight={0}
-              overflow="hidden"
-              {...getFrameEdges(fullScreen)}
-              borderColor="hairline"
-              backgroundColor={chromeColor as never}
-              {...props}>
-              <EmailClientChromeBackground>
-                {chromeBackground}
-              </EmailClientChromeBackground>
-              {children}
-            </View>
-          </EmailClientFiltersContext>
+          <EmailClientSecurityLevelContext value={securityLevel}>
+            <EmailClientFiltersContext value={filtersValue}>
+              <View
+                position="relative"
+                // A stacking context, so the background paints under the panes.
+                zIndex={0}
+                flexDirection="row"
+                flex={1}
+                minHeight={0}
+                overflow="hidden"
+                {...getFrameEdges(fullScreen)}
+                borderColor="hairline"
+                backgroundColor={chromeColor as never}
+                {...props}>
+                <EmailClientChromeBackground>
+                  {chromeBackground}
+                </EmailClientChromeBackground>
+                {children}
+              </View>
+            </EmailClientFiltersContext>
+          </EmailClientSecurityLevelContext>
         </EmailClientPicturesContext>
       </EmailClientWidthsContext>
     </EmailClientContext>
@@ -270,7 +283,7 @@ const EmailClientSidebar = ({
 
     return count === 0 ? undefined : count;
   };
-  type SystemFolder = { id: string; name: string };
+  interface SystemFolder { id: string; name: string }
   const system: readonly SystemFolder[] = quarantine
     ? EMAIL_CLIENT_SYSTEM_FOLDERS.flatMap<SystemFolder>(entry =>
         entry.id === "trash" ? [EMAIL_CLIENT_QUARANTINE_FOLDER, entry] : [entry]

@@ -196,7 +196,9 @@ const EMAILS: EmailClientEmail[] = [
         filename: "pricing.png",
         mimetype: "image/png",
         size: 68,
-        url: PIXEL
+        url: PIXEL,
+        // Scanned and clean, so it's safe at the medium security level too.
+        unsafe: false
       }
     ]
   },
@@ -665,7 +667,7 @@ interface ComposeState {
 
 interface DemoProps extends Pick<
   EmailClientProps,
-  "chromeColor" | "chromeBackground" | "fullScreen"
+  "chromeColor" | "chromeBackground" | "fullScreen" | "securityLevel"
 > {
   screen?: "mailboxes" | "mailbox";
   /** Opens All Mailboxes, every mailbox's mail in one inbox. */
@@ -1185,6 +1187,7 @@ const Demo = (props: DemoProps) => {
       chromeBackground={props.chromeBackground}
       // The stories fill the viewport.
       fullScreen={props.fullScreen ?? true}
+      securityLevel={props.securityLevel}
       filters={filters}
       onFiltersChange={next => {
         setFilters(next);
@@ -1906,6 +1909,53 @@ export const Quarantine: Story = {
       expect(body.queryByText(/This file potentially may be unsafe/)).toBeNull()
     );
   }
+};
+
+/**
+ * The `high` `securityLevel` blocks received emails' links, images and
+ * attachments until the user shows them, as in Quarantine; the mailbox's own
+ * messages aren't blocked. At `medium` (the default) received attachments are
+ * marked unsafe unless a file says otherwise, and at `low` only quarantined
+ * emails are restricted.
+ */
+export const HighSecurityLevel: Story = {
+  render: () => <Demo securityLevel="high" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("button", { name: /^Priya, dana/ }));
+    const notice = await canvas.findByText(/blocked for your security/);
+    await expect(notice).toBeVisible();
+    // Not a quarantine warning.
+    await expect(notice.closest('[role="alert"]')).toBeNull();
+
+    // The first message, which has the attachments, starts collapsed.
+    const first = (
+      await canvas.findAllByRole("group", { name: "Priya Raman" })
+    ).at(-1)!;
+    await userEvent.click(
+      within(first).getByRole("button", { expanded: false, name: /renews/ })
+    );
+    await expect(
+      await canvas.findByText("pricing.png", { exact: false })
+    ).toBeVisible();
+    await expect(
+      canvas.queryByRole("button", { name: "Open pricing.png" })
+    ).toBeNull();
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show links, images and attachments" })
+    );
+    await expect(
+      await canvas.findByRole("button", { name: "Open pricing.png" })
+    ).toBeVisible();
+    await expect(canvas.queryByText(/blocked for your security/)).toBeNull();
+  }
+};
+
+/** The `low` `securityLevel` restricts only quarantined emails. */
+export const LowSecurityLevel: Story = {
+  render: () => <Demo securityLevel="low" />
 };
 
 /**

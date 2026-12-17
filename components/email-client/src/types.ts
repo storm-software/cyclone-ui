@@ -18,6 +18,22 @@
 
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 
+/**
+ * How cautiously an open email treats what others sent. Quarantined emails
+ * are always restricted, whatever the level.
+ */
+export enum SecurityLevel {
+  /** No restrictions outside the Quarantine folder. */
+  LOW = "low",
+  /** Received attachments are marked unsafe, unless a file says otherwise. */
+  MEDIUM = "medium",
+  /**
+   * As medium, and received emails' links, images and attachments are
+   * blocked until the user shows them.
+   */
+  HIGH = "high"
+}
+
 /** A file attached to an email. */
 export interface EmailClientAttachment {
   id: string;
