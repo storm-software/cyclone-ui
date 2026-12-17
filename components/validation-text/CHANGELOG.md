@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Validation Text
 
+## [0.5.173](https://github.com/storm-software/cyclone-ui/releases/tag/validation-text%400.5.173) (12/17/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.166**
+- Updated **icons** to **v0.0.169**
+
 ## [0.5.172](https://github.com/storm-software/cyclone-ui/releases/tag/validation-text%400.5.172) (12/17/2026)
 
 ### Updated Dependencies

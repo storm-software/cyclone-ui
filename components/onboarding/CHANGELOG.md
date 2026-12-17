@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Onboarding
 
+## [0.0.71](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.71) (12/17/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.166**
+- Updated **button** to **v0.6.175**
+- Updated **container** to **v0.6.173**
+- Updated **dialog** to **v0.3.177**
+- Updated **eyebrow-text** to **v0.5.166**
+- Updated **heading-text** to **v0.5.167**
+- Updated **icons** to **v0.0.169**
+- Updated **illustrations** to **v0.0.95**
+- Updated **next-button** to **v0.5.175**
+- Updated **previous-button** to **v0.5.175**
+- Updated **radio-group** to **v0.5.180**
+
 ## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/onboarding%400.0.70) (12/17/2026)
 
 ### Updated Dependencies
