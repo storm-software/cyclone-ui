@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.71](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.71) (12/17/2026)
+
+### Bug Fixes
+
+- **email-client:** Resolve issue where email body color could be displayed incorrectly ([f72c3f5d0](https://github.com/storm-software/cyclone-ui/commit/f72c3f5d0))
+
 ## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.70) (12/17/2026)
 
 ### Miscellaneous
