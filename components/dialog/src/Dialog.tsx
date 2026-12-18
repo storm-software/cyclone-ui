@@ -21,7 +21,11 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import type { ContainerSurfaceProps } from "@cyclone-ui/container";
-import { Container, useContainerForeground } from "@cyclone-ui/container";
+import {
+  Container,
+  useContainerForeground,
+  useLayerZIndex
+} from "@cyclone-ui/container";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Close } from "@cyclone-ui/icons";
 import type { OverlayProps } from "@cyclone-ui/overlay";
@@ -36,6 +40,7 @@ import {
 import type {
   DialogContentProps as TamaguiDialogContentProps,
   DialogOverlayProps as TamaguiDialogOverlayProps,
+  DialogPortalProps as TamaguiDialogPortalProps,
   DialogProps as TamaguiDialogProps
 } from "@tamagui/dialog";
 import {
@@ -46,7 +51,8 @@ import {
   DialogOverlay as TamaguiDialogOverlay,
   DialogPortal as TamaguiDialogPortal,
   DialogTitle as TamaguiDialogTitle,
-  DialogTrigger as TamaguiDialogTrigger
+  DialogTrigger as TamaguiDialogTrigger,
+  useDialogContext as useTamaguiDialogContext
 } from "@tamagui/dialog";
 import { withStaticProperties } from "@tamagui/helpers";
 import * as React from "react";
@@ -281,6 +287,13 @@ const DialogFrame: React.FC<
   );
 };
 
+// Stacks the dialog above any dialog or sheet opened before it.
+const DialogPortal = (props: TamaguiDialogPortalProps) => {
+  const { open } = useTamaguiDialogContext(props.scope);
+
+  return <TamaguiDialogPortal zIndex={useLayerZIndex(open)} {...props} />;
+};
+
 // Inside `Container`, so it reads the filled variants' foreground.
 const DialogCornerClose = () => {
   const foreground = useContainerForeground();
@@ -402,7 +415,7 @@ const DialogContainer = createStyledHOC(
 
 export const Dialog = withStaticProperties(DialogFrame, {
   Trigger: TamaguiDialogTrigger,
-  Portal: TamaguiDialogPortal,
+  Portal: DialogPortal,
   Overlay: DialogOverlay,
   Container: DialogContainer,
   Heading: DialogHeadingImpl,
@@ -430,7 +443,7 @@ export {
   DialogContainer,
   DialogHeadingImpl as DialogHeading,
   DialogOverlay,
-  TamaguiDialogPortal as DialogPortal,
+  DialogPortal,
   TamaguiDialogTrigger as DialogTrigger
 };
 export const DialogCloseText = Button.Text;
