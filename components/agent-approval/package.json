@@ -9,9 +9,7 @@
     "directory": "components/agent-approval"
   },
   "private": false,
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -22,9 +20,9 @@
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/code-block": "workspace:*",
     "@cyclone-ui/empty": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
-    "@cyclone-ui/heading-text": "workspace:*",
     "@tamagui/core": "catalog:"
   },
   "devDependencies": {

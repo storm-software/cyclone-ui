@@ -9,20 +9,18 @@
     "directory": "components/credit-card-input"
   },
   "private": false,
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/eyebrow-text": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/password-input": "workspace:*",
-    "@cyclone-ui/heading-text": "workspace:*",
-    "@cyclone-ui/eyebrow-text": "workspace:*",
     "@maskito/core": "catalog:",
     "@maskito/kit": "^3.11.1",
     "@maskito/react": "catalog:",
@@ -41,9 +39,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": [
-    "*.css"
-  ],
+  "sideEffects": ["*.css"],
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",

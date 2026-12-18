@@ -9,9 +9,7 @@
     "directory": "components/workflow-node"
   },
   "private": false,
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -22,8 +20,8 @@
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/eyebrow-text": "workspace:*",
-    "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/icons": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/helpers-tamagui": "catalog:",
     "@xyflow/react": "catalog:"

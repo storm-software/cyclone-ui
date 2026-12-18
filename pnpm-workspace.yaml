@@ -165,6 +165,7 @@ catalog:
   jotai-optics: ^0.4.0
   lefthook: ^2.3.3
   log4brains: ^1.1.0
+  markdownlint-cli2: ^0.17.2
   marked: ^15.0.12
   nx: 24.0.3
   optics-ts: ^2.4.1

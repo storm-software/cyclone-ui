@@ -9,9 +9,7 @@
     "directory": "components/change-ticket"
   },
   "private": false,
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -21,11 +19,11 @@
     "@cyclone-ui/attachment": "workspace:*",
     "@cyclone-ui/avatar": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
-    "@cyclone-ui/eyebrow-text": "workspace:*",
-    "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/drawer": "workspace:*",
+    "@cyclone-ui/eyebrow-text": "workspace:*",
+    "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/link": "workspace:*",
