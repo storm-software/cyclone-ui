@@ -68,7 +68,7 @@ All commands accept `--cwd` (the working directory). The default is the current 
 
 | Command | Purpose | Options and arguments |
 | --- | --- | --- |
-| `init [components...]` | Creates `components.json` and the folder. It can install components. With `--style tailwind`, it also sets the project up for Tailwind CSS. Alias: `create`. | `--path`, `--registry`, `--rsc`, `--style`, `--css`, `--force`, `--silent` |
+| `init [components...]` | Creates `components.json` and the folder. It can install components. With `--style tailwind`, it also sets the project up for Tailwind CSS. With `--client`, it also sets up the MCP server and skills for that agent client. Alias: `create`. | `--path`, `--registry`, `--rsc`, `--style`, `--css`, `--client`, `--force`, `--silent` |
 | `add [components...]` | Copies components into your project. | `--all`, `--overwrite`, `--path`, `--dry-run`, `--diff`, `--view`, `--silent`, `--registry`, `--rsc` |
 | `search` | Lists components that match a query. Alias: `list`. | `--query`, `--limit` (default 100), `--offset`, `--json`, `--registry` |
 | `view <components...>` | Prints component metadata and files as JSON. | `--registry` |
@@ -121,6 +121,7 @@ The build bakes this repository's design system into the CLI. These commands sea
 | Command | Purpose |
 | --- | --- |
 | `mcp` | Starts an MCP server on stdio. It exposes the commands as tools. |
+| `mcp init --client <client>` | Adds the MCP server to a client's project config: `claude` (`.mcp.json`), `cursor` (`.cursor/mcp.json`), `vscode` (`.vscode/mcp.json`), `opencode` (`opencode.json`), or `codex` (prints a `~/.codex/config.toml` entry). `init --client <client>` does this and installs the skills for that client. |
 | `update` | Checks the CLI version and updates it (`--latest`, `--version`). |
 | `changelog` | Shows the changelog. |
 | `help` | Shows usage details. |

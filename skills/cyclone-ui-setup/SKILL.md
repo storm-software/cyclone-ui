@@ -1,6 +1,6 @@
 ---
 name: cyclone-ui-setup
-description: Set up Cyclone UI in a React and Tamagui workspace, install copied source components from the Cyclone registry, and install the Cyclone UI agent plugins (these skills and the CLI's MCP server). Use when someone asks to adopt or initialize Cyclone UI, add or update its components, choose a registry or output folder, connect copied components to Cyclone tokens and themes, or set up Cyclone UI's agent plugins or MCP server in Claude Code, Cursor, Codex, or another agent tool.
+description: Set up Cyclone UI in a React and Tamagui workspace, install copied source components from the Cyclone registry, and set up the CLI's MCP server and these skills for an agent client (`init --client`). Use when someone asks to adopt or initialize Cyclone UI, add or update its components, choose a registry or output folder, connect copied components to Cyclone tokens and themes, or set up Cyclone UI's MCP server or skills in Claude Code, Cursor, VS Code, Codex, OpenCode, or another agent tool.
 ---
 
 # Set up Cyclone UI in a workspace
@@ -65,23 +65,31 @@ In a Next.js or Vite app, don't hand-write this provider: follow the **cyclone-u
 
 Put the provider in a client boundary when the framework requires one. Use a matching `light_base` theme for light mode. Add component-specific providers only when the chosen components need them. The token package already supplies the generated Tamagui config; a custom `razorwind.config.ts` and `cyclone-ui build` are for a requested custom-token workflow, not baseline component installation.
 
-## Install the agent plugins
+## Set up the MCP server and skills for an agent client
 
-The Cyclone UI agent plugins add these skills (the `cyclone-ui` plugin) and the CLI's MCP server (the `cyclone-ui-mcp` plugin, which runs `cyclone-ui mcp`) to the user's agent tools. Install them with [`plugins`](https://www.npmjs.com/package/plugins) after adding `@cyclone-ui/cli` to the app, so the MCP server runs the app's CLI instead of downloading one:
+`init --client <client>` also adds the CLI's MCP server to that client's project configuration and installs these skills for it, like `shadcn mcp init --client`. Pass the client the user is working in:
 
 ```bash
-npx plugins targets
-npx plugins add storm-software/cyclone-ui --target claude-code -y
+pnpm exec cyclone-ui init --path src/components/ui --client claude
 ```
 
-- `plugins` installs for the user, not the app: it changes each agent tool's own configuration (for example `~/.claude/plugins`). Without `--target`, it installs into every tool that `plugins targets` detects. Unless the user named the tools, confirm which ones to set up. `--target` takes one tool (`claude-code`, `cursor`, `codex`, `grok`, `kimi`, `github-copilot`, or `vscode`), so run `add` once per tool.
-- Pass `-y`. Agent shells aren't interactive, and without it `add` exits without installing anything.
-- Don't add a Cyclone server to the app's `.mcp.json` or a tool's MCP settings by hand. The plugin registers it.
-- If the skills were installed with `npx skills add storm-software/cyclone-ui`, the plugin adds a second copy of each one. Ask which copy to keep. `npx skills remove storm-software/cyclone-ui` removes the `skills` copies (add `-g` if they were installed globally).
-- To update the plugins, rerun the same `add` command.
+| `--client` | MCP config it writes | Skills agent |
+| --- | --- | --- |
+| `claude` (Claude Code) | `.mcp.json` | `claude-code` (`.claude/skills`) |
+| `cursor` | `.cursor/mcp.json` | `cursor` (`.agents/skills`) |
+| `vscode` (VS Code / Copilot) | `.vscode/mcp.json` | `github-copilot` (`.agents/skills`) |
+| `codex` | none: prints a `~/.codex/config.toml` entry | `codex` (`.agents/skills`) |
+| `opencode` | `opencode.json` | `opencode` (`.agents/skills`) |
+
+- If the user didn't name a client, use the agent tool you are running in. Confirm before setting up tools the user didn't ask for.
+- `--client` takes one client. For each additional client, or when the app already has a valid Cyclone `components.json`, run `cyclone-ui mcp init --client <client>` and `cyclone-ui skills <agent>` (agent from the table) instead of re-running `init`.
+- The MCP entry runs `npx -y @cyclone-ui/cli mcp`, so add `@cyclone-ui/cli` to the app first; otherwise the server's first start downloads the CLI (about a minute) and can exceed the tool's MCP startup timeout. `mcp init` merges only the `cyclone-ui` server into the existing file and keeps the client's other servers. Don't hand-write the entry.
+- Codex reads only its user-level config, so the CLI prints the entry instead of writing it. Relay it to the user; edit `~/.codex/config.toml` only if they ask you to.
+- `cyclone-ui mcp` (no subcommand) is the stdio server itself; the client starts it.
+- To install the skills and MCP server for the user across all projects instead, use the Cyclone UI agent plugins: `npx plugins add storm-software/cyclone-ui --target <tool> -y`. Don't combine both for the same tool, or it gets two copies of each skill and server.
 
 ## Verify the consumer workspace
 
 Run `pnpm exec cyclone-ui info` (or the package-manager equivalent), inspect the recorded components and copied files, and run the app's relevant typecheck/build or rendering check. For a newly copied component, render a small usage example using its actual exports; do not assume every component has the same API as Button. Report which commands and app checks ran, and distinguish source inspection from a live registry install if network access is unavailable.
 
-If you installed the plugins, tell the user to restart each agent tool to load them. In Claude Code, `claude mcp list` then shows `plugin:cyclone-ui-mcp:cyclone-ui` as connected. If the app doesn't have `@cyclone-ui/cli` installed, the server's first start downloads the CLI (about a minute) and can exceed the tool's MCP startup timeout; it connects on the next start.
+If you set up a client, tell the user to restart that agent tool to load the server and skills. In Claude Code, run `/mcp` (or `claude mcp list`) and approve the project's `cyclone-ui` server; it then shows as connected. In VS Code, open `.vscode/mcp.json` and start the server; in Cursor, enable it in the MCP settings.

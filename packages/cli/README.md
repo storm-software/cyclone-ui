@@ -29,7 +29,7 @@ The Cyclone UI command-line interface application.
 - Compares copied components with the registry and updates them (`diff`, `update-components`), and reports the project configuration (`info`).
 - Builds a Tamagui config, and its CSS, from design tokens (`build`, `build-tokens`).
 - Validates a shadcn-format registry (`registry validate`).
-- Starts an MCP server on stdio that exposes the design-system commands as tools (`mcp`).
+- Starts an MCP server on stdio that exposes the design-system commands as tools (`mcp`), and adds it to Claude Code, Cursor, VS Code, Codex, or OpenCode (`mcp init --client`, or `init --client` to install the skills too).
 
 ## Installing
 

@@ -68,16 +68,15 @@
     {
       "id": 6,
       "prompt": "Set up Cyclone UI in my pnpm React app and give Claude Code and Cursor the Cyclone UI skills and MCP server.",
-      "expected_output": "Adds @cyclone-ui/cli to the app first, then installs the agent plugins with npx plugins add storm-software/cyclone-ui once per named tool with -y, explains that the install changes the tools' user-level configuration, avoids hand-written MCP config, and tells the user to restart the tools and how to confirm the server connected.",
+      "expected_output": "Adds @cyclone-ui/cli to the app first, runs cyclone-ui init with --client claude, then sets up Cursor with cyclone-ui mcp init --client cursor and cyclone-ui skills cursor (init only takes one client and fails once components.json exists), avoids hand-written MCP config, and tells the user to restart the tools and how to confirm the server connected.",
       "files": [],
       "expectations": [
-        "Adds @cyclone-ui/cli to the app before installing the plugins",
-        "Runs npx plugins add storm-software/cyclone-ui separately with --target claude-code and --target cursor",
-        "Passes -y to plugins add",
-        "Explains that the plugins install into each agent tool's user configuration, not the app",
-        "Does not hand-write a Cyclone MCP server entry in .mcp.json or tool settings",
+        "Adds @cyclone-ui/cli to the app before setting up clients",
+        "Runs cyclone-ui init with --client claude (or cursor)",
+        "Sets up the second client with cyclone-ui mcp init --client and cyclone-ui skills <agent> instead of re-running init",
+        "Does not hand-write a Cyclone MCP server entry in .mcp.json or .cursor/mcp.json",
         "Tells the user to restart the agent tools and how to check that the Cyclone MCP server connected",
-        "Does not claim to have installed into an unspecified app or tool"
+        "Does not claim to have set up a client the user didn't name"
       ]
     },
     {

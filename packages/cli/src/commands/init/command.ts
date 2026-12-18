@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { getMcpClient } from "@razorwind/shell-shock/runtime";
 import type { CommandMetadata } from "@shell-shock/core";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -32,6 +33,7 @@ import {
   resolveInside,
   writeConfig
 } from "../../utilities/config";
+import { setupMcpClient } from "../../utilities/mcp";
 import { registryClient } from "../../utilities/registry";
 import { setupTailwind, setupTailwindUtils } from "../../utilities/tailwind";
 
@@ -55,6 +57,8 @@ export interface InitOptions {
   style?: "tamagui" | "tailwind";
   /** The app stylesheet that imports `tailwindcss`, relative to the working directory. With the `tailwind` style, the Cyclone UI Tailwind theme is imported there. Common locations are tried when omitted. */
   css?: string;
+  /** Also set up the Cyclone UI MCP server and agent skills for this client: `claude`, `cursor`, `vscode`, `codex`, or `opencode`. Same as running `mcp init --client <client>` and `skills` for the matching agent. */
+  client?: "claude" | "cursor" | "vscode" | "codex" | "opencode";
   /** Overwrite an existing Cyclone configuration. */
   force?: boolean;
   /** Mute non-essential output. */
@@ -66,6 +70,10 @@ async function handler(
   /** Components to install after initialization. */
   components: string[] = []
 ) {
+  if (options.client) {
+    getMcpClient(options.client); // Reject an unknown client before writing anything.
+  }
+
   const root = resolve(options.cwd ?? process.cwd());
   const configPath = resolve(root, CONFIG_FILE);
   if ((await pathExists(configPath)) && !options.force) {
@@ -114,6 +122,10 @@ async function handler(
     for (const step of tailwind?.todo ?? []) {
       writeLine(`To do: ${step}`);
     }
+  }
+
+  if (options.client) {
+    setupMcpClient(root, options.client);
   }
 }
 

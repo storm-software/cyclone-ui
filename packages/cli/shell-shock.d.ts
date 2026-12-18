@@ -1159,7 +1159,7 @@ declare module "shell-shock:env" {
      *
      * @alias APP_VERSION
      * @alias SHELL_SHOCK_APP_VERSION
-     * @defaultValue "0.6.47"
+     * @defaultValue "0.6.159"
      */
     CYCLONE_UI_APP_VERSION?: string;
     /**
@@ -1167,7 +1167,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_ID
      * @alias SHELL_SHOCK_BUILD_ID
-     * @defaultValue "0ad9b3f7-2177-4680-b57d-c9d7747a88bb"
+     * @defaultValue "6530512a-dcad-4e3b-8f0a-efa76290a27d"
      */
     CYCLONE_UI_BUILD_ID: string;
     /**
@@ -1175,7 +1175,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_TIMESTAMP
      * @alias SHELL_SHOCK_BUILD_TIMESTAMP
-     * @defaultValue "2026-11-07T09:35:59.132Z"
+     * @defaultValue "2026-12-18T11:05:35.569Z"
      */
     CYCLONE_UI_BUILD_TIMESTAMP: string;
     /**
@@ -1183,7 +1183,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_CHECKSUM
      * @alias SHELL_SHOCK_BUILD_CHECKSUM
-     * @defaultValue "shcMe2Bg945_lKenScE7hlbb2WOix7Vw"
+     * @defaultValue "1r3cqQ6dvDalc6K0K2t9bcosJgxjK0-p"
      */
     CYCLONE_UI_BUILD_CHECKSUM: string;
     /**
@@ -1191,7 +1191,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_ID
      * @alias SHELL_SHOCK_RELEASE_ID
-     * @defaultValue "d9b3f721-7736-4035-bdc9-d7747a88bb6f"
+     * @defaultValue "30512adc-ad2e-4b4f-8aef-a76290a27d8b"
      */
     CYCLONE_UI_RELEASE_ID: string;
     /**
@@ -1199,7 +1199,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_TAG
      * @alias SHELL_SHOCK_RELEASE_TAG
-     * @defaultValue "cyclone-ui@0.6.47"
+     * @defaultValue "cyclone-ui@0.6.159"
      */
     CYCLONE_UI_RELEASE_TAG: string;
     /**
@@ -1246,7 +1246,7 @@ declare module "shell-shock:env" {
      * @alias SHELL_SHOCK_NODE_ENV
      * @alias SHELL_SHOCK_ENV
      * @alias SHELL_SHOCK_VERCEL_ENV
-     * @defaultValue "production"
+     * @defaultValue "development"
      */
     CYCLONE_UI_MODE?: string;
     /**
@@ -1254,7 +1254,7 @@ declare module "shell-shock:env" {
      *
      * @alias ENVIRONMENT
      * @alias SHELL_SHOCK_ENVIRONMENT
-     * @defaultValue "production"
+     * @defaultValue "development"
      */
     CYCLONE_UI_ENVIRONMENT?: string;
     /**
@@ -1262,7 +1262,7 @@ declare module "shell-shock:env" {
      *
      * @alias DEBUG
      * @alias SHELL_SHOCK_DEBUG
-     * @defaultValue false
+     * @defaultValue true
      */
     CYCLONE_UI_DEBUG: boolean;
     /**
@@ -1424,7 +1424,7 @@ declare module "shell-shock:env" {
      *
      * @alias STACKTRACE
      * @alias SHELL_SHOCK_STACKTRACE
-     * @defaultValue false
+     * @defaultValue true
      */
     CYCLONE_UI_STACKTRACE: boolean;
     /**
@@ -2192,7 +2192,7 @@ declare module "shell-shock:env" {
      *
      * @alias APP_VERSION
      * @alias CYCLONE_UI_APP_VERSION
-     * @defaultValue "0.6.47"
+     * @defaultValue "0.6.159"
      */
     SHELL_SHOCK_APP_VERSION?: string;
     /**
@@ -2200,7 +2200,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_ID
      * @alias CYCLONE_UI_BUILD_ID
-     * @defaultValue "0ad9b3f7-2177-4680-b57d-c9d7747a88bb"
+     * @defaultValue "6530512a-dcad-4e3b-8f0a-efa76290a27d"
      */
     SHELL_SHOCK_BUILD_ID: string;
     /**
@@ -2208,7 +2208,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_TIMESTAMP
      * @alias CYCLONE_UI_BUILD_TIMESTAMP
-     * @defaultValue "2026-11-07T09:35:59.132Z"
+     * @defaultValue "2026-12-18T11:05:35.569Z"
      */
     SHELL_SHOCK_BUILD_TIMESTAMP: string;
     /**
@@ -2216,7 +2216,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_CHECKSUM
      * @alias CYCLONE_UI_BUILD_CHECKSUM
-     * @defaultValue "shcMe2Bg945_lKenScE7hlbb2WOix7Vw"
+     * @defaultValue "1r3cqQ6dvDalc6K0K2t9bcosJgxjK0-p"
      */
     SHELL_SHOCK_BUILD_CHECKSUM: string;
     /**
@@ -2224,7 +2224,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_ID
      * @alias CYCLONE_UI_RELEASE_ID
-     * @defaultValue "d9b3f721-7736-4035-bdc9-d7747a88bb6f"
+     * @defaultValue "30512adc-ad2e-4b4f-8aef-a76290a27d8b"
      */
     SHELL_SHOCK_RELEASE_ID: string;
     /**
@@ -2232,7 +2232,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_TAG
      * @alias CYCLONE_UI_RELEASE_TAG
-     * @defaultValue "cyclone-ui@0.6.47"
+     * @defaultValue "cyclone-ui@0.6.159"
      */
     SHELL_SHOCK_RELEASE_TAG: string;
     /**
@@ -2279,7 +2279,7 @@ declare module "shell-shock:env" {
      * @alias SHELL_SHOCK_NODE_ENV
      * @alias SHELL_SHOCK_ENV
      * @alias SHELL_SHOCK_VERCEL_ENV
-     * @defaultValue "production"
+     * @defaultValue "development"
      */
     SHELL_SHOCK_MODE?: string;
     /**
@@ -2287,7 +2287,7 @@ declare module "shell-shock:env" {
      *
      * @alias ENVIRONMENT
      * @alias CYCLONE_UI_ENVIRONMENT
-     * @defaultValue "production"
+     * @defaultValue "development"
      */
     SHELL_SHOCK_ENVIRONMENT?: string;
     /**
@@ -2295,7 +2295,7 @@ declare module "shell-shock:env" {
      *
      * @alias DEBUG
      * @alias CYCLONE_UI_DEBUG
-     * @defaultValue false
+     * @defaultValue true
      */
     SHELL_SHOCK_DEBUG: boolean;
     /**
@@ -2457,7 +2457,7 @@ declare module "shell-shock:env" {
      *
      * @alias STACKTRACE
      * @alias CYCLONE_UI_STACKTRACE
-     * @defaultValue false
+     * @defaultValue true
      */
     SHELL_SHOCK_STACKTRACE: boolean;
     /**
@@ -9180,6 +9180,23 @@ declare module "shell-shock:banner/completions/fish" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying banner information for the Garbage Collection command.
+ *
+ * @module shell-shock:banner/gc
+ */
+declare module "shell-shock:banner/gc" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Garbage Collection command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
  * A collection of utility functions that assist in displaying banner information for the Guidelines command.
  *
  * @module shell-shock:banner/guidelines
@@ -9238,6 +9255,23 @@ declare module "shell-shock:banner/info" {
 declare module "shell-shock:banner/init" {
   /**
    * Write the Cyclone User Interface command-line interface application banner for the Initialize command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Initialize MCP command.
+ *
+ * @module shell-shock:banner/mcp/init
+ */
+declare module "shell-shock:banner/mcp/init" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Initialize MCP command to the console.
    *
    * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
    *   displaying the banner. This can be used to create a delay before the banner
@@ -9527,6 +9561,23 @@ declare module "shell-shock:banner/search-icons" {
 declare module "shell-shock:banner/search-tokens" {
   /**
    * Write the Cyclone User Interface command-line interface application banner for the Search Tokens command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Skills command.
+ *
+ * @module shell-shock:banner/skills
+ */
+declare module "shell-shock:banner/skills" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Skills command to the console.
    *
    * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
    *   displaying the banner. This can be used to create a delay before the banner
@@ -9893,6 +9944,24 @@ declare module "shell-shock:help/completions/fish" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying help information for the Garbage Collection command.
+ *
+ * @module shell-shock:help/gc
+ */
+declare module "shell-shock:help/gc" {
+  /**
+   * Utility functions for displaying help information for the Garbage Collection command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Garbage Collection command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Garbage Collection command.
+   */
+  export function showHelp(): void;
+}
+
+/**
  * A collection of utility functions that assist in displaying help information for the Guidelines command.
  *
  * @module shell-shock:help/guidelines
@@ -9960,6 +10029,24 @@ declare module "shell-shock:help/init" {
    */
   /**
    * Display help information for the Initialize command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Initialize MCP command.
+ *
+ * @module shell-shock:help/mcp/init
+ */
+declare module "shell-shock:help/mcp/init" {
+  /**
+   * Utility functions for displaying help information for the Initialize MCP command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Initialize MCP command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Initialize MCP command.
    */
   export function showHelp(): void;
 }
@@ -10266,6 +10353,24 @@ declare module "shell-shock:help/search-tokens" {
    */
   /**
    * Display help information for the Search Tokens command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Skills command.
+ *
+ * @module shell-shock:help/skills
+ */
+declare module "shell-shock:help/skills" {
+  /**
+   * Utility functions for displaying help information for the Skills command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Skills command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Skills command.
    */
   export function showHelp(): void;
 }
