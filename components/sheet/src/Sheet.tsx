@@ -27,7 +27,8 @@ import type {
 import {
   ContainerBackground,
   containerShadows,
-  getContainerForeground
+  getContainerForeground,
+  useLayerZIndex
 } from "@cyclone-ui/container";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Close } from "@cyclone-ui/icons";
@@ -807,6 +808,8 @@ const SheetFrameImpl: FC<SheetProps> = ({
     snapPointsMode === undefined;
 
   const dialogOpen = open ?? uncontrolledOpen;
+  // Stacks the sheet above any dialog or sheet opened before it.
+  const zIndex = useLayerZIndex(dialogOpen);
   const setDialogOpen = useCallback(
     (value: boolean) => {
       if (open === undefined) {
@@ -1010,12 +1013,16 @@ const SheetFrameImpl: FC<SheetProps> = ({
       transitionConfig={transition === undefined ? SHEET_SPRING : undefined}
       open={open}
       onOpenChange={onOpenChange}
-      {...props}>
+      {...props}
+      portalProps={{ zIndex, ...props.portalProps }}>
       {children}
     </TamaguiSheet>
   ) : (
     <TamaguiDialog modal={modal} open={dialogOpen} onOpenChange={setDialogOpen}>
-      <TamaguiDialog.Portal role="presentation" aria-modal={undefined}>
+      <TamaguiDialog.Portal
+        role="presentation"
+        aria-modal={undefined}
+        zIndex={zIndex}>
         {children}
       </TamaguiDialog.Portal>
     </TamaguiDialog>

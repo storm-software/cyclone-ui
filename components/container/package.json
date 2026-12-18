@@ -47,6 +47,10 @@
       "import": "./dist/Container.mjs",
       "require": "./dist/Container.cjs"
     },
+    "./useLayerZIndex": {
+      "import": "./dist/useLayerZIndex.mjs",
+      "require": "./dist/useLayerZIndex.cjs"
+    },
     "./*": "./*"
   }
 }
