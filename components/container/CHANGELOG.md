@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Container
 
+## [0.6.176](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.176) (12/18/2026)
+
+### Bug Fixes
+
+- **sheet:** Stack dialogs and sheets in the order they open ([b2c3e32d9](https://github.com/storm-software/cyclone-ui/commit/b2c3e32d9))
+
 ## [0.6.175](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.175) (12/18/2026)
 
 ### Updated Dependencies

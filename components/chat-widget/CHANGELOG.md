@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Chat Widget
 
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.50) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.63**
+- Updated **avatar** to **v0.0.110**
+- Updated **badge** to **v0.3.178**
+- Updated **button** to **v0.6.178**
+- Updated **chat** to **v0.0.66**
+- Updated **container** to **v0.6.176**
+- Updated **context-menu** to **v0.0.171**
+- Updated **prompt-input** to **v0.0.74**
+- Updated **prompt-message** to **v0.0.74**
+- Updated **suggestion** to **v0.0.74**
+- Updated **trace** to **v0.0.72**
+
 ## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.49) (12/18/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.180](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.180) (12/18/2026)
+
+### Bug Fixes
+
+- **sheet:** Stack dialogs and sheets in the order they open ([b2c3e32d9](https://github.com/storm-software/cyclone-ui/commit/b2c3e32d9))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.178**
+- Updated **container** to **v0.6.176**
+
 ## [0.3.179](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.179) (12/18/2026)
 
 ### Updated Dependencies
