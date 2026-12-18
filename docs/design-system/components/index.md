@@ -239,6 +239,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Queue](./queue.md) | An agent's to-do list, in "to do" and "completed" sections that open into each item's details. |
 | [Tool](./tool.md) | A tool call: a line that reads Running, Ran, Failed or Denied, opening to the call's input and output. |
 | [Confirmation](./confirmation.md) | A request for the person to approve or deny a tool call, and the answer once they give it. |
+| [Agent Approval](./agent-approval.md) | A queue of the changes an AI agent asks to make, where each row expands to all of a request's details with Approve and Reject buttons, or the decision once it is made. |
 | [Terminal](./terminal.md) | A command an agent ran, with its streaming output, exit code, and copy and clear buttons. |
 | [Run Log](./run-log.md) | A run's status, elapsed time and Stop button, with tabs for its steps and a terminal-style log you can filter by level. |
 | [Subagent](./subagent.md) | A subagent an agent started, with its model, instructions, tool calls and output. |

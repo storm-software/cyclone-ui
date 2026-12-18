@@ -131,6 +131,39 @@
       ]
     },
     {
+      "name": "@cyclone-ui/agent-approval",
+      "type": "registry:component",
+      "title": "@cyclone-ui/agent-approval",
+      "description": "A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.10",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/tag",
+        "@cyclone-ui/heading-text"
+      ],
+      "files": [
+        {
+          "path": "components/agent-approval/src/AgentApproval.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-approval/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/agent-approval/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/ai-usage-list",
       "type": "registry:component",
       "title": "@cyclone-ui/ai-usage-list",

@@ -646,7 +646,9 @@ const CardLinkImpl = createStyledHOC(
           inverse={inverse}
           zIndex="30"
           color="group-hover/card:link-hovered"
-          textDecorationColor="group-hover/card:link-hovered"
+          // Keep LinkText's faded `/50` underline: an opaque hover value makes the
+          // first transition interpolate through red and green in Chrome.
+          textDecorationColor="group-hover/card:link-hovered/50"
           // `Link` is a `styled(LinkText)`, whose `color` never reaches the
           // inner text; the inline color does.
           {...(foreground && {
@@ -664,7 +666,7 @@ const CardLinkImpl = createStyledHOC(
           transition="200ms"
           marginTop="xs"
           zIndex="30"
-          color={foreground ?? "link group-hover/cardLink:link-hovered"}>
+          color={foreground ?? "link group-hover/card:link-hovered"}>
           <RightArrow color="currentColor" size="4xl" isComplete={hovered} />
         </Text>
       </XStack>

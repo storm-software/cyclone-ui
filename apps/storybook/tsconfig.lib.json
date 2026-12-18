@@ -18,6 +18,9 @@
   },
   "references": [
     {
+      "path": "../../components/time-picker"
+    },
+    {
       "path": "../../components/text-area"
     },
     {
@@ -36,10 +39,22 @@
       "path": "../../components/radio-group"
     },
     {
+      "path": "../../components/phone-number-input"
+    },
+    {
+      "path": "../../components/password-input"
+    },
+    {
       "path": "../../components/otp-input"
     },
     {
+      "path": "../../components/multi-input"
+    },
+    {
       "path": "../../components/input"
+    },
+    {
+      "path": "../../components/form"
     },
     {
       "path": "../../components/file-picker"
@@ -54,7 +69,7 @@
       "path": "../../components/checkbox"
     },
     {
-      "path": "../../components/form"
+      "path": "../../components/button"
     },
     {
       "path": "../../components/icons"
