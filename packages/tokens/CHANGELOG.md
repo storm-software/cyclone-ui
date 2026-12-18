@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.156](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.156) (12/18/2026)
+
+### Features
+
+- **agent-approval:** Initial check-in of the `AgentApproval` component ([47b57d989](https://github.com/storm-software/cyclone-ui/commit/47b57d989))
+
 ## [0.3.142](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.142) (12/13/2026)
 
 ### Features

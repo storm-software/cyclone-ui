@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Table of Contents
 
+## [0.0.172](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.172) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.167**
+- Updated **icons** to **v0.0.171**
+
 ## [0.0.171](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.171) (12/17/2026)
 
 ### Updated Dependencies

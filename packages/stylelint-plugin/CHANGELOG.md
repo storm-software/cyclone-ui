@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.157) (12/18/2026)
+
+### Features
+
+- **agent-approval:** Initial check-in of the `AgentApproval` component ([47b57d989](https://github.com/storm-software/cyclone-ui/commit/47b57d989))
+
 ## [0.0.150](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.150) (12/16/2026)
 
 ### Features

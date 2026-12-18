@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Progress
 
+## [0.5.167](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.167) (12/18/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve issue with CI lint check ([abd1d80d9](https://github.com/storm-software/cyclone-ui/commit/abd1d80d9))
+
 ## [0.5.133](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.133) (12/09/2026)
 
 ### Features

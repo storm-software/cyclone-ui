@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Checkbox
 
+## [0.5.181](https://github.com/storm-software/cyclone-ui/releases/tag/checkbox%400.5.181) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.181**
+- Updated **form** to **v0.9.173**
+- Updated **helpers** to **v0.3.170**
+- Updated **icons** to **v0.0.171**
+
 ## [0.5.180](https://github.com/storm-software/cyclone-ui/releases/tag/checkbox%400.5.180) (12/17/2026)
 
 ### Updated Dependencies

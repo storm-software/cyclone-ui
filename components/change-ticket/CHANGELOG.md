@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - Change Ticket
 
+## [0.0.38](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.38) (12/18/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve issue with CI lint check ([abd1d80d9](https://github.com/storm-software/cyclone-ui/commit/abd1d80d9))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.62**
+- Updated **avatar** to **v0.0.109**
+- Updated **body-text** to **v0.5.167**
+- Updated **button** to **v0.6.177**
+- Updated **context-menu** to **v0.0.170**
+- Updated **drawer** to **v0.1.180**
+- Updated **eyebrow-text** to **v0.5.167**
+- Updated **heading-text** to **v0.5.168**
+- Updated **helpers** to **v0.3.170**
+- Updated **icons** to **v0.0.171**
+- Updated **link** to **v0.5.177**
+- Updated **prompt-input** to **v0.0.73**
+- Updated **tag** to **v0.0.171**
+
 ## [0.0.37](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.37) (12/17/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Card
 
+## [0.6.178](https://github.com/storm-software/cyclone-ui/releases/tag/card%400.6.178) (12/18/2026)
+
+### Features
+
+- **agent-approval:** Initial check-in of the `AgentApproval` component ([47b57d989](https://github.com/storm-software/cyclone-ui/commit/47b57d989))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.167**
+- Updated **container** to **v0.6.175**
+- Updated **eyebrow-text** to **v0.5.167**
+- Updated **heading-text** to **v0.5.168**
+- Updated **helpers** to **v0.3.170**
+- Updated **icons** to **v0.0.171**
+- Updated **link** to **v0.5.177**
+- Updated **tag** to **v0.0.171**
+
 ## [0.6.177](https://github.com/storm-software/cyclone-ui/releases/tag/card%400.6.177) (12/17/2026)
 
 ### Updated Dependencies

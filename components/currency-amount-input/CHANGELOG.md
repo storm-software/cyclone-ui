@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Currency Amount Input
 
+## [0.0.32](https://github.com/storm-software/cyclone-ui/releases/tag/currency-amount-input%400.0.32) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **context-menu** to **v0.0.170**
+- Updated **field** to **v0.5.181**
+- Updated **form** to **v0.9.173**
+- Updated **helpers** to **v0.3.170**
+- Updated **icons** to **v0.0.171**
+- Updated **input** to **v0.6.181**
+- Updated **search-input** to **v0.1.184**
+
 ## [0.0.31](https://github.com/storm-software/cyclone-ui/releases/tag/currency-amount-input%400.0.31) (12/17/2026)
 
 ### Bug Fixes

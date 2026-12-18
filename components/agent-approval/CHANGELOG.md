@@ -1,0 +1,23 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Agent Approval
+
+## [0.0.1](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.1) (12/18/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve issue with CI lint check ([abd1d80d9](https://github.com/storm-software/cyclone-ui/commit/abd1d80d9))
+
+### Features
+
+- **agent-approval:** Initial check-in of the `AgentApproval` component ([47b57d989](https://github.com/storm-software/cyclone-ui/commit/47b57d989))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.167**
+- Updated **button** to **v0.6.177**
+- Updated **code-block** to **v0.6.179**
+- Updated **empty** to **v0.0.52**
+- Updated **heading-text** to **v0.5.168**
+- Updated **icons** to **v0.0.171**
+- Updated **tag** to **v0.0.171**

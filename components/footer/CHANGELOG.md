@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Footer
 
+## [0.0.176](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.176) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.177**
+- Updated **body-text** to **v0.5.167**
+- Updated **eyebrow-text** to **v0.5.167**
+- Updated **heading-text** to **v0.5.168**
+- Updated **icons** to **v0.0.171**
+- Updated **link** to **v0.5.177**
+
 ## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/footer%400.0.175) (12/17/2026)
 
 ### Updated Dependencies
