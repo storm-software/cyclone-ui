@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - System Status
 
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.46) (12/21/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.168**
+- Updated **heartbeat-chart** to **v0.0.51**
+- Updated **icons** to **v0.0.172**
+- Updated **link** to **v0.5.178**
+- Updated **toggle** to **v0.0.167**
+- Updated **toggle-group** to **v0.0.167**
+
 ## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/system-status%400.0.45) (12/18/2026)
 
 ### Updated Dependencies

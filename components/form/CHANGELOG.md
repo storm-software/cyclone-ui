@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.174](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.174) (12/21/2026)
+
+### Bug Fixes
+
+- **cli:** Resolve issue starting MCP server ([15c8266d4](https://github.com/storm-software/cyclone-ui/commit/15c8266d4))
+
+### Updated Dependencies
+
+- Updated **state** to **v0.0.173**
+- Updated **tokens** to **v0.3.157**
+
 ## [0.9.173](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.173) (12/18/2026)
 
 ### Updated Dependencies

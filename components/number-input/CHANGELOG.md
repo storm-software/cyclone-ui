@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Number Input
 
+## [0.0.184](https://github.com/storm-software/cyclone-ui/releases/tag/number-input%400.0.184) (12/21/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.183**
+- Updated **form** to **v0.9.174**
+- Updated **helpers** to **v0.3.171**
+- Updated **icons** to **v0.0.172**
+- Updated **input** to **v0.6.183**
+
 ## [0.0.183](https://github.com/storm-software/cyclone-ui/releases/tag/number-input%400.0.183) (12/18/2026)
 
 ### Updated Dependencies

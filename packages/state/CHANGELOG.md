@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - State
 
+## [0.0.173](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.173) (12/21/2026)
+
+### Bug Fixes
+
+- **cli:** Resolve issue starting MCP server ([15c8266d4](https://github.com/storm-software/cyclone-ui/commit/15c8266d4))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.171**
+
 ## [0.0.172](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.172) (12/18/2026)
 
 ### Updated Dependencies
