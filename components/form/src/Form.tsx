@@ -93,7 +93,9 @@ const useShowSubmitErrors = () => {
   // React Compiler doesn't see `FormApi.use()` and the `.set()`s as hooks:
   // with no inputs it cached them behind a first-render check, so re-renders
   // skipped them and React threw (hook order changed), crashing every form.
-  "use no memo";
+  
+"use no memo";
+
   const form = FormApi.use();
   const setResults = form.validationResultsFields.set();
   const setSubmitAttempts = form.submitAttempts.set();
@@ -173,7 +175,8 @@ const FormImpl = createStyledHOC(
     // constraints (`required`, `type`, `pattern`, ...). After that the
     // fields report them in their own messages, so turn off the browser's.
     useEffect(() => {
-      if (noValidate === undefined) {
+      // Web only: a native view has no setAttribute.
+      if (isWeb && noValidate === undefined) {
         (formRef.current as unknown as HTMLFormElement | null)?.setAttribute(
           "novalidate",
           ""

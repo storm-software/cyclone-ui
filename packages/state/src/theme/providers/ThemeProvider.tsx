@@ -21,7 +21,7 @@ import type {
   InferTamaguiConfig,
   TamaguiProviderProps
 } from "@tamagui/core";
-import { TamaguiProvider } from "@tamagui/core";
+import { setNonce, TamaguiProvider } from "@tamagui/core";
 import type { PropsWithChildren } from "react";
 import { useMemo } from "react";
 import { ThemeApi } from "../molecules/theme-molecule";
@@ -31,6 +31,13 @@ type ThemeStateManagerProps = PropsWithChildren<
   Omit<TamaguiProviderProps, "defaultTheme"> & {
     disableInjectCSS?: boolean;
     config: InferTamaguiConfig<CreateTamaguiProps>;
+
+    /**
+     * The page's Content Security Policy nonce. It is set on the style
+     * elements Cyclone UI and Tamagui add at runtime, which a policy without
+     * `'unsafe-inline'` blocks otherwise. Use a fresh value per response.
+     */
+    nonce?: string;
   }
 >;
 
@@ -50,11 +57,11 @@ const SELECTION_CSS =
  * Applies the active theme's `primary` / `on-primary` colors (or
  * `selection-background` / `selection-foreground`) to selected text.
  */
-export const SelectionStyle = () => {
+export const SelectionStyle = ({ nonce }: { nonce?: string }) => {
   const layer = process.env.TAMAGUI_CSS_LAYER;
 
   return (
-    <style href="cyclone-ui-selection" precedence="default">
+    <style href="cyclone-ui-selection" precedence="default" nonce={nonce}>
       {layer ? `@layer ${layer}{${SELECTION_CSS}}` : SELECTION_CSS}
     </style>
   );
@@ -63,17 +70,21 @@ export const SelectionStyle = () => {
 const ThemeStateManager = ({
   children,
   disableInjectCSS = true,
+  nonce,
   ...props
 }: ThemeStateManagerProps) => {
   const theme = ThemeApi.use();
   const mode = theme.mode.get();
+
+  // Tamagui creates its runtime style element on first use, after this.
+  if (nonce) setNonce(nonce);
 
   return (
     <TamaguiProvider
       {...props}
       defaultTheme={mode}
       disableInjectCSS={disableInjectCSS}>
-      <SelectionStyle />
+      <SelectionStyle nonce={nonce} />
       {children}
     </TamaguiProvider>
   );
