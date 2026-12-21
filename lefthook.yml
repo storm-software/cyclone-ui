@@ -8,11 +8,11 @@ $schema: https://raw.githubusercontent.com/evilmartians/lefthook/refs/heads/mast
 assert_lefthook_installed: true
 no_tty: false
 min_version: "2.0.0"
-remotes:
-  - git_url: https://github.com/storm-software/storm-ops
-    ref: main
-    configs:
-      - packages/git-tools/src/lefthook/pnpm/recommended.yml
+# remotes:
+#   - git_url: https://github.com/storm-software/storm-ops
+#     ref: main
+#     configs:
+#       - packages/git-tools/src/lefthook/pnpm/recommended.yml
 
 # Hook commands run inside the devenv shell (see .lefthook/devenv-run.sh), so
 # devenv-provided tools such as pnpm are available however git is invoked.
