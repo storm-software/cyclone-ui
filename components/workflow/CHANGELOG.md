@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Workflow
 
+## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/workflow%400.0.47) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.172**
+
 ## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/workflow%400.0.2) (12/07/2026)
 
 ### Features

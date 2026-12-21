@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Select
 
+## [0.6.187](https://github.com/storm-software/cyclone-ui/releases/tag/select%400.6.187) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **context-menu** to **v0.0.173**
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **input** to **v0.6.184**
+- Updated **search-input** to **v0.1.187**
+- Updated **tooltip** to **v0.5.179**
+
 ## [0.6.186](https://github.com/storm-software/cyclone-ui/releases/tag/select%400.6.186) (12/21/2026)
 
 ### Updated Dependencies

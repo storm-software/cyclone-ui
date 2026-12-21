@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Skeleton
 
+## [0.0.153](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.153) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.172**
+
 ## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.80) (11/24/2026)
 
 ### Features

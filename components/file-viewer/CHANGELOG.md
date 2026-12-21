@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - File Viewer
 
+## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer%400.0.70) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.172**
+
 ## [0.0.1](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer%400.0.1) (11/26/2026)
 
 ### Features

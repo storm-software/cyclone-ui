@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.172](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.172) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
 ## [0.3.169](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.169) (12/17/2026)
 
 ### Bug Fixes

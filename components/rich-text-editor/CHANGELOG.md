@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.58) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **button** to **v0.6.180**
+- Updated **context-menu** to **v0.0.173**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **input** to **v0.6.184**
+- Updated **popover** to **v0.5.183**
+- Updated **scroll-view** to **v0.5.178**
+- Updated **toggle** to **v0.0.168**
+- Updated **tooltip** to **v0.5.179**
+
 ## [0.0.57](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.57) (12/21/2026)
 
 ### Updated Dependencies

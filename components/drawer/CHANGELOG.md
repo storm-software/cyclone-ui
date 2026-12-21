@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.183](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.183) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **button** to **v0.6.180**
+- Updated **icons** to **v0.0.173**
+- Updated **sheet** to **v0.0.182**
+
 ## [0.1.182](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.182) (12/21/2026)
 
 ### Updated Dependencies

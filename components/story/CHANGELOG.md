@@ -2,6 +2,32 @@
 
 # Changelog for Cyclone UI - Story
 
+## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.87) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **button** to **v0.6.180**
+- Updated **code-block** to **v0.6.182**
+- Updated **copy-button** to **v0.0.92**
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **input** to **v0.6.184**
+- Updated **kbd** to **v0.0.127**
+- Updated **number-input** to **v0.0.185**
+- Updated **scroll-view** to **v0.5.178**
+- Updated **select** to **v0.6.187**
+- Updated **skeleton** to **v0.0.153**
+- Updated **switch** to **v0.5.184**
+- Updated **theme-select** to **v0.0.88**
+
 ## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.86) (12/21/2026)
 
 ### Updated Dependencies

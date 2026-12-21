@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Chart
 
+## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.141) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **helpers** to **v0.3.172**
+- Updated **number-text** to **v0.5.169**
+- Updated **spinner** to **v0.5.169**
+
 ## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.140) (12/21/2026)
 
 ### Updated Dependencies

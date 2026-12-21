@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.177](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.177) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.112**
+- Updated **body-text** to **v0.5.169**
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **link** to **v0.5.179**
+- Updated **progress** to **v0.5.169**
+
 ## [0.4.176](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.176) (12/21/2026)
 
 ### Updated Dependencies

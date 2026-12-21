@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Scroll View
 
+## [0.5.178](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.178) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+
 ## [0.5.177](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.177) (12/21/2026)
 
 ### Updated Dependencies

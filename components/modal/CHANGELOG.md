@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Modal
 
+## [0.0.149](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.149) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **button** to **v0.6.180**
+- Updated **dialog** to **v0.3.182**
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **icons** to **v0.0.173**
+- Updated **input** to **v0.6.184**
+- Updated **scroll-view** to **v0.5.178**
+- Updated **select** to **v0.6.187**
+
 ## [0.0.148](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.148) (12/21/2026)
 
 ### Updated Dependencies

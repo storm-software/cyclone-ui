@@ -2,6 +2,34 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.187](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.187) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.112**
+- Updated **body-text** to **v0.5.169**
+- Updated **button** to **v0.6.180**
+- Updated **checkbox** to **v0.5.184**
+- Updated **context-menu** to **v0.0.173**
+- Updated **copy-button** to **v0.0.92**
+- Updated **empty** to **v0.0.55**
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **pagination** to **v0.8.180**
+- Updated **popover** to **v0.5.183**
+- Updated **scroll-view** to **v0.5.178**
+- Updated **search-input** to **v0.1.187**
+- Updated **select** to **v0.6.187**
+- Updated **state** to **v0.0.174**
+- Updated **table** to **v0.4.177**
+
 ## [0.6.186](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.186) (12/21/2026)
 
 ### Updated Dependencies

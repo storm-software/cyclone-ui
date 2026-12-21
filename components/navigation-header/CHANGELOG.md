@@ -2,6 +2,31 @@
 
 # Changelog for Cyclone UI - Navigation Header
 
+## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.186) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.112**
+- Updated **badge** to **v0.3.180**
+- Updated **banner** to **v0.0.43**
+- Updated **body-text** to **v0.5.169**
+- Updated **button** to **v0.6.180**
+- Updated **context-menu** to **v0.0.173**
+- Updated **eyebrow-text** to **v0.5.169**
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **link** to **v0.5.179**
+- Updated **notifications** to **v0.0.70**
+- Updated **redacted-animation** to **v0.0.167**
+- Updated **search-dialog** to **v0.0.163**
+- Updated **state** to **v0.0.174**
+- Updated **theme-toggler** to **v0.0.106**
+
 ## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.185) (12/21/2026)
 
 ### Updated Dependencies

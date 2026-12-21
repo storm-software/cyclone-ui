@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Text Area
 
+## [0.1.185](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.185) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **helpers** to **v0.3.172**
+- Updated **input** to **v0.6.184**
+- Updated **scroll-view** to **v0.5.178**
+
 ## [0.1.184](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.184) (12/21/2026)
 
 ### Updated Dependencies

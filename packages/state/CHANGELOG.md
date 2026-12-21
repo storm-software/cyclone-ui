@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - State
 
+## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.174) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.172**
+
 ## [0.0.173](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.173) (12/21/2026)
 
 ### Bug Fixes

@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.178](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.178) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **container** to **v0.6.178**
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+
 ## [0.3.177](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.177) (12/21/2026)
 
 ### Updated Dependencies

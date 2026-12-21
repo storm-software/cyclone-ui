@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Candlestick Chart
 
+## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.67) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **chart** to **v0.0.141**
+- Updated **helpers** to **v0.3.172**
+
 ## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/candlestick-chart%400.0.66) (12/21/2026)
 
 ### Updated Dependencies

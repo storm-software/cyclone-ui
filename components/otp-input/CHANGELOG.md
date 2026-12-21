@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - OTP Input
 
+## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.185) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **helpers** to **v0.3.172**
+- Updated **input** to **v0.6.184**
+
 ## [0.0.184](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.184) (12/21/2026)
 
 ### Updated Dependencies

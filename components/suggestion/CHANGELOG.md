@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Suggestion
 
+## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/suggestion%400.0.76) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.180**
+- Updated **helpers** to **v0.3.172**
+- Updated **prompt-message** to **v0.0.76**
+- Updated **scroll-view** to **v0.5.178**
+
 ## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/suggestion%400.0.75) (12/21/2026)
 
 ### Updated Dependencies

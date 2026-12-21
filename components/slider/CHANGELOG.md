@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Slider
 
+## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/slider%400.0.180) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **tokens** to **v0.3.158**
+
 ## [0.0.179](https://github.com/storm-software/cyclone-ui/releases/tag/slider%400.0.179) (12/21/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Radio Group
 
+## [0.5.185](https://github.com/storm-software/cyclone-ui/releases/tag/radio-group%400.5.185) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+
 ## [0.5.184](https://github.com/storm-software/cyclone-ui/releases/tag/radio-group%400.5.184) (12/21/2026)
 
 ### Updated Dependencies

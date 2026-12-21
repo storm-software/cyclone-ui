@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.184](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.184) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.180**
+- Updated **field** to **v0.5.184**
+- Updated **form** to **v0.9.175**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **submit-button** to **v0.0.113**
+
 ## [0.6.183](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.183) (12/21/2026)
 
 ### Updated Dependencies

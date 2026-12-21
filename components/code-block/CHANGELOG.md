@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.182](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.182) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.180**
+- Updated **copy-button** to **v0.0.92**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **scroll-view** to **v0.5.178**
+- Updated **shiki** to **v0.0.159**
+
 ## [0.6.181](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.181) (12/21/2026)
 
 ### Updated Dependencies

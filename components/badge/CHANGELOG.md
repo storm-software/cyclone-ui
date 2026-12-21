@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Badge
 
+## [0.3.180](https://github.com/storm-software/cyclone-ui/releases/tag/badge%400.3.180) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.180**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **state** to **v0.0.174**
+
 ## [0.3.179](https://github.com/storm-software/cyclone-ui/releases/tag/badge%400.3.179) (12/21/2026)
 
 ### Updated Dependencies

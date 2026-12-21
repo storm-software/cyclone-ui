@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Workflow Group Node
 
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.50) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.170**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **workflow** to **v0.0.47**
+- Updated **workflow-node** to **v0.0.50**
+
 ## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-group-node%400.0.49) (12/21/2026)
 
 ### Updated Dependencies

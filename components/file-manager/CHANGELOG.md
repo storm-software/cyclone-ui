@@ -2,6 +2,38 @@
 
 # Changelog for Cyclone UI - File Manager
 
+## [0.0.68](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.68) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.182**
+- Updated **alert-dialog** to **v0.4.183**
+- Updated **body-text** to **v0.5.169**
+- Updated **breadcrumb** to **v0.4.185**
+- Updated **button** to **v0.6.180**
+- Updated **data-table** to **v0.6.187**
+- Updated **empty** to **v0.0.55**
+- Updated **field** to **v0.5.184**
+- Updated **file-picker** to **v0.5.186**
+- Updated **file-viewer-dialog** to **v0.0.76**
+- Updated **form** to **v0.9.175**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **input** to **v0.6.184**
+- Updated **modal** to **v0.0.149**
+- Updated **navigation-sidebar** to **v0.0.118**
+- Updated **progress** to **v0.5.169**
+- Updated **scroll-view** to **v0.5.178**
+- Updated **spinner** to **v0.5.169**
+- Updated **state** to **v0.0.174**
+- Updated **table** to **v0.4.177**
+- Updated **toggle-group** to **v0.0.168**
+- Updated **topographic-background** to **v0.0.100**
+
 ## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.67) (12/21/2026)
 
 ### Updated Dependencies

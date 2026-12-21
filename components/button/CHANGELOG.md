@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.180](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.180) (12/21/2026)
+
+### Bug Fixes
+
+- **monorepo:** Add CSP nonce support and fix native press handling ([b878d897c](https://github.com/storm-software/cyclone-ui/commit/b878d897c))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.169**
+- Updated **container** to **v0.6.178**
+- Updated **helpers** to **v0.3.172**
+- Updated **icons** to **v0.0.173**
+- Updated **ripple-animation** to **v0.0.146**
+- Updated **tooltip** to **v0.5.179**
+
 ## [0.6.179](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.179) (12/21/2026)
 
 ### Updated Dependencies
