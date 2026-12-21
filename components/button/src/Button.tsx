@@ -50,6 +50,7 @@ import type {
 import {
   createStyledContext,
   createStyledHOC,
+  isWeb,
   styled,
   Text,
   useMedia,
@@ -937,7 +938,7 @@ const ButtonText = createStyledHOC(
     const theme = useThemeName();
     const hoverColor = hoverColorForVariant(variant, disabled, theme);
 
-    return (
+    const text = (
       <ButtonTextFrame
         ref={forwardedRef}
         variant={variant}
@@ -952,6 +953,10 @@ const ButtonText = createStyledHOC(
         {children}
       </ButtonTextFrame>
     );
+
+    // Native: the label's text view takes the tap (`pointerEvents` on a Text
+    // doesn't stop it), so it never reaches the button's `onPress`.
+    return isWeb ? text : <View pointerEvents="none">{text}</View>;
   },
   {
     displayName: "ButtonText"
@@ -991,6 +996,8 @@ const ButtonIcon = createStyledHOC(
     return (
       <View
         ref={forwardedRef}
+        // Native: as on `Button.Text`, the icon would take the tap.
+        pointerEvents={isWeb ? undefined : "none"}
         zIndex="20"
         alignItems="center"
         flexGrow={0}

@@ -23,6 +23,7 @@ import { Button } from "@cyclone-ui/button";
 import { Code, CodeBlock } from "@cyclone-ui/code-block";
 import { Empty } from "@cyclone-ui/empty";
 import { Heading4Text, Heading5Text } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { Cancel, ChevronRight, Confirm, Inbox } from "@cyclone-ui/icons";
 import { Tag } from "@cyclone-ui/tag";
 import type { ViewProps } from "@tamagui/core";
@@ -474,6 +475,7 @@ export const AgentApproval = ({
   onReject,
   ...props
 }: AgentApprovalProps) => {
+  const nonce = useNonce();
   const now = useNow();
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => {
     const first = requests.find(request => request.status === "pending");
@@ -508,7 +510,7 @@ export const AgentApproval = ({
 
   return (
     <View flexDirection="column" minHeight={0} overflow="hidden" {...props}>
-      {isWeb ? <style>{MOTION}</style> : null}
+      {isWeb ? <style nonce={nonce}>{MOTION}</style> : null}
       <View
         render="header"
         flexDirection="row"

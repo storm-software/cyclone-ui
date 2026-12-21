@@ -35,6 +35,9 @@
     },
     {
       "path": "../link"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

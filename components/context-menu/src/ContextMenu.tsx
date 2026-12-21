@@ -30,6 +30,7 @@ import {
   getSized,
   getSpaced
 } from "@cyclone-ui/helpers";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { ChevronRight, Confirm, Lock } from "@cyclone-ui/icons";
 import { Popover } from "@cyclone-ui/popover";
 import { Tooltip } from "@cyclone-ui/tooltip";
@@ -233,6 +234,7 @@ const ContextMenuContent = ({
   children,
   ...props
 }: ContextMenuContentProps): JSX.Element => {
+  const nonce = useNonce();
   const { size, separator } = ContextMenuContext.useStyledContext();
   const {
     contentHorizontalPadding,
@@ -310,7 +312,7 @@ const ContextMenuContent = ({
             next.focus();
           }
         }}>
-        {isWeb && <style>{CONTEXT_MENU_STYLES}</style>}
+        {isWeb && <style nonce={nonce}>{CONTEXT_MENU_STYLES}</style>}
         {wrapItems(children)}
       </View>
     </Popover.Content>

@@ -29,6 +29,7 @@ import {
   useFieldVariant,
   useFormControl
 } from "@cyclone-ui/helpers";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { InputVariant } from "@cyclone-ui/input";
 import { getInputValueTypography } from "@cyclone-ui/input/utilities";
 import { Tooltip } from "@cyclone-ui/tooltip";
@@ -196,6 +197,7 @@ export const SelectValue = createStyledHOC(
     },
     forwardedRef
   ) => {
+    const nonce = useNonce();
     const { disabled, size, value, variant, name, open } =
       SelectContext.useStyledContext();
     const {
@@ -253,7 +255,7 @@ export const SelectValue = createStyledHOC(
 
       return (
         <Theme name="base">
-          {isWeb && <style>{SELECT_INPUT_STYLES}</style>}
+          {isWeb && <style nonce={nonce}>{SELECT_INPUT_STYLES}</style>}
           {/* A fresh provider: every key of the select's context value is a
               context prop to its frames, which swallowed the input's
               `value`. */}

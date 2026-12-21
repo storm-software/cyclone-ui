@@ -40,6 +40,7 @@ import {
   useFieldVariant,
   useFormControl
 } from "@cyclone-ui/helpers";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { InputContextProps } from "@cyclone-ui/input";
 import { ControlUnderline } from "@cyclone-ui/input";
 import { InputValue } from "@cyclone-ui/input/InputValue";
@@ -200,6 +201,7 @@ export const TextArea = createStyledHOC(
       >,
     forwardedRef
   ) => {
+    const nonce = useNonce();
     // Inside a form control (such as `Field`), any prop left unset falls back
     // to the control's state, which connects the text area to the form.
     const formControl = useFormControl();
@@ -218,7 +220,10 @@ export const TextArea = createStyledHOC(
       onBlur = formOnBlur
         ? // Focus moving within the text area is not a blur.
           (event: TextAreaFocusEvent) => {
-            if (!event?.currentTarget?.contains?.(event.relatedTarget)) {
+            if (!(
+              event?.relatedTarget &&
+              event.currentTarget?.contains?.(event.relatedTarget)
+            )) {
               formOnBlur();
             }
           }
@@ -327,12 +332,12 @@ export const TextArea = createStyledHOC(
     const content =
       variant === "outlined" && labelPlacement !== "border" && !children ? (
         <>
-          {isWeb ? <style>{SCROLL_VIEW_STYLES}</style> : null}
+          {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
           {textArea}
         </>
       ) : (
         <TextAreaDecorationFrame>
-          {isWeb ? <style>{SCROLL_VIEW_STYLES}</style> : null}
+          {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
           {textArea}
           {variant === "outlined" ? (
             <FieldNotchedOutline borderColor={borderColor} />

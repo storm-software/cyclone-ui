@@ -26,6 +26,7 @@ import {
   CodeBlockTabsList,
   CodeBlockTabsTrigger
 } from "@cyclone-ui/code-block";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { IconComponent } from "@cyclone-ui/icons";
 import { Bun, Deno, Npmjs, Pnpm, Vlt, Yarn } from "@cyclone-ui/icons";
 import { useCallback, useEffect, useState } from "react";
@@ -387,6 +388,7 @@ export function PackageCommandCodeBlock({
   dev = false,
   noIcons = false
 }: PackageCommandCodeBlockProps) {
+  const nonce = useNonce();
   const [packageManager, setPackageManager] = useState(DEFAULT_PACKAGE_MANAGER);
 
   useEffect(() => {
@@ -451,7 +453,7 @@ export function PackageCommandCodeBlock({
       value={selectedPackageManager}
       onValueChange={handlePackageManagerChange}
       className="cyclone-package-command-code-block">
-      <style>{PACKAGE_COMMAND_STYLES}</style>
+      <style nonce={nonce}>{PACKAGE_COMMAND_STYLES}</style>
       <CodeBlockTabsList aria-label="Package manager">
         {packageCommands.map(({ packageManager: availablePackageManager }) => {
           const Icon = PACKAGE_MANAGER_ICONS[availablePackageManager];

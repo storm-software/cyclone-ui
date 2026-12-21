@@ -21,6 +21,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { ClipboardList, Confirm } from "@cyclone-ui/icons";
 import { toast } from "@cyclone-ui/toast";
 import { Tooltip } from "@cyclone-ui/tooltip";
@@ -114,6 +115,7 @@ export const CopyButton = forwardRef<TamaguiElement, CopyButtonProps>(
     },
     ref
   ) => {
+    const nonce = useNonce();
     const [copied, setCopied] = useState(false);
     const [hasCopied, setHasCopied] = useState(false);
     const [tooltipOpen, setTooltipOpen] = useState(false);
@@ -200,7 +202,9 @@ export const CopyButton = forwardRef<TamaguiElement, CopyButtonProps>(
             </BodyText>
           </View>
         </Tooltip.Content>
-        {animateLabel && content != null ? <style>{LABEL_STYLES}</style> : null}
+        {animateLabel && content != null ? (
+          <style nonce={nonce}>{LABEL_STYLES}</style>
+        ) : null}
       </Tooltip>
     );
   }

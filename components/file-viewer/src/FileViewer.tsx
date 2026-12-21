@@ -18,6 +18,7 @@
 
 "use client";
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type {
   FileViewerProps as BaseFileViewerProps,
   ViewerOptions
@@ -99,6 +100,7 @@ export const FileViewer = ({
   style,
   ...props
 }: FileViewerProps) => {
+  const nonce = useNonce();
   const theme = useThemeName().startsWith("light") ? "light" : "dark";
   const viewerOptions = useMemo<ViewerOptions>(
     () => ({
@@ -128,7 +130,10 @@ export const FileViewer = ({
         options={viewerOptions}
         style={{ width: "100%", height: "100%", ...style }}
       />
-      <style href="cyclone-file-viewer-theme" precedence="default">
+      <style
+        nonce={nonce}
+        href="cyclone-file-viewer-theme"
+        precedence="default">
         {FILE_VIEWER_THEME_CSS}
       </style>
     </>

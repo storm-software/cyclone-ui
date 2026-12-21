@@ -26,6 +26,7 @@ import type { FieldProps } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { ChevronDown } from "@cyclone-ui/icons/icons/ChevronDown";
 import { Refresh } from "@cyclone-ui/icons/icons/Refresh";
 import { Trash } from "@cyclone-ui/icons/icons/Trash";
@@ -516,6 +517,7 @@ export function Story<TProps extends object>({
   code,
   ...props
 }: StoryProps<TProps>) {
+  const nonce = useNonce();
   const id = useId();
 
   // A snapshot of the selected variant, taken when it is selected or reset.
@@ -684,7 +686,7 @@ export function Story<TProps extends object>({
             <BodyText size="sm" color="subtle" fontWeight="normal">
               Props
             </BodyText>
-            <style>{STORY_REFRESH_STYLES}</style>
+            <style nonce={nonce}>{STORY_REFRESH_STYLES}</style>
             <XStack alignItems="center" gap="xl">
               {propsChanged && (
                 <Button
@@ -754,7 +756,7 @@ export function Story<TProps extends object>({
 
       {source !== undefined && (
         <>
-          <style>{STORY_CODE_STYLES}</style>
+          <style nonce={nonce}>{STORY_CODE_STYLES}</style>
           <StoryCodeToggle
             group="story-code-toggle"
             borderBottomWidth={codeOpen ? 1 : 0}

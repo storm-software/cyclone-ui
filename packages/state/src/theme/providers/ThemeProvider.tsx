@@ -21,6 +21,7 @@ import type {
   InferTamaguiConfig,
   TamaguiProviderProps
 } from "@tamagui/core";
+import { NonceProvider } from "@cyclone-ui/helpers/nonce";
 import { setNonce, TamaguiProvider } from "@tamagui/core";
 import type { PropsWithChildren } from "react";
 import { useMemo } from "react";
@@ -35,7 +36,8 @@ type ThemeStateManagerProps = PropsWithChildren<
     /**
      * The page's Content Security Policy nonce. It is set on the style
      * elements Cyclone UI and Tamagui add at runtime, which a policy without
-     * `'unsafe-inline'` blocks otherwise. Use a fresh value per response.
+     * `'unsafe-inline'` blocks otherwise. Components read it with `useNonce`
+     * from `@cyclone-ui/helpers/nonce`. Use a fresh value per response.
      */
     nonce?: string;
   }
@@ -84,8 +86,10 @@ const ThemeStateManager = ({
       {...props}
       defaultTheme={mode}
       disableInjectCSS={disableInjectCSS}>
-      <SelectionStyle nonce={nonce} />
-      {children}
+      <NonceProvider nonce={nonce}>
+        <SelectionStyle nonce={nonce} />
+        {children}
+      </NonceProvider>
     </TamaguiProvider>
   );
 };

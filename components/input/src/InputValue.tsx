@@ -25,6 +25,7 @@ import {
   useFieldHasStartIcon,
   useFormControl
 } from "@cyclone-ui/helpers";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type {
   GetProps,
   TamaDefer,
@@ -241,6 +242,8 @@ export const InputValue = createStyledHOC(
       }
     };
 
+    const nonce = useNonce();
+
     useEffect(() => {
       if (!name) {
         return;
@@ -263,7 +266,7 @@ export const InputValue = createStyledHOC(
     return (
       <>
         {process.env.TAMAGUI_TARGET === "web" && (
-          <style>
+          <style nonce={nonce}>
             {`
       input::selection, textarea::selection {
         background-color: var(--selectionColor) !important;

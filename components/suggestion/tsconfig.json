@@ -28,6 +28,9 @@
     },
     {
       "path": "../prompt-message"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

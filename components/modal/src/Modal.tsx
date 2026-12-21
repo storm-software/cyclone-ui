@@ -84,24 +84,30 @@ const ModalFrameImpl: FC<ModalFrameProps> = ({
   maxWidth = 480,
   maxHeight = "85vh",
   ...props
-}) => (
-  <Dialog.Portal>
-    <Dialog.Overlay key="overlay" />
-    <Dialog.Container
-      key="content"
-      variant="surface"
-      padding={0}
-      maxWidth={maxWidth}
-      maxHeight={maxHeight}
-      // `Modal.Header` draws the close button instead.
-      closable={false}
-      // Portaled inputs inherit the text color (black by default).
-      style={{ color: "var(--primary)" }}
-      {...props}>
-      {children}
-    </Dialog.Container>
-  </Dialog.Portal>
-);
+}) => {
+  // Read here, outside the portal, and provided again inside it: native
+  // portals drop React context.
+  const context = use(ModalContext);
+
+  return (
+    <Dialog.Portal>
+      <Dialog.Overlay key="overlay" />
+      <Dialog.Container
+        key="content"
+        variant="surface"
+        padding={0}
+        maxWidth={maxWidth}
+        maxHeight={maxHeight}
+        // `Modal.Header` draws the close button instead.
+        closable={false}
+        // Portaled inputs inherit the text color (black by default).
+        style={{ color: "var(--primary)" }}
+        {...props}>
+        <ModalContext.Provider value={context}>{children}</ModalContext.Provider>
+      </Dialog.Container>
+    </Dialog.Portal>
+  );
+};
 
 const ModalHeaderImpl: FC<ModalHeaderProps> = ({
   children,

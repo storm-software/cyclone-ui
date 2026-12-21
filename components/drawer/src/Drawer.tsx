@@ -386,9 +386,10 @@ const DrawerImpl: FC<DrawerProps> = ({
     [open, onOpenChange]
   );
 
+  const context = { setOpen, showGaps, direction, size, padding, overlay };
+
   return (
-    <DrawerContext.Provider
-      value={{ setOpen, showGaps, direction, size, padding, overlay }}>
+    <DrawerContext.Provider value={context}>
       <Sheet
         direction={direction}
         overlay={overlay}
@@ -399,8 +400,12 @@ const DrawerImpl: FC<DrawerProps> = ({
         }
         {...props}
         open={open ?? uncontrolledOpen}
-        onOpenChange={setOpen}
-      />
+        onOpenChange={setOpen}>
+        {/* Again inside Sheet's portal, which on native drops React context. */}
+        <DrawerContext.Provider value={context}>
+          {props.children}
+        </DrawerContext.Provider>
+      </Sheet>
     </DrawerContext.Provider>
   );
 };

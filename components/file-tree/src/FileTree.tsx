@@ -18,6 +18,7 @@
 
 "use client";
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   ChevronRight,
   Folder as FolderIcon,
@@ -176,6 +177,7 @@ export const Folder = ({
   icon = defaultFolderIcon,
   openIcon
 }: FolderProps) => {
+  const nonce = useNonce();
   const parentOpen = useContext(FileTreeOpenContext);
   const [open, setOpen] = useState(defaultOpen);
   const [hovered, setHovered] = useState(false);
@@ -191,7 +193,7 @@ export const Folder = ({
 
   return (
     <YStack role="none">
-      {isWeb && <style>{FILE_TREE_MOTION}</style>}
+      {isWeb && <style nonce={nonce}>{FILE_TREE_MOTION}</style>}
       <TreeNode
         role="treeitem"
         aria-expanded={open}

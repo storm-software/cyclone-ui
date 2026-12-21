@@ -21,6 +21,7 @@
 // The `@tamagui/tailwind` variant of Badge.tsx, installed in its place by
 // `cyclone-ui init --style tailwind`. Keep the exports in sync.
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { ColorThemeName } from "@cyclone-ui/state/theme";
 import type { TransitionProp } from "@tamagui/core";
 import type { TailwindViewElement } from "@tamagui/tailwind";
@@ -325,6 +326,7 @@ export const Badge = forwardRef<TailwindViewElement, BadgeProps>(
     },
     forwardedRef
   ) => {
+    const nonce = useNonce();
     // MUI's `useBadge`: a zero count hides the badge unless `showZero`, and
     // so does missing content, except on a dot.
     const invisible =
@@ -381,7 +383,7 @@ export const Badge = forwardRef<TailwindViewElement, BadgeProps>(
           {/* ponytail: the pulse is CSS-only, so native renders a static badge. */}
           {pulse && process.env.TAMAGUI_TARGET === "web" && (
             <>
-              <style>{BADGE_PULSE_CSS}</style>
+              <style nonce={nonce}>{BADGE_PULSE_CSS}</style>
               <span className="cyclone-badge-pulse" />
             </>
           )}

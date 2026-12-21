@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type {
   WorkflowNodeBodyContentProps,
   WorkflowNodeProps
@@ -239,6 +240,7 @@ export const WorkflowPlaceholderNode = forwardRef<
   TamaguiElement,
   WorkflowPlaceholderNodeProps
 >(({ children, onPress, ...props }, forwardedRef) => {
+  const nonce = useNonce();
   const id = useNodeId();
   const { setNodes, setEdges } = useReactFlow();
 
@@ -283,7 +285,10 @@ export const WorkflowPlaceholderNode = forwardRef<
       ) : (
         children
       )}
-      <style href={PLACEHOLDER_CLASS_NAME} precedence="cyclone-ui">
+      <style
+        nonce={nonce}
+        href={PLACEHOLDER_CLASS_NAME}
+        precedence="cyclone-ui">
         {PLACEHOLDER_CSS}
       </style>
       <Handle

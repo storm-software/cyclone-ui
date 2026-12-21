@@ -28,6 +28,9 @@
     },
     {
       "path": "../workflow-node"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

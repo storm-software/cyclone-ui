@@ -725,7 +725,10 @@ const TagPickerImpl = createStyledHOC(
     // the frame, so only focus entering or leaving it counts.
     const handleFocus = useCallback(
       (event: any) => {
-        if (!event?.currentTarget?.contains?.(event.relatedTarget)) {
+        if (!(
+          event?.relatedTarget &&
+          event.currentTarget?.contains?.(event.relatedTarget)
+        )) {
           setFocusWithin(true);
           onFocus?.(event);
         }
@@ -734,7 +737,10 @@ const TagPickerImpl = createStyledHOC(
     );
     const handleBlur = useCallback(
       (event: any) => {
-        if (!event?.currentTarget?.contains?.(event.relatedTarget)) {
+        if (!(
+          event?.relatedTarget &&
+          event.currentTarget?.contains?.(event.relatedTarget)
+        )) {
           setFocusWithin(false);
           // Before the field's blur, which validates the tags.
           if (addOnBlur && !disabled && normalizeTag(draft)) {

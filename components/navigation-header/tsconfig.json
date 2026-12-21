@@ -60,6 +60,9 @@
     },
     {
       "path": "../notifications"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

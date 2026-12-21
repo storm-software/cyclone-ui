@@ -20,6 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { Close } from "@cyclone-ui/icons";
 import { VisuallyHidden } from "@cyclone-ui/visually-hidden";
 import { Text, Theme } from "@tamagui/core";
@@ -321,7 +322,10 @@ export interface ToasterProps {
   theme?: string;
   /** Accessible names; keys you leave out keep their English default. */
   labels?: Partial<ToastLabels>;
-  /** The page's Content Security Policy nonce, for the toast stylesheet. */
+  /**
+   * The page's Content Security Policy nonce, for the toast stylesheet.
+   * Defaults to the `ThemeProvider` nonce.
+   */
   nonce?: string;
 }
 
@@ -332,7 +336,14 @@ export interface ToasterProps {
  * @example
  * <Toaster position="bottom-right" />
  */
-export const Toaster = ({ position, theme, labels, nonce }: ToasterProps) => {
+export const Toaster = ({
+  position,
+  theme,
+  labels,
+  nonce: nonceProp
+}: ToasterProps) => {
+  const contextNonce = useNonce();
+  const nonce = nonceProp ?? contextNonce;
   const state = useSyncExternalStore(
     toast.subscribe,
     toast.getState,

@@ -20,6 +20,7 @@
 
 import "@xyflow/react/style.css";
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { useThemeName, withStaticProperties } from "@tamagui/core";
 import type {
   BackgroundProps,
@@ -202,6 +203,7 @@ const WorkflowRoot = <
   defaultEdgeOptions,
   ...props
 }: WorkflowProps<NodeType, EdgeType>) => {
+  const nonce = useNonce();
   const themeName = useThemeName();
 
   return (
@@ -218,7 +220,10 @@ const WorkflowRoot = <
         }
         defaultEdgeOptions={{ ...DEFAULT_EDGE_OPTIONS, ...defaultEdgeOptions }}
       />
-      <style href="cyclone-workflow-theme" precedence="cyclone-ui">
+      <style
+        nonce={nonce}
+        href="cyclone-workflow-theme"
+        precedence="cyclone-ui">
         {WORKFLOW_THEME_CSS}
       </style>
     </>

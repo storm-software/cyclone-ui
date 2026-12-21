@@ -19,6 +19,7 @@
 "use client";
 
 import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { GetProps, SizeTokens } from "@tamagui/core";
 import {
   createStyledContext,
@@ -361,20 +362,24 @@ const TABLE_BODY_STYLES = `.${TABLE_BODY_CLASS}:last-child > tr:last-child > td 
 
 const TableBodyImpl = createStyledHOC(
   TableBody,
-  ({ children, className, ...props }, forwardRef) => (
-    <TableBody
-      ref={forwardRef}
-      className={`${className ?? ""} ${TABLE_BODY_CLASS}`.trim()}
-      {...props}>
-      {/* Hoisted into <head> once by React. */}
-      {isWeb && (
-        <style href={TABLE_BODY_CLASS} precedence="cyclone-ui">
-          {TABLE_BODY_STYLES}
-        </style>
-      )}
-      {children}
-    </TableBody>
-  ),
+  ({ children, className, ...props }, forwardRef) => {
+    const nonce = useNonce();
+
+    return (
+      <TableBody
+        ref={forwardRef}
+        className={`${className ?? ""} ${TABLE_BODY_CLASS}`.trim()}
+        {...props}>
+        {/* Hoisted into <head> once by React. */}
+        {isWeb && (
+          <style href={TABLE_BODY_CLASS} precedence="cyclone-ui" nonce={nonce}>
+            {TABLE_BODY_STYLES}
+          </style>
+        )}
+        {children}
+      </TableBody>
+    );
+  },
   {
     displayName: TABLE_NAME
   }

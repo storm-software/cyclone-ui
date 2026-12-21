@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/number-text": "workspace:*",
     "@cyclone-ui/spinner": "workspace:*",
     "@tamagui/core": "catalog:",

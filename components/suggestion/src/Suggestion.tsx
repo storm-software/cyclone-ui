@@ -20,6 +20,7 @@
 
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { isWeb } from "@tamagui/constants";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
@@ -55,25 +56,29 @@ export type SuggestionsProps = ViewProps;
  * go to the row.
  */
 const SuggestionsRoot = forwardRef<TamaguiElement, SuggestionsProps>(
-  ({ children, ...props }, forwardedRef) => (
-    <ScrollView
-      horizontal={true}
-      className="cyclone-suggestions"
-      alignSelf="stretch"
-      width="auto"
-      margin={-RING_INSET}>
-      {isWeb && <style>{FADE_STYLES}</style>}
-      <View
-        ref={forwardedRef}
-        flexDirection="row"
-        alignItems="center"
-        gap="xl"
-        padding={RING_INSET}
-        {...props}>
-        {children}
-      </View>
-    </ScrollView>
-  )
+  ({ children, ...props }, forwardedRef) => {
+    const nonce = useNonce();
+
+    return (
+      <ScrollView
+        horizontal={true}
+        className="cyclone-suggestions"
+        alignSelf="stretch"
+        width="auto"
+        margin={-RING_INSET}>
+        {isWeb && <style nonce={nonce}>{FADE_STYLES}</style>}
+        <View
+          ref={forwardedRef}
+          flexDirection="row"
+          alignItems="center"
+          gap="xl"
+          padding={RING_INSET}
+          {...props}>
+          {children}
+        </View>
+      </ScrollView>
+    );
+  }
 );
 
 SuggestionsRoot.displayName = "Suggestions";

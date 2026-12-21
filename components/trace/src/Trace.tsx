@@ -26,6 +26,7 @@ import type {
   CollapsibleProps
 } from "@cyclone-ui/collapsible";
 import { Collapsible } from "@cyclone-ui/collapsible";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { VisuallyHidden } from "@cyclone-ui/visually-hidden";
 import { isWeb } from "@tamagui/constants";
 import type { GetProps, TamaguiElement } from "@tamagui/core";
@@ -183,6 +184,7 @@ export type TraceTitleProps = BodyTextProps;
  */
 const TraceTitle = forwardRef<TamaguiElement, TraceTitleProps>(
   ({ children, className, ...props }, forwardedRef) => {
+    const nonce = useNonce();
     const status = use(TraceLineContext);
     const running = status === "running" && isWeb;
 
@@ -205,7 +207,10 @@ const TraceTitle = forwardRef<TamaguiElement, TraceTitleProps>(
         {...props}>
         {/* Hoisted into <head> once, so it isn't part of the title's text. */}
         {running && (
-          <style href="cyclone-trace-shimmer" precedence="cyclone-ui">
+          <style
+            nonce={nonce}
+            href="cyclone-trace-shimmer"
+            precedence="cyclone-ui">
             {SHIMMER_STYLES}
           </style>
         )}

@@ -759,7 +759,7 @@ const AvatarGroupRoot = ({
         }}
         onBlur={event => {
           const group = event.currentTarget as unknown as HTMLElement;
-          if (!group.contains(event.relatedTarget)) {
+          if (!(event.relatedTarget && group.contains(event.relatedTarget))) {
             setFocused(false);
           }
           onBlur?.(event);

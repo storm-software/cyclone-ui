@@ -19,6 +19,7 @@
 "use client";
 
 import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type {
   ColorTokens,
   GetProps,
@@ -276,6 +277,7 @@ const WorkflowGroupNodeRoot = forwardRef<
     },
     forwardedRef
   ) => {
+    const nonce = useNonce();
     const theme = useTheme();
     const accent = color ? resolveColor(color, theme) : `var(--${variant})`;
     const hovered = color
@@ -321,7 +323,10 @@ const WorkflowGroupNodeRoot = forwardRef<
             </Panel>
           ) : null}
           {children}
-          <style href="cyclone-workflow-group-node" precedence="cyclone-ui">
+          <style
+            nonce={nonce}
+            href="cyclone-workflow-group-node"
+            precedence="cyclone-ui">
             {WORKFLOW_GROUP_NODE_CSS}
           </style>
         </View>

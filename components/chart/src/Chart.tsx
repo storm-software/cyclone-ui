@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { Spinner } from "@cyclone-ui/spinner";
 import {
   getConfig,
@@ -196,6 +197,7 @@ export function ChartStyle({
   config: ChartConfig;
 }) {
   const theme = useTheme();
+  const nonce = useNonce();
   const { family, size } = getConfig().fonts.body ?? {};
   const fontFamily = String(getVariableValue(family));
   const fontSize = Number(getVariableValue(size?.xxs ?? 12));
@@ -214,7 +216,10 @@ export function ChartStyle({
     .join(" ");
 
   return (
-    <style>{`${CHART_STYLES}[data-chart="${id}"] { font-family: ${fontFamily}; font-size: ${fontSize}px; ${vars} }`}</style>
+    <style
+      nonce={
+        nonce
+      }>{`${CHART_STYLES}[data-chart="${id}"] { font-family: ${fontFamily}; font-size: ${fontSize}px; ${vars} }`}</style>
   );
 }
 

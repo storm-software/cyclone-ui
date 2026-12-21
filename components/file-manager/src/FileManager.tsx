@@ -28,6 +28,7 @@ import { Field } from "@cyclone-ui/field";
 import { useFilePicker } from "@cyclone-ui/file-picker/useFilePicker";
 import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
 import { Form } from "@cyclone-ui/form";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   AlertCircle,
   ChevronRight,
@@ -561,6 +562,7 @@ export const FileManager = ({
   defaultView = "list",
   ...props
 }: FileManagerProps) => {
+  const nonce = useNonce();
   const [view, setView] = useState(defaultView);
   const [rawPrefix = "", setPrefix] = useControllableState<string>({
     prop: prefixProp,
@@ -1076,7 +1078,10 @@ export const FileManager = ({
               ))}
             </Breadcrumb>
           </View>
-          <style href="cyclone-file-refresh" precedence="cyclone-ui">
+          <style
+            nonce={nonce}
+            href="cyclone-file-refresh"
+            precedence="cyclone-ui">
             {REFRESH_STYLES}
           </style>
           {state?.loading && !listing ? (

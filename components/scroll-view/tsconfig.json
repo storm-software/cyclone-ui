@@ -18,6 +18,9 @@
     },
     {
       "path": "../icons"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

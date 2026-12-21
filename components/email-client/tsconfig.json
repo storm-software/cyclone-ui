@@ -157,6 +157,9 @@
     },
     {
       "path": "../topographic-background"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

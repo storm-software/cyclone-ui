@@ -21,6 +21,7 @@
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/popover": "workspace:*",

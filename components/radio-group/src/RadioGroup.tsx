@@ -554,7 +554,10 @@ const RadioGroupImpl = createStyledHOC(
         // Moving focus between the items stays in the field.
         const currentTarget = event.currentTarget as unknown as Node;
 
-        if (currentTarget.contains(event.relatedTarget)) {
+        if (
+          event.relatedTarget &&
+          currentTarget.contains(event.relatedTarget)
+        ) {
           return;
         }
 

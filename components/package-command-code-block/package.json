@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@cyclone-ui/code-block": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*"
   },
   "devDependencies": {

@@ -18,6 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/helpers": "workspace:*",
     "@file-viewer/pptx": "catalog:",
     "@file-viewer/react": "catalog:",
     "@file-viewer/renderer-pptx": "catalog:",

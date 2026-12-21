@@ -20,6 +20,7 @@
 
 import { Field } from "@cyclone-ui/field";
 import { useFormControl } from "@cyclone-ui/helpers";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { Minus, Plus } from "@cyclone-ui/icons";
 import type { InputChangeEventHandler } from "@cyclone-ui/input";
 import { Input, InputContext } from "@cyclone-ui/input";
@@ -159,12 +160,13 @@ const NumberInputTextBox = createStyledHOC(
 const NumberInputTextBoxValue = createStyledHOC(
   Input.TextBox.Value,
   (props, forwardedRef) => {
+    const nonce = useNonce();
     const { displayValue } = use(NumberInputContext);
 
     return (
       <>
         {process.env.TAMAGUI_TARGET === "web" && (
-          <style>
+          <style nonce={nonce}>
             {`
       /* The decrease and increase buttons replace the native spinners. */
       input.cyclone-input-value[type="number"] {

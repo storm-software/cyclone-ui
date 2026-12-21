@@ -23,6 +23,7 @@
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/eyebrow-text": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/helpers-tamagui": "catalog:",

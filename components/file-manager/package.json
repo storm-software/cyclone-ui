@@ -29,6 +29,7 @@
     "@cyclone-ui/file-picker": "workspace:*",
     "@cyclone-ui/file-viewer-dialog": "workspace:*",
     "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/modal": "workspace:*",

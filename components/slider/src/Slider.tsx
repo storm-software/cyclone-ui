@@ -191,6 +191,7 @@ export const Slider = forwardRef<TamaguiElement, SliderProps>(
       (event: FocusEvent<HTMLElement>) => {
         // Moving focus between the thumbs of a range slider stays in the field.
         if (
+          event.relatedTarget &&
           (
             event.currentTarget as unknown as {
               contains: (target: EventTarget | null) => boolean;

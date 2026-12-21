@@ -21,6 +21,7 @@
 // The `@tamagui/tailwind` variant of Skeleton.tsx, installed in its place by
 // `cyclone-ui init --style tailwind`. Keep the exports in sync.
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { TailwindViewElement } from "@tamagui/tailwind";
 import { styled, View } from "@tamagui/tailwind";
 import type { ComponentPropsWithoutRef } from "react";
@@ -93,13 +94,16 @@ export interface SkeletonProps extends Omit<
 
 /** A placeholder that stands in for content while it loads. */
 export const Skeleton = forwardRef<TailwindViewElement, SkeletonProps>(
-  ({ animation = "wave", variant = "pixel", ...props }, forwardedRef) => (
-    <SkeletonFrame aria-hidden={true} {...props} ref={forwardedRef}>
-      {/* ponytail: the wave is CSS-only, so native renders a static placeholder. */}
-      {animation === "wave" && process.env.TAMAGUI_TARGET === "web" && (
-        <>
-          <style>
-            {`
+  ({ animation = "wave", variant = "pixel", ...props }, forwardedRef) => {
+    const nonce = useNonce();
+
+    return (
+      <SkeletonFrame aria-hidden={true} {...props} ref={forwardedRef}>
+        {/* ponytail: the wave is CSS-only, so native renders a static placeholder. */}
+        {animation === "wave" && process.env.TAMAGUI_TARGET === "web" && (
+          <>
+            <style nonce={nonce}>
+              {`
       .cyclone-skeleton-wave {
         --cyclone-skeleton-shine: oklch(from var(--hairline) calc(l + 0.08) c h);
         position: absolute;
@@ -159,16 +163,17 @@ export const Skeleton = forwardRef<TailwindViewElement, SkeletonProps>(
         }
       }
       `}
-          </style>
-          {variant === "pixel" ? (
-            <div className="cyclone-skeleton-pixel">
+            </style>
+            {variant === "pixel" ? (
+              <div className="cyclone-skeleton-pixel">
+                <div className="cyclone-skeleton-wave" />
+              </div>
+            ) : (
               <div className="cyclone-skeleton-wave" />
-            </div>
-          ) : (
-            <div className="cyclone-skeleton-wave" />
-          )}
-        </>
-      )}
-    </SkeletonFrame>
-  )
+            )}
+          </>
+        )}
+      </SkeletonFrame>
+    );
+  }
 );

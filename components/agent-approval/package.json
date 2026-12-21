@@ -23,6 +23,7 @@
     "@cyclone-ui/code-block": "workspace:*",
     "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
     "@tamagui/core": "catalog:"

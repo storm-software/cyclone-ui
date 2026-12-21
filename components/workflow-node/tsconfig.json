@@ -40,6 +40,9 @@
     },
     {
       "path": "../workflow-handle"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

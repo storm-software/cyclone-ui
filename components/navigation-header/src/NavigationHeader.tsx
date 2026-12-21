@@ -23,6 +23,7 @@ import { Banner } from "@cyclone-ui/banner";
 import { Button } from "@cyclone-ui/button";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { IconComponent, IconProps } from "@cyclone-ui/icons";
 import { MenuToggle } from "@cyclone-ui/icons/vectors";
 import { Link } from "@cyclone-ui/link";
@@ -784,6 +785,7 @@ declare const ResizeObserver: new (callback: () => void) => {
 };
 
 const NavigationHeaderBanner = (props: NavigationHeaderBannerProps) => {
+  const nonce = useNonce();
   const ref = useRef<BannerElement>(null);
 
   // Writes to the header's style, not React state, so scrolling never
@@ -834,7 +836,7 @@ const NavigationHeaderBanner = (props: NavigationHeaderBannerProps) => {
   return (
     // Positioned, so it paints above `NavigationHeaderBackground`.
     <View ref={ref as never} position="relative" zIndex={0}>
-      <style href="cyclone-nh-banner" precedence="cyclone-ui">
+      <style nonce={nonce} href="cyclone-nh-banner" precedence="cyclone-ui">
         {BANNER_SCROLL_CSS}
       </style>
       <Banner {...props} />
@@ -1264,13 +1266,14 @@ const NavigationHeaderRoot = createStyledHOC(
         }}
         onBlur={event => {
           onBlur?.(event);
-          if (
-            !(
+          if (!(
+            event.relatedTarget &&
+            (
               event.currentTarget as unknown as {
                 contains: (node: unknown) => boolean;
               }
             ).contains(event.relatedTarget)
-          ) {
+          )) {
             setOpenItemIndex(null);
             setHoveredItemIndex(null);
             setHoveredDropdownItem(null);

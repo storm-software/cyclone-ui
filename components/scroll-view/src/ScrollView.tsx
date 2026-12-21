@@ -18,6 +18,7 @@
 
 "use client";
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { isWeb } from "@tamagui/constants";
 import type { GetProps, TamaguiComponent } from "@tamagui/core";
 import { createStyledHOC, styled } from "@tamagui/core";
@@ -135,15 +136,19 @@ export interface ScrollViewComponent extends ResolvedScrollViewComponent {}
 
 export const ScrollView: ScrollViewComponent = createStyledHOC(
   ScrollViewFrame,
-  ({ children, className, ...props }, forwardedRef) => (
-    <ScrollViewFrame
-      {...props}
-      ref={forwardedRef}
-      className={`${SCROLL_VIEW_CLASS_NAME}${className ? ` ${className}` : ""}`}>
-      {isWeb ? <style>{SCROLL_VIEW_STYLES}</style> : null}
-      {children}
-    </ScrollViewFrame>
-  ),
+  ({ children, className, ...props }, forwardedRef) => {
+    const nonce = useNonce();
+
+    return (
+      <ScrollViewFrame
+        {...props}
+        ref={forwardedRef}
+        className={`${SCROLL_VIEW_CLASS_NAME}${className ? ` ${className}` : ""}`}>
+        {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
+        {children}
+      </ScrollViewFrame>
+    );
+  },
   { displayName: "ScrollView" }
 );
 

@@ -64,6 +64,9 @@
     },
     {
       "path": "../theme-select"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

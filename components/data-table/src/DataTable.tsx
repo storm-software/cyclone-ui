@@ -26,6 +26,7 @@ import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   ChevronRight,
   Close,
@@ -628,6 +629,7 @@ function DataTableImpl<TData extends RowData>({
   children,
   ...rest
 }: DataTableProps<TData>) {
+  const nonce = useNonce();
   const card = variant === "card";
 
   // Margins (and their `m*` shorthands) space the whole data table,
@@ -789,7 +791,7 @@ function DataTableImpl<TData extends RowData>({
           maxWidth="100%"
           overflowX="auto"
           className={SCROLL_VIEW_CLASS_NAME}>
-          {isWeb ? <style>{SCROLL_VIEW_STYLES}</style> : null}
+          {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
           <Table
             ref={tableRef as any}
             width={resizable ? table.getTotalSize() : "100%"}

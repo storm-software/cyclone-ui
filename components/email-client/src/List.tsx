@@ -21,6 +21,7 @@
 import { Avatar, AvatarGroup } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
   Archive,
@@ -184,6 +185,7 @@ const Row = ({
   onQuarantine,
   onDelete
 }: RowProps) => {
+  const nonce = useNonce();
   const unread = hasUnread(email);
   const search = query !== undefined;
   const snippet = getSnippetText(email.snippet, search ? 120 : 100);
@@ -215,7 +217,7 @@ const Row = ({
       borderBottomWidth={1}
       borderBottomColor="hairline"
       backgroundColor={selected ? "primary/10" : "transparent hover:primary/5"}>
-      <style href="cyclone-email-row" precedence="cyclone-ui">
+      <style nonce={nonce} href="cyclone-email-row" precedence="cyclone-ui">
         {ROW_STYLES}
       </style>
       {email.starred || unread ? (
@@ -547,11 +549,12 @@ const RefreshButton = ({
   refreshing: boolean;
   onRefresh: () => void;
 }) => {
+  const nonce = useNonce();
   const [spinning, setSpinning] = useState(false);
 
   return (
     <>
-      <style href="cyclone-email-refresh" precedence="cyclone-ui">
+      <style nonce={nonce} href="cyclone-email-refresh" precedence="cyclone-ui">
         {REFRESH_STYLES}
       </style>
       <EmailClientIconButton

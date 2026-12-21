@@ -22,6 +22,9 @@
     },
     {
       "path": "../body-text"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

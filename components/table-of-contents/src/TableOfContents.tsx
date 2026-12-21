@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { List, MenuUnfoldRight } from "@cyclone-ui/icons";
 import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, View } from "@tamagui/core";
@@ -651,6 +652,7 @@ export const TableOfContents = createStyledHOC(
     }: GetProps<typeof TableOfContentsFrame> & TableOfContentsExtraProps,
     forwardedRef
   ) => {
+    const nonce = useNonce();
     const { activeIndex, scrolledToEnd, setActiveUrl } =
       useActiveTableOfContentsItem(items);
     const prefersReducedMotion = usePrefersReducedMotion();
@@ -702,7 +704,7 @@ export const TableOfContents = createStyledHOC(
         </TableOfContentsHeading>
 
         {Platform.OS === "web" ? (
-          <style>{TABLE_OF_CONTENTS_MOTION}</style>
+          <style nonce={nonce}>{TABLE_OF_CONTENTS_MOTION}</style>
         ) : null}
         {Platform.OS === "web" || expanded ? (
           <View

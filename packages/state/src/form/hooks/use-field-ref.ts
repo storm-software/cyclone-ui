@@ -18,11 +18,17 @@
 
 /* eslint-disable react-hooks/refs -- composed input refs are collected during render */
 
+import type { MaskitoElementPredicate } from "@maskito/core";
 import { useMaskito } from "@maskito/react";
-import { useComposedRefs } from "@tamagui/core";
+import { isWeb, useComposedRefs } from "@tamagui/core";
 import type { Ref } from "react";
 import { useRef } from "react";
 import { FieldApi } from "../molecules/field-molecule";
+
+// Maskito masks DOM inputs: its default predicate calls `querySelector`,
+// which a native input doesn't have. Native gets no mask.
+const nativeElement: MaskitoElementPredicate = element =>
+  element as HTMLInputElement;
 
 export const useFieldRef = (
   forwardedRef?: Ref<HTMLInputElement>
@@ -32,7 +38,11 @@ export const useFieldRef = (
   const field = FieldApi.use();
   const options = field.options.get();
 
-  const inputRef = useMaskito({ options: options.mask });
+  const inputRef = useMaskito(
+    isWeb
+      ? { options: options.mask }
+      : { options: null, elementPredicate: nativeElement }
+  );
 
   const refs = [ref, inputRef] as Ref<HTMLInputElement>[];
   if (forwardedRef) {

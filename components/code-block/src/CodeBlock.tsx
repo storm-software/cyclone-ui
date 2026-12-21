@@ -20,6 +20,7 @@
 
 import type { CopyButtonProps } from "@cyclone-ui/copy-button";
 import { CopyButton } from "@cyclone-ui/copy-button";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { ThemeableIcon } from "@cyclone-ui/icons";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { TamaguiElement } from "@tamagui/core";
@@ -381,6 +382,7 @@ const CodeBlockImpl = createStyledHOC(
     }: GetProps<typeof CodeBlockFrame> & CodeBlockProps,
     forwardedRef
   ) => {
+    const nonce = useNonce();
     const areaRef = useRef<HTMLElement | null>(null);
     const copyEnabled = allowCopy === true || allowCopy === "true";
     const actions = Actions({
@@ -454,7 +456,7 @@ const CodeBlockImpl = createStyledHOC(
         paddingBottom={header ? "xl" : 0}
         className={`cyclone-code-block${className ? ` ${className}` : ""}`}
         style={style}>
-        <style>{CODE_BLOCK_STYLES}</style>
+        <style nonce={nonce}>{CODE_BLOCK_STYLES}</style>
         {header}
         {!header ? (
           <XStack

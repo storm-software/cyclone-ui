@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/chart": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/stacks": "catalog:",
     "motion": "catalog:",

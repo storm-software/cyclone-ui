@@ -31,6 +31,7 @@ import {
   useLayerZIndex
 } from "@cyclone-ui/container";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { Close } from "@cyclone-ui/icons";
 import {
   SCROLL_VIEW_CLASS_NAME,
@@ -53,7 +54,9 @@ import {
 import { XStack, YStack } from "@tamagui/stacks";
 import type { FC, ReactNode, PointerEvent as ReactPointerEvent } from "react";
 import {
+  Children,
   createContext,
+  isValidElement,
   use,
   useCallback,
   useMemo,
@@ -600,6 +603,18 @@ Object.assign(SheetOverlay, {
   staticConfig: { parentStaticConfig: SheetSheetOverlay.staticConfig }
 });
 
+// `Sheet.Overlay` wrapped with the context inside the portal; it carries the
+// overlay's `staticConfig` so Tamagui keeps it in the overlay layer.
+const SheetOverlayContextBridge: FC<{
+  value: SheetContextValue;
+  children: ReactNode;
+}> = ({ value, children }) => (
+  <SheetContext.Provider value={value}>{children}</SheetContext.Provider>
+);
+Object.assign(SheetOverlayContextBridge, {
+  staticConfig: { parentStaticConfig: SheetSheetOverlay.staticConfig }
+});
+
 const SheetHandle: FC<SheetHandleProps> = props => {
   const { direction, disableDrag, panHandlers, pointerHandlers } =
     useSheetContext();
@@ -624,13 +639,14 @@ const SheetScrollView: FC<SheetScrollViewProps> = ({
   className,
   ...props
 }) => {
+  const nonce = useNonce();
   const { direction } = useSheetContext();
 
   return direction === "bottom" ? (
     <SheetSheetScrollView
       {...props}
       className={`${SCROLL_VIEW_CLASS_NAME}${className ? ` ${className}` : ""}`}>
-      {isWeb ? <style>{SCROLL_VIEW_STYLES}</style> : null}
+      {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
       {children}
     </SheetSheetScrollView>
   ) : (
@@ -1001,6 +1017,20 @@ const SheetFrameImpl: FC<SheetProps> = ({
       setDialogOpen
     ]
   );
+  // Provided again inside the portal: native portals (without
+  // react-native-teleport) don't carry React context across. Per child, so
+  // Tamagui still finds `Sheet.Overlay` among the sheet's direct children.
+  const portaled = Children.map(children, child =>
+    isValidElement(child) ? (
+      child.type === SheetOverlay ? (
+        <SheetOverlayContextBridge value={context}>{child}</SheetOverlayContextBridge>
+      ) : (
+        <SheetContext.Provider value={context}>{child}</SheetContext.Provider>
+      )
+    ) : (
+      child
+    )
+  );
   const deferPortal = !mounted && (modal || direction !== "bottom");
   const content = deferPortal ? null : direction === "bottom" ? (
     <TamaguiSheet
@@ -1015,7 +1045,7 @@ const SheetFrameImpl: FC<SheetProps> = ({
       onOpenChange={onOpenChange}
       {...props}
       portalProps={{ zIndex, ...props.portalProps }}>
-      {children}
+      {portaled}
     </TamaguiSheet>
   ) : (
     <TamaguiDialog modal={modal} open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -1023,7 +1053,7 @@ const SheetFrameImpl: FC<SheetProps> = ({
         role="presentation"
         aria-modal={undefined}
         zIndex={zIndex}>
-        {children}
+        {portaled}
       </TamaguiDialog.Portal>
     </TamaguiDialog>
   );

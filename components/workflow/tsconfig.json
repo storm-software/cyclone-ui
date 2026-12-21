@@ -16,6 +16,9 @@
   "references": [
     {
       "path": "../../tools/config"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

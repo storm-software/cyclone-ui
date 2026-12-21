@@ -35,6 +35,7 @@ import {
   useChartBrush,
   useChartBrushSlot
 } from "@cyclone-ui/chart";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   getConfig,
   getTokens,
@@ -207,6 +208,7 @@ export function CandlestickChart<
   chartProps,
   ...props
 }: CandlestickChartProps<TData>) {
+  const nonce = useNonce();
   const chartId = useId().replace(/[^\w-]/g, "");
   const shouldReduceMotion = useReducedMotion();
   const { visibleData, brushProps } = useChartBrush({ data });
@@ -301,7 +303,9 @@ export function CandlestickChart<
           {revealType !== "none" && (
             <defs>
               <ChartRevealMask id={chartId} type={revealType} />
-              <style>{`.${chartId}-reveal { mask: url(#${chartId}-reveal-mask); }`}</style>
+              <style nonce={nonce}>
+                {`.${chartId}-reveal { mask: url(#${chartId}-reveal-mask); }`}
+              </style>
             </defs>
           )}
         </ComposedChart>
@@ -340,6 +344,7 @@ function Candles({
   maxBarSize = 16,
   barProps
 }: CandlestickCandlesProps) {
+  const nonce = useNonce();
   const { isLoading, revealClassName } = useCandlestickChart();
   const id = useId().replace(/[^\w-]/g, "");
 
@@ -364,7 +369,9 @@ function Candles({
       {glow && (
         <defs>
           <GlowFilter id={id} />
-          <style>{`.${id}-glow { filter: url(#${id}-glow-filter); }`}</style>
+          <style nonce={nonce}>
+            {`.${id}-glow { filter: url(#${id}-glow-filter); }`}
+          </style>
         </defs>
       )}
     </>

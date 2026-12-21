@@ -22,6 +22,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import type { ContainerProps } from "@cyclone-ui/container";
 import { Container, useContainerForeground } from "@cyclone-ui/container";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   ArrowRight,
   Bell,
@@ -177,6 +178,7 @@ const BannerContent = ({
   children: ReactNode;
   marquee?: boolean;
 }) => {
+  const nonce = useNonce();
   const viewportRef = useRef<HTMLElement>(null);
   const copyRef = useRef<HTMLElement>(null);
   // The content's one-line width and the room for it, in pixels.
@@ -229,7 +231,7 @@ const BannerContent = ({
 
   return (
     <>
-      {scrolls ? <style>{MARQUEE_CSS}</style> : null}
+      {scrolls ? <style nonce={nonce}>{MARQUEE_CSS}</style> : null}
       <View
         ref={viewportRef as never}
         className="cyclone-banner-viewport"
@@ -309,6 +311,7 @@ const BannerFrame = ({
   collapsed,
   ...props
 }: BannerProps) => {
+  const nonce = useNonce();
   const [dismissed, setDismissed] = useState(false);
 
   const surface = (
@@ -373,7 +376,10 @@ const BannerFrame = ({
                 <div
                   className="cyclone-banner-reveal"
                   data-collapsed={collapsed || undefined}>
-                  <style href="cyclone-banner-reveal" precedence="cyclone-ui">
+                  <style
+                    nonce={nonce}
+                    href="cyclone-banner-reveal"
+                    precedence="cyclone-ui">
                     {REVEAL_CSS}
                   </style>
                   <div>{surface}</div>

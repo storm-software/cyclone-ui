@@ -224,6 +224,14 @@ const InputGroup = styled(XStack, {
   };
 });
 
+// Focus moving to another part of the same input (such as a trigger). Native
+// blurs have no `relatedTarget`, and a native node's `contains(undefined)`
+// throws.
+const focusStaysInside = (event?: any) =>
+  Boolean(
+    event?.relatedTarget && event.currentTarget?.contains?.(event.relatedTarget)
+  );
+
 const InputGroupImpl = createStyledHOC(
   InputGroup,
   (
@@ -266,7 +274,7 @@ const InputGroupImpl = createStyledHOC(
         (formOnBlur
           ? // Focus moving within the input (to a trigger) is not a blur.
             (event?: any) => {
-              if (!event?.currentTarget?.contains?.(event.relatedTarget)) {
+              if (!focusStaysInside(event)) {
                 formOnBlur();
               }
             }
@@ -286,7 +294,7 @@ const InputGroupImpl = createStyledHOC(
     );
     const handleBlur = useCallback(
       (event: any) => {
-        if (!event.currentTarget?.contains?.(event.relatedTarget)) {
+        if (!focusStaysInside(event)) {
           setLocallyActive(false);
         }
         onBlur?.(event);

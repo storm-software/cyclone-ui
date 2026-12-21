@@ -21,6 +21,7 @@
 // The `@tamagui/tailwind` variant of FileTree.tsx, installed in its place by
 // `cyclone-ui init --style tailwind`. Keep the exports in sync.
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   ChevronRight,
   Folder as FolderIcon,
@@ -160,6 +161,7 @@ export const Folder = ({
   icon = defaultFolderIcon,
   openIcon
 }: FolderProps) => {
+  const nonce = useNonce();
   const parentOpen = useContext(FileTreeOpenContext);
   const [open, setOpen] = useState(defaultOpen);
   const [hovered, setHovered] = useState(false);
@@ -175,7 +177,7 @@ export const Folder = ({
 
   return (
     <View role="none" className="flex-col">
-      {isWeb && <style>{FILE_TREE_MOTION}</style>}
+      {isWeb && <style nonce={nonce}>{FILE_TREE_MOTION}</style>}
       <TreeNode
         role="treeitem"
         aria-expanded={open}

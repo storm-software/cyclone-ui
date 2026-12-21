@@ -28,6 +28,9 @@
     },
     {
       "path": "../visually-hidden"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

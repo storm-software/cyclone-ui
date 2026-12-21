@@ -25,7 +25,6 @@ import { registerFocusable } from "@tamagui/focusable";
 import type { ComponentProps, ComponentType } from "react";
 import { useEffect, useRef } from "react";
 import type {
-  TextInputChangeEvent,
   TextInputKeyPressEvent,
   TextInputSubmitEditingEvent
 } from "react-native";
@@ -37,9 +36,13 @@ import { baseInputStyle, InputContext, useInputBehavior } from "./utilities";
  * Web-only props are destructured so they are not forwarded to the native input.
  */
 
+// No `transition`: with the native animation driver an animated component
+// renders the driver's `Animated.View`, replacing the TextInput (no field).
+const { transition: _transition, ...nativeInputStyle } = baseInputStyle[0];
+
 const BaseInputValue = styled(
   TextInput,
-  baseInputStyle[0] as any,
+  nativeInputStyle as any,
   baseInputStyle[1]
 );
 
@@ -170,9 +173,10 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
       };
     }
 
+    // `onChangeText`, not `onChange`: Tamagui drops `onChange` on native as a
+    // web-only prop.
     if (onChange || onInput) {
-      finalProps.onChange = (event: TextInputChangeEvent) => {
-        const { text } = event.nativeEvent;
+      finalProps.onChangeText = (text: string) => {
         if (onInput) {
           onInput(
             new CustomEvent("input", {
@@ -212,7 +216,6 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
 
     return (
       <BaseInputValue
-        onChange={_e => {}}
         ref={composedRefs}
         onBlur={onBlur}
         onFocus={onFocus}

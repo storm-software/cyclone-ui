@@ -18,6 +18,7 @@
 
 "use client";
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
 import { forwardRef } from "react";
@@ -82,23 +83,26 @@ export const Skeleton = forwardRef<TamaguiElement, SkeletonProps>(
       ...props
     },
     forwardedRef
-  ) => (
-    <View
-      aria-hidden={true}
-      backgroundColor="hairline"
-      borderRadius={shape === "circle" ? "full" : "sm"}
-      flexShrink={0}
-      height={size ?? 16}
-      overflow="hidden"
-      position="relative"
-      width={size ?? "100%"}
-      {...props}
-      ref={forwardedRef}>
-      {/* ponytail: the wave is CSS-only, so native renders a static placeholder. */}
-      {animation === "wave" && process.env.TAMAGUI_TARGET === "web" && (
-        <>
-          <style>
-            {`
+  ) => {
+    const nonce = useNonce();
+
+    return (
+      <View
+        aria-hidden={true}
+        backgroundColor="hairline"
+        borderRadius={shape === "circle" ? "full" : "sm"}
+        flexShrink={0}
+        height={size ?? 16}
+        overflow="hidden"
+        position="relative"
+        width={size ?? "100%"}
+        {...props}
+        ref={forwardedRef}>
+        {/* ponytail: the wave is CSS-only, so native renders a static placeholder. */}
+        {animation === "wave" && process.env.TAMAGUI_TARGET === "web" && (
+          <>
+            <style nonce={nonce}>
+              {`
       .cyclone-skeleton-wave {
         --cyclone-skeleton-shine: oklch(from var(--hairline) calc(l + 0.08) c h);
         position: absolute;
@@ -158,16 +162,17 @@ export const Skeleton = forwardRef<TamaguiElement, SkeletonProps>(
         }
       }
       `}
-          </style>
-          {variant === "pixel" ? (
-            <div className="cyclone-skeleton-pixel">
+            </style>
+            {variant === "pixel" ? (
+              <div className="cyclone-skeleton-pixel">
+                <div className="cyclone-skeleton-wave" />
+              </div>
+            ) : (
               <div className="cyclone-skeleton-wave" />
-            </div>
-          ) : (
-            <div className="cyclone-skeleton-wave" />
-          )}
-        </>
-      )}
-    </View>
-  )
+            )}
+          </>
+        )}
+      </View>
+    );
+  }
 );

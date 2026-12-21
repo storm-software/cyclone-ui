@@ -31,6 +31,9 @@
     },
     {
       "path": "../tooltip"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],

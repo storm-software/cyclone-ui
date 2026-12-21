@@ -56,7 +56,13 @@ import type {
 import { Tabs as TamaguiTabs } from "@tamagui/tabs";
 import { AnimatePresence as MotionPresence, motion } from "motion/react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
-import { useCallback, useLayoutEffect, useMemo, useState } from "react";
+import {
+  Children,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useState
+} from "react";
 import { TabsFluidIndicator } from "./fluid";
 
 export type TabOrientation = "horizontal" | "vertical";
@@ -664,7 +670,8 @@ const TabsHeaderListImpl = createStyledHOC(
           zIndex={1}
           backgroundColor="transparent">
           <AnimatePresence mode="wait" custom={{ direction }} initial={false}>
-            {children}
+            {/* Presence tracks children by key; items come without one. */}
+            {Children.toArray(children)}
           </AnimatePresence>
         </TamaguiTabs.List>
       </TabsHeaderList>

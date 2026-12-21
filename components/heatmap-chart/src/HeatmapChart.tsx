@@ -31,6 +31,7 @@ import {
   getColorsCount,
   LoadingIndicator
 } from "@cyclone-ui/chart";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { getTokens, getVariable, View } from "@tamagui/core";
 import { motion, useReducedMotion } from "motion/react";
 import type {
@@ -450,6 +451,7 @@ export function HeatmapChart({
   animationType = "default",
   ...props
 }: HeatmapChartProps) {
+  const nonce = useNonce();
   const chartId = useId().replace(/:/g, "");
   const shouldReduceMotion = useReducedMotion();
   const [store] = useState(() => createHeatmapStore(defaultSelectedDate));
@@ -554,7 +556,7 @@ export function HeatmapChart({
           : { height: labelsHeight + DAYS_PER_WEEK * cellSize })}
         footer={legend && !isLoading && <HeatmapLegend {...legend} />}
         {...props}>
-        <style>{HEATMAP_STYLES}</style>
+        <style nonce={nonce}>{HEATMAP_STYLES}</style>
         <LoadingIndicator isLoading={isLoading} />
         <ScatterChart id={chartId} margin={CHART_MARGIN} {...chartProps}>
           <HeatmapPlot

@@ -23,6 +23,7 @@ import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { HeadingExtraSmallText } from "@cyclone-ui/heading-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { DotsVertical, Loading } from "@cyclone-ui/icons";
 import type { GetProps, SpaceTokens, TamaguiElement } from "@tamagui/core";
 import { styled, Text, View, withStaticProperties } from "@tamagui/core";
@@ -344,6 +345,7 @@ const WorkflowNodeRoot = forwardRef<TamaguiElement, WorkflowNodeProps>(
     },
     forwardedRef
   ) => {
+    const nonce = useNonce();
     const paddingX = (props.paddingHorizontal ??
       props.padding ??
       "3xl") as SpaceValue;
@@ -379,7 +381,10 @@ const WorkflowNodeRoot = forwardRef<TamaguiElement, WorkflowNodeProps>(
         <WorkflowNodeSurface />
         <StatusRing status={status} variant={statusVariant} />
         {items}
-        <style href="cyclone-workflow-node" precedence="cyclone-ui">
+        <style
+          nonce={nonce}
+          href="cyclone-workflow-node"
+          precedence="cyclone-ui">
           {WORKFLOW_NODE_CSS}
         </style>
       </WorkflowNodeFrame>

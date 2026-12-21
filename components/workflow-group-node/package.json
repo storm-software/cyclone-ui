@@ -29,6 +29,7 @@
   ],
   "dependencies": {
     "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/helpers-tamagui": "catalog:",
     "@xyflow/react": "catalog:"

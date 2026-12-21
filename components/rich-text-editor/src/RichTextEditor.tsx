@@ -21,6 +21,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
   Bold,
@@ -701,6 +702,7 @@ export const RichTextEditor = ({
   fullScreen = false,
   ...props
 }: RichTextEditorProps) => {
+  const nonce = useNonce();
   const [initialContent] = useState(value ?? defaultValue);
   // The HTML the editor last reported or was given, so a controlled `value`
   // that echoes an edit doesn't reset the document (and its history).
@@ -785,7 +787,7 @@ export const RichTextEditor = ({
       borderRadius={fullScreen ? 0 : "container"}
       backgroundColor="surface"
       {...props}>
-      <style href={CLASS_NAME} precedence="cyclone-ui">
+      <style nonce={nonce} href={CLASS_NAME} precedence="cyclone-ui">
         {STYLES}
       </style>
       <Toolbar

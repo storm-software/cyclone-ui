@@ -30,6 +30,7 @@
     "dist"
   ],
   "dependencies": {
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/state": "workspace:*",
     "@tamagui/core": "catalog:"
   },

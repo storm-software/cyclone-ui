@@ -322,7 +322,10 @@ export const OtpInput = createStyledHOC(
     );
     const handleBlur = useCallback(
       (event: FocusEvent<HTMLElement>) => {
-        if (event.currentTarget.contains(event.relatedTarget)) {
+        if (
+          event.relatedTarget &&
+          event.currentTarget.contains(event.relatedTarget)
+        ) {
           return;
         }
 

@@ -151,6 +151,20 @@
         "default": "./dist/get-token-relative.mjs"
       }
     },
+    "./nonce": {
+      "require": {
+        "types": "./dist/nonce.d.cts",
+        "default": "./dist/nonce.cjs"
+      },
+      "import": {
+        "types": "./dist/nonce.d.mts",
+        "default": "./dist/nonce.mjs"
+      },
+      "default": {
+        "types": "./dist/nonce.d.mts",
+        "default": "./dist/nonce.mjs"
+      }
+    },
     "./package.json": "./package.json",
     "./token-value": {
       "require": {

@@ -18,6 +18,7 @@
 
 "use client";
 
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import type { ColorThemeName } from "@cyclone-ui/state/theme";
 import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, Text, View } from "@tamagui/core";
@@ -330,6 +331,7 @@ export const Badge = createStyledHOC(
     }: BadgeProps,
     forwardedRef
   ) => {
+    const nonce = useNonce();
     // MUI's `useBadge`: a zero count hides the badge unless `showZero`, and
     // so does missing content, except on a dot.
     const invisible =
@@ -372,7 +374,7 @@ export const Badge = createStyledHOC(
           {/* ponytail: the pulse is CSS-only, so native renders a static badge. */}
           {pulse && process.env.TAMAGUI_TARGET === "web" && (
             <>
-              <style>{BADGE_PULSE_CSS}</style>
+              <style nonce={nonce}>{BADGE_PULSE_CSS}</style>
               <span className="cyclone-badge-pulse" />
             </>
           )}
