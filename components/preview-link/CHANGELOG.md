@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Preview Link
 
+## [0.0.161](https://github.com/storm-software/cyclone-ui/releases/tag/preview-link%400.0.161) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **tooltip** to **v0.5.180**
+
 ## [0.0.160](https://github.com/storm-software/cyclone-ui/releases/tag/preview-link%400.0.160) (12/21/2026)
 
 ### Updated Dependencies

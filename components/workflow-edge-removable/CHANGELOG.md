@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Workflow Edge Removable
 
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-edge-removable%400.0.19) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **workflow-edge** to **v0.0.50**
+
 ## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-edge-removable%400.0.18) (12/21/2026)
 
 ### Updated Dependencies

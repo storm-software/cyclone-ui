@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Banner
 
+## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/banner%400.0.44) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.181**
+- Updated **container** to **v0.6.179**
+
 ## [0.0.43](https://github.com/storm-software/cyclone-ui/releases/tag/banner%400.0.43) (12/21/2026)
 
 ### Bug Fixes

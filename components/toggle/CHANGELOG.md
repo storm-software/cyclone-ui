@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Toggle
 
+## [0.0.169](https://github.com/storm-software/cyclone-ui/releases/tag/toggle%400.0.169) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **container** to **v0.6.179**
+
 ## [0.0.168](https://github.com/storm-software/cyclone-ui/releases/tag/toggle%400.0.168) (12/21/2026)
 
 ### Updated Dependencies

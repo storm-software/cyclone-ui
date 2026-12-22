@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Container
 
+## [0.6.179](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.179) (12/22/2026)
+
+### Bug Fixes
+
+- **container:** Mark useLayerZIndex as a client module ([a1d01cf9c](https://github.com/storm-software/cyclone-ui/commit/a1d01cf9c))
+
 ## [0.6.178](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.178) (12/21/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tag
 
+## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.175) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **container** to **v0.6.179**
+
 ## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.174) (12/21/2026)
 
 ### Updated Dependencies

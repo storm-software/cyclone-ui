@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Tag Picker
 
+## [0.0.181](https://github.com/storm-software/cyclone-ui/releases/tag/tag-picker%400.0.181) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.185**
+- Updated **input** to **v0.6.185**
+- Updated **tag** to **v0.0.175**
+
 ## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/tag-picker%400.0.180) (12/21/2026)
 
 ### Bug Fixes

@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - File
 
+## [0.0.136](https://github.com/storm-software/cyclone-ui/releases/tag/file%400.0.136) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.181**
+- Updated **file-viewer-dialog** to **v0.0.78**
+
 ## [0.0.135](https://github.com/storm-software/cyclone-ui/releases/tag/file%400.0.135) (12/22/2026)
 
 ### Updated Dependencies

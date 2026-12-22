@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - System Monitor
 
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/system-monitor%400.0.48) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.181**
+- Updated **button** to **v0.6.181**
+- Updated **system-status** to **v0.0.48**
+- Updated **toggle** to **v0.0.169**
+- Updated **toggle-group** to **v0.0.169**
+
 ## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/system-monitor%400.0.47) (12/21/2026)
 
 ### Updated Dependencies
