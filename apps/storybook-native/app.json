@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Cyclone UI Storybook",
+    "slug": "cyclone-ui-storybook",
+    "version": "0.0.1",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.stormsoftware.cycloneui.storybook",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.stormsoftware.cycloneui.storybook",
+      "edgeToEdgeEnabled": true
+    }
+  }
+}

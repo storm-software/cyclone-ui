@@ -145,6 +145,8 @@ cache/
 # Devenv
 .devenv*
 devenv.local.nix
+# Android emulators and adb keys (devenv `mobile` profile)
+.android/
 
 # direnv
 .direnv

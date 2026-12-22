@@ -1,0 +1,17 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["index.ts", ".rnstorybook/**/*.ts", ".rnstorybook/**/*.tsx"],
+  "references": [
+    {
+      "path": "../../packages/tokens"
+    },
+    {
+      "path": "../../packages/state"
+    }
+  ]
+}

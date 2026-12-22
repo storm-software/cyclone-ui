@@ -1,0 +1,51 @@
+# Cyclone UI Storybook (native)
+
+An Expo app that runs [Storybook for React Native](https://github.com/storybookjs/react-native) on a phone or emulator, so you can check how each component in [`components/`](../../components) renders on mobile. It loads the same `*.stories.tsx` files as the web Storybook ([`apps/storybook`](../storybook)) and bundles the component sources directly, so you don't need to build anything first.
+
+## Run it on the Android emulator
+
+The Android SDK, emulator and JDK 17 come from the devenv `mobile` profile ([`devenv.nix`](../../devenv.nix)). Run everything inside that shell:
+
+```bash
+devenv --profile mobile shell
+
+storybook-avd        # once: creates the "cyclone" emulator (API 36, x86_64, KVM)
+storybook-emulator & # boots it (wait for the home screen)
+
+pnpm nx run storybook-native:android
+```
+
+`android` starts Metro and opens the app in **Expo Go**, installing Expo Go on the emulator the first time. The first bundle takes several minutes because it covers every story; reloads after that are quick.
+
+On a physical device, install Expo Go and scan the QR code that `pnpm nx run storybook-native:start` prints.
+
+| Target                         | What it does                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `storybook-native:start`       | Starts Metro only                                                                           |
+| `storybook-native:android`     | Starts Metro and opens the app on the running emulator or device in Expo Go                 |
+| `storybook-native:run-android` | Builds and installs a native dev build with Gradle (uses the profile's build tools and NDK) |
+| `storybook-native:export`      | Bundles for Android without a device. Use it as a quick check that every story bundles      |
+
+## Light and dark mode
+
+Stories follow the device's color scheme. To switch it on the emulator:
+
+```bash
+adb shell cmd uimode night yes # dark
+adb shell cmd uimode night no  # light
+```
+
+## Stories that fail to load
+
+Storybook loads every story file at startup. When a component throws on import (for example, it touches a DOM API at module scope), it doesn't take down the whole app: that story file shows up under **Native load errors** in the sidebar with its stack trace, and Metro logs `[storybook-native] <package>/<story> failed to load`. Fix these in the component, usually with a `.native.tsx` sibling (see `components/number-text/src/NumberText.native.tsx`).
+
+Stories that load but fail while rendering show the error in the story itself, like they would on web.
+
+## How it works
+
+- [`metro.config.js`](./metro.config.js) resolves `@cyclone-ui/*` to `src` (the same as the web Storybook), forces one copy of React, React Native and Tamagui, and replaces Node built-ins with empty modules when web-only code imports them.
+- [`transformer.js`](./transformer.js) rewrites `oklch()` colors to sRGB, which React Native accepts, and wraps the generated story loader with [`safeContext`](./.rnstorybook/safe-context.tsx).
+- [`.rnstorybook/preview.tsx`](./.rnstorybook/preview.tsx) wraps each story in the Cyclone `ThemeProvider`, the same as the web Storybook's decorator.
+- Versions follow Expo SDK 58. They're pinned in the `mobile` catalog in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml), separately from the React Native version the component packages use for web.
+
+Fonts aren't loaded yet, so text renders in the system font instead of Storm Sans.

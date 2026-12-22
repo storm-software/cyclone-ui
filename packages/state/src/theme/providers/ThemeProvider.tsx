@@ -16,13 +16,13 @@
 
  ------------------------------------------------------------------- */
 
+import { NonceProvider } from "@cyclone-ui/helpers/nonce";
 import type {
   CreateTamaguiProps,
   InferTamaguiConfig,
   TamaguiProviderProps
 } from "@tamagui/core";
-import { NonceProvider } from "@cyclone-ui/helpers/nonce";
-import { setNonce, TamaguiProvider } from "@tamagui/core";
+import { isWeb, setNonce, TamaguiProvider } from "@tamagui/core";
 import type { PropsWithChildren } from "react";
 import { useMemo } from "react";
 import { ThemeApi } from "../molecules/theme-molecule";
@@ -87,7 +87,8 @@ const ThemeStateManager = ({
       defaultTheme={mode}
       disableInjectCSS={disableInjectCSS}>
       <NonceProvider nonce={nonce}>
-        <SelectionStyle nonce={nonce} />
+        {/* A DOM `<style>`: React Native has no such host component. */}
+        {isWeb && <SelectionStyle nonce={nonce} />}
         {children}
       </NonceProvider>
     </TamaguiProvider>

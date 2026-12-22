@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+# The Android SDK (`mobile` profile in devenv.nix) is unfree.
+allowUnfree: true
 inputs:
   storm-ops:
     url: github:storm-software/storm-ops

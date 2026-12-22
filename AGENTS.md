@@ -21,6 +21,8 @@ pnpm build-storybook
 
 **Be sure to clearly report back to the user that you were unable to run Storybook locally, and that you are relying on the build output for validation.**
 
+To check a component on mobile, use the on-device Storybook in `apps/storybook-native` (Expo, Android emulator from `devenv --profile mobile shell`; see its README). It loads the same story files. `pnpm nx run storybook-native:export` bundles them for Android without a device. A component that throws on import on native shows up under "Native load errors"; fix it with a `.native.tsx` sibling.
+
 ## Skills and references
 
 Project-specific agent skills live under `.agents/skills/`. Use them when relevant (for example React performance guidance in `vercel-react-best-practices`).

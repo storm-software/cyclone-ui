@@ -94,6 +94,7 @@ const config = await defineConfig(
       "docs/**",
       "skills/**",
       "apps/storybook/src/blocks/**/*.tsx",
+      "apps/storybook-native/.rnstorybook/storybook.requires.ts",
       "packages/eslint-plugin/src/*.ts",
       "packages/eslint-plugin/src/INSTALL.md",
       "packages/stylelint-plugin/src/*.ts",

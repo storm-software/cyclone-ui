@@ -1,0 +1,34 @@
+{
+  "name": "storybook-native",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/storybook-native",
+  "projectType": "application",
+  "tags": ["platform:native", "framework:expo"],
+  "targets": {
+    "start": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "expo start", "cwd": "{projectRoot}" }
+    },
+    "android": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "expo start --android", "cwd": "{projectRoot}" }
+    },
+    "run-android": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "expo run:android", "cwd": "{projectRoot}" }
+    },
+    "export": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/components/*/src/**/*"],
+      "outputs": ["{workspaceRoot}/dist/apps/storybook-native"],
+      "options": {
+        "command": "expo export --platform android --output-dir ../../dist/apps/storybook-native",
+        "cwd": "{projectRoot}"
+      }
+    }
+  }
+}

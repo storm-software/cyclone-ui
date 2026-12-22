@@ -1,0 +1,45 @@
+{
+  "name": "@cyclone-ui/storybook-native",
+  "version": "0.0.1",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios"
+  },
+  "dependencies": {
+    "@cyclone-ui/state": "workspace:*",
+    "@cyclone-ui/tokens": "workspace:*",
+    "@gorhom/bottom-sheet": "catalog:mobile",
+    "@react-native-async-storage/async-storage": "catalog:mobile",
+    "@storybook/react-native": "catalog:mobile",
+    "@tamagui/core": "catalog:",
+    "@tamagui/portal": "catalog:",
+    "@tamagui/stacks": "catalog:",
+    "buffer": "catalog:mobile",
+    "expo": "catalog:mobile",
+    "expo-document-picker": "catalog:mobile",
+    "expo-image-picker": "catalog:mobile",
+    "expo-linear-gradient": "catalog:mobile",
+    "expo-status-bar": "catalog:mobile",
+    "react": "catalog:",
+    "react-native": "catalog:mobile",
+    "react-native-gesture-handler": "catalog:mobile",
+    "react-native-reanimated": "catalog:mobile",
+    "react-native-safe-area-context": "catalog:mobile",
+    "react-native-svg": "catalog:mobile",
+    "react-native-worklets": "catalog:mobile",
+    "storybook": "catalog:"
+  },
+  "devDependencies": {
+    "@babel/core": "catalog:mobile",
+    "@types/react": "catalog:",
+    "typescript": "^6.0.3"
+  },
+  "expo": {
+    "install": {
+      "exclude": ["react"]
+    }
+  }
+}
