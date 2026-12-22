@@ -30,8 +30,6 @@ const OverlayGradientTop = styled(LinearGradient, {
   transition: "400ms",
   pointerEvents: "auto",
   opacity: "0.25 enter:0 exit:0",
-  backdropFilter: "blur(2px)",
-  filter: "blur(2px)",
   position: "absolute",
   inset: 0,
   zIndex: "20"
@@ -42,20 +40,19 @@ const OverlayGradientBottom = styled(LinearGradient, {
   transition: "500ms",
   pointerEvents: "auto",
   opacity: "0.65 enter:0 exit:0",
-  backdropFilter: "blur(2px)",
-  filter: "blur(2px)",
   position: "absolute",
   inset: 0,
   zIndex: "10"
 });
 
+// No `filter` / `backdropFilter` on these layers: the blurs changed nothing
+// visible (the page behind stayed sharp) but cut the page to a few frames a
+// second while a modal opened over the animated background.
 const OverlayFrame = styled(YStack, {
   displayName: "Overlay",
   transition: "200ms",
   pointerEvents: "auto",
   opacity: "0.75 enter:0 exit:0",
-  backdropFilter: "blur(250px)",
-  filter: "blur(250px)",
   backgroundColor: "backdrop",
   position: "absolute",
   inset: 0
