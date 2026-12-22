@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Graphql Docs
 
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/graphql-docs%400.0.23) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **markdown-editor** to **v0.0.62**
+- Updated **modal** to **v0.0.150**
+- Updated **openapi-docs** to **v0.0.23**
+
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/graphql-docs%400.0.22) (12/21/2026)
 
 ### Updated Dependencies

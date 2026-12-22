@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/graphql-docs",
-  "version": "0.0.22",
+  "version": "0.0.23",
   "type": "module",
   "description": "An API reference generated from a GraphQL schema's introspection result. Each query, mutation and subscription shows its signature, arguments and return type as expandable field tables, beside an example operation, variables, cURL and JavaScript requests and an example response. A playground sends queries and mutations to the endpoint. GraphQLDocs renders the whole schema and GraphQLOperation renders one root field. Set tableOfContents to pin the operation kinds and fields to the right.",
   "repository": {

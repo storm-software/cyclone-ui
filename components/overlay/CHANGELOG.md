@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Overlay
 
+## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/overlay%400.0.157) (12/22/2026)
+
+### Bug Fixes
+
+- **overlay:** Stop the overlay's blurs from freezing the page ([fea11a8a0](https://github.com/storm-software/cyclone-ui/commit/fea11a8a0))
+
 ## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/overlay%400.0.97) (12/03/2026)
 
 ### Features
