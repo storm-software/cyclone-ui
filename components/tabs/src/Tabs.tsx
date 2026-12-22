@@ -483,6 +483,8 @@ const TabsRovingIndicatorImpl = createStyledHOC(
             noise={noise}
             accented={accented}
             {...(bordered === false && { borderWidth: 0 })}
+            // Native has no `borderRadius: inherit`; the layer would be square.
+            borderRadius="tab"
           />
         )}
         {children}
@@ -603,6 +605,18 @@ const TabsHeaderListImpl = createStyledHOC(
     } = TabsContext.useStyledContext();
     const fluidVariant = getFluidVariant(variant);
 
+    // Native measures each tab against the list, while the indicators sit at
+    // the header's corner: add the list's offset (the header's border and
+    // padding). On web the indicators start at the list already.
+    const [listOffset, setListOffset] = useState({ x: 0, y: 0 });
+    const handleListLayout = useCallback(
+      (event: { nativeEvent: { layout: { x: number; y: number } } }) => {
+        const { x, y } = event.nativeEvent.layout;
+        setListOffset(prev => (prev.x === x && prev.y === y ? prev : { x, y }));
+      },
+      [setListOffset]
+    );
+
     // 1 = right, 0 = nowhere, -1 = left
     const direction = useMemo(
       () =>
@@ -635,8 +649,8 @@ const TabsHeaderListImpl = createStyledHOC(
                 <TabsRovingIndicatorImpl
                   width={intentAt?.width ?? 0}
                   height={intentAt?.height ?? 0}
-                  x={intentAt?.x ?? 0}
-                  y={intentAt?.y ?? 0}
+                  x={(intentAt?.x ?? 0) + listOffset.x}
+                  y={(intentAt?.y ?? 0) + listOffset.y}
                   opacity={`0 group-hover/tabs:${intentAt ? 1 : 0}`}
                   orientation={orientation}
                   tabStyle={tabStyle}
@@ -649,8 +663,8 @@ const TabsHeaderListImpl = createStyledHOC(
                   <TabsRovingIndicatorImpl
                     width={activeAt.width}
                     height={activeAt.height}
-                    x={activeAt.x}
-                    y={activeAt.y}
+                    x={activeAt.x + listOffset.x}
+                    y={activeAt.y + listOffset.y}
                     active={true}
                     orientation={orientation}
                     tabStyle={tabStyle}
@@ -663,6 +677,7 @@ const TabsHeaderListImpl = createStyledHOC(
         )}
 
         <TamaguiTabs.List
+          onLayout={isWeb ? undefined : handleListLayout}
           loop={false}
           aria-label="Tabs"
           gap="md"

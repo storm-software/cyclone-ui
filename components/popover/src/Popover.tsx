@@ -107,12 +107,13 @@ const PopoverFrameImpl = createStyledHOC(
             // declared by the app config, which this package's typecheck
             // doesn't load.
             <Adapt when={"max-sm" as unknown as AdaptWhen}>
-              <Sheet snapPoints={["fit"]} snapPointsMode="fit" {...surface}>
+              <Sheet snapPoints={["fit"]} {...surface}>
                 <Sheet.Overlay />
                 <Sheet.Container padding="5xl">
                   <Sheet.Background />
-                  <Sheet.Handle />
-                  <Adapt.Contents />
+                  {/* Scoped: inside the sheet's dialog, the nearest adapt
+                      scope is the dialog's own, not this popover's. */}
+                  <Adapt.Contents scope={`PopoverAdapt${props.scope ?? ""}`} />
                 </Sheet.Container>
               </Sheet>
             </Adapt>

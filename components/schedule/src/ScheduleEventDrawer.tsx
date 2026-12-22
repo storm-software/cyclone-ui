@@ -125,7 +125,6 @@ export const ScheduleEventDrawer = ({
               }
             }
           } as object)}>
-          <Drawer.Handle />
           <Drawer.Content>
             <Drawer.Header closable={true}>
               <Drawer.Title>{title}</Drawer.Title>

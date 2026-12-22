@@ -64,7 +64,6 @@ export function Example() {
       <Drawer open={open} onOpenChange={setOpen} size="md">
         <Drawer.Overlay />
         <Drawer.Frame padding="5xl" gap="3xl">
-          <Drawer.Handle />
           <Drawer.Heading>Filters</Drawer.Heading>
           <Drawer.Body>Choose how to filter the list.</Drawer.Body>
         </Drawer.Frame>

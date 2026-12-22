@@ -318,7 +318,7 @@ export const UserProfile = ({
                     flexGrow={0}
                     size="9xl">
                     <Button.Icon>
-                      <Icon aria-hidden={true} animated={false} />
+                      <Icon aria-hidden={true} animated={false} variant="filled" />
                     </Button.Icon>
                   </Button>
                 ))}

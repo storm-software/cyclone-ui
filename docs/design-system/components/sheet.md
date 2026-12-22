@@ -49,7 +49,6 @@ const [open, setOpen] = useState(false);
     <Sheet.Overlay />
     <Sheet.Container padding="5xl" gap="3xl">
       <Sheet.Background />
-      <Sheet.Handle />
       <Sheet.Heading>Sheet heading</Sheet.Heading>
       <Sheet.Body>Sheet text.</Sheet.Body>
       <Sheet.Footer>
@@ -71,7 +70,6 @@ All parts must render inside `Sheet`. If not, the part throws an error.
   <Sheet.Overlay />
   <Sheet.Container>
     <Sheet.Background />
-    <Sheet.Handle />
     <Sheet.ScrollView>
       <Sheet.Heading />
       <Sheet.Description />

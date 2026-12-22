@@ -66,7 +66,6 @@ export function Example() {
         <Sheet.Overlay />
         <Sheet.Container padding="5xl" gap="3xl">
           <Sheet.Background />
-          <Sheet.Handle />
           <Sheet.Heading>Sheet heading</Sheet.Heading>
           <Sheet.Body>Sheet text.</Sheet.Body>
           <Sheet.Footer>

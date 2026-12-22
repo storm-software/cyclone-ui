@@ -40,7 +40,6 @@ const meta: Meta<typeof Sheet> = {
           <Sheet.Overlay />
           <Sheet.Container padding="5xl" gap="3xl">
             <Sheet.Background />
-            <Sheet.Handle />
             <Sheet.Heading>Sheet heading</Sheet.Heading>
             <Sheet.Body>{children}</Sheet.Body>
             <Sheet.Footer>
@@ -94,7 +93,7 @@ const playNoOverlay =
     );
     await expect(close).toBeDefined();
     await userEvent.click(close!);
-    // Unmounted, or (a bottom sheet) parked below the viewport.
+    // Unmounted, or still sliding out below the viewport.
     await waitFor(
       () => {
         const element = body.queryByText(title);
@@ -111,7 +110,7 @@ type Story = StoryObj<typeof meta>;
 export const Base: Story = {
   args: {
     children:
-      "A modal sheet keeps focus within its contents and can be dismissed using the overlay, close button, or drag handle."
+      "A modal sheet keeps focus within its contents and can be dismissed using the overlay or close button."
   }
 };
 
@@ -200,7 +199,6 @@ export const Scrollable: Story = {
           <Sheet.Overlay />
           <Sheet.Container>
             <Sheet.Background />
-            <Sheet.Handle />
             <Sheet.ScrollView padding="5xl">
               <YStack gap="3xl">
                 <Sheet.Heading>Scrollable sheet</Sheet.Heading>

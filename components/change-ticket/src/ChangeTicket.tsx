@@ -878,7 +878,6 @@ export const ChangeTicketDrawer = ({
             }
           }
         } as object)}>
-        <Drawer.Handle />
         <Drawer.Content>
           <Drawer.Header closable={true}>
             <Reference

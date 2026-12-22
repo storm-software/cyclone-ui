@@ -31,32 +31,22 @@ import {
   useLayerZIndex
 } from "@cyclone-ui/container";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
-import { useNonce } from "@cyclone-ui/helpers/nonce";
 import { Close } from "@cyclone-ui/icons";
-import {
-  SCROLL_VIEW_CLASS_NAME,
-  SCROLL_VIEW_STYLES,
-  ScrollView
-} from "@cyclone-ui/scroll-view";
+import { ScrollView } from "@cyclone-ui/scroll-view";
 import { isWeb } from "@tamagui/constants";
 import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, Theme, useThemeName } from "@tamagui/core";
+import { useAdaptTarget, useAdaptTargetScope } from "@tamagui/adapt";
 import {
   Dialog as TamaguiDialog,
   DialogContent as TamaguiDialogContent,
   DialogOverlay as TamaguiDialogOverlay
 } from "@tamagui/dialog";
 import { withStaticProperties } from "@tamagui/helpers";
-import {
-  Sheet as TamaguiSheet,
-  useSheetContext as useTamaguiSheetContext
-} from "@tamagui/sheet";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { FC, ReactNode, PointerEvent as ReactPointerEvent } from "react";
 import {
-  Children,
   createContext,
-  isValidElement,
   use,
   useCallback,
   useMemo,
@@ -110,9 +100,9 @@ interface SheetContextValue {
   pointerHandlers: Record<string, unknown>;
   setFrameSize: (size: number) => void;
   transition: SheetProps["transition"];
+  snapPoints: SheetProps["snapPoints"];
   surface: ContainerSurfaceProps;
   overlay: boolean;
-  /** Closes the dialog-based directions; a bottom sheet owns its own state. */
   setDialogOpen: (open: boolean) => void;
 }
 
@@ -181,9 +171,8 @@ const getSheetSurface = (surface: ContainerSurfaceProps) => {
 
 const sheetLayoutStyles = {
   flexDirection: "column" as const,
-  // `clip` on web: `Sheet.Background` runs far past the frame's bottom, so a
-  // `hidden` frame can still be scrolled by code, and focusing into a sheet
-  // while it slides in scrolled its content up out of view.
+  // `clip` on web: a `hidden` frame can still be scrolled by code, and
+  // focusing into a sheet while it slides in scrolled its content out of view.
   overflow: (isWeb ? "clip" : "hidden") as "hidden"
 };
 
@@ -192,59 +181,8 @@ const sheetFrameStyles = {
   ...sheetLayoutStyles
 };
 
-// Tamagui v3 splits the old `Sheet.Frame` into `Sheet.Container` (layout) and
-// `Sheet.Background` (visual surface). These props move to the background.
-// Radius props stay on the container too, so it keeps clipping its content to
-// the same rounded shape as v2's single frame.
-const sheetSurfacePropKeys = new Set([
-  "backgroundColor",
-  "bg",
-  "borderColor",
-  "borderTopColor",
-  "borderRightColor",
-  "borderBottomColor",
-  "borderLeftColor",
-  "borderStartColor",
-  "borderEndColor",
-  "borderWidth",
-  "borderTopWidth",
-  "borderRightWidth",
-  "borderBottomWidth",
-  "borderLeftWidth",
-  "borderStartWidth",
-  "borderEndWidth",
-  "borderStyle",
-  "boxShadow",
-  "elevation",
-  "shadowColor",
-  "shadowOffset",
-  "shadowOpacity",
-  "shadowRadius"
-]);
-
-const isSheetRadiusProp = (key: string) =>
-  key === "rounded" || /^border.*Radius$/.test(key);
-
-const splitSheetFrameProps = (props: Record<string, unknown>) => {
-  const container: Record<string, unknown> = {};
-  const background: Record<string, unknown> = {};
-
-  for (const key of Object.keys(props)) {
-    if (sheetSurfacePropKeys.has(key)) {
-      background[key] = props[key];
-    } else if (isSheetRadiusProp(key)) {
-      background[key] = props[key];
-      container[key] = props[key];
-    } else {
-      container[key] = props[key];
-    }
-  }
-
-  return { container, background };
-};
-
 const sheetFrameDirectionStyles: Record<
-  Exclude<SheetDirection, "bottom">,
+  SheetDirection,
   Record<string, unknown>
 > = {
   top: {
@@ -255,6 +193,15 @@ const sheetFrameDirectionStyles: Record<
     maxHeight: "80vh",
     borderBottomLeftRadius: "sheet",
     borderBottomRightRadius: "sheet"
+  },
+  bottom: {
+    right: 0,
+    bottom: 0,
+    left: 0,
+    height: "80vh",
+    maxHeight: "80vh",
+    borderTopLeftRadius: "sheet",
+    borderTopRightRadius: "sheet"
   },
   right: {
     top: 0,
@@ -276,20 +223,6 @@ const sheetFrameDirectionStyles: Record<
   }
 };
 
-const SheetSheetContainer = styled(TamaguiSheet.Container, {
-  displayName: "SheetFrame",
-
-  ...sheetLayoutStyles
-});
-
-const SheetSheetBackground = styled(TamaguiSheet.Background, {
-  displayName: "SheetBackground",
-  // A stacking context for a `Container` layer's negative `zIndex`.
-  isolation: "isolate",
-
-  ...sheetSurfaceStyles
-});
-
 const SheetDialogFrame = styled(TamaguiDialogContent, {
   displayName: "SheetDialogFrame",
 
@@ -297,8 +230,7 @@ const SheetDialogFrame = styled(TamaguiDialogContent, {
   position: "absolute"
 });
 
-// Mirrors `Sheet.Background` for the dialog-based directions. The dialog
-// content frame sets a z-index, so `zIndex: -1` paints above the frame's own
+// The dialog content frame sets a z-index, so `zIndex: -1` paints above the frame's own
 // background and below its in-flow children.
 const SheetDialogBackground = styled(YStack, {
   displayName: "SheetBackground",
@@ -313,14 +245,6 @@ const SheetDialogBackground = styled(YStack, {
   ...sheetSurfaceStyles
 });
 
-const SheetSheetOverlay = styled(TamaguiSheet.Overlay, {
-  displayName: "SheetOverlay",
-  backgroundColor: "backdrop",
-  opacity: "0.6 enter:0 exit:0",
-  transition: "200ms"
-});
-
-// v3's `Sheet.Handle` ships unstyled (no size), so both handles share this skin.
 const sheetHandleStyles = {
   position: "absolute" as const,
   backgroundColor: "subtle",
@@ -330,25 +254,8 @@ const sheetHandleStyles = {
   zIndex: 10
 };
 
-const SheetSheetHandle = styled(TamaguiSheet.Handle, {
-  displayName: "SheetHandle",
-
-  ...sheetHandleStyles,
-  top: 5,
-  right: "35%",
-  left: "35%",
-  height: 8,
-  marginBottom: 10
-});
-
-const SheetSheetScrollView = styled(TamaguiSheet.ScrollView, {
-  displayName: "SheetScrollView",
-  scrollEnabled: true,
-  marginRight: "xl"
-});
-
 const SheetDialogHandle = styled(XStack, {
-  displayName: "SheetDialogHandle",
+  displayName: "SheetHandle",
 
   ...sheetHandleStyles,
   // Web-only CSS property that is not a Tamagui style prop.
@@ -356,7 +263,7 @@ const SheetDialogHandle = styled(XStack, {
 });
 
 const sheetHandleDirectionStyles: Record<
-  Exclude<SheetDirection, "bottom">,
+  SheetDirection,
   Record<string, unknown>
 > = {
   top: {
@@ -365,6 +272,13 @@ const sheetHandleDirectionStyles: Record<
     left: "35%",
     height: 8,
     marginTop: 10
+  },
+  bottom: {
+    top: 5,
+    right: "35%",
+    left: "35%",
+    height: 8,
+    marginBottom: 10
   },
   right: {
     top: "35%",
@@ -392,7 +306,7 @@ const sheetFrameHandleInsetStyles: Record<
   left: { paddingRight: "3xl" }
 };
 
-export type SheetContainerProps = GetProps<typeof TamaguiSheet.Container> & {
+export type SheetContainerProps = GetProps<typeof TamaguiDialogContent> & {
   /**
    * Renders an X button in the frame's top-right corner that closes the sheet.
    * Defaults to `true` when the sheet has no `overlay`, since clicking outside
@@ -400,15 +314,14 @@ export type SheetContainerProps = GetProps<typeof TamaguiSheet.Container> & {
    */
   closable?: boolean;
 };
-export type SheetBackgroundProps = GetProps<typeof TamaguiSheet.Background>;
+export type SheetBackgroundProps = GetProps<typeof SheetDialogBackground>;
 export type SheetFrameProps = SheetContainerProps;
-export type SheetOverlayProps = GetProps<typeof TamaguiSheet.Overlay>;
-export type SheetHandleProps = GetProps<typeof TamaguiSheet.Handle>;
-export type SheetScrollViewProps = GetProps<typeof TamaguiSheet.ScrollView>;
+export type SheetOverlayProps = GetProps<typeof TamaguiDialogOverlay>;
+export type SheetHandleProps = GetProps<typeof SheetDialogHandle>;
+export type SheetScrollViewProps = GetProps<typeof ScrollView>;
 
 const SheetCloseButton: FC = () => {
-  const { direction, setDialogOpen } = useSheetContext();
-  const { setOpen } = useTamaguiSheetContext();
+  const { setDialogOpen } = useSheetContext();
 
   return (
     <Button
@@ -423,9 +336,7 @@ const SheetCloseButton: FC = () => {
       right="2xl"
       zIndex={10}
       {...useSheetForeground()}
-      onPress={() =>
-        direction === "bottom" ? setOpen?.(false) : setDialogOpen(false)
-      }>
+      onPress={() => setDialogOpen(false)}>
       <Button.Icon>
         <Close variant="bold" color="currentColor" />
       </Button.Icon>
@@ -459,6 +370,7 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
     dragging,
     setFrameSize,
     transition: sheetTransition,
+    snapPoints,
     surface,
     overlay
   } = useSheetContext();
@@ -468,9 +380,18 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
     ...frameProps
   } = props;
   // Drawn by the frame, not `Sheet.Background`: `Sheet.Frame` callers render
-  // no background in these directions.
+  // no background.
   const { layer, frame } = getSheetSurface(surface);
-  const isVertical = direction === "top";
+  const isVertical = direction === "top" || direction === "bottom";
+  // A bottom sheet's first snap point is its height (% of the viewport);
+  // `"fit"` sizes it to its content.
+  const snapPoint = direction === "bottom" ? snapPoints?.[0] : undefined;
+  const snapStyles =
+    snapPoint === undefined
+      ? {}
+      : snapPoint === "fit"
+        ? { height: "auto" }
+        : { height: `${snapPoint}vh`, maxHeight: `${snapPoint}vh` };
   // v2 passed the presence offset as runtime `enterStyle`/`exitStyle` objects;
   // in v3 it is an `enter:`/`exit:` clause on the dragged axis.
   const presenceOffset =
@@ -479,10 +400,9 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
 
   return (
     <SheetDialogFrame
-      {...sheetFrameDirectionStyles[
-        direction as Exclude<SheetDirection, "bottom">
-      ]}
+      {...sheetFrameDirectionStyles[direction]}
       {...(size ? sheetSizeStyles[direction][size] : {})}
+      {...snapStyles}
       {...sheetFrameHandleInsetStyles[direction]}
       {...frame}
       {...frameProps}
@@ -508,82 +428,21 @@ const SheetDialogContainer: FC<SheetContainerProps> = ({
   );
 };
 
-const SheetContainer: FC<SheetContainerProps> = ({
-  children,
-  closable,
-  ...props
-}) => {
-  const { direction, size, overlay } = useSheetContext();
+// `Sheet.Container` and the v2-style `Sheet.Frame` are the same dialog frame.
+const SheetContainer = SheetDialogContainer;
+const SheetFrame = SheetDialogContainer;
 
-  if (direction !== "bottom") {
-    return (
-      <SheetDialogContainer closable={closable} {...props}>
-        {children}
-      </SheetDialogContainer>
-    );
-  }
-
-  return (
-    <SheetSheetContainer
-      {...sheetFrameHandleInsetStyles.bottom}
-      {...(size ? sheetSizeStyles.bottom[size] : {})}
-      {...props}>
-      {children}
-      {(closable ?? !overlay) && <SheetCloseButton />}
-    </SheetSheetContainer>
+// The dialog frame draws a `Container` surface itself.
+const SheetBackground: FC<SheetBackgroundProps> = props =>
+  hasContainerSurface(useSheetContext().surface) ? null : (
+    <SheetDialogBackground {...props} />
   );
-};
-
-const SheetBackground: FC<SheetBackgroundProps> = props => {
-  const { direction, surface } = useSheetContext();
-
-  if (direction !== "bottom") {
-    // The dialog frame draws a `Container` surface itself.
-    return hasContainerSurface(surface) ? null : (
-      <SheetDialogBackground {...props} />
-    );
-  }
-
-  const { layer, frame } = getSheetSurface(surface);
-
-  return (
-    <SheetSheetBackground {...frame} {...props}>
-      {layer}
-    </SheetSheetBackground>
-  );
-};
-
-/**
- * v2-style single frame, kept for existing callers (e.g. `Drawer.Frame`).
- * The bottom sheet splits it into `Sheet.Container` + `Sheet.Background`;
- * the dialog-based directions keep every prop on the one dialog frame.
- */
-const SheetFrame: FC<SheetFrameProps> = ({ children, ...props }) => {
-  const { direction } = useSheetContext();
-
-  if (direction !== "bottom") {
-    return <SheetDialogContainer {...props}>{children}</SheetDialogContainer>;
-  }
-
-  const { container, background } = splitSheetFrameProps(props);
-
-  return (
-    <SheetContainer {...container}>
-      <SheetBackground {...background} />
-      {children}
-    </SheetContainer>
-  );
-};
 
 const SheetOverlay: FC<SheetOverlayProps> = props => {
-  const { direction, overlay } = useSheetContext();
+  const { overlay } = useSheetContext();
 
   if (!overlay) {
     return null;
-  }
-
-  if (direction === "bottom") {
-    return <SheetSheetOverlay {...props} />;
   }
 
   return (
@@ -596,32 +455,9 @@ const SheetOverlay: FC<SheetOverlayProps> = props => {
   );
 };
 
-// Tamagui's bottom sheet only renders children whose `staticConfig` chain
-// carries its (private) overlay marker in the overlay layer, and renders any
-// other `Sheet.Overlay` as null, so this wrapper inherits the styled overlay's.
-Object.assign(SheetOverlay, {
-  staticConfig: { parentStaticConfig: SheetSheetOverlay.staticConfig }
-});
-
-// `Sheet.Overlay` wrapped with the context inside the portal; it carries the
-// overlay's `staticConfig` so Tamagui keeps it in the overlay layer.
-const SheetOverlayContextBridge: FC<{
-  value: SheetContextValue;
-  children: ReactNode;
-}> = ({ value, children }) => (
-  <SheetContext.Provider value={value}>{children}</SheetContext.Provider>
-);
-Object.assign(SheetOverlayContextBridge, {
-  staticConfig: { parentStaticConfig: SheetSheetOverlay.staticConfig }
-});
-
 const SheetHandle: FC<SheetHandleProps> = props => {
   const { direction, disableDrag, panHandlers, pointerHandlers } =
     useSheetContext();
-
-  if (direction === "bottom") {
-    return <SheetSheetHandle {...props} />;
-  }
 
   return (
     <SheetDialogHandle
@@ -634,27 +470,9 @@ const SheetHandle: FC<SheetHandleProps> = props => {
   );
 };
 
-const SheetScrollView: FC<SheetScrollViewProps> = ({
-  children,
-  className,
-  ...props
-}) => {
-  const nonce = useNonce();
-  const { direction } = useSheetContext();
-
-  return direction === "bottom" ? (
-    <SheetSheetScrollView
-      {...props}
-      className={`${SCROLL_VIEW_CLASS_NAME}${className ? ` ${className}` : ""}`}>
-      {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
-      {children}
-    </SheetSheetScrollView>
-  ) : (
-    <ScrollView flex={1} size="lg" className={className} {...props}>
-      {children}
-    </ScrollView>
-  );
-};
+const SheetScrollView: FC<SheetScrollViewProps> = props => (
+  <ScrollView flex={1} size="lg" {...props} />
+);
 
 const SheetHeadingText = styled(HeadingLargeText, {
   displayName: "SheetHeading",
@@ -684,12 +502,9 @@ const SheetBody = createStyledHOC(SheetBodyText, (props, forwardedRef) => (
 const SheetHeading = createStyledHOC(
   SheetHeadingText,
   (props, forwardedRef) => {
-    const { direction } = useSheetContext();
     const foreground = useSheetForeground();
 
-    return direction === "bottom" ? (
-      <SheetHeadingText ref={forwardedRef} {...foreground} {...props} />
-    ) : (
+    return (
       <TamaguiDialog.Title asChild>
         <SheetHeadingText ref={forwardedRef} {...foreground} {...props} />
       </TamaguiDialog.Title>
@@ -698,12 +513,9 @@ const SheetHeading = createStyledHOC(
 );
 
 const SheetDescription = createStyledHOC(BodyText, (props, forwardedRef) => {
-  const { direction } = useSheetContext();
   const foreground = useSheetForeground();
 
-  return direction === "bottom" ? (
-    <BodyText ref={forwardedRef} {...foreground} {...props} />
-  ) : (
+  return (
     <TamaguiDialog.Description asChild>
       <BodyText ref={forwardedRef} {...foreground} {...props} />
     </TamaguiDialog.Description>
@@ -742,18 +554,31 @@ const SheetFooter: FC<SheetFooterProps> = props => {
 };
 
 /**
- * The `ContainerSurfaceProps` draw the sheet's surface with a `Container`: in
- * `Sheet.Background` for a bottom sheet, and in the frame for the other
- * directions. `primary` and `secondary` also draw `Sheet.Heading`, `Sheet.Body`
+ * The `ContainerSurfaceProps` draw the sheet's surface with a `Container` in
+ * the frame. `primary` and `secondary` also draw `Sheet.Heading`, `Sheet.Body`
  * and `Sheet.Description` in `on-primary` / `on-secondary`. Without a
  * `variant` (or `glass`, `noise` or `accented`), the sheet keeps its borderless
  * `elevated` surface.
  */
-export type SheetProps = Omit<GetProps<typeof TamaguiSheet>, "size"> & {
+export type SheetProps = {
   children: ReactNode;
   theme?: string;
   direction?: SheetDirection;
   size?: SheetSize;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Keeps the page underneath inert while open. Defaults to `true`. */
+  modal?: boolean;
+  disableDrag?: boolean;
+  /** Closes the sheet when it is dragged outward far or fast enough. */
+  dismissOnSnapToBottom?: boolean;
+  /**
+   * A bottom sheet's height: the first point as a percentage of the viewport
+   * height, or `"fit"` for its content's height. Defaults to 80.
+   */
+  snapPoints?: (number | "fit")[];
+  transition?: GetProps<typeof YStack>["transition"];
   /**
    * Draws `Sheet.Overlay` under the sheet and closes the sheet on a click
    * outside it. When `false`, the page stays visible, outside clicks are
@@ -763,21 +588,10 @@ export type SheetProps = Omit<GetProps<typeof TamaguiSheet>, "size"> & {
   overlay?: boolean;
 } & ContainerSurfaceProps;
 
-const SNAP_POINTS = [80];
 const EMPTY_PAN_HANDLERS = {};
 const subscribeToHydration = () => () => undefined;
 const getHydratedSnapshot = () => true;
 const getServerHydratedSnapshot = () => !isWeb;
-
-// The animation drivers' default spring (stiffness 100, damping 10) overshoots
-// a bottom sheet by about 16% of its travel. The same stiffness with more
-// damping keeps the pace and only settles with a slight spring.
-const SHEET_SPRING = {
-  type: "spring",
-  stiffness: 100,
-  damping: 16,
-  mass: 1
-} as const;
 
 const SheetFrameImpl: FC<SheetProps> = ({
   children,
@@ -788,7 +602,6 @@ const SheetFrameImpl: FC<SheetProps> = ({
   dismissOnSnapToBottom = true,
   disableDrag = false,
   snapPoints,
-  snapPointsMode,
   transition,
   variant,
   shadowStyle,
@@ -797,15 +610,15 @@ const SheetFrameImpl: FC<SheetProps> = ({
   accented,
   onOpenChange,
   open,
-  overlay = true,
-  ...props
+  defaultOpen,
+  overlay = true
 }: SheetProps) => {
   const surface = useMemo(
     () => ({ variant, shadowStyle, glass, noise, accented }),
     [variant, shadowStyle, glass, noise, accented]
   );
   // Upstream portal implementations initialize non-deterministic browser
-  // contexts. Defer portals while preserving inline nonmodal bottom sheets.
+  // contexts, so the portal waits for hydration.
   const mounted = useSyncExternalStore(
     subscribeToHydration,
     getHydratedSnapshot,
@@ -815,15 +628,15 @@ const SheetFrameImpl: FC<SheetProps> = ({
   const [dragging, setDragging] = useState(false);
   const [frameSize, setFrameSize] = useState(0);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(
-    props.defaultOpen ?? false
+    defaultOpen ?? false
   );
-  const usesSizedBottomFrame =
-    direction === "bottom" &&
-    size !== undefined &&
-    snapPoints === undefined &&
-    snapPointsMode === undefined;
+  // Inside a `Popover`'s `<Adapt>`, the popover owns the open state, and waits
+  // for the close animation before unmounting its adapted content.
+  const adapt = useAdaptTarget(useAdaptTargetScope() ?? undefined);
 
-  const dialogOpen = open ?? uncontrolledOpen;
+  const dialogOpen = adapt
+    ? Boolean(adapt.open) && !adapt.handoff.hidden
+    : (open ?? uncontrolledOpen);
   // Stacks the sheet above any dialog or sheet opened before it.
   const zIndex = useLayerZIndex(dialogOpen);
   const setDialogOpen = useCallback(
@@ -831,12 +644,22 @@ const SheetFrameImpl: FC<SheetProps> = ({
       if (open === undefined) {
         setUncontrolledOpen(value);
       }
+      adapt?.onOpenChange?.(value);
       onOpenChange?.(value);
     },
-    [open, onOpenChange]
+    [adapt, open, onOpenChange]
+  );
+  const onAnimationComplete = useCallback(
+    ({ open: completedOpen }: { open: boolean }) =>
+      adapt?.handoff.onTransition({
+        phase: "end",
+        cause: completedOpen ? "open" : "close",
+        finished: true
+      }),
+    [adapt]
   );
 
-  const isVertical = direction === "top";
+  const isVertical = direction === "top" || direction === "bottom";
   const directionSign = direction === "top" || direction === "left" ? -1 : 1;
 
   const updateDrag = useCallback(
@@ -999,6 +822,7 @@ const SheetFrameImpl: FC<SheetProps> = ({
       pointerHandlers,
       setFrameSize,
       transition,
+      snapPoints,
       surface,
       overlay,
       setDialogOpen
@@ -1012,51 +836,28 @@ const SheetFrameImpl: FC<SheetProps> = ({
       panHandlers,
       pointerHandlers,
       transition,
+      snapPoints,
       surface,
       overlay,
       setDialogOpen
     ]
   );
   // Provided again inside the portal: native portals (without
-  // react-native-teleport) don't carry React context across. Per child, so
-  // Tamagui still finds `Sheet.Overlay` among the sheet's direct children.
-  const portaled = Children.map(children, child =>
-    isValidElement(child) ? (
-      child.type === SheetOverlay ? (
-        <SheetOverlayContextBridge value={context}>{child}</SheetOverlayContextBridge>
-      ) : (
-        <SheetContext.Provider value={context}>{child}</SheetContext.Provider>
-      )
-    ) : (
-      child
-    )
-  );
-  const deferPortal = !mounted && (modal || direction !== "bottom");
-  const content = deferPortal ? null : direction === "bottom" ? (
-    <TamaguiSheet
+  // react-native-teleport) don't carry React context across.
+  const content = mounted ? (
+    <TamaguiDialog
       modal={modal}
-      dismissOnSnapToBottom={dismissOnSnapToBottom}
-      disableDrag={disableDrag}
-      snapPoints={usesSizedBottomFrame ? ["fit"] : (snapPoints ?? SNAP_POINTS)}
-      snapPointsMode={usesSizedBottomFrame ? "fit" : snapPointsMode}
-      transition={transition}
-      transitionConfig={transition === undefined ? SHEET_SPRING : undefined}
-      open={open}
-      onOpenChange={onOpenChange}
-      {...props}
-      portalProps={{ zIndex, ...props.portalProps }}>
-      {portaled}
-    </TamaguiSheet>
-  ) : (
-    <TamaguiDialog modal={modal} open={dialogOpen} onOpenChange={setDialogOpen}>
+      open={dialogOpen}
+      onOpenChange={setDialogOpen}
+      onAnimationComplete={onAnimationComplete}>
       <TamaguiDialog.Portal
         role="presentation"
         aria-modal={undefined}
         zIndex={zIndex}>
-        {portaled}
+        <SheetContext.Provider value={context}>{children}</SheetContext.Provider>
       </TamaguiDialog.Portal>
     </TamaguiDialog>
-  );
+  ) : null;
 
   return (
     <Theme name={theme}>

@@ -48,7 +48,6 @@ const [open, setOpen] = useState(false);
   <Drawer open={open} onOpenChange={setOpen} size="md">
     <Drawer.Overlay />
     <Drawer.Frame>
-      <Drawer.Handle />
       <Drawer.Content>
         <Drawer.Header closable={true}>
           <Drawer.Title>Filters</Drawer.Title>
@@ -79,7 +78,6 @@ const [open, setOpen] = useState(false);
 <Drawer>
   <Drawer.Overlay />
   <Drawer.Frame>
-    <Drawer.Handle />
     <Drawer.Content>
       <Drawer.Header>
         <Drawer.Title />

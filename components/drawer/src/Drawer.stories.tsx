@@ -40,7 +40,6 @@ const meta: Meta<typeof Drawer> = {
         <Drawer {...props} open={open} onOpenChange={setOpen}>
           <Drawer.Overlay />
           <Drawer.Frame>
-            <Drawer.Handle />
             <Drawer.Content>
               <Drawer.Header closable={true}>
                 <Drawer.Title>Drawer title</Drawer.Title>
@@ -126,7 +125,7 @@ type Story = StoryObj<typeof meta>;
 export const Base: Story = {
   args: {
     children:
-      "A modal drawer keeps focus within its contents and can be dismissed using the overlay, close button, or drag handle."
+      "A modal drawer keeps focus within its contents and can be dismissed using the overlay or close button."
   }
 };
 
@@ -227,7 +226,6 @@ export const Uncontrolled: Story = {
     <Drawer {...props} defaultOpen={true}>
       <Drawer.Overlay />
       <Drawer.Frame>
-        <Drawer.Handle />
         <Drawer.Content>
           <Drawer.Header closable={true}>
             <Drawer.Title>Uncontrolled drawer</Drawer.Title>
@@ -254,7 +252,6 @@ export const Scrollable: Story = {
         <Drawer {...props} open={open} onOpenChange={setOpen} snapPoints={[90]}>
           <Drawer.Overlay />
           <Drawer.Frame>
-            <Drawer.Handle />
             <Drawer.Content>
               <Drawer.Header closable={true} onBack={() => setOpen(false)}>
                 <Drawer.Title>Scrollable drawer</Drawer.Title>
@@ -312,7 +309,6 @@ export const FooterActions: Story = {
         <Drawer {...props} open={open} onOpenChange={setOpen}>
           <Drawer.Overlay />
           <Drawer.Frame>
-            <Drawer.Handle />
             <Drawer.Content>
               <Drawer.Header closable={true}>
                 <Drawer.Title>Contact details</Drawer.Title>
@@ -408,7 +404,6 @@ export const NoOverlay: Story = {
         <Drawer {...props} open={open} onOpenChange={setOpen}>
           <Drawer.Overlay />
           <Drawer.Frame>
-            <Drawer.Handle />
             <Drawer.Content>
               <Drawer.Body>{children}</Drawer.Body>
             </Drawer.Content>
