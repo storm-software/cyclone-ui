@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - User Profile
 
+## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.55) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update display of drawers and sheets ([1c26ef96d](https://github.com/storm-software/cyclone-ui/commit/1c26ef96d))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.115**
+- Updated **body-text** to **v0.5.170**
+- Updated **button** to **v0.6.182**
+- Updated **empty** to **v0.0.58**
+- Updated **heading-text** to **v0.5.171**
+- Updated **icons** to **v0.0.174**
+- Updated **tabs** to **v0.3.180**
+- Updated **tag** to **v0.0.176**
+
 ## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.54) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Pdf Document Display
 
+## [0.5.178](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.178) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve react rendering issues during form loading ([bf62d4f48](https://github.com/storm-software/cyclone-ui/commit/bf62d4f48))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.174**
+- Updated **spinner** to **v0.5.170**
+- Updated **visually-hidden** to **v0.5.170**
+
 ## [0.5.177](https://github.com/storm-software/cyclone-ui/releases/tag/pdf-document-display%400.5.177) (12/21/2026)
 
 ### Updated Dependencies

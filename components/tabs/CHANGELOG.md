@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.180](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.180) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update display of drawers and sheets ([1c26ef96d](https://github.com/storm-software/cyclone-ui/commit/1c26ef96d))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.170**
+- Updated **container** to **v0.6.180**
+- Updated **heading-text** to **v0.5.171**
+- Updated **helpers** to **v0.3.173**
+
 ## [0.3.179](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.179) (12/22/2026)
 
 ### Updated Dependencies

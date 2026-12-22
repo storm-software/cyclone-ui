@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Success State
 
+## [0.0.15](https://github.com/storm-software/cyclone-ui/releases/tag/success-state%400.0.15) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.170**
+- Updated **button** to **v0.6.182**
+- Updated **empty** to **v0.0.58**
+- Updated **heading-text** to **v0.5.171**
+- Updated **illustrations** to **v0.0.99**
+- Updated **link** to **v0.5.180**
+
 ## [0.0.14](https://github.com/storm-software/cyclone-ui/releases/tag/success-state%400.0.14) (12/22/2026)
 
 ### Updated Dependencies

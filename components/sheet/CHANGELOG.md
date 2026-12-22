@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.184](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.184) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update display of drawers and sheets ([1c26ef96d](https://github.com/storm-software/cyclone-ui/commit/1c26ef96d))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.170**
+- Updated **button** to **v0.6.182**
+- Updated **container** to **v0.6.180**
+- Updated **heading-text** to **v0.5.171**
+- Updated **helpers** to **v0.3.173**
+- Updated **icons** to **v0.0.174**
+- Updated **scroll-view** to **v0.5.179**
+
 ## [0.0.183](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.183) (12/22/2026)
 
 ### Updated Dependencies

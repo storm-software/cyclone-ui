@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Number Text
 
+## [0.5.170](https://github.com/storm-software/cyclone-ui/releases/tag/number-text%400.5.170) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve react rendering issues during form loading ([bf62d4f48](https://github.com/storm-software/cyclone-ui/commit/bf62d4f48))
+
 ## [0.5.92](https://github.com/storm-software/cyclone-ui/releases/tag/number-text%400.5.92) (11/19/2026)
 
 ### Bug Fixes

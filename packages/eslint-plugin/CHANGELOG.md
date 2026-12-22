@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.160](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.160) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update display of drawers and sheets ([1c26ef96d](https://github.com/storm-software/cyclone-ui/commit/1c26ef96d))
+
 ## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.157) (12/18/2026)
 
 ### Features

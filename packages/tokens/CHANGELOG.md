@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.159](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.159) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update display of drawers and sheets ([1c26ef96d](https://github.com/storm-software/cyclone-ui/commit/1c26ef96d))
+
 ## [0.3.156](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.156) (12/18/2026)
 
 ### Features

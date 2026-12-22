@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Popover
 
+## [0.5.185](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.185) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update display of drawers and sheets ([1c26ef96d](https://github.com/storm-software/cyclone-ui/commit/1c26ef96d))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.170**
+- Updated **button** to **v0.6.182**
+- Updated **container** to **v0.6.180**
+- Updated **heading-text** to **v0.5.171**
+- Updated **scroll-view** to **v0.5.179**
+- Updated **sheet** to **v0.0.184**
+
 ## [0.5.184](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.184) (12/22/2026)
 
 ### Updated Dependencies

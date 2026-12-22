@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/agent-approval",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "type": "module",
   "description": "A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
   "repository": {

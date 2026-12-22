@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - State
 
+## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.175) (12/22/2026)
+
+### Bug Fixes
+
+- **monorepo:** Resolve react rendering issues during form loading ([bf62d4f48](https://github.com/storm-software/cyclone-ui/commit/bf62d4f48))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.173**
+
 ## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/state%400.0.174) (12/21/2026)
 
 ### Bug Fixes
