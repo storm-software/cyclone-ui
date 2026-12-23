@@ -354,7 +354,7 @@ export const ChatWidget = ({
                   </Chat.Content>
                 ) : (
                   <Chat.EmptyState
-                    icon={<ChatRound />}
+                    icon={<ChatRound animated={true} />}
                     description="Send a message to start the conversation"
                   />
                 )}
@@ -582,7 +582,7 @@ export const ChatWidget = ({
                       }
                     }}>
                     <Button.Icon>
-                      <Close />
+                      <Close animated={true} />
                     </Button.Icon>
                   </Button>
                 </View>

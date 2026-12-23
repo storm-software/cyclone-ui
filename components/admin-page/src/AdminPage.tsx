@@ -1081,9 +1081,10 @@ const AdminPageSideNavToggle = createStyledHOC(
             size={20}
             color="ink"
             variant="filled"
+            animated={true}
           />
         ) : (
-          <LayoutLeft2 aria-hidden={true} size={20} color="ink" />
+          <LayoutLeft2 aria-hidden={true} size={20} color="ink" animated={true} />
         )}
       </AdminPageSideNavToggleFrame>
     );

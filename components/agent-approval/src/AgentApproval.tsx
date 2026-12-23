@@ -537,7 +537,7 @@ export const AgentApproval = ({
         <Empty paddingVertical="7xl">
           <Empty.Header>
             <Empty.Media variant="icon">
-              <Inbox />
+              <Inbox animated={true} />
             </Empty.Media>
             <Empty.Title>No requests</Empty.Title>
             <Empty.Description>

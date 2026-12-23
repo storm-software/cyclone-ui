@@ -85,9 +85,11 @@ const TreeChildren = styled(
 
 const FileTreeOpenContext = createContext(false);
 
-const defaultFolderIcon = <FolderIcon aria-hidden size="2xl" />;
+const defaultFolderIcon = <FolderIcon aria-hidden size="2xl" animated={true} />;
 
-const defaultFolderOpenIcon = <FolderOpenIcon aria-hidden size="2xl" />;
+const defaultFolderOpenIcon = (
+  <FolderOpenIcon aria-hidden size="2xl" animated={true} />
+);
 
 const getTreeIcon = (icon: ReactNode, color: string): ReactNode =>
   isValidElement<{ color?: string }>(icon)

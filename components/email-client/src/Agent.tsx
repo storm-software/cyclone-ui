@@ -200,7 +200,7 @@ export const AgentChat = ({
             label="Clear chat"
             theme="danger"
             onPress={() => setClearing(true)}>
-            <Trash />
+            <Trash animated={true} />
           </EmailClientIconButton>
         ) : null}
         {onClear ? (
@@ -219,7 +219,7 @@ export const AgentChat = ({
           <Chat.EmptyState>
             <Empty.Header>
               <Empty.Media variant="icon" theme="discovery">
-                <AiGenerate2Alt color="primary" />
+                <AiGenerate2Alt color="primary" animated={true} />
               </Empty.Media>
               <Empty.Description>
                 I can read emails, search conversations, and draft replies.
@@ -289,7 +289,7 @@ export const AgentChat = ({
                                 key={key}
                                 status={done ? undefined : "running"}>
                                 <Trace.Icon>
-                                  <info.icon />
+                                  <info.icon animated={true} />
                                 </Trace.Icon>
                                 <Trace.Title>{info.label}</Trace.Title>
                                 {done ? (
@@ -297,6 +297,7 @@ export const AgentChat = ({
                                     aria-label="Done"
                                     size={14}
                                     color="subtle"
+                                    animated={true}
                                   />
                                 ) : null}
                               </Trace.Line>

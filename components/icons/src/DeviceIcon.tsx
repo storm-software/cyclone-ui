@@ -127,7 +127,7 @@ export const DeviceIcon = createStyledHOC(
       color,
       size,
       variant,
-      animated = false,
+      animated,
       mirrored = false,
       ...props
     }: DeviceIconRenderProps,

@@ -86,6 +86,7 @@ export const Icon: Story = {
         size={18}
         variant={pressed ? "filled" : "regular"}
         color={iconColor(pressed)}
+        animated={true}
       />
     )
   }
@@ -101,9 +102,9 @@ export const RenderProps: Story = {
         {pressed => (
           <>
             {pressed ? (
-              <Lock size={16} color={iconColor(pressed)} />
+              <Lock size={16} color={iconColor(pressed)} animated={true} />
             ) : (
-              <LockOpen size={16} color={iconColor(pressed)} />
+              <LockOpen size={16} color={iconColor(pressed)} animated={true} />
             )}
             <ToggleText active={pressed}>
               {pressed ? "Locked" : "Unlocked"}
@@ -115,9 +116,17 @@ export const RenderProps: Story = {
         {pressed => (
           <>
             {pressed ? (
-              <VolumeHighOff size={16} color={iconColor(pressed)} />
+              <VolumeHighOff
+                size={16}
+                color={iconColor(pressed)}
+                animated={true}
+              />
             ) : (
-              <VolumeHigh size={16} color={iconColor(pressed)} />
+              <VolumeHigh
+                size={16}
+                color={iconColor(pressed)}
+                animated={true}
+              />
             )}
             <ToggleText active={pressed}>
               {pressed ? "Unmute" : "Mute"}

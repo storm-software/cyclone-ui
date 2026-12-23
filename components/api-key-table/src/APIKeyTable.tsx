@@ -244,9 +244,9 @@ export const APIKeyValueCell = ({
             onPress={() => setRevealed(!shown)}>
             <Button.Icon>
               {shown ? (
-                <WatchOff {...BUTTON_ICON_PROPS} />
+                <WatchOff {...BUTTON_ICON_PROPS} animated={true} />
               ) : (
-                <Watch {...BUTTON_ICON_PROPS} />
+                <Watch {...BUTTON_ICON_PROPS} animated={true} />
               )}
             </Button.Icon>
           </Button>
@@ -368,14 +368,20 @@ export function APIKeyTable({
   );
   const rowActions: DataTableRowAction[] = [
     ...(onRotate
-      ? [{ value: "rotate", label: "Rotate", icon: <Update {...ICON_PROPS} /> }]
+      ? [
+          {
+            value: "rotate",
+            label: "Rotate",
+            icon: <Update {...ICON_PROPS} animated={true} />
+          }
+        ]
       : []),
     ...(onRevoke
       ? [
           {
             value: "revoke",
             label: "Revoke",
-            icon: <Trash {...ICON_PROPS} />,
+            icon: <Trash {...ICON_PROPS} animated={true} />,
             theme: "danger"
           }
         ]

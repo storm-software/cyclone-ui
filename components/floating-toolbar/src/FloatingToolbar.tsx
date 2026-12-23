@@ -621,7 +621,7 @@ const FloatingToolbarImpl = createStyledHOC(
                 display="flex"
                 transition="200ms"
                 color="subtle group-hover/floating-toolbar-dock-tab:subtle-hovered">
-                <Chevron aria-hidden={true} size={20} color="currentColor" variant="bold" />
+                <Chevron aria-hidden={true} size={20} color="currentColor" variant="bold" animated={true} />
               </Text>
             </FloatingToolbarDockTabFrame>
           </View>

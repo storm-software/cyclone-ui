@@ -585,6 +585,7 @@ const FieldGroupInnerImpl = createStyledHOC(
                 variant="bold"
                 height="60%"
                 color={`${disabled ? "primary-disabled" : "primary"} group-hover/field:${disabled ? "primary-disabled" : "primary-hovered"}`}
+                animated={true}
               />
             </FieldThemeIcon>
           )}

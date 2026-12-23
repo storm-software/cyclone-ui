@@ -692,12 +692,13 @@ export const TableOfContents = createStyledHOC(
           }
           onPress={() => setExpanded(current => !current)}>
           {expanded ? (
-            <List aria-hidden={true} color="currentColor" size="5xl" />
+            <List aria-hidden={true} color="currentColor" size="5xl" animated={true} />
           ) : (
             <MenuUnfoldRight
               aria-hidden={true}
               color="currentColor"
               size="5xl"
+              animated={true}
             />
           )}
           <TableOfContentsHeadingText>{children}</TableOfContentsHeadingText>

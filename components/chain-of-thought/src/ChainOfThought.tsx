@@ -107,11 +107,11 @@ const getStatusIcon = (status: TraceStatus | undefined) =>
   status === "running" ? (
     <Loading />
   ) : status === "error" ? (
-    <AlertCircle />
+    <AlertCircle animated={true} />
   ) : status === "pending" ? (
-    <Circle />
+    <Circle animated={true} />
   ) : (
-    <ConfirmCircle />
+    <ConfirmCircle animated={true} />
   );
 
 export type ChainOfThoughtStepProps = Omit<

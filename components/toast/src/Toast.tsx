@@ -303,7 +303,7 @@ const ToastSlot = ({ item, index, state }: ToastSlotProps) => {
                   tabIndex={tabIndex}
                   onPress={() => toast.close(item.id)}>
                   <Button.Icon>
-                    <Close variant="bold" />
+                    <Close variant="bold" animated={true} />
                   </Button.Icon>
                 </Button>
               </div>

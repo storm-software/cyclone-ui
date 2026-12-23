@@ -138,7 +138,7 @@ const ModalHeaderImpl: FC<ModalHeaderProps> = ({
           flexGrow={0}
           onPress={onBack}>
           <Button.Icon>
-            <ArrowLeft color="currentColor" />
+            <ArrowLeft color="currentColor" animated={true} />
           </Button.Icon>
         </Button>
       )}
@@ -160,7 +160,7 @@ const ModalHeaderImpl: FC<ModalHeaderProps> = ({
             marginTop={`calc(${inset} - var(--t-space-5xl))`}
             marginRight={`calc(${inset} - var(--t-space-6xl))`}>
             <Button.Icon>
-              <Close variant="bold" color="currentColor" />
+              <Close variant="bold" color="currentColor" animated={true} />
             </Button.Icon>
           </Button>
         </DialogClose>

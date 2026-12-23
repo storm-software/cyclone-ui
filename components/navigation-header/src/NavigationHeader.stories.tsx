@@ -336,13 +336,13 @@ export const SignedIn: Story = {
           }}>
           <ContextMenu.Item value="account" onPress={fn()}>
             <ContextMenu.Item.Icon display="flex" alignItems="center">
-              <Account size="2xl" color="currentColor" />
+              <Account size="2xl" color="currentColor" animated={true} />
             </ContextMenu.Item.Icon>
             <ContextMenu.Item.Label>Account</ContextMenu.Item.Label>
           </ContextMenu.Item>
           <ContextMenu.Item value="sign-out" theme="danger" onPress={fn()}>
             <ContextMenu.Item.Icon display="flex" alignItems="center">
-              <Logout size="2xl" color="currentColor" />
+              <Logout size="2xl" color="currentColor" animated={true} />
             </ContextMenu.Item.Icon>
             <ContextMenu.Item.Label>Sign out</ContextMenu.Item.Label>
           </ContextMenu.Item>

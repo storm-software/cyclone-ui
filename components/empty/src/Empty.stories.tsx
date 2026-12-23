@@ -42,7 +42,7 @@ export const Default: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media variant="icon">
-          <Folder />
+          <Folder animated={true} />
         </Empty.Media>
         <Empty.Title>No Projects Yet</Empty.Title>
         <Empty.Description>
@@ -99,7 +99,7 @@ export const Outline: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media variant="icon">
-          <CloudUp />
+          <CloudUp animated={true} />
         </Empty.Media>
         <Empty.Title>Cloud Storage Empty</Empty.Title>
         <Empty.Description>
@@ -125,7 +125,7 @@ export const Background: Story = {
     <Empty {...args}>
       <Empty.Header>
         <Empty.Media variant="icon">
-          <Bell />
+          <Bell animated={true} />
         </Empty.Media>
         <Empty.Title>No Notifications</Empty.Title>
         <Empty.Description>
@@ -135,7 +135,7 @@ export const Background: Story = {
       <Empty.Content>
         <Button variant="primary" size="sm">
           <Button.Icon>
-            <Update />
+            <Update animated={true} />
           </Button.Icon>
           <Button.Text>Refresh</Button.Text>
         </Button>
@@ -189,7 +189,7 @@ export const WithAvatarGroup: Story = {
       <Empty.Content>
         <Button size="sm">
           <Button.Icon>
-            <Plus />
+            <Plus animated={true} />
           </Button.Icon>
           <Button.Text>Invite Members</Button.Text>
         </Button>

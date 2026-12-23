@@ -337,6 +337,7 @@ const Row = ({
                   size={14}
                   color="currentColor"
                   variant="filled"
+                  animated={true}
                 />
               </Text>
             ) : null}
@@ -353,6 +354,7 @@ const Row = ({
                   size={14}
                   color="currentColor"
                   variant="filled"
+                  animated={true}
                 />
               </Text>
             ) : null}
@@ -453,7 +455,11 @@ const Row = ({
             <EmailClientIconButton
               label={email.read ? "Mark unread" : "Mark read"}
               onPress={() => onToggleRead(email)}>
-              {email.read ? <Email /> : <EmailOpenMultiple />}
+              {email.read ? (
+                <Email animated={true} />
+              ) : (
+                <EmailOpenMultiple animated={true} />
+              )}
             </EmailClientIconButton>
           ) : null}
           {onTogglePin ? (
@@ -471,9 +477,9 @@ const Row = ({
                 onTogglePin(email);
               }}>
               {email.pinned ? (
-                <PinOff variant="regular" />
+                <PinOff variant="regular" animated={true} />
               ) : (
-                <Pin variant="regular" />
+                <Pin variant="regular" animated={true} />
               )}
             </EmailClientIconButton>
           ) : null}
@@ -486,7 +492,7 @@ const Row = ({
                 onPress={() => onToggleStar(email)}>
                 <Star
                   variant={email.starred ? "filled" : "regular"}
-                  animated={false}
+                  animated={true}
                 />
               </EmailClientIconButton>
             </View>
@@ -835,7 +841,7 @@ export const List = ({
                 state.compose && onCompose ? (
                   <Button variant="primary" size="sm" onPress={onCompose}>
                     <Button.Icon>
-                      <Pencil />
+                      <Pencil animated={true} />
                     </Button.Icon>
                     <Button.Text>Compose</Button.Text>
                   </Button>

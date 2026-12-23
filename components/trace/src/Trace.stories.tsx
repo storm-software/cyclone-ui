@@ -90,7 +90,7 @@ export const Status: Story = {
       </Trace.Line>
       <Trace.Line status="error">
         <Trace.Icon>
-          <AlertCircle />
+          <AlertCircle animated={true} />
         </Trace.Icon>
         <Trace.Title>Failed to run pnpm lint</Trace.Title>
       </Trace.Line>
@@ -218,7 +218,7 @@ const StreamingReasoning = () => {
       <Trace.Collapsible open={open ?? running} onOpenChange={setOpen}>
         <Trace.Collapsible.Trigger>
           <Trace.Line status={running ? "running" : undefined}>
-            <Trace.Icon>{running ? <Loading /> : <ConfirmCircle />}</Trace.Icon>
+            <Trace.Icon>{running ? <Loading /> : <ConfirmCircle animated={true} />}</Trace.Icon>
             <Trace.Title>{running ? "Thinking" : "Thought for 5s"}</Trace.Title>
           </Trace.Line>
         </Trace.Collapsible.Trigger>
@@ -323,7 +323,7 @@ export const InDialog: Story = {
               {FILES.map(file => (
                 <Trace.Line key={file}>
                   <Trace.Icon>
-                    <Document />
+                    <Document animated={true} />
                   </Trace.Icon>
                   <Trace.Title fontFamily="code">{file}</Trace.Title>
                 </Trace.Line>
@@ -374,7 +374,7 @@ export const Nested: Story = {
               <Trace.Collapsible.Trigger>
                 <Trace.Line status="error">
                   <Trace.Icon>
-                    <AlertCircle />
+                    <AlertCircle animated={true} />
                   </Trace.Icon>
                   <Trace.Title>Failed to run pnpm install</Trace.Title>
                 </Trace.Line>

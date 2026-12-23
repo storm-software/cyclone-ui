@@ -286,7 +286,7 @@ const ApprovalFlow = () => {
     <Confirmation
       approval={current.approval}
       state={current.state}
-      icon={<Console />}>
+      icon={<Console animated={true} />}>
       <Confirmation.Title description="The command runs in this project.">
         Run {current.input?.command}?
       </Confirmation.Title>

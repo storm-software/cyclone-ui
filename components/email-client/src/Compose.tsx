@@ -800,7 +800,7 @@ export const Compose = ({
               type="submit"
               {...({ form: scheduleName } as object)}>
               <Button.Icon>
-                <Clock />
+                <Clock animated={true} />
               </Button.Icon>
               <Button.Text>Schedule</Button.Text>
             </Button>
@@ -872,14 +872,14 @@ export const Compose = ({
         onSaveDraft ? (
           <ContextMenu.Item key="draft" value="draft">
             <ContextMenu.Item.Icon display="flex" alignItems="center">
-              <Save size="2xl" color="currentColor" />
+              <Save size="2xl" color="currentColor" animated={true} />
             </ContextMenu.Item.Icon>
             <ContextMenu.Item.Label>Save as Draft</ContextMenu.Item.Label>
           </ContextMenu.Item>
         ) : null,
         <ContextMenu.Item key="schedule" value="schedule">
           <ContextMenu.Item.Icon display="flex" alignItems="center">
-            <Clock size="2xl" color="currentColor" />
+            <Clock size="2xl" color="currentColor" animated={true} />
           </ContextMenu.Item.Icon>
           <ContextMenu.Item.Label>Schedule Send</ContextMenu.Item.Label>
         </ContextMenu.Item>

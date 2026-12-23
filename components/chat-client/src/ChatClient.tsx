@@ -487,7 +487,7 @@ const ChannelMedia = ({ channel }: { channel: ChatClientChannel }) =>
     </Empty.Media>
   ) : (
     <Empty.Media variant="icon">
-      {channel.private ? <Lock /> : <Hash />}
+      {channel.private ? <Lock animated={true} /> : <Hash animated={true} />}
     </Empty.Media>
   );
 
@@ -1080,6 +1080,7 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
               size={12}
               color="currentColor"
               variant="filled"
+              animated={true}
             />
           </Text>
           <BodyText size="xs" color="subtle">
@@ -1301,9 +1302,10 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
                   aria-hidden={true}
                   size={12}
                   color="currentColor"
+                  animated={true}
                 />
               ) : (
-                <Pin aria-hidden={true} size={12} color="currentColor" />
+                <Pin aria-hidden={true} size={12} color="currentColor" animated={true} />
               )}
             </IconButton>
           ) : null}
@@ -1520,9 +1522,9 @@ const Composer = ({
           paddingTop="md">
           <Text display="flex" color="subtle">
             {editing ? (
-              <Edit aria-hidden={true} size={14} color="currentColor" />
+              <Edit aria-hidden={true} size={14} color="currentColor" animated={true} />
             ) : (
-              <Reply aria-hidden={true} size={14} color="currentColor" />
+              <Reply aria-hidden={true} size={14} color="currentColor" animated={true} />
             )}
           </Text>
           <BodyText size="xs" color="subtle" flex={1} numberOfLines={1}>
@@ -1533,7 +1535,7 @@ const Composer = ({
           <IconButton
             label={editing ? "Cancel editing" : "Cancel reply"}
             onPress={onCancelTarget}>
-            <Close />
+            <Close animated={true} />
           </IconButton>
         </View>
       ) : null}
@@ -2902,7 +2904,7 @@ const ChatClientRoot = ({
                     <ChannelMedia channel={active} />
                   ) : (
                     <Empty.Media variant="icon">
-                      <Hash />
+                      <Hash animated={true} />
                     </Empty.Media>
                   )}
                   <Empty.Title>

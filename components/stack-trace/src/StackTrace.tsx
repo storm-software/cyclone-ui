@@ -142,7 +142,7 @@ const StackTraceHeader = forwardRef<TamaguiElement, StackTraceHeaderProps>(
         <Trace.Collapsible.Trigger ref={forwardedRef} flexShrink={1} {...props}>
           <Trace.Line status="error">
             <Trace.Icon>
-              <AlertCircle />
+              <AlertCircle animated={true} />
             </Trace.Icon>
             {items.filter(item => !isActions(item))}
           </Trace.Line>

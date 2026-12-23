@@ -252,7 +252,7 @@ export const FileViewerDialog = ({
                 variant="primary"
                 size="sm">
                 <Button.Icon>
-                  <Download />
+                  <Download animated={true} />
                 </Button.Icon>
                 <Button.Text>Download</Button.Text>
               </Button>

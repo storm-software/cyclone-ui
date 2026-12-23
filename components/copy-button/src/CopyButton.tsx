@@ -190,7 +190,11 @@ export const CopyButton = forwardRef<TamaguiElement, CopyButtonProps>(
               animateLabels(content, copied, animateLabel)
             ) : (
               <Button.Icon>
-                {copied ? <Confirm strokeWidth={3} /> : <ClipboardList />}
+                {copied ? (
+                  <Confirm strokeWidth={3} animated={true} />
+                ) : (
+                  <ClipboardList animated={true} />
+                )}
               </Button.Icon>
             )}
           </Button>

@@ -104,11 +104,11 @@ const TreeChildren = styled(YStack, {
 const FileTreeOpenContext = createContext(false);
 
 const defaultFolderIcon = (
-  <FolderIcon aria-hidden size="2xl" variant="filled" animated={false} />
+  <FolderIcon aria-hidden size="2xl" variant="filled" animated={true} />
 );
 
 const defaultFolderOpenIcon = (
-  <FolderOpenIcon aria-hidden size="2xl" variant="filled" animated={false} />
+  <FolderOpenIcon aria-hidden size="2xl" variant="filled" animated={true} />
 );
 
 const getTreeIcon = (icon: ReactNode, color: string): ReactNode =>

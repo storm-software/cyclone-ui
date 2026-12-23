@@ -150,7 +150,7 @@ const TestResultsHeader = forwardRef<TamaguiElement, TestResultsHeaderProps>(
           status={
             !summary ? "running" : summary.failed > 0 ? "error" : undefined
           }>
-          <Trace.Icon>{summary ? <CheckList3 /> : <Loading />}</Trace.Icon>
+          <Trace.Icon>{summary ? <CheckList3 animated={true} /> : <Loading />}</Trace.Icon>
           {children ?? (
             <>
               <TestResultsSummary />
@@ -386,9 +386,9 @@ const TestContext = createContext<TestContextValue>({
 });
 
 const STATUS_ICONS: Record<TestResultStatus, ReactNode> = {
-  passed: <ConfirmCircle />,
-  failed: <CloseCircle />,
-  skipped: <MinusCircle />,
+  passed: <ConfirmCircle animated={true} />,
+  failed: <CloseCircle animated={true} />,
+  skipped: <MinusCircle animated={true} />,
   running: <Loading />
 };
 

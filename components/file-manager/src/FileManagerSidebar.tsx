@@ -141,6 +141,7 @@ const FolderNode = ({ prefix }: { prefix: string }) => {
                     size={14}
                     color="currentColor"
                     style={{ transform: `rotate(${open ? 90 : 0}deg)` }}
+                    animated={true}
                   />
                 </Text>
               )}
@@ -153,9 +154,19 @@ const FolderNode = ({ prefix }: { prefix: string }) => {
           active={active}
           icon={
             active ? (
-              <FolderOpen aria-hidden={true} size={16} color="currentColor" />
+              <FolderOpen
+                aria-hidden={true}
+                size={16}
+                color="currentColor"
+                animated={true}
+              />
             ) : (
-              <Folder aria-hidden={true} size={16} color="currentColor" />
+              <Folder
+                aria-hidden={true}
+                size={16}
+                color="currentColor"
+                animated={true}
+              />
             )
           }
           onPress={() => tree.onNavigate(prefix)}>

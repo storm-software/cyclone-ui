@@ -467,7 +467,7 @@ export const EmailClientEmptyState = ({
     <Empty.Header>
       {Icon ? (
         <Empty.Media variant="icon">
-          <Icon />
+          <Icon animated={true} />
         </Empty.Media>
       ) : null}
       <Empty.Title>{title}</Empty.Title>

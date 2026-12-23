@@ -319,7 +319,7 @@ export const FooterActions: Story = {
               <Drawer.Footer.Actions.Secondary>
                 <Button variant="outlined" size="sm">
                   <Button.Icon>
-                    <ChevronLeft />
+                    <ChevronLeft animated={true} />
                   </Button.Icon>
                   <Button.Text>Previous</Button.Text>
                 </Button>
@@ -331,7 +331,7 @@ export const FooterActions: Story = {
                 <Button variant="primary" size="sm">
                   <Button.Text>Next</Button.Text>
                   <Button.Icon>
-                    <ChevronRight />
+                    <ChevronRight animated={true} />
                   </Button.Icon>
                 </Button>
               </Drawer.Footer.Actions.Primary>

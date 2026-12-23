@@ -337,7 +337,7 @@ export const ScheduleEventModal = ({
                   <Input.TextBox>
                     <Input.TextBox.Value placeholder="Paste a room link" />
                     <Field.Icon position="end" aria-hidden={true}>
-                      <Link aria-hidden={true} />
+                      <Link aria-hidden={true} animated={true} />
                     </Field.Icon>
                   </Input.TextBox>
                 </Input>

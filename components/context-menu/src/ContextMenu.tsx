@@ -726,6 +726,7 @@ const ContextMenuItem = ({
                     size={confirmIconSize}
                     variant="regular"
                     color={foreground ?? "primary-active"}
+                    animated={true}
                   />
                 </View>
               ) : (

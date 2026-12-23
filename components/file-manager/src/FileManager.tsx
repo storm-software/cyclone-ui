@@ -324,9 +324,17 @@ const UploadTray = ({
                   theme={upload.status === "done" ? "success" : "danger"}
                   color="primary">
                   {upload.status === "done" ? (
-                    <ConfirmIcon size={16} color="currentColor" />
+                    <ConfirmIcon
+                      size={16}
+                      color="currentColor"
+                      animated={true}
+                    />
                   ) : (
-                    <AlertCircle size={16} color="currentColor" />
+                    <AlertCircle
+                      size={16}
+                      color="currentColor"
+                      animated={true}
+                    />
                   )}
                 </Text>
               )}
@@ -800,7 +808,7 @@ export const FileManager = ({
       <Empty>
         <Empty.Header>
           <Empty.Media variant="icon">
-            <AlertCircle />
+            <AlertCircle animated={true} />
           </Empty.Media>
           <Empty.Title>This folder didn't load</Empty.Title>
           <Empty.Description>{state.error}</Empty.Description>
@@ -829,7 +837,7 @@ export const FileManager = ({
       <Empty>
         <Empty.Header>
           <Empty.Media variant="icon">
-            <Search />
+            <Search animated={true} />
           </Empty.Media>
           <Empty.Title>{`Nothing here matches "${query.trim()}"`}</Empty.Title>
           <Empty.Description>
@@ -841,7 +849,7 @@ export const FileManager = ({
       <Empty>
         <Empty.Header>
           <Empty.Media variant="icon">
-            <Folder />
+            <Folder animated={true} />
           </Empty.Media>
           <Empty.Title>This folder is empty</Empty.Title>
           {canUpload ? (
@@ -859,7 +867,7 @@ export const FileManager = ({
               flexGrow={0}
               onPress={() => void deleteFolder()}>
               <Button.Icon>
-                <Trash />
+                <Trash animated={true} />
               </Button.Icon>
               <Button.Text>Delete folder</Button.Text>
             </Button>
@@ -1109,7 +1117,7 @@ export const FileManager = ({
                 void refresh(prefix);
               }}>
               <Button.Icon>
-                <Refresh />
+                <Refresh animated={true} />
               </Button.Icon>
               <Button.Text display="flex max-sm:none">Refresh</Button.Text>
             </Button>
@@ -1191,6 +1199,7 @@ export const FileManager = ({
                 aria-hidden={true}
                 size={40}
                 color="currentColor"
+                animated={true}
               />
             </Text>
             <BodyText size="md" color="emphasis" fontWeight="medium">

@@ -800,7 +800,7 @@ export const StepperHeaderItem = createStyledHOC(
                 marker({ index: itemIndex, status, hovered, color })
               ) : (
                 <StepperMarker>
-                  <StatusIcon color={color} size={STEPPER_SIZES[size].icon} variant="filled" />
+                  <StatusIcon color={color} size={STEPPER_SIZES[size].icon} variant="filled" animated={true} />
                 </StepperMarker>
               )}
             </Theme>

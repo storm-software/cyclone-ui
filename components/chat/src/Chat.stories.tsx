@@ -230,7 +230,9 @@ const ReasoningLine = ({
     <Trace.Collapsible open={open ?? running} onOpenChange={setOpen}>
       <Trace.Collapsible.Trigger>
         <Trace.Line status={running ? "running" : undefined}>
-          <Trace.Icon>{running ? <Loading /> : <ConfirmCircle />}</Trace.Icon>
+          <Trace.Icon>
+            {running ? <Loading /> : <ConfirmCircle animated={true} />}
+          </Trace.Icon>
           <Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
         </Trace.Line>
       </Trace.Collapsible.Trigger>
@@ -368,7 +370,7 @@ const ScriptedChat = ({
       <Chat>
         {messages.length === 0 ? (
           <Chat.EmptyState
-            icon={<AiGenerate2 />}
+            icon={<AiGenerate2 animated={true} />}
             title="What should we build?"
             description="The agent can read your code, run commands and make changes."
           />

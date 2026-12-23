@@ -80,9 +80,9 @@ const STATUS_LABELS: Record<AIUsageStatus, string> = {
 };
 
 const STATUS_ICONS: Record<AIUsageStatus, ReactNode> = {
-  completed: <Confirm size={14} color="currentColor" />,
-  capped: <Alert size={14} color="currentColor" />,
-  error: <Close size={14} color="currentColor" />
+  completed: <Confirm size={14} color="currentColor" animated={true} />,
+  capped: <Alert size={14} color="currentColor" animated={true} />,
+  error: <Close size={14} color="currentColor" animated={true} />
 };
 
 type AIUsageFilter = "all" | "capped" | "error";

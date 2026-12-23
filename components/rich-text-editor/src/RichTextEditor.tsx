@@ -257,7 +257,7 @@ const ToolbarToggle = ({
           display="flex"
           active={pressed}
           {...(!pressed && { color: "primary" })}>
-          <Icon aria-hidden={true} size={pressed ? 20 : 16} color="currentColor" variant={pressed ? "bold" : "regular"} />
+          <Icon aria-hidden={true} size={pressed ? 20 : 16} color="currentColor" variant={pressed ? "bold" : "regular"} animated={true} />
         </ToggleText>
       </Toggle>
     </Tooltip.Trigger>
@@ -271,7 +271,7 @@ const ToolbarToggle = ({
 
 // A call rather than a component, so the icon picked during render isn't a
 // component created during render.
-const renderIcon = (Icon: ComponentType<IconProps>) => <Icon />;
+const renderIcon = (Icon: ComponentType<IconProps>) => <Icon animated={true} />;
 
 /** The block menu: the selection's kind of block, and the others. */
 const BlockMenu = ({
@@ -467,7 +467,7 @@ const LinkControl = ({
               flexGrow={0}
               onPress={remove}>
               <Button.Icon>
-                <Trash />
+                <Trash animated={true} />
               </Button.Icon>
             </Button>
           ) : null}

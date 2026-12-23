@@ -124,7 +124,11 @@ export const CopyPageDropdownButton = ({
           {copied => (
             <>
               <Button.Icon>
-                {copied ? <ClipboardCheck /> : <ClipboardText />}
+                {copied ? (
+                  <ClipboardCheck animated={true} />
+                ) : (
+                  <ClipboardText animated={true} />
+                )}
               </Button.Icon>
               {/* An invisible "Copy page" shares the label's grid cell, so the
               button keeps its width while it shows "Copied". The label's key

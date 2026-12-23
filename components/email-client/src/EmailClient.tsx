@@ -454,7 +454,7 @@ const EmailClientSidebar = ({
                 label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                 color="subtle"
                 onPress={() => setCollapsedState(!collapsed)}>
-                <LayoutLeft2 variant={collapsed ? "filled" : "regular"} />
+                <LayoutLeft2 variant={collapsed ? "filled" : "regular"} animated={true} />
               </EmailClientIconButton>
             </NavigationSidebar.Footer>
           )}

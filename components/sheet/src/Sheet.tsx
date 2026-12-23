@@ -338,7 +338,7 @@ const SheetCloseButton: FC = () => {
       {...useSheetForeground()}
       onPress={() => setDialogOpen(false)}>
       <Button.Icon>
-        <Close variant="bold" color="currentColor" />
+        <Close variant="bold" color="currentColor" animated={true} />
       </Button.Icon>
     </Button>
   );

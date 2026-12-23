@@ -315,7 +315,9 @@ const Row = ({
             tooltip={read ? "Mark unread" : "Mark as read"}
             aria-label={read ? "Mark unread" : "Mark as read"}
             onPress={onToggleRead}>
-            <Button.Icon>{read ? <Bell /> : <Confirm />}</Button.Icon>
+            <Button.Icon>
+              {read ? <Bell animated={true} /> : <Confirm animated={true} />}
+            </Button.Icon>
           </Button>
           <Button
             variant="ghost"
@@ -517,7 +519,7 @@ export const Notifications = ({
             <Empty>
               <Empty.Header>
                 <Empty.Media variant="icon">
-                  <Bell />
+                  <Bell animated={true} />
                 </Empty.Media>
                 <Empty.Title>You're all caught up</Empty.Title>
                 <Empty.Description>{active.empty}</Empty.Description>

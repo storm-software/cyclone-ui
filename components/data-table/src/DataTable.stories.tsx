@@ -504,14 +504,18 @@ export const RowActions: Story = {
       {
         value: "approve",
         label: "Approve",
-        icon: <ConfirmCircle size="2xl" />,
+        icon: <ConfirmCircle size="2xl" animated={true} />,
         disabled: row.original.status === "Active"
       },
-      { value: "decline", label: "Decline", icon: <CloseSquare size="2xl" /> },
+      {
+        value: "decline",
+        label: "Decline",
+        icon: <CloseSquare size="2xl" animated={true} />
+      },
       {
         value: "message",
         label: "Send Message",
-        icon: <EmailArrowRight size="2xl" />
+        icon: <EmailArrowRight size="2xl" animated={true} />
       }
     ],
     onRowAction: fn()

@@ -137,9 +137,9 @@ const PANEL_MAX_HEIGHT = 360;
 
 const STATUS_ICONS: Record<RunLogStatus | RunLogStepStatus, ReactNode> = {
   running: <Loading size={14} color="currentColor" />,
-  done: <Confirm size={14} color="currentColor" animated={false} />,
-  error: <Close size={14} color="currentColor" animated={false} />,
-  stopped: <Square size={14} color="currentColor" animated={false} />,
+  done: <Confirm size={14} color="currentColor" animated={true} />,
+  error: <Close size={14} color="currentColor" animated={true} />,
+  stopped: <Square size={14} color="currentColor" animated={true} />,
   pending: null
 };
 
@@ -444,7 +444,7 @@ export const RunLog = ({
       {status === "running" && onStop ? (
         <Button variant="secondary" size="sm" flexGrow={0} onPress={onStop}>
           <Button.Icon>
-            <Square />
+            <Square animated={true} />
           </Button.Icon>
           <Button.Text>Stop</Button.Text>
         </Button>
