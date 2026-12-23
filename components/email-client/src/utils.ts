@@ -166,10 +166,14 @@ const ENTITIES: Record<string, string> = {
   nbsp: " "
 };
 
+// An email can hold any number, such as `&#99999999;`: U+FFFD, as in browsers.
+const toCharacter = (code: number) =>
+  code <= 0x10ffff ? String.fromCodePoint(code) : "\uFFFD";
+
 const decodeEntities = (text: string) =>
   text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, entity: string) =>
     entity[0] === "#"
-      ? String.fromCodePoint(
+      ? toCharacter(
           entity[1]?.toLowerCase() === "x"
             ? Number.parseInt(entity.slice(2), 16)
             : Number(entity.slice(1))
