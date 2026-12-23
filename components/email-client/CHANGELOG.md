@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.81) (12/22/2026)
+
+### Bug Fixes
+
+- **email-client:** Accept invalid character references ([4b6f1cfe5](https://github.com/storm-software/cyclone-ui/commit/4b6f1cfe5))
+
 ## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.80) (12/22/2026)
 
 ### Bug Fixes
