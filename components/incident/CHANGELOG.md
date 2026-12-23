@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Incident
 
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.52) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.116**
+- Updated **button** to **v0.6.183**
+- Updated **context-menu** to **v0.0.176**
+- Updated **icons** to **v0.0.175**
+- Updated **prompt-input** to **v0.0.80**
+- Updated **timeline** to **v0.0.170**
+
 ## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.51) (12/22/2026)
 
 ### Updated Dependencies

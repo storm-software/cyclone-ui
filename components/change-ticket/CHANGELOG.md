@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Change Ticket
 
+## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.45) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.69**
+- Updated **avatar** to **v0.0.116**
+- Updated **button** to **v0.6.183**
+- Updated **context-menu** to **v0.0.176**
+- Updated **drawer** to **v0.1.186**
+- Updated **icons** to **v0.0.175**
+- Updated **link** to **v0.5.181**
+- Updated **prompt-input** to **v0.0.80**
+- Updated **tag** to **v0.0.177**
+
 ## [0.0.44](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.44) (12/22/2026)
 
 ### Bug Fixes

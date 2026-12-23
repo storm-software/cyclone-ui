@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Password Input
 
+## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/password-input%400.0.186) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.187**
+- Updated **icons** to **v0.0.175**
+- Updated **input** to **v0.6.187**
+
 ## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/password-input%400.0.185) (12/22/2026)
 
 ### Updated Dependencies

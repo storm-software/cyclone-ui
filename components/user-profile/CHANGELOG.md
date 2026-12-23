@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - User Profile
 
+## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.56) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.116**
+- Updated **button** to **v0.6.183**
+- Updated **empty** to **v0.0.59**
+- Updated **icons** to **v0.0.175**
+- Updated **tabs** to **v0.3.181**
+- Updated **tag** to **v0.0.177**
+
 ## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.55) (12/22/2026)
 
 ### Bug Fixes

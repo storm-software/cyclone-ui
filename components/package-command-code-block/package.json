@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/package-command-code-block",
-  "version": "0.0.183",
+  "version": "0.0.184",
   "type": "module",
   "description": "A tabbed code block that shows the equivalent npm, pnpm, yarn, bun, deno, and vlt command for an ni-style command (install, run, exec, uninstall and others), each with a copy button. The chosen package manager is saved and kept in sync across instances. Use it in docs for install instructions.",
   "repository": {

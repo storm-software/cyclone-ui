@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Prompt Input
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.80) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.69**
+- Updated **button** to **v0.6.183**
+- Updated **context** to **v0.0.79**
+- Updated **icons** to **v0.0.175**
+- Updated **input** to **v0.6.187**
+- Updated **model-selector** to **v0.0.77**
+
 ## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.79) (12/22/2026)
 
 ### Updated Dependencies

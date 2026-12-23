@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Empty
 
+## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.59) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.116**
+- Updated **button** to **v0.6.183**
+- Updated **icons** to **v0.0.175**
+- Updated **link** to **v0.5.181**
+- Updated **search-input** to **v0.1.190**
+
 ## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/empty%400.0.58) (12/22/2026)
 
 ### Updated Dependencies

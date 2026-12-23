@@ -2,6 +2,27 @@
 
 # Changelog for Cyclone UI - Story
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.90) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **code-block** to **v0.6.185**
+- Updated **copy-button** to **v0.0.95**
+- Updated **field** to **v0.5.187**
+- Updated **icons** to **v0.0.175**
+- Updated **input** to **v0.6.187**
+- Updated **kbd** to **v0.0.130**
+- Updated **number-input** to **v0.0.188**
+- Updated **scroll-view** to **v0.5.180**
+- Updated **select** to **v0.6.190**
+- Updated **switch** to **v0.5.187**
+- Updated **theme-select** to **v0.0.91**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.89) (12/22/2026)
 
 ### Updated Dependencies

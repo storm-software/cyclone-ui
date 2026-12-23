@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - System Alerts
 
+## [0.0.52](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.52) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **empty** to **v0.0.59**
+- Updated **icons** to **v0.0.175**
+- Updated **link** to **v0.5.181**
+- Updated **search-input** to **v0.1.190**
+- Updated **toggle** to **v0.0.171**
+- Updated **toggle-group** to **v0.0.171**
+
 ## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/system-alerts%400.0.51) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Theme Toggler
 
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.109) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **icons** to **v0.0.175**
+
 ## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/theme-toggler%400.0.108) (12/22/2026)
 
 ### Updated Dependencies

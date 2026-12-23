@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Run Log
 
+## [0.0.69](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.69) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **icons** to **v0.0.175**
+- Updated **scroll-view** to **v0.5.180**
+- Updated **tabs** to **v0.3.181**
+- Updated **toggle** to **v0.0.171**
+- Updated **toggle-group** to **v0.0.171**
+
 ## [0.0.68](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.68) (12/22/2026)
 
 ### Updated Dependencies

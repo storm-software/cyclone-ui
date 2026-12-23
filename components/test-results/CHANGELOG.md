@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Test Results
 
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/test-results%400.0.78) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **code-block** to **v0.6.185**
+- Updated **icons** to **v0.0.175**
+- Updated **trace** to **v0.0.78**
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/test-results%400.0.77) (12/22/2026)
 
 ### Updated Dependencies

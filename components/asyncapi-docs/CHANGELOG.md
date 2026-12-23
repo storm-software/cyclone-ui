@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Asyncapi Docs
 
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/asyncapi-docs%400.0.26) (12/22/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **code-block** to **v0.6.185**
+- Updated **field** to **v0.5.187**
+- Updated **input** to **v0.6.187**
+- Updated **link** to **v0.5.181**
+- Updated **markdown-editor** to **v0.0.65**
+- Updated **modal** to **v0.0.153**
+- Updated **openapi-docs** to **v0.0.26**
+- Updated **text-area** to **v0.1.188**
+- Updated **type-table** to **v0.0.180**
+
 ## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/asyncapi-docs%400.0.25) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.116) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.183**
+- Updated **button** to **v0.6.183**
+- Updated **icons** to **v0.0.175**
+- Updated **link** to **v0.5.181**
+- Updated **modal** to **v0.0.153**
+- Updated **popover** to **v0.5.186**
+- Updated **slider** to **v0.0.183**
+
 ## [0.0.115](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.115) (12/22/2026)
 
 ### Updated Dependencies

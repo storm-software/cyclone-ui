@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - File Picker
 
+## [0.5.190](https://github.com/storm-software/cyclone-ui/releases/tag/file-picker%400.5.190) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **field** to **v0.5.187**
+- Updated **file** to **v0.0.138**
+- Updated **icons** to **v0.0.175**
+
 ## [0.5.189](https://github.com/storm-software/cyclone-ui/releases/tag/file-picker%400.5.189) (12/22/2026)
 
 ### Updated Dependencies

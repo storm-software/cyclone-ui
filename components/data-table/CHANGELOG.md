@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.191](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.191) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.116**
+- Updated **button** to **v0.6.183**
+- Updated **checkbox** to **v0.5.187**
+- Updated **context-menu** to **v0.0.176**
+- Updated **copy-button** to **v0.0.95**
+- Updated **empty** to **v0.0.59**
+- Updated **field** to **v0.5.187**
+- Updated **icons** to **v0.0.175**
+- Updated **pagination** to **v0.8.183**
+- Updated **popover** to **v0.5.186**
+- Updated **scroll-view** to **v0.5.180**
+- Updated **search-input** to **v0.1.190**
+- Updated **select** to **v0.6.190**
+- Updated **table** to **v0.4.181**
+
 ## [0.6.190](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.190) (12/22/2026)
 
 ### Updated Dependencies

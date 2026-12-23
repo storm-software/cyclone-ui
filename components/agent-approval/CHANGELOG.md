@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Agent Approval
 
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.8) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **code-block** to **v0.6.185**
+- Updated **empty** to **v0.0.59**
+- Updated **icons** to **v0.0.175**
+- Updated **tag** to **v0.0.177**
+
 ## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.7) (12/22/2026)
 
 ### Updated Dependencies

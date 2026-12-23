@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Trace
 
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.78) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **code-block** to **v0.6.185**
+- Updated **collapsible** to **v0.3.178**
+- Updated **dialog** to **v0.3.186**
+- Updated **icons** to **v0.0.175**
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.77) (12/22/2026)
 
 ### Updated Dependencies

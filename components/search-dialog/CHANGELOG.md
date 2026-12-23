@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Search Dialog
 
+## [0.0.167](https://github.com/storm-software/cyclone-ui/releases/tag/search-dialog%400.0.167) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **dialog** to **v0.3.186**
+- Updated **empty** to **v0.0.59**
+- Updated **icons** to **v0.0.175**
+- Updated **input** to **v0.6.187**
+- Updated **kbd** to **v0.0.130**
+- Updated **toggle-group** to **v0.0.171**
+
 ## [0.0.166](https://github.com/storm-software/cyclone-ui/releases/tag/search-dialog%400.0.166) (12/22/2026)
 
 ### Updated Dependencies

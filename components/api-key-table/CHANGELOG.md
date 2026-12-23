@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - API Key Table
 
+## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.63) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **copy-button** to **v0.0.95**
+- Updated **data-table** to **v0.6.191**
+- Updated **icons** to **v0.0.175**
+- Updated **table** to **v0.4.181**
+
 ## [0.0.62](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.62) (12/22/2026)
 
 ### Updated Dependencies

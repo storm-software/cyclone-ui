@@ -2,6 +2,55 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.80) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **alert** to **v0.4.185**
+- Updated **alert-dialog** to **v0.4.187**
+- Updated **attachment** to **v0.0.69**
+- Updated **avatar** to **v0.0.116**
+- Updated **button** to **v0.6.183**
+- Updated **chat** to **v0.0.72**
+- Updated **checkbox** to **v0.5.187**
+- Updated **collapsible** to **v0.3.178**
+- Updated **color-swatches** to **v0.0.46**
+- Updated **context-menu** to **v0.0.176**
+- Updated **copy-button** to **v0.0.95**
+- Updated **date-picker** to **v0.5.190**
+- Updated **drawer** to **v0.1.186**
+- Updated **dropdown-button** to **v0.0.127**
+- Updated **empty** to **v0.0.59**
+- Updated **field** to **v0.5.187**
+- Updated **icons** to **v0.0.175**
+- Updated **input** to **v0.6.187**
+- Updated **modal** to **v0.0.153**
+- Updated **navigation-sidebar** to **v0.0.122**
+- Updated **next-button** to **v0.5.183**
+- Updated **pagination** to **v0.8.183**
+- Updated **popover** to **v0.5.186**
+- Updated **previous-button** to **v0.5.183**
+- Updated **prompt-input** to **v0.0.80**
+- Updated **prompt-message** to **v0.0.80**
+- Updated **reorder** to **v0.0.40**
+- Updated **rich-text-editor** to **v0.0.61**
+- Updated **scroll-view** to **v0.5.180**
+- Updated **select** to **v0.6.190**
+- Updated **stepper** to **v0.3.184**
+- Updated **suggestion** to **v0.0.80**
+- Updated **switch** to **v0.5.187**
+- Updated **text-area** to **v0.1.188**
+- Updated **time-picker** to **v0.0.175**
+- Updated **toggle** to **v0.0.171**
+- Updated **toggle-group** to **v0.0.171**
+- Updated **tooltip** to **v0.5.182**
+- Updated **trace** to **v0.0.78**
+- Updated **user-picker** to **v0.0.49**
+
 ## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.79) (12/22/2026)
 
 ### Updated Dependencies

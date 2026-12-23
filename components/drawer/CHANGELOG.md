@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.186](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.186) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **icons** to **v0.0.175**
+- Updated **sheet** to **v0.0.185**
+
 ## [0.1.185](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.185) (12/22/2026)
 
 ### Bug Fixes

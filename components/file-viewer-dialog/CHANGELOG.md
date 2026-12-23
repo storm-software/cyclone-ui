@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - File Viewer Dialog
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer-dialog%400.0.80) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.187**
+- Updated **button** to **v0.6.183**
+- Updated **icons** to **v0.0.175**
+- Updated **modal** to **v0.0.153**
+- Updated **pdf-document-display** to **v0.5.179**
+
 ## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer-dialog%400.0.79) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Copy Page Dropdown Button
 
+## [0.0.126](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.126) (12/22/2026)
+
+### Bug Fixes
+
+- **icons:** Disable icon animations during initialization ([70782887d](https://github.com/storm-software/cyclone-ui/commit/70782887d))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.183**
+- Updated **context-menu** to **v0.0.176**
+- Updated **copy-button** to **v0.0.95**
+- Updated **dropdown-button** to **v0.0.127**
+- Updated **icons** to **v0.0.175**
+
 ## [0.0.125](https://github.com/storm-software/cyclone-ui/releases/tag/copy-page-dropdown-button%400.0.125) (12/22/2026)
 
 ### Updated Dependencies
