@@ -256,14 +256,14 @@ export const FileManagerTable = ({
   const rowActions = useMemo<DataTableRowAction[]>(
     () => [
       ...(onDownload
-        ? [{ value: "download", label: "Download", icon: <Download /> }]
+        ? [{ value: "download", label: "Download", icon: <Download animated={true} /> }]
         : []),
       ...(onDelete
         ? [
             {
               value: "delete",
               label: "Delete",
-              icon: <Trash />,
+              icon: <Trash animated={true} />,
               theme: "danger"
             }
           ]

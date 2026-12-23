@@ -756,7 +756,7 @@ const PromptInputMicrophone = forwardRef<
         ) : state === "transcribing" ? (
           <Loading />
         ) : (
-          <Microphone />
+          <Microphone animated={true} />
         )}
       </Button.Icon>
     </Button>
@@ -800,9 +800,9 @@ const PromptInputSubmit = forwardRef<TamaguiElement, PromptInputSubmitProps>(
           {status === "submitted" ? (
             <Loading />
           ) : status === "streaming" ? (
-            <Square variant="filled" />
+            <Square variant="filled" animated={true} />
           ) : (
-            <ArrowUp />
+            <ArrowUp animated={true} />
           )}
         </Button.Icon>
       </Button>

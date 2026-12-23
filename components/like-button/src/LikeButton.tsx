@@ -214,6 +214,7 @@ export const LikeButton = forwardRef<TamaguiElement, LikeButtonProps>(
                   ? "primary-active"
                   : "primary")
             }
+            animated={true}
           />
         </View>
         {/* Confetti squares are appended here imperatively and remove themselves. */}

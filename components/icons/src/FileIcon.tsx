@@ -402,8 +402,8 @@ export const FileIcon = createStyledHOC(
       fileName,
       color,
       size,
-      variant = "regular",
-      animated = false,
+      variant,
+      animated,
       mirrored = false,
       ...props
     }: FileIconRenderProps,

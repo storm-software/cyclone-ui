@@ -440,9 +440,9 @@ const PasswordInputTrigger = createStyledHOC(
         onPress={handlePress}>
         {children ??
           (passwordVisible ? (
-            <WatchOff aria-hidden={true} />
+            <WatchOff aria-hidden={true} animated={true} />
           ) : (
-            <Watch aria-hidden={true} />
+            <Watch aria-hidden={true} animated={true} />
           ))}
       </Field.Icon>
     );

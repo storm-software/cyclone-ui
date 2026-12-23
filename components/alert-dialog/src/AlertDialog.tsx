@@ -72,7 +72,9 @@ const AlertDialogIcon = createStyledHOC(
                 theme={theme}
                 color="primary"
                 size="14xl">
-                {children || getIconByTheme({ theme }) || <AlertCircle />}
+                {children || getIconByTheme({ theme }) || (
+                  <AlertCircle animated={true} />
+                )}
               </ThemeableIcon>
             </View>
           </Theme>

@@ -293,9 +293,9 @@ export const Checkbox = createStyledHOC(
               x={checked === "indeterminate" ? 0 : -iconSize / 28}
               y={checked === "indeterminate" ? 0 : iconSize / 48}>
               {checked === "indeterminate" ? (
-                <Minus variant="bold" size={iconSize} color="surface" />
+                <Minus variant="bold" size={iconSize} color="surface" animated={true} />
               ) : (
-                <Confirm variant="bold" size={iconSize} color="surface" />
+                <Confirm variant="bold" size={iconSize} color="surface" animated={true} />
               )}
             </View>
           </TamaguiCheckbox.Indicator>

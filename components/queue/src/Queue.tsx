@@ -98,7 +98,7 @@ const QueueRoot = forwardRef<TamaguiElement, QueueProps>(
               {done.length > 0 && (
                 <TodoSection
                   label="completed"
-                  icon={<CheckList3 />}
+                  icon={<CheckList3 animated={true} />}
                   todos={done}
                 />
               )}
@@ -233,9 +233,9 @@ QueueItem.displayName = "Queue.Item";
 // size and color on to both icons.
 const CircleDot = (props: IconProps) => (
   <View position="relative">
-    <Circle {...props} />
+    <Circle {...props} animated={true} />
     <View position="absolute" inset={0}>
-      <Dot {...props} variant="filled" />
+      <Dot {...props} variant="filled" animated={true} />
     </View>
   </View>
 );
@@ -254,11 +254,11 @@ const QueueItemIndicator = forwardRef<TamaguiElement, QueueItemIndicatorProps>(
       <Trace.Icon ref={forwardedRef} {...props}>
         {children ??
           (status === "completed" ? (
-            <ConfirmCircle />
+            <ConfirmCircle animated={true} />
           ) : status === "in_progress" ? (
             <CircleDot />
           ) : (
-            <Circle />
+            <Circle animated={true} />
           ))}
       </Trace.Icon>
     );

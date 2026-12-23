@@ -319,7 +319,7 @@ const PromptMessageFeedback = forwardRef<
             aria-pressed={pressed}
             color={pressed ? "primary" : "ink"}
             onPress={() => setFeedback(pressed ? null : option)}>
-            <Icon variant={pressed ? "filled" : "regular"} />
+            <Icon variant={pressed ? "filled" : "regular"} animated={true} />
           </PromptMessageAction>
         );
       })}

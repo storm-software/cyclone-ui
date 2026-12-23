@@ -525,7 +525,7 @@ export const Avatar = ({
             {uploading ? (
               <Spinner size="small" color="white" />
             ) : (
-              <Camera size={sizes.upload} color="white" animated={false} />
+              <Camera size={sizes.upload} color="white" animated={true} />
             )}
           </AvatarUploadButton>
           <AvatarCropModal

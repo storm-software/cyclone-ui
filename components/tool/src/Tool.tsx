@@ -85,16 +85,24 @@ export const getToolLine = (
     state === "output-denied" ||
     (state === "approval-responded" && approval?.approved === false)
   ) {
-    return { verb: "Denied", icon: <CloseCircle /> };
+    return { verb: "Denied", icon: <CloseCircle animated={true} /> };
   }
   if (state === "approval-requested") {
-    return { status: "pending", verb: "Waiting to run", icon: <Clock /> };
+    return {
+      status: "pending",
+      verb: "Waiting to run",
+      icon: <Clock animated={true} />
+    };
   }
   if (state === "output-available" && !preliminary) {
-    return { verb: "Ran", icon: <ConfirmCircle /> };
+    return { verb: "Ran", icon: <ConfirmCircle animated={true} /> };
   }
   if (state === "output-error" || !isStreaming) {
-    return { status: "error", verb: "Failed to run", icon: <AlertCircle /> };
+    return {
+      status: "error",
+      verb: "Failed to run",
+      icon: <AlertCircle animated={true} />
+    };
   }
 
   return { status: "running", verb: "Running", icon: <Loading /> };

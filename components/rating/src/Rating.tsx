@@ -325,7 +325,12 @@ export const Rating = forwardRef<TamaguiElement, RatingProps>(
                 width={fill * iconSize}
                 overflow="hidden"
                 transition="200ms ease-out">
-                <Icon size={iconSize} variant={iconVariant} color={color} />
+                <Icon
+                  size={iconSize}
+                  variant={iconVariant}
+                  color={color}
+                  animated={true}
+                />
               </View>
               {interactive &&
                 // Each icon is split into one hit area per precision step,

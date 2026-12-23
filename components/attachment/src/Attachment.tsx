@@ -232,14 +232,14 @@ export const Attachment = ({
                 size={20 * scale}
                 color="currentColor"
                 variant="bold"
-                animated={false}
+                animated={true}
               />
             </Text>
           </Theme>
         ) : uploading ? (
           <Uploading variant="loop" size={20 * scale} color="subtle" />
         ) : unsafe ? (
-          <Lock size={20 * scale} color="white" animated={false} />
+          <Lock size={20 * scale} color="white" animated={true} />
         ) : isImage && uri && uri !== brokenUri ? (
           <Image
             src={uri}
@@ -249,7 +249,12 @@ export const Attachment = ({
             objectFit="cover"
           />
         ) : (
-          <FileIcon fileName={name} size={20 * scale} color="subtle" />
+          <FileIcon
+            fileName={name}
+            size={20 * scale}
+            color="subtle"
+            animated={true}
+          />
         )}
       </View>
 

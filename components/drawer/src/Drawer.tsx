@@ -229,7 +229,7 @@ const DrawerHeaderImpl: FC<DrawerHeaderProps> = ({
           flexGrow={0}
           onPress={onBack}>
           <Button.Icon>
-            <ArrowLeft color="currentColor" />
+            <ArrowLeft color="currentColor" animated={true} />
           </Button.Icon>
         </Button>
       )}
@@ -251,7 +251,7 @@ const DrawerHeaderImpl: FC<DrawerHeaderProps> = ({
           marginRight={`calc(${inset} - var(--t-space-6xl))`}
           onPress={() => setOpen(false)}>
           <Button.Icon>
-            <Close variant="bold" color="currentColor" />
+            <Close variant="bold" color="currentColor" animated={true} />
           </Button.Icon>
         </Button>
       )}

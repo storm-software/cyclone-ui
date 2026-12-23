@@ -260,11 +260,11 @@ export const ThemeToggler = forwardRef<TamaguiElement, ThemeTogglerProps>(
         onPress={handlePress}>
         <Button.Icon>
           {mode === "dark" ? (
-            <SunnyOutline animated={false} />
+            <SunnyOutline animated={true} />
           ) : (
             // The crescent's mass sits low and left; shift it up and right
             // in grid units so it looks centred at every size.
-            <MoonSimple animated={false} viewBox="-1.1 0.7 24 24" variant="filled" />
+            <MoonSimple animated={true} viewBox="-1.1 0.7 24 24" variant="filled" />
           )}
         </Button.Icon>
       </Button>

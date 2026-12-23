@@ -865,7 +865,7 @@ function DataTableImpl<TData extends RowData>({
                           tooltip="Clear selection"
                           onPress={() => table.resetRowSelection(true)}>
                           <Button.Icon>
-                            <Close variant="bold" size="2xl" />
+                            <Close variant="bold" size="2xl" animated={true} />
                           </Button.Icon>
                         </Button>
                       </XStack>
@@ -1535,7 +1535,7 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
         </Table.HeaderText>
         {isSorted && !desc && (
           <XStack gap="xxs" alignItems="center">
-            <SortAscending size="4xl" color={headingColor} />
+            <SortAscending size="4xl" color={headingColor} animated={true} />
             <Table.HeaderText
               transition="200ms"
               fontWeight={600}
@@ -1546,7 +1546,7 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
         )}
         {isSorted && desc && (
           <XStack gap="xxs" alignItems="center">
-            <SortDescending size="4xl" color={headingColor} />
+            <SortDescending size="4xl" color={headingColor} animated={true} />
             <Table.HeaderText
               transition="200ms"
               fontWeight={600}

@@ -577,7 +577,7 @@ export const SearchDialog = createStyledHOC(
                 }}>
                 {/* A size up, or the glyph scales down to a few px. */}
                 <Button.Icon size="7xl">
-                  <Close variant="bold" />
+                  <Close variant="bold" animated={true} />
                 </Button.Icon>
               </Button>
             </View>
@@ -643,7 +643,7 @@ export const SearchDialog = createStyledHOC(
                     display="flex"
                     transition="200ms"
                     color="subtle group-hover/button:subtle-hovered">
-                    <Close variant="bold" color="currentColor" />
+                    <Close variant="bold" color="currentColor" animated={true} />
                   </Text>
                 </Input.Trigger.Icon>
               </Input.Trigger>
@@ -758,7 +758,7 @@ export const SearchDialog = createStyledHOC(
                             key={rotate}
                             rotate={rotate}
                             y={y}>
-                            <Icon size={22} color="subtle" />
+                            <Icon size={22} color="subtle" animated={true} />
                           </SearchDialogEmptyIcon>
                         ))}
                       </Empty.Media>
@@ -824,7 +824,7 @@ export const SearchDialog = createStyledHOC(
                   onPress={onSettingsPress}>
                   {/* A size up, or the glyph scales down to a few px. */}
                   <Button.Icon size="9xl">
-                    <Cog />
+                    <Cog animated={true} />
                   </Button.Icon>
                 </Button>
               )}

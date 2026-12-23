@@ -268,7 +268,7 @@ const AvatarDetailsCardFrame = ({
                       aria-hidden={true}
                       size={46}
                       color="primary"
-                      animated={false}
+                      animated={true}
                     />
                   </View>
                 )}

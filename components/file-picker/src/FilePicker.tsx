@@ -437,7 +437,7 @@ const FilePickerTrigger = createStyledHOC(
                 tooltip={max > 1 ? "Remove all files" : "Remove file"}
                 onPress={() => onChange([])}>
                 <Button.Icon>
-                  <Close variant="bold" />
+                  <Close variant="bold" animated={true} />
                 </Button.Icon>
               </Button>
             </View>
@@ -474,6 +474,7 @@ const FilePickerTrigger = createStyledHOC(
               <Upload
                 size={getSized("9xl") * getFormSizeScale(size)}
                 color="currentColor"
+                animated={true}
               />
             )}
           </Text>

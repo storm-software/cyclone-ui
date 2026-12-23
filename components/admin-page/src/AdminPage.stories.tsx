@@ -160,7 +160,7 @@ const StoryPanelToggle = () => {
     <StoryIconButton
       label={panel.open ? "Close details" : "Open details"}
       onPress={panel.toggle}>
-      <AlertCircle aria-hidden={true} />
+      <AlertCircle aria-hidden={true} animated={true} />
     </StoryIconButton>
   );
 };

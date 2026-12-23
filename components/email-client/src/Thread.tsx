@@ -285,7 +285,7 @@ const Message = ({
                 label="Collapse message"
                 color="ink-inactive"
                 onPress={onToggle}>
-                <ChevronUp />
+                <ChevronUp animated={true} />
               </EmailClientIconButton>
             </View>
           </View>
@@ -464,7 +464,12 @@ const Message = ({
             display="flex"
             color="ink-inactive group-hover/collapsed:ink"
             paddingLeft="lg">
-            <ChevronDown aria-hidden={true} size={16} color="currentColor" />
+            <ChevronDown
+              aria-hidden={true}
+              size={16}
+              color="currentColor"
+              animated={true}
+            />
           </Text>
         </View>
       )}
@@ -797,7 +802,7 @@ export const Thread = ({
               onPress={() => onToggleStar(email)}>
               <Star
                 variant={email.starred ? "filled" : "regular"}
-                animated={false}
+                animated={true}
               />
             </EmailClientIconButton>
           </View>
@@ -806,7 +811,11 @@ export const Thread = ({
           <EmailClientIconButton
             label={email.read ? "Mark as unread" : "Mark as read"}
             onPress={() => onToggleRead(email)}>
-            {email.read ? <Email /> : <EmailOpenMultiple />}
+            {email.read ? (
+              <Email animated={true} />
+            ) : (
+              <EmailOpenMultiple animated={true} />
+            )}
           </EmailClientIconButton>
         ) : null}
         {onTogglePin ? (
@@ -814,9 +823,9 @@ export const Thread = ({
             label={email.pinned ? "Unpin" : "Pin"}
             onPress={() => onTogglePin(email)}>
             {email.pinned ? (
-              <PinOff variant="regular" />
+              <PinOff variant="regular" animated={true} />
             ) : (
-              <Pin variant="regular" />
+              <Pin variant="regular" animated={true} />
             )}
           </EmailClientIconButton>
         ) : null}
@@ -923,6 +932,7 @@ export const Thread = ({
                   aria-hidden={true}
                   size={14}
                   color="currentColor"
+                  animated={true}
                 />
               </Text>
               <BodyText size="xs" color="primary" flex={1} minWidth={0}>
@@ -946,7 +956,7 @@ export const Thread = ({
                   marginLeft={24}
                   onPress={() => setUnblockedId(email.id)}>
                   <Button.Icon>
-                    <SecurityOff variant="filled" />
+                    <SecurityOff variant="filled" animated={true} />
                   </Button.Icon>
                   <Button.Text>Show links, images and attachments</Button.Text>
                 </Button>
@@ -968,7 +978,12 @@ export const Thread = ({
               flex={1}
               minWidth={0}>
               <Text display="flex" color="subtle">
-                <Security aria-hidden={true} size={14} color="currentColor" />
+                <Security
+                  aria-hidden={true}
+                  size={14}
+                  color="currentColor"
+                  animated={true}
+                />
               </Text>
               <BodyText size="xs" color="subtle" flex={1} minWidth={0}>
                 Links, images and attachments are blocked for your security.
@@ -981,7 +996,7 @@ export const Thread = ({
               flexGrow={0}
               onPress={() => setUnblockedId(email.id)}>
               <Button.Icon>
-                <SecurityOff variant="filled" />
+                <SecurityOff variant="filled" animated={true} />
               </Button.Icon>
               <Button.Text>Show links, images and attachments</Button.Text>
             </Button>
@@ -995,7 +1010,12 @@ export const Thread = ({
             alignItems="center"
             gap="lg">
             <Text display="flex" color="primary">
-              <Clock aria-hidden={true} size={14} color="currentColor" />
+              <Clock
+                aria-hidden={true}
+                size={14}
+                color="currentColor"
+                animated={true}
+              />
             </Text>
             <BodyText size="xs" color="primary">
               {email.sendFailed

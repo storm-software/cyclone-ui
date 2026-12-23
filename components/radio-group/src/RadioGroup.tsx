@@ -478,6 +478,7 @@ const RadioGroupItemContainer = createStyledHOC(
               size={checkSize}
               variant="bold"
               color={disabled ? "primary-disabled" : "primary-active"}
+              animated={true}
             />
           </RadioGroupItemCheck>
         )}

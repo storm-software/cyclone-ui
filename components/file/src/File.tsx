@@ -516,7 +516,7 @@ export const File = ({
                 }
               }}>
               <Button.Icon>
-                <Download />
+                <Download animated={true} />
               </Button.Icon>
             </Button>
           )
@@ -572,7 +572,11 @@ export const File = ({
             tight={true}
             circular={true}>
             <Button.Icon>
-              {uploading ? <Close variant="bold" /> : <Trash />}
+              {uploading ? (
+                <Close variant="bold" animated={true} />
+              ) : (
+                <Trash animated={true} />
+              )}
             </Button.Icon>
           </Button>
         </View>
@@ -600,7 +604,7 @@ export const File = ({
               <Lock
                 size={getSized("8xl") * scale}
                 color="white"
-                animated={false}
+                animated={true}
                 aria-hidden={true}
               />
             )}
@@ -724,7 +728,7 @@ export const File = ({
                       <AlertCircle
                         size={getSized("4xl") * scale}
                         color="currentColor"
-                        animated={false}
+                        animated={true}
                         variant="bold"
                       />
                     </Text>

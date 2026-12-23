@@ -63,7 +63,7 @@ export const getIconByTheme = ({
   ...props
 }: BaseThemeIconProps) => {
   if (disabled) {
-    return <Lock variant="filled" {...props} />;
+    return <Lock variant="filled" animated={true} {...props} />;
   } else if (theme?.includes("error")) {
     return <ErrorCircle {...props} />;
   } else if (theme?.includes("danger")) {

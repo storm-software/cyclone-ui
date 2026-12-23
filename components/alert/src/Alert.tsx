@@ -239,7 +239,7 @@ const AlertIcon = createStyledHOC(
                 {...(type ? { color: "primary" } : {})}
                 size="10xl">
                 {children || getIconByTheme({ theme: colorTheme }) || (
-                  <AlertCircle />
+                  <AlertCircle animated={true} />
                 )}
               </ThemeableIcon>
             </AlertIconBackground>

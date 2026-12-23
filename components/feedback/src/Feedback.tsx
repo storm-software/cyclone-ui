@@ -162,6 +162,7 @@ export const Feedback = forwardRef<TamaguiElement, FeedbackProps>(
                         ? "primary-active"
                         : "primary"
                   }
+                  animated={true}
                 />
               </View>
             </Toggle>

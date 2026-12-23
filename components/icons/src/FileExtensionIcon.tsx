@@ -282,8 +282,8 @@ export const FileExtensionIcon = createStyledHOC(
       extension,
       color,
       size,
-      variant = "regular",
-      animated = false,
+      variant,
+      animated,
       mirrored = false,
       ...props
     }: FileExtensionIconRenderProps,

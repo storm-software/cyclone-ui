@@ -313,7 +313,7 @@ const DialogCornerClose = () => {
         zIndex={10}
         {...(foreground && { color: foreground })}>
         <Button.Icon>
-          <Close variant="bold" color="currentColor" />
+          <Close variant="bold" color="currentColor" animated={true} />
         </Button.Icon>
       </Button>
     </TamaguiDialogClose>

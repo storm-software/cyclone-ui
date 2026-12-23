@@ -527,7 +527,7 @@ export const Incident = ({
                 flexGrow={0}
                 onPress={() => onStatusChange("resolved")}>
                 <Button.Icon>
-                  <Confirm variant="bold" />
+                  <Confirm variant="bold" animated={true} />
                 </Button.Icon>
                 <Button.Text>Resolve</Button.Text>
               </Button>

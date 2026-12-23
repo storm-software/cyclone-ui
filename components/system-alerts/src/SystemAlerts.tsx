@@ -309,7 +309,7 @@ const Row = ({
                   aria-hidden={true}
                   size={14}
                   color="subtle"
-                  animated={false}
+                  animated={true}
                 />
               </View>
             ) : null}
@@ -602,7 +602,7 @@ export const SystemAlerts = ({
           <Empty paddingVertical="7xl">
             <Empty.Header>
               <Empty.Media variant="icon">
-                <BellOff />
+                <BellOff animated={true} />
               </Empty.Media>
               <Empty.Title>
                 {alerts.length === 0 ? "No alerts" : "No matching alerts"}

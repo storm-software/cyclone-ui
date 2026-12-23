@@ -172,7 +172,9 @@ const ReasoningLine = forwardRef<TamaguiElement, ReasoningLineProps>(
       <Trace.Line
         ref={forwardedRef}
         status={isStreaming ? "running" : undefined}>
-        <Trace.Icon>{isStreaming ? <Loading /> : <ConfirmCircle />}</Trace.Icon>
+        <Trace.Icon>
+          {isStreaming ? <Loading /> : <ConfirmCircle animated={true} />}
+        </Trace.Icon>
         <Trace.Title>{getThinkingMessage(isStreaming, duration)}</Trace.Title>
       </Trace.Line>
     );

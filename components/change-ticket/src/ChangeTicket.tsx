@@ -215,7 +215,7 @@ export const ChangeTicketPriorityIcon = ({
 
   return (
     <Text display="flex" theme={theme} color={color} aria-hidden={true}>
-      <Icon variant="bold" size={size} color="currentColor" animated={false} />
+      <Icon variant="bold" size={size} color="currentColor" animated={true} />
     </Text>
   );
 };
@@ -396,7 +396,7 @@ const LinkKindIcon = ({ kind }: { kind: ChangeTicketLinkKind }) => {
         aria-hidden={true}
         size={16}
         color="currentColor"
-        animated={false}
+        animated={true}
       />
     </Text>
   );

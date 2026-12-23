@@ -696,7 +696,7 @@ export function Story<TProps extends object>({
                   flexGrow={0}
                   onPress={() => reset()}>
                   <Button.Icon>
-                    <Trash />
+                    <Trash animated={true} />
                   </Button.Icon>
                   <Button.Text>Reset</Button.Text>
                 </Button>

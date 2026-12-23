@@ -143,32 +143,25 @@ function renderElements(
 const ANIMATION_SPEED = 1.6;
 
 /**
- * The animation time, in seconds, of an icon's elements, or `Infinity` (the final frame) when not animating.
+ * The animation time, in seconds, of an icon's playing elements.
  *
  * @remarks
- * The elements of a mounted body never change: the body is keyed by variant, so a new variant remounts and restarts at 0.
+ * The elements of a mounted body never change: the body is keyed by variant, so a new variant remounts and restarts at 0. Server and client both start at 0, so hydration matches. Reduced motion is checked before the first frame is scheduled; when it is preferred, the final frame is shown instead.
  */
-function useAnimationTime(elements: IconElement[], animated: boolean) {
+function useAnimationTime(elements: IconElement[]) {
   const [duration] = useState(() => animationDuration(elements));
-  // Server and client both start at 0, so hydration matches
-  const play = animated && duration > 0;
-  const [time, setTime] = useState(0);
+  const [time, setTime] = useState(duration > 0 ? 0 : Infinity);
 
   useEffect(() => {
-    if (!play) {
+    if (duration <= 0) {
       return;
-    }
-    if (typeof requestAnimationFrame !== "function") {
-      // No frame clock (for example a test renderer): show the final frame
-      const timeout = setTimeout(() => setTime(Infinity), 0);
-
-      return () => clearTimeout(timeout);
     }
 
     let active = true;
-    let frame = 0;
+    let frame: number | undefined;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     let start: number | undefined;
-    // ponytail: one requestAnimationFrame loop and re-render per icon; share a ticker or move to native-driven animations if many loops run at once
+    // ponytail: one requestAnimationFrame loop and re-render per playing icon; share a ticker or move to native-driven animations if many loops run at once
     const tick = (now: number) => {
       start ??= now;
       const elapsed = ((now - start) / 1000) * ANIMATION_SPEED;
@@ -179,32 +172,67 @@ function useAnimationTime(elements: IconElement[], animated: boolean) {
       setTime(elapsed);
       frame = requestAnimationFrame(tick);
     };
+    const play = (reduce: boolean) => {
+      if (!active) {
+        return;
+      }
+      if (reduce || typeof requestAnimationFrame !== "function") {
+        // Reduced motion, or no frame clock (for example a test renderer): show the final frame
+        setTime(Infinity);
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
 
-    frame = requestAnimationFrame(tick);
-    AccessibilityInfo.isReduceMotionEnabled().then(
-      reduce => {
-        if (reduce && active) {
-          cancelAnimationFrame(frame);
-          setTime(Infinity);
-        }
-      },
-      () => undefined
-    );
+    const preference = AccessibilityInfo.isReduceMotionEnabled?.();
+    if (preference) {
+      preference.then(play, () => play(false));
+    } else {
+      timeout = setTimeout(() => play(false), 0);
+    }
 
     return () => {
       active = false;
-      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+      }
     };
-  }, [duration, play]);
+  }, [duration]);
 
-  return play ? time : Infinity;
+  return time;
 }
+
+/**
+ * Whether the icon's resolved variant has changed since it mounted.
+ *
+ * @remarks
+ * Tracked above the keyed body, so it survives the remount a variant change causes. Once a change happens, the flag stays set.
+ */
+function useVariantChanged(resolvedVariant: IconVariant) {
+  const [tracked, setTracked] = useState({
+    variant: resolvedVariant,
+    changed: false
+  });
+  if (tracked.variant !== resolvedVariant) {
+    setTracked({ variant: resolvedVariant, changed: true });
+  }
+
+  return tracked.changed || tracked.variant !== resolvedVariant;
+}
+
+/**
+ * Used in place of {@link useVariantChanged} by icons with a single variant, which can never change.
+ */
+const useNoVariantChange = (_resolvedVariant: IconVariant) => false;
 
 /**
  * Create a themed Tamagui icon component from the SVG elements of each of its variants.
  *
  * @remarks
  * The elements are drawn on a 24×24 grid. `currentColor` paints with the resolved `color`, and the SVG animations are played with `requestAnimationFrame`, so the icon animates the same way on web and React Native. The `strokeWidth` prop supplied by `themed` is ignored.
+ *
+ * When `animated` is omitted, an icon renders its final frame on mount, unless it is a loop: either its only variant is `loop` or `filled-loop`, or one of those is requested with `variant`. A later change of the resolved variant draws the new variant in.
  *
  * @param displayName - The display name of the icon component.
  * @param variants - The SVG elements of the icon for each variant it has.
@@ -218,15 +246,24 @@ export function createIcon(
   // callbacks to module scope, where the `variants` they close over is
   // undefined ("variants is not defined" at render).
   const hasVariant = (name: IconVariant) => Boolean(variants[name]);
+  const available = ICON_VARIANTS.filter(hasVariant);
+  // An icon whose only artwork loops (a spinner) plays by default
+  const soleLoop =
+    available.length === 1 &&
+    (available[0] === "loop" || available[0] === "filled-loop");
+  // A single-variant icon always resolves to the same artwork
+  const useHasChangedVariant =
+    available.length > 1 ? useVariantChanged : useNoVariantChange;
 
-  const IconBody = ({
-    elements,
-    animated
-  }: {
-    elements: IconElement[];
-    animated: boolean;
-  }) => {
-    const time = useAnimationTime(elements, animated);
+  // The final frame only: no clock, no effect, no preference query
+  const StaticBody = ({ elements }: { elements: IconElement[] }) => {
+    const idPrefix = `${useId().replace(/[^\w-]/g, "")}-`;
+
+    return <>{renderElements(elements, Infinity, idPrefix)}</>;
+  };
+
+  const PlayingBody = ({ elements }: { elements: IconElement[] }) => {
+    const time = useAnimationTime(elements);
     const idPrefix = `${useId().replace(/[^\w-]/g, "")}-`;
 
     return <>{renderElements(elements, time, idPrefix)}</>;
@@ -236,8 +273,8 @@ export function createIcon(
     const {
       color = "black",
       size = 24,
-      variant = "regular",
-      animated = true,
+      variant,
+      animated,
       mirrored = false,
       strokeWidth: _strokeWidth,
       style,
@@ -245,15 +282,17 @@ export function createIcon(
     } = props;
 
     const resolvedVariant =
-      VARIANT_FALLBACKS[variant]?.find(hasVariant) ??
+      VARIANT_FALLBACKS[variant ?? "regular"]?.find(hasVariant) ??
       VARIANT_FALLBACKS.regular.find(hasVariant)!;
+    const hasChangedVariant = useHasChangedVariant(resolvedVariant);
+    // Checked against the requested variant, before any fallback
+    const requestedLoop = variant === "loop" || variant === "filled-loop";
+    const playing = animated ?? (soleLoop || requestedLoop || hasChangedVariant);
+
     // Keyed by variant, so a new variant draws itself in
+    const Body = playing ? PlayingBody : StaticBody;
     const body = (
-      <IconBody
-        key={resolvedVariant}
-        elements={variants[resolvedVariant]!}
-        animated={variant === "loop" ? true : animated}
-      />
+      <Body key={resolvedVariant} elements={variants[resolvedVariant]!} />
     );
 
     return (
@@ -284,7 +323,7 @@ export function createIcon(
     />
   )) as IconComponent;
   SizedIcon.displayName = displayName;
-  SizedIcon.variants = ICON_VARIANTS.filter(name => variants[name]);
+  SizedIcon.variants = available;
 
   // Keep the static config added by `themed` so `styled()` works with the icon
   (SizedIcon as unknown as Record<string, unknown>).staticConfig = (

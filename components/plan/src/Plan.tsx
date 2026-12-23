@@ -147,9 +147,9 @@ PlanContent.displayName = "Plan.Content";
 // size and color on to both icons.
 const CircleDot = (props: IconProps) => (
   <View position="relative">
-    <Circle {...props} />
+    <Circle {...props} animated={true} />
     <View position="absolute" inset={0}>
-      <Dot {...props} variant="filled" />
+      <Dot {...props} variant="filled" animated={true} />
     </View>
   </View>
 );
@@ -182,11 +182,11 @@ const PlanStep = forwardRef<TamaguiElement, PlanStepProps>(
         {...props}>
         <Trace.Icon>
           {status === "done" ? (
-            <ConfirmCircle />
+            <ConfirmCircle animated={true} />
           ) : status === "running" ? (
             <CircleDot />
           ) : (
-            <Circle />
+            <Circle animated={true} />
           )}
         </Trace.Icon>
         <Trace.Title>{children}</Trace.Title>

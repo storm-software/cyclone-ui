@@ -212,7 +212,7 @@ export const ScheduleEventDrawer = ({
                 size="sm"
                 onPress={() => goTo("remove")}>
                 <Button.Icon>
-                  <Trash />
+                  <Trash animated={true} />
                 </Button.Icon>
                 <Button.Text>Remove</Button.Text>
               </Button>

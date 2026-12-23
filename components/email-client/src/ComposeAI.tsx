@@ -121,7 +121,7 @@ export const ComposeAI = ({
           } as object)}>
           <View flexDirection="row" alignItems="center" gap="xl">
             <Text theme="discovery" display="flex" color="primary">
-              <AiGenerate2Alt size={24} color="currentColor" />
+              <AiGenerate2Alt size={24} color="currentColor" animated={true} />
             </Text>
             <BodyText size="md" color="emphasis" fontWeight="medium">
               Write with AI

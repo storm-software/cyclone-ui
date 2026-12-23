@@ -225,7 +225,7 @@ export const NavigationHeaderAccountMenu = ({
                 aria-label={`${notificationsTitle}, ${unread} unread`}
                 onPress={() => swapView(true)}>
                 <ContextMenu.Item.Icon display="flex" alignItems="center">
-                  <Bell size="2xl" color="currentColor" />
+                  <Bell size="2xl" color="currentColor" animated={true} />
                 </ContextMenu.Item.Icon>
                 <ContextMenu.Item.Label>
                   {notificationsTitle}

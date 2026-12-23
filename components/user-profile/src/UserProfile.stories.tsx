@@ -60,7 +60,7 @@ const Actions = ({ onHire }: { onHire?: () => void }) => {
           <Heart
             aria-hidden={true}
             variant={favorite ? "filled" : "regular"}
-            animated={false}
+            animated={true}
           />
         </Button.Icon>
       </Button>
