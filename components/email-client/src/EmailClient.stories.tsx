@@ -2888,6 +2888,40 @@ export const SanitizedBody: Story = {
   }
 };
 
+/** An email wider than the frame, such as a fixed-width newsletter, scrolls sideways. */
+export const WideBody: Story = {
+  globals: { viewport: { value: "mobile2" } },
+  render: () => (
+    <View padding="4xl" maxWidth={720}>
+      <EmailClient.Body
+        html={`<div style="width: 900px"><h2>Quarterly report</h2><p>A fixed-width layout that is wider than the frame.</p><table width="900" border="1"><tr><td>First column</td><td align="right">Last column</td></tr></table></div>`}
+      />
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const frame = canvasElement.querySelector("iframe")!;
+    await waitFor(
+      async () =>
+        expect(frame.contentDocument?.querySelector("table")).toBeTruthy(),
+      { timeout: 5000 }
+    );
+    const { body } = frame.contentDocument!;
+    await waitFor(async () =>
+      expect(frame.offsetHeight).toBe(
+        Math.ceil(body.getBoundingClientRect().height)
+      )
+    );
+    body.scrollLeft = body.scrollWidth;
+    await expect(body.scrollLeft).toBeGreaterThan(0);
+    await expect(
+      body.querySelector("table")!.getBoundingClientRect().right
+    ).toBeLessThanOrEqual(body.clientWidth);
+    // Only sideways: the frame grows to fit the height.
+    await expect(body.scrollHeight).toBeLessThanOrEqual(body.clientHeight);
+    body.scrollLeft = 0;
+  }
+};
+
 const onNotifications = fn();
 
 /**

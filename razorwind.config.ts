@@ -58,6 +58,7 @@ export default defineConfig({
   fontAssetsUrl: "https://public.storm-cdn.com/fonts",
   tokensPath: "packages/tokens/src/tokens/**/*.json",
   componentsPath: ["components"],
+  guidelinesPath: ["docs/guidelines"],
   plugins: [
     preprocessor(),
     colorVariants(),

@@ -76,6 +76,7 @@ Also accepts the props of a Tamagui `YStack`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `title` | `ReactNode` | — | The guideline, shown above the examples. |
+| `description` | `ReactNode` | — | Supporting text shown below the title. |
 | `children` | `ReactNode` | — | The `DesignGuideline.Do` and `DesignGuideline.Avoid` examples. |
 
 ### `DesignGuideline.Do` and `DesignGuideline.Avoid`

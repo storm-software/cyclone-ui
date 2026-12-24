@@ -43,6 +43,9 @@ body {
   font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #1a1a1a;
   overflow-wrap: break-word;
+  /* Wide emails scroll sideways here, not on the root, so the measured height
+     includes the scrollbar. */
+  overflow-x: auto;
 }
 a { color: #2563eb; }
 img { max-width: 100%; height: auto; }
@@ -74,7 +77,7 @@ const getPalette = (frame: HTMLElement) => {
 
   return `<style>
 html { color-scheme: normal; background: ${token("floating", "#fff")}; }
-body { color: ${token("emphasis", "#1a1a1a")}; }
+body { color: ${token("emphasis", "#1a1a1a")}; scrollbar-color: ${token("subtle", "#6b7280")} transparent; }
 a { color: ${token("link", token("primary", "#2563eb"))}; }
 blockquote { border-left-color: ${token("hairline", "#d1d5db")}; color: ${token("subtle", "#6b7280")}; }
 pre { background: ${token("elevated", "#f3f4f6")}; }
@@ -98,7 +101,8 @@ export interface EmailBodyProps extends ViewProps {
  * An email's HTML, sanitized with DOMPurify and shown in a sandboxed
  * `iframe` that grows to fit it. An email without its own colors takes the
  * theme's (the `floating` background and `emphasis` text); one with them
- * keeps the light sheet it was written for.
+ * keeps the light sheet it was written for. An email wider than the frame
+ * scrolls sideways.
  *
  * @remarks
  * The frame's sandbox leaves out `allow-scripts`, so nothing in the email

@@ -38,6 +38,11 @@ const DesignGuidelineTitle = styled(HeadingSmallText, {
   color: "emphasis"
 });
 
+const DesignGuidelineHeader = styled(YStack, {
+  name: "DesignGuidelineHeader",
+  gap: "lg"
+});
+
 const DesignGuidelineExamples = styled(XStack, {
   name: "DesignGuidelineExamples",
   flexWrap: "wrap",
@@ -161,15 +166,27 @@ export interface DesignGuidelineProps
   extends GetProps<typeof DesignGuidelineFrame> {
   /** The guideline, shown above the examples. */
   title?: ReactNode;
+  /** Supporting text shown below the title. */
+  description?: ReactNode;
 }
 
 const DesignGuidelineImpl = ({
   title,
+  description,
   children,
   ...rest
 }: DesignGuidelineProps) => (
   <DesignGuidelineFrame {...rest}>
-    {title ? <DesignGuidelineTitle>{title}</DesignGuidelineTitle> : null}
+    {title || description ? (
+      <DesignGuidelineHeader>
+        {title ? <DesignGuidelineTitle>{title}</DesignGuidelineTitle> : null}
+        {description ? (
+          <BodyText color="subtle" paddingVertical={0}>
+            {description}
+          </BodyText>
+        ) : null}
+      </DesignGuidelineHeader>
+    ) : null}
     <DesignGuidelineExamples>{children}</DesignGuidelineExamples>
   </DesignGuidelineFrame>
 );

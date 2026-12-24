@@ -66,6 +66,8 @@ const DeploymentCard = ({ boxShadow }: { boxShadow: string }) => (
 export const Base: Story = {
   args: {
     title: "Keep material shadows translucent",
+    description:
+      "Shadows should darken the surface beneath them, not paint over it.",
     children: [
       <DesignGuideline.Prefer
         key="prefer"
@@ -83,6 +85,11 @@ export const Base: Story = {
     const canvas = within(canvasElement);
     await expect(
       canvas.getByText("Keep material shadows translucent")
+    ).toBeVisible();
+    await expect(
+      canvas.getByText(
+        "Shadows should darken the surface beneath them, not paint over it."
+      )
     ).toBeVisible();
     await expect(canvas.getByText("Prefer")).toBeVisible();
     await expect(canvas.getByText("Avoid")).toBeVisible();
