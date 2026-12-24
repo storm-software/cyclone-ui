@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.192](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.192) (12/24/2026)
+
+### Bug Fixes
+
+- **data-table:** Stop tables rendering twice on load ([f8ec71ba6](https://github.com/storm-software/cyclone-ui/commit/f8ec71ba6))
+
 ## [0.6.191](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.191) (12/22/2026)
 
 ### Bug Fixes
