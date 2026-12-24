@@ -1,0 +1,53 @@
+---
+title: "Empty States"
+description: "An empty view is a chance to explain what belongs there and how to start."
+---
+
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Empty } from "@cyclone-ui/empty"
+import { Folder } from "@cyclone-ui/icons"
+
+# Empty States
+
+An empty view is a chance to explain what belongs there and how to start.
+
+- Say what the view will show, and offer one action that fills it.
+- After a search or filter without results, repeat the query and offer to clear it.
+- When everything is done, say so. That is a success, not a problem.
+- Do not show an empty state while data loads, or when loading failed.
+
+## Prefer
+
+An explanation with a next step.
+
+<DesignGuideline.Preview theme="success">
+  <Empty>
+    <Empty.Header>
+      <Empty.Media variant="icon">
+        <Folder />
+      </Empty.Media>
+      <Empty.Title>No projects yet</Empty.Title>
+      <Empty.Description>
+        Projects hold your deployments and settings.
+      </Empty.Description>
+    </Empty.Header>
+    <Empty.Content>
+      <Button size="sm">
+        <Button.Text>Create project</Button.Text>
+      </Button>
+    </Empty.Content>
+  </Empty>
+</DesignGuideline.Preview>
+
+## Avoid
+
+A dead end.
+
+<DesignGuideline.Preview theme="danger">
+  <Empty>
+    <Empty.Header>
+      <Empty.Title>No data</Empty.Title>
+    </Empty.Header>
+  </Empty>
+</DesignGuideline.Preview>

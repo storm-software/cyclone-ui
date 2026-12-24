@@ -1,0 +1,42 @@
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import layoutAvoid from "../../../assets/guidelines/layout-avoid.webp"
+import layoutPrefer from "../../../assets/guidelines/layout-prefer.webp"
+
+# Layout
+
+Arrange a page so that people see its purpose first, its main content second and everything else after that.
+
+## Content
+
+- Give a page one title and one primary action, and keep them together at the top.
+- Align content to a shared start edge, and use the spacing scale for the gutters.
+- Limit the width of text and forms, even on a wide screen.
+- Keep the visual order the same as the order in the source, so that keyboard and screen reader users get the same page.
+
+## Prefer
+
+One title, one primary action and content on a shared edge.
+
+### Content
+
+<DesignGuideline.Preview theme="success" padding={0}>
+  <img
+    src={layoutPrefer}
+    alt="A project page with a title and one primary button at the top, above three equal cards on a shared grid."
+    style={{ display: "block", width: "100%", height: "auto" }}
+  />
+</DesignGuideline.Preview>
+
+## Avoid
+
+Competing actions, and content without a common edge.
+
+### Content
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+  <img
+    src={layoutAvoid}
+    alt="A project page with four primary buttons and cards of different widths that do not line up."
+    style={{ display: "block", width: "100%", height: "auto" }}
+  />
+</DesignGuideline.Preview>

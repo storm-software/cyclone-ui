@@ -1,0 +1,47 @@
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Tag } from "@cyclone-ui/tag"
+import { XStack } from "@tamagui/stacks"
+
+# Status Beyond Color
+
+Never use color as the only sign of a status. Some people do not see the difference, and color is lost in print and to screen readers.
+
+## Content
+
+- Pair a status color with a word, and add an icon where there is room.
+- In charts, tell series apart with labels, line styles or fills as well as color.
+- Underline links inside a paragraph.
+
+## Prefer
+
+The word carries the meaning, and the color supports it.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Tag theme="success">
+      <Tag.Text>Healthy</Tag.Text>
+    </Tag>
+    <Tag theme="danger">
+      <Tag.Text>Offline</Tag.Text>
+    </Tag>
+  </XStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Only the color is different.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Tag theme="success">
+      <Tag.Text>API</Tag.Text>
+    </Tag>
+    <Tag theme="danger">
+      <Tag.Text>API</Tag.Text>
+    </Tag>
+  </XStack>
+</DesignGuideline.Preview>

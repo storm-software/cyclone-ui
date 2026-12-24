@@ -1,0 +1,46 @@
+---
+title: "Error States"
+description: "When something fails, say what failed, keep the work of the person, and offer a way forward."
+---
+
+import { BodyText } from "@cyclone-ui/body-text"
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { ErrorState } from "@cyclone-ui/error-state"
+
+# Error States
+
+When something fails, say what failed, keep the work of the person, and offer a way forward.
+
+- Limit the error to the part that failed. The rest of the page stays usable.
+- Offer to try again when that can help, and a contact when it cannot.
+- Put the error code in a detail that people can copy for support.
+- Do not show a stack trace or an exception name.
+
+## Prefer
+
+A clear problem with a way to recover.
+
+<DesignGuideline.Preview theme="success">
+  <ErrorState title="Your orders did not load">
+    <ErrorState.Description>
+      Check your connection, then try again.
+    </ErrorState.Description>
+    <ErrorState.Detail label="Error code:">ORD-1206</ErrorState.Detail>
+    <ErrorState.Actions>
+      <Button size="sm">
+        <Button.Text>Try again</Button.Text>
+      </Button>
+    </ErrorState.Actions>
+  </ErrorState>
+</DesignGuideline.Preview>
+
+## Avoid
+
+A technical message without a next step.
+
+<DesignGuideline.Preview theme="danger">
+  <BodyText>
+    TypeError: Cannot read properties of undefined (reading 'orders')
+  </BodyText>
+</DesignGuideline.Preview>

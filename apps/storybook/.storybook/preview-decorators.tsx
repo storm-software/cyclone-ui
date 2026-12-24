@@ -24,13 +24,13 @@ import type { Decorator } from "@storybook/react-vite";
 import { Theme } from "@tamagui/core";
 import { PortalProvider } from "@tamagui/portal";
 import { YStack } from "@tamagui/stacks";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import {
   SafeAreaProvider,
   initialWindowMetrics
 } from "react-native-safe-area-context";
-import { GLOBALS_UPDATED } from "storybook/internal/core-events";
+import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import type { StorybookColorMode } from "./storybook-themes";
 import {
   resolveStorybookMode,
@@ -60,9 +60,34 @@ const modeFromDocsContext = (
 
     return context.getStoryContext(story).globals.mode;
   } catch {
-    return undefined;
+    // An MDX page without a story: read the last globals the preview sent.
+    const event =
+      context.channel.last(GLOBALS_UPDATED) ??
+      context.channel.last(SET_GLOBALS);
+
+    return event?.[0]?.globals?.mode;
   }
 };
+
+const CycloneProviders = ({
+  mode,
+  children
+}: {
+  mode: StorybookColorMode;
+  children: ReactNode;
+}) => (
+  <SafeAreaProvider
+    initialMetrics={initialWindowMetrics ?? FALLBACK_SAFE_AREA_METRICS}>
+    <ThemeProvider config={config} disableInjectCSS={false} defaultMode={mode}>
+      <SyncColorMode mode={mode} />
+      <Theme name={`${mode}_base`}>
+        <PortalProvider>
+          <MessageProvider>{children}</MessageProvider>
+        </PortalProvider>
+      </Theme>
+    </ThemeProvider>
+  </SafeAreaProvider>
+);
 
 export const CycloneDocsContainer = ({
   children,
@@ -85,32 +110,16 @@ export const CycloneDocsContainer = ({
 
   return (
     <DocsContainer context={context} theme={resolveStorybookTheme(mode)}>
-      {children}
+      {/* MDX pages render components outside of a story's decorators. */}
+      <CycloneProviders mode={mode}>{children}</CycloneProviders>
     </DocsContainer>
   );
 };
 
-export const withCycloneTheme: Decorator = (Story, context) => {
-  const mode = resolveStorybookMode(context.globals.mode);
-
-  return (
-    <SafeAreaProvider
-      initialMetrics={initialWindowMetrics ?? FALLBACK_SAFE_AREA_METRICS}>
-      <ThemeProvider
-        config={config}
-        disableInjectCSS={false}
-        defaultMode={mode}>
-        <SyncColorMode mode={mode} />
-        <Theme name={`${mode}_base`}>
-          <PortalProvider>
-            <MessageProvider>
-              <YStack width="100%" minHeight="100%">
-                <Story />
-              </YStack>
-            </MessageProvider>
-          </PortalProvider>
-        </Theme>
-      </ThemeProvider>
-    </SafeAreaProvider>
-  );
-};
+export const withCycloneTheme: Decorator = (Story, context) => (
+  <CycloneProviders mode={resolveStorybookMode(context.globals.mode)}>
+    <YStack width="100%" minHeight="100%">
+      <Story />
+    </YStack>
+  </CycloneProviders>
+);

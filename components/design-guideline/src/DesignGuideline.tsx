@@ -16,11 +16,10 @@
 
  ------------------------------------------------------------------- */
 
-
 import { BodyText } from "@cyclone-ui/body-text";
 import { HeadingSmallText } from "@cyclone-ui/heading-text";
 import { Close, Confirm } from "@cyclone-ui/icons";
-import { styled, withStaticProperties } from "@tamagui/core";
+import { styled, Theme, withStaticProperties } from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
@@ -58,7 +57,7 @@ const DesignGuidelineExampleFrame = styled(YStack, {
   gap: "3xl"
 });
 
-const DesignGuidelinePreview = styled(YStack, {
+const DesignGuidelinePreviewFrame = styled(YStack, {
   name: "DesignGuidelinePreview",
   position: "relative",
   overflow: "hidden",
@@ -71,6 +70,26 @@ const DesignGuidelinePreview = styled(YStack, {
   borderRadius: "lg",
   backgroundColor: "canvas"
 });
+
+export type DesignGuidelinePreviewProps = GetProps<
+  typeof DesignGuidelinePreviewFrame
+>;
+
+/**
+ * The panel an example is shown in. `theme` only colors the panel's border: the
+ * example keeps the `base` theme, so its own colors stay true to the design.
+ *
+ * Storybook's docs pages restyle plain elements, such as `p`, unless they are in
+ * an `sb-unstyled` element.
+ */
+const DesignGuidelinePreview = ({
+  children,
+  ...rest
+}: DesignGuidelinePreviewProps) => (
+  <DesignGuidelinePreviewFrame className="sb-unstyled" {...rest}>
+    <Theme name="base">{children}</Theme>
+  </DesignGuidelinePreviewFrame>
+);
 
 const DesignGuidelineCaption = styled(XStack, {
   name: "DesignGuidelineCaption",
@@ -85,8 +104,10 @@ const DesignGuidelineLabel = styled(XStack, {
   gap: "lg"
 });
 
-export interface DesignGuidelineExampleProps
-  extends Omit<GetProps<typeof DesignGuidelineExampleFrame>, "children"> {
+export interface DesignGuidelineExampleProps extends Omit<
+  GetProps<typeof DesignGuidelineExampleFrame>,
+  "children"
+> {
   /** Text explaining why this usage is proper or improper. */
   description?: ReactNode;
   /** Image shown in the preview panel. Ignored when `children` is passed. */
@@ -162,8 +183,9 @@ const DesignGuidelineAvoid = createExample(
   <Close size={16} color="primary" animated={false} variant="bold" />
 );
 
-export interface DesignGuidelineProps
-  extends GetProps<typeof DesignGuidelineFrame> {
+export interface DesignGuidelineProps extends GetProps<
+  typeof DesignGuidelineFrame
+> {
   /** The guideline, shown above the examples. */
   title?: ReactNode;
   /** Supporting text shown below the title. */
@@ -193,11 +215,12 @@ const DesignGuidelineImpl = ({
 
 export const DesignGuideline = withStaticProperties(DesignGuidelineImpl, {
   Prefer: DesignGuidelinePrefer,
-  Avoid: DesignGuidelineAvoid
+  Avoid: DesignGuidelineAvoid,
+  Preview: DesignGuidelinePreview
 });
 
 /**
  * Flat named exports for React Server Components, which cannot dot into a
  * client module (`DesignGuideline.Prefer` is undefined on the server).
  */
-export { DesignGuidelineAvoid, DesignGuidelinePrefer };
+export { DesignGuidelineAvoid, DesignGuidelinePrefer, DesignGuidelinePreview };

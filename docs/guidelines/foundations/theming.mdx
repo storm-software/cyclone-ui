@@ -1,0 +1,42 @@
+import { BodyText } from "@cyclone-ui/body-text"
+import { Container } from "@cyclone-ui/container"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { YStack } from "@tamagui/stacks"
+
+# Theming
+
+Design every screen for the light and dark modes, and for their dimmed and high contrast versions. Semantic tokens make this automatic.
+
+## Content
+
+- Follow the system setting by default, and let people override it.
+- Check each screen in light and dark modes before you ship it. Do not invert colors by hand.
+- To change a theme, edit the token JSON or `razorwind.config.ts` and regenerate. Do not edit generated files.
+
+## Prefer
+
+Token colors stay readable in every mode. Switch the mode of this page to compare.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={420}>
+    <Container variant="surface" padding="6xl">
+      <BodyText color="ink">Changes saved</BodyText>
+    </Container>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+A fixed color that works in one mode only.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={420}>
+    <Container variant="surface" padding="6xl">
+      <BodyText color="#3a3a3d">Changes saved</BodyText>
+    </Container>
+  </YStack>
+</DesignGuideline.Preview>

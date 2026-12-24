@@ -1,0 +1,51 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Button } from "@cyclone-ui/button"
+import { Card } from "@cyclone-ui/card"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { YStack } from "@tamagui/stacks"
+
+<Meta title="Cyclone UI/Guidelines/Style Guide/Capitalization" />
+
+# Capitalization
+
+Use sentence case for headings, buttons, labels, tabs and menu items. Capitalize only the first word and proper nouns. Sentence case is easier to scan and to translate.
+
+- Keep the capitals of product names and acronyms, such as "Cyclone UI" and "API".
+- Do not type text in all capitals. `EyebrowText` is the one style for short uppercase labels.
+- Leave the period off headings, labels and buttons. Use it in full sentences.
+
+## Prefer
+
+Sentence case in the heading and the action.
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={420}>
+    <Card>
+      <Card.Header>
+        <Card.Header.Heading>Invite your team</Card.Header.Heading>
+      </Card.Header>
+      <Card.Body>Members can view and edit every project.</Card.Body>
+      <Button size="sm">
+        <Button.Text>Send invites</Button.Text>
+      </Button>
+    </Card>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Title case and all capitals.
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={420}>
+    <Card>
+      <Card.Header>
+        <Card.Header.Heading>Invite Your Team</Card.Header.Heading>
+      </Card.Header>
+      <Card.Body>Members Can View And Edit Every Project.</Card.Body>
+      <Button size="sm">
+        <Button.Text>SEND INVITES</Button.Text>
+      </Button>
+    </Card>
+  </YStack>
+</DesignGuideline.Preview>

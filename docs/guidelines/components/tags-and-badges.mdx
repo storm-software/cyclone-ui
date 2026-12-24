@@ -1,0 +1,57 @@
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Tag } from "@cyclone-ui/tag"
+import { XStack } from "@tamagui/stacks"
+
+# Tags and Badges
+
+A `Tag` labels an item with a word. A `Badge` puts a count or a dot on another element.
+
+## Content
+
+- Keep a tag to one or two words, and use the same words for the same status everywhere.
+- Show at most three tags on an item, and use a status theme only for a status.
+- Hide a badge when its count is zero, and give it an accessible name such as "4 unread messages".
+- Do not make a tag look like a button, unless it can be pressed.
+
+## Prefer
+
+One status, and neutral labels for the rest.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Tag theme="success">
+      <Tag.Text>Active</Tag.Text>
+    </Tag>
+    <Tag>
+      <Tag.Text>Docs</Tag.Text>
+    </Tag>
+  </XStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Every label competes for attention.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Tag theme="success">
+      <Tag.Text>Active</Tag.Text>
+    </Tag>
+    <Tag theme="danger">
+      <Tag.Text>Docs</Tag.Text>
+    </Tag>
+    <Tag theme="warning">
+      <Tag.Text>Web</Tag.Text>
+    </Tag>
+    <Tag theme="discovery">
+      <Tag.Text>Team Atlas</Tag.Text>
+    </Tag>
+    <Tag theme="info">
+      <Tag.Text>Created in May</Tag.Text>
+    </Tag>
+  </XStack>
+</DesignGuideline.Preview>

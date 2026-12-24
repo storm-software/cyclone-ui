@@ -1,0 +1,65 @@
+import { BodyText } from "@cyclone-ui/body-text"
+import { Container } from "@cyclone-ui/container"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { HeadingText } from "@cyclone-ui/heading-text"
+import { YStack } from "@tamagui/stacks"
+
+# Spacing
+
+Space shows what belongs together. Put less space inside a group than between groups, and take every value from the spacing scale.
+
+## Content
+
+- Set `gap` on the parent instead of margins on the children.
+- Use small steps (`xl` and `2xl`, 7 and 10px) inside a group, and larger steps (`6xl` to `8xl`, 21 to 32px) between groups.
+- Keep the padding of a container equal on all sides, and the same across sibling containers.
+
+## Prefer
+
+A small gap inside each group, and a larger gap between them.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={420}>
+    <Container padding="8xl" gap="8xl">
+      <YStack gap="xl">
+        <HeadingText level={5}>Build command</HeadingText>
+        <BodyText color="subtle" paddingVertical={0}>
+          Runs on every push.
+        </BodyText>
+      </YStack>
+      <YStack gap="xl">
+        <HeadingText level={5}>Output folder</HeadingText>
+        <BodyText color="subtle" paddingVertical={0}>
+          Holds the files to deploy.
+        </BodyText>
+      </YStack>
+    </Container>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Equal or uneven gaps hide which text belongs together.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={420}>
+    <Container padding="4xl" gap="lg">
+      <YStack gap="8xl">
+        <HeadingText level={5}>Build command</HeadingText>
+        <BodyText color="subtle" paddingVertical={0}>
+          Runs on every push.
+        </BodyText>
+      </YStack>
+      <YStack gap="xs">
+        <HeadingText level={5}>Output folder</HeadingText>
+        <BodyText color="subtle" paddingVertical={0}>
+          Holds the files to deploy.
+        </BodyText>
+      </YStack>
+    </Container>
+  </YStack>
+</DesignGuideline.Preview>

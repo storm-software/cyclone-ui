@@ -65,6 +65,7 @@
     "release": "pnpm exec zx tools/scripts/src/release.mjs",
     "sherif": "pnpm exec sherif -f -i typescript -i react -i react-dom",
     "showcase": "node tools/showcase/generate.mjs",
+    "guideline-images": "node tools/guidelines/generate.mjs",
     "start": "nx serve",
     "typecheck": "pnpm exec zx tools/scripts/src/typecheck.mjs",
     "update-storm": "pnpm exec zx tools/scripts/src/update-storm.mjs",

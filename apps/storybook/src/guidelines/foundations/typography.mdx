@@ -1,0 +1,51 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { BodyText } from "@cyclone-ui/body-text"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { EyebrowText } from "@cyclone-ui/eyebrow-text"
+import { HeadingText } from "@cyclone-ui/heading-text"
+import { YStack } from "@tamagui/stacks"
+
+<Meta title="Cyclone UI/Guidelines/Foundations/Typography" />
+
+# Typography
+
+Build hierarchy with the text components. They set the font family, size, weight and line height together, and keep long text readable.
+
+- Give each page one `title` heading, then step down one level at a time. Do not skip a level to get a smaller size.
+- Use the `base` heading variant for product interface and `editorial` for articles and marketing pages. Do not mix them in one view.
+- Keep running text between 45 and 75 characters per line, and align it to the start.
+- Use `BodyText` for paragraphs, and never go below 12px.
+
+## Prefer
+
+Clear steps between the eyebrow, heading and body.
+
+<DesignGuideline.Preview theme="success">
+  <YStack gap="lg" width="100%" maxWidth={460}>
+    <EyebrowText>Release notes</EyebrowText>
+    <HeadingText level={3}>Faster deployments</HeadingText>
+    <BodyText color="subtle">
+      Builds now reuse the cache from your last deployment, so most finish in
+      under a minute.
+    </BodyText>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Do not build hierarchy from one-off sizes and weights.
+
+<DesignGuideline.Preview theme="danger">
+  <YStack gap="lg" width="100%" maxWidth={460}>
+    <BodyText fontSize={13} fontWeight="bold">
+      Release notes
+    </BodyText>
+    <BodyText fontSize={15} fontWeight="bold">
+      Faster deployments
+    </BodyText>
+    <BodyText fontSize={14} fontWeight="bold">
+      Builds now reuse the cache from your last deployment, so most finish in
+      under a minute.
+    </BodyText>
+  </YStack>
+</DesignGuideline.Preview>

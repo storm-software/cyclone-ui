@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import navigationAvoid from "../../../../../assets/guidelines/navigation-avoid.webp"
+import navigationPrefer from "../../../../../assets/guidelines/navigation-prefer.webp"
+
+<Meta title="Cyclone UI/Guidelines/Patterns/Navigation" />
+
+# Navigation
+
+People must always know where they are, where they can go and how to get back.
+
+- Use `NavigationSidebar` for a product with many sections, `NavigationHeader` for a site with a few, and `Breadcrumb` for pages three or more levels deep.
+- Mark the current page, and keep the navigation in the same place on every page.
+- Group related items, and name them with the words of the people who use them.
+- Give each navigation region its own `aria-label`.
+
+## Prefer
+
+Grouped sections with a clear current page.
+
+<DesignGuideline.Preview theme="success" padding={0}>
+  <img
+    src={navigationPrefer}
+    alt="A sidebar with the groups Workspace and Account. Each item has an icon and a short label, and Boards is marked as the current page."
+    style={{ display: "block", width: "100%", height: "auto" }}
+  />
+</DesignGuideline.Preview>
+
+## Avoid
+
+A long flat list that does not show the current page.
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+  <img
+    src={navigationAvoid}
+    alt="A sidebar with one flat list of eleven unclear items. No item is marked as the current page."
+    style={{ display: "block", width: "100%", height: "auto" }}
+  />
+</DesignGuideline.Preview>

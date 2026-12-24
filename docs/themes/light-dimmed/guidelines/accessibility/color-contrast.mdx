@@ -1,0 +1,42 @@
+---
+title: "Color Contrast"
+description: "Text and controls must be readable in bright light, on a poor screen and with low vision. Meet WCAG 2.2 level AA as a minimum."
+---
+
+import { BodyText } from "@cyclone-ui/body-text"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { YStack } from "@tamagui/stacks"
+
+# Color Contrast
+
+Text and controls must be readable in bright light, on a poor screen and with low vision. Meet WCAG 2.2 level AA as a minimum.
+
+| Content                                | Minimum contrast |
+| -------------------------------------- | ---------------- |
+| Text                                   | 4.5:1            |
+| Large text (24px, or 18.5px bold)      | 3:1              |
+| Icons, control borders and focus rings | 3:1              |
+
+Token pairs such as `ink` on `surface` and `on-primary` on `primary` are made to be used together. Check the ratio again when you change a pair, use opacity, or put text on an image.
+
+## Prefer
+
+`ink` for text and `subtle` for supporting text.
+
+<DesignGuideline.Preview theme="success">
+  <YStack gap="sm">
+    <BodyText color="ink">Last backup</BodyText>
+    <BodyText color="subtle">Today at 09:41</BodyText>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Do not fade text with opacity, or use a border color for text.
+
+<DesignGuideline.Preview theme="danger">
+  <YStack gap="sm">
+    <BodyText opacity={0.35}>Last backup</BodyText>
+    <BodyText color="hairline">Today at 09:41</BodyText>
+  </YStack>
+</DesignGuideline.Preview>
