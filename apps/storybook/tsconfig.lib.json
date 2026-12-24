@@ -18,6 +18,27 @@
   },
   "references": [
     {
+      "path": "../../components/tag"
+    },
+    {
+      "path": "../../components/navigation-sidebar"
+    },
+    {
+      "path": "../../components/heading-text"
+    },
+    {
+      "path": "../../components/data-table"
+    },
+    {
+      "path": "../../components/container"
+    },
+    {
+      "path": "../../components/card"
+    },
+    {
+      "path": "../../components/body-text"
+    },
+    {
       "path": "../../components/time-picker"
     },
     {
