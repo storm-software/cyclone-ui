@@ -1,0 +1,47 @@
+import { Alert } from "@cyclone-ui/alert"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+
+# Voice and Tone
+
+Write interface text that is plain, specific and calm. People read it while they are trying to do something else.
+
+## Content
+
+- Address the person as "you". Use the active voice and the present tense.
+- Lead with what happened, then say what to do next.
+- Do not blame the person, joke about a failure, or use exclamation marks for routine events.
+- Leave out internal terms, such as exception names. Put an error code in a secondary detail.
+
+## Prefer
+
+Say what happened and how to recover.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <Alert type="danger">
+    <Alert.Icon />
+    <Alert.Content>
+      <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
+      <Alert.Content.Body>
+        Check the card number, or use a different card.
+      </Alert.Content.Body>
+    </Alert.Content>
+  </Alert>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Do not make people decode the problem.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <Alert type="danger">
+    <Alert.Icon />
+    <Alert.Content>
+      <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
+      <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
+    </Alert.Content>
+  </Alert>
+</DesignGuideline.Preview>

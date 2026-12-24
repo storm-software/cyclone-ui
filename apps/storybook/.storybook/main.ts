@@ -21,6 +21,7 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import remarkGfm from "remark-gfm";
 import reactNativeWeb from "vite-plugin-react-native-web";
 
 const workspaceRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -241,7 +242,13 @@ const config: StorybookConfig = {
   // through the `@fonts` alias (see `resolve.alias` below) to `./fonts`.
   staticDirs: [{ from: "../../../assets", to: "/assets" }],
   addons: [
-    getAbsolutePath("@storybook/addon-docs"),
+    {
+      name: getAbsolutePath("@storybook/addon-docs"),
+      // MDX has no table syntax without GitHub Flavored Markdown.
+      options: {
+        mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } }
+      }
+    },
     getAbsolutePath("@storybook/addon-vitest")
   ],
   framework: {

@@ -576,4 +576,1639 @@ Spacing scale:
 - **63xl:** 774px
 - **64xl:** 788px
 
+## Guidelines
+
+### Accessibility
+
+#### Accessible Names
+
+Every control and meaningful image needs a name that assistive technology can announce.
+
+- Prefer visible text. Use `aria-label` only when there is none, as on an icon-only button.
+- Start the accessible name with the visible label, so that voice control users can say what they see.
+- Give form controls a `Field.Label`. A placeholder is not a label.
+- Describe the purpose of an image in `alt`, and use an empty `alt` for decoration.
+- Use `VisuallyHidden` for context that is clear on screen but not when it is read aloud.
+
+##### Prefer
+
+An icon-only button with a name.
+
+<DesignGuideline.Preview theme="success">
+<Button
+    circular={true}
+    variant="ghost"
+    flexGrow={0}
+    aria-label="Search projects">
+<Button.Icon>
+<Search />
+</Button.Icon>
+</Button>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+The same button without a name. A screen reader only says "button".
+
+<DesignGuideline.Preview theme="danger">
+<Button circular={true} variant="ghost" flexGrow={0}>
+<Button.Icon>
+<Search />
+</Button.Icon>
+</Button>
+</DesignGuideline.Preview>
+
+#### Color Contrast
+
+Text and controls must be readable in bright light, on a poor screen and with low vision. Meet WCAG 2.2 level AA as a minimum.
+
+| Content                                | Minimum contrast |
+| -------------------------------------- | ---------------- |
+| Text                                   | 4.5:1            |
+| Large text (24px, or 18.5px bold)      | 3:1              |
+| Icons, control borders and focus rings | 3:1              |
+
+Token pairs such as `ink` on `surface` and `on-primary` on `primary` are made to be used together. Check the ratio again when you change a pair, use opacity, or put text on an image.
+
+##### Prefer
+
+`ink` for text and `subtle` for supporting text.
+
+<DesignGuideline.Preview theme="success">
+<YStack gap="sm">
+<BodyText color="ink">Last backup</BodyText>
+<BodyText color="subtle">Today at 09:41</BodyText>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not fade text with opacity, or use a border color for text.
+
+<DesignGuideline.Preview theme="danger">
+<YStack gap="sm">
+<BodyText opacity={0.35}>Last backup</BodyText>
+<BodyText color="hairline">Today at 09:41</BodyText>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Keyboard and Focus
+
+Everything that works with a pointer must work with a keyboard, and people must always see where they are.
+
+- Use the component for the job: `Button` for an action and `Link` for navigation. They handle keys and focus for you.
+- Keep the focus ring. Components show it on `focus-visible`, so it does not appear on press.
+- Keep the focus order the same as the reading order. Do not use a positive `tabIndex`.
+- Move focus into a dialog when it opens, and back to its trigger when it closes. `Dialog` does this.
+- Do not let a sticky header or footer cover the focused element.
+
+##### Prefer
+
+A real button. Press Tab to see its focus ring.
+
+<DesignGuideline.Preview theme="success">
+<Button flexGrow={0}>
+<Button.Text>Rename</Button.Text>
+</Button>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Text with a press handler. Tab skips it.
+
+<DesignGuideline.Preview theme="danger">
+<BodyText cursor="pointer" onPress={() => {}}>
+Rename
+</BodyText>
+</DesignGuideline.Preview>
+
+#### Status Beyond Color
+
+Never use color as the only sign of a status. Some people do not see the difference, and color is lost in print and to screen readers.
+
+- Pair a status color with a word, and add an icon where there is room.
+- In charts, tell series apart with labels, line styles or fills as well as color.
+- Underline links inside a paragraph.
+
+##### Prefer
+
+The word carries the meaning, and the color supports it.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Tag theme="success">
+<Tag.Text>Healthy</Tag.Text>
+</Tag>
+<Tag theme="danger">
+<Tag.Text>Offline</Tag.Text>
+</Tag>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Only the color is different.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Tag theme="success">
+<Tag.Text>API</Tag.Text>
+</Tag>
+<Tag theme="danger">
+<Tag.Text>API</Tag.Text>
+</Tag>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Touch Targets
+
+Make targets easy to hit with a thumb, on a moving train or with a tremor.
+
+- On touch screens, aim for a target of at least 44 by 44px. The `lg` control size is 52px high.
+- Use the `md` size (42px) by default, and `sm` (32px) only in dense, pointer-first views such as tables.
+- Never go below 24 by 24px, the WCAG 2.2 level AA minimum.
+- Leave at least 8px between targets, and more next to a destructive action.
+
+##### Prefer
+
+Large targets with space between them.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button size="lg" flexGrow={0}>
+<Button.Text>Decline</Button.Text>
+</Button>
+<Button size="lg" variant="primary" flexGrow={0}>
+<Button.Text>Accept</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Small targets that touch each other.
+
+<DesignGuideline.Preview theme="danger">
+<XStack justifyContent="center">
+<Button size="5xl" flexGrow={0}>
+<Button.Text>Decline</Button.Text>
+</Button>
+<Button size="5xl" variant="primary" flexGrow={0}>
+<Button.Text>Accept</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+### Components
+
+#### Alerts and Messages
+
+Match the interruption to the importance of the message, and show it close to what it is about.
+
+| Component        | Use it for                                              |
+| ---------------- | ------------------------------------------------------- |
+| `ValidationText` | A problem with one field                                |
+| `Alert`          | A status of the page or section that people must notice |
+| `Callout`        | A tip or note inside content                            |
+| `Message`        | Brief feedback after an action, such as "Link copied"   |
+| `Banner`         | An announcement for the whole product                   |
+| `AlertDialog`    | A decision that cannot wait                             |
+
+Do not put an error or the only copy of important information in a `Message`, because it disappears. Show one `Banner` at a time.
+
+##### Prefer
+
+One alert with the type that fits, and a next step.
+
+<DesignGuideline.Preview theme="success">
+<Alert type="warning">
+<Alert.Icon />
+<Alert.Content>
+<Alert.Content.Heading>Storage almost full</Alert.Content.Heading>
+<Alert.Content.Body>
+Delete files, or upgrade your plan, to keep uploading.
+</Alert.Content.Body>
+</Alert.Content>
+</Alert>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Alerts for routine information hide the important one.
+
+<DesignGuideline.Preview theme="danger">
+<YStack gap="lg" width="100%">
+<Alert type="info">
+<Alert.Icon />
+<Alert.Content>
+<Alert.Content.Heading>Welcome back</Alert.Content.Heading>
+<Alert.Content.Body>You signed in.</Alert.Content.Body>
+</Alert.Content>
+</Alert>
+<Alert type="success">
+<Alert.Icon />
+<Alert.Content>
+<Alert.Content.Heading>Page loaded</Alert.Content.Heading>
+<Alert.Content.Body>Your files are up to date.</Alert.Content.Body>
+</Alert.Content>
+</Alert>
+<Alert type="warning">
+<Alert.Icon />
+<Alert.Content>
+<Alert.Content.Heading>Storage almost full</Alert.Content.Heading>
+<Alert.Content.Body>
+Delete files, or upgrade your plan, to keep uploading.
+</Alert.Content.Body>
+</Alert.Content>
+</Alert>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Buttons
+
+A button runs an action. Its variant shows how important the action is next to the others in the same view.
+
+| Variant                 | Use it for                                             |
+| ----------------------- | ------------------------------------------------------ |
+| `primary`               | The main action. Use one in each view or section       |
+| `tertiary`              | Other actions. This is the default                     |
+| `secondary`, `outlined` | An alternative that needs more weight than the default |
+| `ghost`, `quaternary`   | Toolbars, table rows and other dense places            |
+
+Put the primary action last in a group, and keep that order in the whole product. Use a `Link` to go to another page.
+
+##### Prefer
+
+One primary action, with a quieter alternative.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button flexGrow={0}>
+<Button.Text>Save draft</Button.Text>
+</Button>
+<Button variant="primary" flexGrow={0}>
+<Button.Text>Publish</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Several primary actions leave the choice to the person.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button variant="primary" flexGrow={0}>
+<Button.Text>Preview</Button.Text>
+</Button>
+<Button variant="primary" flexGrow={0}>
+<Button.Text>Save draft</Button.Text>
+</Button>
+<Button variant="primary" flexGrow={0}>
+<Button.Text>Publish</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Cards
+
+A card groups the content and actions of one subject, so that people can compare subjects or pick one.
+
+- Give a card one subject, one heading and at most one main action.
+- Use the same structure for all cards in a set.
+- Use a `Callout` to highlight a note, and plain sections with headings for the parts of a page.
+- Do not put a card inside a card.
+
+##### Prefer
+
+One subject with one clear next step.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Card>
+<Card.Header>
+<Card.Header.Heading>Atlas</Card.Header.Heading>
+</Card.Header>
+<Card.Body>Deployed 2 hours ago from main.</Card.Body>
+<Card.Footer>
+<Card.Footer.Link href="#">View deployment</Card.Footer.Link>
+</Card.Footer>
+</Card>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Nested cards and competing actions.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Card>
+<Card.Header>
+<Card.Header.Heading>Atlas</Card.Header.Heading>
+</Card.Header>
+<Card>
+<Card.Body>Deployed 2 hours ago from main.</Card.Body>
+</Card>
+<XStack gap="lg" flexWrap="wrap">
+<Button size="sm" variant="primary">
+<Button.Text>View</Button.Text>
+</Button>
+<Button size="sm" variant="primary">
+<Button.Text>Redeploy</Button.Text>
+</Button>
+<Button size="sm" variant="primary">
+<Button.Text>Share</Button.Text>
+</Button>
+</XStack>
+</Card>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Charts
+
+A chart answers one question. Choose the form that makes the answer visible, and say the answer in its title.
+
+| Question                         | Chart                                        |
+| -------------------------------- | -------------------------------------------- |
+| How does it change over time?    | `LineChart`, or `AreaChart` for one total    |
+| Which one is larger?             | `BarChart`, with an axis that starts at zero |
+| What are the parts of the whole? | `PieChart`, for up to five parts             |
+| How close is it to the target?   | `Progress` or `RadialChart`                  |
+
+Use up to four series. Tell them apart with a legend and line styles as well as color, use the theme colors of the chart, and give the data as text or a table too.
+
+##### Prefer
+
+Two labeled series with different line styles.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={560}>
+<LineChart
+data={visits}
+xDataKey="month"
+config={{ web: { label: "Web" }, mobile: { label: "Mobile" } }}>
+<LineChart.XAxis dataKey="month" />
+<LineChart.YAxis />
+<LineChart.Line dataKey="web" />
+<LineChart.Line dataKey="mobile" strokeVariant="dashed" />
+<LineChart.Tooltip />
+<LineChart.Legend />
+</LineChart>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Many similar lines without a legend.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={560}>
+<LineChart
+data={visits}
+xDataKey="month"
+config={{
+        web: { label: "web" },
+        mobile: { label: "mobile" },
+        docs: { label: "docs" },
+        api: { label: "api" }
+      }}>
+<LineChart.XAxis dataKey="month" />
+<LineChart.YAxis />
+<LineChart.Line dataKey="web" />
+<LineChart.Line dataKey="mobile" />
+<LineChart.Line dataKey="docs" />
+<LineChart.Line dataKey="api" />
+</LineChart>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Dialogs
+
+A dialog stops everything else, so use it only when people must decide or finish a short task before they continue.
+
+- Use `AlertDialog` to confirm a risky action, `Dialog` for a short task, `Drawer` or `Sheet` for details next to the page, and `Popover` for small, optional content.
+- Put the question in the heading and the consequence in the body.
+- Name the action on the button, and always offer a way out. Escape must close the dialog.
+- Do not open a dialog from a dialog, or without an action from the person.
+
+##### Prefer
+
+A specific question, its consequence and named actions.
+
+<DesignGuideline.Preview theme="success" padding={0}>
+<img
+src={dialogsPrefer}
+alt="A dialog titled Remove Dana from Atlas, with the consequence and the buttons Cancel and Remove member."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A vague question with generic buttons.
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+<img
+src={dialogsAvoid}
+alt="A dialog titled Are you sure, with the text This action will be performed and the buttons No and Yes."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+#### Forms
+
+Ask only for what you need now, and make each answer easy to give.
+
+- Give every control a visible `Field.Label`. In a text box, the label floats above the value. Set `variant="above"` on the label when the field also shows a placeholder.
+- Use a placeholder for an example only.
+- Use one column, in the order in which people think about the answers.
+- Put format rules in `Field.Details`, where people see them before they type.
+- Mark required fields with `required`. If most are required, mark the optional ones in the label.
+- Set `autoComplete` and the right input component, such as `PasswordInput` or `PhoneNumberInput`.
+
+##### Prefer
+
+A lasting label, with help next to the field.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Form name="forms-prefer" initialValues={{ email: "" }}>
+<Field name="email">
+<Field.Label variant="above">Work email</Field.Label>
+<Input>
+<Input.TextBox>
+<Input.TextBox.Value
+autoComplete="email"
+placeholder="dana@example.com"
+/>
+</Input.TextBox>
+</Input>
+<Field.Details>We send the invoice to this address.</Field.Details>
+</Field>
+</Form>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A placeholder as the label. It disappears when people type.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Form name="forms-avoid" initialValues={{ email: "" }}>
+<Field name="email">
+<Input>
+<Input.TextBox>
+<Input.TextBox.Value placeholder="Work email" />
+</Input.TextBox>
+</Input>
+</Field>
+</Form>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Links
+
+A link goes to another place. Its text says where.
+
+- Write link text that makes sense out of context. Do not use "click here" or a bare URL.
+- Keep links inside a paragraph underlined.
+- Open links in the same tab. If one must open a new tab, say so.
+- Use a `Button` when the press changes data.
+
+##### Prefer
+
+The link text names the destination.
+
+<DesignGuideline.Preview theme="success">
+<BodyText>
+Learn how to rotate a key in the <Link href="#">API key guide</Link>.
+</BodyText>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+The link text says nothing about the destination.
+
+<DesignGuideline.Preview theme="danger">
+<BodyText>
+To learn how to rotate a key, <Link href="#">click here</Link>.
+</BodyText>
+</DesignGuideline.Preview>
+
+#### Selection Controls
+
+Pick the control by how many options there are, and by when the choice takes effect.
+
+| Control      | Use it when                                                          |
+| ------------ | -------------------------------------------------------------------- |
+| `Checkbox`   | People can pick any number of options, or agree to something         |
+| `RadioGroup` | People pick one of two to five options, and it helps to compare them |
+| `Select`     | People pick one of six or more familiar options                      |
+| `Switch`     | A setting turns on or off immediately, without a save button         |
+
+Write labels as positive statements. "Send me updates" is clearer than "Do not send me updates".
+
+##### Prefer
+
+A radio group for one choice between two options.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Form name="selection-prefer" initialValues={{ visibility: "private" }}>
+<Field name="visibility">
+<Field.Label>Visibility</Field.Label>
+<RadioGroup>
+<RadioGroup.Item value="private">Private</RadioGroup.Item>
+<RadioGroup.Item value="public">Public</RadioGroup.Item>
+</RadioGroup>
+</Field>
+</Form>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Checkboxes for options that exclude each other.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Form
+name="selection-avoid"
+initialValues={{ private: true, public: true }}>
+<Field name="private">
+<XStack gap="3xl" alignItems="center">
+<Checkbox />
+<Field.Label paddingBottom={0}>Private</Field.Label>
+</XStack>
+</Field>
+<Field name="public">
+<XStack gap="3xl" alignItems="center">
+<Checkbox />
+<Field.Label paddingBottom={0}>Public</Field.Label>
+</XStack>
+</Field>
+</Form>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Tables
+
+Use a table when people compare items across the same attributes. Use a list or cards when they read one item at a time.
+
+- Put the column that identifies the row first.
+- Align text to the start and numbers to the end, with the same number of decimals.
+- Show the columns that people need for the decision, and move the rest to a detail view.
+- Paginate long data, and keep sorting, filters and selection when the page changes.
+- Show actions for selected rows in the selection bar, not as buttons in every row.
+
+##### Prefer
+
+Few columns, readable values and statuses in words.
+
+<DesignGuideline.Preview theme="success" padding={0}>
+<img
+src={tablesPrefer}
+alt="A table of five invoices with the columns customer, status, due date and amount. The amounts align to the end."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Raw values, internal identifiers and repeated actions.
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+<img
+src={tablesAvoid}
+alt="A table of invoices with internal identifiers, raw timestamps, unaligned numbers and three buttons in every row."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+#### Tabs
+
+Tabs switch between views of the same subject. People can open them in any order.
+
+- Use two to six tabs, with labels of one or two words.
+- Put the view that people need most first, and select it by default.
+- Use a `Stepper` for steps in a fixed order, and navigation for different pages.
+- Do not hide something that people must compare or complete in another tab.
+
+##### Prefer
+
+Parallel views of one project.
+
+<DesignGuideline.Preview theme="success">
+<Tabs defaultValue="t0" width="100%">
+<Tabs.Header>
+<Tabs.Header.Item value="t0">Overview</Tabs.Header.Item>
+<Tabs.Header.Item value="t1">Deployments</Tabs.Header.Item>
+<Tabs.Header.Item value="t2">Settings</Tabs.Header.Item>
+</Tabs.Header>
+<Tabs.Content>
+<Tabs.Content.Item value="t0" padding="2xl">
+<BodyText>The state of the project.</BodyText>
+</Tabs.Content.Item>
+<Tabs.Content.Item value="t1" padding="2xl">
+<BodyText>The history of the project.</BodyText>
+</Tabs.Content.Item>
+<Tabs.Content.Item value="t2" padding="2xl">
+<BodyText>The options of the project.</BodyText>
+</Tabs.Content.Item>
+</Tabs.Content>
+</Tabs>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Steps in a fixed order. Use a `Stepper`.
+
+<DesignGuideline.Preview theme="danger">
+<Tabs defaultValue="t0" width="100%">
+<Tabs.Header>
+<Tabs.Header.Item value="t0">1. Enter your address</Tabs.Header.Item>
+<Tabs.Header.Item value="t1">2. Pay</Tabs.Header.Item>
+<Tabs.Header.Item value="t2">3. Confirm your order</Tabs.Header.Item>
+</Tabs.Header>
+<Tabs.Content>
+<Tabs.Content.Item value="t0" padding="2xl">
+<BodyText>First, enter your address.</BodyText>
+</Tabs.Content.Item>
+<Tabs.Content.Item value="t1" padding="2xl">
+<BodyText>Then pay.</BodyText>
+</Tabs.Content.Item>
+<Tabs.Content.Item value="t2" padding="2xl">
+<BodyText>Then confirm.</BodyText>
+</Tabs.Content.Item>
+</Tabs.Content>
+</Tabs>
+</DesignGuideline.Preview>
+
+#### Tags and Badges
+
+A `Tag` labels an item with a word. A `Badge` puts a count or a dot on another element.
+
+- Keep a tag to one or two words, and use the same words for the same status everywhere.
+- Show at most three tags on an item, and use a status theme only for a status.
+- Hide a badge when its count is zero, and give it an accessible name such as "4 unread messages".
+- Do not make a tag look like a button, unless it can be pressed.
+
+##### Prefer
+
+One status, and neutral labels for the rest.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Tag theme="success">
+<Tag.Text>Active</Tag.Text>
+</Tag>
+<Tag>
+<Tag.Text>Docs</Tag.Text>
+</Tag>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Every label competes for attention.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Tag theme="success">
+<Tag.Text>Active</Tag.Text>
+</Tag>
+<Tag theme="danger">
+<Tag.Text>Docs</Tag.Text>
+</Tag>
+<Tag theme="warning">
+<Tag.Text>Web</Tag.Text>
+</Tag>
+<Tag theme="discovery">
+<Tag.Text>Team Atlas</Tag.Text>
+</Tag>
+<Tag theme="info">
+<Tag.Text>Created in May</Tag.Text>
+</Tag>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Tooltips
+
+A tooltip adds a short hint to a control. The interface must still work for people who never see it.
+
+- Use it to name an icon-only button, or to show a keyboard shortcut.
+- Keep it to one short phrase, without links or buttons. Use a `Popover` for those.
+- Do not put required information in a tooltip. Touch screens have no hover.
+- Attach it to an element that can receive focus.
+
+##### Prefer
+
+A short name for an icon-only button. Hover over it, or focus it.
+
+<DesignGuideline.Preview theme="success">
+<Tooltip>
+<Tooltip.Trigger asChild>
+<Button circular={true} flexGrow={0} aria-label="Edit name">
+<Button.Icon>
+<Edit />
+</Button.Icon>
+</Button>
+</Tooltip.Trigger>
+<Tooltip.Content>
+<BodyText>Edit name</BodyText>
+</Tooltip.Content>
+</Tooltip>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A rule that people need before they act.
+
+<DesignGuideline.Preview theme="danger">
+<Tooltip>
+<Tooltip.Trigger asChild>
+<Button flexGrow={0}>
+<Button.Text>Create password</Button.Text>
+</Button>
+</Tooltip.Trigger>
+<Tooltip.Content>
+<BodyText>
+Use at least 12 characters, one number and one symbol.
+</BodyText>
+</Tooltip.Content>
+</Tooltip>
+</DesignGuideline.Preview>
+
+### Foundations
+
+#### Color
+
+Choose a color by its role, not by how it looks. Semantic tokens and themes keep their meaning in every color mode. Raw values do not.
+
+| Theme       | Use it for                                                                      |
+| ----------- | ------------------------------------------------------------------------------- |
+| `base`      | Neutral interface, and the default for every component                          |
+| `brand`     | A moment that belongs to the product, such as the main call to action of a page |
+| `info`      | Neutral, helpful information                                                    |
+| `success`   | A completed or healthy state                                                    |
+| `warning`   | A risk that people can still avoid                                              |
+| `danger`    | A failure, or a destructive action                                              |
+| `discovery` | Something new, such as a feature announcement                                   |
+
+Use `ink` for text, `subtle` for supporting text, `hairline` and `outline` for borders, and the surface roles for backgrounds.
+
+##### Prefer
+
+Set a `theme`, and let the component resolve its colors.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Tag theme="success">
+<Tag.Text>Deployed</Tag.Text>
+</Tag>
+<Tag theme="warning">
+<Tag.Text>Expiring</Tag.Text>
+</Tag>
+<Tag theme="danger">
+<Tag.Text>Failed</Tag.Text>
+</Tag>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not use a status theme as decoration. People look for a problem that is not there.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Tag theme="danger">
+<Tag.Text>Design</Tag.Text>
+</Tag>
+<Tag theme="warning">
+<Tag.Text>Engineering</Tag.Text>
+</Tag>
+<Tag theme="success">
+<Tag.Text>Marketing</Tag.Text>
+</Tag>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Icons
+
+Icons help people to find an action again. They support a label and rarely replace it.
+
+- Import icons from `@cyclone-ui/icons`, and do not mix in another set.
+- Use one icon for one meaning in the whole product.
+- Keep an icon without a label only when its meaning is well known, such as search or close. Then add an accessible name and a `Tooltip`.
+- Hide a decorative icon from assistive technology with `aria-hidden`.
+
+##### Prefer
+
+An icon next to a label that says the same thing.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button flexGrow={0}>
+<Button.Icon>
+<Download />
+</Button.Icon>
+<Button.Text>Download report</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Icons that people must guess.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button circular={true} flexGrow={0} aria-label="Archive report">
+<Button.Icon>
+<Folder />
+</Button.Icon>
+</Button>
+<Button circular={true} flexGrow={0} aria-label="Export report">
+<Button.Icon>
+<Download />
+</Button.Icon>
+</Button>
+<Button circular={true} flexGrow={0} aria-label="Subscribe to report">
+<Button.Icon>
+<Bell />
+</Button.Icon>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Layout
+
+Arrange a page so that people see its purpose first, its main content second and everything else after that.
+
+- Give a page one title and one primary action, and keep them together at the top.
+- Align content to a shared start edge, and use the spacing scale for the gutters.
+- Limit the width of text and forms, even on a wide screen.
+- Keep the visual order the same as the order in the source, so that keyboard and screen reader users get the same page.
+
+##### Prefer
+
+One title, one primary action and content on a shared edge.
+
+<DesignGuideline.Preview theme="success" padding={0}>
+<img
+src={layoutPrefer}
+alt="A project page with a title and one primary button at the top, above three equal cards on a shared grid."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Competing actions, and content without a common edge.
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+<img
+src={layoutAvoid}
+alt="A project page with four primary buttons and cards of different widths that do not line up."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+#### Motion
+
+Motion explains a change: where something came from, or that work continues. If an animation explains nothing, remove it.
+
+- Use `short` (0.1s) for hover and press, `medium` (0.3s) for elements that enter or leave, and `long` (0.6s) only for large movements.
+- Use the `out` easing to enter, `in` to leave, and `in-out` to move between two places.
+- Respect the reduced motion setting of the person. Replace movement with a fade or an instant change.
+- Never flash content more than three times in one second.
+
+##### Prefer
+
+Motion that reports the state of a task.
+
+<DesignGuideline.Preview theme="success">
+<YStack gap="xl" width="100%" maxWidth={420}>
+<BodyText>Uploading 3 files</BodyText>
+<Progress value={60} aria-label="Upload progress" />
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Several looping animations that compete for attention.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Spinner size="large" />
+<Spinner size="large" />
+<Spinner size="large" />
+</XStack>
+</DesignGuideline.Preview>
+
+#### Responsive Design
+
+Design for the smallest screen first, then use extra room to show more. Every task must be possible on every screen size.
+
+- Write the base style for a phone, and add `sm`, `md`, `lg` and `xl` values for wider screens. These breakpoints apply from their width up.
+- Let rows wrap or stack. Do not shrink text or controls to make them fit.
+- Content must reflow at a width of 320px without scrolling in two directions.
+- Do not hide an action on a small screen. Move it into a menu or a `Sheet`.
+
+##### Prefer
+
+Actions wrap, and stay readable at a narrow width.
+
+<DesignGuideline.Preview theme="success">
+<YStack width={260} gap="xl">
+<BodyText>Your trial ends in 3 days.</BodyText>
+<XStack gap="xl" flexWrap="wrap">
+<Button variant="primary">
+<Button.Text>Choose a plan</Button.Text>
+</Button>
+<Button>
+<Button.Text>Compare plans</Button.Text>
+</Button>
+</XStack>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A fixed width cuts off the second action.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width={260} gap="xl" overflow="hidden">
+<BodyText>Your trial ends in 3 days.</BodyText>
+<XStack gap="xl" width={420}>
+<Button variant="primary">
+<Button.Text>Choose a plan</Button.Text>
+</Button>
+<Button>
+<Button.Text>Compare plans</Button.Text>
+</Button>
+</XStack>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Shape
+
+Corner radius identifies the kind of element. Use the semantic radius tokens, which components already apply.
+
+- Use the token with the name of the element: `container` for large framed regions, `card` for tiles, `button` for pressable elements, `control` for form controls and `tag` for tags.
+- Give an inner corner a smaller radius than the corner around it.
+- Use fully round shapes only for avatars, dots and circular icon buttons.
+
+##### Prefer
+
+Sibling elements share one radius token.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<YStack width={120}>
+<Container variant="surface" borderRadius="card" padding="4xl">
+<BodyText>Usage</BodyText>
+</Container>
+</YStack>
+<YStack width={120}>
+<Container variant="surface" borderRadius="card" padding="4xl">
+<BodyText>Billing</BodyText>
+</Container>
+</YStack>
+<YStack width={120}>
+<Container variant="surface" borderRadius="card" padding="4xl">
+<BodyText>Members</BodyText>
+</Container>
+</YStack>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not mix radii among siblings.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<YStack width={120}>
+<Container variant="surface" borderRadius="zero" padding="4xl">
+<BodyText>Usage</BodyText>
+</Container>
+</YStack>
+<YStack width={120}>
+<Container variant="surface" borderRadius="container" padding="4xl">
+<BodyText>Billing</BodyText>
+</Container>
+</YStack>
+<YStack width={120}>
+<Container variant="surface" borderRadius={40} padding="4xl">
+<BodyText>Members</BodyText>
+</Container>
+</YStack>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Spacing
+
+Space shows what belongs together. Put less space inside a group than between groups, and take every value from the spacing scale.
+
+- Set `gap` on the parent instead of margins on the children.
+- Use small steps (`xl` and `2xl`, 7 and 10px) inside a group, and larger steps (`6xl` to `8xl`, 21 to 32px) between groups.
+- Keep the padding of a container equal on all sides, and the same across sibling containers.
+
+##### Prefer
+
+A small gap inside each group, and a larger gap between them.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Container padding="8xl" gap="8xl">
+<YStack gap="xl">
+<HeadingText level={5}>Build command</HeadingText>
+<BodyText color="subtle" paddingVertical={0}>
+Runs on every push.
+</BodyText>
+</YStack>
+<YStack gap="xl">
+<HeadingText level={5}>Output folder</HeadingText>
+<BodyText color="subtle" paddingVertical={0}>
+Holds the files to deploy.
+</BodyText>
+</YStack>
+</Container>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Equal or uneven gaps hide which text belongs together.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Container padding="4xl" gap="lg">
+<YStack gap="8xl">
+<HeadingText level={5}>Build command</HeadingText>
+<BodyText color="subtle" paddingVertical={0}>
+Runs on every push.
+</BodyText>
+</YStack>
+<YStack gap="xs">
+<HeadingText level={5}>Output folder</HeadingText>
+<BodyText color="subtle" paddingVertical={0}>
+Holds the files to deploy.
+</BodyText>
+</YStack>
+</Container>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Surfaces and Elevation
+
+A surface role says how close a layer is to the person. Move up one step for each layer, so depth has a meaning in light and dark modes.
+
+| Role       | Use it for                                    |
+| ---------- | --------------------------------------------- |
+| `sunken`   | Wells, tracks and inset areas                 |
+| `canvas`   | The page background                           |
+| `surface`  | Resting cards and controls                    |
+| `elevated` | Menus, popovers and dialogs                   |
+| `floating` | Transient content on top of an elevated layer |
+
+Keep shadows for content that floats above the page. For resting content, a border is enough. Do not nest more than two bordered containers.
+
+##### Prefer
+
+The inner layer is one step above the outer layer.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Container variant="canvas" padding="8xl">
+<Container variant="surface" padding="6xl">
+<BodyText>Nested content</BodyText>
+</Container>
+</Container>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not reverse the order, or use `floating` for resting content.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Container variant="floating" padding="8xl">
+<Container variant="sunken" padding="6xl">
+<BodyText>Nested content</BodyText>
+</Container>
+</Container>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Theming
+
+Design every screen for the light and dark modes, and for their dimmed and high contrast versions. Semantic tokens make this automatic.
+
+- Follow the system setting by default, and let people override it.
+- Check each screen in light and dark modes before you ship it. Do not invert colors by hand.
+- To change a theme, edit the token JSON or `razorwind.config.ts` and regenerate. Do not edit generated files.
+
+##### Prefer
+
+Token colors stay readable in every mode. Switch the mode of this page to compare.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Container variant="surface" padding="6xl">
+<BodyText color="ink">Changes saved</BodyText>
+</Container>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A fixed color that works in one mode only.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Container variant="surface" padding="6xl">
+<BodyText color="#3a3a3d">Changes saved</BodyText>
+</Container>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Typography
+
+Build hierarchy with the text components. They set the font family, size, weight and line height together, and keep long text readable.
+
+- Give each page one `title` heading, then step down one level at a time. Do not skip a level to get a smaller size.
+- Use the `base` heading variant for product interface and `editorial` for articles and marketing pages. Do not mix them in one view.
+- Keep running text between 45 and 75 characters per line, and align it to the start.
+- Use `BodyText` for paragraphs, and never go below 12px.
+
+##### Prefer
+
+Clear steps between the eyebrow, heading and body.
+
+<DesignGuideline.Preview theme="success">
+<YStack gap="lg" width="100%" maxWidth={460}>
+<EyebrowText>Release notes</EyebrowText>
+<HeadingText level={3}>Faster deployments</HeadingText>
+<BodyText color="subtle">
+Builds now reuse the cache from your last deployment, so most finish in
+under a minute.
+</BodyText>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not build hierarchy from one-off sizes and weights.
+
+<DesignGuideline.Preview theme="danger">
+<YStack gap="lg" width="100%" maxWidth={460}>
+<BodyText fontSize={13} fontWeight="bold">
+Release notes
+</BodyText>
+<BodyText fontSize={15} fontWeight="bold">
+Faster deployments
+</BodyText>
+<BodyText fontSize={14} fontWeight="bold">
+Builds now reuse the cache from your last deployment, so most finish in
+under a minute.
+</BodyText>
+</YStack>
+</DesignGuideline.Preview>
+
+### Patterns
+
+#### Empty States
+
+An empty view is a chance to explain what belongs there and how to start.
+
+- Say what the view will show, and offer one action that fills it.
+- After a search or filter without results, repeat the query and offer to clear it.
+- When everything is done, say so. That is a success, not a problem.
+- Do not show an empty state while data loads, or when loading failed.
+
+##### Prefer
+
+An explanation with a next step.
+
+<DesignGuideline.Preview theme="success">
+<Empty>
+<Empty.Header>
+<Empty.Media variant="icon">
+<Folder />
+</Empty.Media>
+<Empty.Title>No projects yet</Empty.Title>
+<Empty.Description>
+Projects hold your deployments and settings.
+</Empty.Description>
+</Empty.Header>
+<Empty.Content>
+<Button size="sm">
+<Button.Text>Create project</Button.Text>
+</Button>
+</Empty.Content>
+</Empty>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A dead end.
+
+<DesignGuideline.Preview theme="danger">
+<Empty>
+<Empty.Header>
+<Empty.Title>No data</Empty.Title>
+</Empty.Header>
+</Empty>
+</DesignGuideline.Preview>
+
+#### Error States
+
+When something fails, say what failed, keep the work of the person, and offer a way forward.
+
+- Limit the error to the part that failed. The rest of the page stays usable.
+- Offer to try again when that can help, and a contact when it cannot.
+- Put the error code in a detail that people can copy for support.
+- Do not show a stack trace or an exception name.
+
+##### Prefer
+
+A clear problem with a way to recover.
+
+<DesignGuideline.Preview theme="success">
+<ErrorState title="Your orders did not load">
+<ErrorState.Description>
+Check your connection, then try again.
+</ErrorState.Description>
+<ErrorState.Detail label="Error code:">ORD-1206</ErrorState.Detail>
+<ErrorState.Actions>
+<Button size="sm">
+<Button.Text>Try again</Button.Text>
+</Button>
+</ErrorState.Actions>
+</ErrorState>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A technical message without a next step.
+
+<DesignGuideline.Preview theme="danger">
+<BodyText>
+TypeError: Cannot read properties of undefined (reading 'orders')
+</BodyText>
+</DesignGuideline.Preview>
+
+#### Loading States
+
+Show that work started, and keep the page stable until it is done.
+
+| Wait                 | Show                                                                     |
+| -------------------- | ------------------------------------------------------------------------ |
+| Less than 1 second   | Nothing, or the pressed state of the control                             |
+| 1 to 10 seconds      | A `Skeleton` for content, or a `SubmitButton` or `Spinner` for an action |
+| More than 10 seconds | `Progress` with a description, and a way to cancel or leave              |
+
+Match the skeleton to the size of the content, so that nothing jumps. Keep old content visible while you refresh it.
+
+##### Prefer
+
+A skeleton with the shape of the content.
+
+<DesignGuideline.Preview theme="success">
+<XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
+<Skeleton shape="circle" size={48} />
+<YStack flex={1} gap="2xl">
+<Skeleton width="60%" />
+<Skeleton width="40%" height={12} />
+</YStack>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A lone spinner that hides what is coming.
+
+<DesignGuideline.Preview theme="danger">
+<Spinner size="large" />
+</DesignGuideline.Preview>
+
+#### Navigation
+
+People must always know where they are, where they can go and how to get back.
+
+- Use `NavigationSidebar` for a product with many sections, `NavigationHeader` for a site with a few, and `Breadcrumb` for pages three or more levels deep.
+- Mark the current page, and keep the navigation in the same place on every page.
+- Group related items, and name them with the words of the people who use them.
+- Give each navigation region its own `aria-label`.
+
+##### Prefer
+
+Grouped sections with a clear current page.
+
+<DesignGuideline.Preview theme="success" padding={0}>
+<img
+src={navigationPrefer}
+alt="A sidebar with the groups Workspace and Account. Each item has an icon and a short label, and Boards is marked as the current page."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A long flat list that does not show the current page.
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+<img
+src={navigationAvoid}
+alt="A sidebar with one flat list of eleven unclear items. No item is marked as the current page."
+style={{ display: "block", width: "100%", height: "auto" }}
+/>
+</DesignGuideline.Preview>
+
+#### Unavailable Actions
+
+Explain why an action is not available. A disabled control cannot explain itself.
+
+- If people can fix the cause, keep the action enabled and explain the problem when they press it.
+- If they cannot, disable the action and put the reason next to it as text.
+- Hide an action only when the person will never be able to use it.
+- Do not rely on a tooltip for the reason, because a disabled control may not receive focus.
+
+##### Prefer
+
+The reason is visible next to the action.
+
+<DesignGuideline.Preview theme="success">
+<YStack gap="xl" alignItems="center">
+<Button disabled={true} flexGrow={0}>
+<Button.Text>Invite member</Button.Text>
+</Button>
+<BodyText color="subtle">
+Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
+</BodyText>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+A disabled action without a reason.
+
+<DesignGuideline.Preview theme="danger">
+<Button disabled={true} flexGrow={0}>
+<Button.Text>Invite member</Button.Text>
+</Button>
+</DesignGuideline.Preview>
+
+#### Validation
+
+Help people to fix an answer when they are ready to hear it, next to the field that needs it.
+
+- Validate when people leave a field or submit the form, not while they type the first answer.
+- Remove the error as soon as the answer is valid.
+- Say how to fix the problem: "Enter a date after today", not "Invalid date".
+- Keep what people typed. After a failed submit, move focus to the first field with an error.
+- Do not disable the submit button to report a problem.
+
+##### Prefer
+
+The message says how to fix the answer.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Form name="validation-prefer" initialValues={{ email: "dana@example" }}>
+<Field
+name="email"
+defaultValue="dana@example"
+showErrorsBeforeSubmit={true}
+validate={{
+          onChange: [
+            () => [
+              {
+                message: "Add the end of the address, such as .com",
+                type: "danger"
+              }
+            ]
+          ]
+        }}>
+<Field.Label>Email</Field.Label>
+<Input>
+<Input.TextBox>
+<Input.TextBox.Value />
+</Input.TextBox>
+</Input>
+</Field>
+</Form>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+The message only says that the answer is wrong.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Form name="validation-avoid" initialValues={{ email: "dana@example" }}>
+<Field
+name="email"
+defaultValue="dana@example"
+showErrorsBeforeSubmit={true}
+validate={{
+          onChange: [() => [{ message: "Invalid input", type: "danger" }]]
+        }}>
+<Field.Label>Email</Field.Label>
+<Input>
+<Input.TextBox>
+<Input.TextBox.Value />
+</Input.TextBox>
+</Input>
+</Field>
+</Form>
+</YStack>
+</DesignGuideline.Preview>
+
+### Style Guide
+
+#### Action Labels
+
+Label an action with a verb and the thing it acts on. The label must make sense when it is read alone, because screen reader users often move from control to control.
+
+- Keep labels to one to three words.
+- Use the same verb through the whole flow: a "Publish" button leads to a "Published" message.
+- Use "Cancel" to leave without changes, and "Close" when there is nothing to lose.
+
+##### Prefer
+
+The label names the result.
+
+<DesignGuideline.Preview theme="success">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button flexGrow={0}>
+<Button.Text>Discard draft</Button.Text>
+</Button>
+<Button variant="primary" flexGrow={0}>
+<Button.Text>Publish post</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+The label only answers a question that people must read first.
+
+<DesignGuideline.Preview theme="danger">
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+<Button flexGrow={0}>
+<Button.Text>No</Button.Text>
+</Button>
+<Button variant="primary" flexGrow={0}>
+<Button.Text>OK</Button.Text>
+</Button>
+</XStack>
+</DesignGuideline.Preview>
+
+#### Capitalization
+
+Use sentence case for headings, buttons, labels, tabs and menu items. Capitalize only the first word and proper nouns. Sentence case is easier to scan and to translate.
+
+- Keep the capitals of product names and acronyms, such as "Cyclone UI" and "API".
+- Do not type text in all capitals. `EyebrowText` is the one style for short uppercase labels.
+- Leave the period off headings, labels and buttons. Use it in full sentences.
+
+##### Prefer
+
+Sentence case in the heading and the action.
+
+<DesignGuideline.Preview theme="success">
+<YStack width="100%" maxWidth={420}>
+<Card>
+<Card.Header>
+<Card.Header.Heading>Invite your team</Card.Header.Heading>
+</Card.Header>
+<Card.Body>Members can view and edit every project.</Card.Body>
+<Button size="sm">
+<Button.Text>Send invites</Button.Text>
+</Button>
+</Card>
+</YStack>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Title case and all capitals.
+
+<DesignGuideline.Preview theme="danger">
+<YStack width="100%" maxWidth={420}>
+<Card>
+<Card.Header>
+<Card.Header.Heading>Invite Your Team</Card.Header.Heading>
+</Card.Header>
+<Card.Body>Members Can View And Edit Every Project.</Card.Body>
+<Button size="sm">
+<Button.Text>SEND INVITES</Button.Text>
+</Button>
+</Card>
+</YStack>
+</DesignGuideline.Preview>
+
+#### Irreversible Actions
+
+Any button that triggers an irreversible action (such as "Remove", "Revoke" or "Block") uses the `danger` theme and opens a `warning` or `danger` themed `AlertDialog` when pressed. Make it extremely clear that the action cannot be undone, so that people proceed with caution.
+
+- Set the color with `theme="danger"`. `danger` is a theme, not a `variant`.
+- Name the item and the consequence in the dialog: "Delete Atlas?", not "Are you sure?".
+- Repeat the verb on the confirm button, and always offer **Cancel**.
+- If the action can be undone, skip the dialog and offer **Undo** instead.
+
+##### Prefer
+
+Style the action with the `danger` theme, and confirm it in an `AlertDialog`. Press the button to try it.
+
+<DesignGuideline.Preview theme="success">
+<AlertDialog theme="danger">
+<AlertDialog.Trigger asChild={true}>
+<Button variant="primary" theme="danger" flexGrow={0}>
+<Button.Text>Delete project</Button.Text>
+</Button>
+</AlertDialog.Trigger>
+<AlertDialog.Container>
+<AlertDialog.Container.Icon />
+<AlertDialog.Container.Content>
+<AlertDialog.Container.Content.Heading>
+Delete Atlas?
+</AlertDialog.Container.Content.Heading>
+<AlertDialog.Container.Content.Body>
+This deletes the project and its 24 deployments. You cannot undo this
+action.
+</AlertDialog.Container.Content.Body>
+<XStack gap="3xl" marginTop="3xl" width="100%" flexWrap="wrap">
+<AlertDialog.Container.Close>
+<AlertDialog.Container.Close.Text>
+Cancel
+</AlertDialog.Container.Close.Text>
+</AlertDialog.Container.Close>
+<AlertDialog.Container.Action>
+<AlertDialog.Container.Action.Text>
+Delete project
+</AlertDialog.Container.Action.Text>
+</AlertDialog.Container.Action>
+</XStack>
+</AlertDialog.Container.Content>
+</AlertDialog.Container>
+</AlertDialog>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not use the `base`, `brand` or any other theme for an irreversible action, and do not run it on the first press.
+
+<DesignGuideline.Preview theme="danger">
+<Button variant="primary" flexGrow={0}>
+<Button.Text>Delete project</Button.Text>
+</Button>
+</DesignGuideline.Preview>
+
+#### Voice and Tone
+
+Write interface text that is plain, specific and calm. People read it while they are trying to do something else.
+
+- Address the person as "you". Use the active voice and the present tense.
+- Lead with what happened, then say what to do next.
+- Do not blame the person, joke about a failure, or use exclamation marks for routine events.
+- Leave out internal terms, such as exception names. Put an error code in a secondary detail.
+
+##### Prefer
+
+Say what happened and how to recover.
+
+<DesignGuideline.Preview theme="success">
+<Alert type="danger">
+<Alert.Icon />
+<Alert.Content>
+<Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
+<Alert.Content.Body>
+Check the card number, or use a different card.
+</Alert.Content.Body>
+</Alert.Content>
+</Alert>
+</DesignGuideline.Preview>
+
+##### Avoid
+
+Do not make people decode the problem.
+
+<DesignGuideline.Preview theme="danger">
+<Alert type="danger">
+<Alert.Icon />
+<Alert.Content>
+<Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
+<Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
+</Alert.Content>
+</Alert>
+</DesignGuideline.Preview>
+
 <!-- razorwind configuration end -->

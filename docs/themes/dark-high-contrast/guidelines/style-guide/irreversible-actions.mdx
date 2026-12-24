@@ -1,0 +1,66 @@
+---
+title: "Irreversible Actions"
+description: 'Any button that triggers an irreversible action (such as "Remove", "Revoke" or "Block") uses the `danger` theme and opens a `warning` or `danger` themed `AlertDialog` when pressed. Make it extremely clear that the action cannot be undone, so that people proceed with caution.'
+---
+
+import { AlertDialog } from "@cyclone-ui/alert-dialog"
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { XStack } from "@tamagui/stacks"
+
+# Irreversible Actions
+
+Any button that triggers an irreversible action (such as "Remove", "Revoke" or "Block") uses the `danger` theme and opens a `warning` or `danger` themed `AlertDialog` when pressed. Make it extremely clear that the action cannot be undone, so that people proceed with caution.
+
+- Set the color with `theme="danger"`. `danger` is a theme, not a `variant`.
+- Name the item and the consequence in the dialog: "Delete Atlas?", not "Are you sure?".
+- Repeat the verb on the confirm button, and always offer **Cancel**.
+- If the action can be undone, skip the dialog and offer **Undo** instead.
+
+## Prefer
+
+Style the action with the `danger` theme, and confirm it in an `AlertDialog`. Press the button to try it.
+
+<DesignGuideline.Preview theme="success">
+  <AlertDialog theme="danger">
+    <AlertDialog.Trigger asChild={true}>
+      <Button variant="primary" theme="danger" flexGrow={0}>
+        <Button.Text>Delete project</Button.Text>
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Container>
+      <AlertDialog.Container.Icon />
+      <AlertDialog.Container.Content>
+        <AlertDialog.Container.Content.Heading>
+          Delete Atlas?
+        </AlertDialog.Container.Content.Heading>
+        <AlertDialog.Container.Content.Body>
+          This deletes the project and its 24 deployments. You cannot undo this
+          action.
+        </AlertDialog.Container.Content.Body>
+        <XStack gap="3xl" marginTop="3xl" width="100%" flexWrap="wrap">
+          <AlertDialog.Container.Close>
+            <AlertDialog.Container.Close.Text>
+              Cancel
+            </AlertDialog.Container.Close.Text>
+          </AlertDialog.Container.Close>
+          <AlertDialog.Container.Action>
+            <AlertDialog.Container.Action.Text>
+              Delete project
+            </AlertDialog.Container.Action.Text>
+          </AlertDialog.Container.Action>
+        </XStack>
+      </AlertDialog.Container.Content>
+    </AlertDialog.Container>
+  </AlertDialog>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Do not use the `base`, `brand` or any other theme for an irreversible action, and do not run it on the first press.
+
+<DesignGuideline.Preview theme="danger">
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Delete project</Button.Text>
+  </Button>
+</DesignGuideline.Preview>

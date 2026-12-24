@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import dialogsAvoid from "../../../../../assets/guidelines/dialogs-avoid.webp"
+import dialogsPrefer from "../../../../../assets/guidelines/dialogs-prefer.webp"
+
+<Meta title="Cyclone UI/Guidelines/Components/Dialogs" />
+
+# Dialogs
+
+A dialog stops everything else, so use it only when people must decide or finish a short task before they continue.
+
+- Use `AlertDialog` to confirm a risky action, `Dialog` for a short task, `Drawer` or `Sheet` for details next to the page, and `Popover` for small, optional content.
+- Put the question in the heading and the consequence in the body.
+- Name the action on the button, and always offer a way out. Escape must close the dialog.
+- Do not open a dialog from a dialog, or without an action from the person.
+
+## Prefer
+
+A specific question, its consequence and named actions.
+
+<DesignGuideline.Preview theme="success" padding={0}>
+  <img
+    src={dialogsPrefer}
+    alt="A dialog titled Remove Dana from Atlas, with the consequence and the buttons Cancel and Remove member."
+    style={{ display: "block", width: "100%", height: "auto" }}
+  />
+</DesignGuideline.Preview>
+
+## Avoid
+
+A vague question with generic buttons.
+
+<DesignGuideline.Preview theme="danger" padding={0}>
+  <img
+    src={dialogsAvoid}
+    alt="A dialog titled Are you sure, with the text This action will be performed and the buttons No and Yes."
+    style={{ display: "block", width: "100%", height: "auto" }}
+  />
+</DesignGuideline.Preview>

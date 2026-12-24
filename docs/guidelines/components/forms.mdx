@@ -1,0 +1,63 @@
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Field } from "@cyclone-ui/field"
+import { Form } from "@cyclone-ui/form"
+import { Input } from "@cyclone-ui/input"
+import { YStack } from "@tamagui/stacks"
+
+# Forms
+
+Ask only for what you need now, and make each answer easy to give.
+
+## Content
+
+- Give every control a visible `Field.Label`. In a text box, the label floats above the value. Set `variant="above"` on the label when the field also shows a placeholder.
+- Use a placeholder for an example only.
+- Use one column, in the order in which people think about the answers.
+- Put format rules in `Field.Details`, where people see them before they type.
+- Mark required fields with `required`. If most are required, mark the optional ones in the label.
+- Set `autoComplete` and the right input component, such as `PasswordInput` or `PhoneNumberInput`.
+
+## Prefer
+
+A lasting label, with help next to the field.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={420}>
+    <Form name="forms-prefer" initialValues={{ email: "" }}>
+      <Field name="email">
+        <Field.Label variant="above">Work email</Field.Label>
+        <Input>
+          <Input.TextBox>
+            <Input.TextBox.Value
+              autoComplete="email"
+              placeholder="dana@example.com"
+            />
+          </Input.TextBox>
+        </Input>
+        <Field.Details>We send the invoice to this address.</Field.Details>
+      </Field>
+    </Form>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+A placeholder as the label. It disappears when people type.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={420}>
+    <Form name="forms-avoid" initialValues={{ email: "" }}>
+      <Field name="email">
+        <Input>
+          <Input.TextBox>
+            <Input.TextBox.Value placeholder="Work email" />
+          </Input.TextBox>
+        </Input>
+      </Field>
+    </Form>
+  </YStack>
+</DesignGuideline.Preview>

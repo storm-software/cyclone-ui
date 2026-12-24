@@ -1,0 +1,78 @@
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Field } from "@cyclone-ui/field"
+import { Form } from "@cyclone-ui/form"
+import { Input } from "@cyclone-ui/input"
+import { YStack } from "@tamagui/stacks"
+
+# Validation
+
+Help people to fix an answer when they are ready to hear it, next to the field that needs it.
+
+## Content
+
+- Validate when people leave a field or submit the form, not while they type the first answer.
+- Remove the error as soon as the answer is valid.
+- Say how to fix the problem: "Enter a date after today", not "Invalid date".
+- Keep what people typed. After a failed submit, move focus to the first field with an error.
+- Do not disable the submit button to report a problem.
+
+## Prefer
+
+The message says how to fix the answer.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={420}>
+    <Form name="validation-prefer" initialValues={{ email: "dana@example" }}>
+      <Field
+        name="email"
+        defaultValue="dana@example"
+        showErrorsBeforeSubmit={true}
+        validate={{
+          onChange: [
+            () => [
+              {
+                message: "Add the end of the address, such as .com",
+                type: "danger"
+              }
+            ]
+          ]
+        }}>
+        <Field.Label>Email</Field.Label>
+        <Input>
+          <Input.TextBox>
+            <Input.TextBox.Value />
+          </Input.TextBox>
+        </Input>
+      </Field>
+    </Form>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+The message only says that the answer is wrong.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={420}>
+    <Form name="validation-avoid" initialValues={{ email: "dana@example" }}>
+      <Field
+        name="email"
+        defaultValue="dana@example"
+        showErrorsBeforeSubmit={true}
+        validate={{
+          onChange: [() => [{ message: "Invalid input", type: "danger" }]]
+        }}>
+        <Field.Label>Email</Field.Label>
+        <Input>
+          <Input.TextBox>
+            <Input.TextBox.Value />
+          </Input.TextBox>
+        </Input>
+      </Field>
+    </Form>
+  </YStack>
+</DesignGuideline.Preview>

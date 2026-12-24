@@ -1,0 +1,60 @@
+---
+title: "Guidelines"
+description: "Style guidelines for the Cyclone UI (Dark High Contrast)."
+---
+
+# Guidelines
+
+37 guidelines in the design system.
+
+## Accessibility
+
+- [Accessible Names](./guidelines/accessibility/accessible-names.mdx) — Every control and meaningful image needs a name that assistive technology can announce.
+- [Color Contrast](./guidelines/accessibility/color-contrast.mdx) — Text and controls must be readable in bright light, on a poor screen and with low vision. Meet WCAG 2.2 level AA as a minimum.
+- [Keyboard and Focus](./guidelines/accessibility/keyboard-and-focus.mdx) — Everything that works with a pointer must work with a keyboard, and people must always see where they are.
+- [Status Beyond Color](./guidelines/accessibility/status-beyond-color.mdx) — Never use color as the only sign of a status. Some people do not see the difference, and color is lost in print and to screen readers.
+- [Touch Targets](./guidelines/accessibility/touch-targets.mdx) — Make targets easy to hit with a thumb, on a moving train or with a tremor.
+
+## Components
+
+- [Alerts and Messages](./guidelines/components/alerts-and-messages.mdx) — Match the interruption to the importance of the message, and show it close to what it is about.
+- [Buttons](./guidelines/components/buttons.mdx) — A button runs an action. Its variant shows how important the action is next to the others in the same view.
+- [Cards](./guidelines/components/cards.mdx) — A card groups the content and actions of one subject, so that people can compare subjects or pick one.
+- [Charts](./guidelines/components/charts.mdx) — A chart answers one question. Choose the form that makes the answer visible, and say the answer in its title.
+- [Dialogs](./guidelines/components/dialogs.mdx) — A dialog stops everything else, so use it only when people must decide or finish a short task before they continue.
+- [Forms](./guidelines/components/forms.mdx) — Ask only for what you need now, and make each answer easy to give.
+- [Links](./guidelines/components/links.mdx) — A link goes to another place. Its text says where.
+- [Selection Controls](./guidelines/components/selection-controls.mdx) — Pick the control by how many options there are, and by when the choice takes effect.
+- [Tables](./guidelines/components/tables.mdx) — Use a table when people compare items across the same attributes. Use a list or cards when they read one item at a time.
+- [Tabs](./guidelines/components/tabs.mdx) — Tabs switch between views of the same subject. People can open them in any order.
+- [Tags and Badges](./guidelines/components/tags-and-badges.mdx) — A `Tag` labels an item with a word. A `Badge` puts a count or a dot on another element.
+- [Tooltips](./guidelines/components/tooltips.mdx) — A tooltip adds a short hint to a control. The interface must still work for people who never see it.
+
+## Foundations
+
+- [Color](./guidelines/foundations/color.mdx) — Choose a color by its role, not by how it looks. Semantic tokens and themes keep their meaning in every color mode. Raw values do not.
+- [Icons](./guidelines/foundations/icons.mdx) — Icons help people to find an action again. They support a label and rarely replace it.
+- [Layout](./guidelines/foundations/layout.mdx) — Arrange a page so that people see its purpose first, its main content second and everything else after that.
+- [Motion](./guidelines/foundations/motion.mdx) — Motion explains a change: where something came from, or that work continues. If an animation explains nothing, remove it.
+- [Responsive Design](./guidelines/foundations/responsive-design.mdx) — Design for the smallest screen first, then use extra room to show more. Every task must be possible on every screen size.
+- [Shape](./guidelines/foundations/shape.mdx) — Corner radius identifies the kind of element. Use the semantic radius tokens, which components already apply.
+- [Spacing](./guidelines/foundations/spacing.mdx) — Space shows what belongs together. Put less space inside a group than between groups, and take every value from the spacing scale.
+- [Surfaces and Elevation](./guidelines/foundations/surfaces-and-elevation.mdx) — A surface role says how close a layer is to the person. Move up one step for each layer, so depth has a meaning in light and dark modes.
+- [Theming](./guidelines/foundations/theming.mdx) — Design every screen for the light and dark modes, and for their dimmed and high contrast versions. Semantic tokens make this automatic.
+- [Typography](./guidelines/foundations/typography.mdx) — Build hierarchy with the text components. They set the font family, size, weight and line height together, and keep long text readable.
+
+## Patterns
+
+- [Empty States](./guidelines/patterns/empty-states.mdx) — An empty view is a chance to explain what belongs there and how to start.
+- [Error States](./guidelines/patterns/error-states.mdx) — When something fails, say what failed, keep the work of the person, and offer a way forward.
+- [Loading States](./guidelines/patterns/loading-states.mdx) — Show that work started, and keep the page stable until it is done.
+- [Navigation](./guidelines/patterns/navigation.mdx) — People must always know where they are, where they can go and how to get back.
+- [Unavailable Actions](./guidelines/patterns/unavailable-actions.mdx) — Explain why an action is not available. A disabled control cannot explain itself.
+- [Validation](./guidelines/patterns/validation.mdx) — Help people to fix an answer when they are ready to hear it, next to the field that needs it.
+
+## Style Guide
+
+- [Action Labels](./guidelines/style-guide/action-labels.mdx) — Label an action with a verb and the thing it acts on. The label must make sense when it is read alone, because screen reader users often move from control to control.
+- [Capitalization](./guidelines/style-guide/capitalization.mdx) — Use sentence case for headings, buttons, labels, tabs and menu items. Capitalize only the first word and proper nouns. Sentence case is easier to scan and to translate.
+- [Irreversible Actions](./guidelines/style-guide/irreversible-actions.mdx) — Any button that triggers an irreversible action (such as "Remove", "Revoke" or "Block") uses the `danger` theme and opens a `warning` or `danger` themed `AlertDialog` when pressed. Make it extremely clear that the action cannot be undone, so that people proceed with caution.
+- [Voice and Tone](./guidelines/style-guide/voice-and-tone.mdx) — Write interface text that is plain, specific and calm. People read it while they are trying to do something else.

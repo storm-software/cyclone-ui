@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { XStack } from "@tamagui/stacks"
+
+<Meta title="Cyclone UI/Guidelines/Accessibility/Touch Targets" />
+
+# Touch Targets
+
+Make targets easy to hit with a thumb, on a moving train or with a tremor.
+
+- On touch screens, aim for a target of at least 44 by 44px. The `lg` control size is 52px high.
+- Use the `md` size (42px) by default, and `sm` (32px) only in dense, pointer-first views such as tables.
+- Never go below 24 by 24px, the WCAG 2.2 level AA minimum.
+- Leave at least 8px between targets, and more next to a destructive action.
+
+## Prefer
+
+Large targets with space between them.
+
+<DesignGuideline.Preview theme="success">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Button size="lg" flexGrow={0}>
+      <Button.Text>Decline</Button.Text>
+    </Button>
+    <Button size="lg" variant="primary" flexGrow={0}>
+      <Button.Text>Accept</Button.Text>
+    </Button>
+  </XStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Small targets that touch each other.
+
+<DesignGuideline.Preview theme="danger">
+  <XStack justifyContent="center">
+    <Button size="5xl" flexGrow={0}>
+      <Button.Text>Decline</Button.Text>
+    </Button>
+    <Button size="5xl" variant="primary" flexGrow={0}>
+      <Button.Text>Accept</Button.Text>
+    </Button>
+  </XStack>
+</DesignGuideline.Preview>

@@ -1,0 +1,47 @@
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { XStack } from "@tamagui/stacks"
+
+# Action Labels
+
+Label an action with a verb and the thing it acts on. The label must make sense when it is read alone, because screen reader users often move from control to control.
+
+## Content
+
+- Keep labels to one to three words.
+- Use the same verb through the whole flow: a "Publish" button leads to a "Published" message.
+- Use "Cancel" to leave without changes, and "Close" when there is nothing to lose.
+
+## Prefer
+
+The label names the result.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Button flexGrow={0}>
+      <Button.Text>Discard draft</Button.Text>
+    </Button>
+    <Button variant="primary" flexGrow={0}>
+      <Button.Text>Publish post</Button.Text>
+    </Button>
+  </XStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+The label only answers a question that people must read first.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+    <Button flexGrow={0}>
+      <Button.Text>No</Button.Text>
+    </Button>
+    <Button variant="primary" flexGrow={0}>
+      <Button.Text>OK</Button.Text>
+    </Button>
+  </XStack>
+</DesignGuideline.Preview>

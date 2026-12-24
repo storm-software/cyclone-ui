@@ -186,6 +186,7 @@ catalog:
   "@opentelemetry/api": ^1.10.0
   motion: ^11.18.2
   next: ^16.5.3
+  remark-gfm: ^4.0.1
   sherif: ^1.13.0
   storybook: ^10.6.11
   tailwindcss: 4.3.0

@@ -1,0 +1,35 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { BodyText } from "@cyclone-ui/body-text"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Link } from "@cyclone-ui/link"
+
+<Meta title="Cyclone UI/Guidelines/Components/Links" />
+
+# Links
+
+A link goes to another place. Its text says where.
+
+- Write link text that makes sense out of context. Do not use "click here" or a bare URL.
+- Keep links inside a paragraph underlined.
+- Open links in the same tab. If one must open a new tab, say so.
+- Use a `Button` when the press changes data.
+
+## Prefer
+
+The link text names the destination.
+
+<DesignGuideline.Preview theme="success">
+  <BodyText>
+    Learn how to rotate a key in the <Link href="#">API key guide</Link>.
+  </BodyText>
+</DesignGuideline.Preview>
+
+## Avoid
+
+The link text says nothing about the destination.
+
+<DesignGuideline.Preview theme="danger">
+  <BodyText>
+    To learn how to rotate a key, <Link href="#">click here</Link>.
+  </BodyText>
+</DesignGuideline.Preview>

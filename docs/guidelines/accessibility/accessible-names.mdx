@@ -1,0 +1,47 @@
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Search } from "@cyclone-ui/icons"
+
+# Accessible Names
+
+Every control and meaningful image needs a name that assistive technology can announce.
+
+## Content
+
+- Prefer visible text. Use `aria-label` only when there is none, as on an icon-only button.
+- Start the accessible name with the visible label, so that voice control users can say what they see.
+- Give form controls a `Field.Label`. A placeholder is not a label.
+- Describe the purpose of an image in `alt`, and use an empty `alt` for decoration.
+- Use `VisuallyHidden` for context that is clear on screen but not when it is read aloud.
+
+## Prefer
+
+An icon-only button with a name.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <Button
+    circular={true}
+    variant="ghost"
+    flexGrow={0}
+    aria-label="Search projects">
+    <Button.Icon>
+      <Search />
+    </Button.Icon>
+  </Button>
+</DesignGuideline.Preview>
+
+## Avoid
+
+The same button without a name. A screen reader only says "button".
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <Button circular={true} variant="ghost" flexGrow={0}>
+    <Button.Icon>
+      <Search />
+    </Button.Icon>
+  </Button>
+</DesignGuideline.Preview>

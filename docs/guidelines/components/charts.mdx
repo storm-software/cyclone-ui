@@ -1,0 +1,75 @@
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { LineChart } from "@cyclone-ui/line-chart"
+import { YStack } from "@tamagui/stacks"
+
+export const visits = [
+  { month: "Jan", web: 120, mobile: 80, docs: 60, api: 95 },
+  { month: "Feb", web: 160, mobile: 95, docs: 90, api: 70 },
+  { month: "Mar", web: 150, mobile: 130, docs: 75, api: 110 },
+  { month: "Apr", web: 210, mobile: 170, docs: 100, api: 85 },
+  { month: "May", web: 240, mobile: 190, docs: 80, api: 130 }
+]
+
+# Charts
+
+A chart answers one question. Choose the form that makes the answer visible, and say the answer in its title.
+
+## Content
+
+| Question                         | Chart                                        |
+| -------------------------------- | -------------------------------------------- |
+| How does it change over time?    | `LineChart`, or `AreaChart` for one total    |
+| Which one is larger?             | `BarChart`, with an axis that starts at zero |
+| What are the parts of the whole? | `PieChart`, for up to five parts             |
+| How close is it to the target?   | `Progress` or `RadialChart`                  |
+
+Use up to four series. Tell them apart with a legend and line styles as well as color, use the theme colors of the chart, and give the data as text or a table too.
+
+## Prefer
+
+Two labeled series with different line styles.
+
+### Content
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={560}>
+    <LineChart
+      data={visits}
+      xDataKey="month"
+      config={{ web: { label: "Web" }, mobile: { label: "Mobile" } }}>
+      <LineChart.XAxis dataKey="month" />
+      <LineChart.YAxis />
+      <LineChart.Line dataKey="web" />
+      <LineChart.Line dataKey="mobile" strokeVariant="dashed" />
+      <LineChart.Tooltip />
+      <LineChart.Legend />
+    </LineChart>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Many similar lines without a legend.
+
+### Content
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={560}>
+    <LineChart
+      data={visits}
+      xDataKey="month"
+      config={{
+        web: { label: "web" },
+        mobile: { label: "mobile" },
+        docs: { label: "docs" },
+        api: { label: "api" }
+      }}>
+      <LineChart.XAxis dataKey="month" />
+      <LineChart.YAxis />
+      <LineChart.Line dataKey="web" />
+      <LineChart.Line dataKey="mobile" />
+      <LineChart.Line dataKey="docs" />
+      <LineChart.Line dataKey="api" />
+    </LineChart>
+  </YStack>
+</DesignGuideline.Preview>

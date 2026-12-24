@@ -1,0 +1,42 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { BodyText } from "@cyclone-ui/body-text"
+import { Button } from "@cyclone-ui/button"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Link } from "@cyclone-ui/link"
+import { YStack } from "@tamagui/stacks"
+
+<Meta title="Cyclone UI/Guidelines/Patterns/Unavailable Actions" />
+
+# Unavailable Actions
+
+Explain why an action is not available. A disabled control cannot explain itself.
+
+- If people can fix the cause, keep the action enabled and explain the problem when they press it.
+- If they cannot, disable the action and put the reason next to it as text.
+- Hide an action only when the person will never be able to use it.
+- Do not rely on a tooltip for the reason, because a disabled control may not receive focus.
+
+## Prefer
+
+The reason is visible next to the action.
+
+<DesignGuideline.Preview theme="success">
+  <YStack gap="xl" alignItems="center">
+    <Button disabled={true} flexGrow={0}>
+      <Button.Text>Invite member</Button.Text>
+    </Button>
+    <BodyText color="subtle">
+      Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
+    </BodyText>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+A disabled action without a reason.
+
+<DesignGuideline.Preview theme="danger">
+  <Button disabled={true} flexGrow={0}>
+    <Button.Text>Invite member</Button.Text>
+  </Button>
+</DesignGuideline.Preview>

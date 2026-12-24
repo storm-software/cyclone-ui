@@ -1,0 +1,49 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { BodyText } from "@cyclone-ui/body-text"
+import { Container } from "@cyclone-ui/container"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { YStack } from "@tamagui/stacks"
+
+<Meta title="Cyclone UI/Guidelines/Foundations/Surfaces and Elevation" />
+
+# Surfaces and Elevation
+
+A surface role says how close a layer is to the person. Move up one step for each layer, so depth has a meaning in light and dark modes.
+
+| Role       | Use it for                                    |
+| ---------- | --------------------------------------------- |
+| `sunken`   | Wells, tracks and inset areas                 |
+| `canvas`   | The page background                           |
+| `surface`  | Resting cards and controls                    |
+| `elevated` | Menus, popovers and dialogs                   |
+| `floating` | Transient content on top of an elevated layer |
+
+Keep shadows for content that floats above the page. For resting content, a border is enough. Do not nest more than two bordered containers.
+
+## Prefer
+
+The inner layer is one step above the outer layer.
+
+<DesignGuideline.Preview theme="success">
+  <YStack width="100%" maxWidth={420}>
+    <Container variant="canvas" padding="8xl">
+      <Container variant="surface" padding="6xl">
+        <BodyText>Nested content</BodyText>
+      </Container>
+    </Container>
+  </YStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+Do not reverse the order, or use `floating` for resting content.
+
+<DesignGuideline.Preview theme="danger">
+  <YStack width="100%" maxWidth={420}>
+    <Container variant="floating" padding="8xl">
+      <Container variant="sunken" padding="6xl">
+        <BodyText>Nested content</BodyText>
+      </Container>
+    </Container>
+  </YStack>
+</DesignGuideline.Preview>

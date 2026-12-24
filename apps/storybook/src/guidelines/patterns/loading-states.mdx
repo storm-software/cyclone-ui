@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Skeleton } from "@cyclone-ui/skeleton"
+import { Spinner } from "@cyclone-ui/spinner"
+import { XStack, YStack } from "@tamagui/stacks"
+
+<Meta title="Cyclone UI/Guidelines/Patterns/Loading States" />
+
+# Loading States
+
+Show that work started, and keep the page stable until it is done.
+
+| Wait                 | Show                                                                     |
+| -------------------- | ------------------------------------------------------------------------ |
+| Less than 1 second   | Nothing, or the pressed state of the control                             |
+| 1 to 10 seconds      | A `Skeleton` for content, or a `SubmitButton` or `Spinner` for an action |
+| More than 10 seconds | `Progress` with a description, and a way to cancel or leave              |
+
+Match the skeleton to the size of the content, so that nothing jumps. Keep old content visible while you refresh it.
+
+## Prefer
+
+A skeleton with the shape of the content.
+
+<DesignGuideline.Preview theme="success">
+  <XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
+    <Skeleton shape="circle" size={48} />
+    <YStack flex={1} gap="2xl">
+      <Skeleton width="60%" />
+      <Skeleton width="40%" height={12} />
+    </YStack>
+  </XStack>
+</DesignGuideline.Preview>
+
+## Avoid
+
+A lone spinner that hides what is coming.
+
+<DesignGuideline.Preview theme="danger">
+  <Spinner size="large" />
+</DesignGuideline.Preview>
