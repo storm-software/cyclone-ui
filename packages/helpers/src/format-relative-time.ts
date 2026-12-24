@@ -47,8 +47,19 @@ export const formatRelativeTime = (
     ([, unitSeconds]) => Math.abs(seconds) >= unitSeconds
   ) ?? ["second", 1];
 
+  const value = Math.round(seconds / unitSeconds);
+
+  // Hermes (React Native) has no `Intl.RelativeTimeFormat`.
+  // ponytail: English only there; add the FormatJS polyfill for other locales.
+  if (typeof Intl.RelativeTimeFormat !== "function") {
+    const count = Math.abs(value);
+    const amount = `${count} ${unit}${count === 1 ? "" : "s"}`;
+
+    return count === 0 ? "now" : value < 0 ? `${amount} ago` : `in ${amount}`;
+  }
+
   return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(
-    Math.round(seconds / unitSeconds),
+    value,
     unit
   );
 };

@@ -19,7 +19,7 @@
 "use client";
 
 import type { GetProps } from "@tamagui/core";
-import { createStyledHOC, styled, View } from "@tamagui/core";
+import { createStyledHOC, isWeb, styled, View } from "@tamagui/core";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 const REDACTION_DELAY = 200;
@@ -44,7 +44,8 @@ const getBrowserWindow = () =>
 const subscribeToReducedMotion = (onStoreChange: () => void) => {
   const mediaQuery = getBrowserWindow()?.matchMedia?.(reducedMotionMediaQuery);
 
-  if (!mediaQuery) {
+  // Native's `matchMedia` stand-in has no events.
+  if (!isWeb || !mediaQuery) {
     return () => {};
   }
 

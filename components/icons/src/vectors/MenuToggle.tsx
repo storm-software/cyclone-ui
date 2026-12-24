@@ -19,10 +19,10 @@
 "use client";
 
 import type { IconProps } from "@tamagui/helpers-icon";
-import { useCurrentColor } from "@tamagui/helpers-tamagui";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { memo, useEffect, useState } from "react";
 import { Path, Svg } from "react-native-svg";
+import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
 
@@ -67,7 +67,7 @@ const Icon = ({
   closedGap = 6,
   ...props
 }: ThemedIconBodyProps<MenuToggleProps>) => {
-  const color = useCurrentColor((props.color || "on-primary") as any);
+  const color = useIconColor((props.color || "on-primary") as string);
 
   // Both values animate from wherever they currently are, so changing state
   // mid-animation reverses smoothly instead of jumping.

@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import type { CodeBlockProps } from "@cyclone-ui/code-block";
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import type { ToolApproval, ToolState } from "@cyclone-ui/confirmation";
 import {
   AlertCircle,
@@ -231,7 +231,7 @@ const ToolCode = forwardRef<
         width="100%"
         whiteSpace="pre-wrap"
         wordBreak="break-word">
-        <code>{children}</code>
+        <CodeElement>{children}</CodeElement>
       </Pre>
     </CodeBlock>
   </View>

@@ -19,9 +19,14 @@
 "use client";
 
 import { getSpaced } from "@cyclone-ui/helpers";
-import { BackgroundNoise } from "@cyclone-ui/icons/vectors";
 import type { GetProps, SizeTokens, TamaguiElement } from "@tamagui/core";
-import { createStyledHOC, styled, useThemeName, View } from "@tamagui/core";
+import {
+  createStyledHOC,
+  isWeb,
+  styled,
+  useThemeName,
+  View
+} from "@tamagui/core";
 import type { Ref } from "react";
 import { createContext, use } from "react";
 
@@ -49,6 +54,13 @@ export const containerVariants = {
 
   tertiary: {
     backgroundColor: "surface",
+    borderWidth: 1,
+    borderColor: "hairline"
+  },
+
+  // Hovers in `Button`'s ghost shade.
+  quaternary: {
+    backgroundColor: "transparent",
     borderWidth: 1,
     borderColor: "hairline"
   },
@@ -93,6 +105,16 @@ export const containerVariants = {
 export type ContainerVariant = keyof typeof containerVariants;
 
 /**
+ * The variants of the components that draw their surface with a `Container`.
+ * The neutral ones (`sunken`, `canvas`, `surface`, `elevated`, `floating`) are
+ * only for `Container` itself.
+ */
+export type ContainerSurfaceVariant = Exclude<
+  ContainerVariant,
+  "sunken" | "canvas" | "surface" | "elevated" | "floating"
+>;
+
+/**
  * The `boxShadow` of each `shadowStyle`, for a component that draws its
  * `ContainerBackground` inside a frame that clips its overflow (and so the
  * layer's shadow), and puts the shadow on that frame instead.
@@ -114,16 +136,10 @@ export type ContainerShadowStyle = keyof typeof containerShadows;
  */
 export interface ContainerSurfaceProps {
   /** The surface's background and border; see `Container`'s variants. */
-  variant?: ContainerVariant;
+  variant?: ContainerSurfaceVariant;
 
   /** The surface's shadow. */
   shadowStyle?: ContainerShadowStyle;
-
-  /** Turn the background into translucent frosted glass. */
-  glass?: boolean;
-
-  /** Overlay a fine film grain on the background. */
-  noise?: boolean;
 
   /** Draw the border in the `primary` color. */
   accented?: boolean;
@@ -225,19 +241,6 @@ const ContainerFrame = styled(View, {
       }
     },
 
-    // Frosted glass. `Container` swaps the variant's background for a
-    // translucent copy of it, which this blurs whatever is behind.
-    glass: {
-      true: {
-        backdropFilter: "blur(24px) saturate(160%)",
-        // light catching the top edge of the pane
-        backgroundImage:
-          "linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0))",
-        borderColor: "rgb(255 255 255 / 0.1)"
-      }
-    },
-
-    // Declared after `glass` so it overrides the glass border color.
     accented: {
       true: {
         borderColor: "primary"
@@ -251,7 +254,6 @@ const ContainerFrame = styled(View, {
     size: true,
     circular: false,
     tight: false,
-    glass: false,
     accented: false
   }
 });
@@ -262,34 +264,16 @@ type ContainerFrameProps = GetProps<typeof ContainerFrame>;
 // `<Theme>` around the result, so the active theme is only readable from a
 // component rendered inside that wrapper.
 const ContainerSurface = (
-  props: ContainerFrameProps & { ref?: Ref<TamaguiElement>; noise?: boolean }
+  props: ContainerFrameProps & { ref?: Ref<TamaguiElement> }
 ) => {
-  const { children, noise, ...frameProps } = props;
+  const { children, ...frameProps } = props;
   const foreground = getContainerForeground(
     props.variant as ContainerVariant,
     useThemeName()
   );
 
   return (
-    <ContainerFrame
-      {...frameProps}
-      // `zIndex: 0` makes the frame a stacking context, so the noise's
-      // negative `zIndex` paints above the frame's background but below the
-      // in-flow children; `overflow` clips the noise to the rounded frame.
-      {...(noise && { position: "relative", overflow: "hidden", zIndex: 0 })}>
-      {noise && (
-        // The blend mode sits on this layer, not the SVG: the layer's `zIndex`
-        // makes it a stacking context, which would isolate a blend inside it.
-        <View
-          position="absolute"
-          inset={0}
-          zIndex={-1}
-          pointerEvents="none"
-          mixBlendMode="hard-light"
-          opacity={0.12}>
-          <BackgroundNoise />
-        </View>
-      )}
+    <ContainerFrame {...frameProps}>
       <ContainerForegroundContext.Provider value={foreground}>
         {children}
       </ContainerForegroundContext.Provider>
@@ -325,8 +309,6 @@ export const Container = createStyledHOC(
       shadowStyle = "none",
       circular = false,
       tight = false,
-      glass = false,
-      noise = false,
       accented = false,
       hovered = false,
       hoverGroup,
@@ -334,7 +316,6 @@ export const Container = createStyledHOC(
       children,
       ...props
     }: ContainerFrameProps & {
-      noise?: boolean;
       /** Show the variant's hovered background, e.g. while a parent is hovered. */
       hovered?: boolean;
       /**
@@ -346,18 +327,19 @@ export const Container = createStyledHOC(
     },
     forwardedRef
   ) => {
-    const tint = (color: string) => (glass ? `${color}/60` : color);
     const resting = getBackground(variant as ContainerVariant);
+    const hover =
+      variant === "quaternary"
+        ? "secondary-active/75"
+        : resting && `${resting}-hovered`;
 
-    const background = !resting
+    const background = !hover
       ? undefined
       : hovered
-        ? tint(`${resting}-hovered`)
+        ? hover
         : hoverGroup
-          ? `${tint(resting)} group-hover/${hoverGroup}:${tint(`${resting}-hovered`)}`
-          : glass
-            ? tint(resting)
-            : undefined;
+          ? `${resting ?? "transparent"} group-hover/${hoverGroup}:${hover}`
+          : undefined;
 
     return (
       <ContainerGroup
@@ -372,9 +354,7 @@ export const Container = createStyledHOC(
           shadowStyle={shadowStyle}
           circular={circular}
           tight={tight}
-          glass={glass}
           accented={accented}
-          noise={noise}
           borderRadius={borderRadius}
           {...(background && { backgroundColor: background })}>
           {children}
@@ -408,12 +388,14 @@ export const ContainerBackground = ({ shadowStyle, ...props }: ContainerProps) =
     inset={0}
     zIndex={-1}
     pointerEvents="none"
-    borderRadius="inherit"
+    borderRadius={isWeb ? "inherit" : undefined}
     aria-hidden={true}>
     <Container
       tight={true}
       flexGrow={1}
-      borderRadius="inherit"
+      // Native has no `inherit`, which made the layer square; without it the
+      // layer has the container's own radius.
+      {...(isWeb && { borderRadius: "inherit" })}
       {...props}
       shadowStyle={shadowStyle === "flat" ? "flat" : "none"}
     />

@@ -22,7 +22,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import type {
   ContainerSurfaceProps,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -40,7 +40,9 @@ import { useAdaptTarget, useAdaptTargetScope } from "@tamagui/adapt";
 import {
   Dialog as TamaguiDialog,
   DialogContent as TamaguiDialogContent,
-  DialogOverlay as TamaguiDialogOverlay
+  DialogOverlay as TamaguiDialogOverlay,
+  DialogPortalFrame as TamaguiDialogPortalFrame,
+  useDialogContext as useTamaguiDialogContext
 } from "@tamagui/dialog";
 import { withStaticProperties } from "@tamagui/helpers";
 import { XStack, YStack } from "@tamagui/stacks";
@@ -54,11 +56,11 @@ import {
   useState,
   useSyncExternalStore
 } from "react";
-import { PanResponder, Platform } from "react-native";
+import { Modal, PanResponder, Platform } from "react-native";
 
 export type SheetDirection = "top" | "right" | "bottom" | "left";
 export type SheetSize = "xs" | "sm" | "md" | "lg";
-export type SheetVariant = ContainerVariant;
+export type SheetVariant = ContainerSurfaceVariant;
 
 const sheetSizeStyles: Record<
   SheetDirection,
@@ -124,24 +126,20 @@ const sheetSurfaceStyles = {
   borderColor: "transparent"
 };
 
-// Without a `variant`, `glass`, `noise` or `accented`, the sheet keeps its
-// borderless `elevated` surface and needs no `Container`.
+// Without a `variant` or `accented`, the sheet keeps its borderless
+// `elevated` surface and needs no `Container`.
 const hasContainerSurface = ({
   variant,
-  glass,
-  noise,
   accented
 }: ContainerSurfaceProps) =>
   variant !== undefined ||
-  glass === true ||
-  noise === true ||
   accented === true;
 
 /**
  * The `Container` layer that draws a sheet's surface, and the frame styles
  * around it: the frame's own surface gives way to the layer (an outlined
- * sheet keeps an opaque `elevated` backing so its content stays readable over
- * the page), and the frame draws the shadow, which its overflow would clip.
+ * or quaternary sheet keeps an opaque `elevated` backing so its content stays
+ * readable over the page), and the frame draws the shadow, which its overflow would clip.
  */
 const getSheetSurface = (surface: ContainerSurfaceProps) => {
   const { shadowStyle } = surface;
@@ -157,7 +155,7 @@ const getSheetSurface = (surface: ContainerSurfaceProps) => {
         ),
         frame: {
           backgroundColor:
-            surface.variant === "outlined" && !surface.glass
+            surface.variant === "outlined" || surface.variant === "quaternary"
               ? "elevated"
               : "transparent",
           ...(shadowStyle && { boxShadow: containerShadows[shadowStyle] })
@@ -439,7 +437,7 @@ const SheetBackground: FC<SheetBackgroundProps> = props =>
   );
 
 const SheetOverlay: FC<SheetOverlayProps> = props => {
-  const { overlay } = useSheetContext();
+  const { overlay, setDialogOpen } = useSheetContext();
 
   if (!overlay) {
     return null;
@@ -450,6 +448,8 @@ const SheetOverlay: FC<SheetOverlayProps> = props => {
       backgroundColor="backdrop"
       opacity="0.6 enter:0 exit:0"
       transition="200ms"
+      // On web, the content closes on a press outside it.
+      {...(!isWeb && { onPress: () => setDialogOpen(false) })}
       {...props}
     />
   );
@@ -557,7 +557,7 @@ const SheetFooter: FC<SheetFooterProps> = props => {
  * The `ContainerSurfaceProps` draw the sheet's surface with a `Container` in
  * the frame. `primary` and `secondary` also draw `Sheet.Heading`, `Sheet.Body`
  * and `Sheet.Description` in `on-primary` / `on-secondary`. Without a
- * `variant` (or `glass`, `noise` or `accented`), the sheet keeps its borderless
+ * `variant` (or `accented`), the sheet keeps its borderless
  * `elevated` surface.
  */
 export type SheetProps = {
@@ -588,6 +588,43 @@ export type SheetProps = {
   overlay?: boolean;
 } & ContainerSurfaceProps;
 
+const SheetPortal = ({
+  zIndex,
+  children
+}: {
+  zIndex: number;
+  children: ReactNode;
+}) => {
+  const { open, hasPresentParts, onOpenChange } = useTamaguiDialogContext();
+
+  if (!isWeb) {
+    // Tamagui's native portal renders its content elsewhere in the React tree,
+    // where the contexts around the sheet (its popover, form or select) are
+    // missing. React Native's modal keeps them.
+    // ponytail: phones only; a popover that isn't a sheet (wide screens) opens
+    // behind this, and needs a portal host in here.
+    return (
+      <Modal
+        transparent={true}
+        visible={open || hasPresentParts}
+        onRequestClose={() => onOpenChange(false)}>
+        <TamaguiDialogPortalFrame pointerEvents={open ? "auto" : "none"}>
+          {children}
+        </TamaguiDialogPortalFrame>
+      </Modal>
+    );
+  }
+
+  return (
+    <TamaguiDialog.Portal
+      role="presentation"
+      aria-modal={undefined}
+      zIndex={zIndex}>
+      {children}
+    </TamaguiDialog.Portal>
+  );
+};
+
 const EMPTY_PAN_HANDLERS = {};
 const subscribeToHydration = () => () => undefined;
 const getHydratedSnapshot = () => true;
@@ -605,8 +642,6 @@ const SheetFrameImpl: FC<SheetProps> = ({
   transition,
   variant,
   shadowStyle,
-  glass,
-  noise,
   accented,
   onOpenChange,
   open,
@@ -614,8 +649,8 @@ const SheetFrameImpl: FC<SheetProps> = ({
   overlay = true
 }: SheetProps) => {
   const surface = useMemo(
-    () => ({ variant, shadowStyle, glass, noise, accented }),
-    [variant, shadowStyle, glass, noise, accented]
+    () => ({ variant, shadowStyle, accented }),
+    [variant, shadowStyle, accented]
   );
   // Upstream portal implementations initialize non-deterministic browser
   // contexts, so the portal waits for hydration.
@@ -842,20 +877,13 @@ const SheetFrameImpl: FC<SheetProps> = ({
       setDialogOpen
     ]
   );
-  // Provided again inside the portal: native portals (without
-  // react-native-teleport) don't carry React context across.
   const content = mounted ? (
     <TamaguiDialog
       modal={modal}
       open={dialogOpen}
       onOpenChange={setDialogOpen}
       onAnimationComplete={onAnimationComplete}>
-      <TamaguiDialog.Portal
-        role="presentation"
-        aria-modal={undefined}
-        zIndex={zIndex}>
-        <SheetContext.Provider value={context}>{children}</SheetContext.Provider>
-      </TamaguiDialog.Portal>
+      <SheetPortal zIndex={zIndex}>{children}</SheetPortal>
     </TamaguiDialog>
   ) : null;
 

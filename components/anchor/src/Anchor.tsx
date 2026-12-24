@@ -33,7 +33,10 @@ const AnchorFrame = styled(View, {
   alignItems: "center",
   display: "flex",
   flexDirection: "row",
-  position: "relative"
+  position: "relative",
+  // Long headings wrap instead of running past their row.
+  flexShrink: 1,
+  minWidth: 0
 });
 
 const PermalinkRight = styled(View, {
@@ -92,6 +95,11 @@ export const Anchor = createStyledHOC(
     const [isIconHovered, setIconHovered] = useState(false);
 
     const Permalink = direction === "left" ? PermalinkLeft : PermalinkRight;
+    // A percentage height grows without limit where native has no fixed one,
+    // and Android can't draw the icon.
+    const iconSize = isWeb
+      ? { height: "90%", maxHeight: "7xl" }
+      : { size: 20 };
     const permalink = (
       <Permalink
         aria-label={href ? permalinkLabel : undefined}
@@ -118,16 +126,14 @@ export const Anchor = createStyledHOC(
             aria-hidden={true}
             transition="200ms"
             color={isIconHovered ? "primary" : "neutral7"}
-            height="90%"
-            maxHeight="7xl"
+            {...iconSize}
           />
         ) : (
           <AnchorIcon
             aria-hidden={true}
             transition="200ms"
             color={isIconHovered ? "primary" : "neutral7"}
-            height="90%"
-            maxHeight="7xl"
+            {...iconSize}
           />
         )}
       </Permalink>

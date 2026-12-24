@@ -55,7 +55,8 @@ const ColorTokenLabel = styled(BodyText, {
   pointerEvents: "none",
   userSelect: "none",
   transition: "150ms",
-  opacity: "0 group-hover/colorToken:1 group-focus-visible/colorToken:1",
+  opacity:
+    "0 group-hover/colorToken:1 group-focus-visible/colorToken:1 touchable:1",
 
   variants: {
     visible: {

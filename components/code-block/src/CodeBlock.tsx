@@ -26,6 +26,7 @@ import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { TamaguiElement } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   Text,
   useThemeName,
@@ -193,13 +194,28 @@ const CodeBlockPre = styled(Text, {
   padding: 0,
   backgroundColor: "elevated",
   fontFamily: "code",
-  fontSize: "inherit",
-  lineHeight: "inherit",
+  // Native text has no `inherit` (it crashes there); nested text does it anyway.
+  // The viewport's CSS sets the size and insets on web.
+  ...(isWeb
+    ? { fontSize: "inherit", lineHeight: "inherit" }
+    : {
+        color: "primary",
+        fontSize: 14,
+        // A multiplier, as unitless CSS line heights are.
+        lineHeight: 1.7,
+        paddingHorizontal: 16
+      }),
   textAlign: "left",
   whiteSpace: "pre"
 });
 
 export type PreProps = GetProps<typeof CodeBlockPre>;
+
+/** A `<code>` element, or text on native, for the contents of a `Pre`. */
+export const CodeElement = (isWeb ? "code" : Text) as "code";
+
+/** A `<span>` element, or text on native, for part of a line of code. */
+export const CodeSpan = (isWeb ? "span" : Text) as "span";
 
 /** The semantic `<pre>` used inside a CodeBlock. */
 export const Pre = createStyledHOC(CodeBlockPre, (props, forwardedRef) => (
@@ -305,25 +321,25 @@ export const Code = ({ children, lang = "text", ...props }: CodeProps) => {
 
   return (
     <Pre data-language={lang} {...props}>
-      <code>
+      <CodeElement>
         {lines.map((line, index) => (
           // Lines are positional and never reorder.
           // eslint-disable-next-line react/no-array-index-key
           <Fragment key={index}>
             {index > 0 ? "\n" : null}
-            <span data-line="">
+            <CodeSpan data-line="">
               {line.map((token, tokenIndex) =>
                 token.content ? (
                   // eslint-disable-next-line react/no-array-index-key
-                  <span key={tokenIndex} style={getTokenStyle(token)}>
+                  <CodeSpan key={tokenIndex} style={getTokenStyle(token)}>
                     {token.content}
-                  </span>
+                  </CodeSpan>
                 ) : null
               )}
-            </span>
+            </CodeSpan>
           </Fragment>
         ))}
-      </code>
+      </CodeElement>
     </Pre>
   );
 };
@@ -456,7 +472,7 @@ const CodeBlockImpl = createStyledHOC(
         paddingBottom={header ? "xl" : 0}
         className={`cyclone-code-block${className ? ` ${className}` : ""}`}
         style={style}>
-        <style nonce={nonce}>{CODE_BLOCK_STYLES}</style>
+        {isWeb && <style nonce={nonce}>{CODE_BLOCK_STYLES}</style>}
         {header}
         {!header ? (
           <XStack

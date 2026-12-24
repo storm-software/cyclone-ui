@@ -78,7 +78,8 @@ const ArticlePageHeaderFrame = styled(View, {
   displayName: "ArticlePageHeader",
   render: "header",
   // Stays put while the content below scrolls up over it.
-  position: "sticky",
+  // Native has no sticky position and would take it out of the flow.
+  position: "sticky native:relative",
   top: 0,
   zIndex: "0",
   width: "100%",
@@ -172,6 +173,7 @@ const ArticlePageShareFrame = styled(View, {
   role: "group",
   flexDirection: "row",
   flexWrap: "wrap",
+  flexShrink: 1,
   alignItems: "center",
   gap: "md"
 });
@@ -331,7 +333,8 @@ const ArticlePageAside = styled(View, {
   displayName: "ArticlePageAside",
   render: "aside",
   // Follows the reader down the article.
-  position: "sticky",
+  // Native has no sticky position and would take it out of the flow.
+  position: "sticky native:relative",
   top: "14xl",
   flexShrink: 0,
   width: ARTICLE_PAGE_ASIDE_WIDTH,

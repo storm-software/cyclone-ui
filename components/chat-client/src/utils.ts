@@ -289,7 +289,7 @@ export const splitChatClientMentions = (
   const escaped = names
     .filter(Boolean)
     // The longest first, so "@Jordan Lee" beats "@Jordan".
-    .toSorted((a, b) => b.length - a.length)
+    .sort((a, b) => b.length - a.length)
     .map(name => name.replace(/[$()*+.?[\\\]^{|}]/g, "\\$&"));
 
   return escaped.length > 0

@@ -21,7 +21,7 @@
 import type { BadgeProps } from "@cyclone-ui/badge";
 import { Badge } from "@cyclone-ui/badge";
 import { BodyText } from "@cyclone-ui/body-text";
-import type { ContainerVariant } from "@cyclone-ui/container";
+import type { ContainerSurfaceVariant } from "@cyclone-ui/container";
 import { getContainerForeground } from "@cyclone-ui/container";
 import type { FormControlSize } from "@cyclone-ui/helpers";
 import {
@@ -102,13 +102,13 @@ interface ContextMenuContextValue {
   size: FormControlSize;
   value?: string;
   onValueChange?: (value: string) => void;
-  variant?: ContainerVariant;
+  variant?: ContainerSurfaceVariant;
   separator: boolean;
 }
 
 // A hovered, focused or highlighted item's background on each filled menu;
 // the other menus use `floating-active`.
-const ITEM_HIGHLIGHTS: Partial<Record<ContainerVariant, string>> = {
+const ITEM_HIGHLIGHTS: Partial<Record<ContainerSurfaceVariant, string>> = {
   primary: "primary-hovered",
   secondary: "secondary-hovered",
   tertiary: "surface-hovered"
@@ -116,7 +116,7 @@ const ITEM_HIGHLIGHTS: Partial<Record<ContainerVariant, string>> = {
 
 // The text and icon color on the `primary` / `secondary` menus, in every item
 // state: the `on-*` colors have no state shades.
-const useItemForeground = (variant: ContainerVariant | undefined) =>
+const useItemForeground = (variant: ContainerSurfaceVariant | undefined) =>
   getContainerForeground(variant, useThemeName());
 
 // The text, chevron and (when themed) icon color of an item in each state.
@@ -164,10 +164,10 @@ export interface ContextMenuExtraProps {
 
   /**
    * The menu's surface, with `Popover`'s other surface props (`shadowStyle`,
-   * `glass`, `noise`, `accented`). `primary` and `secondary` also draw the
+   * `accented`). `primary` and `secondary` also draw the
    * items in `on-primary` / `on-secondary`.
    */
-  variant?: ContainerVariant;
+  variant?: ContainerSurfaceVariant;
 
   /**
    * The `value` of the selected item, which displays a check mark.

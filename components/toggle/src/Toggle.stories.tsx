@@ -144,7 +144,7 @@ const ControlledToggle = (args: ToggleProps) => {
   return (
     <View flexDirection="row" alignItems="center" gap="md">
       <Toggle {...args} pressed={pressed} onPressedChange={setPressed} />
-      <Text color="color">{pressed ? "Pressed" : "Not pressed"}</Text>
+      <Text color="primary">{pressed ? "Pressed" : "Not pressed"}</Text>
     </View>
   );
 };
@@ -313,29 +313,17 @@ export const PrimaryPressed: Story = {
   }
 };
 
-export const Surface: Story = {
-  args: {
-    variant: "surface"
-  }
-};
-
-export const Floating: Story = {
-  args: {
-    variant: "floating"
-  }
-};
-
-export const SurfacePressed: Story = {
+export const TertiaryPressed: Story = {
   args: {
     defaultPressed: true,
-    variant: "surface"
+    variant: "tertiary"
   }
 };
 
 export const Raised: Story = {
   args: {
     defaultPressed: true,
-    variant: "elevated",
+    variant: "tertiary",
     shadowStyle: "raised"
   }
 };
@@ -347,10 +335,10 @@ export const Flat: Story = {
   }
 };
 
-export const SurfaceFlat: Story = {
+export const TertiaryFlat: Story = {
   args: {
     defaultPressed: true,
-    variant: "surface",
+    variant: "tertiary",
     shadowStyle: "flat"
   }
 };

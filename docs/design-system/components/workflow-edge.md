@@ -56,7 +56,7 @@ const RemovableEdge = (props: EdgeProps) => {
   return (
     <WorkflowButtonEdge {...props}>
       <Button
-        variant="floating"
+        variant="tertiary"
         circular={true}
         aria-label="Remove connection"
         onPress={() => setEdges(edges => edges.filter(edge => edge.id !== props.id))}>

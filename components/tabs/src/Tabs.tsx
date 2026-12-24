@@ -20,7 +20,7 @@
 
 import type {
   ContainerSurfaceProps,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -67,11 +67,12 @@ import { TabsFluidIndicator } from "./fluid";
 
 export type TabOrientation = "horizontal" | "vertical";
 export type TabStyle = "underline" | "floating" | "tabbed" | "fluid";
-export type TabVariant = ContainerVariant;
+export type TabVariant = ContainerSurfaceVariant;
 
 // The variant of the fluid pill: a filled variant, or `primary`.
 const getFluidVariant = (variant: TabVariant | undefined) =>
-  !variant || variant === "outlined" ? "primary" : variant;
+  !variant || variant === "outlined" || variant === "quaternary"
+    ? "primary" : variant;
 
 export interface TabsState {
   /**
@@ -114,7 +115,8 @@ const initialState: TabsState = {
  * `tertiary` and `shadowStyle` to `raised`), with the selected label in the
  * variant's `on-primary` / `on-secondary` color. The `fluid` style only takes
  * the `variant`, whose background fills its pill (`primary` by default, and
- * for `outlined`). The `underline` and `tabbed` styles ignore them.
+ * for `outlined` and `quaternary`). The `underline` and `tabbed` styles ignore
+ * them.
  */
 export interface TabsContextProps extends ContainerSurfaceProps {
   /**
@@ -176,8 +178,6 @@ export const TabsContext = createStyledContext<
   | "tabStyle"
   | "variant"
   | "shadowStyle"
-  | "glass"
-  | "noise"
   | "accented"
   | "bordered"
   | "size"
@@ -260,8 +260,6 @@ const TabsFrameImpl = createStyledHOC(
       tabStyle: tabStyleProp = "floating",
       variant,
       shadowStyle,
-      glass,
-      noise,
       accented,
       bordered = true,
       size = true,
@@ -328,8 +326,6 @@ const TabsFrameImpl = createStyledHOC(
         tabStyle={tabStyle}
         variant={variant}
         shadowStyle={shadowStyle}
-        glass={glass}
-        noise={noise}
         accented={accented}
         bordered={bordered}
         orientation={orientation}>
@@ -438,8 +434,6 @@ const TabsRovingIndicatorImpl = createStyledHOC(
       bordered,
       variant = "tertiary",
       shadowStyle = "raised",
-      glass,
-      noise,
       accented
     } = TabsContext.useStyledContext();
     const isActiveUnderline =
@@ -479,8 +473,6 @@ const TabsRovingIndicatorImpl = createStyledHOC(
           <ContainerBackground
             variant={variant}
             shadowStyle={shadowStyle}
-            glass={glass}
-            noise={noise}
             accented={accented}
             {...(bordered === false && { borderWidth: 0 })}
             // Native has no `borderRadius: inherit`; the layer would be square.

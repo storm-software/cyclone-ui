@@ -20,7 +20,7 @@
 
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import type { CopyButtonProps } from "@cyclone-ui/copy-button";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import { Console, Loading, Trash } from "@cyclone-ui/icons";
@@ -350,7 +350,7 @@ const TerminalContent = forwardRef<TamaguiElement, TerminalContentProps>(
                 width="100%"
                 whiteSpace="pre-wrap"
                 wordBreak="break-word">
-                <code>{output}</code>
+                <CodeElement>{output}</CodeElement>
               </Pre>
             </CodeBlock>
           ))}

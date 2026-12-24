@@ -135,6 +135,12 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    variant: "quaternary"
+  }
+};
+
 export const Outlined: Story = {
   args: {
     variant: "outlined"
@@ -155,15 +161,9 @@ export const OutlinedArrow: Story = {
   }
 };
 
-export const Floating: Story = {
-  args: {
-    variant: "floating"
-  }
-};
-
 export const Raised: Story = {
   args: {
-    variant: "surface",
+    variant: "tertiary",
     shadowStyle: "raised"
   }
 };
@@ -172,19 +172,6 @@ export const Accented: Story = {
   args: {
     accented: true,
     hasArrow: true
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    glass: true
-  }
-};
-
-export const Noise: Story = {
-  args: {
-    variant: "primary",
-    noise: true
   }
 };
 

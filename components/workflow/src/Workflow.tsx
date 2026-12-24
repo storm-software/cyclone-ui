@@ -21,7 +21,7 @@
 import "@xyflow/react/style.css";
 
 import { useNonce } from "@cyclone-ui/helpers/nonce";
-import { useThemeName, withStaticProperties } from "@tamagui/core";
+import { isWeb, Text, useThemeName, withStaticProperties } from "@tamagui/core";
 import type {
   BackgroundProps,
   ControlProps,
@@ -205,6 +205,11 @@ const WorkflowRoot = <
 }: WorkflowProps<NodeType, EdgeType>) => {
   const nonce = useNonce();
   const themeName = useThemeName();
+
+  if (!isWeb) {
+    // React Flow draws browser elements, which would crash a native app.
+    return <Text color="subtle">Workflows only show on the web.</Text>;
+  }
 
   return (
     <>

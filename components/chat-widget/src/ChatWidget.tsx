@@ -33,7 +33,7 @@ import { Suggestion, Suggestions } from "@cyclone-ui/suggestion";
 import { Trace } from "@cyclone-ui/trace";
 import { AnimatePresence } from "@tamagui/animate-presence";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
-import { View } from "@tamagui/core";
+import { useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { ChatWidgetChat, ChatWidgetMessage } from "./utils";
@@ -164,6 +164,8 @@ export const ChatWidget = ({
   // the dock.
   const [dockHovered, setDockHovered] = useState(false);
   const [dockFocused, setDockFocused] = useState(false);
+  // Touch screens can't hover the dock to reveal its close button.
+  const touchable = useMedia().touchable ?? false;
 
   const open = (chatId: string | null) => {
     setOpenChatId(chatId);
@@ -557,7 +559,7 @@ export const ChatWidget = ({
               ) : null}
             </AvatarGroup>
             <AnimatePresence>
-              {onClose && (dockHovered || dockFocused) ? (
+              {onClose && (dockHovered || dockFocused || touchable) ? (
                 <View
                   key="close"
                   position="absolute"

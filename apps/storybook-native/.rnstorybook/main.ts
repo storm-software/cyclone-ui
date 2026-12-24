@@ -17,15 +17,21 @@
  ------------------------------------------------------------------- */
 
 import type { StorybookConfig } from "@storybook/react-native";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const components = join(import.meta.dirname, "../../../components");
 
 const main: StorybookConfig = {
-  // The same CSF files the web Storybook (apps/storybook) loads.
-  stories: [
-    {
-      directory: "../../../components",
-      files: "*/src/**/*.stories.tsx"
-    }
-  ],
+  // The same CSF files the web Storybook (apps/storybook) loads. One entry per
+  // component's `src`: Metro lists an entry's files by following symlinks, so
+  // starting at `components` walks every `node_modules` link and never ends.
+  stories: readdirSync(components)
+    .filter(name => existsSync(join(components, name, "src")))
+    .map(name => ({
+      directory: `../../../components/${name}/src`,
+      files: "**/*.stories.tsx"
+    })),
   addons: []
 };
 

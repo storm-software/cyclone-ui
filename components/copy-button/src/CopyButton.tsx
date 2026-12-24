@@ -26,7 +26,7 @@ import { ClipboardList, Confirm } from "@cyclone-ui/icons";
 import { toast } from "@cyclone-ui/toast";
 import { Tooltip } from "@cyclone-ui/tooltip";
 import type { TamaguiElement } from "@tamagui/core";
-import { useMedia, View } from "@tamagui/core";
+import { isWeb, useMedia, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import {
   Children,
@@ -206,7 +206,7 @@ export const CopyButton = forwardRef<TamaguiElement, CopyButtonProps>(
             </BodyText>
           </View>
         </Tooltip.Content>
-        {animateLabel && content != null ? (
+        {isWeb && animateLabel && content != null ? (
           <style nonce={nonce}>{LABEL_STYLES}</style>
         ) : null}
       </Tooltip>

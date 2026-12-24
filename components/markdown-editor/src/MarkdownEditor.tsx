@@ -194,6 +194,7 @@ export const MarkdownEditor = ({
           <Pane label="Source">
             <InputValue
               render="textarea"
+              type="textarea"
               aria-label="Markdown source"
               spellCheck={false}
               placeholder={placeholder}

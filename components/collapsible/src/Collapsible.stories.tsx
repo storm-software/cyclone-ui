@@ -26,7 +26,6 @@ const meta = {
   component: Collapsible,
   tags: ["autodocs"],
   args: {
-    variant: "surface",
     borderless: false,
     separated: false,
     size: "md"
@@ -122,33 +121,9 @@ export const Tertiary: Story = {
   }
 };
 
-export const Sunken: Story = {
+export const Quaternary: Story = {
   args: {
-    variant: "sunken"
-  }
-};
-
-export const Canvas: Story = {
-  args: {
-    variant: "canvas"
-  }
-};
-
-export const Surface: Story = {
-  args: {
-    variant: "surface"
-  }
-};
-
-export const Elevated: Story = {
-  args: {
-    variant: "elevated"
-  }
-};
-
-export const Floating: Story = {
-  args: {
-    variant: "floating"
+    variant: "quaternary"
   }
 };
 

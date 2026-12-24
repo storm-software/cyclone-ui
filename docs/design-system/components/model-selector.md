@@ -205,7 +205,7 @@ The exported types are `ModelSelectorProps`, `ModelSelectorTriggerProps`, `Model
 
 ## Variants and states
 
-- **Surface:** the menu takes the `ContextMenu` `variant` (`elevated` by default), `shadowStyle`, `glass`, `noise`, and `accented` props.
+- **Surface:** the menu takes the `ContextMenu` `variant` (an `elevated` surface without one), `shadowStyle` and `accented` props.
 - **Size:** `sm`, `md` (default), or `lg` items. The group headings stay in line with the item text at every size.
 - **Disabled options:** a `disabled` item shows a lock and can't be picked.
 

@@ -21,7 +21,7 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import type {
   ContainerSurfaceProps,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -33,6 +33,7 @@ import type { GetProps, SizeTokens, TamaguiElement } from "@tamagui/core";
 import {
   createStyledContext,
   createStyledHOC,
+  isWeb,
   styled,
   withStaticProperties
 } from "@tamagui/core";
@@ -41,19 +42,15 @@ import type { TooltipProps as TamaguiTooltipProps } from "@tamagui/tooltip";
 import { Tooltip as TamaguiTooltip } from "@tamagui/tooltip";
 import { forwardRef, Suspense } from "react";
 
-export type TooltipVariant = ContainerVariant;
+export type TooltipVariant = ContainerSurfaceVariant;
 
 /**
  * The surface of the tooltip's content and arrow, drawn by a `Container`.
  * `Tooltip.Content` can also set its own. `variant` defaults to `tertiary` and
- * `shadowStyle` to `raised`; an `outlined` tooltip keeps an opaque `elevated`
- * backing so its text stays readable over the page. A tooltip is too small for
- * `Container`'s `noise`.
+ * `shadowStyle` to `raised`; an `outlined` or `quaternary` tooltip keeps an
+ * opaque `elevated` backing so its text stays readable over the page.
  */
-export interface TooltipContextProps extends Omit<
-  ContainerSurfaceProps,
-  "noise"
-> {
+export interface TooltipContextProps extends ContainerSurfaceProps {
   size: SizeTokens;
 }
 
@@ -81,7 +78,6 @@ const TooltipFrameImpl = createStyledHOC(
       size = true,
       variant,
       shadowStyle,
-      glass,
       accented,
       ...props
     }: TamaguiTooltipProps & Partial<TooltipContextProps>,
@@ -92,7 +88,6 @@ const TooltipFrameImpl = createStyledHOC(
         size={size}
         variant={variant}
         shadowStyle={shadowStyle}
-        glass={glass}
         accented={accented}>
         {/* v3's Tooltip (Popper) has no `size` prop; size lives in context. */}
         {/* Popper's styled contexts assign random identity keys to refs and
@@ -170,10 +165,7 @@ const TooltipContent = styled(
   }
 );
 
-interface TooltipContentExtraProps extends Omit<
-  ContainerSurfaceProps,
-  "noise"
-> {
+interface TooltipContentExtraProps extends ContainerSurfaceProps {
   hasArrow?: boolean;
   arrowBorderColor?: GetProps<typeof TooltipContent>["borderColor"];
 }
@@ -187,7 +179,6 @@ const TooltipContentImpl = createStyledHOC(
       arrowBorderColor,
       variant: variantProp,
       shadowStyle: shadowStyleProp,
-      glass: glassProp,
       accented: accentedProp,
       backgroundColor: backgroundColorProp,
       borderColor,
@@ -205,12 +196,13 @@ const TooltipContentImpl = createStyledHOC(
     const { scopeName: adaptScope } = useAdaptContext();
     const variant = variantProp ?? context.variant ?? "tertiary";
     const shadowStyle = shadowStyleProp ?? context.shadowStyle ?? "raised";
-    const glass = glassProp ?? context.glass;
     const accented = accentedProp ?? context.accented;
-    // Unlike `Button`'s `outlined`, an outlined tooltip keeps an opaque
-    // backing so its text stays readable over the page.
+    // Unlike `Button`, a transparent variant (`outlined`, `quaternary`) keeps
+    // an opaque backing so its text stays readable over the page.
     const backgroundColor =
-      variant === "outlined" && !glass ? "elevated" : "transparent";
+      containerVariants[variant].backgroundColor === "transparent"
+        ? "elevated"
+        : "transparent";
     // Explicit colors and widths win over the variant's, on the surface the
     // `ContainerBackground` draws and on the arrow.
     const overrides = {
@@ -220,6 +212,11 @@ const TooltipContentImpl = createStyledHOC(
       ...(borderColor !== undefined && { borderColor }),
       ...(borderWidth !== undefined && { borderWidth })
     };
+
+    // Touch screens have no hover to open it, and native showed it all the time.
+    if (!isWeb) {
+      return null;
+    }
 
     return (
       <AdaptContext.Provider scope={adaptScope}>
@@ -237,7 +234,6 @@ const TooltipContentImpl = createStyledHOC(
             borderRadius={props.borderRadius ?? "tooltip"}
             variant={variant}
             shadowStyle={shadowStyle}
-            glass={glass}
             accented={accented}
             {...overrides}
           />

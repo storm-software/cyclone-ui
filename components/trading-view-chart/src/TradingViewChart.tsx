@@ -28,6 +28,7 @@ import {
   getTokens,
   getVariable,
   getVariableValue,
+  isWeb,
   useTheme,
   View
 } from "@tamagui/core";
@@ -267,6 +268,8 @@ function useFontsReady() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (!isWeb) return;
+
     let active = true;
     void document.fonts.ready.then(() => {
       if (active) setReady(true);
@@ -364,6 +367,11 @@ export function TradingViewChart({
       theme
     );
   };
+
+  if (!isWeb) {
+    // Lightweight Charts draws on a browser canvas.
+    return <BodyText color="subtle">Charts only show on the web.</BodyText>;
+  }
 
   return (
     // eslint-disable-next-line react/no-unstable-context-value

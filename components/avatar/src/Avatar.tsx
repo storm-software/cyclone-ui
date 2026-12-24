@@ -25,7 +25,7 @@ import { Account, AiGenerate2Alt, Camera } from "@cyclone-ui/icons";
 import { Spinner } from "@cyclone-ui/spinner";
 import { Avatar as TamaguiAvatar } from "@tamagui/avatar";
 import type { GetProps, ViewProps } from "@tamagui/core";
-import { styled, View, withStaticProperties } from "@tamagui/core";
+import { isWeb, styled, View, withStaticProperties } from "@tamagui/core";
 import type { ReactElement, ReactNode } from "react";
 import {
   Children,
@@ -204,10 +204,11 @@ const AvatarUploadButton = styled(View, {
   justifyContent: "center",
   padding: 0,
   borderWidth: 0,
-  backgroundColor: "black/50",
+  // Lighter on touch screens, where it always covers the image.
+  backgroundColor: "black/50 touchable:black/30",
   cursor: "pointer",
-  // Shown on hover and keyboard focus.
-  opacity: "0 hover:1 focus-visible:1",
+  // Shown on hover and keyboard focus, and always on touch screens.
+  opacity: "0 hover:1 focus-visible:1 touchable:1",
   outlineStyle: "focus-visible:none",
   transition: "200ms",
 
@@ -318,7 +319,7 @@ export const Avatar = ({
   color: colorProp = true,
   status: statusProp,
   statusLabel: statusLabelProp,
-  editable = false,
+  editable: editableProp = false,
   onUpload,
   details,
   agent = false,
@@ -395,6 +396,9 @@ export const Avatar = ({
           }
         : undefined;
   const label = [name, status && statusLabel].filter(Boolean).join(", ");
+  // ponytail: the upload uses a file input, so it is web only; native needs an
+  // image picker.
+  const editable = editableProp && isWeb;
   // An editable avatar's hover reveals its upload button instead.
   const card = editable ? undefined : details;
   const named = showName && Boolean(name);

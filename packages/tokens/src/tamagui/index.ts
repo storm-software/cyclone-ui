@@ -45,4 +45,12 @@ for (const scheme of ["light", "dark"]) {
   }
 }
 
+/**
+ * Tamagui finds a style's tokens by property name, so without a `boxShadow`
+ * category `boxShadow: "lg"` read the `space` scale: no shadow on web, and a
+ * crash on native.
+ */
+const tokensParsed = config.tokensParsed as Record<string, unknown>;
+tokensParsed.boxShadow ??= tokensParsed.shadow;
+
 export * from "./config";

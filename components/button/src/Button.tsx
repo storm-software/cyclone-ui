@@ -19,12 +19,8 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import type { ContainerVariant } from "@cyclone-ui/container";
-import {
-  ContainerBackground,
-  containerShadows,
-  containerVariants
-} from "@cyclone-ui/container";
+import type { ContainerSurfaceVariant } from "@cyclone-ui/container";
+import { ContainerBackground, containerShadows } from "@cyclone-ui/container";
 import type { FormControlSize, TokenValue } from "@cyclone-ui/helpers";
 import {
   formSizeVariants,
@@ -61,7 +57,7 @@ import { withStaticProperties } from "@tamagui/helpers";
 import { YStack } from "@tamagui/stacks";
 import type { TextContextStyles, TextParentStyles } from "@tamagui/text";
 import type { Ref } from "react";
-import { isValidElement, useCallback, useMemo, useRef } from "react";
+import { Children, isValidElement, useCallback, useMemo, useRef } from "react";
 
 type ButtonCascadeEffect =
   | "cascade"
@@ -82,27 +78,20 @@ type ButtonReverseCascadeVariant = `reverse-${ButtonCascadeEffect}`;
 type ButtonCascadeVariant = ButtonCascadeEffect | ButtonReverseCascadeVariant;
 
 type ButtonVariant =
-  | ContainerVariant
+  | ContainerSurfaceVariant
   | ButtonCascadeVariant
-  | "quaternary"
   | "ghost"
   | "link";
 
-// The variants whose fill and border are drawn by a `Container` layer.
+// The variants whose fill and border are drawn by a `Container` layer. Not
+// `quaternary`: its hover wash stays in the base theme, as on `ghost`.
 const isContainerVariant = (
   variant: ButtonVariant | undefined
-): variant is ContainerVariant =>
-  variant !== undefined && Object.hasOwn(containerVariants, variant);
-
-// The container variants with a neutral surface fill, where content keeps the
-// `primary` color.
-const isSurfaceVariant = (variant: ButtonVariant | undefined) =>
+): variant is Exclude<ContainerSurfaceVariant, "quaternary"> =>
+  variant === "primary" ||
+  variant === "secondary" ||
   variant === "tertiary" ||
-  variant === "sunken" ||
-  variant === "canvas" ||
-  variant === "surface" ||
-  variant === "elevated" ||
-  variant === "floating";
+  variant === "outlined";
 
 const isCascadeVariant = (
   variant: ButtonVariant | undefined
@@ -313,20 +302,6 @@ type ButtonExtraProps = TextParentStyles & {
     tooltip?: string;
 
     /**
-     * Turn a container variant's background into translucent frosted glass
-     *
-     * @defaultValue false
-     */
-    glass?: boolean;
-
-    /**
-     * Overlay a fine film grain on a container variant's background
-     *
-     * @defaultValue false
-     */
-    noise?: boolean;
-
-    /**
      * Draw a container variant's border in the `primary` color
      *
      * @defaultValue false
@@ -445,11 +420,6 @@ const ButtonFrame = styled(View, {
       secondary: containerFrameStyle,
       tertiary: containerFrameStyle,
       outlined: containerFrameStyle,
-      sunken: containerFrameStyle,
-      canvas: containerFrameStyle,
-      surface: containerFrameStyle,
-      elevated: containerFrameStyle,
-      floating: containerFrameStyle,
 
       cascade: cascadeFrameStyle,
       "double-cascade": cascadeFrameStyle,
@@ -656,26 +626,6 @@ const ButtonTextFrame = styled(Text, {
         color: "primary"
       },
 
-      sunken: {
-        color: "primary"
-      },
-
-      canvas: {
-        color: "primary"
-      },
-
-      surface: {
-        color: "primary"
-      },
-
-      elevated: {
-        color: "primary"
-      },
-
-      floating: {
-        color: "primary"
-      },
-
       cascade: {
         color: "primary"
       },
@@ -856,7 +806,7 @@ const hoverColorForVariant = (
   }
 
   if (
-    isSurfaceVariant(variant) ||
+    variant === "tertiary" ||
     variant === "ghost" ||
     (variant === "secondary" && themeName?.endsWith("base")) ||
     isReverseCascadeVariant(variant)
@@ -1250,8 +1200,6 @@ const ButtonContainerImpl = createStyledHOC(
       type = "button",
       ghostOpacity = 0.75,
       tooltip,
-      glass = false,
-      noise = false,
       accented = false,
       shadowStyle = "none",
       ...props
@@ -1327,10 +1275,14 @@ const ButtonContainerImpl = createStyledHOC(
             variant={variant}
             shadowStyle={shadowStyle}
             transition="400ms"
-            glass={glass}
-            noise={noise}
             accented={accented}
             hoverGroup={disabled ? undefined : "button"}
+            // Native has no `borderRadius: inherit`; the pill would cut the
+            // corners off the layer's border.
+            {...(!isWeb && {
+              borderRadius:
+                circular || rounded ? 100_000 : (props.borderRadius ?? "button")
+            })}
             {...(disabled
               ? getDisabledColors(variant)
               : variant === "outlined" && {
@@ -1400,7 +1352,16 @@ const ButtonContainerImpl = createStyledHOC(
           </>
         )}
         {variant !== "link" && <ButtonRipple ref={rippleRef} />}
-        {children}
+        {/* Native only draws strings inside a text element. */}
+        {isWeb
+          ? children
+          : Children.map(children, child =>
+              typeof child === "string" || typeof child === "number" ? (
+                <ButtonText>{child}</ButtonText>
+              ) : (
+                child
+              )
+            )}
       </ButtonFrame>
     );
 

@@ -37,7 +37,7 @@ import { XStack, YStack } from "@tamagui/stacks";
 import type { FC, ReactNode } from "react";
 import { Children, createContext, isValidElement, use } from "react";
 
-// Not `variant`: `Modal.Frame` owns its `elevated` surface and inset-panel
+// Not `variant`: `Modal.Frame` owns its `surface` background and inset-panel
 // layout.
 export type ModalProps = Omit<DialogProps, "variant"> & {
   /**
@@ -94,7 +94,7 @@ const ModalFrameImpl: FC<ModalFrameProps> = ({
       <Dialog.Overlay key="overlay" />
       <Dialog.Container
         key="content"
-        variant="surface"
+        {...(props.variant === undefined && { backgroundColor: "surface" })}
         padding={0}
         maxWidth={maxWidth}
         maxHeight={maxHeight}

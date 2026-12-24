@@ -27,7 +27,7 @@ import { FileViewer as BaseFileViewer } from "@file-viewer/react";
 import { pptxRenderer } from "@file-viewer/renderer-pptx";
 import { spreadsheetRenderer } from "@file-viewer/renderer-spreadsheet";
 import { wordRenderer } from "@file-viewer/renderer-word";
-import { useThemeName } from "@tamagui/core";
+import { isWeb, Text, useThemeName } from "@tamagui/core";
 import { useMemo } from "react";
 
 // Office formats only: PDFs already render with pdf.js through
@@ -120,6 +120,11 @@ export const FileViewer = ({
     }),
     [options, theme]
   );
+
+  if (!isWeb) {
+    // File Viewer draws browser elements, which would crash a native app.
+    return <Text color="subtle">This file only shows on the web.</Text>;
+  }
 
   return (
     <>

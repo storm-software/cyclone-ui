@@ -136,13 +136,14 @@ const FolderNode = ({ prefix }: { prefix: string }) => {
                   color={
                     "subtle group-hover/button:emphasis group-press/button:emphasis" as never
                   }>
-                  <ChevronRight
-                    aria-hidden={true}
-                    size={14}
-                    color="currentColor"
-                    style={{ transform: `rotate(${open ? 90 : 0}deg)` }}
-                    animated={true}
-                  />
+                  <View rotate={open ? "90deg" : "0deg"}>
+                    <ChevronRight
+                      aria-hidden={true}
+                      size={14}
+                      color="currentColor"
+                      animated={true}
+                    />
+                  </View>
                 </Text>
               )}
             </Button.Icon>

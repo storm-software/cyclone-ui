@@ -36,6 +36,7 @@ import { AnimatePresence } from "@tamagui/animate-presence";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   useThemeName,
   View,
@@ -231,7 +232,7 @@ const BannerContent = ({
 
   return (
     <>
-      {scrolls ? <style nonce={nonce}>{MARQUEE_CSS}</style> : null}
+      {isWeb && scrolls ? <style nonce={nonce}>{MARQUEE_CSS}</style> : null}
       <View
         ref={viewportRef as never}
         className="cyclone-banner-viewport"

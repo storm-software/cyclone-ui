@@ -9,7 +9,7 @@ description: "Components available in the Cyclone UI (Light High Contrast)."
 
 ## @cyclone-ui/accordion
 
-A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. It supports single or multiple open items, the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) and ghost, shadow, glass, noise and accented options, separated and borderless layouts, numbered headers, toggle or chevron icons with a configurable side, and an up or down direction. Use it for FAQs or grouped sections that users expand.
+A collapsible Accordion compound component (Accordion.Item, Item.Header, Header.Heading, Item.Content) built on Tamagui's accordion. It supports single or multiple open items, the Container variants (primary, secondary, tertiary, quaternary, outlined) and ghost, shadow and accented options, separated and borderless layouts, numbered headers, toggle or chevron icons with a configurable side, and an up or down direction. Use it for FAQs or grouped sections that users expand.
 
 - **Name:** `@cyclone-ui/accordion`
 - **Type:** `component`
@@ -1045,7 +1045,7 @@ A breadcrumb trail of Breadcrumb.Item links followed by the current page name. I
 
 ## @cyclone-ui/button
 
-A pressable button with Button.Text and Button.Icon subcomponents and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating), whose background is drawn by a Container, plus ghost, link and cascade hover variants. It also has Container shadow styles and glass, noise and accented options. It supports sizes, circular and rounded shapes, ringed and disabled states, press ripples, and rendering as an anchor with href.
+A pressable button with Button.Text and Button.Icon subcomponents and the Container variants (primary, secondary, tertiary, quaternary, outlined) plus ghost, link and cascade hover variants. It also has Container shadow styles and an accented option. It supports sizes, circular and rounded shapes, ringed and disabled states, press ripples, and rendering as an anchor with href.
 
 - **Name:** `@cyclone-ui/button`
 - **Type:** `component`
@@ -2223,7 +2223,7 @@ Confirmation, the Cyclone UI AI component that asks the person to approve or den
 
 ## @cyclone-ui/container
 
-A themed surface Container that wraps content in a padded, rounded box. Variants include primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated (the default) and floating. It also has size-based padding, shadow styles, and circular, tight and accented options, a glass option that turns the background into translucent frosted glass, and a noise option that overlays a fine film grain. Use it for cards and panels.
+A themed surface Container that wraps content in a padded, rounded box. Variants include primary, secondary, tertiary, quaternary, outlined, sunken, canvas, surface, elevated (the default) and floating. It also has size-based padding, shadow styles, and circular, tight and accented options. Use it for cards and panels.
 
 - **Name:** `@cyclone-ui/container`
 - **Type:** `component`
@@ -2245,10 +2245,8 @@ A themed surface Container that wraps content in a padded, rounded box. Variants
 
 | Prop          | Type                   | Default | Required | Description                                                      |
 | ------------- | ---------------------- | ------- | -------- | ---------------------------------------------------------------- |
-| `variant`     | `ContainerVariant`     | —       | No       | The surface's background and border; see `Container`'s variants. |
+| `variant`     | `ContainerSurfaceVariant` | —       | No       | The surface's background and border; see `Container`'s variants. |
 | `shadowStyle` | `ContainerShadowStyle` | —       | No       | The surface's shadow.                                            |
-| `glass`       | `boolean`              | —       | No       | Turn the background into translucent frosted glass.              |
-| `noise`       | `boolean`              | —       | No       | Overlay a fine film grain on the background.                     |
 | `accented`    | `boolean`              | —       | No       | Draw the border in the `primary` color.                          |
 
 ## @cyclone-ui/context
@@ -2290,7 +2288,7 @@ Context, a meter of how much of the model's context window an AI conversation ha
 
 ## @cyclone-ui/context-menu
 
-A ContextMenu that shows a list of actions in a popover on large screens and a bottom sheet on small screens. It has Trigger, Anchor, Content, Content.ScrollView, Item, Item.Text and Item.Badge (a count, such as unread items, in a Badge at the end of the item) parts, a sm, md or lg size, and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with the popover's shadow, glass, noise and accented options. Items show a check mark when their value matches the menu's value and a lock when disabled; an Item can also be shown as highlighted while focus stays elsewhere (a combobox's active option), take a `theme` that colors its text and icons with that theme's primary tokens, and list child `items` in a submenu behind a right chevron (expanded inline in the small-screen sheet). Use it for dropdown menus and pickers such as the country selector in PhoneNumberInputField.
+A ContextMenu that shows a list of actions in a popover on large screens and a bottom sheet on small screens. It has Trigger, Anchor, Content, Content.ScrollView, Item, Item.Text and Item.Badge (a count, such as unread items, in a Badge at the end of the item) parts, a sm, md or lg size, and the Container variants (primary, secondary, tertiary, quaternary, outlined) with the popover's shadow and accented options. Items show a check mark when their value matches the menu's value and a lock when disabled; an Item can also be shown as highlighted while focus stays elsewhere (a combobox's active option), take a `theme` that colors its text and icons with that theme's primary tokens, and list child `items` in a submenu behind a right chevron (expanded inline in the small-screen sheet). Use it for dropdown menus and pickers such as the country selector in PhoneNumberInputField.
 
 - **Name:** `@cyclone-ui/context-menu`
 - **Type:** `component`
@@ -2320,7 +2318,7 @@ A ContextMenu that shows a list of actions in a popover on large screens and a b
 | Prop            | Type                      | Default | Required | Description                                                                                                                                                                                                                                                                              |
 | --------------- | ------------------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `size`          | `FormControlSize`         | —       | No       | —                                                                                                                                                                                                                                                                                        |
-| `variant`       | `ContainerVariant`        | —       | No       | The menu's surface, with `Popover`'s other surface props (`shadowStyle`, `glass`, `noise`, `accented`). `primary` and `secondary` also draw the items in `on-primary` / `on-secondary`.                                                                                                  |
+| `variant`       | `ContainerSurfaceVariant` | —       | No       | The menu's surface, with `Popover`'s other surface props (`shadowStyle`, `accented`). `primary` and `secondary` also draw the items in `on-primary` / `on-secondary`.                                                                                                  |
 | `value`         | `string`                  | —       | No       | The `value` of the selected item, which displays a check mark.                                                                                                                                                                                                                           |
 | `onValueChange` | `(value: string) => void` | —       | No       | Called with an item's `value` when that item is pressed.                                                                                                                                                                                                                                 |
 | `separator`     | `boolean`                 | —       | No       | Draws a rule between items. When `false`, items have no rule, the menu drops its horizontal padding and the item highlights touch, so a hovered item fills the menu's full width. Rules a consumer draws itself (such as between group headings and items) are kept. Defaults to `true`. |
@@ -3741,7 +3739,7 @@ A Modal that previews a file, with its name, MIME type and size in the header an
 
 ## @cyclone-ui/floating-toolbar
 
-A pill-shaped toolbar fixed to the bottom of the viewport for page-level controls: a frosted `floating` Container surface holding `Row`s of buttons, brand marks, selects and toggles separated by `Divider`s. Its `TableOfContents` part shows the heading the reader is in with a reading-progress ring and expands the page's TableOfContents upward in a Collapsible.
+A pill-shaped toolbar fixed to the bottom of the viewport for page-level controls: a `floating` Container surface holding `Row`s of buttons, brand marks, selects and toggles separated by `Divider`s. Its `TableOfContents` part shows the heading the reader is in with a reading-progress ring and expands the page's TableOfContents upward in a Collapsible.
 
 - **Name:** `@cyclone-ui/floating-toolbar`
 - **Type:** `component`
@@ -7137,7 +7135,7 @@ Plan, the Cyclone UI AI component for the steps an agent decides on before it st
 
 ## @cyclone-ui/popover
 
-A floating popover built on Tamagui Popover, with Popover.Trigger, Popover.Anchor, Popover.Content (with an optional arrow, a ScrollView and Close) parts. Content is elevated by default, takes the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with shadow, glass, noise and accented options, and animates in, and on small screens it turns into a bottom sheet unless shouldAdapt is false. Use it for contextual menus, filters or extra details.
+A floating popover built on Tamagui Popover, with Popover.Trigger, Popover.Anchor, Popover.Content (with an optional arrow, a ScrollView and Close) parts. Content is elevated by default, takes the Container variants (primary, secondary, tertiary, quaternary, outlined) with shadow and accented options, and animates in, and on small screens it turns into a bottom sheet unless shouldAdapt is false. Use it for contextual menus, filters or extra details.
 
 - **Name:** `@cyclone-ui/popover`
 - **Type:** `component`
@@ -7386,7 +7384,7 @@ PromptMessage, one turn of an AI conversation: from="user" sets the person's mes
 
 | Prop      | Type                          | Default | Required | Description                                                                              |
 | --------- | ----------------------------- | ------- | -------- | ---------------------------------------------------------------------------------------- |
-| `variant` | `PromptMessageContentVariant` | —       | No       | The surface. Defaults to `surface` for the person's messages and `ghost` for the others. |
+| `variant` | `PromptMessageContentVariant` | —       | No       | The surface. Defaults to a neutral bubble for the person's messages and `ghost` for the others. |
 
 #### `PromptMessageActionProps`
 
@@ -8229,7 +8227,7 @@ A dropdown select with Select.TextBox, Select.TextBox.Value and Select.Items sub
 
 ## @cyclone-ui/sheet
 
-A modal panel that slides in from the top, right, bottom or left edge. It renders as a dialog on every edge, can be dragged to dismiss, and supports sm, md and lg sizes and the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with shadow, glass, noise and accented options. Parts include Overlay, Handle, ScrollView, Heading, Body and Footer.
+A modal panel that slides in from the top, right, bottom or left edge. It renders as a dialog on every edge, can be dragged to dismiss, and supports sm, md and lg sizes and the Container variants (primary, secondary, tertiary, quaternary, outlined) with shadow and accented options. Parts include Overlay, Handle, ScrollView, Heading, Body and Footer.
 
 - **Name:** `@cyclone-ui/sheet`
 - **Type:** `component`
@@ -8965,7 +8963,7 @@ A page navigation list built from an array of heading items, each with a title, 
 
 ## @cyclone-ui/tabs
 
-A tabbed interface with Header.Item triggers and Content.Item panels. It offers underline, floating, tabbed and fluid (gooey WebGL pill) tab styles in horizontal or vertical orientation, optional borders and sizes, and an animated active indicator. The floating style's indicator pill is a Container that takes the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) and its shadow, glass, noise and accented options, and the fluid pill takes the variant's color. onValueChange reports the selected tab.
+A tabbed interface with Header.Item triggers and Content.Item panels. It offers underline, floating, tabbed and fluid (gooey WebGL pill) tab styles in horizontal or vertical orientation, optional borders and sizes, and an animated active indicator. The floating style's indicator pill is a Container that takes the Container variants (primary, secondary, tertiary, quaternary, outlined) and its shadow and accented options, and the fluid pill takes the variant's color. onValueChange reports the selected tab.
 
 - **Name:** `@cyclone-ui/tabs`
 - **Type:** `component`
@@ -9016,7 +9014,7 @@ A tabbed interface with Header.Item triggers and Content.Item panels. It offers 
 
 ## @cyclone-ui/tag
 
-A compact label chip with Tag.Text and Tag.Icon subcomponents. It has the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating), shadow, glass and accented options, rounded, circular and pressable styles, and sizes. A removable tag has a remove button and an animated exit, with onBeforeRemove and onAfterRemove callbacks.
+A compact label chip with Tag.Text and Tag.Icon subcomponents. It has the Container variants (primary, secondary, tertiary, quaternary, outlined), shadow and accented options, rounded, circular and pressable styles, and sizes. A removable tag has a remove button and an animated exit, with onBeforeRemove and onAfterRemove callbacks.
 
 - **Name:** `@cyclone-ui/tag`
 - **Type:** `component`
@@ -9486,7 +9484,7 @@ A small floating pill for short status messages, shown with `toast.success()`, `
 
 ## @cyclone-ui/toggle
 
-A clickable toggle component that exists in either an "on" or "off" state, with the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) drawn on its indicator, shadow styles and various styles and sizes.
+A clickable toggle component that exists in either an "on" or "off" state, with the Container variants (primary, secondary, tertiary, quaternary, outlined) drawn on its indicator, shadow styles and various styles and sizes.
 
 - **Name:** `@cyclone-ui/toggle`
 - **Type:** `component`
@@ -9523,7 +9521,7 @@ A clickable toggle component that exists in either an "on" or "off" state, with 
 
 ## @cyclone-ui/toggle-group
 
-A clickable group of toggle components that exists in either an "on" or "off" state, with the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) drawn on its indicators, shadow styles and various styles and sizes.
+A clickable group of toggle components that exists in either an "on" or "off" state, with the Container variants (primary, secondary, tertiary, quaternary, outlined) drawn on its indicators, shadow styles and various styles and sizes.
 
 - **Name:** `@cyclone-ui/toggle-group`
 - **Type:** `component`
@@ -9617,7 +9615,7 @@ Tool, the Cyclone UI AI component for a tool call the agent makes: a Trace line 
 
 ## @cyclone-ui/tooltip
 
-A tooltip built on the Tamagui Tooltip with Trigger and Content parts. The content is elevated, takes the Container variants (primary, secondary, tertiary, outlined, sunken, canvas, surface, elevated, floating) with shadow, glass and accented options, animates in and out, and shows an arrow by default, and the arrow and border colors can be customized. Use it to show short supplemental information on hover or focus.
+A tooltip built on the Tamagui Tooltip with Trigger and Content parts. The content is elevated, takes the Container variants (primary, secondary, tertiary, quaternary, outlined) with shadow and accented options, animates in and out, and shows an arrow by default, and the arrow and border colors can be customized. Use it to show short supplemental information on hover or focus.
 
 - **Name:** `@cyclone-ui/tooltip`
 - **Type:** `component`

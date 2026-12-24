@@ -35,6 +35,7 @@ import { ThemeToggler } from "@cyclone-ui/theme-toggler";
 import type { GetProps, TamaguiElement } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   Text,
   useMedia,
@@ -97,9 +98,12 @@ interface NavigationHeaderWindow {
   matchMedia?: (query: string) => NavigationHeaderMediaQuery;
 }
 
+// React Native has a `window` too, but one without events or scrolling.
 const getBrowserWindow = () =>
-  (globalThis as typeof globalThis & { window?: NavigationHeaderWindow })
-    .window;
+  isWeb
+    ? (globalThis as typeof globalThis & { window?: NavigationHeaderWindow })
+        .window
+    : undefined;
 
 const subscribeToWindowScroll = (onStoreChange: () => void) => {
   const browserWindow = getBrowserWindow();
@@ -836,9 +840,11 @@ const NavigationHeaderBanner = (props: NavigationHeaderBannerProps) => {
   return (
     // Positioned, so it paints above `NavigationHeaderBackground`.
     <View ref={ref as never} position="relative" zIndex={0}>
-      <style nonce={nonce} href="cyclone-nh-banner" precedence="cyclone-ui">
-        {BANNER_SCROLL_CSS}
-      </style>
+      {isWeb && (
+        <style nonce={nonce} href="cyclone-nh-banner" precedence="cyclone-ui">
+          {BANNER_SCROLL_CSS}
+        </style>
+      )}
       <Banner {...props} />
     </View>
   );
@@ -1489,8 +1495,10 @@ const NavigationHeaderRoot = createStyledHOC(
                         item.onPress?.(event);
                         setMenuOpen(false);
                       }}>
-                      {/* Mounts on open so the reveal replays each time. */}
-                      {menuOpen ? (
+                      {/* Mounts on open so the reveal replays each time. On
+                          native, the animation's view would cut the label off
+                          from the link's color and size. */}
+                      {menuOpen && isWeb ? (
                         <RedactedAnimation
                           delay={350 + index * entranceStagger}>
                           {/* RedactedAnimation is a View; raw text children are invalid. */}

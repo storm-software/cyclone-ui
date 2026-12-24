@@ -85,9 +85,9 @@ The examples are the stories in [`Tooltip.stories.tsx`](../../../components/tool
 | --- | --- |
 | `Base` | The default `tertiary` tooltip with the `raised` shadow and an arrow. |
 | `Brand`, `Discovery`, `Error`, `Warning`, `Info`, `Success` | The `brand`, `discovery`, `danger`, `warning`, `info`, and `success` themes. |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined`, `Floating` | Each of these `variant` values. |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | Each of these `variant` values. |
 | `Elevated`, `Flat` | The `elevated` shadow, and the `flat` shadow, which also removes the border. |
-| `Accented`, `Glass` | A `primary` border, and frosted glass on a `primary` tooltip. |
+| `Accented` | A `primary` border. |
 
 ## Props
 
@@ -98,7 +98,7 @@ The examples are the stories in [`Tooltip.stories.tsx`](../../../components/tool
 | `size` | `SizeTokens` | `true` | Stored in the tooltip context. The Tamagui tooltip has no `size` prop. |
 | `variant` | [Container](./container.md) variant | `"tertiary"` | The surface of the content and the arrow. See below. |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | `"raised"` | The content's shadow. |
-| `glass`, `accented` | `boolean` | `false` | The [Container](./container.md) options: frosted glass and a `primary` border. A tooltip is too small for `noise`. |
+| `accented` | `boolean` | `false` | Draws the border in `primary`, as on [Container](./container.md). |
 | `theme` | Tamagui theme name | Inherited | The stories use `brand`, `discovery`, `danger`, `warning`, `info`, and `success`. |
 
 The root passes all other props to the Tamagui `Tooltip`. These are the main ones:
@@ -117,7 +117,7 @@ The root passes all other props to the Tamagui `Tooltip`. These are the main one
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `hasArrow` | `boolean` | `true` | Shows the arrow. |
-| `variant`, `shadowStyle`, `glass`, `accented` | Same as `Tooltip` | The `Tooltip`'s | Override the root's surface for this content. `shadowStyle` replaces the former `elevated` flag. |
+| `variant`, `shadowStyle`, `accented` | Same as `Tooltip` | The `Tooltip`'s | Override the root's surface for this content. `shadowStyle` replaces the former `elevated` flag. |
 | `arrowBorderColor` | color token | The variant's border | The arrow border color. |
 
 ## Variants and states
@@ -126,7 +126,7 @@ The root passes all other props to the Tamagui `Tooltip`. These are the main one
 - **Focus:** The content shows a `3px` solid `primary-active` outline, offset by `lg`, when it has keyboard focus.
 - **Shape:** The content uses the `tooltip` radius, a `3xl` vertical padding, and a `2xl` horizontal padding.
 - **Context size:** The root puts `size` in `TooltipContext` (`true` when you omit it). The context default, `12xl`, applies only without a `Tooltip` root. The tooltip parts do not read `size`.
-- **Variants:** a [Container](./container.md) of the `variant` (any Container variant, the same set as [Button](./button.md)) draws the surface behind the content, and the arrow takes its background and border. `outlined` keeps an opaque `elevated` backing. Explicit `backgroundColor`, `borderColor`, and `borderWidth` on `Tooltip.Content` win over the variant, on the surface and the arrow. Text inside a `primary` or `secondary` tooltip should use `getContainerForeground(variant, themeName)` from `@cyclone-ui/container`.
+- **Variants:** a [Container](./container.md) of the `variant` (the same set as on [Button](./button.md)) draws the surface behind the content, and the arrow takes its background and border. `outlined` and `quaternary` keep an opaque `elevated` backing. Explicit `backgroundColor`, `borderColor`, and `borderWidth` on `Tooltip.Content` win over the variant, on the surface and the arrow. Text inside a `primary` or `secondary` tooltip should use `getContainerForeground(variant, themeName)` from `@cyclone-ui/container`.
 
 ## Accessibility
 

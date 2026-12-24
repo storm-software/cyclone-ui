@@ -153,7 +153,7 @@ The examples are the stories in [`Footer.stories.tsx`](../../../components/foote
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary" \| "tertiary"` | `"tertiary"` | The background and the top border. `primary` uses the `primary` background and no visible border. `secondary` uses the `secondary` background and the `border` color. `tertiary` uses the `surface` background and the `hairline` color. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary"` | `"tertiary"` | The background and the top border. `primary` uses the `primary` background and no visible border. `secondary` uses the `secondary` background and the `border` color. `tertiary` uses the `surface` background and the `hairline` color. `quaternary` has no background and uses the `hairline` color. |
 
 The parts accept the props of the component they are built on (see [Anatomy](#anatomy)). Each part exports its props type, such as `FooterSectionProps` and `FooterLinkProps`.
 

@@ -33,7 +33,7 @@ const meta: Meta<typeof Story> = {
   tags: ["autodocs"],
   decorators: [
     Render => (
-      <View width={720} maxWidth="100%">
+      <View width={720} maxWidth="90vw">
         <Render />
       </View>
     )

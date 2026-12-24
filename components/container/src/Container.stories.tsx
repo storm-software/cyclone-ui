@@ -18,7 +18,7 @@
 
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { View } from "@tamagui/core";
+import { Text, View } from "@tamagui/core";
 import { Container } from "./Container";
 
 const meta: Meta<typeof Container> = {
@@ -35,6 +35,7 @@ const meta: Meta<typeof Container> = {
         "primary",
         "secondary",
         "tertiary",
+        "quaternary",
         "outlined",
         "sunken",
         "canvas",
@@ -51,7 +52,7 @@ const meta: Meta<typeof Container> = {
   },
   render: ({ children, ...rest }) => (
     <Container {...rest} height="300px">
-      {children}
+      <Text color="primary">{children}</Text>
     </Container>
   )
 } satisfies Meta<typeof Container>;
@@ -82,54 +83,16 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    variant: "quaternary"
+  }
+};
+
 export const Outlined: Story = {
   args: {
     variant: "outlined"
   }
-};
-
-// Shapes behind the container, so the frosted glass has something to blur.
-const renderOverShapes: Story["render"] = ({ children, ...rest }) => (
-  <View position="relative" padding="6xl" backgroundColor="canvas">
-    <View
-      theme="info"
-      position="absolute"
-      top={0}
-      right="10%"
-      width={240}
-      height={240}
-      borderRadius={1000}
-      backgroundColor="primary"
-    />
-    <View
-      theme="discovery"
-      position="absolute"
-      bottom={0}
-      left="5%"
-      width={180}
-      height={180}
-      borderRadius={1000}
-      backgroundColor="primary"
-    />
-    <Container {...rest} height="300px">
-      {children}
-    </Container>
-  </View>
-);
-
-export const Glass: Story = {
-  args: {
-    glass: true
-  },
-  render: renderOverShapes
-};
-
-export const GlassNoise: Story = {
-  args: {
-    glass: true,
-    noise: true
-  },
-  render: renderOverShapes
 };
 
 export const Sunken: Story = {
@@ -211,20 +174,6 @@ export const ShadowFlat: Story = {
   }
 };
 
-export const Noise: Story = {
-  args: {
-    variant: "elevated",
-    noise: true
-  }
-};
-
-export const PrimaryNoise: Story = {
-  args: {
-    variant: "primary",
-    noise: true
-  }
-};
-
 export const Sized: Story = {
   args: {
     variant: "surface",
@@ -257,6 +206,7 @@ const THEME_VARIANTS = [
   "primary",
   "secondary",
   "tertiary",
+  "quaternary",
   "outlined",
   "sunken",
   "canvas",

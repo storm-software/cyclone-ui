@@ -180,7 +180,7 @@ const ControlledRating = (args: RatingProps) => {
         onChange={setValue}
         onChangeActive={setHover}
       />
-      <Text color="color">{hover ?? value ?? "No rating"}</Text>
+      <Text color="primary">{hover ?? value ?? "No rating"}</Text>
     </View>
   );
 };

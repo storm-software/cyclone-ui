@@ -21,7 +21,7 @@ import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { Input } from "@cyclone-ui/input";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { getMedia } from "@tamagui/core";
+import { getMedia, View } from "@tamagui/core";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Select } from "./Select";
 
@@ -506,9 +506,9 @@ export const TruncatedValue: Story = {
         md: "Armed Forces Americas",
         lg: "Armed Forces Americas"
       }}>
-      <div style={{ width: 180, display: "grid", gap: 24 }}>
+      <View width={180} gap={24}>
         {(["xs", "sm", "md", "lg"] as const).map(size => (
-          <div key={size} data-size={size} style={{ minWidth: 0 }}>
+          <View key={size} data-size={size} minWidth={0}>
             <Field name={size} size={size}>
               <Field.Label>State</Field.Label>
               {/* The button's value truncates with an ellipsis; a text
@@ -535,9 +535,9 @@ export const TruncatedValue: Story = {
                 />
               </Input.TextBox>
             </Input>
-          </div>
+          </View>
         ))}
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {

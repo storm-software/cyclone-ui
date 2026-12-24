@@ -296,6 +296,8 @@ const Row = ({
         <View
           id={`${id}-details`}
           className="agent-approval-details"
+          // Native has no CSS to close the details.
+          {...(!isWeb && !expanded && { display: "none" })}
           data-open={expanded ? "true" : undefined}>
           <View
             className="agent-approval-clip"

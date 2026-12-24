@@ -86,15 +86,29 @@ export const stepScheduleDate = (
   return next;
 };
 
+/** `formatRange`, or both ends where the engine (Hermes) doesn't have it. */
+export const formatDateRange = (
+  format: Intl.DateTimeFormat,
+  start: Date,
+  end: Date
+) =>
+  typeof format.formatRange === "function"
+    ? format.formatRange(start, end)
+    : `${format.format(start)} – ${format.format(end)}`;
+
 /** The header's title for the days shown, such as `8 – 12 June 2026`. */
 export const formatScheduleRange = (days: Date[], locale?: string) =>
   days.length === 1
     ? new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(days[0])
-    : new Intl.DateTimeFormat(locale, {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }).formatRange(days[0]!, days.at(-1)!);
+    : formatDateRange(
+        new Intl.DateTimeFormat(locale, {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }),
+        days[0]!,
+        days.at(-1)!
+      );
 
 export interface ScheduleEventLayout<TEvent> {
   event: TEvent;

@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ThemedToken } from "@cyclone-ui/code-block";
-import { getTokenStyle, useCodeTokens } from "@cyclone-ui/code-block";
+import { CodeSpan, getTokenStyle, useCodeTokens } from "@cyclone-ui/code-block";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { styled, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -121,9 +121,9 @@ const HighlightedCode = ({ code, type }: { code: string; type?: boolean }) => {
       {line.map((token, tokenIndex) =>
         token.content ? (
           // eslint-disable-next-line react/no-array-index-key
-          <span key={tokenIndex} style={getTokenStyle(token)}>
+          <CodeSpan key={tokenIndex} style={getTokenStyle(token)}>
             {token.content}
-          </span>
+          </CodeSpan>
         ) : null
       )}
     </Fragment>

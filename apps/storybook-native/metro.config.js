@@ -29,7 +29,14 @@ for (const dir of ["packages", "components"]) {
     for (const key of ["."].concat(Object.keys(pkg.exports ?? {}))) {
       if (key.includes("*") || key === "./package.json") continue;
       const sub = key === "." ? "index" : key.slice(2);
-      const file = [".ts", ".tsx", "/index.ts", "/index.tsx"]
+      const file = [
+        ".native.ts",
+        ".native.tsx",
+        ".ts",
+        ".tsx",
+        "/index.ts",
+        "/index.tsx"
+      ]
         .map(ext => path.join(root, "src", sub + ext))
         .find(fs.existsSync);
       if (file)

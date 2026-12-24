@@ -254,7 +254,7 @@ The exported types are `OnboardingProps`, `OnboardingStepProps`, `OnboardingStep
 
 ## Variants and states
 
-- **Surface:** `Onboarding` takes the [Container](./container.md) `variant` (default `elevated`), `shadowStyle`, `glass`, `noise`, and `accented` props. In a dialog, the `InDialog` story uses `variant="surface"` for an inset panel.
+- **Surface:** `Onboarding` takes the [Container](./container.md) `variant` (`primary`, `secondary`, `tertiary`, `quaternary`, or `outlined`; an `elevated` surface without one), `shadowStyle` and `accented` props. In a dialog, the `InDialog` story uses `variant="tertiary"` for an inset panel.
 - **Step indicator:** `dots` or `pills`.
 - **Small screens:** below the `sm` breakpoint, the padding and gaps get smaller.
 

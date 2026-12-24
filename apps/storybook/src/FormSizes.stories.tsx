@@ -65,6 +65,7 @@ function SizeComparison({ disabled = false }: { disabled?: boolean }) {
           data-form-size={size}
           style={{
             width: 340,
+            maxWidth: "100%",
             display: "flex",
             flexDirection: "column",
             gap: 24
@@ -276,11 +277,6 @@ const buttonVariants: NonNullable<ButtonProps["variant"]>[] = [
   "secondary",
   "tertiary",
   "outlined",
-  "sunken",
-  "canvas",
-  "surface",
-  "elevated",
-  "floating",
   "quaternary",
   "ghost",
   "link",

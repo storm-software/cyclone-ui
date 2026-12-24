@@ -19,10 +19,10 @@
 "use client";
 
 import type { IconProps } from "@tamagui/helpers-icon";
-import { useCurrentColor } from "@tamagui/helpers-tamagui";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { memo, useEffect, useState } from "react";
 import { Circle, Path, Svg } from "react-native-svg";
+import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
 export type CheckCircleProps = IconProps & {
@@ -34,7 +34,7 @@ const Icon = ({
   size = 24,
   ...props
 }: ThemedIconBodyProps<CheckCircleProps>) => {
-  const color = useCurrentColor((props.color || "on-primary") as any);
+  const color = useIconColor((props.color || "on-primary") as string);
 
   const diameter = 24;
   const strokeWidth = 2;

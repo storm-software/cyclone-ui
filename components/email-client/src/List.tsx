@@ -50,7 +50,7 @@ import { Pagination } from "@cyclone-ui/pagination";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Skeleton } from "@cyclone-ui/skeleton";
 import type { ViewProps } from "@tamagui/core";
-import { Text, View } from "@tamagui/core";
+import { isWeb, Text, View } from "@tamagui/core";
 import type { ComponentType, ReactNode } from "react";
 import { use, useState } from "react";
 import { FilterRuleDrawer } from "./FilterRule";
@@ -217,9 +217,11 @@ const Row = ({
       borderBottomWidth={1}
       borderBottomColor="hairline"
       backgroundColor={selected ? "primary/10" : "transparent hover:primary/5"}>
-      <style nonce={nonce} href="cyclone-email-row" precedence="cyclone-ui">
-        {ROW_STYLES}
-      </style>
+      {isWeb && (
+        <style nonce={nonce} href="cyclone-email-row" precedence="cyclone-ui">
+          {ROW_STYLES}
+        </style>
+      )}
       {email.starred || unread ? (
         <View
           aria-hidden={true}
@@ -371,9 +373,11 @@ const Row = ({
               <Text render="span" className="cyclone-email-date-short">
                 {formatListDate(email.date)}
               </Text>
-              <Text render="span" className="cyclone-email-date-long">
-                {formatListDateTime(email.date)}
-              </Text>
+              {isWeb && (
+                <Text render="span" className="cyclone-email-date-long">
+                  {formatListDateTime(email.date)}
+                </Text>
+              )}
             </BodyText>
           </View>
           {search ? (
@@ -431,6 +435,9 @@ const Row = ({
           paddingLeft="2xl"
           paddingRight="2xl"
           pointerEvents="box-none"
+          // Touch screens can't hover, and the buttons would cover the row (or
+          // take taps unseen): the open email's toolbar has the same actions.
+          display="flex touchable:none"
           opacity="0 group-hover/row:1 focus-within:1">
           {/* Solid behind the buttons; fades out toward the left. */}
           <View
@@ -560,9 +567,14 @@ const RefreshButton = ({
 
   return (
     <>
-      <style nonce={nonce} href="cyclone-email-refresh" precedence="cyclone-ui">
-        {REFRESH_STYLES}
-      </style>
+      {isWeb && (
+        <style
+          nonce={nonce}
+          href="cyclone-email-refresh"
+          precedence="cyclone-ui">
+          {REFRESH_STYLES}
+        </style>
+      )}
       <EmailClientIconButton
         label={refreshing ? "Refreshing..." : "Refresh"}
         disabled={refreshing}

@@ -23,7 +23,7 @@ import { Button } from "@cyclone-ui/button";
 import { RightArrow } from "@cyclone-ui/icons/vectors";
 import { useHover } from "@stryke/hooks";
 import type { TamaguiComponent, TamaguiElement } from "@tamagui/core";
-import { createStyledHOC, useComposedRefs, View } from "@tamagui/core";
+import { createStyledHOC, isWeb, useComposedRefs, View } from "@tamagui/core";
 import { XStack } from "@tamagui/stacks";
 import type { Ref } from "react";
 
@@ -49,9 +49,10 @@ export const NextButton: TamaguiComponent<NextButtonProps, TamaguiElement> =
       forwardedRef
     ) => {
       const [hoverRef, hovering] = useHover();
+      // `useHover` adds DOM listeners, which native refs do not have.
       const ref = useComposedRefs(
         forwardedRef,
-        hoverRef as Ref<TamaguiElement>
+        isWeb ? (hoverRef as Ref<TamaguiElement>) : undefined
       );
 
       return (

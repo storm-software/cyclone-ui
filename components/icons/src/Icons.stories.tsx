@@ -70,7 +70,7 @@ const Replay = ({ children }: { children: () => ReactNode }) => {
       <Text
         role="button"
         fontSize={12}
-        color="color"
+        color="primary"
         cursor="pointer"
         textDecorationLine="underline"
         onPress={() => setCount(value => value + 1)}>
@@ -94,7 +94,7 @@ export const Variants: Story = {
           {ICON_VARIANTS.map(variant => (
             <View key={variant} alignItems="center" gap="sm">
               <Bell {...args} variant={variant} />
-              <Text fontSize={12} color="color">
+              <Text fontSize={12} color="primary">
                 {variant}
               </Text>
             </View>
@@ -148,7 +148,7 @@ export const SizeTokens: Story = {
       {(["2xl", "4xl", "6xl", "8xl", "10xl", "12xl"] as const).map(size => (
         <View key={size} alignItems="center" gap="sm">
           <Bell {...args} size={size} />
-          <Text fontSize={12} color="color">
+          <Text fontSize={12} color="primary">
             {size}
           </Text>
         </View>
@@ -185,7 +185,7 @@ export const Gallery: Story = {
 
     return (
       <View gap="md">
-        <Text fontSize={12} color="color">
+        <Text fontSize={12} color="primary">
           {icons.length} of {Object.keys(allIcons).length} icons
         </Text>
         <View flexDirection="row" flexWrap="wrap" gap="md">
@@ -204,12 +204,12 @@ export const Gallery: Story = {
                 <Text
                   width="100%"
                   fontSize={10}
-                  color="color"
+                  color="primary"
                   textAlign="center"
                   overflowWrap="anywhere">
                   {name}
                 </Text>
-                <Text fontSize={10} color="color" opacity={0.6} textAlign="center">
+                <Text fontSize={10} color="primary" opacity={0.6} textAlign="center">
                   {variant}
                 </Text>
               </View>
@@ -248,7 +248,7 @@ export const Devices: Story = {
           <Text
             width="100%"
             fontSize={10}
-            color="color"
+            color="primary"
             textAlign="center"
             overflowWrap="anywhere">
             {os}

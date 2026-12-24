@@ -33,7 +33,7 @@ import { Link } from "@cyclone-ui/link";
 import { Tag } from "@cyclone-ui/tag";
 import { TerrainFooter } from "@cyclone-ui/terrain-footer";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { View } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { expect, waitFor, within } from "storybook/test";
 import { ArticlePage } from "./ArticlePage";
@@ -113,42 +113,45 @@ const storyRecommendations = [
 ];
 
 /** A stand-in cover illustration: stacked tiles on a soft gradient. */
-const StoryIllustration = () => (
-  <svg
-    aria-hidden="true"
-    focusable="false"
-    width="100%"
-    height="100%"
-    viewBox="0 0 1600 900"
-    preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="article-page-sky" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="oklch(0.93 0.05 190)" />
-        <stop offset="1" stopColor="oklch(0.78 0.11 186)" />
-      </linearGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#article-page-sky)" />
-    {[
-      // Back to front, so nearer tiles paint over farther ones.
-      { x: 800, y: 380, top: "oklch(0.86 0.09 186)", tone: 0.52 },
-      { x: 520, y: 520, top: "oklch(0.97 0.02 190)", tone: 0.62 },
-      { x: 1080, y: 520, top: "oklch(0.7 0.12 186)", tone: 0.44 },
-      { x: 800, y: 660, top: "oklch(0.6 0.12 200)", tone: 0.38 }
-    ].map(({ x, y, top, tone }) => (
-      <g key={`${x}-${y}`}>
-        <path d={`M${x} ${y - 140}l240 140-240 140-240-140z`} fill={top} />
-        <path
-          d={`M${x - 240} ${y}l240 140v160l-240-140z`}
-          fill={`oklch(${tone + 0.1} 0.1 190)`}
-        />
-        <path
-          d={`M${x + 240} ${y}l-240 140v160l240-140z`}
-          fill={`oklch(${tone} 0.1 195)`}
-        />
-      </g>
-    ))}
-  </svg>
-);
+const StoryIllustration = () =>
+  isWeb ? (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="100%"
+      height="100%"
+      viewBox="0 0 1600 900"
+      preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="article-page-sky" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="oklch(0.93 0.05 190)" />
+          <stop offset="1" stopColor="oklch(0.78 0.11 186)" />
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#article-page-sky)" />
+      {[
+        // Back to front, so nearer tiles paint over farther ones.
+        { x: 800, y: 380, top: "oklch(0.86 0.09 186)", tone: 0.52 },
+        { x: 520, y: 520, top: "oklch(0.97 0.02 190)", tone: 0.62 },
+        { x: 1080, y: 520, top: "oklch(0.7 0.12 186)", tone: 0.44 },
+        { x: 800, y: 660, top: "oklch(0.6 0.12 200)", tone: 0.38 }
+      ].map(({ x, y, top, tone }) => (
+        <g key={`${x}-${y}`}>
+          <path d={`M${x} ${y - 140}l240 140-240 140-240-140z`} fill={top} />
+          <path
+            d={`M${x - 240} ${y}l240 140v160l-240-140z`}
+            fill={`oklch(${tone + 0.1} 0.1 190)`}
+          />
+          <path
+            d={`M${x + 240} ${y}l-240 140v160l240-140z`}
+            fill={`oklch(${tone} 0.1 195)`}
+          />
+        </g>
+      ))}
+    </svg>
+  ) : (
+    <View flex={1} backgroundColor="sunken" />
+  );
 
 const StoryMeta = ({
   icon,

@@ -41,6 +41,18 @@ Storybook loads every story file at startup. When a component throws on import (
 
 Stories that load but fail while rendering show the error in the story itself, like they would on web.
 
+To open one story directly, for example to screenshot it from a script:
+
+```bash
+adb shell "am start -a android.intent.action.VIEW -d 'exp://127.0.0.1:8081/--/?STORYBOOK_STORY_ID=containers-dialog--base' host.exp.exponent"
+```
+
+If the app keeps showing old code (usually after a `pnpm install`), restart Metro.
+
+## Components that only work on the web
+
+These draw with browser-only libraries. In a native app they show a short "only on the web" message instead: the Recharts charts, `TradingViewChart`, `Workflow` and its parts, `RichTextEditor` and `FileViewer`.
+
 ## How it works
 
 - [`metro.config.js`](./metro.config.js) resolves `@cyclone-ui/*` to `src` (the same as the web Storybook), forces one copy of React, React Native and Tamagui, and replaces Node built-ins with empty modules when web-only code imports them.

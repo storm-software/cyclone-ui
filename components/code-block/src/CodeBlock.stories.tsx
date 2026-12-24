@@ -20,31 +20,33 @@ import { Computer, DocumentCode } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 import {
+  Code,
   CodeBlock,
   CodeBlockTab,
   CodeBlockTabs,
   CodeBlockTabsList,
   CodeBlockTabsTrigger,
-  Code,
+  CodeElement,
+  CodeSpan,
   Pre
 } from "./CodeBlock";
 
 const TypeScriptCode = () => (
   <Pre>
-    <code>
-      <span data-line>
-        <span style={{ color: "#7c3aed" }}>const</span>{" "}
-        <span data-highlighted-chars>message</span> ={" "}
-        <span style={{ color: "#059669" }}>&quot;Hello, Cyclone!&quot;</span>;
+    <CodeElement>
+      <CodeSpan data-line>
+        <CodeSpan style={{ color: "#7c3aed" }}>const</CodeSpan>{" "}
+        <CodeSpan data-highlighted-chars>message</CodeSpan> ={" "}
+        <CodeSpan style={{ color: "#059669" }}>&quot;Hello, Cyclone!&quot;</CodeSpan>;
         {"\n"}
-      </span>
-      <span data-line data-highlighted-line>
+      </CodeSpan>
+      <CodeSpan data-line data-highlighted-line>
         console.log(message);{"\n"}
-      </span>
-      <span data-line>
-        <span className="nd-copy-ignore">$ </span>export {"{ message }"};
-      </span>
-    </code>
+      </CodeSpan>
+      <CodeSpan data-line>
+        <CodeSpan className="nd-copy-ignore">$ </CodeSpan>export {"{ message }"};
+      </CodeSpan>
+    </CodeElement>
   </Pre>
 );
 
@@ -61,7 +63,8 @@ const meta = {
     layout: "padded"
   },
   args: {
-    width: 640
+    width: 640,
+    maxWidth: "100%"
   }
 } satisfies Meta<typeof CodeBlock>;
 
@@ -172,7 +175,7 @@ export const ScrollbarsWhenContentOverflows: Story = {
       title="overflow.ts"
       viewportProps={{ style: { maxHeight: 120 } }}>
       <Pre>
-        <code>{overflowingCode}</code>
+        <CodeElement>{overflowingCode}</CodeElement>
       </Pre>
     </CodeBlock>
   ),
@@ -229,14 +232,14 @@ export const Tabs: Story = {
       <CodeBlockTab value="pnpm">
         <CodeBlock allowCopy={true}>
           <Pre>
-            <code>pnpm add @cyclone-ui/code-block</code>
+            <CodeElement>pnpm add @cyclone-ui/code-block</CodeElement>
           </Pre>
         </CodeBlock>
       </CodeBlockTab>
       <CodeBlockTab value="npm">
         <CodeBlock allowCopy={true}>
           <Pre>
-            <code>npm install @cyclone-ui/code-block</code>
+            <CodeElement>npm install @cyclone-ui/code-block</CodeElement>
           </Pre>
         </CodeBlock>
       </CodeBlockTab>

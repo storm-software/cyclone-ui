@@ -14,9 +14,6 @@
   },
   "references": [
     {
-      "path": "../icons"
-    },
-    {
       "path": "../../packages/helpers"
     }
   ],

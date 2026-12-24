@@ -109,7 +109,7 @@ const AddStepNode = ({ data }: NodeProps<Node<{ label: string }>>) => {
     <Card title={data.label} width={200}>
       <WorkflowHandle.Button type="source" position={Position.Bottom}>
         <Button
-          variant="floating"
+          variant="tertiary"
           circular={true}
           tight={true}
           size="6xl"

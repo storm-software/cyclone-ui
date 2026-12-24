@@ -22,7 +22,7 @@ import { Lightning } from "@cyclone-ui/icons";
 import { Link } from "@cyclone-ui/link";
 import { StormLogoText } from "@cyclone-ui/icons/vectors";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { styled, Text, View } from "@tamagui/core";
+import { isWeb, styled, Text, View } from "@tamagui/core";
 import type { ComponentProps, ReactNode } from "react";
 import type { TerrainFooterProps } from "./TerrainFooter";
 import { TerrainFooter } from "./TerrainFooter";
@@ -192,9 +192,9 @@ const TerrainFooterExample = (props: ComponentProps<typeof TerrainFooter>) => (
           <TerrainFooter.Statement>Contact us</TerrainFooter.Statement>
           <TerrainFooter.Description>
             Thoughtful interfaces. Shared foundations.
-            <br />
+            {isWeb ? <br /> : "\n"}
             Built by Storm Software.
-            <br />
+            {isWeb ? <br /> : "\n"}
             Let’s bring your next idea to life.
           </TerrainFooter.Description>
         </TerrainFooter.Introduction>

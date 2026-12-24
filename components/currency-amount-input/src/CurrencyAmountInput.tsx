@@ -40,6 +40,7 @@ import { maskitoNumberOptionsGenerator } from "@maskito/kit";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   useComposedRefs,
   View,
@@ -839,8 +840,9 @@ const CurrencyAmountInputValue = createStyledHOC(
     const ref = useComposedRefs(forwardedRef, setElement);
 
     // Inside a `Field`, the field's input ref applies the mask instead.
+    // Maskito only works on DOM inputs.
     useEffect(() => {
-      if (!element || !mask) {
+      if (!isWeb || !element || !mask) {
         return;
       }
 

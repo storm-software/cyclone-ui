@@ -78,7 +78,7 @@ const renderGroup =
         <RadioGroup
           size={props.size}
           indicatorStyle={indicatorStyle}
-          width="500px">
+          width="500px" maxWidth="100%">
           {items.map(option => (
             <RadioGroup.Item
               key={option.value}

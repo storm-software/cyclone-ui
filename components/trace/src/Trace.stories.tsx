@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import { Dialog } from "@cyclone-ui/dialog";
 import {
   AlertCircle,
@@ -155,7 +155,7 @@ export const Collapsible: Story = {
         <Trace.Collapsible.Content>
           <CodeBlock allowCopy={false} margin={0}>
             <Pre>
-              <code>{"$ node --version\nv24.18.0"}</code>
+              <CodeElement>{"$ node --version\nv24.18.0"}</CodeElement>
             </Pre>
           </CodeBlock>
         </Trace.Collapsible.Content>

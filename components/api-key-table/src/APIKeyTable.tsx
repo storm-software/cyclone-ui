@@ -286,6 +286,8 @@ const getColumns = (
 ): ColumnDef<APIKey>[] => [
   {
     id: "name",
+    // The sizes only apply on native, which has no table layout.
+    size: 200,
     header: () => <HeaderText>Name</HeaderText>,
     cell: ({ row: { original } }) => (
       <View marginLeft={FIRST_COLUMN_INSET}>
@@ -295,6 +297,7 @@ const getColumns = (
   },
   {
     id: "key",
+    size: 300,
     header: () => <HeaderText>Key</HeaderText>,
     cell: ({ row: { original } }) => (
       <APIKeyValueCell

@@ -353,13 +353,13 @@ const WorkflowNodeRoot = forwardRef<TamaguiElement, WorkflowNodeProps>(
     const paddingStyle = {
       [NODE_PADDING_X]: toLength(paddingX)
     } as CSSProperties;
-    let items = Children.toArray(children);
+    const items = Children.toArray(children);
     if (description !== undefined && description !== null) {
       // After the header, wherever it is among the children.
       const header = items.findLastIndex(
         item => isValidElement(item) && item.type === WorkflowNodeHeader
       );
-      items = items.toSpliced(
+      items.splice(
         header + 1,
         0,
         typeof description === "string" ? (

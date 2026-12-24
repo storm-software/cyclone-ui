@@ -96,7 +96,7 @@ import { Dialog } from "@cyclone-ui/dialog";
 | `Dialog.Trigger` | The Tamagui `DialogTrigger`, with `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls` | Opens the dialog. Use `asChild` to render your own button. |
 | `Dialog.Portal` | The Tamagui `DialogPortal` | Renders the overlay and the container in a portal. |
 | `Dialog.Overlay` | The Tamagui `DialogOverlay` with a 200ms transition, around the shared [Overlay](./overlay.md) | The backdrop. Tamagui handles its presence and pointer events. It is hidden when `overlay` is `false`. |
-| `Dialog.Container` | The Tamagui `DialogContent` (`role="dialog"`, `aria-modal`) around a [Container](./container.md) | The dialog content. The outer frame is 95% wide and animates in. The inner `Container` draws the surface (`variant` defaults to `"elevated"`) with the `dialog` border radius and clips its content. It accepts all the `Container` props. |
+| `Dialog.Container` | The Tamagui `DialogContent` (`role="dialog"`, `aria-modal`) around a [Container](./container.md) | The dialog content. The outer frame is 95% wide and animates in. The inner `Container` draws the surface (`elevated` without a `variant`) with the `dialog` border radius and clips its content. It accepts the `Container` props, with a `variant` of `primary`, `secondary`, `tertiary`, `quaternary`, or `outlined`. |
 | `Dialog.Heading` | A `HeadingLargeText` inside the Tamagui `DialogTitle` (`<span>`) | The title. Its color is `primary`. The dialog uses it as its accessible name. |
 | `Dialog.Body` | A `BodyText` with the `ink` color inside the Tamagui `DialogDescription` (`<span>`) | The description. The dialog uses it as its accessible description. |
 | `Dialog.Close` | A [Button](./button.md) inside the Tamagui `DialogClose` (`asChild`) | Closes the dialog. Its variant is `"outlined"` (`"tertiary"` in a `primary` dialog). |
@@ -113,10 +113,9 @@ The examples are the stories in [`Dialog.stories.tsx`](../../../components/dialo
 | --- | --- |
 | `Base` | The default dialog: the `base` theme and the `elevated` surface. |
 | `Brand`, `Discovery`, `Error`, `Warning`, `Info`, `Success` | The `theme` prop set to `brand`, `discovery`, `danger`, `warning`, `info`, and `success`. |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined`, `Floating` | The `variant` prop on the container. On `primary`, the heading, body, and buttons change to the `on-primary` colors. |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | The `variant` prop on the container. On `primary`, the heading, body, and buttons change to the `on-primary` colors. |
 | `Raised`, `Flat` | `shadowStyle` set to `"elevated"` and to `"flat"`. |
-| `Accented`, `Glass` | The `primary` border color, and the translucent frosted glass surface. |
-| `Noise` | A `primary` dialog with the film grain overlay. |
+| `Accented` | The `primary` border color. |
 | `NoOverlay` | `overlay={false}`. Its play function checks that a click outside leaves the dialog open and the corner X closes it. |
 
 ## Props
@@ -130,12 +129,12 @@ The examples are the stories in [`Dialog.stories.tsx`](../../../components/dialo
 | `modal` | `boolean` | `true` | Makes the dialog modal. |
 | `theme` | `string` | `"base"` | The theme name applied to the dialog and its parts. |
 | `overlay` | `boolean` | `true` | Set to `false` to hide the overlay. A click outside then no longer closes the dialog, and `Dialog.Container` gets a close (X) button in its top-right corner. Escape still closes it. |
-| `variant` | [Container](./container.md) variant | `"elevated"` | The surface of `Dialog.Container`, which can also set its own. |
-| `shadowStyle`, `glass`, `noise`, `accented` | Container props | - | The rest of the surface, passed to `Dialog.Container` the same way. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | - | The surface of `Dialog.Container`, which can also set its own. Unset, an `elevated` surface. |
+| `shadowStyle`, `accented` | Container props | - | The rest of the surface, passed to `Dialog.Container` the same way. |
 
 ### `Dialog.Container`
 
-`Dialog.Container` accepts the [Container](./container.md) props and the Tamagui `DialogContent` props. A `variant`, `shadowStyle`, `glass`, `noise`, or `accented` that you set here overrides the value from `Dialog`. `maxWidth` applies to the outer dialog frame, so the area outside the visible container still closes the dialog on press. `closable` adds a close (X) button in the container's top-right corner; it defaults to `true` when `overlay` is `false`.
+`Dialog.Container` accepts the [Container](./container.md) props and the Tamagui `DialogContent` props. A `variant`, `shadowStyle` or `accented` that you set here overrides the value from `Dialog`. `maxWidth` applies to the outer dialog frame, so the area outside the visible container still closes the dialog on press. `closable` adds a close (X) button in the container's top-right corner; it defaults to `true` when `overlay` is `false`.
 
 ### `Dialog.Close` and `Dialog.Action`
 
@@ -149,7 +148,7 @@ Both accept the [Button](./button.md) props. They call your `onPress` handler an
 
 ## Variants and states
 
-`variant` takes the [Container](./container.md) variants: `primary`, `secondary`, `tertiary`, and `outlined`, alongside the other Container surfaces. On `primary` and `secondary`, `Dialog.Heading` and `Dialog.Body` use `on-primary` / `on-secondary` (`primary` on `secondary` with the uncolored base theme). An `outlined` dialog sits on an opaque `elevated` backing, so its content stays readable over the overlay.
+`variant` takes five of the [Container](./container.md) variants: `primary`, `secondary`, `tertiary`, `quaternary`, and `outlined`. On `primary` and `secondary`, `Dialog.Heading` and `Dialog.Body` use `on-primary` / `on-secondary` (`primary` on `secondary` with the uncolored base theme). An `outlined` or `quaternary` dialog sits on an opaque `elevated` backing, so its content stays readable over the overlay.
 
 See [Examples](#examples) for the themes and surfaces in the stories.
 

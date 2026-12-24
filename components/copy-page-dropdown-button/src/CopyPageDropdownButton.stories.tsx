@@ -42,12 +42,8 @@ const meta: Meta<typeof CopyPageDropdownButton> = {
         "primary",
         "secondary",
         "tertiary",
+        "quaternary",
         "outlined",
-        "sunken",
-        "canvas",
-        "surface",
-        "elevated",
-        "floating",
         "ghost"
       ]
     }

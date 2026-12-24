@@ -104,7 +104,7 @@ A `Button` grows to fill its row by default. Put footer buttons in action groups
 | --- | --- | --- |
 | `Modal` | [Dialog](./dialog.md) | The root. It holds the open state and passes its props to `Dialog`. |
 | `Modal.Trigger` | `Dialog.Trigger` | Opens the modal. Use `asChild` to render your own button. |
-| `Modal.Frame` | `Dialog.Portal` with `Dialog.Overlay` and `Dialog.Container` (`role="dialog"`) | The outer shell. It renders in a portal over the overlay. It has the `surface` variant, no padding, a `maxWidth` of `480`, and a `maxHeight` of `85vh`. |
+| `Modal.Frame` | `Dialog.Portal` with `Dialog.Overlay` and `Dialog.Container` (`role="dialog"`) | The outer shell. It renders in a portal over the overlay. It has a `surface` background, no padding, a `maxWidth` of `480`, and a `maxHeight` of `85vh`. |
 | `Modal.Content` | A `YStack` with the `canvas` background, a `hairline` border, and a margin of the modal's `padding` | The inset panel. Direct `Modal.Header` children stay at the top. The other children go in a [ScrollView](./scroll-view.md) (size `lg`) that scrolls when the frame reaches its `maxHeight`. |
 | `Modal.Header` | An `XStack` | The header row. It holds the title and description. With `onBack`, it adds a back button on the left. With `closable`, it adds a close button on the right. |
 | `Modal.Title` | `Dialog.Heading` (inside the Tamagui `DialogTitle`) at font size `2xl`, `semibold` | The title. It names the dialog. |
@@ -157,7 +157,7 @@ The examples are the stories in [`Modal.stories.tsx`](../../../components/modal/
 | `modal` | `boolean` | `true` | Makes the dialog modal. |
 | `theme` | `string` | `"base"` | The theme name applied to the modal and its parts. |
 | `overlay` | `boolean` | `true` | Set to `false` to hide the overlay. A click outside then no longer closes the modal, and `Modal.Header` always shows its close button. Without a `Modal.Header`, `Modal.Content` adds one that holds only the close button. |
-| `shadowStyle`, `glass`, `noise`, `accented` | Container props | - | The surface options of `Modal.Frame`. |
+| `shadowStyle`, `accented` | Container props | - | The surface options of `Modal.Frame`. |
 
 ### `Modal.Frame`
 
@@ -167,7 +167,7 @@ The examples are the stories in [`Modal.stories.tsx`](../../../components/modal/
 | --- | --- | --- | --- |
 | `maxWidth` | size value | `480` | The maximum width of the frame. |
 | `maxHeight` | size value | `"85vh"` | The maximum height of the frame. The content scrolls past this height. |
-| `variant` | [Container](./container.md) variant | `"surface"` | The surface of the frame. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | - | The surface of the frame. Unset, the `surface` background. |
 
 ### `Modal.Header`
 

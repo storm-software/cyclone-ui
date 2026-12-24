@@ -24,12 +24,17 @@ import { DotsHorizontal } from "@cyclone-ui/icons";
 import { NextButton } from "@cyclone-ui/next-button";
 import { PreviousButton } from "@cyclone-ui/previous-button";
 import type { SizeTokens } from "@tamagui/core";
-import { createStyledHOC } from "@tamagui/core";
+import { createStyledHOC, useMedia } from "@tamagui/core";
 import type { XStackProps } from "@tamagui/stacks";
 import { XStack } from "@tamagui/stacks";
 import { useCallback } from "react";
 
 interface ExtraPaginationProps {
+  /**
+   * Show the previous and next buttons as arrows only.
+   *
+   * @defaultValue `true` on small screens, where their text squeezes the pages
+   */
   hideText?: boolean;
   pageCount: number;
   pageIndex: number;
@@ -58,7 +63,7 @@ export const Pagination = createStyledHOC(
     pageCount,
     pageIndex,
     theme,
-    hideText = false,
+    hideText: hideTextProp,
     buttonWidth,
     setPageIndex,
     onFirst,
@@ -68,6 +73,8 @@ export const Pagination = createStyledHOC(
     size,
     ...props
   }: PaginationProps) => {
+    const smallScreen = useMedia()["max-sm"];
+    const hideText = hideTextProp ?? smallScreen;
     const currentPage = Math.min(pageCount, Math.max(1, pageIndex + 1));
 
     const handleFirst = useCallback(() => {

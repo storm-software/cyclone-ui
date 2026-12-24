@@ -19,7 +19,7 @@
 "use client";
 
 import type { GetProps, TamaguiElement } from "@tamagui/core";
-import { useMedia, View } from "@tamagui/core";
+import { isWeb, useMedia, View } from "@tamagui/core";
 import { withStaticProperties } from "@tamagui/helpers";
 import { XStack } from "@tamagui/stacks";
 import type { FC, ReactNode } from "react";
@@ -127,7 +127,12 @@ const ActionButtonsImpl: FC<ActionButtonsProps> = ({
 
   const measure = useCallback(() => {
     const node = ref.current;
-    if (typeof HTMLElement === "undefined" || !(node instanceof HTMLElement)) {
+    // Native has an `HTMLElement` too, but can't query or restyle it.
+    if (
+      !isWeb ||
+      typeof HTMLElement === "undefined" ||
+      !(node instanceof HTMLElement)
+    ) {
       return;
     }
 

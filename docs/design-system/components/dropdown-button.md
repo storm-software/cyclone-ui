@@ -98,7 +98,7 @@ The examples are the stories in [`DropdownButton.stories.tsx`](../../../componen
 
 ## Props
 
-`DropdownButton` accepts the props of [Button](./button.md). These Button props apply to both halves: `variant`, `size`, `disabled`, `theme`, `shadowStyle`, `glass`, `noise`, `accented`, `animate`, `ringed`, and `rounded`. The other props, and the children, go to the main button only.
+`DropdownButton` accepts the props of [Button](./button.md). These Button props apply to both halves: `variant`, `size`, `disabled`, `theme`, `shadowStyle`, `accented`, `animate`, `ringed`, and `rounded`. The other props, and the children, go to the main button only.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

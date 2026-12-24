@@ -71,7 +71,7 @@ A package containing the Accordion component used by Storm Software
 
 - Compound API: `Accordion`, `Accordion.Item`, `Accordion.Item.Header`, `Accordion.Item.Header.Heading` and `Accordion.Item.Content`.
 - Opens one item (`single`) or many items (default).
-- Seven variants: `sunken`, `canvas`, `surface`, `elevated`, `floating`, `outlined` and `ghost`.
+- Six variants: `primary`, `secondary`, `tertiary`, `quaternary`, `outlined` and `ghost`. Without one, it keeps a bordered `surface` background.
 - Options for `borderless`, `separated` and `numbered` items.
 - A `toggle` or `chevron` icon, on the `left` or `right` side.
 - Content that opens `up` or `down`.
@@ -120,7 +120,7 @@ import { Accordion } from "@cyclone-ui/accordion";
 import { BodyText } from "@cyclone-ui/body-text";
 
 export const Faq = () => (
-  <Accordion variant="surface" defaultValue={["item1"]}>
+  <Accordion defaultValue={["item1"]}>
     <Accordion.Item value="item1">
       <Accordion.Item.Header>
         <Accordion.Item.Header.Heading>Heading</Accordion.Item.Header.Heading>

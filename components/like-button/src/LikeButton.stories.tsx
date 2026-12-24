@@ -75,7 +75,7 @@ const ControlledLikeButton = (args: LikeButtonProps) => {
   return (
     <View flexDirection="row" alignItems="center" gap="md">
       <LikeButton {...args} liked={liked} onLikedChange={setLiked} />
-      <Text color="color">{liked ? 1 : 0}</Text>
+      <Text color="primary">{liked ? 1 : 0}</Text>
     </View>
   );
 };

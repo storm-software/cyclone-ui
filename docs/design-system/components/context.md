@@ -170,7 +170,7 @@ The exported types are `ContextProps`, `ContextUsage`, `ContextValue`, `ContextT
 
 ## Variants and states
 
-- **Surface:** the card takes the `Popover` `variant` (`elevated` by default), `shadowStyle`, `glass`, `noise`, and `accented` props.
+- **Surface:** the card takes the `Popover` `variant` (an `elevated` surface without one), `shadowStyle` and `accented` props.
 - **No usage:** without `usage`, or with all counts at zero, the card shows only the header.
 - **No cost:** without `cost`, the card has no footer.
 

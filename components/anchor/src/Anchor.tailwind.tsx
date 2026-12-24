@@ -31,7 +31,7 @@ import { Linking, Platform } from "react-native";
 
 const isWeb = Platform.OS === "web";
 
-const AnchorFrame = styled(View, "relative flex flex-row items-center", {
+const AnchorFrame = styled(View, "relative min-w-[0px] shrink flex flex-row items-center", {
   displayName: "Anchor"
 });
 

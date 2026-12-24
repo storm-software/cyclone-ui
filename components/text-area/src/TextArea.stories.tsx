@@ -21,6 +21,7 @@ import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { GetProps } from "@tamagui/core";
+import { View } from "@tamagui/core";
 import { expect, userEvent, within } from "storybook/test";
 import { TextArea } from "./TextArea";
 
@@ -293,13 +294,7 @@ export const WithButton: Story = {
       initialValues={Object.fromEntries(
         buttonVariants.map(variant => [variant, longMessage])
       )}>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 32,
-          width: 360
-        }}>
+      <View gap={32} width={360} maxWidth="100%">
         {buttonVariants.map(variant => (
           <Field
             key={variant}
@@ -314,7 +309,7 @@ export const WithButton: Story = {
             </TextArea>
           </Field>
         ))}
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {

@@ -487,12 +487,9 @@ const NavigationSidebarFolder = ({
         aria-expanded={open}
         aria-controls={itemsId}
         end={
-          <ChevronRight
-            aria-hidden={true}
-            size={14}
-            color="currentColor"
-            style={{ transform: `rotate(${open ? 90 : 0}deg)` }}
-          />
+          <View rotate={open ? "90deg" : "0deg"}>
+            <ChevronRight aria-hidden={true} size={14} color="currentColor" />
+          </View>
         }
         onPress={() => setOpen(value => !value)}>
         {label}

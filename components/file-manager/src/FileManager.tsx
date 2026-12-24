@@ -1086,12 +1086,14 @@ export const FileManager = ({
               ))}
             </Breadcrumb>
           </View>
-          <style
-            nonce={nonce}
-            href="cyclone-file-refresh"
-            precedence="cyclone-ui">
-            {REFRESH_STYLES}
-          </style>
+          {isWeb && (
+            <style
+              nonce={nonce}
+              href="cyclone-file-refresh"
+              precedence="cyclone-ui">
+              {REFRESH_STYLES}
+            </style>
+          )}
           {state?.loading && !listing ? (
             <Spinner size="small" />
           ) : (

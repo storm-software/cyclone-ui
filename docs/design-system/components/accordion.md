@@ -44,7 +44,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 
 export function Faq() {
   return (
-    <Accordion variant="surface" defaultValue={["item1"]}>
+    <Accordion defaultValue={["item1"]}>
       <Accordion.Item value="item1">
         <Accordion.Item.Header>
           <Accordion.Item.Header.Heading>
@@ -89,16 +89,16 @@ The examples are the stories in [`Accordion.stories.tsx`](../../../components/ac
 
 | Stories                                                                          | What they show                                                                                         |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `Base`                                                                           | The default `surface` variant. The play function checks that the icon is to the right of the heading. |
+| `Base`                                                                           | No `variant`: a bordered `surface` background. The play function checks that the icon is to the right of the heading. |
 | `Single`                                                                         | `single`: opening one item closes the others.                                                          |
 | `DirectionDown`, `DirectionUp`                                                   | The first item open with `direction="down"`, and with `direction="up"` and the chevron. The play functions check that the content is below or above the header. |
-| `Primary`, `Secondary`, `Tertiary`, `Sunken`, `Canvas`, `Surface`, `Elevated`, `Floating`, `Outlined` | Each container variant.                                                           |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | Each container variant.                                                           |
 | `Separated`, `SeparatedPrimary`, `SeparatedSecondary`, `SeparatedTertiary`, `SeparatedOutlined` | `separated` items in the default and other variants.                                    |
 | `Borderless`, `Ghost`                                                            | `borderless={true}`, and the `ghost` variant.                                                           |
 | `Numbered`, `Chevron`                                                            | `numbered` headings, and `icon="chevron"`.                                                             |
 | `IconLeft`, `IconRight`                                                          | `iconDirection`. The play functions check the side of the icon.                                        |
 | `Raised`, `SeparatedRaised`, `Flat`, `SeparatedFlat`                             | `shadowStyle="raised"` and `shadowStyle="flat"`, on the group and on separated items.                  |
-| `Accented`, `Glass`, `Noise`                                                     | `accented`, and a `primary` group with `glass` or `noise`.                                              |
+| `Accented`                                                     | A group with a `primary` border.                                              |
 
 ## Props
 
@@ -113,9 +113,9 @@ The root also accepts the other props of the Tamagui accordion, such as `collaps
 | `defaultValue`  | `string \| string[]`                                                                      | -            | The item values that are open at start.                            |
 | `onValueChange` | `(value: string \| string[]) => void`                                                     | -            | Called when an item opens or closes.                               |
 | `single`        | `boolean`                                                                                 | `false`      | Same as `type="single"`.                                           |
-| `variant`       | [Container](./container.md) variant, or `"ghost"`                                          | `"surface"`  | The background style.                                              |
+| `variant`       | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined" \| "ghost"`                                          | -  | The background style. Unset, a bordered `surface` background.                                              |
 | `shadowStyle`   | `"none" \| "raised" \| "elevated" \| "flat"`                                                        | -            | The shadow of the group, or of each item when `separated`.         |
-| `glass`, `noise`, `accented` | `boolean`                                                                    | `false`      | The [Container](./container.md) options: frosted glass, film grain, and a `primary` border. |
+| `accented` | `boolean`                                                                    | `false`      | Draws the border in `primary`, as on [Container](./container.md). |
 | `borderless`    | `boolean`                                                                                 | `false`      | Hides the borders and the item dividers.                           |
 | `separated`     | `boolean`                                                                                 | `false`      | Draws each item as its own box with a gap between items.           |
 | `numbered`      | `boolean`                                                                                 | `false`      | Shows a two-digit number before each heading (`01`, `02`, ...).    |
@@ -140,7 +140,7 @@ The root also accepts the other props of the Tamagui accordion, such as `collaps
 
 ## Variants
 
-Every variant but `ghost` is a [Container](./container.md) variant, the same set as [Button](./button.md): a Container draws the surface behind the group or, when `separated`, behind each item. See the [Container variants](./container.md#variants) for each background and border. `surface` is the default.
+Every variant but `ghost` is a [Container](./container.md) variant, the same set as on [Button](./button.md): a Container draws the surface behind the group or, when `separated`, behind each item. See the [Container variants](./container.md#variants) for each background and border. Without a `variant`, the surface is the `surface` background with a `border` border.
 
 - On `primary` and `secondary`, headings, numbers, and icons use `on-primary` / `on-secondary` (`primary` on `secondary` with the uncolored base theme).
 - When `separated`, a header shows its item's `-hovered` shade on hover (`surface-hovered` for `outlined`).

@@ -40,6 +40,7 @@ import { maskitoTimeOptionsGenerator } from "@maskito/kit";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   Theme,
   useComposedRefs,
@@ -491,7 +492,12 @@ const TimePickerTextBox = createStyledHOC(
   Input.TextBox,
   ({ children, ...props }, forwardedRef) => {
     return (
-      <Input.TextBox ref={forwardedRef} {...props}>
+      <Input.TextBox
+        ref={forwardedRef}
+        // Native: a press opens the clock instead of the keyboard, which the
+        // text input would take the press for.
+        {...(!isWeb && { pointerEvents: "none" })}
+        {...props}>
         {children}
       </Input.TextBox>
     );

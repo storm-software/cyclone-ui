@@ -102,8 +102,9 @@ export interface OtpInputProps {
 const OtpInputFrame = styled(View, {
   displayName: "OtpInput",
   flexDirection: "row",
-  gap: "2xl",
-  alignItems: "center"
+  gap: "2xl max-sm:lg",
+  alignItems: "center",
+  maxWidth: "100%"
 });
 
 interface OtpKeyEvent {
@@ -370,8 +371,10 @@ export const OtpInput = createStyledHOC(
                 size={size}
                 variant="outlined"
                 width={slotSize}
-                minWidth={slotSize}
-                flex={0}
+                // Long codes shrink to fit narrow screens.
+                minWidth={0}
+                flexGrow={0}
+                flexShrink={1}
                 focused={(focused || hasFocus) && activeIndex === index}
                 disabled={disabled}
                 readOnly={readOnly}

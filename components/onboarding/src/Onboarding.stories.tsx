@@ -411,7 +411,7 @@ const OnboardingDialog = (args: OnboardingStoryArgs) => {
           <OnboardingDemo
             {...args}
             dialog={true}
-            variant="surface"
+            variant="tertiary"
             onComplete={() => {
               args.onComplete?.();
               setOpen(false);

@@ -38,6 +38,7 @@ import type {
   IconVariants
 } from "./types";
 import { ICON_VARIANTS } from "./types";
+import { useIconColor } from "./use-icon-color";
 
 /**
  * The props received by the inner icon component, after `themed` has resolved theme and token values.
@@ -280,6 +281,7 @@ export function createIcon(
       style,
       ...otherProps
     } = props;
+    const iconColor = useIconColor(color);
 
     const resolvedVariant =
       VARIANT_FALLBACKS[variant ?? "regular"]?.find(hasVariant) ??
@@ -300,7 +302,7 @@ export function createIcon(
         width={size}
         height={size}
         viewBox="0 0 24 24"
-        color={color}
+        color={iconColor}
         {...otherProps}
         style={{
           ...COLOR_TRANSITION,

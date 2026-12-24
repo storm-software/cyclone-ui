@@ -20,7 +20,7 @@
 
 import type {
   ContainerShadowStyle,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -38,13 +38,13 @@ import {
   useFormControl
 } from "@cyclone-ui/helpers";
 import type { GetProps, TamaguiElement } from "@tamagui/core";
-import { styled, Text, useThemeName, View } from "@tamagui/core";
+import { isWeb, styled, Text, useThemeName, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { forwardRef, useCallback, useState } from "react";
 
 export type ToggleSize = FormControlSize;
-/** A `Container` variant, or `quaternary` (as on `Button`). */
-export type ToggleVariant = ContainerVariant | "quaternary";
+/** A `Container` variant; `quaternary` draws its own on and off states. */
+export type ToggleVariant = ContainerSurfaceVariant;
 
 // `quaternary` (the default), as on `Button`: no fill and a `hairline`
 // border, hovering in the ghost shade. On, it fills with that shade. Drawn on
@@ -73,7 +73,10 @@ const getQuaternaryStyle = (
 // The indicator's colors over its `Container` of the variant: the background
 // (or, when `outlined`, the border) in the color's `-inactive` shade while off
 // and `-active` while on.
-const getIndicatorColors = (variant: ContainerVariant, pressed: boolean) => {
+const getIndicatorColors = (
+  variant: ContainerSurfaceVariant,
+  pressed: boolean
+) => {
   const state = pressed ? "active" : "inactive";
   if (variant === "outlined") {
     return {
@@ -443,6 +446,10 @@ export const Toggle = forwardRef<TamaguiElement, ToggleProps>(
               variant={containerVariant}
               shadowStyle={shadowStyle}
               transition="400ms"
+              // Native has no `borderRadius: inherit`.
+              {...(!isWeb && {
+                borderRadius: circular || rounded ? 100_000 : "tab"
+              })}
               {...getIndicatorColors(containerVariant, pressed)}
             />
           )}

@@ -38,6 +38,7 @@ import {
   isWeb,
   styled,
   Theme,
+  useMedia,
   useTheme,
   useThemeName,
   View,
@@ -259,7 +260,7 @@ export const StepperFrame = createStyledHOC(
       size = "lg",
       orientation = "vertical",
       showDescription = "always",
-      details = "all",
+      details: detailsProp,
       themed = false,
       value,
       defaultValue,
@@ -272,7 +273,12 @@ export const StepperFrame = createStyledHOC(
       orientation?: StepperOrientation;
       /** Show each step's description always, or only on the current step. */
       showDescription?: "always" | "active";
-      /** Show every step's title and description, or only the current step's. */
+      /**
+       * Show every step's title and description, or only the current step's.
+       *
+       * @defaultValue "all", or "current" for a horizontal stepper on small
+       * screens, where the titles don't fit side by side
+       */
       details?: StepperDetails;
       /** Draw completed steps' markers and lines with the `success` theme. */
       themed?: boolean;
@@ -287,6 +293,11 @@ export const StepperFrame = createStyledHOC(
     },
     forwardedRef
   ) => {
+    const smallScreen = useMedia()["max-sm"];
+    const details =
+      detailsProp ??
+      (orientation === "horizontal" && smallScreen ? "current" : "all");
+
     // Seeded from the props, so the server (and hydration) render the current
     // step's content before the header has reported the steps.
     const [state, setState] = useState<StepperState>(() => {
@@ -370,7 +381,9 @@ export const StepperFrame = createStyledHOC(
         <TamaguiTabs
           ref={forwardedRef}
           value={currentStep}
-          flexDirection={orientation === "vertical" ? "row" : "column"}
+          flexDirection={
+            orientation === "vertical" ? "row max-sm:column" : "column"
+          }
           activationMode="manual"
           borderRadius="container"
           position="relative"

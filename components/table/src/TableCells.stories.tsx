@@ -35,7 +35,7 @@ import {
 
 // Each story lists its examples in a two-column table: the props, then the cell.
 const Examples = ({ rows }: { rows: Record<string, ReactNode> }) => (
-  <View padding="xl">
+  <View padding="xl" style={{ overflowX: "auto" }}>
     <Table
       sizing="content"
       alignCells={{ x: "start", y: "center" }}

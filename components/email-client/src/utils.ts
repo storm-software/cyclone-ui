@@ -261,7 +261,7 @@ export const sortPinnedFirst = <
 >(
   emails: TEmail[]
 ) =>
-  emails.toSorted(
+  [...emails].sort(
     (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))
   );
 

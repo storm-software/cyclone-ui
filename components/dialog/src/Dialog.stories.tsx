@@ -187,17 +187,17 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    ...Base.args,
+    variant: "quaternary"
+  }
+};
+
 export const Outlined: Story = {
   args: {
     ...Base.args,
     variant: "outlined"
-  }
-};
-
-export const Floating: Story = {
-  args: {
-    ...Base.args,
-    variant: "floating"
   }
 };
 
@@ -212,21 +212,6 @@ export const Accented: Story = {
   args: {
     ...Base.args,
     accented: true
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    ...Base.args,
-    glass: true
-  }
-};
-
-export const Noise: Story = {
-  args: {
-    ...Base.args,
-    variant: "primary",
-    noise: true
   }
 };
 

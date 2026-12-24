@@ -28,7 +28,7 @@ import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
-import { View, withStaticProperties } from "@tamagui/core";
+import { isWeb, View, withStaticProperties } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -40,6 +40,7 @@ import type {
   ScheduleView
 } from "./utils";
 import {
+  formatDateRange,
   formatScheduleRange,
   getScheduleDays,
   isSameDay,
@@ -226,7 +227,7 @@ const EventBlock = ({
   const blockHeight = height * hours * HOUR_HEIGHT;
   const short = blockHeight < TWO_LINE_HEIGHT;
   const textless = blockHeight < ONE_LINE_HEIGHT;
-  const label = `${event.title}, ${time.formatRange(new Date(event.start), new Date(event.end))}`;
+  const label = `${event.title}, ${formatDateRange(time, new Date(event.start), new Date(event.end))}`;
 
   return (
     <View
@@ -462,13 +463,15 @@ const ScheduleRoot = ({
       </View>
       <ScrollView
         ref={scrollRef as never}
+        // Native has no `sticky` position; its scroll view pins the weekdays.
+        {...(!isWeb && { stickyHeaderIndices: [0] })}
         size="lg"
         flexShrink={1}
         minHeight={0}
         backgroundColor="surface">
         <View
           flexDirection="row"
-          position="sticky"
+          position="sticky native:relative"
           top={0}
           zIndex={2}
           paddingLeft={RAIL_WIDTH}

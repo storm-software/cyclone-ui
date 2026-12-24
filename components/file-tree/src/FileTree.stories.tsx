@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
 import type { ComponentProps } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { File, FileTree, Folder } from "./FileTree";
@@ -28,9 +29,9 @@ const meta: Meta<typeof FileTree> = {
   parameters: { layout: "centered" },
   decorators: [
     Story => (
-      <div style={{ minWidth: 360 }}>
+      <View width={360} maxWidth="90vw">
         <Story />
-      </div>
+      </View>
     )
   ]
 } satisfies Meta<typeof FileTree>;

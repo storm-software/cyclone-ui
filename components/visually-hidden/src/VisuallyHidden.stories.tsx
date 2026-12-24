@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Text } from "@tamagui/core";
 import { VisuallyHidden } from "./VisuallyHidden";
 
 const meta: Meta<typeof VisuallyHidden> = {
@@ -24,7 +25,9 @@ const meta: Meta<typeof VisuallyHidden> = {
   component: VisuallyHidden,
   tags: ["autodocs"],
   render: (args: any) => (
-    <VisuallyHidden {...args}>Now you see me...</VisuallyHidden>
+    <VisuallyHidden {...args}>
+      <Text color="primary">Now you see me...</Text>
+    </VisuallyHidden>
   )
 } satisfies Meta<typeof VisuallyHidden>;
 

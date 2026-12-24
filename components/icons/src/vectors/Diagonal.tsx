@@ -19,13 +19,13 @@
 "use client";
 
 import type { IconProps } from "@tamagui/helpers-icon";
-import { useCurrentColor } from "@tamagui/helpers-tamagui";
 import { memo } from "react";
 import { Defs, Path, Pattern, Rect, Svg } from "react-native-svg";
+import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
 const Icon = (props: ThemedIconBodyProps<IconProps>) => {
-  const color = useCurrentColor((props.color || "on-primary") as any);
+  const color = useIconColor((props.color || "on-primary") as string);
 
   return (
     <Svg x="0" y="0" fill="none" {...props}>

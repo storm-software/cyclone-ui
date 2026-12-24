@@ -128,7 +128,8 @@ const BreadcrumbFrame = styled(XStack, {
   context: BreadcrumbContext,
   transition: "200ms",
   alignItems: "center",
-  flexWrap: "nowrap",
+  // A trail longer than a phone is wide continues on the next line.
+  flexWrap: "wrap",
   flexShrink: 1,
   gap: "4xl",
 

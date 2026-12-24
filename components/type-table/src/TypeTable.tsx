@@ -24,7 +24,7 @@ import { Container } from "@cyclone-ui/container";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { Link } from "@cyclone-ui/link";
 import type { ViewProps } from "@tamagui/core";
-import { styled, View } from "@tamagui/core";
+import { isWeb, styled, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -139,8 +139,11 @@ interface TypeTableWindow {
   };
 }
 
+// React Native has a `window` too, but without a location or history.
 const getWindow = () =>
-  (globalThis as typeof globalThis & { window?: TypeTableWindow }).window;
+  isWeb
+    ? (globalThis as typeof globalThis & { window?: TypeTableWindow }).window
+    : undefined;
 
 const TypeTableItem = ({
   item,

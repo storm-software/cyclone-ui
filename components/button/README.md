@@ -71,10 +71,10 @@ A `Button` component used to trigger actions. It supports many variants (includi
 ## Quick Features
 
 - Compound API: `Button`, `Button.Text` and `Button.Icon`.
-- Variants: the `Container` variants (`primary`, `secondary`, `tertiary`, `outlined`, `sunken`, `canvas`, `surface`, `elevated`, `floating`), whose background is drawn by a `Container`, plus `ghost`, `link`, and cascade hover effects (`cascade`, `double-cascade`, diagonal and reverse forms).
+- Variants: the `Container` variants (`primary`, `secondary`, `tertiary`, `quaternary`, `outlined`), whose background is drawn by a `Container`, plus `ghost`, `link`, and cascade hover effects (`cascade`, `double-cascade`, diagonal and reverse forms).
 - Sizes `sm`, `md` and `lg`, or any size token.
 - Shape options: `circular`, `rounded`, `ringed` and `tight`.
-- Container options: `shadowStyle`, `glass`, `noise` and `accented`.
+- Container options: `shadowStyle` and `accented`.
 - Color themes (for example `brand`, `danger`, `warning`, `success`, `info`).
 - Press ripple and scale animation, and a `disabled` state.
 

@@ -22,7 +22,7 @@
 
 import type {
   ContainerSurfaceProps,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -78,7 +78,7 @@ type BaseAccordionProps = Omit<
   backgroundColor?: never;
 };
 
-export type AccordionVariant = ContainerVariant | "ghost";
+export type AccordionVariant = ContainerSurfaceVariant | "ghost";
 
 export type AccordionIcon = "toggle" | "chevron";
 export type AccordionIconDirection = "left" | "right";
@@ -137,32 +137,31 @@ const AccordionSurface = ({
   variant,
   borderless,
   shadowStyle,
-  glass,
-  noise,
   accented
 }: Pick<AccordionContextProps, "variant" | "borderless"> &
   Omit<ContainerSurfaceProps, "variant">) =>
   variant === "ghost" ? null : (
     <ContainerBackground
-      variant={variant}
+      variant={variant ?? "surface"}
       shadowStyle={shadowStyle}
-      glass={glass}
-      noise={noise}
       accented={accented}
       {...(borderless && { borderWidth: 0 })}
     />
   );
 
 // A separated item's header shows the hovered shade of the item's surface.
-const getHeaderBackground = (variant: ContainerVariant, glass?: boolean) => {
-  const color: string = containerVariants[variant].backgroundColor;
-  const hovered = `${color === "transparent" ? "surface" : color}-hovered`;
+const getHeaderBackground = (variant: ContainerSurfaceVariant | undefined) => {
+  const color: string = containerVariants[variant ?? "surface"].backgroundColor;
+  const hovered =
+    variant === "quaternary"
+      ? "secondary-active/75"
+      : `${color === "transparent" ? "surface" : color}-hovered`;
 
-  return `transparent hover:${glass ? `${hovered}/60` : hovered}`;
+  return `transparent hover:${hovered}`;
 };
 
 // The text and icon color on the `primary` / `secondary` surfaces.
-const useForeground = (variant: AccordionVariant) =>
+const useForeground = (variant: AccordionVariant | undefined) =>
   getContainerForeground(
     variant === "ghost" ? undefined : variant,
     useThemeName()
@@ -180,7 +179,8 @@ export interface AccordionContextProps extends Omit<
 > {
   open: string[];
   setOpen: (open: string[]) => void;
-  variant: AccordionVariant;
+  /** The surface. Without one, a bordered `surface` background. */
+  variant?: AccordionVariant;
   borderless: boolean;
   separated: boolean;
   single: boolean;
@@ -205,14 +205,11 @@ export const AccordionContext = createStyledContext<
   | "direction"
   | "size"
   | "shadowStyle"
-  | "glass"
-  | "noise"
   | "accented"
 >(
   {
     open: [],
     setOpen: (_open: string[]) => {},
-    variant: "surface",
     borderless: false,
     separated: false,
     single: false,
@@ -243,11 +240,7 @@ const AccordionGroup = styled(YGroup, {
       primary: {},
       secondary: {},
       tertiary: {},
-      sunken: {},
-      canvas: {},
-      surface: {},
-      elevated: {},
-      floating: {},
+      quaternary: {},
       outlined: {},
       ghost: {
         backgroundColor: "transparent",
@@ -294,7 +287,7 @@ const AccordionFrameImpl = forwardRef<
     {
       children,
       type = "multiple",
-      variant = "surface",
+      variant,
       borderless = false,
       separated = false,
       single = false,
@@ -304,8 +297,6 @@ const AccordionFrameImpl = forwardRef<
       direction = "down",
       size = "md",
       shadowStyle,
-      glass,
-      noise,
       accented,
       defaultValue,
       onValueChange,
@@ -356,8 +347,6 @@ const AccordionFrameImpl = forwardRef<
         direction={direction}
         size={size}
         shadowStyle={shadowStyle}
-        glass={glass}
-        noise={noise}
         accented={accented}>
         <TamaguiAccordion
           ref={forwardedRef}
@@ -390,8 +379,6 @@ const AccordionFrameImpl = forwardRef<
               variant={variant}
               borderless={borderless}
               shadowStyle={shadowStyle}
-              glass={glass}
-              noise={noise}
               accented={accented}
             />
           )}
@@ -469,11 +456,7 @@ const AccordionItem = styled(TamaguiAccordion.Item, {
       primary: {},
       secondary: {},
       tertiary: {},
-      sunken: {},
-      canvas: {},
-      surface: {},
-      elevated: {},
-      floating: {},
+      quaternary: {},
       outlined: {},
       ghost: {
         borderWidth: 0,
@@ -514,8 +497,6 @@ const AccordionItemImpl = createStyledHOC(
       variant,
       borderless,
       shadowStyle,
-      glass,
-      noise,
       accented
     } = AccordionContext.useStyledContext();
     const isOpen = open.includes(value);
@@ -537,8 +518,6 @@ const AccordionItemImpl = createStyledHOC(
                 variant={variant}
                 borderless={borderless}
                 shadowStyle={shadowStyle}
-                glass={glass}
-                noise={noise}
                 accented={accented}
               />
             )}
@@ -577,11 +556,7 @@ const AccordionItemHeader = styled(TamaguiAccordion.Trigger, {
       primary: {},
       secondary: {},
       tertiary: {},
-      sunken: {},
-      canvas: {},
-      surface: {},
-      elevated: {},
-      floating: {},
+      quaternary: {},
       outlined: {},
       ghost: {
         paddingHorizontal: 0,
@@ -596,9 +571,7 @@ const AccordionItemHeader = styled(TamaguiAccordion.Trigger, {
       }
     }
   } as const,
-  defaultVariants: {
-    variant: "surface"
-  }
+  defaultVariants: {}
 });
 
 const AccordionItemHeaderImpl = createStyledHOC(
@@ -627,7 +600,6 @@ const AccordionItemHeaderImpl = createStyledHOC(
       iconDirection,
       separated,
       variant,
-      glass,
       size
     } = AccordionContext.useStyledContext();
     const { index, open } = AccordionItemContext.useStyledContext();
@@ -648,7 +620,7 @@ const AccordionItemHeaderImpl = createStyledHOC(
         {...(separated &&
           variant !== "ghost" && {
             paddingHorizontal: sized.paddingX,
-            backgroundColor: getHeaderBackground(variant, glass)
+            backgroundColor: getHeaderBackground(variant)
           })}
         {...props}>
         {numbered ? (
@@ -746,11 +718,7 @@ const AccordionItemContent = styled(TamaguiAccordion.Content, {
       primary: {},
       secondary: {},
       tertiary: {},
-      sunken: {},
-      canvas: {},
-      surface: {},
-      elevated: {},
-      floating: {},
+      quaternary: {},
       outlined: {},
       ghost: {
         padding: 0,
@@ -771,7 +739,6 @@ const AccordionItemContent = styled(TamaguiAccordion.Content, {
     }
   } as const,
   defaultVariants: {
-    variant: "surface",
     direction: "down"
   }
 });

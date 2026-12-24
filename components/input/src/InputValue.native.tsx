@@ -148,6 +148,8 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
 
     if (type === "textarea") {
       finalProps.multiline = true;
+      // Android centers the text of a tall input.
+      finalProps.textAlignVertical = "top";
     }
 
     if (onKeyDown) {

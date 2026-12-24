@@ -163,6 +163,13 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    ...Base.args,
+    variant: "quaternary"
+  }
+};
+
 export const Outlined: Story = {
   args: {
     ...Base.args,
@@ -218,17 +225,10 @@ export const Scrollable: Story = {
   }
 };
 
-export const Floating: Story = {
-  args: {
-    ...Base.args,
-    variant: "floating"
-  }
-};
-
 export const Raised: Story = {
   args: {
     ...Base.args,
-    variant: "surface",
+    variant: "tertiary",
     shadowStyle: "elevated"
   }
 };
@@ -236,30 +236,8 @@ export const Raised: Story = {
 export const Accented: Story = {
   args: {
     ...Base.args,
-    variant: "elevated",
+    variant: "tertiary",
     accented: true
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    ...Base.args,
-    glass: true
-  }
-};
-
-export const Noise: Story = {
-  args: {
-    ...Base.args,
-    variant: "primary",
-    noise: true
-  }
-};
-
-export const RightGlass: Story = {
-  args: {
-    ...RightPrimary.args,
-    glass: true
   }
 };
 

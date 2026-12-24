@@ -306,7 +306,7 @@ const ChatScrollButton = forwardRef<TamaguiElement, ChatScrollButtonProps>(
             ref={forwardedRef}
             circular={true}
             size="sm"
-            variant="floating"
+            variant="tertiary"
             shadowStyle="raised"
             aria-label="Scroll to end"
             {...props}

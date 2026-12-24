@@ -20,10 +20,10 @@
 
 import { styled, View } from "@tamagui/core";
 import type { IconProps } from "@tamagui/helpers-icon";
-import { useCurrentColor } from "@tamagui/helpers-tamagui";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { memo, useEffect, useState } from "react";
 import { Path, Svg } from "react-native-svg";
+import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
 
@@ -58,7 +58,7 @@ const Icon = ({
   strokeWidth = 1.5,
   ...props
 }: ThemedIconBodyProps<AccordionToggleProps>) => {
-  const color = useCurrentColor((props.color || "primary") as any);
+  const color = useIconColor((props.color || "primary") as string);
 
   const compressLengthPosition = useMotionValue(0);
   const compressLengthPlayback = animate(compressLengthPosition, 14, {

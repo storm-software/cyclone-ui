@@ -23,6 +23,7 @@ import { Form } from "@cyclone-ui/form";
 import { Lock, Search } from "@cyclone-ui/icons";
 import { SubmitButton } from "@cyclone-ui/submit-button";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { InputProps } from "./Input";
 import { Input } from "./Input";
@@ -287,7 +288,7 @@ export const FloatingWithEndIconTruncation: Story = {
   },
   render: ({ labelVariant, ...props }, { id }) => (
     <Form name={`formName-${id}`} initialValues={{ inputName: "" }}>
-      <div style={{ width: 240 }}>
+      <View width={240}>
         <Field {...props} name="inputName">
           <Field.Label variant={labelVariant} showOptional={true}>
             An intentionally long field label that must not overlap the icon
@@ -301,7 +302,7 @@ export const FloatingWithEndIconTruncation: Story = {
             </Input.TextBox>
           </Input>
         </Field>
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {
@@ -611,13 +612,7 @@ export const WithButton: Story = {
       initialValues={Object.fromEntries(
         buttonStyles.map((_, index) => [`input${index}`, ""])
       )}>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 32,
-          width: 360
-        }}>
+      <View gap={32} width={360} maxWidth="100%">
         {buttonStyles.map((style, index) => (
           <Field
             key={getButtonStyleName(style)}
@@ -638,7 +633,7 @@ export const WithButton: Story = {
             </Input>
           </Field>
         ))}
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {
@@ -710,7 +705,7 @@ export const SubmitValidation: Story = {
       onSubmit={({ get, atoms }) => {
         submittedValue = get(atoms.values).inputName;
       }}>
-      <div style={{ width: 360, display: "grid", gap: 16 }}>
+      <View width={360} maxWidth="100%" gap={16}>
         <Field name="inputName" required={true}>
           <Field.Label>Email</Field.Label>
           <Input>
@@ -724,7 +719,7 @@ export const SubmitValidation: Story = {
             <Button.Text>Save</Button.Text>
           </Button>
         </Form.Submit>
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {
@@ -795,7 +790,7 @@ export const WithSubmitButton: Story = {
   },
   render: ({ labelVariant, variant, ...props }, { id }) => (
     <Form name={`formName-${id}`} initialValues={{ inputName: "" }}>
-      <div style={{ width: 360 }}>
+      <View width={360} maxWidth="100%">
         <Field {...props} name="inputName" variant={variant}>
           <Field.Label variant={labelVariant}>Email</Field.Label>
           <Input variant={variant} size={props.size}>
@@ -815,7 +810,7 @@ export const WithSubmitButton: Story = {
             </Input.TextBox>
           </Input>
         </Field>
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {
@@ -868,7 +863,7 @@ export const WithButtonAndStatus: Story = {
   },
   render: ({ labelVariant, variant, ...props }, { id }) => (
     <Form name={`formName-${id}`} initialValues={{ inputName: "" }}>
-      <div style={{ width: 360 }}>
+      <View width={360} maxWidth="100%">
         <Field {...props} name="inputName" variant={variant}>
           <Field.Label variant={labelVariant}>Email</Field.Label>
           <Input variant={variant} size={props.size}>
@@ -878,7 +873,7 @@ export const WithButtonAndStatus: Story = {
             </Input.TextBox>
           </Input>
         </Field>
-      </div>
+      </View>
     </Form>
   ),
   play: async ({ canvasElement }) => {

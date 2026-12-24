@@ -77,7 +77,14 @@ const CalloutContent = styled(YStack, {
 
 const CalloutFrameImpl = createStyledHOC(
   Container,
-  (props: GetProps<typeof Container> & CalloutContextProps, forwardedRef) => {
+  (
+    props: Omit<GetProps<typeof Container>, "variant"> &
+      CalloutContextProps & {
+        /** The callout owns its `outlined` surface. */
+        variant?: never;
+      },
+    forwardedRef
+  ) => {
     const { children, theme, ...rest } = props;
 
     return (

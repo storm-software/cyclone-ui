@@ -74,6 +74,7 @@ const meta: Meta = {
     Story => (
       <YStack
         width={640}
+        maxWidth="90vw"
         padding="4xl"
         borderWidth={1}
         borderColor="hairline"

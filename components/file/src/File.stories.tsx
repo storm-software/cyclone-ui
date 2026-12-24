@@ -36,7 +36,7 @@ const meta: Meta<typeof File> = {
     uri: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100'%3E%3Crect width='400' height='100' fill='%23424264'/%3E%3C/svg%3E"
   },
   render: (args: any) => (
-    <View backgroundColor="background" padding={24} width={500} maxWidth="100%">
+    <View backgroundColor="canvas" padding={24} width={500} maxWidth="100%">
       <File {...args} />
     </View>
   )
@@ -167,7 +167,7 @@ export const UploadSucceeded: Story = {
 
     return (
       <View
-        backgroundColor="background"
+        backgroundColor="canvas"
         padding={24}
         width={500}
         maxWidth="100%">
@@ -202,7 +202,7 @@ export const SimulatedUpload: Story = {
 
     return (
       <View
-        backgroundColor="background"
+        backgroundColor="canvas"
         padding={24}
         width={500}
         maxWidth="100%">

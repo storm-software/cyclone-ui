@@ -379,7 +379,7 @@ const toConversations = (emails: EmailClientEmail[], folder: string) => {
   return [...threads.values()]
     .filter(thread => thread.some(email => email.folder === folder))
     .map(thread => {
-      const sorted = thread.toSorted((a, b) => b.date.localeCompare(a.date));
+      const sorted = [...thread].sort((a, b) => b.date.localeCompare(a.date));
       const inFolder = sorted.find(email => email.folder === folder)!;
       const visible = sorted.filter(email => email.folder !== "draft");
 
@@ -397,7 +397,7 @@ const toConversations = (emails: EmailClientEmail[], folder: string) => {
           folder !== "draft" && sorted.some(email => email.folder === "draft")
       };
     })
-    .toSorted((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date));
 };
 
 /** A folder's rows, pinned first (before paging, as a server would). */

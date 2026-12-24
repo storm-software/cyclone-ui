@@ -20,10 +20,10 @@
 
 import { Theme, useTheme } from "@tamagui/core";
 import type { IconProps } from "@tamagui/helpers-icon";
-import { useCurrentColor } from "@tamagui/helpers-tamagui";
 import { memo } from "react";
 import type { SvgProps } from "react-native-svg";
 import { G, Path, Svg } from "react-native-svg";
+import { useIconColor } from "../use-icon-color";
 
 export type StormLogoTextProps = IconProps & {
   theme?: string;
@@ -590,7 +590,7 @@ const ThemedIcon = ({
   ...rest
 }: ThemedIconProps) => {
   const theme = useTheme();
-  const explicitColor = useCurrentColor((colorProp ?? "primary") as any);
+  const explicitColor = useIconColor((colorProp ?? "primary") as string);
   const color = colorProp
     ? explicitColor
     : (theme.primary?.get() ?? theme.color?.get());

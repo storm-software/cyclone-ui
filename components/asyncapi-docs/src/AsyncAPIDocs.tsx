@@ -581,11 +581,18 @@ const AsyncAPIDocsImpl = ({
         <AsyncAPIDocsFrame {...props}>
           {hideInfo ? null : (
             <YStack render="header" gap="md">
-              <XStack width="100%" alignItems="center" gap="3xl">
+              <XStack
+                width="100%"
+                flexDirection="row max-md:column"
+                alignItems="center max-md:flex-start"
+                gap="3xl">
                 <XStack
                   alignItems="center"
-                  flex={1}
+                  flexGrow={1}
+                  flexShrink={1}
+                  flexBasis="0px max-md:auto"
                   minWidth={0}
+                  maxWidth="100%"
                   flexWrap="wrap"
                   gap="3xl">
                   <DocsHeading id="api-title">

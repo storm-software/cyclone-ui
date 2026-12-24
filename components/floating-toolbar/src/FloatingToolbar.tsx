@@ -22,8 +22,15 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { CircularProgress } from "@cyclone-ui/circular-progress";
 import type { CollapsibleProps } from "@cyclone-ui/collapsible";
 import { Collapsible } from "@cyclone-ui/collapsible";
-import type { ContainerSurfaceProps } from "@cyclone-ui/container";
-import { ContainerBackground, containerShadows } from "@cyclone-ui/container";
+import type {
+  ContainerSurfaceProps,
+  ContainerVariant
+} from "@cyclone-ui/container";
+import {
+  ContainerBackground,
+  containerShadows,
+  containerVariants
+} from "@cyclone-ui/container";
 import type { DividerProps } from "@cyclone-ui/divider";
 import { Divider } from "@cyclone-ui/divider";
 import { ChevronLeft, ChevronRight, DragVertical } from "@cyclone-ui/icons";
@@ -39,6 +46,7 @@ import { AnimatePresence } from "@tamagui/animate-presence";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   Text,
   View,
@@ -189,10 +197,18 @@ const getToolbarRect = (handle: HTMLElement) => {
   };
 };
 
+// The transparent variants (`outlined`, `quaternary`) keep an opaque backing, so
+// the controls stay readable over the page.
+const getBacking = (variant: ContainerVariant) =>
+  containerVariants[variant].backgroundColor === "transparent"
+    ? { backgroundColor: "floating" }
+    : undefined;
+
 interface FloatingToolbarHandleProps extends Pick<
   ContainerSurfaceProps,
-  "variant" | "shadowStyle" | "glass" | "noise" | "accented"
+  "shadowStyle" | "accented"
 > {
+  variant: ContainerVariant;
   offset: FloatingToolbarOffset;
   onOffsetChange: (offset: FloatingToolbarOffset) => void;
   /** Called when a drag ends against a side of the viewport. */
@@ -261,6 +277,7 @@ const FloatingToolbarHandle = ({
   onDockPreview,
   storageKey,
   ref,
+  variant,
   shadowStyle = "elevated",
   ...surfaceProps
 }: FloatingToolbarHandleProps): JSX.Element => {
@@ -279,6 +296,8 @@ const FloatingToolbarHandle = ({
   // Moves the toolbar back toward its target when the viewport (or a stored
   // target) allows, and back inside the viewport when it shrinks.
   useLayoutEffect(() => {
+    if (!isWeb) return;
+
     const fit = () => {
       const handle = handleRef.current;
       // Mid-drag the toolbar may cross a side; the drop docks it.
@@ -371,6 +390,7 @@ const FloatingToolbarHandle = ({
       role="button"
       tabIndex={0}
       aria-label="Move toolbar"
+      {...getBacking(variant)}
       boxShadow={containerShadows[shadowStyle]}
       cursor={dragging ? "grabbing" : "grab"}
       onPointerDown={(event: ReactPointerEvent<HTMLElement>) => {
@@ -417,7 +437,11 @@ const FloatingToolbarHandle = ({
         moveTo(next);
         storeOffset(storageKey, next);
       }}>
-      <ContainerBackground shadowStyle={shadowStyle} {...surfaceProps} />
+      <ContainerBackground
+        variant={variant}
+        shadowStyle={shadowStyle}
+        {...surfaceProps}
+      />
       <DragVertical aria-hidden={true} size={20} color="subtle" />
     </FloatingToolbarHandleFrame>
   );
@@ -437,8 +461,8 @@ export type FloatingToolbarProps = GetProps<typeof FloatingToolbarFrame> &
 
 /**
  * A toolbar fixed to the bottom of the viewport for page-level controls.
- * Stack `FloatingToolbar.Row`s inside it. `variant` defaults to `floating`,
- * `shadowStyle` to `elevated` and `glass` to on. The tab on its left side drags
+ * Stack `FloatingToolbar.Row`s inside it. Without a `variant`, its surface is `floating`;
+ * `shadowStyle` defaults to `elevated`. The tab on its left side drags
  * it around the viewport (`draggable`), and the position is saved across
  * reloads (`storageKey`). Dragged against or across either side of the viewport,
  * it hides behind a small chevron tab at that height: pressing the tab brings it
@@ -449,10 +473,8 @@ const FloatingToolbarImpl = createStyledHOC(
   (
     {
       children,
-      variant = "floating",
+      variant: variantProp,
       shadowStyle = "elevated",
-      glass = true,
-      noise,
       accented,
       draggable = true,
       storageKey = "cyclone-ui:floating-toolbar",
@@ -460,6 +482,7 @@ const FloatingToolbarImpl = createStyledHOC(
     }: FloatingToolbarProps,
     forwardedRef
   ) => {
+    const variant = variantProp ?? "floating";
     const [offset, setOffset] = useState<FloatingToolbarOffset>({
       x: 0,
       y: 0
@@ -514,7 +537,8 @@ const FloatingToolbarImpl = createStyledHOC(
         x={draggable ? offset.x : 0}
         y={draggable ? offset.y : 0}>
         <FloatingToolbarPanel
-          boxShadow={containerShadows[shadowStyle]}
+          {...getBacking(variant)}
+      boxShadow={containerShadows[shadowStyle]}
           // Fades while letting go would hide it against a side. Hidden, it
           // stays where it was dropped (the tab shows its height).
           {...(docking && { opacity: 0.25 })}
@@ -527,8 +551,6 @@ const FloatingToolbarImpl = createStyledHOC(
             borderRadius="xl"
             variant={variant}
             shadowStyle={shadowStyle}
-            glass={glass}
-            noise={noise}
             accented={accented}
           />
           {draggable && (
@@ -541,8 +563,6 @@ const FloatingToolbarImpl = createStyledHOC(
               ref={handleApiRef}
               variant={variant}
               shadowStyle={shadowStyle}
-              glass={glass}
-              noise={noise}
               accented={accented}
             />
           )}
@@ -565,7 +585,8 @@ const FloatingToolbarImpl = createStyledHOC(
               role="button"
               tabIndex={0}
               aria-label="Show toolbar"
-              boxShadow={containerShadows[shadowStyle]}
+              {...getBacking(variant)}
+      boxShadow={containerShadows[shadowStyle]}
               onPointerDown={(event: ReactPointerEvent<HTMLElement>) => {
                 if (event.button !== 0) return;
 
@@ -611,8 +632,6 @@ const FloatingToolbarImpl = createStyledHOC(
               <ContainerBackground
                 variant={variant}
                 shadowStyle={shadowStyle}
-                glass={glass}
-                noise={noise}
                 accented={accented}
                 hoverGroup="floating-toolbar-dock-tab"
                 transition="200ms"
@@ -636,6 +655,8 @@ const FloatingToolbarImpl = createStyledHOC(
 const FloatingToolbarRow = styled(XStack, {
   displayName: "FloatingToolbarRow",
   alignItems: "center",
+  // The panel is as wide as a phone allows: more controls take another line.
+  flexWrap: "nowrap max-sm:wrap",
   gap: "md"
 });
 

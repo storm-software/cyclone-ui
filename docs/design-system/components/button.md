@@ -79,8 +79,8 @@ The examples are the stories in [`Button.stories.tsx`](../../../components/butto
 | `Icon`, `WithTooltip`                                                                                   | An icon-only button, and a circular ghost button with a `tooltip`.             |
 | `Rounded`, `Circular`, `NoPadding`                                                                      | The `rounded`, `circular`, and `tight` shapes.                                 |
 | `Sizes`, `Sized`, `SizedIcon`                                                                           | The `sm`, `md`, and `lg` sizes, and the raw size token `13xl`.                 |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined`, `Sunken`, `Canvas`, `Surface`, `Elevated`, `Floating`  | Each container variant.                                                        |
-| `Raised`, `Flat`, `Accented`, `Glass`, `Noise`                                                          | `shadowStyle`, `accented`, `glass`, and `noise`.                               |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined`  | Each container variant.                                                        |
+| `Raised`, `Flat`, `Accented`                                                          | `shadowStyle` and `accented`.                               |
 | `Cascade`, `DoubleCascade`, `DiagonalCascade`, `DoubleDiagonalCascade`, `ReverseCascade`, `ReverseDoubleCascade` | The cascade hover variants.                                                    |
 | `Ghost`, `Link`, `Disabled`                                                                             | The `ghost` and `link` variants, and a disabled primary button.                |
 | `Danger` through `DangerDisabled`, and the same set for `Warning`, `Success`, `Info`, and `Discovery`  | Each status theme on the default, primary, secondary, tertiary, outlined, cascade, ghost, link, and disabled buttons. |
@@ -100,8 +100,6 @@ The examples are the stories in [`Button.stories.tsx`](../../../components/butto
 | `ringed`       | `boolean`                              | `false`      | Adds a ringed outline.                                                                                                                                                                                                                                                                     |
 | `tight`        | `boolean`                              | `false`      | Removes the default padding.                                                                                                                                                                                                                                                               |
 | `shadowStyle`  | `"raised" \| "elevated" \| "flat" \| "none"`     | `"none"`     | The `Container` shadow under the button.                                                                                                                                                                                                                                                   |
-| `glass`        | `boolean`                              | `false`      | Turns a container variant's background into translucent frosted glass.                                                                                                                                                                                                                     |
-| `noise`        | `boolean`                              | `false`      | Overlays a fine film grain on a container variant's background.                                                                                                                                                                                                                            |
 | `accented`     | `boolean`                              | `false`      | Draws a container variant's border in the `primary` color.                                                                                                                                                                                                                                 |
 | `animate`      | `boolean`                              | `true`       | Applies the scale animation on press.                                                                                                                                                                                                                                                      |
 | `unstyled`     | `boolean`                              | `false`      | Removes the default styles.                                                                                                                                                                                                                                                                |
@@ -122,8 +120,8 @@ The examples are the stories in [`Button.stories.tsx`](../../../components/butto
 | `primary`                                                                |                                                                                                 |
 | `secondary`                                                              |                                                                                                 |
 | `tertiary`                                                               | The default.                                                                                    |
+| `quaternary` | No fill and a 1px `hairline` border. Shows the `ghost` background on hover. |
 | `outlined`                                                               |                                                                                                 |
-| `sunken`, `canvas`, `surface`, `elevated`, `floating`                    | Neutral surface fills, matching the `Container` variants of the same name.                      |
 | `ghost`                                                                  | Shows a background on hover.                                                                    |
 | `link`                                                                   | Has no ripple.                                                                                  |
 | `cascade`                                                                | On hover, a fill slides in from the left. The frame has a 3 px border that becomes 1 px.        |
@@ -133,7 +131,7 @@ The examples are the stories in [`Button.stories.tsx`](../../../components/butto
 | `double-diagonal-cascade`                                                | Two diagonal fills.                                                                             |
 | `reverse-<cascade variant>`                                              | The reverse of any cascade variant above. The frame starts filled and the fill leaves on hover. |
 
-The `primary` through `floating` variants are the [`Container`](./container.md) variants: a `Container` layer under the label draws their background and border, and switches to the variant's hovered background while the button is hovered. `glass`, `noise`, and `accented` apply to these variants only. The button still colors its own text and icons.
+The `primary`, `secondary`, `tertiary`, and `outlined` variants are [`Container`](./container.md) variants: a `Container` layer under the label draws their background and border, and switches to the variant's hovered background while the button is hovered. `accented` applies to these variants only. The button still colors its own text and icons.
 
 ## Sizes
 

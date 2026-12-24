@@ -228,6 +228,12 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    variant: "quaternary"
+  }
+};
+
 export const Outlined: Story = {
   args: {
     variant: "outlined"
@@ -255,19 +261,6 @@ export const FluidTertiary: Story = {
   }
 };
 
-export const FluidFloating: Story = {
-  args: {
-    tabStyle: "fluid",
-    variant: "floating"
-  }
-};
-
-export const FloatingSurface: Story = {
-  args: {
-    variant: "floating"
-  }
-};
-
 export const Flat: Story = {
   args: {
     shadowStyle: "flat"
@@ -277,19 +270,5 @@ export const Flat: Story = {
 export const Accented: Story = {
   args: {
     accented: true
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    variant: "primary",
-    glass: true
-  }
-};
-
-export const Noise: Story = {
-  args: {
-    variant: "primary",
-    noise: true
   }
 };

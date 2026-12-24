@@ -33,7 +33,7 @@ const meta: Meta<typeof ColorArea> = {
   },
   decorators: [
     Story => (
-      <View backgroundColor="canvas" padding="7xl" width={480}>
+      <View backgroundColor="canvas" padding="7xl" width={480} maxWidth="100%">
         <Story />
       </View>
     )

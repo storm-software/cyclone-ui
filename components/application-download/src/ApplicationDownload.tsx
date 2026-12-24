@@ -200,6 +200,12 @@ const useUserAgent = () =>
 const labelOf = (platform: ApplicationDownloadPlatform) =>
   platform.label ?? platform.os;
 
+// Hermes (React Native) has no `Intl.ListFormat`.
+const formatList = (items: string[]) =>
+  typeof Intl.ListFormat === "function"
+    ? new Intl.ListFormat("en", { type: "conjunction" }).format(items)
+    : items.join(", ");
+
 const PlatformCard = ({
   platform,
   suggested,
@@ -235,7 +241,7 @@ const PlatformCard = ({
         {labelOf(platform)}
       </BodyText>
       {suggested ? (
-        <Tag variant="floating" circular={true} marginLeft="auto">
+        <Tag variant="tertiary" circular={true} marginLeft="auto">
           <Tag.Text size="xs" color="primary">
             Suggested for you
           </Tag.Text>
@@ -360,9 +366,7 @@ export const ApplicationDownload = ({
           <BodyText color="subtle">
             {description ??
               (latest
-                ? `Available for ${new Intl.ListFormat("en", {
-                    type: "conjunction"
-                  }).format(latest.platforms.map(labelOf))}.`
+                ? `Available for ${formatList(latest.platforms.map(labelOf))}.`
                 : null)}
           </BodyText>
           {suggested && primaryFile ? (
@@ -402,7 +406,7 @@ export const ApplicationDownload = ({
                       {release.version}
                     </Accordion.Item.Header.Heading>
                     {index === 0 ? (
-                      <Tag variant="floating" circular={true}>
+                      <Tag variant="tertiary" circular={true}>
                         <Tag.Text size="xs" color="emphasis">
                           Latest
                         </Tag.Text>

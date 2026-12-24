@@ -177,7 +177,7 @@ const DurationField = () => {
       <ToggleGroup
         aria-label="Duration"
         size="sm"
-        variant="surface"
+        variant="tertiary"
         borderless={true}
         fluid={true}
         flexWrap="wrap"
@@ -305,14 +305,15 @@ export const ScheduleEventModal = ({
                 <Field.Label>Date</Field.Label>
                 <DatePicker />
               </Field>
-              <View flexDirection="row" gap="4xl">
-                <View flex={1} minWidth={0}>
+              {/* Side by side only while both times fit. */}
+              <View flexDirection="row" flexWrap="wrap" gap="4xl">
+                <View flexGrow={1} flexBasis={180}>
                   <Field name="start" required={true}>
                     <Field.Label>Starts</Field.Label>
                     <TimePicker />
                   </Field>
                 </View>
-                <View flex={1} minWidth={0}>
+                <View flexGrow={1} flexBasis={180}>
                   <EndField />
                 </View>
               </View>

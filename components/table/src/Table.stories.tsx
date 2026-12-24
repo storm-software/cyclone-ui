@@ -47,7 +47,7 @@ const meta: Meta<typeof Table> = {
     const tableRows = table.getRowModel().rows;
 
     return (
-      <View padding="xl">
+      <View padding="xl" style={{ overflowX: "auto" }}>
         <Table
           alignCells={{ x: "start", y: "center" }}
           alignHeaderCells={{ x: "start", y: "center" }}

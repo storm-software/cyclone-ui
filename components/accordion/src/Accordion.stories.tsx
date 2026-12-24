@@ -26,7 +26,6 @@ const meta: Meta<typeof Accordion> = {
   component: Accordion,
   tags: ["autodocs"],
   args: {
-    variant: "surface",
     borderless: false,
     separated: false,
     single: false,
@@ -194,6 +193,13 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    variant: "quaternary",
+    children: "Some collapsed content"
+  }
+};
+
 export const SeparatedPrimary: Story = {
   args: {
     variant: "primary",
@@ -214,41 +220,6 @@ export const SeparatedTertiary: Story = {
   args: {
     variant: "tertiary",
     separated: true,
-    children: "Some collapsed content"
-  }
-};
-
-export const Sunken: Story = {
-  args: {
-    variant: "sunken",
-    children: "Some collapsed content"
-  }
-};
-
-export const Canvas: Story = {
-  args: {
-    variant: "canvas",
-    children: "Some collapsed content"
-  }
-};
-
-export const Surface: Story = {
-  args: {
-    variant: "surface",
-    children: "Some collapsed content"
-  }
-};
-
-export const Elevated: Story = {
-  args: {
-    variant: "elevated",
-    children: "Some collapsed content"
-  }
-};
-
-export const Floating: Story = {
-  args: {
-    variant: "floating",
     children: "Some collapsed content"
   }
 };
@@ -371,22 +342,6 @@ export const SeparatedRaised: Story = {
 export const Accented: Story = {
   args: {
     accented: true,
-    children: "Some collapsed content"
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    variant: "primary",
-    glass: true,
-    children: "Some collapsed content"
-  }
-};
-
-export const Noise: Story = {
-  args: {
-    variant: "primary",
-    noise: true,
     children: "Some collapsed content"
   }
 };

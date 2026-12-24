@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { getTokenStyle, useCodeTokens } from "@cyclone-ui/code-block";
+import { CodeSpan, getTokenStyle, useCodeTokens } from "@cyclone-ui/code-block";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import type { FieldProps } from "@cyclone-ui/field";
 import { Field } from "@cyclone-ui/field";
@@ -39,7 +39,7 @@ import { Skeleton } from "@cyclone-ui/skeleton";
 import { Switch } from "@cyclone-ui/switch";
 import { ThemeSelect } from "@cyclone-ui/theme-select";
 import type { ViewProps } from "@tamagui/core";
-import { styled, Text, Theme, View } from "@tamagui/core";
+import { isWeb, styled, Text, Theme, View } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { ComponentType, ReactNode } from "react";
 import { Component, Suspense, useId, useState } from "react";
@@ -686,7 +686,7 @@ export function Story<TProps extends object>({
             <BodyText size="sm" color="subtle" fontWeight="normal">
               Props
             </BodyText>
-            <style nonce={nonce}>{STORY_REFRESH_STYLES}</style>
+            {isWeb && <style nonce={nonce}>{STORY_REFRESH_STYLES}</style>}
             <XStack alignItems="center" gap="xl">
               {propsChanged && (
                 <Button
@@ -756,7 +756,7 @@ export function Story<TProps extends object>({
 
       {source !== undefined && (
         <>
-          <style nonce={nonce}>{STORY_CODE_STYLES}</style>
+          {isWeb && <style nonce={nonce}>{STORY_CODE_STYLES}</style>}
           <StoryCodeToggle
             group="story-code-toggle"
             borderBottomWidth={codeOpen ? 1 : 0}
@@ -767,6 +767,7 @@ export function Story<TProps extends object>({
             onPress={() => setCodeOpen(open => !open)}>
             <View
               className="story-code-chevron"
+              {...(!isWeb && { rotate: codeOpen ? "0deg" : "-90deg" })}
               data-open={codeOpen ? "true" : "false"}
               width={16}
               height={16}
@@ -788,6 +789,8 @@ export function Story<TProps extends object>({
             aria-hidden={codeOpen ? undefined : true}
             data-open={codeOpen ? "true" : "false"}
             className="story-code-panel"
+            // Native has no CSS to close the panel.
+            {...(!isWeb && !codeOpen && { display: "none" })}
             data-lines={sourceLines.length === 1 ? "1" : undefined}
             pointerEvents={codeOpen ? "auto" : "none"}>
             <View className="story-code-panel-clip" position="relative">
@@ -833,11 +836,11 @@ export function Story<TProps extends object>({
                           ? " "
                           : line.map((token, tokenIndex) => (
                               // eslint-disable-next-line react/no-array-index-key
-                              <span
+                              <CodeSpan
                                 key={tokenIndex}
                                 style={getTokenStyle(token)}>
                                 {token.content}
-                              </span>
+                              </CodeSpan>
                             ))}
                       </Text>
                     </View>

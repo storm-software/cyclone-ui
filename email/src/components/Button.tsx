@@ -22,7 +22,13 @@ import type { EmailTheme } from "../theme";
 import { cx } from "../theme";
 
 export type ButtonVariant =
-  "primary" | "secondary" | "tertiary" | "outlined" | "ghost" | "link";
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "quaternary"
+  | "outlined"
+  | "ghost"
+  | "link";
 
 // The `@cyclone-ui/button` frame is 42px tall with 39px side padding; the
 // padding gives up whatever the border takes so every variant keeps that box.
@@ -36,6 +42,8 @@ const variants = {
     }`,
   tertiary: theme =>
     `px-[38px] py-[10px] bg-surface border border-solid border-${theme}-primary text-${theme}-primary`,
+  quaternary: theme =>
+    `px-[38px] py-[10px] bg-transparent border border-solid border-hairline text-${theme}-primary`,
   outlined: theme =>
     `px-[37px] py-[9px] bg-transparent border-2 border-solid border-${theme}-primary text-${theme}-primary`,
   ghost: theme => `px-[39px] py-[11px] bg-transparent text-${theme}-primary`,

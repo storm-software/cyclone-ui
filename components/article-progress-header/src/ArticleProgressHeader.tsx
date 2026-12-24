@@ -51,7 +51,8 @@ const clear = "rgb(0 0 0 / 0)";
 const ArticleProgressHeaderFrame = styled(View, {
   displayName: "ArticleProgressHeader",
   render: "nav",
-  position: "sticky",
+  // Native has no sticky position and would take it out of the flow.
+  position: "sticky native:relative",
   top: 0,
   zIndex: "30",
   width: "100%",
@@ -242,9 +243,11 @@ export const ArticleProgressHeader = createStyledHOC(
 
     // Keeps the current link in view.
     useEffect(() => {
+      if (!isWeb) return;
+
       const scroller = scrollerRef.current as unknown as HTMLElement | null;
       const link = scroller?.querySelector("a[aria-current]");
-      if (!isWeb || !scroller || !link || !scroller.clientWidth) return;
+      if (!scroller || !link || !scroller.clientWidth) return;
 
       const scrollerRect = scroller.getBoundingClientRect();
       const linkRect = link.getBoundingClientRect();
@@ -280,7 +283,9 @@ export const ArticleProgressHeader = createStyledHOC(
       <ArticleProgressHeaderFrame
         ref={forwardedRef}
         aria-label={ariaLabel}
-        {...props}>
+        {...props}
+        // Native has no sticky position: `top` would only shift the strip.
+        {...(!isWeb && { top: 0 })}>
         <ArticleProgressHeaderScroller
           ref={scrollerRef}
           style={{ scrollbarWidth: "none", maskImage }}>

@@ -26,7 +26,7 @@ import { Card } from "./Card";
 type CardStoryArgs = ComponentProps<typeof Card> & { icon?: ReactNode };
 
 const renderCard = ({ icon, ...args }: CardStoryArgs) => (
-  <Card {...args} width="500px">
+  <Card {...args} width="500px" maxWidth="100%">
     <Card.Header>
       <Card.Header.Icon>{icon}</Card.Header.Icon>
       <YStack gap="md">
@@ -52,17 +52,7 @@ const meta: Meta<CardStoryArgs> = {
     },
     variant: {
       control: "select",
-      options: [
-        "primary",
-        "secondary",
-        "tertiary",
-        "outlined",
-        "sunken",
-        "canvas",
-        "surface",
-        "elevated",
-        "floating"
-      ]
+      options: ["primary", "secondary", "tertiary", "quaternary", "outlined"]
     },
     shadowStyle: {
       control: "select",
@@ -211,17 +201,17 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    ...Base.args,
+    variant: "quaternary"
+  }
+};
+
 export const Outlined: Story = {
   args: {
     ...Base.args,
     variant: "outlined"
-  }
-};
-
-export const Floating: Story = {
-  args: {
-    ...Base.args,
-    variant: "floating"
   }
 };
 
@@ -237,37 +227,6 @@ export const Accented: Story = {
     ...Base.args,
     accented: true
   }
-};
-
-export const Noise: Story = {
-  args: {
-    ...Base.args,
-    variant: "primary",
-    noise: true
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    ...Base.args,
-    glass: true
-  },
-  render: args => (
-    // A shape behind the card, so the frosted glass has something to blur.
-    <YStack position="relative" padding="6xl" backgroundColor="canvas">
-      <YStack
-        theme="info"
-        position="absolute"
-        top={0}
-        right="10%"
-        width={240}
-        height={240}
-        borderRadius={1000}
-        backgroundColor="primary"
-      />
-      {renderCard(args)}
-    </YStack>
-  )
 };
 
 export const BrandPrimary: Story = {
@@ -289,7 +248,7 @@ export const BrandSecondary: Story = {
 export const WithTag: Story = {
   args: Base.args,
   render: ({ icon, ...args }: CardStoryArgs) => (
-    <Card {...args} width="500px">
+    <Card {...args} width="500px" maxWidth="100%">
       <Card.Header>
         <Card.Header.Icon>{icon}</Card.Header.Icon>
         <YStack gap="md">

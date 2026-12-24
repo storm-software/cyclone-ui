@@ -130,26 +130,26 @@ const PromptMessageHeader = forwardRef<TamaguiElement, PromptMessageHeaderProps>
 PromptMessageHeader.displayName = "PromptMessage.Header";
 
 /**
- * The message's surface: `surface` is a neutral bubble, `primary` a strong
+ * The message's surface: `tertiary` is a neutral bubble, `primary` a strong
  * one, `tinted` a light wash of the theme's `primary` (with `theme="danger"`,
  * an error), and `ghost` unframed text that spans the row.
  */
 export type PromptMessageContentVariant =
-  | "surface"
+  | "tertiary"
   | "primary"
   | "tinted"
   | "ghost";
 
 export interface PromptMessageContentProps extends ViewProps {
   /**
-   * The surface. Defaults to `surface` for the person's messages and `ghost`
-   * for the others.
+   * The surface. Defaults to a neutral bubble for the person's messages and
+   * `ghost` for the others.
    */
   variant?: PromptMessageContentVariant;
 }
 
 const CONTENT_TEXT_COLORS = {
-  surface: "emphasis",
+  tertiary: "emphasis",
   primary: "on-primary",
   tinted: "primary",
   ghost: "emphasis"
@@ -165,7 +165,7 @@ const PromptMessageContent = forwardRef<
   PromptMessageContentProps
 >(({ variant: variantProp, children, ...props }, forwardedRef) => {
   const { from } = usePromptMessage();
-  const variant = variantProp ?? (from === "user" ? "surface" : "ghost");
+  const variant = variantProp ?? (from === "user" ? undefined : "ghost");
 
   return (
     <View
@@ -185,8 +185,8 @@ const PromptMessageContent = forwardRef<
             ...(variant === "tinted" && { backgroundColor: "primary/10" })
           })}
       {...props}>
-      {(variant === "surface" || variant === "primary") && (
-        <ContainerBackground variant={variant} />
+      {variant !== "tinted" && variant !== "ghost" && (
+        <ContainerBackground variant={variant ?? "surface"} />
       )}
       {isText(children) ? (
         <BodyText
@@ -194,7 +194,7 @@ const PromptMessageContent = forwardRef<
           whiteSpace="pre-wrap"
           wordBreak="break-word"
           fontWeight="medium"
-          color={CONTENT_TEXT_COLORS[variant]}>
+          color={CONTENT_TEXT_COLORS[variant ?? "tertiary"]}>
           {children}
         </BodyText>
       ) : (

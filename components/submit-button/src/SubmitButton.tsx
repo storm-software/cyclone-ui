@@ -27,6 +27,7 @@ import { useHover } from "@stryke/hooks";
 import type { TamaguiComponent, TamaguiElement } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   useComposedRefs,
   useThemeName,
   View
@@ -201,10 +202,11 @@ export const SubmitButton: TamaguiComponent<SubmitButtonProps, TamaguiElement> =
       forwardedRef
     ) => {
       const [hoverRef, hovering] = useHover();
+      // `useHover` adds DOM listeners, which native refs do not have.
       const elementRef = useRef<TamaguiElement>(null);
       const ref = useComposedRefs(
         forwardedRef,
-        hoverRef as Ref<TamaguiElement>,
+        isWeb ? (hoverRef as Ref<TamaguiElement>) : undefined,
         elementRef
       );
       const themeName = useThemeName();

@@ -154,6 +154,13 @@ export const Tertiary: Story = {
   }
 };
 
+export const Quaternary: Story = {
+  args: {
+    children: "Tag Text",
+    variant: "quaternary"
+  }
+};
+
 export const PressableTertiary: Story = {
   args: {
     children: "Tag Text",
@@ -586,32 +593,10 @@ export const SuccessSecondaryOutlined: Story = {
   }
 };
 
-export const Surface: Story = {
-  args: {
-    children: "Tag Text",
-    variant: "surface"
-  }
-};
-
-export const Floating: Story = {
-  args: {
-    children: "Tag Text",
-    variant: "floating"
-  }
-};
-
-export const PressableSurface: Story = {
-  args: {
-    children: "Tag Text",
-    variant: "surface",
-    pressable: true
-  }
-};
-
 export const Accented: Story = {
   args: {
     children: "Tag Text",
-    variant: "elevated",
+    variant: "tertiary",
     accented: true
   }
 };
@@ -619,22 +604,15 @@ export const Accented: Story = {
 export const Raised: Story = {
   args: {
     children: "Tag Text",
-    variant: "elevated",
+    variant: "tertiary",
     shadowStyle: "raised"
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    children: "Tag Text",
-    glass: true
   }
 };
 
 export const Flat: Story = {
   args: {
     children: "Tag Text",
-    variant: "surface",
+    variant: "tertiary",
     shadowStyle: "flat"
   }
 };

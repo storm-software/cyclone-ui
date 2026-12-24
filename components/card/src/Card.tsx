@@ -19,7 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import type { ContainerVariant } from "@cyclone-ui/container";
+import type { ContainerSurfaceVariant } from "@cyclone-ui/container";
 import { Container, useContainerForeground } from "@cyclone-ui/container";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
@@ -143,7 +143,7 @@ const CardAccentBar = styled(View, {
 export type CardStyle = "top" | "bottom" | "left" | "right" | "none" | "pixel";
 
 /** The surface of the card; see `Container`'s variants. */
-export type CardVariant = ContainerVariant;
+export type CardVariant = ContainerSurfaceVariant;
 
 // Soft radial spotlight that follows the pointer; `left` / `top` are written
 // straight to the DOM node on pointer move so tracking never re-renders.
@@ -369,10 +369,8 @@ type CardFrameImplProps = Omit<
   /**
    * The surface of the card. `primary` and `secondary` also draw the card's
    * heading, text, icon, accent bar and link in `on-primary` / `on-secondary`.
-   * The card also takes `Container`'s `shadowStyle`, `glass`, `noise` and
-   * `accented` props.
-   *
-   * @defaultValue "elevated"
+   * Without one, the card keeps a bordered `elevated` surface. The card also
+   * takes `Container`'s `shadowStyle` and `accented` props.
    */
   variant?: CardVariant;
   color?: ColorTokens | ThemeTokens;
@@ -387,7 +385,7 @@ const CardFrameImpl = createStyledHOC(
       theme,
       size = true,
       cardStyle = "top",
-      variant = "elevated",
+      variant,
       onPointerMove,
       onPointerEnter,
       onPointerLeave,
@@ -430,7 +428,7 @@ const CardFrameImpl = createStyledHOC(
               }}
               theme={theme}
               size={size}
-              variant={variant}
+              variant={variant ?? "elevated"}
               hovered={hovered}>
               {dataColor && (
                 <CardDataBorder style={{ borderColor: dataColor }} />

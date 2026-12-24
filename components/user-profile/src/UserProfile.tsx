@@ -27,7 +27,7 @@ import { Camera, MapMarkerRadius, Message } from "@cyclone-ui/icons";
 import { Tabs } from "@cyclone-ui/tabs";
 import { Tag } from "@cyclone-ui/tag";
 import type { ViewProps } from "@tamagui/core";
-import { Text, View } from "@tamagui/core";
+import { isWeb, Text, View } from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import type { ComponentType, ReactNode } from "react";
 import { useId, useRef, useState } from "react";
@@ -167,7 +167,7 @@ const Skills = ({ skills, max }: { skills: string[]; max: number }) => {
         margin={0}
         padding={0}>
         {shown.map(skill => (
-          <Tag key={skill} render="li" variant="floating" circular={true}>
+          <Tag key={skill} render="li" variant="tertiary" circular={true}>
             <Tag.Text color="ink">{skill}</Tag.Text>
           </Tag>
         ))}
@@ -175,7 +175,7 @@ const Skills = ({ skills, max }: { skills: string[]; max: number }) => {
       {hidden > 0 && (
         <Button
           size="xs"
-          variant="floating"
+          variant="tertiary"
           rounded={true}
           flexGrow={0}
           aria-expanded={expanded}
@@ -366,7 +366,7 @@ export const UserProfile = ({
             objectFit="cover"
           />
         )}
-        {onCoverUpload && (
+        {isWeb && onCoverUpload && (
           <>
             <input
               ref={coverInputRef}
@@ -396,10 +396,12 @@ export const UserProfile = ({
               gap="md"
               padding={0}
               borderWidth={0}
-              backgroundColor="black/50"
+              // Lighter on touch screens, where it always covers the image.
+              backgroundColor="black/50 touchable:black/30"
               cursor={uploading ? "progress" : "pointer"}
-              // Shown on hover and keyboard focus, and while uploading.
-              opacity={uploading ? 1 : "0 hover:1 focus-visible:1"}
+              // Shown on hover and keyboard focus, while uploading, and
+              // always on touch screens.
+              opacity={uploading ? 1 : "0 hover:1 focus-visible:1 touchable:1"}
               outlineStyle="focus-visible:none"
               transition="200ms"
               aria-label="Upload cover image"
@@ -423,7 +425,7 @@ export const UserProfile = ({
             position="absolute"
             top="xl"
             right="xl"
-            variant="floating"
+            variant="tertiary"
             circular={true}
             flexGrow={0}
             aria-label="Send a message"
@@ -506,7 +508,7 @@ export const UserProfile = ({
             <HeadingText level={2}>{name}</HeadingText>
             {jobTitle && (
               <View marginTop="lg">
-                <Tag variant="floating" circular={true}>
+                <Tag variant="tertiary" circular={true}>
                   <Tag.Text size="xs" color="emphasis">
                     {jobTitle}
                   </Tag.Text>
@@ -546,6 +548,8 @@ export const UserProfile = ({
                   // Sized to the label, not stretched across the card.
                   flexGrow={0}
                   flexBasis="auto"
+                  // On native the tab's own `flex: 1` beats `flexBasis`.
+                  {...(!isWeb && { flex: 0 })}
                   paddingHorizontal="2xl">
                   {tab.label}
                 </Tabs.Header.Item>

@@ -63,6 +63,10 @@ const FooterFrame = styled(View, {
         backgroundColor: "surface",
         borderTopColor: "hairline",
       },
+      quaternary: {
+        backgroundColor: "transparent",
+        borderTopColor: "hairline",
+      },
     },
   },
 

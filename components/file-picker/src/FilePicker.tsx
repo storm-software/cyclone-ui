@@ -43,6 +43,7 @@ import {
   createStyledHOC,
   styled,
   Text,
+  useMedia,
   View,
   withStaticProperties
 } from "@tamagui/core";
@@ -392,6 +393,7 @@ const FilePickerTrigger = createStyledHOC(
     const { disabled, readOnly, files, max, size, variant, onChange } =
       FilePickerContext.useStyledContext();
     const { iconColor, hoverIconColor } = useFieldIconColor();
+    const smallScreen = useMedia()["max-sm"];
 
     if (variant === "simple") {
       const clearSize = getSized(getFormSizeToken(size), { shift: -2 });
@@ -409,7 +411,10 @@ const FilePickerTrigger = createStyledHOC(
             controlSize={size}
             flex={1}
             alignSelf="center"
-            paddingHorizontal={getSpaced(getFormSizeToken(size))}
+            // Leaves a small screen's room to the file name.
+            paddingHorizontal={
+              smallScreen ? "xl" : getSpaced(getFormSizeToken(size))
+            }
             numberOfLines={1}
             color={disabled ? "ink-disabled" : "ink"}>
             {files.length === 0
@@ -497,6 +502,7 @@ const FilePickerTriggerButton = createStyledHOC(
       variant,
       hasValidationMessage
     } = FilePickerContext.useStyledContext();
+    const smallScreen = useMedia()["max-sm"];
 
     if (variant === "simple") {
       // The frame opens the picker on press, so this segment is presentational.
@@ -504,7 +510,9 @@ const FilePickerTriggerButton = createStyledHOC(
         <View
           flexShrink={0}
           justifyContent="center"
-          paddingHorizontal={getSpaced(getFormSizeToken(size))}
+          paddingHorizontal={
+            smallScreen ? "4xl" : getSpaced(getFormSizeToken(size))
+          }
           borderRightWidth={1}
           borderColor={
             disabled

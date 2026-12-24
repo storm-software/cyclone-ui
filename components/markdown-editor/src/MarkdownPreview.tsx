@@ -24,14 +24,14 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Checkbox } from "@cyclone-ui/checkbox";
-import { CodeBlock } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement } from "@cyclone-ui/code-block";
 import { Divider } from "@cyclone-ui/divider";
 import { HeadingText } from "@cyclone-ui/heading-text";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { Link } from "@cyclone-ui/link";
 import { Table } from "@cyclone-ui/table";
 import type { ViewProps } from "@tamagui/core";
-import { styled, Text, View } from "@tamagui/core";
+import { isWeb, styled, Text, View } from "@tamagui/core";
 import type { Token, Tokens } from "marked";
 import { lexer } from "marked";
 import type { ReactNode } from "react";
@@ -51,7 +51,11 @@ const Prose = styled(BodyText, {
 
 // Bold, italic and struck-through runs keep their paragraph's font; a bare
 // `Text` would reset it to the default size.
-const Inline = styled(Text, { fontSize: "inherit", lineHeight: "inherit" });
+// Native text has no `inherit` (it crashes there); nested text does it anyway.
+const Inline = styled(
+  Text,
+  isWeb ? { fontSize: "inherit", lineHeight: "inherit" } : {}
+);
 
 // Raw HTML is never rendered; its tags are dropped and its text kept.
 const stripTags = (html: string) => html.replaceAll(/<[^>]*>/g, "");
@@ -218,7 +222,7 @@ const renderBlocks = (tokens: Token[] = []): ReactNode[] =>
         return (
           <CodeBlock key={index} title={token.lang || undefined} margin={0}>
             <CodeBlock.Pre color="emphasis">
-              <code>{token.text}</code>
+              <CodeElement>{token.text}</CodeElement>
             </CodeBlock.Pre>
           </CodeBlock>
         );

@@ -45,7 +45,7 @@ import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { TypeNode } from "@cyclone-ui/type-table";
 import { TypeTable } from "@cyclone-ui/type-table";
-import { styled, View, withStaticProperties } from "@tamagui/core";
+import { styled, useMedia, View, withStaticProperties } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 import type { ReactNode } from "react";
@@ -216,11 +216,19 @@ export const DocsHeading = ({
 }: {
   id: string;
   children: ReactNode;
-}) => (
-  <Anchor href={`#${id}`} permalinkLabel="Link to this section" direction="left">
-    {children}
-  </Anchor>
-);
+}) => {
+  // A phone's margin is too narrow for the link beside the heading's start.
+  const narrow = useMedia()["max-md"] ?? false;
+
+  return (
+    <Anchor
+      href={`#${id}`}
+      permalinkLabel="Link to this section"
+      direction={narrow ? "right" : "left"}>
+      {children}
+    </Anchor>
+  );
+};
 
 /** A titled `<section>` with an optional label next to the title and actions at the end. */
 export const OpenAPISection = ({
@@ -817,7 +825,14 @@ export const ApiDocsColumns = ({
         }}>
         <TableOfContents items={items} minWidth={0} maxWidth="100%" />
       </View>
-      <YStack flex={1} minWidth={0} width="100%">
+      {/* A stacked column takes its content's height; native would collapse a
+          `flex: 1` one. */}
+      <YStack
+        flexGrow={1}
+        flexShrink={1}
+        flexBasis="0% max-lg:auto"
+        minWidth={0}
+        width="100%">
         {children}
       </YStack>
     </XStack>
@@ -869,7 +884,7 @@ export const DownloadSpecButton = ({
     aria-label={label}
     onPress={() => downloadSpecFile(name, spec)}>
     <Button.Icon>
-      <Download color="currentColor" />
+      <Download />
     </Button.Icon>
     <Button.Text>Download</Button.Text>
   </Button>
@@ -946,11 +961,18 @@ const OpenAPIDocsImpl = ({
         <OpenAPIDocsFrame {...props}>
           {hideInfo ? null : (
             <YStack render="header" gap="md">
-              <XStack width="100%" alignItems="center" gap="3xl">
+              <XStack
+                width="100%"
+                flexDirection="row max-md:column"
+                alignItems="center max-md:flex-start"
+                gap="3xl">
                 <XStack
                   alignItems="center"
-                  flex={1}
+                  flexGrow={1}
+                  flexShrink={1}
+                  flexBasis="0px max-md:auto"
                   minWidth={0}
+                  maxWidth="100%"
                   flexWrap="wrap"
                   gap="3xl">
                   <DocsHeading id="api-title">

@@ -23,7 +23,13 @@ import type {
   GetProps,
   TamaguiWebElement
 } from "@tamagui/core";
-import { createStyledHOC, styled, useComposedRefs, View } from "@tamagui/core";
+import {
+  createStyledHOC,
+  isWeb,
+  styled,
+  useComposedRefs,
+  View
+} from "@tamagui/core";
 import type { ReactNode, Ref, RefObject } from "react";
 import { createContext, use, useLayoutEffect, useRef } from "react";
 import type { FormControlSize } from "./form-size";
@@ -483,7 +489,14 @@ export const FieldNotchedOutline = createStyledHOC(
       const outline = outlineRef.current as HTMLElement | null;
       const legend = legendRef.current as HTMLElement | null;
       const label = labelContentRef?.current as HTMLElement | null;
-      if (!outline || !legend || !label || labelVariant !== "floating") {
+      // Native draws a plain border: its views have no `fieldset` notch.
+      if (
+        !isWeb ||
+        !outline ||
+        !legend ||
+        !label ||
+        labelVariant !== "floating"
+      ) {
         return;
       }
 

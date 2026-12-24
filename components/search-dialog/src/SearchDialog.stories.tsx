@@ -147,7 +147,7 @@ type Story = StoryObj<typeof SearchDialog>;
 export const Base: Story = {
   // Starts without the history of earlier runs.
   beforeEach: () => {
-    globalThis.localStorage.removeItem("cyclone-ui:search-dialog-history");
+    globalThis.localStorage?.removeItem("cyclone-ui:search-dialog-history");
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);

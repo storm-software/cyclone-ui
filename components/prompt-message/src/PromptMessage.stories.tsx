@@ -18,7 +18,7 @@
 
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import { Pencil, Update } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -222,7 +222,7 @@ export const RichContent: Story = {
         <BodyText size="sm">Install Dialog with the Cyclone UI CLI:</BodyText>
         <CodeBlock margin={0}>
           <Pre color="ink">
-            <code>pnpm exec cyclone-ui add dialog</code>
+            <CodeElement>pnpm exec cyclone-ui add dialog</CodeElement>
           </Pre>
         </CodeBlock>
         <BodyText size="sm">
@@ -237,7 +237,7 @@ export const Variants: Story = {
   render: () => (
     <View gap="5xl">
       <PromptMessage from="user">
-        <PromptMessage.Content>surface: the person's messages</PromptMessage.Content>
+        <PromptMessage.Content>default: the person's messages</PromptMessage.Content>
       </PromptMessage>
       <PromptMessage from="user">
         <PromptMessage.Content variant="primary">

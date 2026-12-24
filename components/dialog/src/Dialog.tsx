@@ -20,9 +20,13 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import type { ContainerSurfaceProps } from "@cyclone-ui/container";
+import type {
+  ContainerSurfaceProps,
+  ContainerSurfaceVariant
+} from "@cyclone-ui/container";
 import {
   Container,
+  containerVariants,
   useContainerForeground,
   useLayerZIndex
 } from "@cyclone-ui/container";
@@ -34,6 +38,7 @@ import type { GetProps } from "@tamagui/core";
 import {
   createStyledContext,
   createStyledHOC,
+  isWeb,
   styled,
   Theme
 } from "@tamagui/core";
@@ -50,12 +55,14 @@ import {
   DialogDescription as TamaguiDialogDescription,
   DialogOverlay as TamaguiDialogOverlay,
   DialogPortal as TamaguiDialogPortal,
+  DialogPortalFrame as TamaguiDialogPortalFrame,
   DialogTitle as TamaguiDialogTitle,
   DialogTrigger as TamaguiDialogTrigger,
   useDialogContext as useTamaguiDialogContext
 } from "@tamagui/dialog";
 import { withStaticProperties } from "@tamagui/helpers";
 import * as React from "react";
+import { Modal } from "react-native";
 
 /**
  * The surface of `Dialog.Container` (`variant` defaults to `elevated`), which
@@ -244,8 +251,13 @@ const DialogOverlay = createStyledHOC(
     { forceMount, ...props }: OverlayProps & TamaguiDialogOverlayProps,
     forwardedRef
   ) => {
+    const { onOpenChange } = useTamaguiDialogContext();
+
     return (
-      <DialogOverlayFrame forceMount={forceMount}>
+      <DialogOverlayFrame
+        forceMount={forceMount}
+        // On web, the content closes on a press outside it.
+        {...(!isWeb && { onPress: () => onOpenChange(false) })}>
         <Overlay ref={forwardedRef} {...props} />
       </DialogOverlayFrame>
     );
@@ -264,8 +276,6 @@ const DialogFrame: React.FC<
   overlay = true,
   variant,
   shadowStyle,
-  glass,
-  noise,
   accented,
   ...props
 }) => {
@@ -275,8 +285,6 @@ const DialogFrame: React.FC<
       overlay={overlay}
       variant={variant}
       shadowStyle={shadowStyle}
-      glass={glass}
-      noise={noise}
       accented={accented}>
       <Theme name={theme}>
         <TamaguiDialog modal={modal} {...props}>
@@ -289,9 +297,33 @@ const DialogFrame: React.FC<
 
 // Stacks the dialog above any dialog or sheet opened before it.
 const DialogPortal = (props: TamaguiDialogPortalProps) => {
-  const { open } = useTamaguiDialogContext(props.scope);
+  const { open, hasPresentParts, onOpenChange } = useTamaguiDialogContext(
+    props.scope
+  );
+  const zIndex = useLayerZIndex(open);
 
-  return <TamaguiDialogPortal zIndex={useLayerZIndex(open)} {...props} />;
+  if (!isWeb) {
+    const { scope: _scope, forceMount: _forceMount, ...frameProps } = props;
+
+    // Tamagui's native portal renders its content elsewhere in the React tree,
+    // where the contexts around the dialog (its popover, form or select) are
+    // missing. React Native's modal keeps them.
+    // ponytail: phones only; a popover that isn't a sheet (wide screens) opens
+    // behind this, and needs a portal host in here.
+    return (
+      <Modal
+        transparent={true}
+        visible={open || hasPresentParts}
+        onRequestClose={() => onOpenChange(false)}>
+        <TamaguiDialogPortalFrame
+          pointerEvents={open ? "auto" : "none"}
+          {...frameProps}
+        />
+      </Modal>
+    );
+  }
+
+  return <TamaguiDialogPortal zIndex={zIndex} {...props} />;
 };
 
 // Inside `Container`, so it reads the filled variants' foreground.
@@ -327,8 +359,6 @@ const DialogContainer = createStyledHOC(
       children,
       variant: variantProp,
       shadowStyle,
-      glass,
-      noise,
       accented,
       maxWidth,
       // The content's focus and dismiss handlers, which `Container` would
@@ -341,8 +371,9 @@ const DialogContainer = createStyledHOC(
       onInteractOutside,
       closable: closableProp,
       ...props
-    }: GetProps<typeof Container> &
-      TamaguiDialogContentProps & {
+    }: Omit<GetProps<typeof Container>, "variant"> &
+      Omit<TamaguiDialogContentProps, "variant"> & {
+        variant?: ContainerSurfaceVariant;
         /**
          * Renders an X button in the container's top-right corner that closes
          * the dialog. Defaults to `true` when the dialog has no `overlay`,
@@ -354,6 +385,9 @@ const DialogContainer = createStyledHOC(
   ) => {
     const context = DialogContext.useStyledContext();
     const variant = variantProp ?? context.variant ?? "elevated";
+    // The transparent variants (`outlined`, `quaternary`).
+    const transparent =
+      containerVariants[variant].backgroundColor === "transparent";
     const closable = closableProp ?? !context.overlay;
 
     return (
@@ -370,9 +404,9 @@ const DialogContainer = createStyledHOC(
             event.cancel();
           }
         }}
-        // An outlined container is transparent; this opaque backing keeps its
+        // Behind a transparent variant, this opaque backing keeps the
         // content readable over the page, unlike `Button`'s `outlined`.
-        backgroundColor={variant === "outlined" ? "elevated" : "transparent"}
+        backgroundColor={transparent ? "elevated" : "transparent"}
         borderWidth={0}
         width="95%"
         // On this frame: capping only the container would leave the rest of
@@ -381,7 +415,7 @@ const DialogContainer = createStyledHOC(
         flexDirection="row"
         padding={0}
         margin="7xl"
-        borderRadius={variant === "outlined" ? "dialog" : 0}
+        borderRadius={transparent ? "dialog" : 0}
         transition={{
           duration: "200ms",
           opacity: { duration: "200ms", spring: { overshootClamping: true } }
@@ -399,8 +433,6 @@ const DialogContainer = createStyledHOC(
           {...props}
           variant={variant}
           shadowStyle={shadowStyle ?? context.shadowStyle}
-          glass={glass ?? context.glass}
-          noise={noise ?? context.noise}
           accented={accented ?? context.accented}>
           {children}
           {closable && <DialogCornerClose />}

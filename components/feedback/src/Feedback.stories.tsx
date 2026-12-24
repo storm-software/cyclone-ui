@@ -92,7 +92,7 @@ const ControlledFeedback = (args: FeedbackProps) => {
   return (
     <View flexDirection="row" alignItems="center" gap="md">
       <Feedback {...args} value={value} onValueChange={setValue} />
-      <Text color="color">{value ?? "none"}</Text>
+      <Text color="primary">{value ?? "none"}</Text>
     </View>
   );
 };

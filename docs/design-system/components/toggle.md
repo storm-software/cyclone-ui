@@ -88,8 +88,8 @@ The examples are the stories in [`Toggle.stories.tsx`](../../../components/toggl
 | `Invalid` | A controlled toggle that is `invalid` until you press it. |
 | `Disabled` | A disabled toggle. The play function checks that it is disabled and not pressed. |
 | `Primary`, `Secondary`, `Tertiary`, `Outlined`, and the `PrimaryBorderless` through `OutlinedBorderless` versions | Each colored `variant`, with and without `borderless`. |
-| `Pressed`, `PrimaryPressed`, `Surface`, `Floating`, `SurfacePressed` | More variants, and variants that start pressed. |
-| `Raised`, `Flat`, `SurfaceFlat` | `shadowStyle` on a pressed toggle: `raised` on the `elevated` variant, and `flat` on the default and `surface` variants. |
+| `Pressed`, `PrimaryPressed`, `TertiaryPressed` | More variants, and variants that start pressed. |
+| `Raised`, `Flat`, `TertiaryFlat` | `shadowStyle` on a pressed toggle: `raised` on the `tertiary` variant, and `flat` on the default and `tertiary` variants. |
 
 ## Props
 
@@ -121,7 +121,7 @@ The package also exports `ToggleText`, `getToggleInset(size)`, `getSquareCornerS
 ## Variants and states
 
 - **Frame:** A `framed` toggle's frame uses a `sunken` background and a `hairline` border.
-- **Variants:** `variant` draws the indicator as a [Container](./container.md) of the variant in both states, with the variant's border. Any Container variant works, the same set as [Button](./button.md). The sunken frame shows around it when `framed`. Not pressed uses the background's `-inactive` shade and pressed uses its `-active` shade (`tertiary` uses `surface-*`, and `outlined` shades its 2px `primary-*` border instead). Hover changes either to the `-hovered` shade. The text is `on-primary` on `primary`, `on-secondary` on `secondary` (`primary` with the uncolored base theme), and `primary` otherwise. `glass`, `noise`, and `accented` aren't offered: the state shades replace the Container's background.
+- **Variants:** `variant` draws the indicator as a [Container](./container.md) of the variant in both states, with the variant's border. It takes the same set as [Button](./button.md). The sunken frame shows around it when `framed`. Not pressed uses the background's `-inactive` shade and pressed uses its `-active` shade (`tertiary` uses `surface-*`, and `outlined` shades its 2px `primary-*` border instead). Hover changes either to the `-hovered` shade. The text is `on-primary` on `primary`, `on-secondary` on `secondary` (`primary` with the uncolored base theme), and `primary` otherwise. `accented` isn't offered: the state shades replace the Container's background.
 - **Quaternary (default):** As on [Button](./button.md): no fill, a `hairline` border, and `primary` text. Hover fills it with `hoveredBackgroundColor` (`secondary-active` at 75% opacity; none while disabled). Pressed fills it with `pressedBackgroundColor` (`secondary-active`) and a `hairline-active` border. With `borderless`, the border hides while not pressed.
 - **Focus:** A keyboard focus shows a `ring-offset` shadow.
 - **Sizes:** `sm`, `md`, and `lg`. The control height comes from the form size token. Unframed, the indicator fills it.

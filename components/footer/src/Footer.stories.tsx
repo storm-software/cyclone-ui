@@ -21,7 +21,7 @@ import { HeadingHeroText, HeadingSmallText } from "@cyclone-ui/heading-text";
 import { Lightning } from "@cyclone-ui/icons";
 import { Link } from "@cyclone-ui/link";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { styled, Text, View } from "@tamagui/core";
+import { isWeb, styled, Text, View } from "@tamagui/core";
 import type { ComponentProps, ReactNode } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Footer } from "./Footer";
@@ -191,9 +191,9 @@ const FooterExample = ({
           <Footer.Statement>Contact us</Footer.Statement>
           <Footer.Description>
             Thoughtful interfaces. Shared foundations.
-            <br />
+            {isWeb ? <br /> : "\n"}
             Built by Storm Software.
-            <br />
+            {isWeb ? <br /> : "\n"}
             Let’s bring your next idea to life.
           </Footer.Description>
         </Footer.Introduction>
@@ -279,6 +279,12 @@ export const Secondary: Story = {
 export const Tertiary: Story = {
   args: {
     variant: "tertiary"
+  }
+};
+
+export const Quaternary: Story = {
+  args: {
+    variant: "quaternary"
   }
 };
 

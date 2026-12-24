@@ -156,6 +156,7 @@ const meta: Meta = {
     Story => (
       <View
         width={760}
+        maxWidth="90vw"
         padding="4xl"
         borderWidth={1}
         borderColor="hairline"

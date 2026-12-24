@@ -149,7 +149,7 @@ The exported types are `ConfirmationProps`, `ConfirmationTitleProps`, `Confirmat
 
 ## Variants and states
 
-- **Surface:** a `tertiary` [Container](./container.md), with the `surface` fill and a `hairline` border. It takes the other [Container](./container.md) props, such as `variant`.
+- **Surface:** a `tertiary` [Container](./container.md), with the `surface` fill and a `hairline` border. It takes the other [Container](./container.md) props, with a `variant` of `primary`, `secondary`, `tertiary`, `quaternary`, or `outlined`.
 - **States:** pending (with buttons), approved, and denied.
 
 ## Accessibility

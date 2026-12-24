@@ -36,7 +36,7 @@ const meta: Meta<typeof Skeleton> = {
   },
   decorators: [
     Story => (
-      <View className="w-[480px] bg-canvas p-7xl">
+      <View className="w-[480px] max-w-[90vw] bg-canvas p-7xl">
         <Story />
       </View>
     )

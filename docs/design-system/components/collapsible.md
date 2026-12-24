@@ -75,9 +75,9 @@ The examples are the stories in [`Collapsible.stories.tsx`](../../../components/
 
 | Stories | What they show |
 | --- | --- |
-| `Base`, `Open` | A closed panel in the default `surface` variant, and a panel open at start (`defaultValue`). |
+| `Base`, `Open` | A closed panel without a `variant` (the `surface` background), and a panel open at start (`defaultValue`). |
 | `DirectionDown`, `DirectionUp` | `direction="down"` and `direction="up"`. The play functions check that the content is below or above the header. |
-| `Primary`, `Secondary`, `Tertiary`, `Sunken`, `Canvas`, `Surface`, `Elevated`, `Floating`, `Outlined` | Each container variant. |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | Each container variant. |
 | `Separated`, `Borderless` | `separated`, and `borderless={true}`. |
 | `Ghost`, `GhostBorderless` | The `ghost` variant, with and without borders. |
 | `Raised`, `Flat`, `Accented` | `shadowStyle="raised"`, `shadowStyle="flat"`, and `accented`. |
@@ -95,7 +95,7 @@ The examples are the stories in [`Collapsible.stories.tsx`](../../../components/
 
 The component always sets `collapsible`, `single`, and `type="single"`.
 
-`variant` takes the Accordion variants: the [Container](./container.md) variants and `ghost`. The Accordion's `shadowStyle`, `glass`, `noise`, and `accented` props work too. See [Accordion variants](./accordion.md#variants).
+`variant` takes the Accordion variants: `primary`, `secondary`, `tertiary`, `quaternary`, `outlined`, and `ghost`. The Accordion's `shadowStyle` and `accented` props work too. See [Accordion variants](./accordion.md#variants).
 
 `getCollapsibleValue` maps `true` to the item value `"collapsible"`, `false` to `""`, and `undefined` to `undefined`. That helper is not exported from the package root. Import it from the `@cyclone-ui/collapsible/get-collapsible-value` subpath.
 

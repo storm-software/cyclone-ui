@@ -112,11 +112,14 @@ const DocsPageHeaderFrame = styled(View, {
   displayName: "DocsPageHeader",
   render: "header",
   // Only sticks on smaller screens, where the document scrolls.
-  position: "sticky",
+  // Native has no sticky position and would take it out of the flow.
+  position: "sticky native:relative",
   top: 0,
   zIndex: "10",
   flexShrink: 0,
-  height: PAGE_TOP_NAV_HEIGHT,
+  // Grows with a breadcrumb that wraps.
+  minHeight: PAGE_TOP_NAV_HEIGHT,
+  paddingVertical: "zero max-md:md",
   flexDirection: "row",
   alignItems: "center",
   gap: "xl",
@@ -188,7 +191,8 @@ const DocsPageArticle = styled(View, {
 
 const DocsPageToc = styled(View, {
   displayName: "DocsPageToc",
-  position: "sticky",
+  // Native has no sticky position and would take it out of the flow.
+  position: "sticky native:relative",
   top: 0,
   flexShrink: 0,
   width: DOCS_PAGE_TOC_WIDTH,

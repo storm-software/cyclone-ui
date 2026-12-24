@@ -19,7 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import {
   CheckList3,
   CloseCircle,
@@ -522,7 +522,7 @@ const TestErrorRoot = forwardRef<TamaguiElement, TestErrorProps>(
   ({ children, ...props }, forwardedRef) => (
     <CodeBlock ref={forwardedRef} allowCopy={false} margin={0} {...props}>
       <Pre color="ink">
-        <code>{children}</code>
+        <CodeElement>{children}</CodeElement>
       </Pre>
     </CodeBlock>
   )

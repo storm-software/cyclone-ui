@@ -174,7 +174,7 @@ const ControlledToggleGroup = (args: ToggleGroupProps) => {
         <ToggleGroup.Item value="monthly">Monthly</ToggleGroup.Item>
         <ToggleGroup.Item value="yearly">Yearly</ToggleGroup.Item>
       </ToggleGroup>
-      <Text color="color">{value ?? "Nothing selected"}</Text>
+      <Text color="primary">{value ?? "Nothing selected"}</Text>
     </View>
   );
 };
@@ -344,17 +344,10 @@ export const OutlinedBorderless: Story = {
   }
 };
 
-export const Surface: Story = {
-  args: {
-    defaultValue: "left",
-    variant: "surface"
-  }
-};
-
 export const Raised: Story = {
   args: {
     defaultValue: "left",
-    variant: "elevated",
+    variant: "tertiary",
     shadowStyle: "raised"
   }
 };
@@ -362,7 +355,7 @@ export const Raised: Story = {
 export const Flat: Story = {
   args: {
     defaultValue: "left",
-    variant: "surface",
+    variant: "tertiary",
     shadowStyle: "flat"
   }
 };

@@ -96,14 +96,14 @@ The examples are the stories in [`Card.stories.tsx`](../../../components/card/sr
 
 | Stories                                                         | What they show                                                                                         |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `Base`                                                          | The default card: the `elevated` variant with the accent bar on the top edge.                          |
+| `Base`                                                          | The default card: the `elevated` surface with the accent bar on the top edge.                          |
 | `Brand`, `Discovery`, `Error`, `Warning`, `Info`, `Success`     | The `brand` theme, and the `discovery`, `danger`, `warning`, `info`, and `success` themes with their status icons. |
 | `CustomIcon`, `DataColor`                                       | A custom icon (`QuestionCircle`), and the `data-pink-emphasis` data color with that icon.              |
 | `AccentBottom`, `AccentLeft`, `AccentRight`, `AccentNone`       | The accent bar on the other edges (`cardStyle`), and no bar.                                           |
 | `Pixel`, `PixelDataColor`                                       | The `pixel` hover effect, in the theme color and in the data color.                                    |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined`, `Floating`      | Other Container variants.                                                                              |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined`      | Other Container variants.                                                                              |
 | `BrandPrimary`, `BrandSecondary`                                | The filled `primary` and `secondary` variants in the `brand` theme.                                    |
-| `Raised`, `Flat`, `Accented`, `Noise`, `Glass`                  | `shadowStyle="raised"` and `"flat"`, an `accented` border, `noise` on `primary`, and `glass` over a colored circle. |
+| `Raised`, `Flat`, `Accented`                  | `shadowStyle="raised"` and `"flat"`, and an `accented` border. |
 | `WithTag`                                                       | A `Card.Header.Tag` with the text "New".                                                               |
 
 ## Props
@@ -116,7 +116,7 @@ The examples are the stories in [`Card.stories.tsx`](../../../components/card/sr
 | `color` | `ColorTokens \| ThemeTokens` | -     | A data color for the accent bar, the border, the icon, the heading, and the spotlight. The `DataColor` story uses `data-pink-emphasis`. |
 | `size`  | size token                 | `true`  | A size token sets the gap and the padding of the content, and the gap of the header. When the value is also a font size key, the eyebrow, heading, and body take that font size. The default `true` keeps the base `2xl` gap and padding and the parts' own text sizes. |
 | `cardStyle` | `"top" \| "bottom" \| "left" \| "right" \| "none" \| "pixel"` | `"top"` | The edge with the accent bar, no bar, or the pixel hover effect. Named `variant` before. |
-| `variant` | [Container](./container.md) variant | `"elevated"` | The surface, drawn by the card's Container. `primary`, `secondary`, `tertiary`, and `outlined` follow the [Button](./button.md) variants. The card also takes the Container's `shadowStyle`, `glass`, `noise`, and `accented` props. On `primary` and `secondary`, the heading, eyebrow, body, icon, accent bar, spotlight, and link use `on-primary` / `on-secondary` (`primary` on the uncolored base theme's light `secondary`). |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | - | The surface, drawn by the card's Container, as on [Button](./button.md). Unset, a bordered `elevated` surface. The card also takes the Container's `shadowStyle` and `accented` props. On `primary` and `secondary`, the heading, eyebrow, body, icon, accent bar, spotlight, and link use `on-primary` / `on-secondary` (`primary` on the uncolored base theme's light `secondary`). |
 
 The parts accept the props of the component they render (see [Anatomy](#anatomy)). `CardProps`, `CardHeaderProps`, `CardFooterProps`, `CardStyle`, and `CardVariant` are exported types.
 

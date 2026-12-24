@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import { Search } from "@cyclone-ui/icons";
 import { StackIllustration } from "@cyclone-ui/illustrations";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -52,7 +52,7 @@ const FILES = ["next.config.ts", "scripts/optimize-images.ts"];
 const BuildLog = ({ text }: { text: string }) => (
   <CodeBlock allowCopy={false} margin={0}>
     <Pre>
-      <code>{text}</code>
+      <CodeElement>{text}</CodeElement>
     </Pre>
   </CodeBlock>
 );

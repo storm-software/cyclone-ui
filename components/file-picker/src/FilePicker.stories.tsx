@@ -283,12 +283,12 @@ const previewFile = {
 
 export const PopulatedSizes: Story = {
   render: () => (
-    <View backgroundColor="background" padding={24} minHeight="100vh">
+    <View backgroundColor="canvas" padding={24} minHeight="100vh">
       <Form name="file-preview-sizes">
         {(["xs", "sm", "md", "lg"] as const).map(size => (
           <Field key={size} name={size} size={size}>
             <Field.Label>{size}</Field.Label>
-            <FilePicker size={size} files={[previewFile]} width={400}>
+            <FilePicker size={size} files={[previewFile]} width={400} maxWidth="100%">
               <FilePicker.Files>
                 <FilePicker.Files.File {...previewFile} />
               </FilePicker.Files>
@@ -334,11 +334,11 @@ const previewFiles: ClientFileResult[] = [
 
 export const PopulatedFileTypes: Story = {
   render: () => (
-    <View backgroundColor="background" padding={24} minHeight="100vh">
+    <View backgroundColor="canvas" padding={24} minHeight="100vh">
       <Form name="file-preview-types">
         <Field name="fileTypes">
           <Field.Label>Image, text and PDF previews</Field.Label>
-          <FilePicker files={previewFiles} max={5} width={600}>
+          <FilePicker files={previewFiles} max={5} width={600} maxWidth="100%">
             <FilePicker.Files>
               {previewFiles.map(file => (
                 <FilePicker.Files.File key={file.id} {...file} />
@@ -356,7 +356,7 @@ export const SimplePopulated: Story = {
     const [files, setFiles] = useState<ClientFileResult[]>([previewFile]);
 
     return (
-      <View backgroundColor="background" padding={24}>
+      <View backgroundColor="canvas" padding={24}>
         <Form name="file-simple-populated">
           <Field name="simplePopulated">
             <Field.Label>Upload file</Field.Label>
@@ -429,7 +429,7 @@ export const UploadProgress: Story = {
     }, []);
 
     return (
-      <View backgroundColor="background" padding={24}>
+      <View backgroundColor="canvas" padding={24}>
         <Form name="file-upload-progress">
           <Field name="uploadProgress">
             <Field.Label>Upload files</Field.Label>

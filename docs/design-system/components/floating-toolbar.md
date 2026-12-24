@@ -13,7 +13,7 @@ component:
 
 # Floating Toolbar
 
-`FloatingToolbar` is a pill-shaped toolbar that is fixed to the bottom of the viewport. It holds page-level controls in rows: buttons, a brand mark, selects, and toggles, with dividers between them. It draws a frosted `floating` [Container](./container.md) surface.
+`FloatingToolbar` is a pill-shaped toolbar that is fixed to the bottom of the viewport. It holds page-level controls in rows: buttons, a brand mark, selects, and toggles, with dividers between them. It draws a `floating` [Container](./container.md) surface.
 
 Its `TableOfContents` part shows the heading that the reader is in, with a reading-progress ring. Press it to open the page's [Table of contents](./table-of-contents.md) upward, inside the toolbar.
 
@@ -105,8 +105,7 @@ The examples are the stories in [`FloatingToolbar.stories.tsx`](../../../compone
 
 | Stories                                   | What they show                                                                                                                                                      |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Base`                                    | The default toolbar: a frosted `floating` surface with the drag handle.                                                                                             |
-| `Solid`                                   | `glass={false}`: an opaque surface.                                                                                                                                 |
+| `Base`                                    | The default toolbar: a `floating` surface with the drag handle.                                                                                             |
 | `NotDraggable`                            | `draggable={false}`: no handle, and the toolbar stays at the bottom center.                                                                                         |
 | `TableOfContentsOnly`                     | One row with only `FloatingToolbar.TableOfContents`. Scroll the page to move the active heading and its progress ring.                                              |
 | `ClosesOnOutsidePress`, `ClosesOnEscape`  | Play functions that open the table of contents. A press on a link in the list keeps it open. A press on the page closes it. `Escape` closes it and moves focus back to its header. |
@@ -120,10 +119,8 @@ The examples are the stories in [`FloatingToolbar.stories.tsx`](../../../compone
 
 | Prop          | Type                                         | Default                         | Description                                                                                                                                         |
 | ------------- | -------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`     | `ContainerVariant`                           | `"floating"`                    | The background and border of the surface. See the [Container](./container.md) variants. The handle and the dock tab use the same surface.          |
+| `variant`     | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"`                           | -                    | The background and border of the surface. See the [Container](./container.md) variants. Unset, a `floating` surface. `quaternary` and `outlined` keep an opaque `floating` backing. The handle and the dock tab use the same surface.          |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | `"elevated"`                    | The shadow of the surface.                                                                                                                          |
-| `glass`       | `boolean`                                    | `true`                          | Turns the background into translucent frosted glass.                                                                                                |
-| `noise`       | `boolean`                                    | `false`                         | Overlays a fine film grain on the background.                                                                                                       |
 | `accented`    | `boolean`                                    | `false`                         | Draws the border in the `primary` color.                                                                                                            |
 | `draggable`   | `boolean`                                    | `true`                          | Shows the tab on the left side that moves the toolbar. With `false`, the toolbar stays at the bottom center and cannot dock.                        |
 | `storageKey`  | `string \| false`                            | `"cyclone-ui:floating-toolbar"` | The `localStorage` key for the moved position and the docked side. Use a different key for each toolbar on a site. Set `false` to not save it.      |

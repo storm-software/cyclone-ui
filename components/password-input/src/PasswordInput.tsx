@@ -31,6 +31,7 @@ import { Input, InputContext, useInputBehavior } from "@cyclone-ui/input";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   Theme,
   useComposedRefs,
@@ -277,7 +278,7 @@ const useRevealLastCharacter = (
   useEffect(() => {
     const input = inputRef.current;
     const parent = input?.parentElement;
-    if (!delay || !input || !parent) {
+    if (!isWeb || !delay || !input || !parent) {
       return;
     }
 

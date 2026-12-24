@@ -199,7 +199,7 @@ The exported types are `InlineCitationProps`, `InlineCitationTextProps`, `Inline
 
 - **One or several sources:** the button reads `react.dev` or `react.dev +2`.
 - **Highlighted text:** `InlineCitation.Text` takes a `primary/15` background while the citation is hovered.
-- **Card surface:** `InlineCitation.Card.Body` takes the [Popover](./popover.md) `variant`, `shadowStyle`, `glass` and `hasArrow` props. The default is the `elevated` surface.
+- **Card surface:** `InlineCitation.Card.Body` takes the [Popover](./popover.md) `variant`, `shadowStyle` and `hasArrow` props. The default is the `elevated` surface.
 
 ## Accessibility
 

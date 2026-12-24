@@ -69,7 +69,7 @@ A package containing the Tabs component used by Storm Software
 ## Quick Features
 
 - `Tabs.Header.Item` triggers and `Tabs.Content.Item` panels
-- `underline`, `floating`, `tabbed`, and `fluid` styles (`tabStyle`), each with `primary`, `secondary`, `tertiary`, and `outlined` color variants (`variant`)
+- `underline`, `floating`, `tabbed`, and `fluid` styles (`tabStyle`), each with `primary`, `secondary`, `tertiary`, `quaternary`, and `outlined` color variants (`variant`)
 - Horizontal or vertical orientation, with optional borders
 - Animated active indicator and an `onValueChange` callback
 

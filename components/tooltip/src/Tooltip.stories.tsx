@@ -109,15 +109,15 @@ export const Tertiary: Story = {
   }
 };
 
-export const Outlined: Story = {
+export const Quaternary: Story = {
   args: {
-    variant: "outlined"
+    variant: "quaternary"
   }
 };
 
-export const Floating: Story = {
+export const Outlined: Story = {
   args: {
-    variant: "floating"
+    variant: "outlined"
   }
 };
 
@@ -130,13 +130,6 @@ export const Elevated: Story = {
 export const Accented: Story = {
   args: {
     accented: true
-  }
-};
-
-export const Glass: Story = {
-  args: {
-    variant: "primary",
-    glass: true
   }
 };
 

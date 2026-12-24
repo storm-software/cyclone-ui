@@ -104,7 +104,7 @@ For consecutive bubbles from the same sender, put several `PromptMessage.Content
 | --- | --- | --- |
 | `PromptMessage` | A row of the `avatar` and a column of the parts, reversed for `from="user"` | One turn, on its sender's side. |
 | `PromptMessage.Header` | A row; text is `xs` `BodyText` in the `subtle` color, on one line | The sender's name, the time. |
-| `PromptMessage.Content` | A `View` with a [`ContainerBackground`](./container.md) (`surface`, `primary`), a `primary/10` wash (`tinted`) or no frame (`ghost`) | The message. Text is `sm` `BodyText`. |
+| `PromptMessage.Content` | A `View` with a [`ContainerBackground`](./container.md) (`tertiary`, `primary`), a `primary/10` wash (`tinted`) or no frame (`ghost`) | The message. Text is `sm` `BodyText`. |
 | `PromptMessage.Actions` | A row, pulled out by half a button's padding on the sender's side | Holds the actions under the content. |
 | `PromptMessage.Action` | A ghost, circular 32px [`Button`](./button.md) with a `tooltip`, and its children in `Button.Icon` | One action, such as Retry or Edit. |
 | `PromptMessage.Copy` | A `CopyButton` | Copies the message, and swaps to a check for two seconds. |
@@ -121,7 +121,7 @@ The examples are the stories in [`PromptMessage.stories.tsx`](../../../component
 | `WithAvatar` | Avatars beside the turns, with a header that names the sender and the time. Each avatar has `details`, a card about the sender on hover or focus. |
 | `Group` | Two consecutive bubbles from the person in one message. |
 | `RichContent` | A reply with text and a [Code Block](./code-block.md). |
-| `Variants` | The `surface`, `primary`, `tinted`, `tinted` with `theme="info"`, and `ghost` content. |
+| `Variants` | The default bubble, and the `primary`, `tinted`, `tinted` with `theme="info"`, and `ghost` content. |
 | `Failed` | A reply that failed, as `tinted` content with `theme="danger"` and a Retry action. The play function presses Retry. |
 | `Controlled` | A controlled `PromptMessage.Feedback`. The play function moves to Bad response with Tab and presses it with Enter. |
 
@@ -146,11 +146,11 @@ The examples are the stories in [`PromptMessage.stories.tsx`](../../../component
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"surface" \| "primary" \| "tinted" \| "ghost"` | `"surface"` for `from="user"`, `"ghost"` otherwise | The surface. |
+| `variant` | `"tertiary" \| "primary" \| "tinted" \| "ghost"` | A neutral bubble for `from="user"`, `"ghost"` otherwise | The surface. |
 
 | Variant | Looks | Use for |
 | --- | --- | --- |
-| `surface` | The [Container](./container.md) `surface` variant: a neutral bubble with a border. Text is `ink`. | The person's messages. |
+| `tertiary` | The [Container](./container.md) `tertiary` variant: a neutral bubble with a border. Text is `ink`. | The person's messages. |
 | `primary` | The Container `primary` variant. Text is `on-primary`. | A strong bubble, such as the person's messages in a colored theme. |
 | `tinted` | A `primary/10` wash. Text is `primary`. With a status `theme` (`danger`, `warning`, `success`, `info`), it takes that color. | Errors (`theme="danger"`) and notices. |
 | `ghost` | No frame. It spans the row. | The agent's replies. |
@@ -214,7 +214,7 @@ The exported types are `PromptMessageProps`, `PromptMessageFrom`, `PromptMessage
 ## Variants and states
 
 - **Sender:** `user`, `assistant`, or `system`.
-- **Surface:** `surface`, `primary`, `tinted`, or `ghost` content, and a status `theme` on `tinted` content.
+- **Surface:** `tertiary`, `primary`, `tinted`, or `ghost` content, and a status `theme` on `tinted` content.
 - **Feedback:** none, good, or bad, controlled or uncontrolled.
 
 ## Accessibility

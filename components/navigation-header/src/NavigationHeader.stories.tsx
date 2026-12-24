@@ -19,6 +19,7 @@
 import { Banner } from "@cyclone-ui/banner";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
+import { HeadingHeroText } from "@cyclone-ui/heading-text";
 import { Account, Discord, Github, Logout } from "@cyclone-ui/icons";
 import { StormLogoIcon, StormLogoText } from "@cyclone-ui/icons/vectors";
 import { useThemeMode } from "@cyclone-ui/state/theme";
@@ -69,36 +70,34 @@ const StoryPage = ({ children }: { children: ReactNode }) => (
       {children}
       <StoryContent>
         <StorySection id="hero">
-          <SizableText color="primary" fontSize="4xl" fontWeight="bold">
-            Build what matters
-          </SizableText>
+          <HeadingHeroText color="primary">Build what matters</HeadingHeroText>
           <SizableText color="ink" fontSize="lg" maxWidth={640}>
             Explore ideas, tools, and practical guidance for creating useful
             products with a thoughtful approach.
           </SizableText>
         </StorySection>
         <StorySection id="research" light={true}>
-          <SizableText color="primary" fontSize="4xl" fontWeight="bold">
+          <HeadingHeroText color="on-primary">
             Research and discovery
-          </SizableText>
-          <SizableText color="ink" fontSize="md" maxWidth={640}>
+          </HeadingHeroText>
+          <SizableText color="on-primary" fontSize="md" maxWidth={640}>
             Learn from new perspectives and turn early questions into clear
             directions through careful research and experimentation.
           </SizableText>
         </StorySection>
         <StorySection id="products">
-          <SizableText color="primary" fontSize="4xl" fontWeight="bold">
+          <HeadingHeroText color="primary">
             Products for every team
-          </SizableText>
+          </HeadingHeroText>
           <SizableText color="ink" fontSize="md" maxWidth={640}>
             Flexible tools help teams move from a first sketch to a finished
             experience while keeping the important details in view.
           </SizableText>
         </StorySection>
         <StorySection id="company">
-          <SizableText color="primary" fontSize="4xl" fontWeight="bold">
+          <HeadingHeroText color="primary">
             A long-term perspective
-          </SizableText>
+          </HeadingHeroText>
           <SizableText color="ink" fontSize="md" maxWidth={640}>
             We share what we learn, listen to the people who use our work, and
             keep improving the systems that support them.

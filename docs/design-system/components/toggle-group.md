@@ -87,7 +87,7 @@ The examples are the stories in [`ToggleGroup.stories.tsx`](../../../components/
 | `Invalid` | A controlled group that is `invalid` while nothing is selected. |
 | `Disabled` | A disabled group, and a group with one disabled item. The play function checks which buttons are disabled. |
 | `Primary`, `Secondary`, `Tertiary`, `Outlined`, and the `PrimaryBorderless` through `OutlinedBorderless` versions | Each colored `variant`, with and without `borderless`. |
-| `Surface`, `Raised`, `Flat` | The `surface` variant, `raised` on the `elevated` variant, and `flat` on the `surface` variant. |
+| `Raised`, `Flat` | `raised` and `flat` on the `tertiary` variant. |
 
 ## Props
 
@@ -101,7 +101,7 @@ The examples are the stories in [`ToggleGroup.stories.tsx`](../../../components/
 | `onValueChange` | `(value: string \| string[] \| null) => void` | — | Called with the new selection. It receives an array when `multiple` is set. Otherwise it receives a string or `null`. |
 | `allowEmpty` | `boolean` | `true` | Lets the user clear the last selected item. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of every item. |
-| `variant` | [Container](./container.md) variant or `"quaternary"` | `"quaternary"` | Every item's indicator colors, as on [Toggle](./toggle.md). A `framed` group's frame stays `sunken`. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | `"quaternary"` | Every item's indicator colors, as on [Toggle](./toggle.md). A `framed` group's frame stays `sunken`. |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | — | Every item's indicator shadow, as on Toggle. |
 | `invalid` | `boolean` | `false` | Switches to the `danger` theme. |
 | `disabled` | `boolean` | `false` | Disables every item. When unset, it comes from the enclosing form control, if there is one. |

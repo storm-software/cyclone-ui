@@ -89,10 +89,10 @@ The examples are the stories in [`Popover.stories.tsx`](../../../components/popo
 | --- | --- |
 | `Base`, `Arrow` | The default `elevated` popover, and the same popover with `hasArrow`. |
 | `Brand`, `Discovery`, `Error`, `Warning`, `Info`, `Success` | The `brand`, `discovery`, `danger`, `warning`, `info`, and `success` themes. |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined`, `Floating` | Each of these `variant` values. |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | Each of these `variant` values. |
 | `PrimaryArrow`, `OutlinedArrow` | The arrow takes the background and border of the `primary` and `outlined` variants. |
-| `Raised` | The `surface` variant with the `raised` shadow. |
-| `Accented`, `Glass`, `Noise`, `Flat` | `accented` with an arrow, `glass`, `noise` on a `primary` popover, and the `flat` shadow with an arrow. |
+| `Raised` | The `tertiary` variant with the `raised` shadow. |
+| `Accented`, `Flat` | `accented` with an arrow, and the `flat` shadow with an arrow. |
 
 ## Props
 
@@ -104,9 +104,9 @@ The root accepts the Tamagui `Popover` props (such as `open`, `onOpenChange`, `p
 | --- | --- | --- | --- |
 | `size` | `SizeTokens` | `true` | Size, shared with the parts through `PopoverContext`. |
 | `shouldAdapt` | `boolean` | `true` | Renders the content in a bottom `Sheet` on small screens. |
-| `variant` | [Container](./container.md) variant | `"elevated"` | The surface of the content, the arrow, and the small-screen sheet. See [Variants](#variants). |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | - | The surface of the content, the arrow, and the small-screen sheet. Unset, an `elevated` surface. See [Variants](#variants). |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | `"elevated"` | The content's shadow. |
-| `glass`, `noise`, `accented` | `boolean` | `false` | The [Container](./container.md) options: frosted glass, film grain, and a `primary` border. |
+| `accented` | `boolean` | `false` | Draws the border in `primary`, as on [Container](./container.md). |
 | `theme` | theme name | — | Theme. |
 
 ### `Popover.Content`
@@ -117,7 +117,7 @@ It accepts the Tamagui `Popover.Content` props plus the props below.
 | --- | --- | --- | --- |
 | `hasArrow` | `boolean` | `false` | Shows an arrow that points to the trigger. |
 | `borderRadius` | radius token | `"popover"` | The radius of the content and its surface. |
-| `variant`, `shadowStyle`, `glass`, `noise`, `accented` | Same as `Popover` | The `Popover`'s | Override the root's surface for this content. `shadowStyle` replaces the former `elevated` flag. |
+| `variant`, `shadowStyle`, `accented` | Same as `Popover` | The `Popover`'s | Override the root's surface for this content. `shadowStyle` replaces the former `elevated` flag. |
 
 ## Appearance
 
@@ -129,7 +129,7 @@ It accepts the Tamagui `Popover.Content` props plus the props below.
 
 `variant` takes any [Container](./container.md) variant, the same set as [Button](./button.md). The arrow takes the variant's background and border.
 
-- An `outlined` popover keeps an opaque `elevated` backing so its content stays readable over the page.
+- An `outlined` or `quaternary` popover keeps an opaque `elevated` backing so its content stays readable over the page.
 - Explicit `backgroundColor`, `borderColor`, and `borderWidth` on `Popover.Content` win over the variant, on the surface and the arrow.
 - The content is yours, so text inside a `primary` or `secondary` popover should use `getContainerForeground(variant, themeName)` from `@cyclone-ui/container` (`on-primary` / `on-secondary`, or `primary` on `secondary` with the uncolored base theme).
 - On small screens, the surface props pass to the adapted [Sheet](./sheet.md).

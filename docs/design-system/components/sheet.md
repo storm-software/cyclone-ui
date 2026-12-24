@@ -104,10 +104,9 @@ The examples are the stories in [`Sheet.stories.tsx`](../../../components/sheet/
 | --- | --- |
 | `Base` | A bottom sheet with an overlay, a handle, a heading, body text, and a **Close** button in the footer. |
 | `Top`, `Right`, `Bottom`, `Left` | Each `direction`. |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined` | Each filled or outlined `variant` on a bottom sheet. On `Primary`, the **Close** button is `tertiary` so it stays visible. |
-| `RightPrimary`, `RightOutlined`, `RightGlass` | A right sheet with `primary`, with `outlined`, and with `primary` and `glass`. |
-| `Floating`, `Raised`, `Flat`, `Accented` | The `floating` variant, `surface` with the `elevated` shadow, `secondary` with the `flat` shadow, and `elevated` with `accented`. |
-| `Glass`, `Noise` | `glass` on the default surface, and `primary` with `noise`. |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | Each filled or outlined `variant` on a bottom sheet. On `Primary`, the **Close** button is `tertiary` so it stays visible. |
+| `RightPrimary`, `RightOutlined` | A right sheet with `primary`, and with `outlined`. |
+| `Raised`, `Flat`, `Accented` | `tertiary` with the `elevated` shadow, `secondary` with the `flat` shadow, and `tertiary` with `accented`. |
 | `Scrollable` | A `Sheet.ScrollView` with 64 paragraphs and `snapPoints={[90]}`. |
 | `NoOverlay`, `NoOverlayRight` | `overlay={false}` on a bottom and a right sheet. Their play functions check that a click outside leaves the sheet open and the corner X closes it. |
 
@@ -122,9 +121,9 @@ The examples are the stories in [`Sheet.stories.tsx`](../../../components/sheet/
 | `size` | `"sm" \| "md" \| "lg"` | — | Sets the height (`top`, `bottom`) or width (`left`, `right`) to `30vw`, `60vw`, or `90vw`. Without `size`, a `top` sheet is `80vh` tall and a `left` or `right` sheet is `80vw` wide. |
 | `theme` | `string` | `"base"` | Theme name. |
 | `overlay` | `boolean` | `true` | When `false`, `Sheet.Overlay` renders nothing, a click outside no longer closes the sheet, and the frame gets a close (X) button in its top-right corner. Escape and dragging still close it. Turn the button off with `closable={false}` on `Sheet.Frame` or `Sheet.Container`. |
-| `variant` | [Container](./container.md) variant | — | The sheet surface. See [Variants](#variants). Unset keeps the borderless `elevated` surface. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | — | The sheet surface. See [Variants](#variants). Unset keeps the borderless `elevated` surface. |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | — | The panel's shadow. |
-| `glass`, `noise`, `accented` | `boolean` | `false` | The [Container](./container.md) options: frosted glass, film grain, and a `primary` border. Any of them draws the surface with a Container. |
+| `accented` | `boolean` | `false` | Draws the border in `primary`, as on [Container](./container.md). It draws the surface with a Container. |
 | `open` | `boolean` | — | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | The initial open state when `open` is not set. |
 | `onOpenChange` | `(open: boolean) => void` | — | Called when the state changes. |
@@ -143,9 +142,9 @@ For `bottom`, the Tamagui `Sheet` controls the drag and the snap points.
 
 ## Variants
 
-`variant` takes any [Container](./container.md) variant (`primary`, `secondary`, `tertiary`, `outlined`, `sunken`, `canvas`, `surface`, `elevated`, or `floating`) for every `direction`. A Container draws the surface: in `Sheet.Background` for a bottom sheet, and in the frame for the other directions (so `Sheet.Frame` callers get it too).
+`variant` takes the `primary`, `secondary`, `tertiary`, `quaternary`, or `outlined` [Container](./container.md) variant for every `direction`. A Container draws the surface: in `Sheet.Background` for a bottom sheet, and in the frame for the other directions (so `Sheet.Frame` callers get it too).
 
-On `primary` and `secondary`, `Sheet.Heading`, `Sheet.Body`, and `Sheet.Description` use `on-primary` / `on-secondary` (`primary` on `secondary` with the uncolored base theme). An `outlined` sheet keeps an opaque `elevated` backing. Other content, such as buttons, keeps its own colors.
+On `primary` and `secondary`, `Sheet.Heading`, `Sheet.Body`, and `Sheet.Description` use `on-primary` / `on-secondary` (`primary` on `secondary` with the uncolored base theme). An `outlined` or `quaternary` sheet keeps an opaque `elevated` backing. Other content, such as buttons, keeps its own colors.
 
 ## Accessibility
 

@@ -390,7 +390,12 @@ export function createIllustration(
         }}
         {...(WEB ? { style: { touchAction: "pan-y" } } : {})}
         {...(handlers as object)}
-        {...props}>
+        {...props}
+        // Native: a percentage height beside the aspect ratio makes the layout
+        // grow until Android can't draw it. The ratio sets the height instead.
+        {...(!WEB &&
+          props.width !== "auto" &&
+          String(props.height).endsWith("%") && { height: undefined })}>
         <Svg
           viewBox="0 0 400 320"
           width="100%"

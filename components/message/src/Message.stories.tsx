@@ -53,7 +53,7 @@ const meta: Meta<MessageStoryArgs> = {
         {/* Shows "Copied to clipboard" when the message text is pressed. */}
         <Toaster />
 
-        <XStack alignItems="center" gap="5xl" marginTop="400px" width={400}>
+        <XStack alignItems="center" gap="5xl" marginTop="400px" width={400} maxWidth="100%">
           <Button
             variant="tertiary"
             onPress={() => {

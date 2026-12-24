@@ -75,6 +75,7 @@ import {
   Text,
   Theme,
   useComposedRefs,
+  useMedia,
   View,
   withStaticProperties
 } from "@tamagui/core";
@@ -1008,7 +1009,8 @@ const FieldLabelPositioner = styled(View, {
 
   variants: {
     labelVariant: {
-      above: {},
+      // Shrinks beside a checkbox or switch instead of running off the row.
+      above: { flexShrink: 1, minWidth: 0 },
       floating: {
         position: "absolute",
         left: "4xl",
@@ -1156,6 +1158,7 @@ const FieldLabelTextImpl = createStyledHOC(
         : undefined);
 
     const isFloatingVariant = labelVariant === "floating";
+    const touchable = useMedia().touchable ?? false;
     // A floated label sits at the top of the control, above its text; a
     // resting label is centered on the control, which is as tall as the size
     // token. An underlined control's resting label drops onto its text line,
@@ -1280,6 +1283,10 @@ const FieldLabelTextImpl = createStyledHOC(
     // the client's mode, mismatching the server's className on a dark start.
     const baseTheme = "base";
 
+    // Truncated labels show their full text in a tooltip, which touch screens
+    // never open: labels with room to grow wrap there instead.
+    const wraps = touchable && !isFloatingVariant;
+
     const labelText = (
       <FieldLabelText
         ref={labelTextRef}
@@ -1288,7 +1295,7 @@ const FieldLabelTextImpl = createStyledHOC(
         minWidth={0}
         overflow="hidden"
         textOverflow="ellipsis"
-        whiteSpace="nowrap"
+        whiteSpace={wraps ? "normal" : "nowrap"}
         color={`${disabled ? "primary-disabled" : "primary"}`}
         // Web-only ellipsis styles are not part of React Native's
         // style types.
@@ -1299,11 +1306,11 @@ const FieldLabelTextImpl = createStyledHOC(
             minWidth: 0,
             overflow: "hidden",
             textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
+            whiteSpace: wraps ? "normal" : "nowrap",
             cursor: disabled ? "not-allowed" : "pointer"
           }
         ] as any)}
-        ellipsis={true}
+        ellipsis={!wraps}
         disabled={disabled}
         floating={floating}
         controlSize={size}
@@ -1339,6 +1346,9 @@ const FieldLabelTextImpl = createStyledHOC(
               (underlined ? 0 : getSpaced("4xl") * getFormSizeScale(size)))
             : undefined
         }
+        // It covers the control, which should get the press: a native label
+        // can only focus a text input, not open a select or picker.
+        {...(!isWeb && isFloatingVariant && { pointerEvents: "none" })}
         cursor={disabled ? "not-allowed" : "pointer"}>
         <FieldLabelElement
           ref={forwardedRef}
@@ -1502,12 +1512,12 @@ const FieldLabel = createStyledHOC(
 
     return inline ? (
       // A compact label beside its control (checkbox, switch).
-      <XStack gap="xs" {...inline}>
+      <XStack gap="xs" flexShrink={1} minWidth={0} {...inline}>
         <FieldLabelTextImpl
           ref={forwardedRef}
           paddingBottom={0}
           hideRequired={true}
-          textAlign="center"
+          textAlign="left"
           {...(labelDefaults?.inlineFontSize
             ? { fontSize: labelDefaults.inlineFontSize }
             : {})}

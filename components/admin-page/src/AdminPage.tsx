@@ -27,6 +27,7 @@ import { useIsomorphicLayoutEffect } from "@tamagui/constants";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   useMedia,
   View,
@@ -1552,7 +1553,8 @@ const AdminPageMainImpl = createStyledHOC(
 const AdminPageMainHeaderFrame = styled(View, {
   displayName: "AdminPageMainHeader",
   render: "header",
-  position: "sticky",
+  // Native has no sticky position and would take it out of the flow.
+  position: "sticky native:relative",
   zIndex: "10",
   flexShrink: 0,
   flexDirection: "row",
@@ -1576,7 +1578,10 @@ const AdminPageMainHeader = createStyledHOC(
     return (
       <AdminPageMainHeaderFrame
         ref={forwardedRef}
-        top={fixed ? `${headerOffset}px lg:0px` : headerOffset}
+        // Native has no sticky position: `top` would only shift the header.
+        top={
+          isWeb ? (fixed ? `${headerOffset}px lg:0px` : headerOffset) : undefined
+        }
         {...props}
       />
     );

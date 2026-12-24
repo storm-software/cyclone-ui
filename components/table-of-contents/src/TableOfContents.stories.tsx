@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { TableOfContents } from "./TableOfContents";
 
@@ -39,9 +40,9 @@ const meta: Meta<typeof TableOfContents> = {
   },
   decorators: [
     Story => (
-      <div style={{ minWidth: 360 }}>
+      <View width={360} maxWidth="90vw">
         <Story />
-      </div>
+      </View>
     )
   ]
 };
@@ -69,19 +70,30 @@ export const Base: Story = {
   }
 };
 
+// The contents sit above the article where there is no room beside it.
+const SCROLL_TRACKING_CSS = `
+  .toc-story { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); }
+  .toc-story > aside { position: sticky; top: 0; align-self: start; }
+  @media (max-width: 767px) {
+    .toc-story { grid-template-columns: minmax(0, 1fr); }
+    .toc-story > aside { position: static; order: -1; }
+  }
+`;
+
 export const ScrollTracking: Story = {
   parameters: { layout: "fullscreen" },
   render: args => (
     <div
+      className="toc-story"
       style={{
         display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr) minmax(240px, 300px)",
         gap: 56,
         width: "min(920px, 100vw)",
         height: 560,
         padding: 40,
         overflowY: "auto"
       }}>
+      <style>{SCROLL_TRACKING_CSS}</style>
       <main style={{ minWidth: 0 }}>
         <section style={{ minHeight: 380 }}>
           <h2 id="overview">Overview</h2>
@@ -107,7 +119,7 @@ export const ScrollTracking: Story = {
           <p>Render structured content using the application theme.</p>
         </section>
       </main>
-      <aside style={{ position: "sticky", top: 0, alignSelf: "start" }}>
+      <aside>
         <TableOfContents {...args} />
       </aside>
     </div>

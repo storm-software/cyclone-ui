@@ -18,7 +18,7 @@
 
 "use client";
 
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import type { CopyButtonProps } from "@cyclone-ui/copy-button";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import { AlertCircle, DocumentCode, List } from "@cyclone-ui/icons";
@@ -336,7 +336,9 @@ const StackTraceFrames = forwardRef<TamaguiElement, StackTraceFramesProps>(
               <Trace.Collapsible.Content>
                 <CodeBlock allowCopy={false} margin={0}>
                   <Pre color="subtle">
-                    <code>{internal.map(frame => frame.raw).join("\n")}</code>
+                    <CodeElement>
+                      {internal.map(frame => frame.raw).join("\n")}
+                    </CodeElement>
                   </Pre>
                 </CodeBlock>
               </Trace.Collapsible.Content>

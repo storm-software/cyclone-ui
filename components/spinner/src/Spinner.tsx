@@ -35,10 +35,9 @@ export const Spinner: React.ForwardRefExoticComponent<
 > = createStyledHOC(YStack, (props: SpinnerProps, ref) => {
   const { size, color: colorProp = "primary", ...stackProps } = props;
   const theme = useTheme();
-  let color = colorProp as string;
-  if (color && color[0] === "$") {
-    color = getVariableValue(theme[color]);
-  }
+  const key = colorProp?.replace(/^\$/, "");
+  // A theme key (`primary`, or `$primary`) or a plain CSS color.
+  const color = key && theme[key] ? getVariableValue(theme[key]) : colorProp;
 
   return (
     <YStack ref={ref} {...stackProps}>

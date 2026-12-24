@@ -18,6 +18,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ArticleProgressHeader } from "./ArticleProgressHeader";
 
@@ -44,34 +45,35 @@ const meta: Meta<typeof ArticleProgressHeader> = {
   parameters: { layout: "fullscreen" },
   args: { items, top: TOP_BAR_HEIGHT },
   render: args => (
-    <div style={{ background: "var(--canvas)", color: "var(--ink)" }}>
-      <div
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 40,
-          display: "flex",
-          alignItems: "center",
-          height: TOP_BAR_HEIGHT,
-          paddingInline: 24,
-          background: "var(--canvas)"
-        }}>
+    <View backgroundColor="canvas">
+      <View
+        position="sticky native:relative"
+        top={0}
+        zIndex={40}
+        justifyContent="center"
+        height={TOP_BAR_HEIGHT}
+        paddingHorizontal={24}
+        backgroundColor="canvas">
         <BodyText fontWeight="medium">Article</BodyText>
-      </div>
+      </View>
 
       <ArticleProgressHeader {...args} />
 
-      <main style={{ maxWidth: 640, margin: "0 auto", padding: "0 24px" }}>
+      <View
+        render="main"
+        width="100%"
+        maxWidth={640}
+        marginHorizontal="auto"
+        paddingHorizontal={24}>
         {items.map((item, index) => (
-          <section
+          <View
             key={item.url}
+            render="section"
             id={item.url.slice(1)}
-            style={{
-              // Lands headings below both sticky bars.
-              scrollMarginTop: TOP_BAR_HEIGHT + STRIP_HEIGHT,
-              paddingTop: 56,
-              minHeight: index === items.length - 1 ? 240 : 420
-            }}>
+            paddingTop={56}
+            minHeight={index === items.length - 1 ? 240 : 420}
+            // Lands headings below both sticky bars.
+            style={{ scrollMarginTop: TOP_BAR_HEIGHT + STRIP_HEIGHT }}>
             <BodyText render="h2" fontWeight="medium">
               {item.title}
             </BodyText>
@@ -80,10 +82,10 @@ const meta: Meta<typeof ArticleProgressHeader> = {
               page, its link in the strip becomes current and the dot slides
               over to it.
             </BodyText>
-          </section>
+          </View>
         ))}
-      </main>
-    </div>
+      </View>
+    </View>
   )
 };
 

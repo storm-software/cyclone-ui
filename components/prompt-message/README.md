@@ -70,7 +70,7 @@ A `PromptMessage` is one turn of an AI conversation: the person's message, set a
 ## Quick Features
 
 - `from="user" | "assistant" | "system"` sets the side and the default surface. A `user` message sits at the end in a `surface` bubble; the others sit at the start, unframed.
-- `PromptMessage.Content` takes a `variant`: `surface`, `primary`, `tinted` (with a status `theme` such as `danger` for an error) or `ghost`. A string keeps its line breaks.
+- `PromptMessage.Content` takes a `variant`: `tertiary`, `primary`, `tinted` (with a status `theme` such as `danger` for an error) or `ghost`. A string keeps its line breaks.
 - An optional `avatar` beside the turn, and `PromptMessage.Header` for the sender and the time.
 - `PromptMessage.Actions` holds ghost icon buttons with tooltips: `PromptMessage.Action` (Retry, Edit…), `PromptMessage.Copy` (a [`CopyButton`](../copy-button) that swaps to a check for two seconds) and `PromptMessage.Feedback` (Good response and Bad response toggles with `aria-pressed`).
 - `usePromptMessage()` reads the sender from any part.

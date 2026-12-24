@@ -146,7 +146,7 @@ export const HideText: Story = {
 
 export const States: Story = {
   render: (args: any) => (
-    <XStack gap="5xl">
+    <XStack gap="5xl" flexWrap="wrap">
       <SubmitButton {...args} status="idle" />
       <SubmitButton {...args} status="pending" />
       <SubmitButton {...args} status="success" />

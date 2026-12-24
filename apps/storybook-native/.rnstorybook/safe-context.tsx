@@ -34,11 +34,8 @@ export const safeContext = (context: StoryContext): StoryContext => {
     try {
       return context(key);
     } catch (error) {
-      // "./button/src/Button.stories.tsx" → "button/Button"
-      const name = key
-        .replace(/^\.\//, "")
-        .replace(/\/src\/(?:.*\/)?/, "/")
-        .replace(/\.stories\.tsx$/, "");
+      // "./Button.stories.tsx" → "Button"
+      const name = key.replace(/^\.\//, "").replace(/\.stories\.tsx$/, "");
       // eslint-disable-next-line no-console -- the load-error summary in Metro's log
       console.warn(
         `[storybook-native] ${name} failed to load: ${String(error)}`

@@ -77,10 +77,10 @@ export const Toaster = ({ position, theme, labels }: ToasterProps) => {
           onPress={() => toast.close(item.id)}>
           <View
             backgroundColor="elevated"
-            borderColor="border"
+            borderColor="hairline"
             borderWidth={1}
             borderRadius="card"
-            padding="md"
+            padding="3xl"
             gap="xs">
             <BodyText fontWeight="600">
               {item.count > 1 ? `${item.title} ×${item.count}` : item.title}

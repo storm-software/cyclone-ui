@@ -31,6 +31,7 @@ import type { IconComponent } from "@cyclone-ui/icons";
 import { Bun, Deno, Npmjs, Pnpm, Vlt, Yarn } from "@cyclone-ui/icons";
 import { useCallback, useEffect, useState } from "react";
 import type { ViewStyle } from "react-native";
+import { Platform } from "react-native";
 
 const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun", "deno", "vlt"] as const;
 const DEFAULT_PACKAGE_MANAGER: PackageManager = "pnpm";
@@ -392,6 +393,8 @@ export function PackageCommandCodeBlock({
   const [packageManager, setPackageManager] = useState(DEFAULT_PACKAGE_MANAGER);
 
   useEffect(() => {
+    if (Platform.OS !== "web") return;
+
     const syncPackageManager = () => {
       setPackageManager(getStoredPackageManager());
     };
@@ -453,7 +456,9 @@ export function PackageCommandCodeBlock({
       value={selectedPackageManager}
       onValueChange={handlePackageManagerChange}
       className="cyclone-package-command-code-block">
-      <style nonce={nonce}>{PACKAGE_COMMAND_STYLES}</style>
+      {Platform.OS === "web" && (
+        <style nonce={nonce}>{PACKAGE_COMMAND_STYLES}</style>
+      )}
       <CodeBlockTabsList aria-label="Package manager">
         {packageCommands.map(({ packageManager: availablePackageManager }) => {
           const Icon = PACKAGE_MANAGER_ICONS[availablePackageManager];

@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { CodeBlock, Pre } from "@cyclone-ui/code-block";
+import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import { Console, Loading } from "@cyclone-ui/icons";
 import { Trace } from "@cyclone-ui/trace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -177,7 +177,7 @@ const ToolRun = () => {
         <Trace.Collapsible.Content>
           <CodeBlock allowCopy={false} margin={0}>
             <Pre color="ink">
-              <code>{"Database reset successful"}</code>
+              <CodeElement>{"Database reset successful"}</CodeElement>
             </Pre>
           </CodeBlock>
         </Trace.Collapsible.Content>

@@ -33,6 +33,7 @@ import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import type { ScheduleEvent } from "./Schedule";
 import { ScheduleEventModal } from "./ScheduleEventModal";
+import { formatDateRange } from "./utils";
 
 export interface ScheduleEventDrawerProps {
   /** The event to show. */
@@ -129,10 +130,14 @@ export const ScheduleEventDrawer = ({
             <Drawer.Header closable={true}>
               <Drawer.Title>{title}</Drawer.Title>
               <Drawer.Description>
-                {new Intl.DateTimeFormat(locale, {
-                  dateStyle: "full",
-                  timeStyle: "short"
-                }).formatRange(new Date(start), new Date(end))}
+                {formatDateRange(
+                  new Intl.DateTimeFormat(locale, {
+                    dateStyle: "full",
+                    timeStyle: "short"
+                  }),
+                  new Date(start),
+                  new Date(end)
+                )}
               </Drawer.Description>
             </Drawer.Header>
             {attendees?.length ? (

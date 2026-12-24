@@ -24,13 +24,14 @@ import { useFieldOptions, useFormControl } from "@cyclone-ui/helpers";
 import type { InputChangeEventHandler } from "@cyclone-ui/input";
 import { Input } from "@cyclone-ui/input";
 import { PasswordInput } from "@cyclone-ui/password-input";
-import type { MaskitoOptions } from "@maskito/core";
+import type { MaskitoElementPredicate, MaskitoOptions } from "@maskito/core";
 import { maskitoDateOptionsGenerator } from "@maskito/kit";
 import { useMaskito } from "@maskito/react";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
   getVariableValue,
+  isWeb,
   styled,
   useTheme,
   View,
@@ -640,6 +641,11 @@ const CARD_NUMBER_MASK: MaskitoOptions = {
 
 // Maskito's card recipe: the kit date mask keeps the month within 01-12 and
 // pads a leading "2"-"9" to "02"-"09".
+// Maskito's default predicate calls `querySelector`, which a native input
+// doesn't have. Native gets no mask.
+const nativeElement: MaskitoElementPredicate = element =>
+  element as HTMLInputElement;
+
 const EXPIRY_MASK = maskitoDateOptionsGenerator({
   mode: "mm/yy",
   separator: "/"
@@ -774,7 +780,8 @@ const createCreditCardPart = (
 
       // Inside a `Field`, the field's input ref applies the mask instead.
       const maskRef = useMaskito({
-        options: formControl ? null : (mask ?? null)
+        options: !isWeb || formControl ? null : (mask ?? null),
+        elementPredicate: isWeb ? undefined : nativeElement
       });
 
       const fieldOptions = useMemo(() => {

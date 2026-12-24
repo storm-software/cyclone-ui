@@ -48,7 +48,7 @@ import { Position } from "@xyflow/react";
 
 // A handle with an "add a step" button below the node.
 <WorkflowHandle.Button type="source" position={Position.Bottom}>
-  <Button variant="floating" circular={true} aria-label="Add a step" onPress={addStep}>
+  <Button variant="tertiary" circular={true} aria-label="Add a step" onPress={addStep}>
     <Button.Icon>
       <Plus />
     </Button.Icon>

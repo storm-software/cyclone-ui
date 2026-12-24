@@ -56,7 +56,7 @@ const renderList =
     <Form name={`formName-${id}`} initialValues={{ columns: defaultValue }}>
       <Field name="columns" {...props}>
         <Field.Label>Displayed columns</Field.Label>
-        <Reorder size={props.size} removable={removable} width="400px">
+        <Reorder size={props.size} removable={removable} width="400px" maxWidth="100%">
           {render?.() ??
             columns.map(column => (
               <Reorder.Item key={column} value={column}>
@@ -337,7 +337,7 @@ export const RichContent: Story = {
     <Form name={`formName-${id}`} initialValues={{ filters: null }}>
       <Field name="filters">
         <Field.Label>Mail filters</Field.Label>
-        <Reorder width="560px">
+        <Reorder width="560px" maxWidth="100%">
           {filters.map(name => (
             <Reorder.Item key={name} value={name} label={name}>
               <Filter name={name} />
@@ -367,7 +367,7 @@ export const FieldItems: Story = {
         items={columns.map(column => ({ name: column, value: column }))}>
         <Field.Label>Displayed columns</Field.Label>
         {/* Without children, the field's items are shown. */}
-        <Reorder removable={true} width="400px" />
+        <Reorder removable={true} width="400px" maxWidth="100%" />
       </Field>
     </Form>
   ),
@@ -401,7 +401,7 @@ export const ItemDescriptions: Story = {
         <Field.Label>Favorite fruits</Field.Label>
         <Field.Details>Drag them into the order you like them.</Field.Details>
         {/* Each field item's description shows under its name. */}
-        <Reorder width="480px" />
+        <Reorder width="480px" maxWidth="100%" />
       </Field>
     </Form>
   ),
@@ -417,7 +417,7 @@ const ControlledList = () => {
   const [value, setValue] = useState(columns);
 
   return (
-    <View gap="2xl" width="400px">
+    <View gap="2xl" width="400px" maxWidth="100%">
       <Reorder
         aria-label="Columns"
         removable={true}

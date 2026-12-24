@@ -21,10 +21,10 @@
 import type { GetProps } from "@tamagui/core";
 import { styled, View } from "@tamagui/core";
 import type { IconProps } from "@tamagui/helpers-icon";
-import { useCurrentColor } from "@tamagui/helpers-tamagui";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { memo, useEffect, useState } from "react";
 import { Path, Svg } from "react-native-svg";
+import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
 
@@ -69,7 +69,7 @@ const Icon = ({
   pointing = "right",
   ...props
 }: ThemedIconBodyProps<ArrowProps>) => {
-  const color = useCurrentColor((props.color || "on-primary") as any);
+  const color = useIconColor((props.color || "on-primary") as string);
 
   // A single length value extends towards 24 when complete and compresses
   // back to 1 otherwise, so a reversal mid-animation starts from where it is.

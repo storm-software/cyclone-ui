@@ -29,7 +29,7 @@ function tokensMapCacheKey(
 ): string {
   return Object.entries(tokensMap)
     .map(([key, token]) => `${key}:${token.val}`)
-    .toSorted()
+    .sort()
     .join("|");
 }
 

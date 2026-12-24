@@ -33,7 +33,7 @@ const meta: Meta<CalloutStoryArgs> = {
     <Callout {...rest}>
       <Callout.Header>
         <Callout.Header.Icon>{icon}</Callout.Header.Icon>
-        <YStack gap="md">
+        <YStack gap="md" flexShrink={1}>
           <Callout.Header.Eyebrow>Callout Eyebrow</Callout.Header.Eyebrow>
           <Callout.Header.Heading>Callout Heading</Callout.Header.Heading>
         </YStack>

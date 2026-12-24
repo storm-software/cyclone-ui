@@ -45,7 +45,7 @@ const meta: Meta<UserPickerProps & { required?: boolean }> = {
     defaultValue: ["Ada Lovelace <ada@example.com>"]
   },
   render: ({ defaultValue = [], required, size, ...props }) => (
-    <View width={420}>
+    <View width={420} maxWidth="100%">
       <Form name="user-picker" initialValues={{ to: defaultValue }}>
         <Field name="to" size={size} required={required}>
           <Field.Label>To</Field.Label>

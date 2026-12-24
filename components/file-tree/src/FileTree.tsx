@@ -205,6 +205,7 @@ export const Folder = ({
         onKeyDown={event => onKeyDown(event)}>
         <XStack
           className="file-tree-chevron"
+          {...(!isWeb && { rotate: open ? "90deg" : "0deg" })}
           data-open={open ? "true" : undefined}>
           <ChevronRight color={color} size="lg" aria-hidden />
         </XStack>
@@ -220,6 +221,8 @@ export const Folder = ({
       </TreeNode>
       <YStack
         className="file-tree-branch"
+        // Native has no CSS to close the branch.
+        {...(!isWeb && !open && { display: "none" })}
         data-open={open ? "true" : undefined}>
         {/* Stays mounted so the row can ease between 0fr and 1fr. `inert` is
             untyped on YStack; it keeps collapsed rows out of the tab order. */}

@@ -35,7 +35,7 @@ const meta = {
     uri: "data:application/pdf;base64,"
   },
   render: args => (
-    <View backgroundColor="background" padding={24} width={420} maxWidth="100%">
+    <View backgroundColor="canvas" padding={24} width={420} maxWidth="100%">
       <Attachment {...args} />
     </View>
   )
@@ -115,7 +115,7 @@ export const Failed: Story = {
 
 export const Sizes: Story = {
   render: args => (
-    <View backgroundColor="background" padding={24} gap="xl">
+    <View backgroundColor="canvas" padding={24} gap="xl">
       <Attachment {...args} controlSize="sm" onRemove={fn()} />
       <Attachment {...args} controlSize="md" onRemove={fn()} />
       <Attachment {...args} controlSize="lg" onRemove={fn()} />
@@ -126,7 +126,7 @@ export const Sizes: Story = {
 export const Group: Story = {
   render: args => (
     <View
-      backgroundColor="background"
+      backgroundColor="canvas"
       padding={24}
       flexDirection="row"
       flexWrap="wrap"

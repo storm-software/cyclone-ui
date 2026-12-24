@@ -50,7 +50,7 @@ import type { ToggleProps } from "@cyclone-ui/toggle";
 import { Toggle, ToggleText } from "@cyclone-ui/toggle";
 import { Tooltip } from "@cyclone-ui/tooltip";
 import type { ViewProps } from "@tamagui/core";
-import { getConfig, getVariableValue, View } from "@tamagui/core";
+import { getConfig, getVariableValue, isWeb, View } from "@tamagui/core";
 import { CharacterCount, Placeholder } from "@tiptap/extensions";
 import { Selection } from "@tiptap/pm/state";
 import type { Editor } from "@tiptap/react";
@@ -680,16 +680,7 @@ export interface RichTextEditorProps extends Omit<ViewProps, "children"> {
   fullScreen?: boolean;
 }
 
-/**
- * A rich text editor built on Tiptap. The toolbar holds a menu that turns
- * the selected blocks into a paragraph, heading, quote or list, shown as
- * icons named on hover; bold, italic,
- * strikethrough, code and link toggles; undo and redo; and the `status`. The
- * page fills the editor's width under an optional `header`, and the footer shows
- * the word and character counts and reading time. Markdown shortcuts (such as
- * `# `, `- `, `> ` and `**bold**`) format as you type. Web only.
- */
-export const RichTextEditor = ({
+const RichTextEditorRoot = ({
   value,
   defaultValue = "",
   onValueChange,
@@ -840,3 +831,19 @@ export const RichTextEditor = ({
     </View>
   );
 };
+
+/**
+ * A rich text editor built on Tiptap. The toolbar holds a menu that turns
+ * the selected blocks into a paragraph, heading, quote or list, shown as
+ * icons named on hover; bold, italic,
+ * strikethrough, code and link toggles; undo and redo; and the `status`. The
+ * page fills the editor's width under an optional `header`, and the footer shows
+ * the word and character counts and reading time. Markdown shortcuts (such as
+ * `# `, `- `, `> ` and `**bold**`) format as you type. Web only.
+ */
+export const RichTextEditor = isWeb
+  ? RichTextEditorRoot
+  : // Tiptap edits a browser document, which would crash a native app.
+    (_props: RichTextEditorProps) => (
+      <BodyText color="subtle">The editor only works on the web.</BodyText>
+    );

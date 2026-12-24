@@ -68,10 +68,10 @@ A themed surface `Container` that wraps content in a padded, rounded box. Other 
 ## Quick Features
 
 - Wraps content in a padded, rounded box. `variant` sets the background and the border from the theme surface tokens.
-- Variants: `primary`, `secondary`, `tertiary`, `outlined`, `sunken`, `canvas`, `surface`, `elevated` (default) and `floating`.
+- Variants: `primary`, `secondary`, `tertiary`, `quaternary`, `outlined`, `sunken`, `canvas`, `surface`, `elevated` (default) and `floating`. The last five are only for `Container`: the components that build on it take the first five.
 - `size` sets the padding from a size token, such as `xs` to `6xl`.
 - `shadowStyle`: `none` (default), `raised`, `elevated` or `flat`.
-- Surface effects: `glass` (frosted blur, web only), `noise` (film grain) and `accented` (`primary` border).
+- `accented` draws a `primary` border.
 - Shape options: `circular` and `tight` (no padding).
 - `hovered` and `hoverGroup` show the hovered background while a parent is hovered.
 - `ContainerBackground`, `containerVariants`, `containerShadows` and `useContainerForeground` let other components draw a Container surface. Button, Card, Dialog and Popover use them.

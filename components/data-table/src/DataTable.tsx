@@ -40,7 +40,8 @@ import { Pagination } from "@cyclone-ui/pagination";
 import { Popover } from "@cyclone-ui/popover";
 import {
   SCROLL_VIEW_CLASS_NAME,
-  SCROLL_VIEW_STYLES
+  SCROLL_VIEW_STYLES,
+  ScrollView
 } from "@cyclone-ui/scroll-view";
 import { SearchInput } from "@cyclone-ui/search-input";
 import { Select } from "@cyclone-ui/select";
@@ -88,7 +89,7 @@ import {
   useReactTable
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { Dispatch, Key, ReactNode, SetStateAction } from "react";
 import {
   cloneElement,
   forwardRef,
@@ -553,6 +554,57 @@ const useContentSizedColumns = (enabled: boolean, growColumnId?: string) => {
   return tableRef;
 };
 
+interface WrappingRowElement {
+  children: ArrayLike<{ offsetHeight: number; offsetTop: number }>;
+}
+
+/** Whether a wrapping row's items take more than one line. Web only. */
+const useWrapped = () => {
+  const rowRef = useRef<WrappingRowElement | null>(null);
+  // ponytail: native can't measure this way and is nearly always a phone, where
+  // the rows wrap, so it counts as wrapped.
+  const [wrapped, setWrapped] = useState(!isWeb);
+
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    const ResizeObserverImpl = (
+      globalThis as unknown as {
+        ResizeObserver?: new (callback: () => void) => {
+          disconnect: () => void;
+          observe: (element: unknown) => void;
+        };
+      }
+    ).ResizeObserver;
+
+    if (!row?.children || !ResizeObserverImpl) {
+      return;
+    }
+
+    const measure = () => {
+      const items = Array.from(row.children);
+      const first = items[0];
+      const last = items.at(-1);
+
+      setWrapped(
+        !!first &&
+          !!last &&
+          last.offsetTop >= first.offsetTop + first.offsetHeight
+      );
+    };
+    const observer = new ResizeObserverImpl(measure);
+
+    measure();
+    // The items too: their text changes with the page and the filters.
+    [row, ...Array.from(row.children)].forEach(element =>
+      observer.observe(element)
+    );
+
+    return () => observer.disconnect();
+  });
+
+  return [rowRef, wrapped] as const;
+};
+
 const useInitialContentSizedColumns = <TData extends RowData>(
   tableRef: { current: ContentSizedTableElement | null },
   table: ReactTable<TData>,
@@ -619,6 +671,22 @@ const useInitialContentSizedColumns = <TData extends RowData>(
   }, [columnIds, enabled, table, tableRef]);
 };
 
+/** Scrolls a table that is wider than its container sideways. */
+const TableScroller = ({ children }: { children: ReactNode }) => {
+  const nonce = useNonce();
+
+  return isWeb ? (
+    <View maxWidth="100%" overflowX="auto" className={SCROLL_VIEW_CLASS_NAME}>
+      <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style>
+      {children}
+    </View>
+  ) : (
+    <ScrollView horizontal={true} size="lg">
+      {children}
+    </ScrollView>
+  );
+};
+
 function DataTableImpl<TData extends RowData>({
   options,
   pageSize = 100,
@@ -631,7 +699,8 @@ function DataTableImpl<TData extends RowData>({
   children,
   ...rest
 }: DataTableProps<TData>) {
-  const nonce = useNonce();
+  // Native has no table layout to line the columns up, so each takes its size.
+  const fixedColumns = resizable || !isWeb;
   const card = variant === "card";
 
   // Margins (and their `m*` shorthands) space the whole data table,
@@ -728,7 +797,7 @@ function DataTableImpl<TData extends RowData>({
     table.getVisibleLeafColumns().find(column => column.columnDef.meta?.grow)
       ?.id
   );
-  useInitialContentSizedColumns(tableRef, table, resizable);
+  useInitialContentSizedColumns(tableRef, table, resizable && isWeb);
 
   const leafColumnIds = table.getVisibleLeafColumns().map(column => column.id);
   const isReorderable = (column: Column<TData>) =>
@@ -789,14 +858,10 @@ function DataTableImpl<TData extends RowData>({
         {/* Columns never shrink below their content; a table wider than its
             container scrolls sideways instead of overflowing it. The scrollbar
             is the themed one from `ScrollView`. */}
-        <View
-          maxWidth="100%"
-          overflowX="auto"
-          className={SCROLL_VIEW_CLASS_NAME}>
-          {isWeb ? <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style> : null}
+        <TableScroller>
           <Table
             ref={tableRef as any}
-            width={resizable ? table.getTotalSize() : "100%"}
+            width={fixedColumns ? table.getTotalSize() : "100%"}
             maxWidth="none"
             alignCells={{ x: "start", y: "center" }}
             alignHeaderCells={{ x: "start", y: "center" }}
@@ -821,15 +886,17 @@ function DataTableImpl<TData extends RowData>({
             }>
             {/* Fixed layout sizes columns from the first row, which is the
               full-width selection bar while rows are selected. */}
-            <colgroup>
-              {table.getVisibleLeafColumns().map(column => (
-                <col
-                  key={column.id}
-                  data-column-id={column.id}
-                  style={resizable ? { width: column.getSize() } : undefined}
-                />
-              ))}
-            </colgroup>
+            {isWeb && (
+              <colgroup>
+                {table.getVisibleLeafColumns().map(column => (
+                  <col
+                    key={column.id}
+                    data-column-id={column.id}
+                    style={resizable ? { width: column.getSize() } : undefined}
+                  />
+                ))}
+              </colgroup>
+            )}
             <Table.Header>
               {selectedRows.length > 0 && (
                 <Table.Row header={true}>
@@ -930,7 +997,7 @@ function DataTableImpl<TData extends RowData>({
                             } as any)
                           : {})}
                         style={
-                          resizable
+                          fixedColumns
                             ? ({ width: header.getSize() } as any)
                             : undefined
                         }
@@ -1036,7 +1103,9 @@ function DataTableImpl<TData extends RowData>({
                           : expanded
                             ? { backgroundColor: "surface" }
                             : {})}
-                      {...(canExpand
+                      // Native rows expand with their toggle: the check below
+                      // needs the DOM.
+                      {...(canExpand && isWeb
                         ? {
                             cursor: "pointer",
                             onClick: (event: any) => {
@@ -1066,7 +1135,7 @@ function DataTableImpl<TData extends RowData>({
                               ? { borderBottomWidth: 0 }
                               : {})}
                           style={
-                            resizable
+                            fixedColumns
                               ? ({ width: cell.column.getSize() } as any)
                               : undefined
                           }
@@ -1126,7 +1195,7 @@ function DataTableImpl<TData extends RowData>({
               )}
             </Table.Body>
           </Table>
-        </View>
+        </TableScroller>
         {/* Outside the scroll container so its scrollbar sits between the rows
             and the pagination, and the pagination stays in view. */}
         {pageSize && (
@@ -1268,6 +1337,7 @@ const DataTableHeaderFilterFields = <_TData extends RowData, _TValue = any>({
     | null
   >(null);
   const virtualizer = useVirtualizer({
+    enabled: isWeb,
     count: searchResults.length,
     getScrollElement: () => scrollRef.current,
     // Tamagui's web ScrollView replaces the element's `scrollTo` with React
@@ -1283,6 +1353,12 @@ const DataTableHeaderFilterFields = <_TData extends RowData, _TValue = any>({
     gap: getVariableValue(getTokens().space.xl),
     overscan: 10
   });
+  // TanStack Virtual measures and listens to a browser element.
+  // ponytail: native renders every value; use a `FlatList` if columns with
+  // thousands of distinct values open slowly there.
+  const rows: { key: Key; index: number; start?: number }[] = isWeb
+    ? virtualizer.getVirtualItems()
+    : searchResults.map((key, index) => ({ key, index }));
 
   const handleSearchChange = useCallback(
     (context: CallbackContext<FieldAtoms<string>>) => {
@@ -1358,19 +1434,23 @@ const DataTableHeaderFilterFields = <_TData extends RowData, _TValue = any>({
               <View
                 position="relative"
                 width="100%"
-                height={virtualizer.getTotalSize()}>
-                {virtualizer.getVirtualItems().map(virtualItem => {
+                {...(isWeb
+                  ? { height: virtualizer.getTotalSize() }
+                  : { gap: "xl" })}>
+                {rows.map(virtualItem => {
                   const searchResult = searchResults[virtualItem.index]!;
 
                   return (
                     <View
                       key={virtualItem.key}
-                      ref={virtualizer.measureElement as any}
-                      {...({ "data-index": virtualItem.index } as any)}
-                      position="absolute"
-                      top={virtualItem.start}
-                      left={0}
-                      width="100%">
+                      width="100%"
+                      {...(isWeb && {
+                        ref: virtualizer.measureElement as any,
+                        "data-index": virtualItem.index,
+                        position: "absolute",
+                        top: virtualItem.start,
+                        left: 0
+                      })}>
                       <Field name={searchResult}>
                         <XStack
                           gap="xl"
@@ -1645,7 +1725,8 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
           bottom={3}
           right="4xl"
           justifyContent="center"
-          opacity={`${filterValues.length > 0 ? 1 : 0} group-hover/header:1`}>
+          // Touch screens can't hover the header to reveal it.
+          opacity={`${filterValues.length > 0 ? 1 : 0} group-hover/header:1 touchable:1`}>
           {filter === "idle" ? (
             <DataTableFilterButton
               aria-label="Filter"
@@ -1793,83 +1874,80 @@ export function DataTablePagination<TData extends RowData>({
     return result;
   }, [unfilteredCount]);
 
+  const [rowRef, wrapped] = useWrapped();
+
   return (
     <XStack
+      ref={rowRef as never}
       group="header"
       flexGrow={1}
       flexWrap="wrap"
-      justifyContent="space-between"
+      justifyContent={wrapped ? "center" : "flex-start"}
       alignItems="center"
       gap="xl"
       paddingHorizontal="xl">
-      {/* Not `flex`: a zero basis never wraps the page buttons. */}
-      <View flexGrow={1} flexShrink={1}>
-        <XStack flexWrap="wrap" alignItems="center" gap="xl">
-          {/* Up to five rows, the only size to choose is all of them. */}
-          {totalCount > 5 && (
-            <View width="30xl" flexShrink={0}>
-              <Form
-                name={formName}
-                initialValues={{
-                  pageSize
-                }}>
-                <View width="30xl">
-                  <Field
-                    name="pageSize"
-                    items={pageSizes}
-                    size="sm"
-                    onChange={handlePageSizeChange}>
-                    <XStack alignItems="center" gap="3xl">
-                      <Field.Label
-                        variant="above"
-                        flexShrink={0}
-                        fontWeight="medium">
-                        Per page:
-                      </Field.Label>
-                      <View width="18xl" flexShrink={0}>
-                        <Select />
-                      </View>
-                    </XStack>
-                  </Field>
-                </View>
-              </Form>
+      {/* Up to five rows, the only size to choose is all of them. */}
+      {totalCount > 5 && (
+        <View width="30xl" flexShrink={0}>
+          <Form
+            name={formName}
+            initialValues={{
+              pageSize
+            }}>
+            <View width="30xl">
+              <Field
+                name="pageSize"
+                items={pageSizes}
+                size="sm"
+                onChange={handlePageSizeChange}>
+                <XStack alignItems="center" gap="3xl">
+                  <Field.Label
+                    variant="above"
+                    flexShrink={0}
+                    fontWeight="medium">
+                    Per page:
+                  </Field.Label>
+                  <View width="18xl" flexShrink={0}>
+                    <Select />
+                  </View>
+                </XStack>
+              </Field>
             </View>
-          )}
+          </Form>
+        </View>
+      )}
 
-          <YStack gap="xs" justifyContent="center">
+      <YStack gap="xs" justifyContent="center">
+        <HeadingExtraSmallText fontWeight="medium">
+          {`${unfilteredCount > 0 ? pageIndex * pageSize + 1 : 0}-${Math.min((pageIndex + 1) * pageSize, unfilteredCount)} of ${unfilteredCount} ${unfilteredCount === 1 ? "row" : "rows"}`}
+        </HeadingExtraSmallText>
+        {unfilteredCount !== totalCount && (
+          <XStack justifyContent="space-between" alignItems="center" gap="xl">
             <HeadingExtraSmallText fontWeight="medium">
-              {`${unfilteredCount > 0 ? pageIndex * pageSize + 1 : 0}-${Math.min((pageIndex + 1) * pageSize, unfilteredCount)} of ${unfilteredCount} ${unfilteredCount === 1 ? "row" : "rows"}`}
+              Filtering:
             </HeadingExtraSmallText>
-            {unfilteredCount !== totalCount && (
-              <XStack
-                justifyContent="space-between"
-                alignItems="center"
-                gap="xl">
-                <HeadingExtraSmallText fontWeight="medium">
-                  Filtering:
-                </HeadingExtraSmallText>
-                <HeadingExtraSmallText>
-                  {`${totalCount - unfilteredCount} ${totalCount - unfilteredCount === 1 ? "row" : "rows"}`}
-                </HeadingExtraSmallText>
-              </XStack>
-            )}
-          </YStack>
-        </XStack>
-      </View>
+            <HeadingExtraSmallText>
+              {`${totalCount - unfilteredCount} ${totalCount - unfilteredCount === 1 ? "row" : "rows"}`}
+            </HeadingExtraSmallText>
+          </XStack>
+        )}
+      </YStack>
 
       {pageCount > 1 && (
-        <Pagination
-          hideText={true}
-          size="sm"
-          buttonWidth="9xl"
-          pageIndex={pageIndex}
-          pageCount={pageCount}
-          setPageIndex={setPageIndex}
-          onNext={nextPage}
-          onPrevious={previousPage}
-          onFirst={firstPage}
-          onLast={lastPage}
-        />
+        <View marginLeft={wrapped ? undefined : "auto"}>
+          <Pagination
+            hideText={true}
+            size="sm"
+            buttonWidth="9xl"
+            pageIndex={pageIndex}
+            pageCount={pageCount}
+            setPageIndex={setPageIndex}
+            onNext={nextPage}
+            onPrevious={previousPage}
+            onFirst={firstPage}
+            onLast={lastPage}
+          />
+        </View>
       )}
     </XStack>
   );

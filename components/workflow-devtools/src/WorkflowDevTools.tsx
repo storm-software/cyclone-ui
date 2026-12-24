@@ -257,8 +257,9 @@ export const WorkflowDevTools = ({
 
   return (
     <>
-      <Panel position={position}>
-        <DevToolsSurface padding="md">
+      {/* The panel's 15px margins. The toggles scroll on narrow canvases. */}
+      <Panel position={position} style={{ maxWidth: "calc(100% - 30px)" }}>
+        <DevToolsSurface padding="md" style={{ overflowX: "auto" }}>
           <ToggleGroup
             aria-label="Developer tools"
             size="sm"

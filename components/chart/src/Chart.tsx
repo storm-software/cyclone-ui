@@ -25,6 +25,7 @@ import {
   getConfig,
   getVariable,
   getVariableValue,
+  isWeb,
   useTheme
 } from "@tamagui/core";
 import type { YStackProps } from "@tamagui/stacks";
@@ -113,6 +114,11 @@ export function ChartContainer({
   ...props
 }: ChartContainerProps) {
   const chartId = `chart-${useId().replace(/:/g, "")}`;
+
+  if (!isWeb) {
+    // Recharts draws browser SVG elements, which would crash a native app.
+    return <BodyText color="subtle">Charts only show on the web.</BodyText>;
+  }
 
   return (
     <ChartContext value={{ config }}>

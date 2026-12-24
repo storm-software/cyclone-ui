@@ -298,7 +298,8 @@ const TraceCollapsibleTrigger = forwardRef<
     // The line's hover color follows this group (`group-hover/trace:`).
     group="trace"
     alignSelf="flex-start"
-    maxWidth="100%"
+    // `100%` alone ignores the margin, which cuts off a long line's chevron.
+    maxWidth={isWeb ? `calc(100% - ${RING_INSET * 2}px)` : "100%"}
     minWidth={0}
     justifyContent="flex-start"
     gap="lg"

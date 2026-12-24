@@ -62,7 +62,18 @@ const ValueTooltipTrigger = forwardRef<HTMLElement, ViewProps>(
       ...props
     },
     ref
-  ) => <View {...props} ref={ref as any} flex={1} minWidth={0} />
+  ) => (
+    <View
+      {...props}
+      ref={ref as any}
+      flex={1}
+      minWidth={0}
+      justifyContent="center"
+      // Native text takes presses meant for the select; there is no tooltip
+      // to hover there anyway.
+      {...(!isWeb && { pointerEvents: "none" })}
+    />
+  )
 );
 ValueTooltipTrigger.displayName = "SelectValueTooltipTrigger";
 
@@ -248,7 +259,8 @@ export const SelectValue = createStyledHOC(
       return () => observer.disconnect();
     }, [content, size, truncated]);
 
-    if (searchable) {
+    // Native shows the value as text; the menu's sheet has a search input.
+    if (searchable && isWeb) {
       // While not edited, the selected option's text (or the children's).
       const label =
         typeof children === "string" ? children : (selectedLabel ?? "");
@@ -306,7 +318,10 @@ export const SelectValue = createStyledHOC(
           variant={variant}
           labelPlacement={labelPlacement}
           disabled={disabled}
-          placeholding={placeholding}>
+          placeholding={placeholding}
+          // Native draws text at the top of a taller box, so keep it to its
+          // own height for the wrapper to center.
+          {...(!isWeb && { flexGrow: 0 })}>
           <Text
             key={placeholding ? "placeholder" : "value"}
             {...(placeholding && {
@@ -314,11 +329,15 @@ export const SelectValue = createStyledHOC(
               transition: { duration: "200ms", enter: "200ms" }
             })}
             render="span"
-            color="inherit"
-            fontFamily="inherit"
-            fontSize="inherit"
-            fontWeight="inherit"
-            lineHeight="inherit">
+            // Native text has no `inherit` (it crashes there); nested text does
+            // it anyway.
+            {...(isWeb && {
+              color: "inherit",
+              fontFamily: "inherit",
+              fontSize: "inherit",
+              fontWeight: "inherit",
+              lineHeight: "inherit"
+            })}>
             {content}
           </Text>
         </SelectValueFrame>

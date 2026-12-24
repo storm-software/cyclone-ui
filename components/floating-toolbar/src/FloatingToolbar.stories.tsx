@@ -56,26 +56,30 @@ const meta: Meta<typeof FloatingToolbar> = {
   parameters: { layout: "fullscreen" },
   render: args => (
     <>
-      <main
-        style={{
-          maxWidth: 720,
-          margin: "0 auto",
-          padding: "48px 24px 160px",
-          fontFamily: "inherit"
-        }}>
-        <h1>Overview</h1>
-        <p>An introduction to the framework.</p>
+      <View
+        render="main"
+        maxWidth={720}
+        marginHorizontal="auto"
+        paddingTop={48}
+        paddingHorizontal={24}
+        paddingBottom={160}>
+        <BodyText render="h1" size="xl">
+          Overview
+        </BodyText>
+        <BodyText>An introduction to the framework.</BodyText>
         {sections.map(([id, title, Tag]) => (
-          <section key={id} style={{ minHeight: 480 }}>
-            <Tag id={id}>{title}</Tag>
-            <p>
+          <View key={id} render="section" minHeight={480}>
+            <BodyText render={Tag} id={id} size="lg">
+              {title}
+            </BodyText>
+            <BodyText>
               This is a live preview of the layout. Open the pages in the
               sidebar, search for content, or switch the theme: it works like
               your docs site.
-            </p>
-          </section>
+            </BodyText>
+          </View>
         ))}
-      </main>
+      </View>
 
       <FloatingToolbar {...args}>
         <FloatingToolbar.Row>
@@ -152,10 +156,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Base: Story = {};
-
-export const Solid: Story = {
-  args: { glass: false }
-};
 
 /** Without the tab on the left side, the toolbar stays where it is placed. */
 export const NotDraggable: Story = {

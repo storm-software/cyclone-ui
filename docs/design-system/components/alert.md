@@ -90,7 +90,7 @@ The examples are the stories in [`Alert.stories.tsx`](../../../components/alert/
 
 ### `Alert`
 
-It accepts all props of [Container](./container.md), plus the props below. The frame always sets `variant="floating"`, `tight`, `borderWidth={0}`, and `overflow="hidden"`, so those props have no effect.
+It accepts the props of [Container](./container.md) except `variant`, plus the props below. The frame always has the `floating` surface and sets `tight`, `borderWidth={0}`, and `overflow="hidden"`, so those props have no effect.
 
 | Prop      | Type        | Default     | Description                                                          |
 | --------- | ----------- | ----------- | -------------------------------------------------------------------- |

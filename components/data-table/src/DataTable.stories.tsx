@@ -435,6 +435,24 @@ export const Pagination: Story = {
       ]
     },
     pageSize: 5
+  },
+  // The footer is centered once it wraps onto more lines (small screens), and
+  // otherwise spans the table.
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    let row = canvas.getByRole("button", { name: "Next" });
+    while (getComputedStyle(row).flexWrap !== "wrap") {
+      row = row.parentElement!;
+    }
+
+    await waitFor(async () => {
+      const items = [...row.children].map(item => item.getBoundingClientRect());
+      const wrapped = items.at(-1)!.top >= items[0]!.bottom;
+
+      await expect(getComputedStyle(row).justifyContent === "center").toBe(
+        wrapped
+      );
+    });
   }
 };
 

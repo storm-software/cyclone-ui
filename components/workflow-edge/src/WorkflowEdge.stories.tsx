@@ -36,7 +36,7 @@ const RemovableEdge = (props: EdgeProps) => {
   return (
     <WorkflowButtonEdge {...props}>
       <Button
-        variant="floating"
+        variant="tertiary"
         circular={true}
         tight={true}
         size="2xl"

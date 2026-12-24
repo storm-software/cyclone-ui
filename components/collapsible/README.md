@@ -69,7 +69,7 @@ A package containing the Collapsible component used by Storm Software
 - Compound API: `Collapsible.Header`, `Collapsible.Header.Heading` and `Collapsible.Content`.
 - Boolean open state: controlled with `value`, or uncontrolled with `defaultValue`.
 - `icon` selects the `chevron` (default) or `toggle` header icon.
-- Accordion styling: the `Container` variants and `ghost`, `direction` (`down` or `up`), `separated`, `bordered`, `shadowStyle`, `glass`, `noise` and `accented`.
+- Accordion styling: the `Container` variants and `ghost`, `direction` (`down` or `up`), `separated`, `bordered`, `shadowStyle` and `accented`.
 - Animates the content height when it opens and closes.
 
 ## Installing

@@ -20,7 +20,7 @@
 
 import type {
   ContainerSurfaceProps,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -40,13 +40,14 @@ import {
 } from "@tamagui/core";
 import { Popover as TamaguiPopover } from "@tamagui/popover";
 
-export type PopoverVariant = ContainerVariant;
+export type PopoverVariant = ContainerSurfaceVariant;
 
 /**
  * The surface of the popover's content, arrow and small-screen sheet, drawn by
  * a `Container`. `Popover.Content` can also set its own. `variant` defaults to
- * `elevated` and `shadowStyle` to `elevated`; an `outlined` popover keeps an
- * opaque `elevated` backing so its content stays readable over the page.
+ * `elevated` and `shadowStyle` to `elevated`; an `outlined` or `quaternary`
+ * popover keeps an opaque `elevated` backing so its content stays readable over
+ * the page.
  */
 export interface PopoverContextProps extends ContainerSurfaceProps {
   size: SizeTokens;
@@ -81,14 +82,12 @@ const PopoverFrameImpl = createStyledHOC(
       shouldAdapt = true,
       variant,
       shadowStyle,
-      glass,
-      noise,
       accented,
       ...props
     }: GetProps<typeof PopoverFrame> & PopoverFrameExtraProps,
     forwardedRef
   ) => {
-    const surface = { variant, shadowStyle, glass, noise, accented };
+    const surface = { variant, shadowStyle, accented };
 
     return (
       <PopoverContext.Provider size={size} {...surface}>
@@ -169,8 +168,6 @@ const PopoverContentImpl = createStyledHOC(
       hasArrow = false,
       variant: variantProp,
       shadowStyle: shadowStyleProp,
-      glass: glassProp,
-      noise: noiseProp,
       accented: accentedProp,
       backgroundColor,
       borderColor,
@@ -184,12 +181,13 @@ const PopoverContentImpl = createStyledHOC(
     const context = PopoverContext.useStyledContext();
     const variant = variantProp ?? context.variant ?? "elevated";
     const shadowStyle = shadowStyleProp ?? context.shadowStyle ?? "elevated";
-    const glass = glassProp ?? context.glass;
     const accented = accentedProp ?? context.accented;
-    // Unlike `Button`'s `outlined`, an outlined popover keeps an opaque
-    // backing so its content stays readable over the page.
+    // Unlike `Button`, a transparent variant (`outlined`, `quaternary`) keeps
+    // an opaque backing so its content stays readable over the page.
     const backing =
-      variant === "outlined" && !glass ? { backgroundColor: "elevated" } : null;
+      containerVariants[variant].backgroundColor === "transparent"
+        ? { backgroundColor: "elevated" }
+        : null;
     // Explicit colors and widths win over the variant's, on the surface the
     // `ContainerBackground` draws and on the arrow.
     const overrides = {
@@ -211,8 +209,6 @@ const PopoverContentImpl = createStyledHOC(
           borderRadius={borderRadius}
           variant={variant}
           shadowStyle={shadowStyle}
-          glass={glass}
-          noise={noiseProp ?? context.noise}
           accented={accented}
           {...overrides}
         />

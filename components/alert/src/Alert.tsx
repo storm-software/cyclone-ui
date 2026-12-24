@@ -81,11 +81,7 @@ const AlertCloseImpl = createStyledHOC(
     const { dismiss } = AlertContext.useStyledContext();
 
     return (
-      <XStack
-        minHeight="100%"
-        alignItems="center"
-        flexBasis={50}
-        marginRight="md">
+      <XStack alignItems="center" flexBasis={50} marginRight="md">
         <AlertClose
           ref={forwardedRef}
           theme="base"
@@ -116,7 +112,8 @@ const AlertCloseImpl = createStyledHOC(
   }
 );
 
-export type AlertFrameProps = ContainerProps &
+// Not `variant`: the alert owns its `floating` surface.
+export type AlertFrameProps = Omit<ContainerProps, "variant"> &
   Omit<AlertContextProps, "dismiss"> & {
     /**
      * Called once `Alert.Close` was pressed and the exit animation has
@@ -210,7 +207,7 @@ const AlertIcon = createStyledHOC(
     const colorTheme = type || theme;
 
     return (
-      <XStack position="relative" minHeight="100%" alignItems="center">
+      <XStack position="relative" alignItems="center">
         <View
           theme={colorTheme}
           // Offset by its own width (not a fixed distance) so the stripe is

@@ -21,7 +21,7 @@
 import type {
   ContainerShadowStyle,
   ContainerSurfaceProps,
-  ContainerVariant
+  ContainerSurfaceVariant
 } from "@cyclone-ui/container";
 import {
   ContainerBackground,
@@ -70,15 +70,14 @@ export const TAG_SIZE_SCALE: Record<TagSize, number> = { sm: 1, lg: 1.6 };
  * A `Container` variant, or `ghost`: no fill or border, with a `secondary`
  * wash on hover when pressable (like `Button`'s `ghost`).
  */
-export type TagVariant = ContainerVariant | "ghost";
+export type TagVariant = ContainerSurfaceVariant | "ghost";
 
 /**
- * The `Container` props that style the tag's surface; `noise` is too fine to
- * show on a tag.
+ * The `Container` props that style the tag's surface.
  */
 export type TagSurfaceProps = Pick<
   ContainerSurfaceProps,
-  "shadowStyle" | "glass" | "accented"
+  "shadowStyle" | "accented"
 >;
 
 export interface TagContextProps {
@@ -696,7 +695,6 @@ const TagFrameImpl = createStyledHOC(
       pressable: pressableProp = false,
       size = "sm",
       variant = "primary",
-      glass = false,
       accented = false,
       removable = false,
       removeButtonLabel = "Remove",
@@ -806,7 +804,6 @@ const TagFrameImpl = createStyledHOC(
                   variant={outline ? "outlined" : shownVariant}
                   shadowStyle={props.shadowStyle}
                   transition="200ms"
-                  glass={glass}
                   accented={accented}
                   hoverGroup={pressable ? "tag" : undefined}
                   {...(outline && {

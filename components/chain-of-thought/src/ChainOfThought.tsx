@@ -193,7 +193,7 @@ const ChainOfThoughtSearchResult = forwardRef<
   TamaguiElement,
   ChainOfThoughtSearchResultProps
 >(({ children, ...props }, forwardedRef) => (
-  <Tag ref={forwardedRef} variant="surface" {...props}>
+  <Tag ref={forwardedRef} variant="tertiary" {...props}>
     <Tag.Text>{children}</Tag.Text>
   </Tag>
 ));

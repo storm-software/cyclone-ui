@@ -32,6 +32,18 @@ const COLOR_HUE_STEPS = {
   [ColorScientificPalette.SPLIT_COMPLEMENTARY]: [210, 0, 150]
 } as const;
 
+/**
+ * Theme colors are CSS `oklch()` strings, which chroma-js 2 can't parse.
+ */
+const parseColor = (color: string) => {
+  const [, l, percent, c, h] =
+    /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)/.exec(color) ?? [];
+
+  return l === undefined
+    ? chroma(color)
+    : chroma.oklch(Number(l) / (percent ? 100 : 1), Number(c), Number(h));
+};
+
 const cacheScientificPalettes = new Map<string, ColorScientificPaletteRecord>();
 
 export const createScientificPalettes = (
@@ -41,7 +53,8 @@ export const createScientificPalettes = (
     return cacheScientificPalettes.get(color)!;
   }
 
-  const baseHue = chroma(color).get("oklch.h");
+  // Greys have no hue (`NaN`).
+  const baseHue = parseColor(color).get("oklch.h") || 0;
   const result = Object.keys(COLOR_HUE_STEPS).reduce(
     (ret: ColorScientificPaletteRecord, type: string) => {
       ret[type as ColorScientificPalette] = COLOR_HUE_STEPS[type]!.map(step => {
@@ -50,7 +63,7 @@ export const createScientificPalettes = (
           hue += Math.ceil(-hue / 360) * 360;
         }
 
-        return chroma(color).set("oklch.h", hue % 360);
+        return parseColor(color).set("oklch.h", hue % 360);
       });
 
       return ret;

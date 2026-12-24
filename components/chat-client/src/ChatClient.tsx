@@ -2250,7 +2250,7 @@ const ChatClientRoot = ({
       const created = withoutUndefined({
         id: `direct:${members
           .map(member => parseAddress(member).address.toLowerCase())
-          .toSorted()
+          .sort()
           .join(",")}`,
         name: formatChatClientNames(
           members.map(

@@ -28,7 +28,7 @@ const meta: Meta<typeof FileTree> = {
   parameters: { layout: "centered" },
   decorators: [
     Story => (
-      <div style={{ minWidth: 360 }}>
+      <div style={{ width: 360, maxWidth: "90vw" }}>
         <Story />
       </div>
     )

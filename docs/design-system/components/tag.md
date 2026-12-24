@@ -79,16 +79,16 @@ The examples are the stories in [`Tag.stories.tsx`](../../../components/tag/src/
 | Stories | What they show |
 | --- | --- |
 | `Base`, `Brand`, `Rounded` | The default `primary` tag, the `brand` theme, and `circular`. |
-| `Secondary`, `Tertiary`, `Surface`, `Floating` | The `secondary`, `tertiary`, `surface`, and `floating` variants. |
+| `Secondary`, `Tertiary` | The `secondary` and `tertiary` variants. |
 | `Outlined`, `SecondaryOutlined` | `variant="outlined"`, and the deprecated `outlined` flag on `secondary`. The play functions check that the text color matches the 2 px border. |
-| `Pressable`, `PressableSecondary`, `PressableTertiary`, `PressableOutlined`, `PressableSurface` | `pressable` on several variants. |
+| `Pressable`, `PressableSecondary`, `PressableTertiary`, `PressableOutlined` | `pressable` on several variants. |
 | `Removable` | `removable` with a custom `removeButtonLabel`. The play function presses the remove button and checks that the tag goes away. |
 | `RemovableOutlined`, `RemovableSecondary`, `RemovableRounded` | `removable` on other variants and on a circular tag. |
 | `RemovablePrevented` | An `onBeforeRemove` that returns `false`. The play function checks that the tag stays. |
 | `RemovableGroup` | Three removable tags. `onAfterRemove` takes each tag out of the list. |
 | `Editable` | `editable` with `onEdit`. The play function edits the text with Enter, then cancels an edit with Escape. |
 | `Discovery` through `DiscoverySecondaryOutlined`, and the same set for `Error`, `Warning`, `Info`, and `Success` | Each status theme (`discovery`, `danger`, `warning`, `info`, `success`) on the default, rounded, outlined, secondary, secondary rounded, and secondary outlined tags. |
-| `Accented`, `Raised`, `Glass`, `Flat` | `accented` and `shadowStyle="raised"` on `elevated`, `glass`, and `shadowStyle="flat"` on `surface`. |
+| `Accented`, `Raised`, `Flat` | `accented`, `shadowStyle="raised"`, and `shadowStyle="flat"` on `tertiary`. |
 
 No story shows `Tag.Icon` or `Tag.Button`.
 
@@ -100,7 +100,7 @@ No story shows `Tag.Icon` or `Tag.Button`.
 | --- | --- | --- | --- |
 | `variant` | [Container](./container.md) variant | `"primary"` | The surface, drawn by a Container as on [Button](./button.md). See below. |
 | `shadowStyle` | `"none" \| "raised" \| "elevated" \| "flat"` | `"none"` | The tag's shadow. `flat` also removes the border, including an `outlined` tag's. |
-| `glass`, `accented` | `boolean` | `false` | The [Container](./container.md) options: frosted glass and a `primary` border. A tag is too small for `noise`. |
+| `accented` | `boolean` | `false` | Draws the border in `primary`, as on [Container](./container.md). |
 | `size` | `SizeTokens \| number` | `true` | Sets the padding. `Tag.Text` and `Tag.Icon` also follow it. |
 | `outlined` | `boolean` | `false` | Deprecated: use `variant="outlined"`. Outlines the tag in the `primary` or `secondary` variant's color. |
 | `circular` | `boolean` | `false` | Fully rounds the tag. The `Rounded` story uses this prop. |

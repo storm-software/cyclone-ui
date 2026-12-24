@@ -98,8 +98,8 @@ export function useFilePicker<TMediaTypeOptions extends MediaTypeOptions[]>(
       isDragActive,
       isDragReject
     },
-    getInputProps: () => null,
-    getRootProps: () => null,
+    getInputProps: () => ({}),
+    getRootProps: () => ({}),
     onOpen: handleOpen
   };
 

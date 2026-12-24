@@ -285,27 +285,33 @@ const Row = ({
       <View
         position="relative"
         flexShrink={0}
-        flexDirection="row"
+        // Touch screens can't hover, so both show: the time over the actions.
+        flexDirection="row touchable:column"
+        alignItems="touchable:flex-end"
         gap="xs"
         paddingVertical="lg"
         paddingHorizontal="xl">
         <BodyText
           render="time"
           {...({ dateTime: date.toISOString() } as object)}
-          position="absolute"
-          top="xl"
-          right="3xl"
+          position="absolute touchable:relative"
+          top="xl touchable:0"
+          right="3xl touchable:0"
           size="xs"
           color="subtle"
           fontVariant={["tabular-nums"]}
           pointerEvents="none"
-          opacity={"1 group-hover/row:0 group-focus-within/row:0" as never}>
+          opacity={
+            "1 group-hover/row:0 group-focus-within/row:0 touchable:1" as never
+          }>
           {formatNotificationTime(date, now)}
         </BodyText>
         <View
           flexDirection="row"
           gap="xs"
-          opacity={"0 group-hover/row:1 group-focus-within/row:1" as never}>
+          opacity={
+            "0 group-hover/row:1 group-focus-within/row:1 touchable:1" as never
+          }>
           <Button
             variant="ghost"
             ghostOpacity={0.9}

@@ -68,7 +68,7 @@ A docs "Copy page" button: it copies the page's Markdown source to the clipboard
 ## Quick Features
 
 - The main half is a regular `Button`: it takes all `Button` props and children (`Button.Icon`, `Button.Text`).
-- `variant`, `size`, `disabled`, `theme` and the surface options (`shadowStyle`, `glass`, `noise`, `accented`) apply to both halves, whose borders join into a single divider.
+- `variant`, `size`, `disabled`, `theme` and the surface options (`shadowStyle`, `accented`) apply to both halves, whose borders join into a single divider.
 - The chevron opens a `ContextMenu` of `items`, aligned to the button's right edge. Its label and tooltip come from `menuLabel` ("More options" by default).
 - `value` / `onValueChange` work like the `ContextMenu`'s; pressing an item with a `value` closes the menu.
 

@@ -67,7 +67,7 @@ A `FloatingToolbar` component: a pill-shaped toolbar fixed to the bottom of the 
 
 ## Quick Features
 
-- Fixed to the bottom of the viewport on a frosted `floating` Container surface (`variant`, `shadowStyle`, `glass`, `noise` and `accented` are configurable)
+- Fixed to the bottom of the viewport on a `floating` Container surface (`variant`, `shadowStyle` and `accented` are configurable)
 - `FloatingToolbar.Row` stacks rows of controls; `FloatingToolbar.Divider` separates them
 - `FloatingToolbar.FloatingToolbar` shows the heading the reader is in with a reading-progress ring and expands the page's `TableOfContents` upward in a `Collapsible`
 

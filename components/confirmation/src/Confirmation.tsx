@@ -22,7 +22,10 @@ import type { BodyTextProps } from "@cyclone-ui/body-text";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import type { ContainerProps } from "@cyclone-ui/container";
+import type {
+  ContainerProps,
+  ContainerSurfaceVariant
+} from "@cyclone-ui/container";
 import { Container } from "@cyclone-ui/container";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
 import { Text, View, withStaticProperties } from "@tamagui/core";
@@ -73,7 +76,9 @@ export const useConfirmation = () => {
   return context;
 };
 
-export interface ConfirmationProps extends ContainerProps {
+export interface ConfirmationProps extends Omit<ContainerProps, "variant"> {
+  /** The surface. Defaults to `tertiary`. */
+  variant?: ContainerSurfaceVariant;
   /** The tool part's `approval`. Without it, nothing renders. */
   approval?: ToolApproval;
   /** The tool part's `state`. Nothing renders while the input streams in. */

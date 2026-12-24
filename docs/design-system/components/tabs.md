@@ -95,9 +95,9 @@ The examples are the stories in [`Tabs.stories.tsx`](../../../components/tabs/sr
 | `Fluid`, `FluidBrand`, `FluidVertical` | `tabStyle="fluid"`, in the `brand` theme, and in a vertical layout. The play function checks for the canvas and the three label copies. |
 | `Horizontal`, `Vertical` | The two `orientation` values. |
 | `Discovery`, `Error`, `Warning`, `Info`, `Success` | The `discovery`, `danger`, `warning`, `info`, and `success` themes. |
-| `Primary`, `Secondary`, `Tertiary`, `Outlined`, `FloatingSurface` | The `floating` pill with the `primary`, `secondary`, `tertiary`, `outlined`, and `floating` variants. |
-| `FluidPrimary`, `FluidSecondary`, `FluidTertiary`, `FluidFloating` | The `fluid` pill with the `primary`, `secondary`, `tertiary`, and `floating` variants. |
-| `Flat`, `Accented`, `Glass`, `Noise` | `shadowStyle="flat"`, `accented`, and a `primary` pill with `glass` or `noise`. |
+| `Primary`, `Secondary`, `Tertiary`, `Quaternary`, `Outlined` | The `floating` pill with the `primary`, `secondary`, `tertiary`, `quaternary`, and `outlined` variants. |
+| `FluidPrimary`, `FluidSecondary`, `FluidTertiary` | The `fluid` pill with the `primary`, `secondary`, and `tertiary` variants. |
+| `Flat`, `Accented` | `shadowStyle="flat"`, and `accented`. |
 
 ## Props
 
@@ -106,8 +106,8 @@ The examples are the stories in [`Tabs.stories.tsx`](../../../components/tabs/sr
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tabStyle` | `"underline" \| "floating" \| "tabbed" \| "fluid"` | `"floating"` | The layout style. Named `variant` before. |
-| `variant` | [Container](./container.md) variant | — | The selected tab's indicator in the `floating` and `fluid` styles. See [Indicator variants](#indicator-variants). |
-| `shadowStyle`, `glass`, `noise`, `accented` | Container props | — | The rest of the `floating` pill's surface. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "quaternary" \| "outlined"` | — | The selected tab's indicator in the `floating` and `fluid` styles. See [Indicator variants](#indicator-variants). |
+| `shadowStyle`, `accented` | Container props | — | The rest of the `floating` pill's surface. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction of the tab list. |
 | `bordered` | `boolean` | `true` | Shows the borders that the style owns, and the `floating` pill's border. |
 | `size` | `SizeTokens` | `true` | Sets the item padding and label size. Only size token names restyle the root. |
@@ -131,14 +131,14 @@ The examples are the stories in [`Tabs.stories.tsx`](../../../components/tabs/sr
 - **Borderless:** Set `bordered={false}` to remove the style's borders and the pill's border.
 - **Panels:** Only the active panel is in the layout. The others are positioned absolutely.
 
-The stories cover `Floating`, `Underline`, `Tabbed`, their borderless forms, `TabbedVertical`, `Horizontal`, and `Vertical`, plus the indicator variants (for example `Primary`, `FloatingSurface`, `Glass`, `FluidSecondary`).
+The stories cover `Floating`, `Underline`, `Tabbed`, their borderless forms, `TabbedVertical`, `Horizontal`, and `Vertical`, plus the indicator variants (for example `Primary`, `FluidSecondary`).
 
 ## Indicator variants
 
 The surface props style only the selected tab's indicator. The tab list, the items, and the panel keep their `tabStyle` styling.
 
-- **`floating`:** The pill is a [Container](./container.md) of the `variant` (any Container variant, the same set as [Button](./button.md)), `tertiary` with the `raised` shadow by default. It takes `shadowStyle`, `glass`, `noise`, and `accented` too. The selected label uses `on-primary` / `on-secondary` on `primary` / `secondary` (`primary` on the uncolored base theme's light `secondary`).
-- **`fluid`:** The pill takes the `variant`'s background (`primary` by default and for `outlined`), and the label it covers takes that variant's text color. The other surface props don't apply to the WebGL pill.
+- **`floating`:** The pill is a [Container](./container.md) of the `variant` (the same set as on [Button](./button.md)), `tertiary` with the `raised` shadow by default. It takes `shadowStyle` and `accented` too. The selected label uses `on-primary` / `on-secondary` on `primary` / `secondary` (`primary` on the uncolored base theme's light `secondary`).
+- **`fluid`:** The pill takes the `variant`'s background (`primary` by default and for `outlined` and `quaternary`), and the label it covers takes that variant's text color. The other surface props don't apply to the WebGL pill.
 - **`underline` and `tabbed`:** The surface props don't apply.
 
 ## Accessibility

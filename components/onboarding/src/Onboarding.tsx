@@ -19,7 +19,10 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import type { ContainerProps } from "@cyclone-ui/container";
+import type {
+  ContainerProps,
+  ContainerSurfaceVariant
+} from "@cyclone-ui/container";
 import { Container } from "@cyclone-ui/container";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
@@ -27,6 +30,7 @@ import { NextButton } from "@cyclone-ui/next-button";
 import { PreviousButton } from "@cyclone-ui/previous-button";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
 import {
+  isWeb,
   styled,
   Text,
   useComposedRefs,
@@ -86,7 +90,12 @@ export const useOnboarding = () => {
   return context;
 };
 
-export interface OnboardingProps extends Omit<ContainerProps, "children"> {
+export interface OnboardingProps extends Omit<
+  ContainerProps,
+  "children" | "variant"
+> {
+  /** The surface. Without one, a bordered `elevated` background. */
+  variant?: ContainerSurfaceVariant;
   /** The number of steps. */
   totalSteps: number;
   /** The current step, from 1. Makes the onboarding controlled. */
@@ -222,7 +231,7 @@ const OnboardingStep = forwardRef<TamaguiElement, OnboardingStepProps>(
     // first step, a gated `Next`), which drops focus to the page: move it to
     // the new step instead, so keyboard users stay in the onboarding.
     useEffect(() => {
-      if (!active || !takeNavigation()) return;
+      if (!active || !takeNavigation() || !isWeb) return;
       const focused = globalThis.document?.activeElement as
         | HTMLButtonElement
         | null

@@ -40,6 +40,7 @@ import { maskitoPhoneOptionsGenerator } from "@maskito/phone";
 import type { GetProps } from "@tamagui/core";
 import {
   createStyledHOC,
+  isWeb,
   styled,
   useComposedRefs,
   View,
@@ -64,7 +65,6 @@ import {
   useRef,
   useState
 } from "react";
-import { useWindowDimensions } from "react-native";
 
 // Not a bare `SizableText`: its default `color: "color"` isn't a Cyclone theme
 // value, so Tamagui warns `unknown color "color"` whenever one renders.
@@ -74,7 +74,6 @@ const CountryCodeText = styled(SizableText, {
 });
 
 const COUNTRY_POPOVER_WIDTH = 520;
-const COUNTRY_NAME_MIN_VIEWPORT_WIDTH = Math.ceil(COUNTRY_POPOVER_WIDTH / 0.9);
 
 const regionNames =
   typeof Intl.DisplayNames === "function"
@@ -154,15 +153,10 @@ type PhoneNumberInputGroupProps = Omit<
 interface CountryListItemProps {
   country: CountryOption;
   onSelect: (country: CountryOption) => void;
-  showCountryName: boolean;
 }
 
 const CountryListItem = memo(
-  ({
-    country,
-    onSelect,
-    showCountryName
-  }: CountryListItemProps): JSX.Element => {
+  ({ country, onSelect }: CountryListItemProps): JSX.Element => {
     const handlePress = useCallback(
       (): void => onSelect(country),
       [country, onSelect]
@@ -173,9 +167,7 @@ const CountryListItem = memo(
         aria-label={`${country.name} (${country.code}) +${country.callingCode}`}
         onPress={handlePress}>
         <ContextMenu.Item.Icon>{country.flag}</ContextMenu.Item.Icon>
-        {showCountryName && (
-          <ContextMenu.Item.Label>{country.name}</ContextMenu.Item.Label>
-        )}
+        <ContextMenu.Item.Label>{country.name}</ContextMenu.Item.Label>
         <ContextMenu.Item.Text
           flexShrink={0}
           width="16xl"
@@ -190,7 +182,6 @@ const CountryListItem = memo(
 
 const CountryCodeSelector = (): JSX.Element => {
   const { disabled, readOnly, size } = InputContext.useStyledContext();
-  const { width: viewportWidth } = useWindowDimensions();
   const { countryCode, selectCountry } = use(PhoneNumberContext);
   const selectedCountry: CountryOption = COUNTRY_OPTIONS.find(
     (country: CountryOption) => country.code === countryCode
@@ -198,7 +189,6 @@ const CountryCodeSelector = (): JSX.Element => {
 
   const [open, setOpen] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
-  const showCountryName = viewportWidth >= COUNTRY_NAME_MIN_VIEWPORT_WIDTH;
   const normalizedSearch: string = search.trim().toLocaleLowerCase();
 
   const countries = useMemo(
@@ -283,7 +273,6 @@ const CountryCodeSelector = (): JSX.Element => {
               key={country.code}
               country={country}
               onSelect={handleSelect}
-              showCountryName={showCountryName}
             />
           ))}
         </ContextMenu.Content.ScrollView>
@@ -451,8 +440,9 @@ const PhoneNumberInputValue = createStyledHOC(
     const ref = useComposedRefs(forwardedRef, setElement);
 
     // Inside a `Field`, the field's input ref applies the mask instead.
+    // Maskito only works on DOM inputs.
     useEffect(() => {
-      if (!element || !mask) {
+      if (!isWeb || !element || !mask) {
         return;
       }
 
