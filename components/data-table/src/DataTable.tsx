@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
 import { Checkbox } from "@cyclone-ui/checkbox";
 import { ContextMenu } from "@cyclone-ui/context-menu";
@@ -50,7 +51,7 @@ import { matchSorter } from "@stryke/helpers/match-sorter";
 import { titleCase } from "@stryke/string-format/title-case";
 import { isNumber } from "@stryke/type-checks/is-number";
 import type { SelectOption } from "@stryke/types/form";
-import type { ThemeName } from "@tamagui/core";
+import type { TamaguiElement, ThemeName } from "@tamagui/core";
 import {
   createStyledContext,
   getTokens,
@@ -90,6 +91,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import {
   cloneElement,
+  forwardRef,
   Fragment,
   isValidElement,
   useCallback,
@@ -1396,39 +1398,54 @@ const DataTableHeaderFilterFields = <_TData extends RowData, _TValue = any>({
   );
 };
 
-export const DataTableHeader = <TData extends RowData, TValue = any>({
-  column,
-  ..._props
-}: DataTableHeaderProps<TData, TValue>) => {
-  const [currentSearch, setCurrentSearch] = useState("");
+const DataTableFilterButton = forwardRef<TamaguiElement, ButtonProps>(
+  (props, ref) => (
+    <Button
+      ref={ref as any}
+      theme="base"
+      variant="ghost"
+      circular={true}
+      tight={true}
+      size="6xl"
+      padding="lg"
+      {...props}>
+      <Button.Icon>
+        <FilterAlt size="2xl" />
+      </Button.Icon>
+    </Button>
+  )
+);
 
-  const { sorting } = DataTableContext.useStyledContext();
-  const { uppercase } = useTableContext();
-  const headingColor = uppercase
-    ? "subtle group-hover/header:emphasis"
-    : "emphasis group-hover/header:emphasis-hovered";
+DataTableFilterButton.displayName = "DataTableFilterButton";
+
+const DataTableHeaderFilter = <TData extends RowData, TValue = any>({
+  column,
+  filterValues,
+  defaultOpen,
+  takeFocus
+}: {
+  column: Column<TData, TValue>;
+  filterValues: any[];
+  defaultOpen: boolean;
+  takeFocus: boolean;
+}) => {
+  const [currentSearch, setCurrentSearch] = useState("");
+  const triggerRef = useRef<TamaguiElement>(null);
+
+  // The plain button that had focus is gone: focus the one in its place, which
+  // the popover also gives focus back to when it closes.
+  useLayoutEffect(() => {
+    if (takeFocus) {
+      (triggerRef.current as { focus?: () => void } | null)?.focus?.();
+    }
+  }, [takeFocus]);
+
   const {
-    toggleSorting,
-    clearSorting,
     setFilterValue,
-    getFilterValue,
     id,
     columnDef: { meta }
   } = column;
 
-  const isSorted = column.getIsSorted();
-  const sortIndex = column.getSortIndex();
-  const desc = sorting.find(sort => sort.id === id)?.desc;
-
-  const handleSorting = useCallback(() => {
-    if (desc === false) {
-      clearSorting();
-    } else {
-      toggleSorting(!desc, true);
-    }
-  }, [toggleSorting, clearSorting, desc]);
-
-  const filterValues = (getFilterValue() ?? []) as any[];
   // Unique per table: forms are scoped by name, and column ids repeat across
   // tables on the same page.
   const filterFormName = `${id}_filter-${useId()}`;
@@ -1492,29 +1509,91 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
     []
   );
 
-  const initialValues = useMemo(() => {
-    const keys = Array.from(valuesMap.keys());
+  const initialValues = useMemo<Record<string, any>>(
+    () => ({
+      [SEARCH_FIELD_NAME]: currentSearch,
+      [SELECT_ALL_FIELD_NAME]: selectAll,
+      ...Object.fromEntries(
+        Array.from(valuesMap.keys(), key => [key, !filterValues.includes(key)])
+      )
+    }),
+    [currentSearch, filterValues, selectAll, valuesMap]
+  );
 
-    return keys.reduce(
-      (ret, key) => ({
-        ...ret,
-        [key]: !filterValues.includes(key)
-      }),
-      {
-        [SEARCH_FIELD_NAME]: currentSearch,
-        [SELECT_ALL_FIELD_NAME]:
-          filterValues.length === 0
-            ? true
-            : filterValues.length === keys.length
-              ? false
-              : "indeterminate"
-      } as Record<string, any>
-    );
-  }, [currentSearch, filterValues, valuesMap]);
+  return (
+    <Popover allowFlip={true} defaultOpen={defaultOpen}>
+      <Popover.Trigger asChild={true}>
+        <DataTableFilterButton ref={triggerRef} tooltip="Filter" />
+      </Popover.Trigger>
+
+      <Popover.Content
+        width="max-content"
+        minWidth="30xl"
+        maxWidth="90vw"
+        padding="xl">
+        <Form name={filterFormName} initialValues={initialValues}>
+          <DataTableHeaderFilterFields
+            valuesMap={valuesMap}
+            onSearchChange={handleSearchChange}
+            onFilterChange={handleFilterChange}
+            filterValues={filterValues}
+            selectAll={selectAll}
+          />
+        </Form>
+      </Popover.Content>
+    </Popover>
+  );
+};
+
+export const DataTableHeader = <TData extends RowData, TValue = any>({
+  column,
+  ..._props
+}: DataTableHeaderProps<TData, TValue>) => {
+  const { sorting, columnFilters } = DataTableContext.useStyledContext();
+  const { uppercase } = useTableContext();
+  const headingColor = uppercase
+    ? "subtle group-hover/header:emphasis"
+    : "emphasis group-hover/header:emphasis-hovered";
+  const { toggleSorting, clearSorting, id } = column;
+
+  const isSorted = column.getIsSorted();
+  const sortIndex = column.getSortIndex();
+  const desc = sorting.find(sort => sort.id === id)?.desc;
+
+  const handleSorting = useCallback(() => {
+    if (desc === false) {
+      clearSorting();
+    } else {
+      toggleSorting(!desc, true);
+    }
+  }, [toggleSorting, clearSorting, desc]);
+
+  // From the context, not `column.getFilterValue()`: the column is the same
+  // object after filtering, so React Compiler would keep the first answer.
+  const filterValues = (columnFilters.find(filter => filter.id === id)?.value ??
+    []) as any[];
+
+  // A popover, a form and a tooltip in every header made up most of a table's
+  // render, so they mount once the filter is wanted: hovering the header
+  // or tabbing to the button readies them, and a tap mounts them open.
+  const [filter, setFilter] = useState<"idle" | "hover" | "focus" | "press">(
+    "idle"
+  );
 
   return (
     <XStack
       group={"header"}
+      // Mouse only: a tap also enters, and swapping the button under it would
+      // lose the tap. Nor under the keyboard's focus.
+      onPointerEnter={(event: any) => {
+        if (
+          filter === "idle" &&
+          event.pointerType === "mouse" &&
+          !event.currentTarget.matches(":focus-within")
+        ) {
+          setFilter("hover");
+        }
+      }}
       flexGrow={1}
       gap="3xl"
       justifyContent="space-between"
@@ -1567,38 +1646,27 @@ export const DataTableHeader = <TData extends RowData, TValue = any>({
           right="4xl"
           justifyContent="center"
           opacity={`${filterValues.length > 0 ? 1 : 0} group-hover/header:1`}>
-          <Popover allowFlip={true}>
-            <Popover.Trigger asChild={true}>
-              <Button
-                theme="base"
-                variant="ghost"
-                circular={true}
-                tight={true}
-                size="6xl"
-                padding="lg"
-                tooltip="Filter">
-                <Button.Icon>
-                  <FilterAlt size="2xl" />
-                </Button.Icon>
-              </Button>
-            </Popover.Trigger>
-
-            <Popover.Content
-              width="max-content"
-              minWidth="30xl"
-              maxWidth="90vw"
-              padding="xl">
-              <Form name={filterFormName} initialValues={initialValues}>
-                <DataTableHeaderFilterFields
-                  valuesMap={valuesMap}
-                  onSearchChange={handleSearchChange}
-                  onFilterChange={handleFilterChange}
-                  filterValues={filterValues}
-                  selectAll={selectAll}
-                />
-              </Form>
-            </Popover.Content>
-          </Popover>
+          {filter === "idle" ? (
+            <DataTableFilterButton
+              aria-label="Filter"
+              aria-haspopup="dialog"
+              aria-expanded={false}
+              // Keyboard focus only: a tap focuses too, and would be lost.
+              onFocus={(event: any) => {
+                if (event.currentTarget.matches?.(":focus-visible")) {
+                  setFilter("focus");
+                }
+              }}
+              onPress={() => setFilter("press")}
+            />
+          ) : (
+            <DataTableHeaderFilter
+              column={column}
+              filterValues={filterValues}
+              defaultOpen={filter === "press"}
+              takeFocus={filter !== "hover"}
+            />
+          )}
         </View>
       )}
     </XStack>
@@ -1635,10 +1703,13 @@ export function DataTablePagination<TData extends RowData>({
 
   const handlePageSizeChange = useCallback(
     ({ get, atoms }: CallbackContext<FieldAtoms<number>>) => {
-      setPagination(state => ({
-        ...state,
-        pageSize: get(atoms.value)
-      }));
+      const pageSize = get(atoms.value);
+
+      // The field also reports its initial value as it mounts; a new object for
+      // the same size would render the whole table a second time.
+      setPagination(state =>
+        state.pageSize === pageSize ? state : { ...state, pageSize }
+      );
     },
     [setPagination]
   );
@@ -1734,33 +1805,36 @@ export function DataTablePagination<TData extends RowData>({
       {/* Not `flex`: a zero basis never wraps the page buttons. */}
       <View flexGrow={1} flexShrink={1}>
         <XStack flexWrap="wrap" alignItems="center" gap="xl">
-          <View width="30xl" flexShrink={0}>
-            <Form
-              name={formName}
-              initialValues={{
-                pageSize
-              }}>
-              <View width="30xl">
-                <Field
-                  name="pageSize"
-                  items={pageSizes}
-                  size="sm"
-                  onChange={handlePageSizeChange}>
-                  <XStack alignItems="center" gap="3xl">
-                    <Field.Label
-                      variant="above"
-                      flexShrink={0}
-                      fontWeight="medium">
-                      Per page:
-                    </Field.Label>
-                    <View width="18xl" flexShrink={0}>
-                      <Select />
-                    </View>
-                  </XStack>
-                </Field>
-              </View>
-            </Form>
-          </View>
+          {/* Up to five rows, the only size to choose is all of them. */}
+          {totalCount > 5 && (
+            <View width="30xl" flexShrink={0}>
+              <Form
+                name={formName}
+                initialValues={{
+                  pageSize
+                }}>
+                <View width="30xl">
+                  <Field
+                    name="pageSize"
+                    items={pageSizes}
+                    size="sm"
+                    onChange={handlePageSizeChange}>
+                    <XStack alignItems="center" gap="3xl">
+                      <Field.Label
+                        variant="above"
+                        flexShrink={0}
+                        fontWeight="medium">
+                        Per page:
+                      </Field.Label>
+                      <View width="18xl" flexShrink={0}>
+                        <Select />
+                      </View>
+                    </XStack>
+                  </Field>
+                </View>
+              </Form>
+            </View>
+          )}
 
           <YStack gap="xs" justifyContent="center">
             <HeadingExtraSmallText fontWeight="medium">
