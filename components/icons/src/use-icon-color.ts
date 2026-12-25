@@ -18,6 +18,7 @@
 
 import { isWeb, useTheme } from "@tamagui/core";
 import { useCurrentColor } from "@tamagui/helpers-tamagui";
+import type { SvgProps } from "react-native-svg";
 
 /**
  * Resolve an icon's color. Native has no inherited CSS color, so `currentColor`
@@ -26,7 +27,7 @@ import { useCurrentColor } from "@tamagui/helpers-tamagui";
  * ponytail: it can't follow a parent's text color on native; pass the icon an
  * explicit color where that matters.
  */
-export const useIconColor = (color: string): string => {
+export const useIconColor = (color: SvgProps["color"]): string => {
   const theme = useTheme();
   const resolved = useCurrentColor(color as never) as string;
 

@@ -592,7 +592,8 @@ const SheetPortal = ({
   zIndex,
   children
 }: {
-  zIndex: number;
+  /** `undefined` until the sheet first opens. */
+  zIndex: number | undefined;
   children: ReactNode;
 }) => {
   const { open, hasPresentParts, onOpenChange } = useTamaguiDialogContext();
