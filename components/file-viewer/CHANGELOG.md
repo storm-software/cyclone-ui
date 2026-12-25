@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - File Viewer
 
+## [0.0.73](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer%400.0.73) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.175**
+
 ## [0.0.72](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer%400.0.72) (12/25/2026)
 
 ### Bug Fixes

@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Agent Approval List
 
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval-list%400.0.2) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.10**
+- Updated **empty** to **v0.0.61**
+- Updated **heading-text** to **v0.5.173**
+- Updated **icons** to **v0.0.177**
+- Updated **tag** to **v0.0.179**
+
 ## [0.0.1](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval-list%400.0.1) (12/25/2026)
 
 ### Features

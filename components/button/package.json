@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/button",
-  "version": "0.6.184",
+  "version": "0.6.185",
   "type": "module",
   "description": "A pressable button with Button.Text and Button.Icon subcomponents and the Container variants (primary, secondary, tertiary, quaternary, outlined) plus ghost, link and cascade hover variants. It also has Container shadow styles and an accented option. It supports sizes, circular and rounded shapes, ringed and disabled states, press ripples, and rendering as an anchor with href.",
   "repository": {

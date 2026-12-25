@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Terminal
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/terminal%400.0.80) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.185**
+- Updated **code-block** to **v0.6.187**
+- Updated **copy-button** to **v0.0.97**
+- Updated **icons** to **v0.0.177**
+- Updated **trace** to **v0.0.80**
+
 ## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/terminal%400.0.79) (12/25/2026)
 
 ### Bug Fixes
