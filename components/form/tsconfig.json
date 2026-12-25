@@ -22,6 +22,9 @@
     },
     {
       "path": "../../packages/state"
+    },
+    {
+      "path": "../../packages/helpers"
     }
   ],
   "files": [],
