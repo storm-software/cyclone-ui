@@ -35,4 +35,16 @@ describe("formatRelativeTime", () => {
     expect(formatRelativeTime(ago(86_400), NOW, "en")).toBe("yesterday");
     expect(formatRelativeTime(ago(0), NOW, "en")).toBe("now");
   });
+
+  it("reads the same without Intl.RelativeTimeFormat (Hermes)", () => {
+    const dates = [-3 * 3600, -3600, 5 * 60].map(ago);
+    const expected = dates.map(date => formatRelativeTime(date, NOW));
+
+    vi.stubGlobal("Intl", { ...Intl, RelativeTimeFormat: undefined });
+    try {
+      expect(dates.map(date => formatRelativeTime(date, NOW))).toEqual(expected);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

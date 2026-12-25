@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import "../../themes/src/tamagui/config";
+import "../../tokens/src/tamagui/config";
 import { getSpaced } from "../src/get-sized";
 import { normalizeTokenValue } from "../src/token-value";
 

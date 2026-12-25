@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createStylePalettes } from "./get-colors";
+import { createStylePalettes } from "../src/get-colors";
 
 describe("createStylePalettes", () => {
   it("reads the theme's oklch() colors", () => {
