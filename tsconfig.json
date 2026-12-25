@@ -659,6 +659,9 @@
     },
     {
       "path": "./components/model-context-protocol-docs"
+    },
+    {
+      "path": "./components/agent-threads"
     }
   ],
   "files": []

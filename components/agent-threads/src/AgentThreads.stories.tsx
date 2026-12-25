@@ -1,0 +1,1087 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+import { Tool } from "@cyclone-ui/tool";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
+import { useRef, useState } from "react";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
+import { AgentThreads } from "./AgentThreads";
+import type {
+  AgentThread,
+  AgentThreadsAgent,
+  AgentThreadSchedule,
+  AgentThreadsDevice,
+  AgentThreadSettings,
+  AgentThreadsProject,
+  AgentThreadsProps
+} from "./types";
+
+const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
+const inHours = (hours: number) => new Date(Date.now() + hours * 3_600_000);
+
+const EFFORTS = [
+  { id: "low", name: "Low" },
+  { id: "medium", name: "Medium" },
+  { id: "high", name: "High" }
+];
+
+const AGENTS: AgentThreadsAgent[] = [
+  {
+    id: "claude-code",
+    models: [
+      {
+        id: "claude-opus-5-6",
+        name: "Opus 5.6",
+        description: "For long, complex work"
+      },
+      {
+        id: "claude-sonnet-5-6",
+        name: "Sonnet 5.6",
+        description: "For everyday coding"
+      }
+    ],
+    efforts: EFFORTS
+  },
+  {
+    id: "codex",
+    models: [
+      { id: "gpt-5", name: "GPT-5", description: "Best for multi-step work" },
+      { id: "gpt-5-mini", name: "GPT-5 mini", description: "Fast" }
+    ],
+    efforts: EFFORTS
+  },
+  {
+    id: "cursor",
+    models: [{ id: "auto", name: "Cursor Auto" }],
+    permissions: ["supervised", "full-access"]
+  },
+  {
+    id: "opencode",
+    models: [{ id: "anthropic/claude-sonnet-5-6", name: "Sonnet 5.6" }],
+    permissions: ["supervised", "auto-accept-edits", "full-access"]
+  }
+];
+
+const DEVICES: AgentThreadsDevice[] = [
+  { id: "laptop", name: "Laptop", status: "online" },
+  { id: "build-box", name: "Build box", status: "offline", relay: true }
+];
+
+const PROJECTS: AgentThreadsProject[] = [
+  {
+    id: "storefront",
+    name: "storefront",
+    path: "~/code/storefront",
+    deviceId: "laptop",
+    git: true
+  },
+  {
+    id: "notes",
+    name: "notes",
+    path: "~/notes",
+    deviceId: "laptop"
+  },
+  {
+    id: "pipeline",
+    name: "pipeline",
+    path: "/srv/pipeline",
+    deviceId: "build-box",
+    git: true
+  }
+];
+
+const settings = (
+  agent: string,
+  model: string,
+  rest?: Partial<AgentThreadSettings>
+): AgentThreadSettings => ({
+  agent,
+  model,
+  permission: "supervised",
+  plan: false,
+  ...rest
+});
+
+const LINKS_PATCH = `@@ -0,0 +1,9 @@
++import { randomBytes } from "node:crypto";
++
++const DAY = 86_400_000;
++
++export const createShareLink = (draftId: string, days = 7) => ({
++  draftId,
++  token: randomBytes(24).toString("base64url"),
++  expiresAt: new Date(Date.now() + days * DAY)
++});
+`;
+
+const ROUTE_PATCH = `@@ -12,7 +12,10 @@ export const GET = async (request: Request) => {
+   const link = await findLink(token);
+ 
+-  if (!link) {
++  if (!link || link.expiresAt < new Date()) {
+     return new Response("Not found", { status: 404 });
+   }
+ 
++  await recordVisit(link);
++
+   return renderDraft(link.draftId);
+`;
+
+const LINKS_CHANGE = {
+  path: "src/share/links.ts",
+  status: "added" as const,
+  additions: 9,
+  deletions: 0,
+  patch: LINKS_PATCH
+};
+const ROUTE_CHANGE = {
+  path: "src/share/route.ts",
+  additions: 3,
+  deletions: 1,
+  patch: ROUTE_PATCH
+};
+
+const RanCommand = ({
+  command,
+  output
+}: {
+  command: string;
+  output?: string;
+}) => (
+  <Tool>
+    <Tool.Header
+      type="tool-runCommand"
+      state={output === undefined ? "input-available" : "output-available"}
+      title={command}
+    />
+    <Tool.Content>
+      <Tool.Output output={output} errorText={undefined} />
+    </Tool.Content>
+  </Tool>
+);
+
+const THREADS: AgentThread[] = [
+  {
+    id: "share-links",
+    title: "Add expiring share links to drafts",
+    projectId: "storefront",
+    settings: settings("claude-code", "claude-opus-5-6", { effort: "high" }),
+    status: "working",
+    updatedAt: minutesAgo(1),
+    worktree: true,
+    git: {
+      branch: "share-links",
+      base: "main",
+      uncommitted: true,
+      unpushed: 2,
+      changes: [LINKS_CHANGE, ROUTE_CHANGE]
+    },
+    turns: [
+      {
+        id: "t1",
+        prompt: "Add share links to drafts. They should expire after a week.",
+        sentAt: minutesAgo(12),
+        duration: 84_000,
+        activity: (
+          <>
+            <RanCommand
+              command="git grep -n findLink"
+              output="src/share/route.ts:12:  const link = await findLink(token);"
+            />
+            <RanCommand command="pnpm test share" output="12 passed" />
+          </>
+        ),
+        response:
+          "Drafts now have share links that expire after 7 days.\n\nThe tests pass. Expired links still open, though: the route doesn't check the date yet.",
+        changes: [LINKS_CHANGE]
+      },
+      {
+        id: "t2",
+        prompt: "Make expired links return a 404, and count visits.",
+        sentAt: minutesAgo(1),
+        activity: <RanCommand command="pnpm test share" />,
+        changes: [ROUTE_CHANGE]
+      }
+    ],
+    approvals: [
+      {
+        id: "migrate",
+        title: "Run pnpm db:migrate",
+        status: "pending",
+        risk: "medium",
+        requestedAt: minutesAgo(0),
+        description: "Adds a visits column to the share_links table.",
+        request: "pnpm db:migrate --name add-link-visits",
+        requestLanguage: "bash"
+      }
+    ],
+    terminal: [
+      {
+        id: "c1",
+        command: "git status --short",
+        output: " M src/share/route.ts\n?? src/share/links.ts",
+        exitCode: 0
+      }
+    ]
+  },
+  {
+    id: "login",
+    title: "Require login for uploads",
+    projectId: "storefront",
+    settings: settings("codex", "gpt-5", { effort: "medium" }),
+    status: "working",
+    updatedAt: minutesAgo(3),
+    git: { branch: "login-uploads", base: "main" },
+    turns: [
+      {
+        id: "t1",
+        prompt: "Only signed-in people should be able to upload files.",
+        sentAt: minutesAgo(4)
+      }
+    ],
+    questions: [
+      {
+        id: "q1",
+        question: "What should signed-out people see on the upload page?",
+        options: [
+          { label: "Redirect to login", description: "Then back to the page" },
+          { label: "Show a message" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "dark-mode",
+    title: "Dark mode for the dashboard",
+    projectId: "storefront",
+    settings: settings("claude-code", "claude-sonnet-5-6", { plan: true }),
+    status: "idle",
+    updatedAt: minutesAgo(9),
+    git: { branch: "main", base: "main" },
+    turns: [
+      {
+        id: "t1",
+        prompt: "Plan dark mode for the dashboard.",
+        sentAt: minutesAgo(10),
+        duration: 41_000
+      }
+    ],
+    plan: {
+      id: "p1",
+      title: "dark mode for the dashboard",
+      steps: [
+        "Move the dashboard's colors to theme tokens",
+        "Add a theme switch to the account menu",
+        "Check the charts' contrast in both themes"
+      ]
+    }
+  },
+  {
+    id: "release-notes",
+    title: "Draft the 2.6 release notes",
+    projectId: "notes",
+    settings: settings("opencode", "anthropic/claude-sonnet-5-6"),
+    status: "idle",
+    updatedAt: minutesAgo(27),
+    pinned: true,
+    turns: [
+      {
+        id: "t1",
+        prompt: "Draft release notes for 2.6 from the changelog.",
+        sentAt: minutesAgo(30),
+        duration: 20_000,
+        response: "The draft is in releases/2.6.md."
+      }
+    ]
+  },
+  {
+    id: "flaky-test",
+    title: "Fix the flaky hydration test",
+    projectId: "storefront",
+    settings: settings("cursor", "auto", { permission: "full-access" }),
+    status: "done",
+    updatedAt: minutesAgo(43),
+    git: { branch: "flaky-test", base: "main", unpushed: 0 },
+    turns: [
+      {
+        id: "t1",
+        prompt: "The hydration test fails about once in ten runs. Fix it.",
+        sentAt: minutesAgo(50),
+        duration: 312_000,
+        response: "It read the clock twice. It passed 200 runs in a row."
+      }
+    ]
+  },
+  {
+    id: "upgrade",
+    title: "Upgrade to TypeScript 6",
+    projectId: "storefront",
+    settings: settings("codex", "gpt-5-mini"),
+    status: "working",
+    updatedAt: minutesAgo(2),
+    git: { branch: "typescript-6", base: "main" },
+    turns: [
+      {
+        id: "t1",
+        prompt: "Upgrade TypeScript to version 6 and fix the errors.",
+        sentAt: minutesAgo(2),
+        activity: <RanCommand command="pnpm typecheck" />
+      }
+    ],
+    queue: [{ id: "m1", text: "Then update the CI image too" }]
+  },
+  {
+    id: "disk",
+    title: "Why is the nightly build out of disk?",
+    projectId: "pipeline",
+    settings: settings("codex", "gpt-5"),
+    status: "idle",
+    updatedAt: minutesAgo(300),
+    git: { branch: "main", base: "main" },
+    turns: [
+      {
+        id: "t1",
+        prompt: "The nightly build runs out of disk. Find out why.",
+        sentAt: minutesAgo(310),
+        duration: 95_000,
+        response: "Old Docker layers use 180 GB."
+      }
+    ]
+  },
+  {
+    id: "onboarding",
+    title: "Shorten the onboarding emails",
+    projectId: "notes",
+    settings: settings("claude-code", "claude-sonnet-5-6"),
+    status: "idle",
+    updatedAt: minutesAgo(2000),
+    snoozedUntil: inHours(20),
+    turns: []
+  },
+  {
+    id: "favicon",
+    title: "Replace the favicon",
+    projectId: "storefront",
+    settings: settings("cursor", "auto"),
+    status: "idle",
+    updatedAt: minutesAgo(4000),
+    settled: true,
+    turns: []
+  }
+];
+
+const SCHEDULES: AgentThreadSchedule[] = [
+  {
+    id: "triage",
+    name: "Triage new issues",
+    prompt: "Label the issues opened since yesterday, and draft replies.",
+    projectId: "storefront",
+    settings: settings("claude-code", "claude-sonnet-5-6"),
+    repeat: "weekdays",
+    time: "09:00",
+    enabled: true,
+    nextRunAt: inHours(18)
+  },
+  {
+    id: "deps",
+    name: "Update dependencies",
+    prompt: "Update the minor versions, and open a pull request.",
+    projectId: "storefront",
+    settings: settings("codex", "gpt-5"),
+    repeat: "weekly",
+    weekday: 1,
+    time: "07:30",
+    enabled: false
+  }
+];
+
+/** Stands in for the server: changes the data from the callbacks. */
+const Demo = (props: AgentThreadsProps) => {
+  const [threads, setThreads] = useState(props.threads);
+  const [schedules, setSchedules] = useState(props.schedules);
+  const [devices, setDevices] = useState(props.devices);
+  const nextIdRef = useRef(0);
+  const newId = () => `new-${nextIdRef.current++}`;
+  const update = (
+    id: string,
+    change: (thread: AgentThread) => Partial<AgentThread>
+  ) =>
+    setThreads(current =>
+      current.map(item =>
+        item.id === id ? { ...item, ...change(item) } : item
+      )
+    );
+  const turn = (prompt: string) => ({
+    id: newId(),
+    prompt,
+    sentAt: new Date()
+  });
+  const removeQueued = (thread: AgentThread, id: string) =>
+    update(thread.id, item => ({
+      queue: item.queue?.filter(message => message.id !== id)
+    }));
+  const updateGit = (
+    thread: AgentThread,
+    change: Partial<NonNullable<AgentThread["git"]>>
+  ) =>
+    update(thread.id, item => ({
+      git: item.git && { ...item.git, ...change }
+    }));
+
+  return (
+    <AgentThreads
+      {...props}
+      threads={threads}
+      schedules={schedules}
+      devices={devices}
+      onCreateThread={async draft => {
+        await props.onCreateThread?.(draft);
+        const id = newId();
+        setThreads(current => [
+          {
+            id,
+            title: draft.message.text.slice(0, 60),
+            projectId: draft.projectId,
+            settings: draft.settings,
+            status: "working",
+            updatedAt: new Date(),
+            worktree: draft.worktree,
+            git: draft.worktree
+              ? { branch: "new-worktree", base: "main" }
+              : undefined,
+            turns: [turn(draft.message.text)]
+          },
+          ...current
+        ]);
+
+        return id;
+      }}
+      onSend={async (thread, message, delivery) => {
+        await props.onSend?.(thread, message, delivery);
+        update(thread.id, item =>
+          delivery === "queue"
+            ? {
+                queue: [
+                  ...(item.queue ?? []),
+                  { id: newId(), text: message.text }
+                ]
+              }
+            : {
+                status: "working",
+                updatedAt: new Date(),
+                plan: undefined,
+                turns: [...item.turns, turn(message.text)]
+              }
+        );
+      }}
+      onStop={thread =>
+        update(thread.id, () => ({
+          status: "idle",
+          approvals: undefined,
+          questions: undefined
+        }))
+      }
+      onQueuedSteer={(thread, message) => {
+        removeQueued(thread, message.id);
+        update(thread.id, item => ({
+          turns: [...item.turns, turn(message.text)]
+        }));
+      }}
+      onQueuedRemove={(thread, message) => removeQueued(thread, message.id)}
+      onSettingsChange={(thread, next) => {
+        void props.onSettingsChange?.(thread, next);
+        update(thread.id, () => ({ settings: next }));
+      }}
+      onApprovalDecision={(thread, request, approved) => {
+        void props.onApprovalDecision?.(thread, request, approved);
+        update(thread.id, item => ({
+          approvals: item.approvals?.filter(({ id }) => id !== request.id)
+        }));
+      }}
+      onQuestionAnswer={(thread, question, answers) => {
+        void props.onQuestionAnswer?.(thread, question, answers);
+        update(thread.id, item => ({
+          questions: item.questions?.filter(({ id }) => id !== question.id)
+        }));
+      }}
+      onPlanDecision={(thread, plan, approved) => {
+        void props.onPlanDecision?.(thread, plan, approved);
+        update(thread.id, () => ({
+          plan: undefined,
+          status: approved ? "working" : "idle"
+        }));
+      }}
+      onCommit={async (thread, message) => {
+        await props.onCommit?.(thread, message);
+        updateGit(thread, {
+          uncommitted: false,
+          unpushed: (thread.git?.unpushed ?? 0) + 1
+        });
+      }}
+      onPush={async thread => {
+        await props.onPush?.(thread);
+        updateGit(thread, { unpushed: 0 });
+      }}
+      onCreatePullRequest={thread =>
+        updateGit(thread, {
+          unpushed: 0,
+          pullRequest: { number: 128, url: "https://example.com/pull/128" }
+        })
+      }
+      onRewind={(thread, from, options) => {
+        void props.onRewind?.(thread, from, options);
+        update(thread.id, item => ({
+          turns: item.turns.slice(
+            0,
+            item.turns.findIndex(({ id }) => id === from.id)
+          )
+        }));
+      }}
+      onFork={thread => {
+        const id = newId();
+        setThreads(current => [
+          {
+            ...thread,
+            id,
+            title: `${thread.title} (fork)`,
+            status: "idle",
+            approvals: undefined,
+            questions: undefined,
+            pinned: false,
+            updatedAt: new Date()
+          },
+          ...current
+        ]);
+
+        return id;
+      }}
+      onPinnedChange={(thread, pinned) => update(thread.id, () => ({ pinned }))}
+      onSettledChange={(thread, settled) =>
+        update(thread.id, () => ({ settled }))
+      }
+      onSnooze={(thread, until) =>
+        update(thread.id, () => ({ snoozedUntil: until ?? undefined }))
+      }
+      onArchivedChange={(thread, archived) =>
+        update(thread.id, () => ({ archived }))
+      }
+      onDelete={thread =>
+        setThreads(current => current.filter(({ id }) => id !== thread.id))
+      }
+      onTerminalInput={(thread, data) => {
+        void props.onTerminalInput?.(thread, data);
+        update(thread.id, item => {
+          const last = item.terminal?.at(-1);
+
+          return last && last.exitCode === undefined
+            ? {
+                terminal: item.terminal?.map(command =>
+                  command === last
+                    ? data === "\x03"
+                      ? { ...command, exitCode: 130 }
+                      : { ...command, output: command.output + data }
+                    : command
+                )
+              }
+            : data.trim() && data !== "\x03"
+              ? {
+                  terminal: [
+                    ...(item.terminal ?? []),
+                    {
+                      id: newId(),
+                      command: data.trim(),
+                      output: "Watching for changes…\n"
+                    }
+                  ]
+                }
+              : {};
+        });
+      }}
+      onScheduleSave={schedule => {
+        void props.onScheduleSave?.(schedule);
+        setSchedules((current = []) =>
+          schedule.id
+            ? current.map(item =>
+                item.id === schedule.id
+                  ? { ...schedule, id: schedule.id }
+                  : item
+              )
+            : [...current, { ...schedule, id: newId() }]
+        );
+      }}
+      onScheduleRun={props.onScheduleRun}
+      onScheduleDelete={schedule =>
+        setSchedules(current => current?.filter(({ id }) => id !== schedule.id))
+      }
+      onDeviceConnectedChange={(device, connected) =>
+        setDevices(current =>
+          current?.map(item =>
+            item.id === device.id
+              ? { ...item, status: connected ? "online" : "offline" }
+              : item
+          )
+        )
+      }
+    />
+  );
+};
+
+const meta: Meta<typeof AgentThreads> = {
+  title: "Blocks/AgentThreads",
+  component: AgentThreads,
+  tags: ["autodocs"],
+  parameters: { layout: "fullscreen" },
+  args: {
+    threads: THREADS,
+    agents: AGENTS,
+    projects: PROJECTS,
+    devices: DEVICES,
+    schedules: SCHEDULES,
+    onAddProject: fn(),
+    onCreateThread: fn(),
+    onSend: fn(),
+    onSettingsChange: fn(),
+    onApprovalDecision: fn(),
+    onQuestionAnswer: fn(),
+    onPlanDecision: fn(),
+    onCommit: fn(),
+    onPush: fn(),
+    onRewind: fn(),
+    onTerminalInput: fn(),
+    onScheduleSave: fn(),
+    onScheduleRun: fn(),
+    onTranscribe: () => "Add a test for expired links",
+    onPairDevice: () => "K7QF-2M9X"
+  },
+  render: args => (
+    <View height={860} padding="2xl">
+      <Demo {...args} />
+    </View>
+  )
+} satisfies Meta<typeof AgentThreads>;
+
+export default meta;
+
+type Story = StoryObj<typeof AgentThreads>;
+
+const openThread = async (canvasElement: HTMLElement, name: RegExp) => {
+  const sidebar = within(
+    within(canvasElement).getByRole("navigation", { name: "Threads" })
+  );
+  await userEvent.click(sidebar.getByRole("button", { name }));
+};
+
+/** The threads that wait for you come first, and the first one is open. */
+export const Base: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const groups = within(
+      canvas.getByRole("navigation", { name: "Threads" })
+    ).getAllByRole("group");
+    await expect(groups[0]).toHaveAccessibleName("Needs you");
+    await expect(
+      within(groups[0]!).getAllByRole("button", {
+        name: /Approval|Question|Plan/
+      })
+    ).toHaveLength(3);
+    await expect(
+      canvas.getByRole("heading", { name: /Add expiring share links/ })
+    ).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Approve" }));
+    await expect(args.onApprovalDecision).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "share-links" }),
+      expect.objectContaining({ id: "migrate" }),
+      true
+    );
+  }
+};
+
+export const AnswerQuestion: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await openThread(canvasElement, /^Require login/);
+    const answer = canvas.getByRole("button", { name: "Answer" });
+    await expect(answer).toBeDisabled();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Redirect to login" })
+    );
+    // Only one option can be picked.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show a message" })
+    );
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Another answer" }),
+      "with a login button"
+    );
+    await userEvent.click(answer);
+    await expect(args.onQuestionAnswer).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "login" }),
+      expect.objectContaining({ id: "q1" }),
+      ["Show a message", "with a login button"]
+    );
+  }
+};
+
+export const ReviewPlan: Story = {
+  args: { defaultThread: "dark-mode" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Approve plan" }));
+    await expect(args.onPlanDecision).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "dark-mode" }),
+      expect.objectContaining({ id: "p1" }),
+      true
+    );
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: "Approve plan" })).toBeNull()
+    );
+  }
+};
+
+/** While the agent works, a message queues, or steers the current turn. */
+export const QueueAndSteer: Story = {
+  args: { defaultThread: "upgrade" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const message = canvas.getByRole("textbox", { name: "Message" });
+
+    await userEvent.type(message, "Keep strict mode on{Enter}");
+    await expect(args.onSend).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "upgrade" }),
+      expect.objectContaining({ text: "Keep strict mode on" }),
+      "queue"
+    );
+    await expect(
+      await canvas.findByRole("button", { name: /2 queued/ })
+    ).toBeVisible();
+    await waitFor(() => expect(message).toHaveValue(""));
+
+    await userEvent.type(message, "Skip the tests folder");
+    await userEvent.keyboard("{Control>}{Enter}{/Control}");
+    await expect(args.onSend).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "upgrade" }),
+      expect.objectContaining({ text: "Skip the tests folder" }),
+      "steer"
+    );
+    await waitFor(() => expect(message).toHaveValue(""));
+
+    // Editing a queued message brings it back to the composer.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Edit: Keep strict mode on" })
+    );
+    await waitFor(() => expect(message).toHaveValue("Keep strict mode on"));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: "Steer" })).toBeNull()
+    );
+  }
+};
+
+/** Cursor and OpenCode can't be steered: their messages only queue. */
+export const WithoutSteering: Story = {
+  args: {
+    threads: [{ ...THREADS[4]!, status: "working" }]
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("button", { name: "Queue" })).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Steer" })).toBeNull();
+  }
+};
+
+export const NewThread: Story = {
+  args: { defaultThread: null },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^Work in/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^New worktree/ })
+    );
+    await userEvent.click(canvas.getByRole("button", { name: /^Model:/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^GPT-5 B/ })
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Plan" }));
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Message" }),
+      "Add a sitemap{Enter}"
+    );
+    await waitFor(() =>
+      expect(args.onCreateThread).toHaveBeenCalledWith({
+        projectId: "storefront",
+        worktree: true,
+        settings: {
+          agent: "codex",
+          model: "gpt-5",
+          effort: undefined,
+          permission: "supervised",
+          plan: true
+        },
+        message: { text: "Add a sitemap", files: [] }
+      })
+    );
+    await expect(
+      await canvas.findByRole("heading", { name: "Add a sitemap" })
+    ).toBeVisible();
+  }
+};
+
+/** The diff of the branch or a turn, with commit, push and pull request. */
+export const ReviewChanges: Story = {
+  args: {
+    threads: [{ ...THREADS[0]!, status: "idle", approvals: undefined }]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Changes" }));
+    const panel = within(canvas.getByRole("region", { name: "Changes" }));
+    await expect(
+      panel.getByRole("button", { name: /src\/share\/links.ts/ })
+    ).toBeVisible();
+
+    // The second turn only changed the route.
+    await userEvent.click(panel.getByRole("button", { name: /^Show/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Turn 2/ })
+    );
+    await waitFor(() =>
+      expect(
+        panel.queryByRole("button", { name: /src\/share\/links.ts/ })
+      ).toBeNull()
+    );
+
+    const commit = panel.getByRole("button", { name: "Commit" });
+    await expect(commit).toBeDisabled();
+    await userEvent.type(
+      panel.getByRole("textbox", { name: "Commit message" }),
+      "Expire share links"
+    );
+    await userEvent.click(commit);
+    await expect(args.onCommit).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "share-links" }),
+      "Expire share links"
+    );
+    await userEvent.click(await panel.findByRole("button", { name: "Push 3" }));
+    await userEvent.click(panel.getByRole("button", { name: "Create PR" }));
+    await expect(
+      await panel.findByRole("link", { name: /Pull request #128/ })
+    ).toBeVisible();
+  }
+};
+
+/** Rewinding removes a message, and puts its text back in the composer. */
+export const Rewind: Story = {
+  args: {
+    threads: [{ ...THREADS[0]!, status: "idle", approvals: undefined }]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Rewind to here" })[1]!
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Rewind chat and files" })
+    );
+    await expect(args.onRewind).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "share-links" }),
+      expect.objectContaining({ id: "t2" }),
+      { files: true }
+    );
+    await waitFor(() =>
+      expect(canvasElement.querySelector("textarea")).toHaveValue(
+        "Make expired links return a 404, and count visits."
+      )
+    );
+  }
+};
+
+/** Search, and a menu to pin, settle, snooze, fork, archive and delete. */
+export const Organize: Story = {
+  args: { defaultThread: "flaky-test" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const sidebar = within(canvas.getByRole("navigation", { name: "Threads" }));
+    const choose = async (name: RegExp) => {
+      await userEvent.click(
+        sidebar.getByRole("button", { name: /^Options for Fix the flaky/ })
+      );
+      await userEvent.click(await screen.findByRole("button", { name }));
+    };
+
+    await choose(/^Pin$/);
+    await waitFor(() =>
+      expect(
+        within(sidebar.getByRole("group", { name: "Pinned" })).getByRole(
+          "button",
+          { name: /^Fix the flaky/ }
+        )
+      ).toBeVisible()
+    );
+    await choose(/^Settle$/);
+    await expect(
+      await sidebar.findByRole("button", { name: "Settled (2)" })
+    ).toBeVisible();
+
+    // Search also finds settled threads.
+    const search = sidebar.getByRole("textbox", { name: "Search threads" });
+    await userEvent.type(search, "flaky");
+    await waitFor(() =>
+      expect(
+        sidebar.getByRole("button", { name: /^Fix the flaky/ })
+      ).toBeVisible()
+    );
+    await expect(
+      sidebar.queryByRole("button", { name: /^Require login/ })
+    ).toBeNull();
+
+    await choose(/^Delete$/);
+    const dialog = within(await screen.findByRole("alertdialog"));
+    await userEvent.click(dialog.getByRole("button", { name: "Delete" }));
+    await expect(
+      await sidebar.findByText('No threads match "flaky".')
+    ).toBeVisible();
+  }
+};
+
+/** A line to run commands, answer the running one, or stop it. */
+export const InteractiveTerminal: Story = {
+  args: {
+    threads: [{ ...THREADS[0]!, status: "idle", approvals: undefined }]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Terminal" }));
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Command" }),
+      "pnpm dev{Enter}"
+    );
+    await expect(args.onTerminalInput).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "share-links" }),
+      "pnpm dev\n"
+    );
+    const input = await canvas.findByRole("textbox", {
+      name: "Input for pnpm dev"
+    });
+    await userEvent.type(input, "r{Enter}");
+    await expect(args.onTerminalInput).toHaveBeenLastCalledWith(
+      expect.anything(),
+      "r\n"
+    );
+    await userEvent.keyboard("{Control>}c{/Control}");
+    await expect(args.onTerminalInput).toHaveBeenLastCalledWith(
+      expect.anything(),
+      "\x03"
+    );
+    const command = await canvas.findByRole("textbox", { name: "Command" });
+    await userEvent.type(command, "{ArrowUp}{ArrowUp}");
+    await expect(command).toHaveValue("git status --short");
+  }
+};
+
+/** Prompts that start a thread on a schedule. */
+export const ScheduledTasks: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Scheduled tasks" })
+    );
+    await userEvent.click(
+      canvas.getByRole("switch", {
+        name: "Run Update dependencies on schedule"
+      })
+    );
+    await expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "deps", enabled: true })
+    );
+
+    await userEvent.click(canvas.getByRole("button", { name: "New task" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: /Name/ }),
+      "Check links"
+    );
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: /Prompt/ }),
+      "Find broken links in the docs"
+    );
+    await userEvent.click(dialog.getByRole("button", { name: "Add task" }));
+    await waitFor(() =>
+      expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          name: "Check links",
+          prompt: "Find broken links in the docs",
+          projectId: "storefront",
+          repeat: "daily",
+          time: "09:00",
+          enabled: true
+        })
+      )
+    );
+    await expect(
+      await canvas.findByRole("group", { name: "Check links" })
+    ).toBeVisible();
+  }
+};
+
+/** A thread on a device that is offline waits until the relay connects it. */
+export const RemoteRelay: Story = {
+  args: { defaultThread: "disk" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/Build box is offline/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: /^Devices/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Connect Build box" })
+    );
+    await expect(
+      await dialog.findByRole("button", { name: "Disconnect Build box" })
+    ).toBeVisible();
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Pair a device" })
+    );
+    await expect(await dialog.findByText("K7QF-2M9X")).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect(
+      await canvas.findByRole("textbox", { name: "Message" })
+    ).toBeVisible();
+  }
+};
+
+/** A failed action shows why, and the message stays in the composer. */
+export const Failure: Story = {
+  args: {
+    threads: [{ ...THREADS[0]!, status: "idle", approvals: undefined }],
+    onPush: () => Promise.reject(new Error("The remote rejected the push."))
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Changes" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Push 2" }));
+    await expect(
+      await canvas.findByText("The remote rejected the push.")
+    ).toBeVisible();
+  }
+};
+
+export const Empty: Story = {
+  args: { threads: [], schedules: [], devices: [] }
+};

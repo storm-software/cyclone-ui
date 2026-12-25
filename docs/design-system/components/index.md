@@ -241,6 +241,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Confirmation](./confirmation.md) | A request for the person to approve or deny a tool call, and the answer once they give it. |
 | [Agent Approval](./agent-approval.md) | One change an AI agent asks to make, as a row that expands to all of its details with Approve and Reject buttons, or the decision once it is made. |
 | [Agent Approval List](./agent-approval-list.md) | A queue of the changes an AI agent asks to make, where each row expands to all of a request's details with Approve and Reject buttons, or the decision once it is made. |
+| [Agent Threads](./agent-threads.md) | A block for running coding agents side by side: a sidebar of threads, those waiting for you first, with approvals, diffs, a terminal, scheduled tasks, and remote devices. |
 | [Terminal](./terminal.md) | A command an agent ran, with its streaming output, exit code, and copy and clear buttons. |
 | [Run Log](./run-log.md) | A run's status, elapsed time and Stop button, with tabs for its steps and a terminal-style log you can filter by level. |
 | [Subagent](./subagent.md) | A subagent an agent started, with its model, instructions, tool calls and output. |

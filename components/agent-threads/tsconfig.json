@@ -1,0 +1,129 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../dist/out-tsc/components/agent-threads/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "lib": ["ESNext", "DOM"],
+    "ignoreDeprecations": "6.0",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "@nx/react/typings/cssmodule.d.ts",
+      "@nx/react/typings/image.d.ts"
+    ],
+    "outDir": "../../dist/out-tsc/components/agent-threads"
+  },
+  "references": [
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../agent-approval"
+    },
+    {
+      "path": "../alert"
+    },
+    {
+      "path": "../alert-dialog"
+    },
+    {
+      "path": "../attachment"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../chat"
+    },
+    {
+      "path": "../code-block"
+    },
+    {
+      "path": "../container"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../copy-button"
+    },
+    {
+      "path": "../empty"
+    },
+    {
+      "path": "../field"
+    },
+    {
+      "path": "../form"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../input"
+    },
+    {
+      "path": "../modal"
+    },
+    {
+      "path": "../model-selector"
+    },
+    {
+      "path": "../navigation-sidebar"
+    },
+    {
+      "path": "../plan"
+    },
+    {
+      "path": "../prompt-input"
+    },
+    {
+      "path": "../prompt-message"
+    },
+    {
+      "path": "../queue"
+    },
+    {
+      "path": "../scroll-view"
+    },
+    {
+      "path": "../search-input"
+    },
+    {
+      "path": "../select"
+    },
+    {
+      "path": "../switch"
+    },
+    {
+      "path": "../tag"
+    },
+    {
+      "path": "../terminal"
+    },
+    {
+      "path": "../text-area"
+    },
+    {
+      "path": "../time-picker"
+    },
+    {
+      "path": "../trace"
+    },
+    {
+      "path": "../tool"
+    }
+  ],
+  "files": [],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": [
+    "vitest.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.spec.tsx",
+    "src/**/*.test.tsx"
+  ]
+}
