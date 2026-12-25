@@ -1,0 +1,266 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { BodyText } from "@cyclone-ui/body-text";
+import { Calendar, Computer, Edit } from "@cyclone-ui/icons";
+import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
+import { SearchInput } from "@cyclone-ui/search-input";
+import { View } from "@tamagui/core";
+import { useState } from "react";
+import { resolveAgent, ThemedIcon, useAgentThreads } from "./parts";
+import { ThreadMenu } from "./ThreadMenu";
+import type { AgentThread } from "./types";
+import type { AgentThreadsSectionId } from "./utils";
+import { formatAge, getWaitingFor, groupAgentThreads } from "./utils";
+
+const SECTION_LABELS: Record<AgentThreadsSectionId, string> = {
+  waiting: "Needs you",
+  pinned: "Pinned",
+  active: "Active",
+  working: "Working",
+  snoozed: "Snoozed",
+  settled: "Settled",
+  archived: "Archived"
+};
+
+// Out of the way until they are opened, or searched.
+const FOLDED = new Set<AgentThreadsSectionId>([
+  "snoozed",
+  "settled",
+  "archived"
+]);
+
+const WAITING_LABELS = {
+  approval: "Approval",
+  question: "Question",
+  plan: "Plan ready"
+} as const;
+
+/** What a row says at its end: what it waits for, its state, or its age. */
+const getStatus = (thread: AgentThread, now: Date) => {
+  const waitingFor = getWaitingFor(thread);
+
+  return waitingFor
+    ? { label: WAITING_LABELS[waitingFor], theme: "warning" as const }
+    : thread.status === "working"
+      ? { label: "Working", theme: "info" as const }
+      : thread.status === "done"
+        ? { label: "Done", theme: "success" as const }
+        : thread.status === "failed"
+          ? { label: "Failed", theme: "danger" as const }
+          : { label: formatAge(thread.updatedAt, now), theme: undefined };
+};
+
+const ThreadRow = ({
+  thread,
+  active
+}: {
+  thread: AgentThread;
+  active: boolean;
+}) => {
+  const { props, now, open } = useAgentThreads();
+  const status = getStatus(thread, now);
+  const agent = resolveAgent(props.agents, thread.settings.agent);
+  const project = props.projects?.find(item => item.id === thread.projectId);
+  const place = [project?.name ?? "No project", thread.git?.branch]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <View
+      flexDirection="row"
+      alignItems="center"
+      borderRadius="md"
+      paddingRight="md"
+      backgroundColor={
+        active ? "surface-active" : "transparent hover:surface-hovered"
+      }>
+      <View
+        render="button"
+        {...({ type: "button" } as object)}
+        aria-current={active ? "page" : undefined}
+        aria-label={`${thread.title}, ${agent.name}, ${place}, ${status.label}`}
+        flex={1}
+        minWidth={0}
+        gap="xs"
+        paddingVertical="lg"
+        paddingHorizontal="xl"
+        borderWidth={0}
+        borderRadius="md"
+        backgroundColor="transparent"
+        cursor="pointer"
+        outlineStyle="none"
+        boxShadow="none focus-visible:ring-offset"
+        onPress={() => open(thread.id)}>
+        <View flexDirection="row" alignItems="center" gap="lg">
+          <BodyText
+            render="span"
+            size="sm"
+            flex={1}
+            minWidth={0}
+            numberOfLines={1}
+            textAlign="left"
+            color="primary"
+            fontWeight={active ? "semibold" : "medium"}>
+            {thread.title}
+          </BodyText>
+          <BodyText
+            render="span"
+            size="xs"
+            flexShrink={0}
+            theme={status.theme}
+            color={status.theme ? "primary" : "subtle"}>
+            {status.label}
+          </BodyText>
+        </View>
+        <View flexDirection="row" alignItems="center" gap="md">
+          <ThemedIcon size={14}>{agent.icon}</ThemedIcon>
+          <BodyText
+            render="span"
+            size="xs"
+            flex={1}
+            minWidth={0}
+            numberOfLines={1}
+            textAlign="left"
+            color="subtle">
+            {place}
+          </BodyText>
+        </View>
+      </View>
+      <ThreadMenu thread={thread} />
+    </View>
+  );
+};
+
+/** The threads in their sections, with search, and what else can be opened. */
+export const Sidebar = ({
+  activeId,
+  onOpenSchedules,
+  schedulesOpen,
+  onOpenDevices
+}: {
+  activeId: string | null;
+  onOpenSchedules: () => void;
+  schedulesOpen: boolean;
+  onOpenDevices: () => void;
+}) => {
+  const { props, now, open } = useAgentThreads();
+  const { threads, projects, schedules, devices, onCreateThread } = props;
+  const [query, setQuery] = useState("");
+  const search = query.trim().toLocaleLowerCase();
+  const found = search
+    ? threads.filter(thread =>
+        [
+          thread.title,
+          thread.git?.branch,
+          projects?.find(item => item.id === thread.projectId)?.name
+        ].some(text => text?.toLocaleLowerCase().includes(search))
+      )
+    : threads;
+  const sections = groupAgentThreads(found, now);
+  const offline = devices?.filter(device => device.status !== "online").length;
+
+  return (
+    <NavigationSidebar aria-label="Threads">
+      <NavigationSidebar.Header gap="lg">
+        {onCreateThread ? (
+          <NavigationSidebar.Item
+            icon={<Edit aria-hidden={true} size={16} color="currentColor" />}
+            active={activeId === null && !schedulesOpen}
+            onPress={() => open(null)}>
+            New thread
+          </NavigationSidebar.Item>
+        ) : null}
+        <SearchInput
+          size="sm"
+          value={query}
+          onChange={(event: CustomEvent<string>) => setQuery(event.detail)}>
+          <SearchInput.TextBox
+            aria-label="Search threads"
+            placeholder="Search threads"
+          />
+        </SearchInput>
+      </NavigationSidebar.Header>
+      <NavigationSidebar.Body>
+        {sections.map(section => {
+          const label = SECTION_LABELS[section.id];
+          const rows = section.threads.map(thread => (
+            <ThreadRow
+              key={thread.id}
+              thread={thread}
+              active={thread.id === activeId && !schedulesOpen}
+            />
+          ));
+
+          return FOLDED.has(section.id) && !search ? (
+            <NavigationSidebar.Folder
+              key={section.id}
+              label={`${label} (${section.threads.length})`}>
+              {rows}
+            </NavigationSidebar.Folder>
+          ) : (
+            <NavigationSidebar.Group key={section.id} label={label}>
+              {rows}
+            </NavigationSidebar.Group>
+          );
+        })}
+        {sections.length === 0 ? (
+          <BodyText
+            size="sm"
+            color="subtle"
+            paddingHorizontal="xl"
+            role="status">
+            {search ? `No threads match "${query.trim()}".` : "No threads yet."}
+          </BodyText>
+        ) : null}
+      </NavigationSidebar.Body>
+      {schedules || devices ? (
+        <NavigationSidebar.Footer gap="md">
+          {schedules ? (
+            <NavigationSidebar.Item
+              icon={
+                <Calendar aria-hidden={true} size={16} color="currentColor" />
+              }
+              active={schedulesOpen}
+              onPress={onOpenSchedules}>
+              Scheduled tasks
+            </NavigationSidebar.Item>
+          ) : null}
+          {devices ? (
+            <NavigationSidebar.Item
+              icon={
+                <Computer aria-hidden={true} size={16} color="currentColor" />
+              }
+              end={
+                offline ? (
+                  <BodyText render="span" size="xs" color="subtle">
+                    {offline} offline
+                  </BodyText>
+                ) : undefined
+              }
+              onPress={onOpenDevices}>
+              Devices
+            </NavigationSidebar.Item>
+          ) : null}
+        </NavigationSidebar.Footer>
+      ) : null}
+    </NavigationSidebar>
+  );
+};

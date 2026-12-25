@@ -1,0 +1,166 @@
+/* -------------------------------------------------------------------
+
+                   🗲 Storm Software - Cyclone UI
+
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
+
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
+
+ SPDX-License-Identifier:  Apache-2.0
+
+ ------------------------------------------------------------------- */
+
+"use client";
+
+import { BodyText } from "@cyclone-ui/body-text";
+import { Close } from "@cyclone-ui/icons";
+import { InputValue } from "@cyclone-ui/input/InputValue";
+import { ScrollView } from "@cyclone-ui/scroll-view";
+import { Terminal } from "@cyclone-ui/terminal";
+import type { TamaguiElement } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
+import type { KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import {
+  ActionButton,
+  IconButton,
+  PaneHeader,
+  PaneTitle,
+  useAgentThreads
+} from "./parts";
+import type { AgentThread } from "./types";
+
+const NO_COMMANDS: NonNullable<AgentThread["terminal"]> = [];
+
+/**
+ * The thread's shell: each command with its output, and a line to type the
+ * next one, or to answer the one that runs.
+ */
+export const TerminalPanel = ({
+  thread,
+  onClose
+}: {
+  thread: AgentThread;
+  onClose: () => void;
+}) => {
+  const { props, run } = useAgentThreads();
+  const { onTerminalInput } = props;
+  const commands = thread.terminal ?? NO_COMMANDS;
+  const last = commands.at(-1);
+  const running = last !== undefined && last.exitCode === undefined;
+  const [text, setText] = useState("");
+  // How far back the arrow keys are: 0 is the line being typed.
+  const historyRef = useRef(0);
+  const scrollRef = useRef<TamaguiElement>(null);
+
+  // Keeps the latest output and the input line in view.
+  useLayoutEffect(() => {
+    const scroller = scrollRef.current as HTMLElement | null;
+    if (isWeb && scroller) scroller.scrollTop = scroller.scrollHeight;
+  }, [commands]);
+
+  const send = async () => {
+    const line = text;
+    historyRef.current = 0;
+    setText("");
+    // Puts the line back, unless another was typed since.
+    if (!(await run(() => onTerminalInput?.(thread, `${line}\n`)))) {
+      setText(current => current || line);
+    }
+  };
+  const interrupt = () => onTerminalInput?.(thread, "\x03");
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing) return;
+    const input = event.currentTarget;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      void send();
+    } else if (
+      event.key === "c" &&
+      event.ctrlKey &&
+      // Ctrl+C copies a selection.
+      input.selectionStart === input.selectionEnd
+    ) {
+      event.preventDefault();
+      setText("");
+      void run(interrupt);
+    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      historyRef.current = Math.min(
+        Math.max(historyRef.current + (event.key === "ArrowUp" ? 1 : -1), 0),
+        commands.length
+      );
+      setText(
+        historyRef.current === 0
+          ? ""
+          : (commands.at(-historyRef.current)?.command ?? "")
+      );
+    }
+  };
+
+  return (
+    <>
+      <PaneHeader minHeight={44}>
+        <PaneTitle>Terminal</PaneTitle>
+        {running ? (
+          <ActionButton onAction={interrupt}>Stop command</ActionButton>
+        ) : null}
+        <IconButton label="Close terminal" onPress={onClose}>
+          <Close />
+        </IconButton>
+      </PaneHeader>
+      <ScrollView
+        ref={scrollRef as never}
+        flex={1}
+        minHeight={0}
+        role="log"
+        aria-label="Terminal output"
+        tabIndex={0}>
+        <View padding="3xl" gap="xl">
+          {commands.map(command => (
+            <Terminal
+              key={command.id}
+              defaultOpen={true}
+              command={command.command}
+              output={command.output}
+              exitCode={command.exitCode}
+              isStreaming={command.exitCode === undefined}
+            />
+          ))}
+        </View>
+      </ScrollView>
+      <View
+        flexDirection="row"
+        alignItems="center"
+        flexShrink={0}
+        paddingLeft="3xl"
+        borderTopWidth={1}
+        borderTopColor="hairline focus-within:primary">
+        <BodyText aria-hidden={true} fontFamily="code" color="subtle">
+          {running ? ">" : "$"}
+        </BodyText>
+        <InputValue
+          aria-label={running ? `Input for ${last.command}` : "Command"}
+          placeholder={running ? "Type to answer the command" : "Run a command"}
+          placeholderTextColor="primary-disabled"
+          fontFamily="code"
+          autoCapitalize="none"
+          spellCheck={false}
+          paddingVertical="xl"
+          value={text}
+          onChange={(event: CustomEvent<string>) => setText(event.detail)}
+          {...(isWeb
+            ? ({ autoCorrect: "off", onKeyDown: handleKeyDown } as object)
+            : { onSubmitEditing: () => void send() })}
+        />
+      </View>
+    </>
+  );
+};

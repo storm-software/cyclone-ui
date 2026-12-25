@@ -1,0 +1,342 @@
+---
+title: Agent Threads
+description: A block for running coding agents side by side, with a sidebar of threads that lists those waiting for you first, approvals, questions, and plans to answer, a composer that queues or steers messages, diffs with commit and pull request buttons, a terminal, scheduled tasks, and remote devices.
+documentType: reference
+tags: [component, ai, agent, threads, coding, block]
+component:
+  name: agent-threads
+  package: "@cyclone-ui/agent-threads"
+  stories:
+    - title: Blocks/AgentThreads
+      file: components/agent-threads/src/AgentThreads.stories.tsx
+---
+
+# Agent Threads
+
+`AgentThreads` is a workspace for coding agents such as Claude Code, Codex, Cursor, and OpenCode. A sidebar lists the threads in sections, and the open thread shows its turns above a composer. The diff and an interactive terminal open in panels beside and under it.
+
+It is the user interface only. It doesn't start agents, run commands, or change your data: you pass the threads, and its callbacks reach your server.
+
+`AgentThreads` fills its container, which must have a height. On small screens a menu button opens the sidebar over the thread, and the diff covers it.
+
+## Installation
+
+Copy the component into your project with the [Cyclone UI CLI](../../packages/cli.md), then install the packages that it adds:
+
+```bash
+pnpm exec cyclone-ui add agent-threads
+pnpm install
+```
+
+- **Files:** `AgentThreads.tsx`, `Changes.tsx`, `Composer.tsx`, `Devices.tsx`, `NewThread.tsx`, `Requests.tsx`, `Schedules.tsx`, `Sidebar.tsx`, `TerminalPanel.tsx`, `ThreadMenu.tsx`, `Transcript.tsx`, `parts.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/agent-threads/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Plan](./plan.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Queue](./queue.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
+- **Adds to `package.json`:** `@tamagui/core`, `@tamagui/helpers-tamagui`, and `@tamagui/use-controllable-state`.
+
+## Import
+
+```tsx
+import { AgentThreads } from "@cyclone-ui/agent-threads"
+import type {
+  AgentThread,
+  AgentThreadsAgent,
+  AgentThreadsProject
+} from "@cyclone-ui/agent-threads"
+```
+
+## Usage
+
+Pass the threads, and the agents and projects a new one can use. Update `threads` from the callbacks: the component keeps only what is on screen, such as the open thread, the panels, and text that isn't sent yet.
+
+```tsx
+const agents: AgentThreadsAgent[] = [
+  {
+    id: "claude-code",
+    models: [{ id: "claude-opus-5-6", name: "Opus 5.6" }],
+    efforts: [
+      { id: "medium", name: "Medium" },
+      { id: "high", name: "High" }
+    ]
+  },
+  { id: "codex", models: [{ id: "gpt-5", name: "GPT-5" }] }
+]
+
+;<View height={860}>
+  <AgentThreads
+    threads={threads}
+    agents={agents}
+    projects={[{ id: "app", name: "app", path: "~/code/app", git: true }]}
+    onCreateThread={draft => api.createThread(draft)}
+    onSend={(thread, message, delivery) =>
+      api.send(thread.id, message, delivery)
+    }
+    onStop={thread => api.stop(thread.id)}
+    onApprovalDecision={(thread, request, approved) =>
+      api.decide(thread.id, request.id, approved)
+    }
+  />
+</View>
+```
+
+A control shows only when its callback is set, so leave out what your server can't do. When a callback's promise rejects, the error's message shows above the composer.
+
+### Sections
+
+Each thread is in one section, the first that fits:
+
+| Section   | Threads                                                                  |
+| --------- | ------------------------------------------------------------------------ |
+| Archived  | `archived`                                                               |
+| Needs you | A pending approval, a question, or a plan. Also when snoozed or settled. |
+| Snoozed   | `snoozedUntil` is in the future                                          |
+| Settled   | `settled`                                                                |
+| Pinned    | `pinned`                                                                 |
+| Working   | `status` is `working`                                                    |
+| Active    | The rest                                                                 |
+
+Needs you is listed first, then Pinned, Active, Working, Snoozed, Settled, and Archived. The last three are folded, but search finds their threads.
+
+### Sending while the agent works
+
+`onSend` says how to deliver a message. `start` begins a turn. While `status` is `working`, Enter sends `queue`, which waits for the turn to end, and Steer or Ctrl+Enter sends `steer`, which joins it. Steer shows only for agents that support it: Claude Code, Codex, and agents with `canSteer`.
+
+### Changes and Git
+
+The Changes panel shows `git.changes`, the whole branch, or the `changes` of one turn. Each file takes a unified diff in `patch`. Commit needs `git.uncommitted` and a message, Push needs `git.unpushed`, and Create PR turns into a link once `git.pullRequest` is set.
+
+### Rewind and fork
+
+Rewind asks whether to go back in the chat only, or to restore the files too, then calls `onRewind` with `{ files }`. The message's text returns to the composer. Fork copies a thread up to a turn: return the new thread's id from `onFork` to open it.
+
+### Terminal
+
+`onTerminalInput` receives each line with its newline, or `\x03` for Ctrl+C. Add commands and their output to the thread's `terminal`; one without an `exitCode` is running, and gets the next line. The up and down arrows go through earlier commands.
+
+It works line by line, so full-screen programs such as `vim` need a terminal emulator.
+
+### Devices and scheduled tasks
+
+Pass `devices` and give each project a `deviceId`. A thread on a device that isn't `online` can be read, but not answered, until the device connects. `schedules` adds a page of prompts that start a thread on a schedule.
+
+## Accessibility
+
+- The sidebar is a navigation landmark, and the open thread has `aria-current="page"`. Each row's name includes its agent, project, branch, and state.
+- State is always written out, not only shown as a color.
+- The terminal's output is a log, so screen readers announce new lines.
+- Errors are announced as alerts.
+- Delete and rewind ask first.
+
+## Examples
+
+The examples are the stories in [`AgentThreads.stories.tsx`](../../../components/agent-threads/src/AgentThreads.stories.tsx).
+
+## Props
+
+`AgentThreads` accepts the `View` props except `children`, and these props:
+
+| Prop                      | Type                                                                                                         | Default  | Description                                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `threads`                 | `AgentThread[]`                                                                                              | Required | The threads, in any order.                                                                                                                              |
+| `agents`                  | `AgentThreadsAgent[]`                                                                                        | Required | The agents a thread can run.                                                                                                                            |
+| `projects`                | `AgentThreadsProject[]`                                                                                      | None     | The folders threads can work in.                                                                                                                        |
+| `thread`                  | `string \| null`                                                                                             | None     | The open thread's id, or `null` for the new thread page.                                                                                                |
+| `defaultThread`           | `string \| null`                                                                                             | None     | The thread open at first when uncontrolled. Defaults to the first in the list.                                                                          |
+| `onThreadChange`          | `(thread: string \| null) => void`                                                                           | None     | Called with the id of the thread that opens.                                                                                                            |
+| `onCreateThread`          | `(draft: AgentThreadDraft) => string \| void \| Promise<string \| void>`                                     | None     | Shows New thread. Return the thread's id to open it. A rejected promise keeps the message in the composer.                                              |
+| `onAddProject`            | `() => void`                                                                                                 | None     | Shows Add project in the new thread's project menu.                                                                                                     |
+| `onSend`                  | `(thread: AgentThread, message: AgentThreadMessage, delivery: AgentThreadDelivery) => void \| Promise<void>` | None     | Shows the composer. A rejected promise keeps the message in it.                                                                                         |
+| `onStop`                  | `(thread: AgentThread) => void \| Promise<void>`                                                             | None     | Stops the turn in progress.                                                                                                                             |
+| `onQueuedSteer`           | `(thread: AgentThread, message: AgentThreadQueuedMessage) => void \| Promise<void>`                          | None     | Sends a queued message into the turn in progress.                                                                                                       |
+| `onQueuedRemove`          | `(thread: AgentThread, message: AgentThreadQueuedMessage) => void \| Promise<void>`                          | None     | Removes a queued message, also to edit it: its text goes back to the composer.                                                                          |
+| `onSettingsChange`        | `(thread: AgentThread, settings: AgentThreadSettings) => void \| Promise<void>`                              | None     | Changes a thread's model, effort, permissions or plan mode.                                                                                             |
+| `onApprovalDecision`      | `(thread: AgentThread, request: AgentApprovalRequest, approved: boolean) => void \| Promise<void>`           | None     | Allows or denies a command or an edit.                                                                                                                  |
+| `onQuestionAnswer`        | `(thread: AgentThread, question: AgentThreadQuestion, answers: string[]) => void \| Promise<void>`           | None     | Answers a question with the picked options, and any typed answer.                                                                                       |
+| `onPlanDecision`          | `(thread: AgentThread, plan: AgentThreadPlan, approved: boolean) => void \| Promise<void>`                   | None     | Approves or rejects a plan.                                                                                                                             |
+| `onCommit`                | `(thread: AgentThread, message: string) => void \| Promise<void>`                                            | None     | Commits the changes.                                                                                                                                    |
+| `onPush`                  | `(thread: AgentThread) => void \| Promise<void>`                                                             | None     | Pushes the commits.                                                                                                                                     |
+| `onCreatePullRequest`     | `(thread: AgentThread) => void \| Promise<void>`                                                             | None     | Opens a pull request.                                                                                                                                   |
+| `onRewind`                | `(thread: AgentThread, turn: AgentThreadTurn, options: { files: boolean }) => void \| Promise<void>`         | None     | Goes back to before `turn`: removes it and those after it from the chat and, with `files`, restores the files too. Its message returns to the composer. |
+| `onFork`                  | `(thread: AgentThread, turn?: AgentThreadTurn) => string \| void \| Promise<string \| void>`                 | None     | Copies a thread up to and including `turn`, or all of it.                                                                                               |
+| `onPinnedChange`          | `(thread: AgentThread, pinned: boolean) => void \| Promise<void>`                                            | None     | Pins or unpins a thread.                                                                                                                                |
+| `onSettledChange`         | `(thread: AgentThread, settled: boolean) => void \| Promise<void>`                                           | None     | Settles a thread, or brings it back.                                                                                                                    |
+| `onSnooze`                | `(thread: AgentThread, until: Date \| null) => void \| Promise<void>`                                        | None     | Snoozes a thread until a time, or wakes it with `null`.                                                                                                 |
+| `onArchivedChange`        | `(thread: AgentThread, archived: boolean) => void \| Promise<void>`                                          | None     | Archives or unarchives a thread.                                                                                                                        |
+| `onDelete`                | `(thread: AgentThread) => void \| Promise<void>`                                                             | None     | Called once the user confirms.                                                                                                                          |
+| `onTerminalInput`         | `(thread: AgentThread, data: string) => void \| Promise<void>`                                               | None     | Shows the terminal. Called with what the user types: a line ending in a newline, for the shell or the running command, or `\x03` for Ctrl+C.            |
+| `onTranscribe`            | `(audio: Blob) => string \| Promise<string>`                                                                 | None     | Shows a microphone button in the composers, and turns the recorded speech into text.                                                                    |
+| `schedules`               | `AgentThreadSchedule[]`                                                                                      | None     | The scheduled tasks. Shows Scheduled tasks in the sidebar.                                                                                              |
+| `onScheduleSave`          | `(schedule: Omit<AgentThreadSchedule, "id"> & { id?: string }) => void \| Promise<void>`                     | None     | Adds a scheduled task (without an `id`), or saves a changed one.                                                                                        |
+| `onScheduleRun`           | `(schedule: AgentThreadSchedule) => void \| Promise<void>`                                                   | None     | Runs a scheduled task now.                                                                                                                              |
+| `onScheduleDelete`        | `(schedule: AgentThreadSchedule) => void \| Promise<void>`                                                   | None     | Deletes a scheduled task, once the user confirms.                                                                                                       |
+| `devices`                 | `AgentThreadsDevice[]`                                                                                       | None     | The machines threads run on. Shows Devices in the sidebar.                                                                                              |
+| `onDeviceConnectedChange` | `(device: AgentThreadsDevice, connected: boolean) => void \| Promise<void>`                                  | None     | Connects or disconnects a device that uses the relay.                                                                                                   |
+| `onPairDevice`            | `() => string \| Promise<string>`                                                                            | None     | Shows Pair a device. Resolves to a one-time code to enter on the other device.                                                                          |
+| `fullScreen`              | `boolean \| MediaQueryKey`                                                                                   | `false`  | Fills the page edge to edge: drops the border and rounded corners. A media query key, such as `"max-md"`, does so only under that query.                |
+
+### AgentThreadsAgent
+
+| Prop          | Type                                                                  | Default  | Description                                                                                                                         |
+| ------------- | --------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | `"claude-code" \| "codex" \| "cursor" \| "opencode" \| (string & {})` | Required | `claude-code`, `codex`, `cursor` and `opencode` come with a name and an icon, and the first two can be steered. Other ids work too. |
+| `name`        | `string`                                                              | None     | Defaults to the known agent's name, then the `id`.                                                                                  |
+| `icon`        | `ReactNode`                                                           | None     | Defaults to the known agent's icon.                                                                                                 |
+| `models`      | `AgentThreadsOption[]`                                                | Required | Its models.                                                                                                                         |
+| `efforts`     | `AgentThreadsOption[]`                                                | None     | The effort levels it offers. Without any, the effort menu is hidden.                                                                |
+| `permissions` | `AgentThreadsPermission[]`                                            | None     | The permission modes it supports. Defaults to all of them.                                                                          |
+| `canSteer`    | `boolean`                                                             | None     | Whether a message can join the turn in progress.                                                                                    |
+
+### AgentThreadSettings
+
+| Prop         | Type                     | Default  | Description                                                            |
+| ------------ | ------------------------ | -------- | ---------------------------------------------------------------------- |
+| `agent`      | `string`                 | Required | The agent's `id`.                                                      |
+| `model`      | `string`                 | Required | The model's `id`.                                                      |
+| `effort`     | `string`                 | None     | The effort's `id`. Without one, the agent uses its default.            |
+| `permission` | `AgentThreadsPermission` | Required | What it may do without asking.                                         |
+| `plan`       | `boolean`                | Required | Plan mode: the agent proposes a plan, and waits before changing files. |
+
+### AgentThreadsProject
+
+| Prop       | Type      | Default  | Description                                                          |
+| ---------- | --------- | -------- | -------------------------------------------------------------------- |
+| `id`       | `string`  | Required | A unique id.                                                         |
+| `name`     | `string`  | Required | The name shown.                                                      |
+| `path`     | `string`  | None     | The folder's path, shown under its name.                             |
+| `deviceId` | `string`  | None     | The `id` of the device it is on.                                     |
+| `git`      | `boolean` | None     | Whether threads can have their own worktree: it is a Git repository. |
+
+### AgentThreadsDevice
+
+| Prop     | Type                                    | Default  | Description                                                         |
+| -------- | --------------------------------------- | -------- | ------------------------------------------------------------------- |
+| `id`     | `string`                                | Required | A unique id.                                                        |
+| `name`   | `string`                                | Required | The name shown.                                                     |
+| `status` | `"online" \| "connecting" \| "offline"` | Required | Its state.                                                          |
+| `relay`  | `boolean`                               | None     | Whether it is reached through the remote relay instead of directly. |
+
+### AgentThread
+
+| Prop           | Type                                        | Default  | Description                                                                                                                                      |
+| -------------- | ------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`           | `string`                                    | Required | A unique id.                                                                                                                                     |
+| `title`        | `string`                                    | Required | The title.                                                                                                                                       |
+| `projectId`    | `string`                                    | None     | The project's `id`. Without one, the thread has no folder.                                                                                       |
+| `settings`     | `AgentThreadSettings`                       | Required | How its agent runs.                                                                                                                              |
+| `status`       | `"idle" \| "working" \| "done" \| "failed"` | Required | `working` from a message until the end of its turn, also while the agent waits for an answer. `done` and `failed` stay until the thread is read. |
+| `updatedAt`    | `AgentThreadsDate`                          | Required | When it last changed.                                                                                                                            |
+| `worktree`     | `boolean`                                   | None     | Whether it has its own Git worktree.                                                                                                             |
+| `git`          | `AgentThreadGit`                            | None     | The state of its branch.                                                                                                                         |
+| `turns`        | `AgentThreadTurn[]`                         | Required | The turns, oldest first.                                                                                                                         |
+| `approvals`    | `AgentApprovalRequest[]`                    | None     | Commands and edits the agent asks to make. Pending ones wait for you.                                                                            |
+| `questions`    | `AgentThreadQuestion[]`                     | None     | Questions that wait for an answer.                                                                                                               |
+| `plan`         | `AgentThreadPlan`                           | None     | A plan that waits for a review.                                                                                                                  |
+| `queue`        | `AgentThreadQueuedMessage[]`                | None     | Messages that wait for the turn in progress to end.                                                                                              |
+| `terminal`     | `AgentThreadCommand[]`                      | None     | The commands run in its terminal.                                                                                                                |
+| `pinned`       | `boolean`                                   | None     | Whether it is pinned.                                                                                                                            |
+| `settled`      | `boolean`                                   | None     | Finished: out of the way, but still searchable.                                                                                                  |
+| `snoozedUntil` | `AgentThreadsDate`                          | None     | Hidden until this time, or until the agent needs an answer.                                                                                      |
+| `archived`     | `boolean`                                   | None     | Whether it is archived.                                                                                                                          |
+
+### AgentThreadTurn
+
+| Prop       | Type                      | Default  | Description                                                                                                                                         |
+| ---------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`       | `string`                  | Required | A unique id.                                                                                                                                        |
+| `prompt`   | `string`                  | Required | The person's message.                                                                                                                               |
+| `files`    | `PromptInputFile[]`       | None     | The attached files.                                                                                                                                 |
+| `sentAt`   | `AgentThreadsDate`        | Required | When it was sent.                                                                                                                                   |
+| `activity` | `ReactNode`               | None     | What the agent did, such as `Tool`, `Terminal`, `Reasoning` or `Subagent` lines. It shows while the agent works, then folds under "Worked for 20s". |
+| `duration` | `number`                  | None     | How long the turn took, in milliseconds, once it is done.                                                                                           |
+| `response` | `ReactNode`               | None     | The agent's reply. A string is shown as text that keeps its line breaks.                                                                            |
+| `changes`  | `AgentThreadFileChange[]` | None     | The files the turn changed.                                                                                                                         |
+
+### AgentThreadFileChange
+
+| Prop           | Type                                              | Default  | Description                                                  |
+| -------------- | ------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| `path`         | `string`                                          | Required | The path.                                                    |
+| `previousPath` | `string`                                          | None     | The path before a rename.                                    |
+| `status`       | `"added" \| "modified" \| "deleted" \| "renamed"` | None     | Defaults to `modified`.                                      |
+| `additions`    | `number`                                          | Required | How many lines were added.                                   |
+| `deletions`    | `number`                                          | Required | How many lines were removed.                                 |
+| `patch`        | `string`                                          | None     | The file's unified diff. Without one, the file doesn't open. |
+
+### AgentThreadQuestion
+
+| Prop       | Type                                        | Default  | Description                            |
+| ---------- | ------------------------------------------- | -------- | -------------------------------------- |
+| `id`       | `string`                                    | Required | A unique id.                           |
+| `question` | `string`                                    | Required | The question.                          |
+| `options`  | `{ label: string; description?: string }[]` | None     | The options to pick.                   |
+| `multiple` | `boolean`                                   | None     | Whether several options can be picked. |
+
+### AgentThreadPlan
+
+| Prop      | Type        | Default  | Description                                    |
+| --------- | ----------- | -------- | ---------------------------------------------- |
+| `id`      | `string`    | Required | A unique id.                                   |
+| `title`   | `string`    | Required | The title.                                     |
+| `steps`   | `string[]`  | Required | The steps, in order.                           |
+| `details` | `ReactNode` | None     | More about it, such as risks, under the steps. |
+
+### AgentThreadQueuedMessage
+
+| Prop    | Type                | Default  | Description         |
+| ------- | ------------------- | -------- | ------------------- |
+| `id`    | `string`            | Required | A unique id.        |
+| `text`  | `string`            | Required | The text.           |
+| `files` | `PromptInputFile[]` | None     | The attached files. |
+
+### AgentThreadGit
+
+| Prop          | Type                              | Default  | Description                                                        |
+| ------------- | --------------------------------- | -------- | ------------------------------------------------------------------ |
+| `branch`      | `string`                          | Required | The current branch.                                                |
+| `base`        | `string`                          | None     | The branch it is compared to, and a pull request would merge into. |
+| `changes`     | `AgentThreadFileChange[]`         | None     | Every change against `base`, which the Changes panel opens with.   |
+| `uncommitted` | `boolean`                         | None     | Whether there is something to commit.                              |
+| `unpushed`    | `number`                          | None     | How many commits there are to push.                                |
+| `pullRequest` | `{ number: number; url: string }` | None     | The branch's open pull request.                                    |
+
+### AgentThreadCommand
+
+| Prop       | Type     | Default  | Description                                                 |
+| ---------- | -------- | -------- | ----------------------------------------------------------- |
+| `id`       | `string` | Required | A unique id.                                                |
+| `command`  | `string` | Required | The command.                                                |
+| `output`   | `string` | Required | Its output so far.                                          |
+| `exitCode` | `number` | None     | The exit code. While there is none, the command is running. |
+
+### AgentThreadSchedule
+
+| Prop        | Type                                            | Default  | Description                                         |
+| ----------- | ----------------------------------------------- | -------- | --------------------------------------------------- |
+| `id`        | `string`                                        | Required | A unique id.                                        |
+| `name`      | `string`                                        | Required | The name shown.                                     |
+| `prompt`    | `string`                                        | Required | The prompt.                                         |
+| `projectId` | `string`                                        | None     | The project's `id`.                                 |
+| `settings`  | `AgentThreadSettings`                           | Required | How its agent runs.                                 |
+| `repeat`    | `"hourly" \| "daily" \| "weekdays" \| "weekly"` | Required | `weekly` runs on `weekday`.                         |
+| `time`      | `string`                                        | None     | When it runs, as `HH:mm`. Not used by `hourly`.     |
+| `weekday`   | `number`                                        | None     | The day a `weekly` task runs, from 0 (Sunday) to 6. |
+| `enabled`   | `boolean`                                       | Required | Whether it runs.                                    |
+| `nextRunAt` | `AgentThreadsDate`                              | None     | When it runs next.                                  |
+
+### AgentThreadDraft
+
+| Prop        | Type                  | Default  | Description                              |
+| ----------- | --------------------- | -------- | ---------------------------------------- |
+| `projectId` | `string`              | None     | The project's `id`.                      |
+| `worktree`  | `boolean`             | Required | Whether to create a Git worktree for it. |
+| `settings`  | `AgentThreadSettings` | Required | How its agent runs.                      |
+| `message`   | `AgentThreadMessage`  | Required | The first message.                       |
+
+`approvals` takes the requests of [Agent Approval](./agent-approval.md). `permission` is `supervised` (asks before commands and file changes), `auto-accept-edits` (asks before commands), `auto` (the agent's own review approves routine actions), or `full-access` (never asks).
+
+## Related
+
+- [Agent Approval](./agent-approval.md)
+- [Agent Approval List](./agent-approval-list.md)
+- [Chat](./chat.md)
+- [Chat Client](./chat-client.md)
+- [Prompt Input](./prompt-input.md)
+- [Terminal](./terminal.md)
