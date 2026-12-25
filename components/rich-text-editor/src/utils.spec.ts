@@ -17,7 +17,12 @@
  ------------------------------------------------------------------- */
 
 import { describe, expect, it } from "vitest";
-import { getReadingMinutes, normalizeUrl } from "./utils";
+import {
+  getReadingMinutes,
+  htmlToText,
+  normalizeUrl,
+  textToHtml
+} from "./utils";
 
 describe("getReadingMinutes", () => {
   it("rounds up to whole minutes at 200 words a minute", () => {
@@ -54,5 +59,42 @@ describe("normalizeUrl", () => {
     expect(normalizeUrl("JavaScript:alert(1)")).toBeNull();
     expect(normalizeUrl("data:text/html,<script>")).toBeNull();
     expect(normalizeUrl("   ")).toBeNull();
+  });
+});
+
+describe("htmlToText", () => {
+  it("puts blocks and line breaks on their own lines", () => {
+    expect(
+      htmlToText(
+        "<h1>Title</h1><p>One<br>two</p><ul><li><p>a</p></li><li><p>b</p></li></ul>"
+      )
+    ).toBe("Title\nOne\ntwo\n• a\n• b");
+  });
+
+  it("drops what isn't text", () => {
+    expect(
+      htmlToText(
+        "<style>p{color:red}</style><!-- note --><script>x()</script><p>Hi</p>"
+      )
+    ).toBe("Hi");
+  });
+
+  it("decodes entities once", () => {
+    expect(htmlToText("<p>a &lt;b&gt; &amp;amp;</p>")).toBe("a <b> &amp;");
+  });
+});
+
+describe("textToHtml", () => {
+  it("escapes the text and round-trips through htmlToText", () => {
+    const text = "Hi <Ana> & co\n\nSee you";
+
+    expect(textToHtml(text)).toBe(
+      "<p>Hi &lt;Ana&gt; &amp; co</p><p></p><p>See you</p>"
+    );
+    expect(htmlToText(textToHtml(text))).toBe(text);
+  });
+
+  it("is empty without text", () => {
+    expect(textToHtml(" \n ")).toBe("");
   });
 });

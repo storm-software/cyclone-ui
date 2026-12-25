@@ -81,10 +81,10 @@ import {
   EmailClientOverline,
   EmailClientPicturesContext,
   EmailClientSecurityLevelContext,
-  EmailClientSplitter,
   getFolderIcon,
   getFrameEdges
 } from "./parts";
+import { EmailClientSplitter } from "./Splitter";
 import { Settings } from "./Settings";
 import { Thread } from "./Thread";
 import type {

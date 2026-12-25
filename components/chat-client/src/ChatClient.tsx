@@ -66,10 +66,16 @@ import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import { UserPicker } from "@cyclone-ui/user-picker";
 import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import type { MediaQueryKey, ViewProps } from "@tamagui/core";
-import { Text, useMedia, View, withStaticProperties } from "@tamagui/core";
+import {
+  isWeb,
+  Text,
+  useMedia,
+  View,
+  withStaticProperties
+} from "@tamagui/core";
 import { Image } from "@tamagui/image";
 import { useControllableState } from "@tamagui/use-controllable-state";
-import type { KeyboardEvent, PointerEvent, ReactNode, RefObject } from "react";
+import type { KeyboardEvent, ReactNode, RefObject } from "react";
 import {
   createContext,
   Fragment,
@@ -80,7 +86,8 @@ import {
   useRef,
   useState
 } from "react";
-import { flushSync } from "react-dom";
+import { CHAT_CLIENT_PANEL_SIZES } from "./panels";
+import { Splitter } from "./Splitter";
 import type {
   ChatClientAuthor,
   ChatClientMessage,
@@ -625,15 +632,6 @@ const ComposerTools = ({ editing }: { editing: boolean }) => {
   );
 };
 
-/**
- * The resizable panels' sizes in pixels: the sidebar's width and the
- * composer's height (its least is the composer's own height, with one line).
- */
-const CHAT_CLIENT_PANEL_SIZES = {
-  sidebar: { initial: 272, min: 200, max: 400 },
-  composer: { initial: 55, min: 55, max: 480 }
-} as const;
-
 /** The messages' least height, above a resized composer. */
 const MESSAGES_MIN_HEIGHT = 160;
 
@@ -643,192 +641,6 @@ const MAIN_MIN_WIDTH = 360;
 /** An open thread's width beside the messages, and its least. */
 const THREAD_WIDTH = 380;
 const THREAD_MIN_WIDTH = 300;
-
-const RESIZE_STEP = 16;
-
-const clamp = (size: number, min: number, max: number) =>
-  Math.round(Math.min(Math.max(size, min), Math.max(min, max)));
-
-/**
- * The largest the panel can get: its maximum, or less where its flexible
- * neighbors (the main column, or the messages) would get smaller than their
- * own minimum.
- */
-const getMaxSize = (panel: HTMLElement, max: number, vertical: boolean) => {
-  let room = 0;
-  for (const sibling of panel.parentElement?.children ?? []) {
-    const style = getComputedStyle(sibling);
-    if (sibling !== panel && Number(style.flexGrow) > 0) {
-      room += vertical
-        ? (sibling as HTMLElement).offsetHeight -
-          (Number.parseFloat(style.minHeight) || 0)
-        : (sibling as HTMLElement).offsetWidth -
-          (Number.parseFloat(style.minWidth) || 0);
-    }
-  }
-  const current = vertical ? panel.offsetHeight : panel.offsetWidth;
-
-  return Math.min(max, current + Math.max(0, room));
-};
-
-interface SplitterDrag {
-  pointerId: number;
-  panel: HTMLElement;
-  start: number;
-  startSize: number;
-  max: number;
-  size: number;
-}
-
-interface SplitterProps {
-  /** The sidebar's right edge, or the composer's top edge. */
-  panel: keyof typeof CHAT_CLIENT_PANEL_SIZES;
-  /** The accessible name, such as "Resize sidebar". */
-  label: string;
-  size: number;
-  onSizeChange: (size: number) => void;
-}
-
-/**
- * The handle on a panel's edge that resizes it by dragging, or with the arrow
- * keys, Home and End. Render it in the panel, which must be positioned. While
- * dragging, it sizes the panel itself, so the panel's content doesn't
- * re-render on every move; the size is committed on release.
- */
-const Splitter = ({ panel, label, size, onSizeChange }: SplitterProps) => {
-  const { min, max } = CHAT_CLIENT_PANEL_SIZES[panel];
-  // The composer grows upward from its top edge; the sidebar rightward.
-  const vertical = panel === "composer";
-  // The composer only sets its least height, so its text and files never
-  // overflow it.
-  const property = vertical ? "minHeight" : "width";
-  const dragRef = useRef<SplitterDrag | null>(null);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const measure = (element: HTMLElement) =>
-    vertical ? element.offsetHeight : element.offsetWidth;
-
-  const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
-    const element = event.currentTarget;
-    const frame = element.parentElement;
-    if (event.button !== 0 || !frame) {
-      return;
-    }
-    // Stops the drag from selecting text.
-    event.preventDefault();
-    element.setPointerCapture(event.pointerId);
-    dragRef.current = {
-      pointerId: event.pointerId,
-      panel: frame,
-      start: vertical ? event.clientY : event.clientX,
-      // What it shows, which is less than `size` where the window squeezed it.
-      startSize: measure(frame),
-      max: getMaxSize(frame, max, vertical),
-      size: measure(frame)
-    };
-    setDragging(true);
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    const drag = dragRef.current;
-    if (drag?.pointerId !== event.pointerId) {
-      return;
-    }
-    const delta = vertical
-      ? drag.start - event.clientY
-      : event.clientX - drag.start;
-    drag.size = clamp(drag.startSize + delta, min, drag.max);
-    drag.panel.style[property] = `${drag.size}px`;
-  };
-
-  const handlePointerEnd = (event: PointerEvent<HTMLElement>) => {
-    const drag = dragRef.current;
-    if (drag?.pointerId !== event.pointerId) {
-      return;
-    }
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    dragRef.current = null;
-    // A drag that didn't move the panel keeps the size it comes back to when
-    // there's room again.
-    if (drag.size !== drag.startSize) {
-      // The new size must be rendered before the panel's style is handed
-      // back to React, or it would flash back to its old size.
-      // eslint-disable-next-line react-dom/no-flush-sync
-      flushSync(() => onSizeChange(drag.size));
-    }
-    drag.panel.style[property] = "";
-    setDragging(false);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    const frame = event.currentTarget.parentElement;
-    if (!frame) {
-      return;
-    }
-    const current = measure(frame);
-    const grow = vertical ? "ArrowUp" : "ArrowRight";
-    const shrink = vertical ? "ArrowDown" : "ArrowLeft";
-    const next =
-      event.key === grow
-        ? current + RESIZE_STEP
-        : event.key === shrink
-          ? current - RESIZE_STEP
-          : event.key === "Home"
-            ? min
-            : event.key === "End"
-              ? max
-              : undefined;
-    if (next === undefined) {
-      return;
-    }
-    event.preventDefault();
-    onSizeChange(clamp(next, min, getMaxSize(frame, max, vertical)));
-  };
-
-  return (
-    <View
-      role="separator"
-      aria-label={label}
-      aria-orientation={vertical ? "horizontal" : "vertical"}
-      aria-valuenow={size}
-      aria-valuemin={min}
-      aria-valuemax={max}
-      tabIndex={0}
-      position="absolute"
-      zIndex={10}
-      // Centered on the edge: the gap between the sidebar and the messages,
-      // or between the messages and the composer.
-      {...(vertical
-        ? { top: -2, left: 0, right: 0, height: 11, cursor: "ns-resize" }
-        : { top: 0, bottom: 0, right: -5, width: 9, cursor: "ew-resize" })}
-      alignItems="center"
-      justifyContent="center"
-      // The primary line shows focus instead of the browser's ring.
-      outlineStyle="none"
-      style={{ touchAction: "none" }}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
-      onKeyDown={handleKeyDown}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}>
-      <View
-        {...(vertical
-          ? { height: 2, width: "100%" }
-          : { width: 2, height: "100%" })}
-        backgroundColor={
-          hovered || focused || dragging ? "primary" : "transparent"
-        }
-      />
-    </View>
-  );
-};
 
 /** The channel's composer, or the open thread's. */
 type ComposerPlace = "main" | "thread";
@@ -912,7 +724,8 @@ const ReplyQuote = ({
     <View
       render="button"
       {...({ type: "button" } as object)}
-      disabled={!parent}
+      // Native can't look up the message's row to scroll to it.
+      disabled={!parent || !isWeb}
       aria-label={parent ? `Reply to ${parent.author.name}: ${text}` : text}
       flexDirection="row"
       alignItems="center"
@@ -1070,8 +883,13 @@ const MessageRow = ({ message, place }: MessageRowProps) => {
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={(event: { currentTarget: Element; relatedTarget: unknown }) =>
-        setFocused(event.currentTarget.contains(event.relatedTarget as Node))
-      }>
+        setFocused(
+          isWeb && event.currentTarget.contains(event.relatedTarget as Node)
+        )
+      }
+      // On the web a tap focuses the row, which shows its actions; a native
+      // view takes no focus.
+      {...(!isWeb && { onPress: () => setHovered(shown => !shown) })}>
       {message.pinned ? (
         <View flexDirection="row" alignItems="center" gap="sm">
           <Text display="flex" color="subtle">
@@ -1501,7 +1319,10 @@ const Composer = ({
     const area = textareaRef.current;
     if (grabFocus && area) {
       area.focus();
-      area.setSelectionRange(area.value.length, area.value.length);
+      // A native text input already puts the cursor at the end.
+      if (isWeb) {
+        area.setSelectionRange(area.value.length, area.value.length);
+      }
     }
   }, [grabFocus, target, textareaRef]);
 
@@ -1630,6 +1451,10 @@ const Confirm = ({
 const FocusFirstField = () => {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
+    // On native it would open the keyboard over the dialog.
+    if (!isWeb) {
+      return;
+    }
     ref.current
       ?.closest('[role="dialog"], dialog')
       // Not a hidden file input, such as an editable avatar's.
@@ -1758,7 +1583,8 @@ const ChannelForm = ({
               Picture
             </BodyText>
             <BodyText size="xs" color="subtle" fontStyle="italic">
-              Shown in place of the #. Press the image to upload one.
+              Shown in place of the #.
+              {isWeb ? " Press the image to upload one." : null}
             </BodyText>
           </View>
           {picture ? (

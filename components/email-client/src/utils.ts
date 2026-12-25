@@ -16,6 +16,11 @@
 
  ------------------------------------------------------------------- */
 
+import {
+  decodeEntities,
+  escapeHtml,
+  htmlToText
+} from "@cyclone-ui/rich-text-editor/utils";
 import { isSameAddress, parseAddress } from "@cyclone-ui/user-picker/utils";
 import { list } from "@stryke/string-format/list";
 import { titleCase } from "@stryke/string-format/title-case";
@@ -146,41 +151,6 @@ export const splitEmailList = (value?: string | null) =>
     .map(entry => entry.trim())
     .filter(Boolean);
 
-/** Escape text for HTML text and attribute positions. */
-export const escapeHtml = (text: string) =>
-  text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-
-// cspell:ignore apos
-
-const ENTITIES: Record<string, string> = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " "
-};
-
-// An email can hold any number, such as `&#99999999;`: U+FFFD, as in browsers.
-const toCharacter = (code: number) =>
-  code <= 0x10ffff ? String.fromCodePoint(code) : "\uFFFD";
-
-const decodeEntities = (text: string) =>
-  text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, entity: string) =>
-    entity[0] === "#"
-      ? toCharacter(
-          entity[1]?.toLowerCase() === "x"
-            ? Number.parseInt(entity.slice(2), 16)
-            : Number(entity.slice(1))
-        )
-      : (ENTITIES[entity.toLowerCase()] ?? match)
-  );
-
 /** An HTML fragment's text on one line, with styles and tags removed. */
 export const stripHtml = (html?: string | null) =>
   decodeEntities(
@@ -190,6 +160,57 @@ export const stripHtml = (html?: string | null) =>
   )
     .replace(/\s+/g, " ")
     .trim();
+
+/** A piece of an email's text, and where it links to. */
+export interface EmailTextPart {
+  text: string;
+  href?: string;
+}
+
+// Marks the links while the tags around them are removed.
+const LINK_MARKS = /[\uE000-\uE002]/g;
+
+/**
+ * An email's HTML as text with its paragraphs and web, email and phone links,
+ * for where the HTML itself can't be shown safely, such as on native.
+ */
+export const getEmailText = (html?: string | null): EmailTextPart[] => {
+  const hrefs: string[] = [];
+  const marked = (html ?? "")
+    .replace(LINK_MARKS, "")
+    .replace(
+      /<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi,
+      (_, attributes: string, content: string) => {
+        const match = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(
+          attributes
+        );
+        const href = decodeEntities(
+          match?.[1] ?? match?.[2] ?? match?.[3] ?? ""
+        ).trim();
+
+        // Any other scheme, such as `javascript:`, stays plain text.
+        return /^(?:https?:\/\/|mailto:|tel:)/i.test(href)
+          ? `\uE000${hrefs.push(href) - 1}\uE001${content}\uE002`
+          : content;
+      }
+    );
+
+  return (
+    htmlToText(marked, "\n\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+      .split(/(\uE000\d+\uE001[^\uE002]*\uE002)/)
+      .map(part => {
+        const link = /^\uE000(\d+)\uE001([^\uE002]*)\uE002$/.exec(part);
+
+        return link
+          ? { text: link[2]!, href: hrefs[Number(link[1])] }
+          : { text: part };
+      })
+      // An image's link has no text.
+      .filter(part => (part.href ? part.text.trim() : part.text))
+  );
+};
 
 // cspell:ignore bgcolor
 // Backgrounds, `bgcolor`, `<font color>` and CSS `color` declarations.
@@ -225,7 +246,7 @@ export const getSnippetText = (html?: string | null, maxLength = 100) => {
   return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
 };
 
-export { isSameAddress, parseAddress };
+export { escapeHtml, isSameAddress, parseAddress };
 
 /** The local part of an address: `john` for `john@example.com`. */
 export const getLocalPart = (value: string) => {
@@ -449,6 +470,9 @@ const splitQuote = (body: string) => {
 
 /** A message body's HTML without the quoted email under it. */
 export const getWrittenText = (body: string) => splitQuote(body)[0];
+
+/** The quoted email under a message body, or `""` without one. */
+export const getQuotedText = (body: string) => splitQuote(body)[1];
 
 /** Replaces what the user wrote above the quote with `html`. */
 export const replaceWrittenText = (body: string, html: string) =>

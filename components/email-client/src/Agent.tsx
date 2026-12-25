@@ -52,9 +52,9 @@ import {
   EmailClientAvatar,
   EmailClientBar,
   EmailClientConfirm,
-  EmailClientIconButton,
-  EmailClientSplitter
+  EmailClientIconButton
 } from "./parts";
+import { EmailClientSplitter } from "./Splitter";
 import { formatListDateTime } from "./utils";
 
 /**

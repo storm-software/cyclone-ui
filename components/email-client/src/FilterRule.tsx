@@ -45,7 +45,7 @@ import { FormApi } from "@cyclone-ui/state/form";
 import { Stepper } from "@cyclone-ui/stepper";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { TamaguiElement } from "@tamagui/core";
-import { View } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import type { ReactNode, RefObject } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -877,7 +877,9 @@ export const FilterRuleDrawer = ({
       open={open}
       onOpenChange={(next: boolean) => {
         if (!next && stepRef.current !== "name") {
-          confirmFocusRef.current = document.activeElement as HTMLElement;
+          if (isWeb) {
+            confirmFocusRef.current = document.activeElement as HTMLElement;
+          }
           discardingRef.current = false;
           setConfirming(true);
           return;
@@ -916,6 +918,11 @@ export const FilterRuleDrawer = ({
           // it would keep the focus the drawer returns to its opener.
           onConfirm={() => {
             discardingRef.current = true;
+            // Native dialogs don't move the focus, so they don't call
+            // `onCloseAutoFocus`.
+            if (!isWeb) {
+              onOpenChange(false);
+            }
           }}
           onCloseAutoFocus={event => {
             event.cancel();

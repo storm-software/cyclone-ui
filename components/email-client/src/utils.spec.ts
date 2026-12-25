@@ -28,7 +28,9 @@ import {
   formatParticipants,
   getComposeValues,
   getDisplayName,
+  getEmailText,
   getFilterRuleStep,
+  getQuotedText,
   getRecipientNames,
   getSnippetText,
   getSourceHeaders,
@@ -422,5 +424,53 @@ describe("AI message helpers", () => {
     expect(toMessageHtml("Hi Ana,\n\nThanks <3\nBest")).toBe(
       "<p>Hi Ana,</p><p>Thanks &lt;3<br>Best</p>"
     );
+  });
+});
+
+describe("getEmailText", () => {
+  it("keeps paragraphs and safe links", () => {
+    expect(
+      getEmailText(
+        '<p>Hi,</p><p>See <a href="https://example.com/?a=1&amp;b=2">the <b>plan</b></a>.</p>'
+      )
+    ).toEqual([
+      { text: "Hi,\n\nSee " },
+      { text: "the plan", href: "https://example.com/?a=1&b=2" },
+      { text: "." }
+    ]);
+  });
+
+  it("never links to an unsafe scheme", () => {
+    for (const href of [
+      "javascript:alert(1)",
+      " JavaScript:alert(1)",
+      "&#106;avascript:alert(1)",
+      "intent://scan/#Intent;end",
+      "file:///etc/hosts"
+    ]) {
+      expect(getEmailText(`<a href="${href}">Pay</a>`)).toEqual([
+        { text: "Pay" }
+      ]);
+    }
+  });
+
+  it("ignores link marks already in the email", () => {
+    expect(getEmailText("<p>\uE0000\uE001Pay\uE002</p>")).toEqual([
+      { text: "0Pay" }
+    ]);
+  });
+
+  it("is empty without a body", () => {
+    expect(getEmailText(null)).toEqual([]);
+  });
+});
+
+describe("getQuotedText", () => {
+  it("is the part getWrittenText leaves out", () => {
+    const body = "<p>Thanks!</p><blockquote>Original</blockquote>";
+
+    expect(getWrittenText(body) + getQuotedText(body)).toBe(body);
+    expect(getQuotedText(body)).toContain("Original");
+    expect(getQuotedText("<p>Thanks!</p>")).toBe("");
   });
 });
