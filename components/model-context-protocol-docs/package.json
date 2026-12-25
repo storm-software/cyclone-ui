@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/model-context-protocol-docs",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "type": "module",
   "description": "A reference for a Model Context Protocol (MCP) server. It lists every tool the server offers, with its behavior hints and its input and output schemas as expandable field tables, beside an example `tools/call` request and result. A Connect section shows the server URL, OAuth 2.0 client credentials, and bearer token setup with ready-to-copy configuration for MCP clients such as Claude Code, Claude Desktop, Cursor, and VS Code. ModelContextProtocolDocs renders the whole server, ModelContextProtocolTool renders one tool, and ModelContextProtocolConnection renders the client setup. Set tableOfContents to pin Connect, Tools, and each tool to the right.",
   "repository": {

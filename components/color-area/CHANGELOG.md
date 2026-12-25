@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Color Area
 
+## [0.0.156](https://github.com/storm-software/cyclone-ui/releases/tag/color-area%400.0.156) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/color-area%400.0.77) (11/19/2026)
 
 ### Bug Fixes

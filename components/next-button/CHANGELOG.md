@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Next Button
 
+## [0.5.184](https://github.com/storm-software/cyclone-ui/releases/tag/next-button%400.5.184) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.184**
+- Updated **icons** to **v0.0.176**
+
 ## [0.5.183](https://github.com/storm-software/cyclone-ui/releases/tag/next-button%400.5.183) (12/22/2026)
 
 ### Updated Dependencies

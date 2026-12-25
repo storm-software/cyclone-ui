@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.117) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.184**
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **icons** to **v0.0.176**
+- Updated **link** to **v0.5.182**
+- Updated **modal** to **v0.0.154**
+- Updated **popover** to **v0.5.187**
+- Updated **slider** to **v0.0.184**
+- Updated **spinner** to **v0.5.171**
+
 ## [0.0.116](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.116) (12/22/2026)
 
 ### Bug Fixes

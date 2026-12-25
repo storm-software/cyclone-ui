@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Chart
 
+## [0.0.143](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.143) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **helpers** to **v0.3.174**
+- Updated **number-text** to **v0.5.171**
+- Updated **spinner** to **v0.5.171**
+
 ## [0.0.142](https://github.com/storm-software/cyclone-ui/releases/tag/chart%400.0.142) (12/22/2026)
 
 ### Updated Dependencies

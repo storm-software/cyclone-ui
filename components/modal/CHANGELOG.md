@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Modal
 
+## [0.0.154](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.154) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **dialog** to **v0.3.187**
+- Updated **field** to **v0.5.188**
+- Updated **form** to **v0.9.177**
+- Updated **icons** to **v0.0.176**
+- Updated **input** to **v0.6.188**
+- Updated **scroll-view** to **v0.5.181**
+- Updated **select** to **v0.6.191**
+
 ## [0.0.153](https://github.com/storm-software/cyclone-ui/releases/tag/modal%400.0.153) (12/22/2026)
 
 ### Bug Fixes

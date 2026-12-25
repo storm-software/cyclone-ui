@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Type Table
 
+## [0.0.181](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.181) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **code-block** to **v0.6.186**
+- Updated **collapsible** to **v0.3.179**
+- Updated **container** to **v0.6.182**
+- Updated **inline-code-text** to **v0.5.170**
+- Updated **link** to **v0.5.182**
+- Updated **tokens** to **v0.3.160**
+
 ## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/type-table%400.0.180) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - File Viewer
 
+## [0.0.72](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer%400.0.72) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.174**
+
 ## [0.0.71](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer%400.0.71) (12/22/2026)
 
 ### Updated Dependencies

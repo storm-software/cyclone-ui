@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Workflow
 
+## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/workflow%400.0.49) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.174**
+
 ## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/workflow%400.0.48) (12/22/2026)
 
 ### Updated Dependencies

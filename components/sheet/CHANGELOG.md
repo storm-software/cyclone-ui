@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.186) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **container** to **v0.6.182**
+- Updated **heading-text** to **v0.5.172**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **scroll-view** to **v0.5.181**
+
 ## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.185) (12/22/2026)
 
 ### Bug Fixes

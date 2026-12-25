@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Text Area
 
+## [0.1.189](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.189) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.188**
+- Updated **form** to **v0.9.177**
+- Updated **helpers** to **v0.3.174**
+- Updated **input** to **v0.6.188**
+- Updated **scroll-view** to **v0.5.181**
+
 ## [0.1.188](https://github.com/storm-software/cyclone-ui/releases/tag/text-area%400.1.188) (12/22/2026)
 
 ### Updated Dependencies

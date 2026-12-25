@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Reorder
 
+## [0.0.41](https://github.com/storm-software/cyclone-ui/releases/tag/reorder%400.0.41) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **context-menu** to **v0.0.177**
+- Updated **dropdown-button** to **v0.0.128**
+- Updated **field** to **v0.5.188**
+- Updated **form** to **v0.9.177**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **switch** to **v0.5.188**
+- Updated **visually-hidden** to **v0.5.171**
+
 ## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/reorder%400.0.40) (12/22/2026)
 
 ### Updated Dependencies

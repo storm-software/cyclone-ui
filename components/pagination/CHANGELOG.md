@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Pagination
 
+## [0.8.184](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.184) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.184**
+- Updated **icons** to **v0.0.176**
+- Updated **next-button** to **v0.5.184**
+- Updated **previous-button** to **v0.5.184**
+
 ## [0.8.183](https://github.com/storm-software/cyclone-ui/releases/tag/pagination%400.8.183) (12/22/2026)
 
 ### Updated Dependencies

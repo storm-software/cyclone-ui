@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Notifications
 
+## [0.0.75](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.75) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.184**
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **empty** to **v0.0.60**
+- Updated **icons** to **v0.0.176**
+- Updated **popover** to **v0.5.187**
+- Updated **scroll-view** to **v0.5.181**
+- Updated **toggle** to **v0.0.172**
+- Updated **toggle-group** to **v0.0.172**
+
 ## [0.0.74](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.74) (12/22/2026)
 
 ### Bug Fixes

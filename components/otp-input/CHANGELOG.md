@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - OTP Input
 
+## [0.0.189](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.189) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.188**
+- Updated **form** to **v0.9.177**
+- Updated **helpers** to **v0.3.174**
+- Updated **input** to **v0.6.188**
+
 ## [0.0.188](https://github.com/storm-software/cyclone-ui/releases/tag/otp-input%400.0.188) (12/22/2026)
 
 ### Updated Dependencies

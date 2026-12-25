@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Collapsible
 
+## [0.3.179](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.179) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **accordion** to **v0.3.183**
+- Updated **body-text** to **v0.5.171**
+
 ## [0.3.178](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.178) (12/22/2026)
 
 ### Updated Dependencies

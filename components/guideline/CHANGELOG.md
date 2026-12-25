@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Guideline
 
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/guideline%400.0.23) (12/25/2026)
+
+### Features
+
+- **agent-approval-list:** Added separate `agent-approval` and `agent-approval-list` component packages ([1a3a0ba4e](https://github.com/storm-software/cyclone-ui/commit/1a3a0ba4e))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **heading-text** to **v0.5.172**
+- Updated **icons** to **v0.0.176**
+
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/design-guideline%400.0.22) (12/22/2026)
 
 ### Updated Dependencies

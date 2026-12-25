@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.174](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.174) (12/25/2026)
+
+### Bug Fixes
+
+- **helpers:** Move spec files out of the build inputs ([b42f29abc](https://github.com/storm-software/cyclone-ui/commit/b42f29abc))
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.160**
+
 ## [0.3.172](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.172) (12/21/2026)
 
 ### Bug Fixes

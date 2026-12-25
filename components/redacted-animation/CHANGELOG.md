@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Redacted Animation
 
+## [0.0.169](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.169) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.172**
+
 ## [0.0.168](https://github.com/storm-software/cyclone-ui/releases/tag/redacted-animation%400.0.168) (12/22/2026)
 
 ### Updated Dependencies

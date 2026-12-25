@@ -2,6 +2,28 @@
 
 # Changelog for Cyclone UI - File
 
+## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/file%400.0.139) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **bytes-text** to **v0.5.171**
+- Updated **file-viewer** to **v0.0.72**
+- Updated **file-viewer-dialog** to **v0.0.81**
+- Updated **heading-text** to **v0.5.172**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **link** to **v0.5.182**
+- Updated **number-text** to **v0.5.171**
+- Updated **pdf-document-display** to **v0.5.180**
+- Updated **progress** to **v0.5.171**
+- Updated **state** to **v0.0.176**
+
 ## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/file%400.0.138) (12/22/2026)
 
 ### Bug Fixes

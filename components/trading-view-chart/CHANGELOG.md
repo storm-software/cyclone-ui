@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Trading View Chart
 
+## [0.0.48](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.48) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **chart** to **v0.0.143**
+
 ## [0.0.47](https://github.com/storm-software/cyclone-ui/releases/tag/trading-view-chart%400.0.47) (12/22/2026)
 
 ### Updated Dependencies

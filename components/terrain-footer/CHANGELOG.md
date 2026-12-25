@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Terrain Footer
 
+## [0.0.144](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.144) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **footer** to **v0.0.183**
+- Updated **heading-text** to **v0.5.172**
+- Updated **icons** to **v0.0.176**
+- Updated **link** to **v0.5.182**
+
 ## [0.0.143](https://github.com/storm-software/cyclone-ui/releases/tag/terrain-footer%400.0.143) (12/22/2026)
 
 ### Updated Dependencies

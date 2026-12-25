@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Table
 
+## [0.4.182](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.182) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.117**
+- Updated **body-text** to **v0.5.171**
+- Updated **heading-text** to **v0.5.172**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **link** to **v0.5.182**
+- Updated **progress** to **v0.5.171**
+
 ## [0.4.181](https://github.com/storm-software/cyclone-ui/releases/tag/table%400.4.181) (12/22/2026)
 
 ### Updated Dependencies

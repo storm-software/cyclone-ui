@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Tag
 
+## [0.0.178](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.178) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **container** to **v0.6.182**
+- Updated **icons** to **v0.0.176**
+- Updated **ripple-animation** to **v0.0.148**
+
 ## [0.0.177](https://github.com/storm-software/cyclone-ui/releases/tag/tag%400.0.177) (12/22/2026)
 
 ### Updated Dependencies

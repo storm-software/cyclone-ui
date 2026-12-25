@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - User Picker
 
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/user-picker%400.0.50) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.117**
+- Updated **context-menu** to **v0.0.177**
+- Updated **field** to **v0.5.188**
+- Updated **form** to **v0.9.177**
+- Updated **icons** to **v0.0.176**
+- Updated **multi-input** to **v0.0.59**
+
 ## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/user-picker%400.0.49) (12/22/2026)
 
 ### Updated Dependencies

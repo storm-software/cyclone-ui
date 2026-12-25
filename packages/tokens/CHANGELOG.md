@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.160](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.160) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Features
+
+- **agent-approval-list:** Added separate `agent-approval` and `agent-approval-list` component packages ([1a3a0ba4e](https://github.com/storm-software/cyclone-ui/commit/1a3a0ba4e))
+
 ## [0.3.159](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.159) (12/22/2026)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/success-state",
-  "version": "0.0.16",
+  "version": "0.0.17",
   "private": false,
   "description": "A success state for the end of an in-app process, such as a submitted order: a title, an illustration (a flag run up its pole by default), details of the record that was made (SuccessState.Detail, such as an order ID link), notes about what happens next (SuccessState.Description) and actions (SuccessState.Actions). Drawn in the success theme, with the title announced as a status.",
   "repository": {

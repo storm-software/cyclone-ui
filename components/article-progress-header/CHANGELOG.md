@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Article Progress Header
 
+## [0.0.103](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.103) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **table-of-contents** to **v0.0.177**
+
 ## [0.0.102](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.102) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.161](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.161) (12/25/2026)
+
+### Features
+
+- **agent-approval-list:** Added separate `agent-approval` and `agent-approval-list` component packages ([1a3a0ba4e](https://github.com/storm-software/cyclone-ui/commit/1a3a0ba4e))
+
 ## [0.0.160](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.160) (12/22/2026)
 
 ### Bug Fixes

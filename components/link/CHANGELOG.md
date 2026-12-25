@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Link
 
+## [0.5.182](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.182) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **icons** to **v0.0.176**
+- Updated **link-text** to **v0.5.173**
+
 ## [0.5.181](https://github.com/storm-software/cyclone-ui/releases/tag/link%400.5.181) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Heatmap Chart
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.51) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **chart** to **v0.0.143**
+- Updated **helpers** to **v0.3.174**
+
 ## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.50) (12/22/2026)
 
 ### Updated Dependencies

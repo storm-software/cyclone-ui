@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Color Token
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/color-token%400.0.90) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **copy-button** to **v0.0.96**
+- Updated **tooltip** to **v0.5.183**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/color-token%400.0.89) (12/22/2026)
 
 ### Updated Dependencies

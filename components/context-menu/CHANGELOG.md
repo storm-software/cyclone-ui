@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.177](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.177) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.184**
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **container** to **v0.6.182**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **popover** to **v0.5.187**
+- Updated **tooltip** to **v0.5.183**
+
 ## [0.0.176](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.176) (12/22/2026)
 
 ### Bug Fixes

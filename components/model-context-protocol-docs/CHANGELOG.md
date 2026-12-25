@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Model Context Protocol Docs
 
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/model-context-protocol-docs%400.0.22) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **code-block** to **v0.6.186**
+- Updated **copy-button** to **v0.0.96**
+- Updated **heading-text** to **v0.5.172**
+- Updated **inline-code-text** to **v0.5.170**
+- Updated **markdown-editor** to **v0.0.66**
+- Updated **openapi-docs** to **v0.0.27**
+
 ## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/model-context-protocol-docs%400.0.21) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - File Tree
 
+## [0.0.178](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.178) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+
 ## [0.0.177](https://github.com/storm-software/cyclone-ui/releases/tag/file-tree%400.0.177) (12/22/2026)
 
 ### Bug Fixes

@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Field
 
+## [0.5.188](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.188) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **form** to **v0.9.177**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **link** to **v0.5.182**
+- Updated **spinner** to **v0.5.171**
+- Updated **state** to **v0.0.176**
+- Updated **tooltip** to **v0.5.183**
+- Updated **validation-text** to **v0.5.180**
+
 ## [0.5.187](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.187) (12/22/2026)
 
 ### Bug Fixes

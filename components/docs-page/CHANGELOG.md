@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Docs Page
 
+## [0.0.165](https://github.com/storm-software/cyclone-ui/releases/tag/docs-page%400.0.165) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **admin-page** to **v0.0.74**
+- Updated **body-text** to **v0.5.171**
+- Updated **breadcrumb** to **v0.4.189**
+- Updated **button** to **v0.6.184**
+- Updated **divider** to **v0.0.167**
+- Updated **heading-text** to **v0.5.172**
+- Updated **icons** to **v0.0.176**
+- Updated **inline-code-text** to **v0.5.170**
+- Updated **navigation-sidebar** to **v0.0.123**
+- Updated **table-of-contents** to **v0.0.177**
+
 ## [0.0.164](https://github.com/storm-software/cyclone-ui/releases/tag/docs-page%400.0.164) (12/22/2026)
 
 ### Updated Dependencies

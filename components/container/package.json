@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/container",
-  "version": "0.6.181",
+  "version": "0.6.182",
   "type": "module",
   "description": "A themed surface Container that wraps content in a padded, rounded box. Variants include primary, secondary, tertiary, quaternary, outlined, sunken, canvas, surface, elevated (the default) and floating. It also has size-based padding, shadow styles, and circular, tight and accented options. Use it for cards and panels.",
   "repository": {

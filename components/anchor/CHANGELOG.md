@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Anchor
 
+## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.180) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.172**
+- Updated **icons** to **v0.0.176**
+
 ## [0.0.179](https://github.com/storm-software/cyclone-ui/releases/tag/anchor%400.0.179) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Prompt Message
 
+## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.81) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.117**
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **code-block** to **v0.6.186**
+- Updated **container** to **v0.6.182**
+- Updated **copy-button** to **v0.0.96**
+- Updated **icons** to **v0.0.176**
+
 ## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.80) (12/22/2026)
 
 ### Bug Fixes

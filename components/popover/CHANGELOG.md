@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Popover
 
+## [0.5.187](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.187) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **container** to **v0.6.182**
+- Updated **heading-text** to **v0.5.172**
+- Updated **scroll-view** to **v0.5.181**
+- Updated **sheet** to **v0.0.186**
+
 ## [0.5.186](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.186) (12/22/2026)
 
 ### Updated Dependencies

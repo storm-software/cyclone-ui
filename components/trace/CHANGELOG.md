@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Trace
 
+## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.79) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **code-block** to **v0.6.186**
+- Updated **collapsible** to **v0.3.179**
+- Updated **dialog** to **v0.3.187**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **visually-hidden** to **v0.5.171**
+
 ## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.78) (12/22/2026)
 
 ### Bug Fixes

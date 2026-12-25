@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Card
 
+## [0.6.185](https://github.com/storm-software/cyclone-ui/releases/tag/card%400.6.185) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **container** to **v0.6.182**
+- Updated **eyebrow-text** to **v0.5.171**
+- Updated **heading-text** to **v0.5.172**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **link** to **v0.5.182**
+- Updated **tag** to **v0.0.178**
+
 ## [0.6.184](https://github.com/storm-software/cyclone-ui/releases/tag/card%400.6.184) (12/22/2026)
 
 ### Updated Dependencies

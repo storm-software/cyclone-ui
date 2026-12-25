@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Visually Hidden
 
+## [0.5.171](https://github.com/storm-software/cyclone-ui/releases/tag/visually-hidden%400.5.171) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
 ## [0.5.92](https://github.com/storm-software/cyclone-ui/releases/tag/visually-hidden%400.5.92) (11/19/2026)
 
 ### Bug Fixes

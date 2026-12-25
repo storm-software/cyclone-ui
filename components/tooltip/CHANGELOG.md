@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Tooltip
 
+## [0.5.183](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.183) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **container** to **v0.6.182**
+
 ## [0.5.182](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.182) (12/22/2026)
 
 ### Updated Dependencies

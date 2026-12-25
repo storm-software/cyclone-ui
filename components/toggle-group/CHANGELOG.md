@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Toggle Group
 
+## [0.0.172](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.172) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **toggle** to **v0.0.172**
+- Updated **tokens** to **v0.3.160**
+
 ## [0.0.171](https://github.com/storm-software/cyclone-ui/releases/tag/toggle-group%400.0.171) (12/22/2026)
 
 ### Updated Dependencies

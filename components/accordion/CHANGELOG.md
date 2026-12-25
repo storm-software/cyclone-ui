@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Accordion
 
+## [0.3.183](https://github.com/storm-software/cyclone-ui/releases/tag/accordion%400.3.183) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **container** to **v0.6.182**
+- Updated **heading-text** to **v0.5.172**
+- Updated **icons** to **v0.0.176**
+
 ## [0.3.182](https://github.com/storm-software/cyclone-ui/releases/tag/accordion%400.3.182) (12/22/2026)
 
 ### Updated Dependencies

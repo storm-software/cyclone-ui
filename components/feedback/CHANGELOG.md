@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Feedback
 
+## [0.0.181](https://github.com/storm-software/cyclone-ui/releases/tag/feedback%400.0.181) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.184**
+- Updated **divider** to **v0.0.167**
+- Updated **field** to **v0.5.188**
+- Updated **form** to **v0.9.177**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **like-button** to **v0.0.172**
+- Updated **popover** to **v0.5.187**
+- Updated **text-area** to **v0.1.189**
+- Updated **toggle** to **v0.0.172**
+
 ## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/feedback%400.0.180) (12/22/2026)
 
 ### Bug Fixes

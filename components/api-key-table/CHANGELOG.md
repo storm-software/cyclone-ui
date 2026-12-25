@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - API Key Table
 
+## [0.0.65](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.65) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **copy-button** to **v0.0.96**
+- Updated **data-table** to **v0.6.193**
+- Updated **icons** to **v0.0.176**
+- Updated **table** to **v0.4.182**
+
 ## [0.0.64](https://github.com/storm-software/cyclone-ui/releases/tag/api-key-table%400.0.64) (12/24/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Tool
 
+## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.79) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **code-block** to **v0.6.186**
+- Updated **confirmation** to **v0.0.77**
+- Updated **drawer** to **v0.1.187**
+- Updated **icons** to **v0.0.176**
+- Updated **trace** to **v0.0.79**
+
 ## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.78) (12/22/2026)
 
 ### Bug Fixes

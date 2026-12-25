@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Confirmation
 
+## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.77) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.171**
+- Updated **button** to **v0.6.184**
+- Updated **container** to **v0.6.182**
+- Updated **icons** to **v0.0.176**
+
 ## [0.0.76](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.76) (12/22/2026)
 
 ### Updated Dependencies

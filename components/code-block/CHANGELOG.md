@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.186](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.186) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.184**
+- Updated **copy-button** to **v0.0.96**
+- Updated **helpers** to **v0.3.174**
+- Updated **icons** to **v0.0.176**
+- Updated **scroll-view** to **v0.5.181**
+- Updated **shiki** to **v0.0.161**
+
 ## [0.6.185](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.185) (12/22/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.176](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.176) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Fix the display of various components in mobile ([e71b68a66](https://github.com/storm-software/cyclone-ui/commit/e71b68a66))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.174**
+
 ## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.175) (12/22/2026)
 
 ### Bug Fixes
