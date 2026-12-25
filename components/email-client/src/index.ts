@@ -28,6 +28,7 @@ export * from "./Mailboxes";
 export * from "./panels";
 export * from "./parts";
 export * from "./Settings";
+export * from "./Splitter";
 export * from "./Thread";
 export * from "./types";
 export * from "./utils";

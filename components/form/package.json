@@ -18,6 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/state": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/helpers": "catalog:"

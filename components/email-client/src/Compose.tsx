@@ -30,6 +30,7 @@ import { DatePicker, parse as parseDate } from "@cyclone-ui/date-picker";
 import { DropdownButton } from "@cyclone-ui/dropdown-button";
 import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
+import { submitForm } from "@cyclone-ui/helpers/form-submit";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
   Clock,
@@ -52,7 +53,7 @@ import { FormApi } from "@cyclone-ui/state/form";
 import { parse as parseTime, TimePicker } from "@cyclone-ui/time-picker";
 import { UserPicker } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
-import { View } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import type { ComponentType } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { EmailClientComposeAIProps } from "./ComposeAI";
@@ -75,6 +76,7 @@ import type {
   EmailClientTemplateField
 } from "./types";
 import {
+  getQuotedText,
   getRecipientNames,
   getTemplateFields,
   getTemplateProps,
@@ -381,6 +383,9 @@ export const Compose = ({
   const [body, setBody] = useState(
     initialValues?.template ? "" : (initialValues?.body ?? "")
   );
+  // The native editor edits plain text, so the quoted email, which it would
+  // flatten, stays out of it and shows below.
+  const [quote] = useState(() => (isWeb ? "" : getQuotedText(body)));
   const [pending, setPending] = useState<"send" | "schedule" | "draft" | null>(
     null
   );
@@ -685,41 +690,54 @@ export const Compose = ({
             {template ? "Preview" : "Message"}
           </BodyText>
           {!template ? (
-            <RichTextEditor
-              label="Message"
-              placeholder="Write your message…"
-              value={body}
-              onValueChange={setBody}
-              toolbarActions={
-                onGenerate ? (
-                  <ComposeAI
-                    getContext={() => {
-                      const values = fieldsRef.current;
-                      const list = (value: unknown) =>
-                        ((value as string[] | undefined) ?? []).join(", ");
+            <>
+              <RichTextEditor
+                label="Message"
+                placeholder="Write your message…"
+                value={quote ? body.slice(0, -quote.length) : body}
+                onValueChange={html => setBody(html + quote)}
+                toolbarActions={
+                  onGenerate ? (
+                    <ComposeAI
+                      getContext={() => {
+                        const values = fieldsRef.current;
+                        const list = (value: unknown) =>
+                          ((value as string[] | undefined) ?? []).join(", ");
 
-                      return {
-                        mode,
-                        original,
-                        values: {
-                          ...(values.from ? { from: String(values.from) } : {}),
-                          to: list(values.to),
-                          cc: list(values.cc),
-                          bcc: list(values.bcc),
-                          subject: String(values.subject ?? ""),
-                          body: getWrittenText(body)
-                        }
-                      };
-                    }}
-                    onSuggest={onSuggest}
-                    onGenerate={onGenerate}
-                    onGenerated={html =>
-                      setBody(current => replaceWrittenText(current, html))
-                    }
-                  />
-                ) : undefined
-              }
-            />
+                        return {
+                          mode,
+                          original,
+                          values: {
+                            ...(values.from
+                              ? { from: String(values.from) }
+                              : {}),
+                            to: list(values.to),
+                            cc: list(values.cc),
+                            bcc: list(values.bcc),
+                            subject: String(values.subject ?? ""),
+                            body: getWrittenText(body)
+                          }
+                        };
+                      }}
+                      onSuggest={onSuggest}
+                      onGenerate={onGenerate}
+                      onGenerated={html =>
+                        setBody(current => replaceWrittenText(current, html))
+                      }
+                    />
+                  ) : undefined
+                }
+              />
+              {quote ? (
+                <EmailBody
+                  title="Quoted email"
+                  html={quote}
+                  paddingLeft="3xl"
+                  borderLeftWidth={2}
+                  borderLeftColor="hairline"
+                />
+              ) : null}
+            </>
           ) : missing.length > 0 ? (
             <BodyText size="sm" color="subtle">
               Fill in {missing.map(field => field.label).join(", ")} to see the
@@ -836,6 +854,10 @@ export const Compose = ({
       onConfirm={() => onDiscard?.()}
     />
   );
+  const requestSchedule = () => {
+    scheduleIntentRef.current = true;
+    submitForm(formName);
+  };
   const actions = (
     <DropdownButton
       variant="primary"
@@ -855,10 +877,7 @@ export const Compose = ({
       onCloseAutoFocus={event => {
         if (pickRef.current === "schedule") {
           event.cancel();
-          scheduleIntentRef.current = true;
-          (
-            document.getElementById(formName) as HTMLFormElement | null
-          )?.requestSubmit();
+          requestSchedule();
         }
         pickRef.current = null;
       }}
@@ -866,6 +885,11 @@ export const Compose = ({
         pickRef.current = value;
         if (value === "draft" && onSaveDraft) {
           void run("draft", onSaveDraft, "Failed to save draft.");
+        }
+        // Native menus don't move the focus, so they don't call
+        // `onCloseAutoFocus`.
+        if (value === "schedule" && !isWeb) {
+          requestSchedule();
         }
       }}
       items={[

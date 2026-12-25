@@ -51,7 +51,13 @@ If the app keeps showing old code (usually after a `pnpm install`), restart Metr
 
 ## Components that only work on the web
 
-These draw with browser-only libraries. In a native app they show a short "only on the web" message instead: the Recharts charts, `TradingViewChart`, `Workflow` and its parts, `RichTextEditor` and `FileViewer`.
+These draw with browser-only libraries. In a native app they show a short "only on the web" message instead: the Recharts charts, `TradingViewChart`, `Workflow` and its parts, and `FileViewer`.
+
+Others work with less than on the web:
+
+- `RichTextEditor` edits plain text. It takes and reports the same HTML, with a paragraph per line, but editing the text drops its formatting.
+- `EmailClient` shows an email's text and links, without its images, styles and layout, and a reply's quoted email shows under the editor.
+- The panels of `EmailClient` and `ChatClient` have no resize handles.
 
 ## How it works
 

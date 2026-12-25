@@ -18,6 +18,10 @@
 
 "use client";
 
+import {
+  FormNameContext,
+  registerNativeForm
+} from "@cyclone-ui/helpers/form-submit";
 import type { FormErrors, FormProviderOptions } from "@cyclone-ui/state/form";
 import {
   applyServerErrors,
@@ -184,6 +188,13 @@ const FormImpl = createStyledHOC(
       }
     }, [noValidate]);
 
+    // Native has no form element for a button outside the form to submit.
+    useEffect(
+      () =>
+        isWeb ? undefined : registerNativeForm(name, () => void submit()),
+      [name, submit]
+    );
+
     const handleSubmit = useCallback(
       (event: FormEvent<HTMLFormElement>) => {
         const element = event.currentTarget;
@@ -248,21 +259,23 @@ const FormImpl = createStyledHOC(
     );
 
     return (
-      <FormFrame
-        {...props}
-        ref={ref}
-        id={name}
-        disabled={disabled}
-        // Tamagui types `View` for React Native; on the web these reach the
-        // `<form>` element.
-        {...({
-          action,
-          noValidate,
-          onSubmit: handleSubmit,
-          onReset: handleReset
-        } as object)}>
-        {children}
-      </FormFrame>
+      <FormNameContext value={name}>
+        <FormFrame
+          {...props}
+          ref={ref}
+          id={name}
+          disabled={disabled}
+          // Tamagui types `View` for React Native; on the web these reach the
+          // `<form>` element.
+          {...({
+            action,
+            noValidate,
+            onSubmit: handleSubmit,
+            onReset: handleReset
+          } as object)}>
+          {children}
+        </FormFrame>
+      </FormNameContext>
     );
   }
 );
@@ -331,7 +344,9 @@ export const FormSubmit = createStyledHOC(
     return (
       <FormTriggerFrame
         render="button"
-        {...({ type: "submit" } as object)}
+        // On native a `Button` of type `submit` submits by itself, so with
+        // `asChild` the form would submit twice.
+        {...({ type: isWeb ? "submit" : "button" } as object)}
         {...triggerProps}
         ref={forwardedRef}
         disabled={disabled}

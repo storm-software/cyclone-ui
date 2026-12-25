@@ -30,7 +30,7 @@ import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
 import { Toggle } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
-import { styled, View } from "@tamagui/core";
+import { isWeb, styled, View } from "@tamagui/core";
 import {
   createContext,
   use,
@@ -89,7 +89,9 @@ const FilterValueInput = ({
 
   // The popover focuses its frame; the value is what a new filter needs.
   useEffect(() => {
-    inputRef.current?.querySelector("input")?.focus();
+    if (isWeb) {
+      inputRef.current?.querySelector("input")?.focus();
+    }
   }, []);
 
   return (

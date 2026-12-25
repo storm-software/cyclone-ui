@@ -4864,6 +4864,9 @@ importers:
 
   components/form:
     dependencies:
+      '@cyclone-ui/helpers':
+        specifier: workspace:*
+        version: link:../../packages/helpers
       '@cyclone-ui/state':
         specifier: workspace:*
         version: link:../../packages/state

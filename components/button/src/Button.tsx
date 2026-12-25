@@ -22,6 +22,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import type { ContainerSurfaceVariant } from "@cyclone-ui/container";
 import { ContainerBackground, containerShadows } from "@cyclone-ui/container";
 import type { FormControlSize, TokenValue } from "@cyclone-ui/helpers";
+import { FormNameContext, submitForm } from "@cyclone-ui/helpers/form-submit";
 import {
   formSizeVariants,
   getButtonSized,
@@ -57,7 +58,14 @@ import { withStaticProperties } from "@tamagui/helpers";
 import { YStack } from "@tamagui/stacks";
 import type { TextContextStyles, TextParentStyles } from "@tamagui/text";
 import type { Ref } from "react";
-import { Children, isValidElement, useCallback, useMemo, useRef } from "react";
+import {
+  Children,
+  isValidElement,
+  use,
+  useCallback,
+  useMemo,
+  useRef
+} from "react";
 
 type ButtonCascadeEffect =
   | "cascade"
@@ -285,6 +293,13 @@ type ButtonExtraProps = TextParentStyles & {
      * @defaultValue "button"
      */
     type?: "button" | "submit" | "reset";
+
+    /**
+     * The `name` of the `Form` a `"submit"` button submits, for a button
+     * outside of it, such as in a dialog's footer. Defaults to the form around
+     * the button.
+     */
+    form?: string;
 
     /**
      * The opacity of the ghost background when hovered
@@ -1211,6 +1226,9 @@ const ButtonContainerImpl = createStyledHOC(
     // would leave it stuck open.
     const touchable = useMedia().touchable ?? false;
 
+    const parentForm = use(FormNameContext);
+    const formName = props.form ?? parentForm;
+
     const handlePress = useCallback(
       (event: ButtonPressEvent) => {
         // A link render (`"a"` or an element such as Next's `<Link>`) must keep the
@@ -1230,9 +1248,13 @@ const ButtonContainerImpl = createStyledHOC(
           if (onClick) {
             onClick?.(event);
           }
+          // On the web the browser does this.
+          if (!isWeb && type === "submit" && formName) {
+            submitForm(formName);
+          }
         }
       },
-      [disabled, onPress, onClick, render, type]
+      [disabled, onPress, onClick, render, type, formName]
     );
 
     const cascadeState = isCascadeVariant(variant)

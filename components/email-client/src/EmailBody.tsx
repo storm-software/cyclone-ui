@@ -18,12 +18,11 @@
 
 "use client";
 
-import { BodyText } from "@cyclone-ui/body-text";
 import type { ViewProps } from "@tamagui/core";
-import { isWeb, useThemeName, View } from "@tamagui/core";
+import { useThemeName, View } from "@tamagui/core";
 import DOMPurify from "dompurify";
 import { useEffect, useRef, useState } from "react";
-import { forceLightScheme, hasOwnColors, stripHtml } from "./utils";
+import { forceLightScheme, hasOwnColors } from "./utils";
 
 // An email that sets its own colors is written for a light page, so it gets
 // a light sheet even in dark mode; the palette below themes the rest.
@@ -110,7 +109,7 @@ export interface EmailBodyProps extends ViewProps {
  * page measure the email's height. A Content Security Policy blocks remote
  * scripts, frames, fonts and stylesheets (remote images still load unless
  * `blockContent` is set), and
- * links open in a new tab. On native, the email shows as plain text.
+ * links open in a new tab. On native, the email shows as text with its links.
  */
 export const EmailBody = ({
   html,
@@ -169,14 +168,6 @@ export const EmailBody = ({
       observer?.disconnect();
     };
   }, [html, plain, theme, blockContent]);
-
-  if (!isWeb) {
-    return (
-      <View {...props}>
-        <BodyText size="sm">{stripHtml(html)}</BodyText>
-      </View>
-    );
-  }
 
   return (
     <View

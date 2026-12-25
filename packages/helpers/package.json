@@ -53,6 +53,20 @@
         "default": "./dist/form-size.mjs"
       }
     },
+    "./form-submit": {
+      "require": {
+        "types": "./dist/form-submit.d.cts",
+        "default": "./dist/form-submit.cjs"
+      },
+      "import": {
+        "types": "./dist/form-submit.d.mts",
+        "default": "./dist/form-submit.mjs"
+      },
+      "default": {
+        "types": "./dist/form-submit.d.mts",
+        "default": "./dist/form-submit.mjs"
+      }
+    },
     "./format-relative-time": {
       "require": {
         "types": "./dist/format-relative-time.d.cts",
