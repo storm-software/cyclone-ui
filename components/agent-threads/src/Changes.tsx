@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
 import {
   CodeBlock,
   CodeElement,
@@ -32,8 +33,8 @@ import { InputValue } from "@cyclone-ui/input/InputValue";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Trace } from "@cyclone-ui/trace";
-import { View } from "@tamagui/core";
-import { Fragment, useMemo, useState } from "react";
+import { useEvent, View } from "@tamagui/core";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   ActionButton,
   ChangeCount,
@@ -42,8 +43,12 @@ import {
   PaneTitle,
   useAgentThreads
 } from "./parts";
-import type { AgentThread, AgentThreadFileChange } from "./types";
-import { parsePatch } from "./utils";
+import type {
+  AgentThread,
+  AgentThreadFileChange,
+  AgentThreadTurn
+} from "./types";
+import { hasChanges, parsePatch } from "./utils";
 
 const SIGNS = { hunk: " ", add: "+", remove: "-", context: " " } as const;
 
@@ -215,6 +220,38 @@ const GitActions = ({ thread }: { thread: AgentThread }) => {
   );
 };
 
+/** Asks for a turn's changes, and stands in for them until they are there. */
+const LoadChanges = ({
+  thread,
+  turn
+}: {
+  thread: AgentThread;
+  turn: AgentThreadTurn;
+}) => {
+  const { props, run } = useAgentThreads();
+  const [failed, setFailed] = useState(false);
+  const load = useEvent(async () => {
+    setFailed(false);
+    setFailed(!(await run(() => props.onLoadChanges?.(thread, turn))));
+  });
+  useEffect(() => void load(), [load]);
+
+  return failed ? (
+    <Button
+      variant="quaternary"
+      size="sm"
+      flexGrow={0}
+      alignSelf="flex-start"
+      onPress={() => void load()}>
+      <Button.Text>Load the changes again</Button.Text>
+    </Button>
+  ) : (
+    <BodyText role="status" size="sm" color="subtle">
+      Loading the changes…
+    </BodyText>
+  );
+};
+
 // Not a turn's id.
 const ALL_CHANGES = "\0all";
 
@@ -231,7 +268,10 @@ export const Changes = ({
   onTurnChange: (turn: string | undefined) => void;
   onClose: () => void;
 }) => {
-  const turns = thread.turns.filter(turn => turn.changes?.length);
+  // The open turn stays, also when its changes turn out to be none.
+  const turns = thread.turns.filter(
+    item => hasChanges(item) || (item.changes && item.id === turnId)
+  );
   const all = thread.git?.changes;
   // Without the branch's changes, it opens at the latest turn.
   const turn =
@@ -294,6 +334,12 @@ export const Changes = ({
                 change={change}
               />
             ))
+          ) : turn && !turn.changes ? (
+            <LoadChanges
+              key={`${thread.id}:${turn.id}`}
+              thread={thread}
+              turn={turn}
+            />
           ) : (
             <BodyText size="sm" color="subtle">
               No changes yet.

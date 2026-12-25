@@ -30,6 +30,7 @@ import {
   OpenAI
 } from "@cyclone-ui/icons";
 import { ModelSelector } from "@cyclone-ui/model-selector";
+import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
 import { useGetThemedIcon } from "@tamagui/helpers-tamagui";
@@ -63,8 +64,19 @@ interface AgentThreadsContextValue {
   confirm: (request: ConfirmRequest) => void;
   /** Opens a thread, or the new thread page with `null`. */
   open: (thread: string | null) => void;
-  /** Puts text in a thread's composer, after what is already in it. */
-  addToDraft: (thread: string, text: string) => void;
+  /**
+   * Puts a message back in a thread's composer: its text after what is already
+   * in it, and its files.
+   */
+  addToDraft: (
+    thread: string,
+    message: Pick<PromptInputMessage, "text"> & Partial<PromptInputMessage>
+  ) => void;
+  /** Forgets a thread's unsent text. */
+  clearDraft: (thread: string) => void;
+  /** The settings of the last new thread. */
+  lastSettings?: Partial<AgentThreadSettings>;
+  setLastSettings: (settings: AgentThreadSettings) => void;
 }
 
 const AgentThreadsContext = createContext<AgentThreadsContextValue | null>(

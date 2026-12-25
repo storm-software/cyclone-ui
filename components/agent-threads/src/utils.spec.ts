@@ -16,16 +16,22 @@
 
  ------------------------------------------------------------------- */
 
-import { describe, expect, it } from "vitest";
-import type { AgentThread } from "./types";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { AgentThread, AgentThreadsAgent } from "./types";
 import {
   changeModel,
   formatAge,
   formatDuration,
   formatSchedule,
+  getCompletedWord,
   getSnoozeOptions,
   groupAgentThreads,
-  parsePatch
+  hasChanges,
+  parsePatch,
+  readSaved,
+  restoreSettings,
+  toFile,
+  updateSaved
 } from "./utils";
 
 const NOW = new Date(2026, 11, 25, 12, 0);
@@ -226,5 +232,144 @@ describe("times", () => {
     expect(
       formatSchedule({ repeat: "weekly", weekday: 5, time: "14:30" })
     ).toMatch(/^Every Friday at (2:30\sPM|14:30)$/);
+  });
+});
+
+describe("getCompletedWord", () => {
+  // The caret is at the bar.
+  const at = (text: string) =>
+    getCompletedWord(text.replace("|", ""), text.indexOf("|"));
+
+  it("completes a command only at the start", () => {
+    expect(at("/rev|")).toEqual({ trigger: "/", query: "rev", start: 0 });
+    expect(at("$|")).toEqual({ trigger: "$", query: "", start: 0 });
+    expect(at("see /rev|")).toBeUndefined();
+    expect(at("/review this|")).toBeUndefined();
+  });
+
+  it("completes a file anywhere, up to the caret", () => {
+    expect(at("read @src/a|pp.ts now")).toEqual({
+      trigger: "@",
+      query: "src/a",
+      start: 5
+    });
+    expect(at("two\n@|")).toEqual({ trigger: "@", query: "", start: 4 });
+    expect(at("me@example.com|")).toBeUndefined();
+    expect(at("|")).toBeUndefined();
+  });
+});
+
+describe("restoreSettings", () => {
+  const agents: AgentThreadsAgent[] = [
+    {
+      id: "a",
+      models: [
+        { id: "a1", name: "A1" },
+        { id: "a2", name: "A2" }
+      ],
+      efforts: [{ id: "high", name: "High" }],
+      permissions: ["supervised", "full-access"]
+    },
+    { id: "b", models: [{ id: "b1", name: "B1" }] }
+  ];
+
+  it("picks what was used last, except plan mode", () => {
+    expect(
+      restoreSettings(agents, {
+        agent: "a",
+        model: "a2",
+        effort: "high",
+        permission: "full-access",
+        plan: true
+      })
+    ).toEqual({
+      agent: "a",
+      model: "a2",
+      effort: "high",
+      permission: "full-access",
+      plan: false
+    });
+  });
+
+  it("falls back when something is gone or was never saved", () => {
+    const first = {
+      agent: "a",
+      model: "a1",
+      effort: undefined,
+      permission: "supervised",
+      plan: false
+    };
+    expect(restoreSettings(agents)).toEqual(first);
+    expect(
+      restoreSettings(agents, {
+        agent: "gone",
+        model: "b1",
+        permission: "auto"
+      })
+    ).toEqual(first);
+    expect(restoreSettings([], { agent: "a" })).toBeUndefined();
+  });
+});
+
+describe("saved drafts", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const stub = (initial?: string) => {
+    let value = initial;
+    vi.stubGlobal("localStorage", {
+      getItem: () => value ?? null,
+      setItem: (_key: string, next: string) => {
+        value = next;
+      }
+    });
+  };
+
+  it("keeps what another tab saved", () => {
+    stub('{"drafts":{"other":"theirs"}}');
+    updateSaved("key", saved => ({
+      ...saved,
+      drafts: { ...saved.drafts, mine: "text" }
+    }));
+    expect(readSaved("key").drafts).toEqual({ other: "theirs", mine: "text" });
+  });
+
+  it("ignores what it can't read", () => {
+    for (const broken of ["{", "null", "3", '{"drafts":{"a":1}}']) {
+      stub(broken);
+      expect(readSaved("key").drafts).toEqual({});
+    }
+    vi.stubGlobal("localStorage", undefined);
+    expect(readSaved("key").drafts).toEqual({});
+    expect(() => updateSaved("key", saved => saved)).not.toThrow();
+  });
+
+  it("saves nothing without a key", () => {
+    stub('{"drafts":{"a":"b"}}');
+    expect(readSaved().drafts).toEqual({});
+  });
+});
+
+describe("toFile", () => {
+  it("turns a data URL back into its file", async () => {
+    const file = await toFile({
+      type: "file",
+      mediaType: "text/plain",
+      filename: "a.txt",
+      url: `data:text/plain;base64,${btoa("hello")}`
+    });
+    expect([file.name, file.type, await file.text()]).toEqual([
+      "a.txt",
+      "text/plain",
+      "hello"
+    ]);
+  });
+});
+
+describe("hasChanges", () => {
+  it("trusts the changes once they are there", () => {
+    const turn = { id: "t", prompt: "", sentAt: 0 };
+    expect(hasChanges(turn)).toBe(false);
+    expect(hasChanges({ ...turn, hasChanges: true })).toBe(true);
+    expect(hasChanges({ ...turn, hasChanges: true, changes: [] })).toBe(false);
   });
 });

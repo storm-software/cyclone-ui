@@ -75,6 +75,8 @@ An `AgentThreads` block for running coding agents side by side: a sidebar of thr
 - A sidebar that lists the threads that wait for you first, with search, and a menu to pin, settle, snooze, fork, archive or delete
 - Commands and edits to allow or deny, questions to answer, and plans to review
 - Messages that queue while the agent works, or steer the current turn, and a Stop button
+- Completion of commands, skills and files as you type
+- Unsent text and the last settings, saved across reloads if you want
 - The diff of each turn or of the whole branch, with commit, push and pull request buttons
 - Turns to rewind (the chat, or its files too) or fork
 - An interactive terminal, voice dictation, scheduled tasks, and devices reached through a remote relay

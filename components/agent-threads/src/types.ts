@@ -128,6 +128,11 @@ export interface AgentThreadTurn {
   response?: ReactNode;
   /** The files the turn changed. */
   changes?: AgentThreadFileChange[];
+  /**
+   * Whether it changed files that aren't in `changes` yet. `onLoadChanges` is
+   * called once the Changes panel shows the turn.
+   */
+  hasChanges?: boolean;
 }
 
 /** A question the agent asks before it goes on. */
@@ -241,11 +246,41 @@ export interface AgentThreadMessage {
  */
 export type AgentThreadDelivery = "start" | "queue" | "steer";
 
+/** A word typed in the composer that can be completed. */
+export interface AgentThreadsCompletionRequest {
+  /**
+   * What the word starts with: `/` or `$` for a command or skill, which only
+   * start a message, or `@` for a file.
+   */
+  trigger: "/" | "$" | "@";
+  /** What is typed after the trigger so far. */
+  query: string;
+  /** The `id` of the agent that gets the message. */
+  agent: string;
+  /** The project's `id`. */
+  projectId?: string;
+  /** The thread. Without one, the message starts a new thread. */
+  thread?: AgentThread;
+}
+
+/** A command or a file to complete a word with. */
+export interface AgentThreadsCompletion {
+  /** What goes after the trigger, such as `review` or `src/app.ts`. */
+  value: string;
+  /** A short line under it, such as what the command does. */
+  description?: string;
+}
+
 /** What a new thread starts with. */
 export interface AgentThreadDraft {
   projectId?: string;
   /** Whether to create a Git worktree for it. */
   worktree: boolean;
+  /**
+   * The branch the worktree starts from. Without one, it is the project's
+   * current branch.
+   */
+  base?: string;
   settings: AgentThreadSettings;
   message: AgentThreadMessage;
 }
@@ -279,6 +314,21 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
   ) => string | void | Promise<string | void>;
   /** Shows Add project in the new thread's project menu. */
   onAddProject?: () => void;
+  /**
+   * Shows a menu for the branch a new worktree starts from, and lists the
+   * project's branches for it.
+   */
+  onListBranches?: (
+    project: AgentThreadsProject
+  ) => string[] | Promise<string[]>;
+  /**
+   * Completes commands and files in the composers (on the web). Called as a
+   * word that starts with `/`, `$` or `@` is typed; return the best match
+   * first. Nothing shows if it returns none, or rejects.
+   */
+  onComplete?: (
+    request: AgentThreadsCompletionRequest
+  ) => AgentThreadsCompletion[] | Promise<AgentThreadsCompletion[]>;
   /** Shows the composer. A rejected promise keeps the message in it. */
   onSend?: (
     thread: AgentThread,
@@ -293,9 +343,15 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
     message: AgentThreadQueuedMessage
   ) => Action;
   /**
-   * Removes a queued message, also to edit it: its text goes back to the
-   * composer.
+   * Saves a queued message's new text. Without it, editing a message removes
+   * it with `onQueuedRemove`, and puts it back in the composer.
    */
+  onQueuedEdit?: (
+    thread: AgentThread,
+    message: AgentThreadQueuedMessage,
+    text: string
+  ) => Action;
+  /** Removes a queued message. */
   onQueuedRemove?: (
     thread: AgentThread,
     message: AgentThreadQueuedMessage
@@ -317,19 +373,29 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
     question: AgentThreadQuestion,
     answers: string[]
   ) => Action;
+  /** Shows Skip on a question, which goes on without an answer. */
+  onQuestionSkip?: (
+    thread: AgentThread,
+    question: AgentThreadQuestion
+  ) => Action;
   /** Approves or rejects a plan. */
   onPlanDecision?: (
     thread: AgentThread,
     plan: AgentThreadPlan,
     approved: boolean
   ) => Action;
+  /**
+   * Loads the `changes` of a turn that has `hasChanges`. Called when the
+   * Changes panel shows it.
+   */
+  onLoadChanges?: (thread: AgentThread, turn: AgentThreadTurn) => Action;
   onCommit?: (thread: AgentThread, message: string) => Action;
   onPush?: (thread: AgentThread) => Action;
   onCreatePullRequest?: (thread: AgentThread) => Action;
   /**
    * Goes back to before `turn`: removes it and those after it from the chat
    * and, with `files`, restores the files too. Its message returns to the
-   * composer.
+   * composer, with the files attached to it.
    */
   onRewind?: (
     thread: AgentThread,
@@ -379,6 +445,12 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
    * device.
    */
   onPairDevice?: () => string | Promise<string>;
+  /**
+   * The `localStorage` key that unsent text and the settings of the last new
+   * thread are saved under, so both survive a reload. Attached files are not
+   * saved. Without it, nothing is.
+   */
+  storageKey?: string;
   /**
    * Fills the page edge to edge: drops the border and rounded corners. A media
    * query key, such as `"max-md"`, does so only under that query.

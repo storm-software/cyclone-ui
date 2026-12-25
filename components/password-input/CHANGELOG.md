@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Password Input
 
+## [0.0.188](https://github.com/storm-software/cyclone-ui/releases/tag/password-input%400.0.188) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.172**
+- Updated **field** to **v0.5.189**
+- Updated **form** to **v0.9.178**
+- Updated **helpers** to **v0.3.175**
+- Updated **icons** to **v0.0.177**
+- Updated **input** to **v0.6.189**
+
 ## [0.0.187](https://github.com/storm-software/cyclone-ui/releases/tag/password-input%400.0.187) (12/25/2026)
 
 ### Bug Fixes

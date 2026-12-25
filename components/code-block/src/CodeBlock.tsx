@@ -70,6 +70,7 @@ const CODE_BLOCK_STYLES = `
 .cyclone-code-block-viewport pre > code { display: grid; min-width: 100%; }
 .cyclone-code-block pre code { font-family: inherit; }
 .cyclone-code-block-viewport pre > code:not(:has(> [data-line])) { padding-inline: 1rem 4rem; }
+.cyclone-code-block[data-no-actions] .cyclone-code-block-viewport pre > code:not(:has(> [data-line])), .cyclone-code-block[data-no-actions] .cyclone-code-block-viewport [data-line] { padding-inline-end: 1rem; }
 .cyclone-code-block-viewport [data-line]:empty::after { content: "\\200b"; }
 .cyclone-code-block-viewport [data-line] { position: relative; display: inline-block; min-width: 100%; padding-inline: 1rem 4rem; }
 .cyclone-code-block[data-line-numbers] .cyclone-code-block-viewport [data-line] { padding-inline-start: 3.5rem; }
@@ -464,6 +465,8 @@ const CodeBlockImpl = createStyledHOC(
         {...props}
         direction="ltr"
         data-code-block=""
+        // Nothing floats over the code, so it needs no room for a button.
+        data-no-actions={actions ? undefined : ""}
         data-keep-background={keepBackground ? "" : undefined}
         data-line-numbers={lineNumbers ? "" : undefined}
         data-line-numbers-start={lineNumbers ? lineNumbersStart : undefined}
@@ -525,12 +528,6 @@ export const CodeBlockTabs = forwardRef<TamaguiElement, CodeBlockTabsProps>(
       flexDirection="column"
       width="100%"
       marginVertical="4xl"
-      overflow="hidden"
-      borderWidth={1}
-      borderColor="hairline"
-      borderRadius="container"
-      backgroundColor="surface"
-      padding="xl"
       {...props}
       className={`cyclone-code-block-tabs${className ? ` ${className}` : ""}`}>
       {children}

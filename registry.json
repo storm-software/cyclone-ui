@@ -147,10 +147,13 @@
         "@cyclone-ui/button",
         "@cyclone-ui/code-block",
         "@cyclone-ui/container",
+        "@cyclone-ui/copy-button",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/scroll-view",
-        "@cyclone-ui/tag"
+        "@cyclone-ui/tag",
+        "@cyclone-ui/terminal",
+        "@cyclone-ui/trace"
       ],
       "files": [
         {

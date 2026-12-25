@@ -20,15 +20,17 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { ModelSelector } from "@cyclone-ui/model-selector";
-import { View } from "@tamagui/core";
-import { useState } from "react";
+import { useEvent, View } from "@tamagui/core";
+import { useEffect, useState } from "react";
 import { Composer } from "./Composer";
 import { useAgentThreads } from "./parts";
 import type { AgentThreadSettings } from "./types";
-import { changeModel } from "./utils";
+import { restoreSettings } from "./utils";
 
 // Not a project's id.
 const ADD_PROJECT = "\0add";
+// Not a branch's name.
+const CURRENT_BRANCH = "\0current";
 
 /** Starts a thread: where it works, how its agent runs, and what to do. */
 export const NewThread = ({
@@ -38,32 +40,53 @@ export const NewThread = ({
   value: string;
   onValueChange: (value: string) => void;
 }) => {
-  const { props, run, open } = useAgentThreads();
+  const { props, run, open, lastSettings, setLastSettings } = useAgentThreads();
   const {
     agents,
     projects = [],
     devices,
     onCreateThread,
-    onAddProject
+    onAddProject,
+    onListBranches
   } = props;
   const [projectId, setProjectId] = useState<string>();
   const [worktree, setWorktree] = useState(false);
   const [picked, setPicked] = useState<AgentThreadSettings>();
-  const agent = agents[0];
-  const settings =
-    picked ??
-    (agent?.models[0]
-      ? changeModel(
-          { permission: "supervised", plan: false },
-          agent,
-          agent.models[0].id
-        )
-      : undefined);
+  // Both belong to a project, so another project starts without them.
+  const [branches, setBranches] = useState<{ of: string; names: string[] }>();
+  const [picks, setPicks] = useState<{ of: string; branch: string }>();
+  const settings = picked ?? restoreSettings(agents, lastSettings);
   const project = projects.find(item => item.id === projectId) ?? projects[0];
   const deviceOf = (id?: string) => devices?.find(item => item.id === id);
   const device = deviceOf(project?.deviceId);
   const unreachable = device !== undefined && device.status !== "online";
   const ownWorktree = Boolean(worktree && project?.git);
+  const names = branches?.of === project?.id ? (branches?.names ?? []) : [];
+  const base =
+    ownWorktree &&
+    picks &&
+    picks.of === project?.id &&
+    names.includes(picks.branch)
+      ? picks.branch
+      : undefined;
+  const branchesOf =
+    ownWorktree && !unreachable && onListBranches ? project?.id : undefined;
+  const listBranches = useEvent(async (isCurrent: () => boolean) => {
+    if (!project) return;
+    await run(async () => {
+      const listed = (await onListBranches?.(project)) ?? [];
+      if (isCurrent()) setBranches({ of: project.id, names: listed });
+    });
+  });
+  useEffect(() => {
+    if (branchesOf === undefined) return undefined;
+    let current = true;
+    void listBranches(() => current);
+
+    return () => {
+      current = false;
+    };
+  }, [branchesOf, listBranches]);
 
   if (!onCreateThread || !settings) {
     return (
@@ -99,6 +122,7 @@ export const NewThread = ({
         onValueChange={onValueChange}
         settings={settings}
         onSettingsChange={setPicked}
+        projectId={project?.id}
         agents={agents}
         sendLabel="Start thread"
         header={
@@ -165,6 +189,28 @@ export const NewThread = ({
                 </ModelSelector.Content>
               </ModelSelector>
             ) : null}
+            {ownWorktree && project && names.length > 0 ? (
+              <ModelSelector
+                size="sm"
+                value={base ?? CURRENT_BRANCH}
+                onValueChange={branch => setPicks({ of: project.id, branch })}>
+                <ModelSelector.Trigger label="From">
+                  {base ?? "Current branch"}
+                </ModelSelector.Trigger>
+                <ModelSelector.Content>
+                  <ModelSelector.Group heading="Base branch">
+                    <ModelSelector.Item value={CURRENT_BRANCH}>
+                      Current branch
+                    </ModelSelector.Item>
+                    {names.map(name => (
+                      <ModelSelector.Item key={name} value={name}>
+                        {name}
+                      </ModelSelector.Item>
+                    ))}
+                  </ModelSelector.Group>
+                </ModelSelector.Content>
+              </ModelSelector>
+            ) : null}
           </View>
         }
         onSend={message =>
@@ -175,9 +221,11 @@ export const NewThread = ({
             const id = await onCreateThread({
               projectId: project?.id,
               worktree: ownWorktree,
+              base,
               settings,
               message
             });
+            setLastSettings(settings);
             if (id) open(id);
           })
         }

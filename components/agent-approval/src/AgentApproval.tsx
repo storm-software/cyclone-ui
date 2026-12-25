@@ -22,11 +22,20 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Code, CodeBlock } from "@cyclone-ui/code-block";
 import { Container } from "@cyclone-ui/container";
+import { CopyButton } from "@cyclone-ui/copy-button";
 import { Heading6Text } from "@cyclone-ui/heading-text";
 import { useNonce } from "@cyclone-ui/helpers/nonce";
-import { Cancel, ChevronRight, Confirm } from "@cyclone-ui/icons";
+import {
+  Cancel,
+  ChevronRight,
+  Code as CodeIcon,
+  Confirm
+} from "@cyclone-ui/icons";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Tag } from "@cyclone-ui/tag";
+import type { TerminalProps } from "@cyclone-ui/terminal";
+import { Terminal } from "@cyclone-ui/terminal";
+import { Trace } from "@cyclone-ui/trace";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -75,6 +84,14 @@ export interface AgentApprovalRequest {
    * @defaultValue "ts"
    */
   requestLanguage?: string;
+  /**
+   * The result of the command the change runs, shown as a `Terminal` instead
+   * of `request`.
+   */
+  terminal?: Pick<
+    TerminalProps,
+    "command" | "output" | "exitCode" | "isStreaming"
+  >;
   /** When it was decided, skipped or expired. Shown on the row instead of `requestedAt`. */
   decidedAt?: DateInput;
   /** Who decided: a person, or the policy that auto-approved it. */
@@ -181,6 +198,53 @@ const RiskTag = ({ risk }: { risk: AgentApprovalRisk }) => {
   );
 };
 
+/** The tool call behind a Show request line, laid out like a `Terminal`. */
+const RequestCode = ({
+  code,
+  lang = "ts"
+}: {
+  code: string;
+  lang?: string;
+}) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Trace>
+      <Trace.Collapsible open={open} onOpenChange={setOpen}>
+        <View flexDirection="row" alignItems="center" gap="lg" minWidth={0}>
+          <Trace.Collapsible.Trigger flexShrink={1}>
+            <Trace.Line>
+              <Trace.Icon>
+                <CodeIcon />
+              </Trace.Icon>
+              <Trace.Title>
+                {open ? "Hide request" : "Show request"}
+              </Trace.Title>
+            </Trace.Line>
+          </Trace.Collapsible.Trigger>
+          <View marginLeft="auto" marginRight="xl">
+            <CopyButton aria-label="Copy request" value={code} />
+          </View>
+        </View>
+        <Trace.Collapsible.Content>
+          <CodeBlock
+            margin={0}
+            allowCopy={false}
+            viewportProps={{ style: { maxHeight: 256 } }}>
+            <Code
+              lang={lang}
+              width="100%"
+              whiteSpace="pre-wrap"
+              wordBreak="break-word">
+              {code}
+            </Code>
+          </CodeBlock>
+        </Trace.Collapsible.Content>
+      </Trace.Collapsible>
+    </Trace>
+  );
+};
+
 /**
  * A change an AI agent asks to make, as a row with its time, title, risk and
  * status. Pressing it expands it into a card with all of its details and the
@@ -201,7 +265,6 @@ export const AgentApproval = ({
   const [ownExpanded, setOwnExpanded] = useState(defaultExpanded);
   const expanded = expandedProp ?? ownExpanded;
   const id = useId();
-  const [showRequest, setShowRequest] = useState(false);
   const status = STATUSES[request.status];
   const pending = request.status === "pending";
   const time = new Date(request.decidedAt ?? request.requestedAt);
@@ -370,57 +433,17 @@ export const AgentApproval = ({
                           : "Requested on "}
                         {formatApprovalDateTime(new Date(request.requestedAt))}
                       </BodyText>
-                      {request.request ? (
-                        <View gap="md" alignItems="flex-start">
-                          <View
-                            render="button"
-                            {...({ type: "button" } as object)}
-                            aria-expanded={showRequest}
-                            aria-controls={
-                              showRequest ? `${id}-request` : undefined
-                            }
-                            flexDirection="row"
-                            alignItems="center"
-                            gap="lg"
-                            marginLeft={-4}
-                            paddingVertical="xs"
-                            paddingLeft="xs"
-                            paddingRight="lg"
-                            borderWidth={0}
-                            borderRadius="sm"
-                            cursor="pointer"
-                            backgroundColor="transparent hover:floating-hovered"
-                            outlineStyle="solid"
-                            outlineColor="primary"
-                            outlineWidth="0px focus-visible:2px"
-                            onPress={() => setShowRequest(value => !value)}>
-                            <Text
-                              display="flex"
-                              color="subtle"
-                              rotate={showRequest ? "90deg" : "0deg"}
-                              transition="150ms">
-                              <ChevronRight
-                                aria-hidden={true}
-                                size={14}
-                                color="currentColor"
-                                animated={false}
-                              />
-                            </Text>
-                            <BodyText size="sm" color="ink">
-                              {showRequest ? "Hide request" : "Show request"}
-                            </BodyText>
-                          </View>
-                          {showRequest ? (
-                            <CodeBlock
-                              id={`${id}-request`}
-                              allowCopy={true}
-                              alignSelf="stretch"
-                              margin={0}>
-                              <Code lang={request.requestLanguage ?? "ts"}>
-                                {request.request}
-                              </Code>
-                            </CodeBlock>
-                          ) : null}
+                      {request.terminal || request.request ? (
+                        // Room for the line's focus ring under the text above.
+                        <View marginTop="lg">
+                          {request.terminal ? (
+                            <Terminal {...request.terminal} />
+                          ) : (
+                            <RequestCode
+                              code={request.request ?? ""}
+                              lang={request.requestLanguage}
+                            />
+                          )}
                         </View>
                       ) : null}
                     </View>
@@ -461,12 +484,12 @@ export const AgentApproval = ({
                     ) : null}
                   </View>
                 ) : (
-                  <BodyText size="sm" color="subtle" paddingHorizontal="2xl">
+                  <BodyText size="sm" color="subtle">
                     Waiting for a decision.
                   </BodyText>
                 )
               ) : (
-                <View gap="lg" paddingHorizontal="2xl">
+                <View gap="lg">
                   <BodyText size="sm" color="emphasis">
                     {decisionText(request)}
                   </BodyText>

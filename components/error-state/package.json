@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/error-state",
-  "version": "0.0.17",
+  "version": "0.0.18",
   "private": false,
   "description": "An error state for a process or section that failed, such as an error boundary fallback inside a page: a title, an illustration (dominoes stopped at a gap by default), a description of the issue (ErrorState.Description), details of the failure (ErrorState.Detail, such as an error code link), suggested fixes and actions (ErrorState.Actions). Drawn in the danger theme, with the title announced as an alert.",
   "repository": {

@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Workflow Devtools
 
+## [0.0.54](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-devtools%400.0.54) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.172**
+- Updated **toggle-group** to **v0.0.173**
+- Updated **workflow** to **v0.0.50**
+
 ## [0.0.53](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-devtools%400.0.53) (12/25/2026)
 
 ### Bug Fixes

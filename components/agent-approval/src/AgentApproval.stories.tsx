@@ -110,6 +110,54 @@ export const Decided: Story = {
       decidedBy: "Sam Ortega",
       reason: "Finance already refunded these by hand."
     }
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show request" }));
+    await expect(
+      canvas.getByRole("button", { name: "Hide request" })
+    ).toHaveAttribute("aria-expanded", "true");
+    await waitFor(async () =>
+      expect(canvas.getByText(/acme-logistics/)).toBeVisible()
+    );
+  }
+};
+
+/** A command that ran shows its output in a `Terminal`. */
+export const TerminalResult: Story = {
+  args: {
+    request: {
+      id: "migrate",
+      title: "Run the pending database migrations",
+      status: "approved",
+      risk: "medium",
+      agent: "Platform agent",
+      requestedAt: new Date(),
+      decidedAt: new Date(),
+      decidedBy: "Dana Whitfield",
+      request: "pnpm db:migrate",
+      requestLanguage: "bash",
+      terminal: {
+        command: "pnpm db:migrate",
+        output:
+          "> acme-api@2.4.0 db:migrate\n\n ✓ 0042_add_refund_reason (38ms)\n ✓ 0043_index_invoices (112ms)\n\n2 migrations applied",
+        exitCode: 0
+      }
+    }
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(
+      canvas.queryByRole("button", { name: "Show request" })
+    ).toBeNull();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Ran pnpm db:migrate" })
+    );
+    await waitFor(async () =>
+      expect(canvas.getByText(/2 migrations applied/)).toBeVisible()
+    );
   }
 };
 
