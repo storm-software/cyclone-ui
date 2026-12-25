@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.179](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.179) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Correct the prop types of Sheet and the icon color hook ([ab560569e](https://github.com/storm-software/cyclone-ui/commit/ab560569e))
+
 ## [0.0.178](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.178) (12/25/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Guideline
 
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/guideline%400.0.26) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.179**
+
 ## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/guideline%400.0.25) (12/25/2026)
 
 ### Updated Dependencies

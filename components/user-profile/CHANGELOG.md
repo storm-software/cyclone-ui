@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - User Profile
 
+## [0.0.60](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.60) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.120**
+- Updated **button** to **v0.6.187**
+- Updated **empty** to **v0.0.63**
+- Updated **icons** to **v0.0.179**
+- Updated **tag** to **v0.0.181**
+
 ## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/user-profile%400.0.59) (12/25/2026)
 
 ### Updated Dependencies

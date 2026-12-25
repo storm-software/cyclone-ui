@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/agent-threads",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "type": "module",
   "description": "An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, OpenCode) side by side. A sidebar lists the threads that wait for you first, then pinned, active, working, snoozed, settled and archived ones, with search and a menu to pin, settle, snooze, fork, archive or delete. A new thread picks a project folder or its own Git worktree, the agent, model, effort, permissions and plan mode. The open thread shows its turns, approvals, questions and plans to review, and a composer with voice dictation that queues messages, steers the current turn or stops it. Panels show the diff of each turn with commit, push and pull request buttons, and an interactive terminal. Turns can be rewound (the chat, or its files too) or forked, and dialogs manage scheduled tasks and the devices reached through a remote relay.",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/openapi-docs",
-  "version": "0.0.29",
+  "version": "0.0.30",
   "type": "module",
   "description": "An API reference generated from an OpenAPI 3.x document. Each operation shows its method and path, authorization, path, query, header and cookie parameters, and request and response body schemas as expandable field tables, beside cURL, JavaScript and Python example requests and example responses by status code. A \"Try it\" playground dialog fills in the server, credentials, parameters and body, sends the request from the browser and shows the response. Operations are grouped by tag. OpenAPIDocs renders the whole document and OpenAPIOperation renders one operation. Set tableOfContents to pin the tags and operations to the right.",
   "repository": {

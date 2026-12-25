@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.196](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.196) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.120**
+- Updated **button** to **v0.6.187**
+- Updated **checkbox** to **v0.5.191**
+- Updated **context-menu** to **v0.0.180**
+- Updated **copy-button** to **v0.0.99**
+- Updated **empty** to **v0.0.63**
+- Updated **field** to **v0.5.191**
+- Updated **icons** to **v0.0.179**
+- Updated **pagination** to **v0.8.187**
+- Updated **popover** to **v0.5.190**
+- Updated **scroll-view** to **v0.5.184**
+- Updated **search-input** to **v0.1.194**
+- Updated **select** to **v0.6.194**
+- Updated **table** to **v0.4.185**
+
 ## [0.6.195](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.195) (12/25/2026)
 
 ### Updated Dependencies
