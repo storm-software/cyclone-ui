@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Components/Buttons" />
 
@@ -22,31 +22,35 @@ Put the primary action last in a group, and keep that order in the whole product
 
 One primary action, with a quieter alternative.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Text>Save draft</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Publish</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Text>Save draft</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Publish</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Several primary actions leave the choice to the person.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Preview</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Save draft</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Publish</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Preview</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Save draft</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Publish</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>

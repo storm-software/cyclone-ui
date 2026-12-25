@@ -4,8 +4,8 @@ description: "A link goes to another place. Its text says where."
 ---
 
 import { BodyText } from "@cyclone-ui/body-text"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Link } from "@cyclone-ui/link"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Links
 
@@ -20,18 +20,22 @@ A link goes to another place. Its text says where.
 
 The link text names the destination.
 
-<DesignGuideline.Preview theme="success">
-  <BodyText>
-    Learn how to rotate a key in the <Link href="#">API key guide</Link>.
-  </BodyText>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<BodyText>
+  Learn how to rotate a key in the <Link href="#">API key guide</Link>.
+</BodyText>
+
+</Guideline.Preview>
 
 ## Avoid
 
 The link text says nothing about the destination.
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText>
-    To learn how to rotate a key, <Link href="#">click here</Link>.
-  </BodyText>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<BodyText>
+  To learn how to rotate a key, <Link href="#">click here</Link>.
+</BodyText>
+
+</Guideline.Preview>

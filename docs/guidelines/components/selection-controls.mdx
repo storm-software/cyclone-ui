@@ -1,5 +1,4 @@
 import { Checkbox } from "@cyclone-ui/checkbox"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Field } from "@cyclone-ui/field"
 import { Form } from "@cyclone-ui/form"
 import { RadioGroup } from "@cyclone-ui/radio-group"
@@ -26,19 +25,17 @@ A radio group for one choice between two options.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="selection-prefer" initialValues={{ visibility: "private" }}>
-      <Field name="visibility">
-        <Field.Label>Visibility</Field.Label>
-        <RadioGroup>
-          <RadioGroup.Item value="private">Private</RadioGroup.Item>
-          <RadioGroup.Item value="public">Public</RadioGroup.Item>
-        </RadioGroup>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="selection-prefer" initialValues={{ visibility: "private" }}>
+    <Field name="visibility">
+      <Field.Label>Visibility</Field.Label>
+      <RadioGroup>
+        <RadioGroup.Item value="private">Private</RadioGroup.Item>
+        <RadioGroup.Item value="public">Public</RadioGroup.Item>
+      </RadioGroup>
+    </Field>
+  </Form>
+</YStack>
 
 ## Avoid
 
@@ -46,23 +43,19 @@ Checkboxes for options that exclude each other.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form
-      name="selection-avoid"
-      initialValues={{ private: true, public: true }}>
-      <Field name="private">
-        <XStack gap="3xl" alignItems="center">
-          <Checkbox />
-          <Field.Label paddingBottom={0}>Private</Field.Label>
-        </XStack>
-      </Field>
-      <Field name="public">
-        <XStack gap="3xl" alignItems="center">
-          <Checkbox />
-          <Field.Label paddingBottom={0}>Public</Field.Label>
-        </XStack>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="selection-avoid" initialValues={{ private: true, public: true }}>
+    <Field name="private">
+      <XStack gap="3xl" alignItems="center">
+        <Checkbox />
+        <Field.Label paddingBottom={0}>Private</Field.Label>
+      </XStack>
+    </Field>
+    <Field name="public">
+      <XStack gap="3xl" alignItems="center">
+        <Checkbox />
+        <Field.Label paddingBottom={0}>Public</Field.Label>
+      </XStack>
+    </Field>
+  </Form>
+</YStack>

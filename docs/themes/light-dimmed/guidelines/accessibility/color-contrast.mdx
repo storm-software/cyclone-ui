@@ -4,8 +4,8 @@ description: "Text and controls must be readable in bright light, on a poor scre
 ---
 
 import { BodyText } from "@cyclone-ui/body-text"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Color Contrast
 
@@ -23,20 +23,24 @@ Token pairs such as `ink` on `surface` and `on-primary` on `primary` are made to
 
 `ink` for text and `subtle` for supporting text.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="sm">
-    <BodyText color="ink">Last backup</BodyText>
-    <BodyText color="subtle">Today at 09:41</BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack gap="sm">
+  <BodyText color="ink">Last backup</BodyText>
+  <BodyText color="subtle">Today at 09:41</BodyText>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Do not fade text with opacity, or use a border color for text.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack gap="sm">
-    <BodyText opacity={0.35}>Last backup</BodyText>
-    <BodyText color="hairline">Today at 09:41</BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<YStack gap="sm">
+  <BodyText opacity={0.35}>Last backup</BodyText>
+  <BodyText color="hairline">Today at 09:41</BodyText>
+</YStack>
+
+</Guideline.Preview>

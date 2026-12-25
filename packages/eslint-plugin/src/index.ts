@@ -4171,6 +4171,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/agent-approval-list",
+      jsx: ["AgentApprovalList"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/ai-usage-list",
       jsx: ["AiUsageList"],
       roles: []
@@ -4426,11 +4431,6 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
-      name: "@cyclone-ui/design-guideline",
-      jsx: ["DesignGuideline"],
-      roles: []
-    },
-    {
       name: "@cyclone-ui/dialog",
       jsx: ["Dialog"],
       roles: []
@@ -4548,6 +4548,11 @@ export const manifest: DesignSystemManifest = {
     {
       name: "@cyclone-ui/graphql-docs",
       jsx: ["GraphqlDocs"],
+      roles: []
+    },
+    {
+      name: "@cyclone-ui/guideline",
+      jsx: ["Guideline"],
       roles: []
     },
     {

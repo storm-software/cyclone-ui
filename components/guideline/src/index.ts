@@ -16,4 +16,4 @@
 
  ------------------------------------------------------------------- */
 
-export * from "./DesignGuideline";
+export * from "./Guideline";

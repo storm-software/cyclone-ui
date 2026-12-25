@@ -4,10 +4,10 @@ description: "Motion explains a change: where something came from, or that work 
 ---
 
 import { BodyText } from "@cyclone-ui/body-text"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Progress } from "@cyclone-ui/progress"
 import { Spinner } from "@cyclone-ui/spinner"
 import { XStack, YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Motion
 
@@ -22,21 +22,25 @@ Motion explains a change: where something came from, or that work continues. If 
 
 Motion that reports the state of a task.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="xl" width="100%" maxWidth={420}>
-    <BodyText>Uploading 3 files</BodyText>
-    <Progress value={60} aria-label="Upload progress" />
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack gap="xl" width="100%" maxWidth={420}>
+  <BodyText>Uploading 3 files</BodyText>
+  <Progress value={60} aria-label="Upload progress" />
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Several looping animations that compete for attention.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Spinner size="large" />
-    <Spinner size="large" />
-    <Spinner size="large" />
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Spinner size="large" />
+  <Spinner size="large" />
+  <Spinner size="large" />
+</XStack>
+
+</Guideline.Preview>

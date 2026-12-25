@@ -1,6 +1,5 @@
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Link } from "@cyclone-ui/link"
 import { YStack } from "@tamagui/stacks"
 
@@ -21,16 +20,14 @@ The reason is visible next to the action.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="xl" alignItems="center">
-    <Button disabled={true} flexGrow={0}>
-      <Button.Text>Invite member</Button.Text>
-    </Button>
-    <BodyText color="subtle">
-      Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
-    </BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="xl" alignItems="center">
+  <Button disabled={true} flexGrow={0}>
+    <Button.Text>Invite member</Button.Text>
+  </Button>
+  <BodyText color="subtle">
+    Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
+  </BodyText>
+</YStack>
 
 ## Avoid
 
@@ -38,8 +35,6 @@ A disabled action without a reason.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <Button disabled={true} flexGrow={0}>
-    <Button.Text>Invite member</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Button disabled={true} flexGrow={0}>
+  <Button.Text>Invite member</Button.Text>
+</Button>

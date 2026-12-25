@@ -25,31 +25,31 @@ import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 import type { ReactNode } from "react";
 
-const DesignGuidelineFrame = styled(YStack, {
-  name: "DesignGuideline",
+const GuidelineFrame = styled(YStack, {
+  name: "Guideline",
   role: "group",
   width: "100%",
   gap: "4xl"
 });
 
-const DesignGuidelineTitle = styled(HeadingSmallText, {
-  name: "DesignGuidelineTitle",
+const GuidelineTitle = styled(HeadingSmallText, {
+  name: "GuidelineTitle",
   color: "emphasis"
 });
 
-const DesignGuidelineHeader = styled(YStack, {
-  name: "DesignGuidelineHeader",
+const GuidelineHeader = styled(YStack, {
+  name: "GuidelineHeader",
   gap: "lg"
 });
 
-const DesignGuidelineExamples = styled(XStack, {
-  name: "DesignGuidelineExamples",
+const GuidelineExamples = styled(XStack, {
+  name: "GuidelineExamples",
   flexWrap: "wrap",
   gap: "7xl"
 });
 
-const DesignGuidelineExampleFrame = styled(YStack, {
-  name: "DesignGuidelineExample",
+const GuidelineExampleFrame = styled(YStack, {
+  name: "GuidelineExample",
   role: "figure",
   flex: 1,
   flexBasis: 280,
@@ -57,8 +57,8 @@ const DesignGuidelineExampleFrame = styled(YStack, {
   gap: "3xl"
 });
 
-const DesignGuidelinePreviewFrame = styled(YStack, {
-  name: "DesignGuidelinePreview",
+const GuidelinePreviewFrame = styled(YStack, {
+  name: "GuidelinePreview",
   position: "relative",
   overflow: "hidden",
   alignItems: "center",
@@ -71,8 +71,8 @@ const DesignGuidelinePreviewFrame = styled(YStack, {
   backgroundColor: "canvas"
 });
 
-export type DesignGuidelinePreviewProps = GetProps<
-  typeof DesignGuidelinePreviewFrame
+export type GuidelinePreviewProps = GetProps<
+  typeof GuidelinePreviewFrame
 >;
 
 /**
@@ -82,30 +82,30 @@ export type DesignGuidelinePreviewProps = GetProps<
  * Storybook's docs pages restyle plain elements, such as `p`, unless they are in
  * an `sb-unstyled` element.
  */
-const DesignGuidelinePreview = ({
+const GuidelinePreview = ({
   children,
   ...rest
-}: DesignGuidelinePreviewProps) => (
-  <DesignGuidelinePreviewFrame className="sb-unstyled" {...rest}>
+}: GuidelinePreviewProps) => (
+  <GuidelinePreviewFrame className="sb-unstyled" {...rest}>
     <Theme name="base">{children}</Theme>
-  </DesignGuidelinePreviewFrame>
+  </GuidelinePreviewFrame>
 );
 
-const DesignGuidelineCaption = styled(XStack, {
-  name: "DesignGuidelineCaption",
+const GuidelineCaption = styled(XStack, {
+  name: "GuidelineCaption",
   alignItems: "flex-start",
   gap: "2xl"
 });
 
-const DesignGuidelineLabel = styled(XStack, {
-  name: "DesignGuidelineLabel",
+const GuidelineLabel = styled(XStack, {
+  name: "GuidelineLabel",
   alignItems: "center",
   flexShrink: 0,
   gap: "lg"
 });
 
-export interface DesignGuidelineExampleProps extends Omit<
-  GetProps<typeof DesignGuidelineExampleFrame>,
+export interface GuidelineExampleProps extends Omit<
+  GetProps<typeof GuidelineExampleFrame>,
   "children"
 > {
   /** Text explaining why this usage is proper or improper. */
@@ -133,9 +133,9 @@ const createExample = (
     label = defaultLabel,
     children,
     ...rest
-  }: DesignGuidelineExampleProps) => (
-    <DesignGuidelineExampleFrame {...rest}>
-      <DesignGuidelinePreview theme={theme} padding={children ? undefined : 0}>
+  }: GuidelineExampleProps) => (
+    <GuidelineExampleFrame {...rest}>
+      <GuidelinePreview theme={theme} padding={children ? undefined : 0}>
         {children ??
           (src ? (
             <Image
@@ -148,43 +148,43 @@ const createExample = (
               objectFit="cover"
             />
           ) : null)}
-      </DesignGuidelinePreview>
-      <DesignGuidelineCaption>
-        <DesignGuidelineLabel theme={theme}>
+      </GuidelinePreview>
+      <GuidelineCaption>
+        <GuidelineLabel theme={theme}>
           {icon}
           <BodyText color="primary" fontWeight="bold" paddingVertical={0}>
             {label}
           </BodyText>
-        </DesignGuidelineLabel>
+        </GuidelineLabel>
         {description ? (
           <BodyText color="subtle" flex={1} minWidth={0} paddingVertical={0}>
             {description}
           </BodyText>
         ) : null}
-      </DesignGuidelineCaption>
-    </DesignGuidelineExampleFrame>
+      </GuidelineCaption>
+    </GuidelineExampleFrame>
   );
   Example.displayName = displayName;
 
   return Example;
 };
 
-const DesignGuidelinePrefer = createExample(
-  "DesignGuidelinePrefer",
+const GuidelinePrefer = createExample(
+  "GuidelinePrefer",
   "success",
   "Prefer",
   <Confirm size={16} color="primary" animated={false} variant="bold" />
 );
 
-const DesignGuidelineAvoid = createExample(
-  "DesignGuidelineAvoid",
+const GuidelineAvoid = createExample(
+  "GuidelineAvoid",
   "danger",
   "Avoid",
   <Close size={16} color="primary" animated={false} variant="bold" />
 );
 
-export interface DesignGuidelineProps extends GetProps<
-  typeof DesignGuidelineFrame
+export interface GuidelineProps extends GetProps<
+  typeof GuidelineFrame
 > {
   /** The guideline, shown above the examples. */
   title?: ReactNode;
@@ -192,35 +192,35 @@ export interface DesignGuidelineProps extends GetProps<
   description?: ReactNode;
 }
 
-const DesignGuidelineImpl = ({
+const GuidelineImpl = ({
   title,
   description,
   children,
   ...rest
-}: DesignGuidelineProps) => (
-  <DesignGuidelineFrame {...rest}>
+}: GuidelineProps) => (
+  <GuidelineFrame {...rest}>
     {title || description ? (
-      <DesignGuidelineHeader>
-        {title ? <DesignGuidelineTitle>{title}</DesignGuidelineTitle> : null}
+      <GuidelineHeader>
+        {title ? <GuidelineTitle>{title}</GuidelineTitle> : null}
         {description ? (
           <BodyText color="subtle" paddingVertical={0}>
             {description}
           </BodyText>
         ) : null}
-      </DesignGuidelineHeader>
+      </GuidelineHeader>
     ) : null}
-    <DesignGuidelineExamples>{children}</DesignGuidelineExamples>
-  </DesignGuidelineFrame>
+    <GuidelineExamples>{children}</GuidelineExamples>
+  </GuidelineFrame>
 );
 
-export const DesignGuideline = withStaticProperties(DesignGuidelineImpl, {
-  Prefer: DesignGuidelinePrefer,
-  Avoid: DesignGuidelineAvoid,
-  Preview: DesignGuidelinePreview
+export const Guideline = withStaticProperties(GuidelineImpl, {
+  Prefer: GuidelinePrefer,
+  Avoid: GuidelineAvoid,
+  Preview: GuidelinePreview
 });
 
 /**
  * Flat named exports for React Server Components, which cannot dot into a
- * client module (`DesignGuideline.Prefer` is undefined on the server).
+ * client module (`Guideline.Prefer` is undefined on the server).
  */
-export { DesignGuidelineAvoid, DesignGuidelinePrefer, DesignGuidelinePreview };
+export { GuidelineAvoid, GuidelinePrefer, GuidelinePreview };

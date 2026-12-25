@@ -1,6 +1,5 @@
 import { Button } from "@cyclone-ui/button"
 import { Card } from "@cyclone-ui/card"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack, YStack } from "@tamagui/stacks"
 
 # Cards
@@ -20,19 +19,17 @@ One subject with one clear next step.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Atlas</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Deployed 2 hours ago from main.</Card.Body>
-      <Card.Footer>
-        <Card.Footer.Link href="#">View deployment</Card.Footer.Link>
-      </Card.Footer>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Atlas</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Deployed 2 hours ago from main.</Card.Body>
+    <Card.Footer>
+      <Card.Footer.Link href="#">View deployment</Card.Footer.Link>
+    </Card.Footer>
+  </Card>
+</YStack>
 
 ## Avoid
 
@@ -40,26 +37,24 @@ Nested cards and competing actions.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Atlas</Card.Header.Heading>
+    </Card.Header>
     <Card>
-      <Card.Header>
-        <Card.Header.Heading>Atlas</Card.Header.Heading>
-      </Card.Header>
-      <Card>
-        <Card.Body>Deployed 2 hours ago from main.</Card.Body>
-      </Card>
-      <XStack gap="lg" flexWrap="wrap">
-        <Button size="sm" variant="primary">
-          <Button.Text>View</Button.Text>
-        </Button>
-        <Button size="sm" variant="primary">
-          <Button.Text>Redeploy</Button.Text>
-        </Button>
-        <Button size="sm" variant="primary">
-          <Button.Text>Share</Button.Text>
-        </Button>
-      </XStack>
+      <Card.Body>Deployed 2 hours ago from main.</Card.Body>
     </Card>
-  </YStack>
-</DesignGuideline.Preview>
+    <XStack gap="lg" flexWrap="wrap">
+      <Button size="sm" variant="primary">
+        <Button.Text>View</Button.Text>
+      </Button>
+      <Button size="sm" variant="primary">
+        <Button.Text>Redeploy</Button.Text>
+      </Button>
+      <Button size="sm" variant="primary">
+        <Button.Text>Share</Button.Text>
+      </Button>
+    </XStack>
+  </Card>
+</YStack>

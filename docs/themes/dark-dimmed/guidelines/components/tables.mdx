@@ -3,9 +3,9 @@ title: "Tables"
 description: "Use a table when people compare items across the same attributes. Use a list or cards when they read one item at a time."
 ---
 
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import tablesAvoid from "../../../../../assets/guidelines/tables-avoid.webp"
 import tablesPrefer from "../../../../../assets/guidelines/tables-prefer.webp"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Tables
 
@@ -21,22 +21,26 @@ Use a table when people compare items across the same attributes. Use a list or 
 
 Few columns, readable values and statuses in words.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={tablesPrefer}
-    alt="A table of five invoices with the columns customer, status, due date and amount. The amounts align to the end."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success" padding={0}>
+
+<img
+  src={tablesPrefer}
+  alt="A table of five invoices with the columns customer, status, due date and amount. The amounts align to the end."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Raw values, internal identifiers and repeated actions.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={tablesAvoid}
-    alt="A table of invoices with internal identifiers, raw timestamps, unaligned numbers and three buttons in every row."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger" padding={0}>
+
+<img
+  src={tablesAvoid}
+  alt="A table of invoices with internal identifiers, raw timestamps, unaligned numbers and three buttons in every row."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>

@@ -1,8 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Bell, Download, Folder } from "@cyclone-ui/icons"
 import { XStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Foundations/Icons" />
 
@@ -19,37 +19,41 @@ Icons help people to find an action again. They support a label and rarely repla
 
 An icon next to a label that says the same thing.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Icon>
-        <Download />
-      </Button.Icon>
-      <Button.Text>Download report</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Icon>
+      <Download />
+    </Button.Icon>
+    <Button.Text>Download report</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Icons that people must guess.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button circular={true} flexGrow={0} aria-label="Archive report">
-      <Button.Icon>
-        <Folder />
-      </Button.Icon>
-    </Button>
-    <Button circular={true} flexGrow={0} aria-label="Export report">
-      <Button.Icon>
-        <Download />
-      </Button.Icon>
-    </Button>
-    <Button circular={true} flexGrow={0} aria-label="Subscribe to report">
-      <Button.Icon>
-        <Bell />
-      </Button.Icon>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button circular={true} flexGrow={0} aria-label="Archive report">
+    <Button.Icon>
+      <Folder />
+    </Button.Icon>
+  </Button>
+  <Button circular={true} flexGrow={0} aria-label="Export report">
+    <Button.Icon>
+      <Download />
+    </Button.Icon>
+  </Button>
+  <Button circular={true} flexGrow={0} aria-label="Subscribe to report">
+    <Button.Icon>
+      <Bell />
+    </Button.Icon>
+  </Button>
+</XStack>
+
+</Guideline.Preview>

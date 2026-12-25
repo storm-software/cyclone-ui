@@ -1,8 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { BodyText } from "@cyclone-ui/body-text"
 import { Container } from "@cyclone-ui/container"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Foundations/Theming" />
 
@@ -18,22 +18,26 @@ Design every screen for the light and dark modes, and for their dimmed and high 
 
 Token colors stay readable in every mode. Switch the mode of this page to compare.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="surface" padding="6xl">
-      <BodyText color="ink">Changes saved</BodyText>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack width="100%" maxWidth={420}>
+  <Container variant="surface" padding="6xl">
+    <BodyText color="ink">Changes saved</BodyText>
+  </Container>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A fixed color that works in one mode only.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="surface" padding="6xl">
-      <BodyText color="#3a3a3d">Changes saved</BodyText>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<YStack width="100%" maxWidth={420}>
+  <Container variant="surface" padding="6xl">
+    <BodyText color="#3a3a3d">Changes saved</BodyText>
+  </Container>
+</YStack>
+
+</Guideline.Preview>

@@ -6,12 +6,12 @@ export default defineConfig(() => ({
     tsconfigPaths: true
   },
   root: import.meta.dirname,
-  cacheDir: "../../node_modules/.vite/components/design-guideline",
+  cacheDir: "../../node_modules/.vite/components/guideline",
   plugins: [componentDistJsx()],
   // tsconfig uses `jsx: preserve`; tests need the JSX transformed.
   oxc: { jsx: { runtime: "automatic" as const } },
   test: {
-    name: "design-guideline",
+    name: "guideline",
     watch: false,
     globals: true,
     environment: "node",
@@ -22,7 +22,7 @@ export default defineConfig(() => ({
     ],
     reporters: ["default"],
     coverage: {
-      reportsDirectory: "../../coverage/components/design-guideline",
+      reportsDirectory: "../../coverage/components/guideline",
       provider: "v8" as const
     }
   }

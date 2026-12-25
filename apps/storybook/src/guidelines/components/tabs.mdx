@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { BodyText } from "@cyclone-ui/body-text"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Tabs } from "@cyclone-ui/tabs"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Components/Tabs" />
 
@@ -18,48 +18,52 @@ Tabs switch between views of the same subject. People can open them in any order
 
 Parallel views of one project.
 
-<DesignGuideline.Preview theme="success">
-  <Tabs defaultValue="t0" width="100%">
-    <Tabs.Header>
-      <Tabs.Header.Item value="t0">Overview</Tabs.Header.Item>
-      <Tabs.Header.Item value="t1">Deployments</Tabs.Header.Item>
-      <Tabs.Header.Item value="t2">Settings</Tabs.Header.Item>
-    </Tabs.Header>
-    <Tabs.Content>
-      <Tabs.Content.Item value="t0" padding="2xl">
-        <BodyText>The state of the project.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t1" padding="2xl">
-        <BodyText>The history of the project.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t2" padding="2xl">
-        <BodyText>The options of the project.</BodyText>
-      </Tabs.Content.Item>
-    </Tabs.Content>
-  </Tabs>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<Tabs defaultValue="t0" width="100%">
+  <Tabs.Header>
+    <Tabs.Header.Item value="t0">Overview</Tabs.Header.Item>
+    <Tabs.Header.Item value="t1">Deployments</Tabs.Header.Item>
+    <Tabs.Header.Item value="t2">Settings</Tabs.Header.Item>
+  </Tabs.Header>
+  <Tabs.Content>
+    <Tabs.Content.Item value="t0" padding="2xl">
+      <BodyText>The state of the project.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t1" padding="2xl">
+      <BodyText>The history of the project.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t2" padding="2xl">
+      <BodyText>The options of the project.</BodyText>
+    </Tabs.Content.Item>
+  </Tabs.Content>
+</Tabs>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Steps in a fixed order. Use a `Stepper`.
 
-<DesignGuideline.Preview theme="danger">
-  <Tabs defaultValue="t0" width="100%">
-    <Tabs.Header>
-      <Tabs.Header.Item value="t0">1. Enter your address</Tabs.Header.Item>
-      <Tabs.Header.Item value="t1">2. Pay</Tabs.Header.Item>
-      <Tabs.Header.Item value="t2">3. Confirm your order</Tabs.Header.Item>
-    </Tabs.Header>
-    <Tabs.Content>
-      <Tabs.Content.Item value="t0" padding="2xl">
-        <BodyText>First, enter your address.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t1" padding="2xl">
-        <BodyText>Then pay.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t2" padding="2xl">
-        <BodyText>Then confirm.</BodyText>
-      </Tabs.Content.Item>
-    </Tabs.Content>
-  </Tabs>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<Tabs defaultValue="t0" width="100%">
+  <Tabs.Header>
+    <Tabs.Header.Item value="t0">1. Enter your address</Tabs.Header.Item>
+    <Tabs.Header.Item value="t1">2. Pay</Tabs.Header.Item>
+    <Tabs.Header.Item value="t2">3. Confirm your order</Tabs.Header.Item>
+  </Tabs.Header>
+  <Tabs.Content>
+    <Tabs.Content.Item value="t0" padding="2xl">
+      <BodyText>First, enter your address.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t1" padding="2xl">
+      <BodyText>Then pay.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t2" padding="2xl">
+      <BodyText>Then confirm.</BodyText>
+    </Tabs.Content.Item>
+  </Tabs.Content>
+</Tabs>
+
+</Guideline.Preview>

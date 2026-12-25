@@ -39,13 +39,13 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 <!-- END header -->
 
-# Design Guideline
+# Guideline
 
-A `DesignGuideline` documentation component that pairs a "Do" example with an "Avoid" example, each with an image or rendered preview and text explaining the proper or improper usage.
+A `Guideline` documentation component that pairs a "Prefer" example with an "Avoid" example, each with an image or rendered preview and text explaining the proper or improper usage.
 
 ## Quick Features
 
-- Compound API: `DesignGuideline`, `DesignGuideline.Do` and `DesignGuideline.Avoid`.
+- Compound API: `Guideline`, `Guideline.Prefer` and `Guideline.Avoid`.
 - Previews accept any rendered children, or an image through `src` and `alt`.
 - Themed check and cross labels, with overridable label text.
 
@@ -54,34 +54,34 @@ A `DesignGuideline` documentation component that pairs a "Do" example with an "A
 Copy the component into your project with the [Cyclone UI CLI](../../docs/packages/cli.md), then install the packages that it adds:
 
 ```bash
-pnpm exec cyclone-ui add design-guideline
+pnpm exec cyclone-ui add guideline
 pnpm install
 ```
 
 ## Usage
 
 ```tsx
-import { DesignGuideline } from "@cyclone-ui/design-guideline";
+import { Guideline } from "@cyclone-ui/guideline";
 
 export const Example = () => (
-  <DesignGuideline title="Keep material shadows translucent">
-    <DesignGuideline.Do description="Transparent shadows blend with the background.">
+  <Guideline title="Keep material shadows translucent">
+    <Guideline.Prefer description="Transparent shadows blend with the background.">
       <Card boxShadow="0 8px 24px rgba(0, 0, 0, 0.35)" />
-    </DesignGuideline.Do>
-    <DesignGuideline.Avoid
+    </Guideline.Prefer>
+    <Guideline.Avoid
       src="/guidelines/opaque-shadow.png"
       alt="A card with an opaque gray shadow"
       description="Opaque shadows leave a gray halo."
     />
-  </DesignGuideline>
+  </Guideline>
 );
 ```
 
-See the [component reference](../../docs/design-system/components/design-guideline.md) for all props.
+See the [component reference](../../docs/design-system/components/guideline.md) for all props.
 
 ## Development
 
-Run `nx build design-guideline` to build the library and `nx lint design-guideline` to lint it.
+Run `nx build guideline` to build the library and `nx lint guideline` to lint it.
 
 <!-- START footer -->
 <!-- prettier-ignore-start -->

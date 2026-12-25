@@ -5,9 +5,9 @@ description: "A tooltip adds a short hint to a control. The interface must still
 
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Edit } from "@cyclone-ui/icons"
 import { Tooltip } from "@cyclone-ui/tooltip"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Tooltips
 
@@ -22,36 +22,38 @@ A tooltip adds a short hint to a control. The interface must still work for peop
 
 A short name for an icon-only button. Hover over it, or focus it.
 
-<DesignGuideline.Preview theme="success">
-  <Tooltip>
-    <Tooltip.Trigger asChild>
-      <Button circular={true} flexGrow={0} aria-label="Edit name">
-        <Button.Icon>
-          <Edit />
-        </Button.Icon>
-      </Button>
-    </Tooltip.Trigger>
-    <Tooltip.Content>
-      <BodyText>Edit name</BodyText>
-    </Tooltip.Content>
-  </Tooltip>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Button circular={true} flexGrow={0} aria-label="Edit name">
+      <Button.Icon>
+        <Edit />
+      </Button.Icon>
+    </Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content>
+    <BodyText>Edit name</BodyText>
+  </Tooltip.Content>
+</Tooltip>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A rule that people need before they act.
 
-<DesignGuideline.Preview theme="danger">
-  <Tooltip>
-    <Tooltip.Trigger asChild>
-      <Button flexGrow={0}>
-        <Button.Text>Create password</Button.Text>
-      </Button>
-    </Tooltip.Trigger>
-    <Tooltip.Content>
-      <BodyText>
-        Use at least 12 characters, one number and one symbol.
-      </BodyText>
-    </Tooltip.Content>
-  </Tooltip>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Button flexGrow={0}>
+      <Button.Text>Create password</Button.Text>
+    </Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content>
+    <BodyText>Use at least 12 characters, one number and one symbol.</BodyText>
+  </Tooltip.Content>
+</Tooltip>
+
+</Guideline.Preview>

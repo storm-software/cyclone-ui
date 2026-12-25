@@ -1,5 +1,4 @@
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack } from "@tamagui/stacks"
 
 # Touch Targets
@@ -19,16 +18,14 @@ Large targets with space between them.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button size="lg" flexGrow={0}>
-      <Button.Text>Decline</Button.Text>
-    </Button>
-    <Button size="lg" variant="primary" flexGrow={0}>
-      <Button.Text>Accept</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button size="lg" flexGrow={0}>
+    <Button.Text>Decline</Button.Text>
+  </Button>
+  <Button size="lg" variant="primary" flexGrow={0}>
+    <Button.Text>Accept</Button.Text>
+  </Button>
+</XStack>
 
 ## Avoid
 
@@ -36,13 +33,11 @@ Small targets that touch each other.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <XStack justifyContent="center">
-    <Button size="5xl" flexGrow={0}>
-      <Button.Text>Decline</Button.Text>
-    </Button>
-    <Button size="5xl" variant="primary" flexGrow={0}>
-      <Button.Text>Accept</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack justifyContent="center">
+  <Button size="5xl" flexGrow={0}>
+    <Button.Text>Decline</Button.Text>
+  </Button>
+  <Button size="5xl" variant="primary" flexGrow={0}>
+    <Button.Text>Accept</Button.Text>
+  </Button>
+</XStack>

@@ -1,8 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Skeleton } from "@cyclone-ui/skeleton"
 import { Spinner } from "@cyclone-ui/spinner"
 import { XStack, YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Patterns/Loading States" />
 
@@ -22,20 +22,24 @@ Match the skeleton to the size of the content, so that nothing jumps. Keep old c
 
 A skeleton with the shape of the content.
 
-<DesignGuideline.Preview theme="success">
-  <XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
-    <Skeleton shape="circle" size={48} />
-    <YStack flex={1} gap="2xl">
-      <Skeleton width="60%" />
-      <Skeleton width="40%" height={12} />
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
+  <Skeleton shape="circle" size={48} />
+  <YStack flex={1} gap="2xl">
+    <Skeleton width="60%" />
+    <Skeleton width="40%" height={12} />
+  </YStack>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A lone spinner that hides what is coming.
 
-<DesignGuideline.Preview theme="danger">
-  <Spinner size="large" />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<Spinner size="large" />
+
+</Guideline.Preview>

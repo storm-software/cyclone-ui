@@ -2629,6 +2629,38 @@ module.exports = {
         },
         path: ["color", "base", "secondary"]
       },
+      "on-secondary": {
+        key: "{color.base.on-secondary}",
+        theme: "base",
+        group: "base",
+        $type: "color",
+        colorSpace: "display-p3",
+        $value: "#ffffff",
+        $description:
+          "On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
+        semantic: true,
+        filePath:
+          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
+        isSource: true,
+        original: {
+          theme: "base",
+          group: "base",
+          $type: "color",
+          colorSpace: "display-p3",
+          $value: "{color.white}",
+          $description:
+            "On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
+          semantic: true,
+          key: "{color.base.on-secondary}"
+        },
+        name: "ColorBaseOnSecondary",
+        attributes: {
+          category: "color",
+          type: "base",
+          item: "on-secondary"
+        },
+        path: ["color", "base", "on-secondary"]
+      },
       link: {
         key: "{color.base.link}",
         theme: "base",
@@ -2733,38 +2765,6 @@ module.exports = {
           item: "backdrop"
         },
         path: ["color", "base", "backdrop"]
-      },
-      "on-secondary": {
-        key: "{color.base.on-secondary}",
-        theme: "base",
-        group: "base",
-        $type: "color",
-        colorSpace: "display-p3",
-        $value: "#ffffff",
-        $description:
-          "Generated text and icon color on base secondary backgrounds",
-        semantic: true,
-        filePath:
-          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
-        isSource: true,
-        original: {
-          theme: "base",
-          group: "base",
-          $type: "color",
-          colorSpace: "display-p3",
-          $value: "{color.neutral.1}",
-          $description:
-            "Generated text and icon color on base secondary backgrounds",
-          semantic: true,
-          key: "{color.base.on-secondary}"
-        },
-        name: "ColorBaseOnSecondary",
-        attributes: {
-          category: "color",
-          type: "base",
-          item: "on-secondary"
-        },
-        path: ["color", "base", "on-secondary"]
       },
       border: {
         key: "{color.base.border}",
@@ -3928,6 +3928,38 @@ module.exports = {
         },
         path: ["color", "danger", "primary"]
       },
+      "on-secondary": {
+        key: "{color.danger.on-secondary}",
+        theme: "danger",
+        group: "danger",
+        $type: "color",
+        colorSpace: "display-p3",
+        $value: "#ffffff",
+        $description:
+          "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        semantic: true,
+        filePath:
+          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
+        isSource: true,
+        original: {
+          theme: "danger",
+          group: "danger",
+          $type: "color",
+          colorSpace: "display-p3",
+          $value: "{color.white}",
+          $description:
+            "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+          semantic: true,
+          key: "{color.danger.on-secondary}"
+        },
+        name: "ColorDangerOnSecondary",
+        attributes: {
+          category: "color",
+          type: "danger",
+          item: "on-secondary"
+        },
+        path: ["color", "danger", "on-secondary"]
+      },
       link: {
         key: "{color.danger.link}",
         theme: "danger",
@@ -4063,38 +4095,6 @@ module.exports = {
           item: "secondary"
         },
         path: ["color", "danger", "secondary"]
-      },
-      "on-secondary": {
-        key: "{color.danger.on-secondary}",
-        theme: "danger",
-        group: "danger",
-        $type: "color",
-        colorSpace: "display-p3",
-        $value: "#ffffff",
-        $description:
-          "Generated text and icon color on danger secondary backgrounds",
-        semantic: true,
-        filePath:
-          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
-        isSource: true,
-        original: {
-          theme: "danger",
-          group: "danger",
-          $type: "color",
-          colorSpace: "display-p3",
-          $value: "{color.neutral.1}",
-          $description:
-            "Generated text and icon color on danger secondary backgrounds",
-          semantic: true,
-          key: "{color.danger.on-secondary}"
-        },
-        name: "ColorDangerOnSecondary",
-        attributes: {
-          category: "color",
-          type: "danger",
-          item: "on-secondary"
-        },
-        path: ["color", "danger", "on-secondary"]
       },
       border: {
         key: "{color.danger.border}",
@@ -4612,6 +4612,38 @@ module.exports = {
         },
         path: ["color", "warning", "secondary"]
       },
+      "on-secondary": {
+        key: "{color.warning.on-secondary}",
+        theme: "warning",
+        group: "warning",
+        $type: "color",
+        colorSpace: "display-p3",
+        $value: "#ffffff",
+        $description:
+          "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        semantic: true,
+        filePath:
+          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
+        isSource: true,
+        original: {
+          theme: "warning",
+          group: "warning",
+          $type: "color",
+          colorSpace: "display-p3",
+          $value: "{color.white}",
+          $description:
+            "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+          semantic: true,
+          key: "{color.warning.on-secondary}"
+        },
+        name: "ColorWarningOnSecondary",
+        attributes: {
+          category: "color",
+          type: "warning",
+          item: "on-secondary"
+        },
+        path: ["color", "warning", "on-secondary"]
+      },
       link: {
         key: "{color.warning.link}",
         theme: "warning",
@@ -4712,38 +4744,6 @@ module.exports = {
           item: "backdrop"
         },
         path: ["color", "warning", "backdrop"]
-      },
-      "on-secondary": {
-        key: "{color.warning.on-secondary}",
-        theme: "warning",
-        group: "warning",
-        $type: "color",
-        colorSpace: "display-p3",
-        $value: "#ffffff",
-        $description:
-          "Generated text and icon color on warning secondary backgrounds",
-        semantic: true,
-        filePath:
-          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
-        isSource: true,
-        original: {
-          theme: "warning",
-          group: "warning",
-          $type: "color",
-          colorSpace: "display-p3",
-          $value: "{color.neutral.1}",
-          $description:
-            "Generated text and icon color on warning secondary backgrounds",
-          semantic: true,
-          key: "{color.warning.on-secondary}"
-        },
-        name: "ColorWarningOnSecondary",
-        attributes: {
-          category: "color",
-          type: "warning",
-          item: "on-secondary"
-        },
-        path: ["color", "warning", "on-secondary"]
       },
       border: {
         key: "{color.warning.border}",
@@ -5269,6 +5269,38 @@ module.exports = {
         },
         path: ["color", "info", "secondary"]
       },
+      "on-secondary": {
+        key: "{color.info.on-secondary}",
+        theme: "info",
+        group: "info",
+        $type: "color",
+        colorSpace: "display-p3",
+        $value: "#ffffff",
+        $description:
+          "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        semantic: true,
+        filePath:
+          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
+        isSource: true,
+        original: {
+          theme: "info",
+          group: "info",
+          $type: "color",
+          colorSpace: "display-p3",
+          $value: "{color.white}",
+          $description:
+            "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+          semantic: true,
+          key: "{color.info.on-secondary}"
+        },
+        name: "ColorInfoOnSecondary",
+        attributes: {
+          category: "color",
+          type: "info",
+          item: "on-secondary"
+        },
+        path: ["color", "info", "on-secondary"]
+      },
       link: {
         key: "{color.info.link}",
         theme: "info",
@@ -5367,38 +5399,6 @@ module.exports = {
           item: "backdrop"
         },
         path: ["color", "info", "backdrop"]
-      },
-      "on-secondary": {
-        key: "{color.info.on-secondary}",
-        theme: "info",
-        group: "info",
-        $type: "color",
-        colorSpace: "display-p3",
-        $value: "#ffffff",
-        $description:
-          "Generated text and icon color on info secondary backgrounds",
-        semantic: true,
-        filePath:
-          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
-        isSource: true,
-        original: {
-          theme: "info",
-          group: "info",
-          $type: "color",
-          colorSpace: "display-p3",
-          $value: "{color.neutral.1}",
-          $description:
-            "Generated text and icon color on info secondary backgrounds",
-          semantic: true,
-          key: "{color.info.on-secondary}"
-        },
-        name: "ColorInfoOnSecondary",
-        attributes: {
-          category: "color",
-          type: "info",
-          item: "on-secondary"
-        },
-        path: ["color", "info", "on-secondary"]
       },
       border: {
         key: "{color.info.border}",
@@ -5924,6 +5924,38 @@ module.exports = {
         },
         path: ["color", "discovery", "secondary"]
       },
+      "on-secondary": {
+        key: "{color.discovery.on-secondary}",
+        theme: "discovery",
+        group: "discovery",
+        $type: "color",
+        colorSpace: "display-p3",
+        $value: "#ffffff",
+        $description:
+          "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        semantic: true,
+        filePath:
+          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
+        isSource: true,
+        original: {
+          theme: "discovery",
+          group: "discovery",
+          $type: "color",
+          colorSpace: "display-p3",
+          $value: "{color.white}",
+          $description:
+            "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+          semantic: true,
+          key: "{color.discovery.on-secondary}"
+        },
+        name: "ColorDiscoveryOnSecondary",
+        attributes: {
+          category: "color",
+          type: "discovery",
+          item: "on-secondary"
+        },
+        path: ["color", "discovery", "on-secondary"]
+      },
       link: {
         key: "{color.discovery.link}",
         theme: "discovery",
@@ -6024,38 +6056,6 @@ module.exports = {
           item: "backdrop"
         },
         path: ["color", "discovery", "backdrop"]
-      },
-      "on-secondary": {
-        key: "{color.discovery.on-secondary}",
-        theme: "discovery",
-        group: "discovery",
-        $type: "color",
-        colorSpace: "display-p3",
-        $value: "#ffffff",
-        $description:
-          "Generated text and icon color on discovery secondary backgrounds",
-        semantic: true,
-        filePath:
-          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
-        isSource: true,
-        original: {
-          theme: "discovery",
-          group: "discovery",
-          $type: "color",
-          colorSpace: "display-p3",
-          $value: "{color.neutral.1}",
-          $description:
-            "Generated text and icon color on discovery secondary backgrounds",
-          semantic: true,
-          key: "{color.discovery.on-secondary}"
-        },
-        name: "ColorDiscoveryOnSecondary",
-        attributes: {
-          category: "color",
-          type: "discovery",
-          item: "on-secondary"
-        },
-        path: ["color", "discovery", "on-secondary"]
       },
       border: {
         key: "{color.discovery.border}",
@@ -6551,6 +6551,38 @@ module.exports = {
         },
         path: ["color", "success", "primary"]
       },
+      "on-secondary": {
+        key: "{color.success.on-secondary}",
+        theme: "success",
+        group: "success",
+        $type: "color",
+        colorSpace: "display-p3",
+        $value: "#ffffff",
+        $description:
+          "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        semantic: true,
+        filePath:
+          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
+        isSource: true,
+        original: {
+          theme: "success",
+          group: "success",
+          $type: "color",
+          colorSpace: "display-p3",
+          $value: "{color.white}",
+          $description:
+            "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+          semantic: true,
+          key: "{color.success.on-secondary}"
+        },
+        name: "ColorSuccessOnSecondary",
+        attributes: {
+          category: "color",
+          type: "success",
+          item: "on-secondary"
+        },
+        path: ["color", "success", "on-secondary"]
+      },
       link: {
         key: "{color.success.link}",
         theme: "success",
@@ -6682,38 +6714,6 @@ module.exports = {
           item: "secondary"
         },
         path: ["color", "success", "secondary"]
-      },
-      "on-secondary": {
-        key: "{color.success.on-secondary}",
-        theme: "success",
-        group: "success",
-        $type: "color",
-        colorSpace: "display-p3",
-        $value: "#ffffff",
-        $description:
-          "Generated text and icon color on success secondary backgrounds",
-        semantic: true,
-        filePath:
-          "/home/development/repos/cyclone-ui/packages/tokens/src/tokens/semantic/dark.tokens.json",
-        isSource: true,
-        original: {
-          theme: "success",
-          group: "success",
-          $type: "color",
-          colorSpace: "display-p3",
-          $value: "{color.neutral.1}",
-          $description:
-            "Generated text and icon color on success secondary backgrounds",
-          semantic: true,
-          key: "{color.success.on-secondary}"
-        },
-        name: "ColorSuccessOnSecondary",
-        attributes: {
-          category: "color",
-          type: "success",
-          item: "on-secondary"
-        },
-        path: ["color", "success", "on-secondary"]
       },
       border: {
         key: "{color.success.border}",

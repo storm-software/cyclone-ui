@@ -1,6 +1,5 @@
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack, YStack } from "@tamagui/stacks"
 
 # Responsive Design
@@ -20,19 +19,17 @@ Actions wrap, and stay readable at a narrow width.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width={260} gap="xl">
-    <BodyText>Your trial ends in 3 days.</BodyText>
-    <XStack gap="xl" flexWrap="wrap">
-      <Button variant="primary">
-        <Button.Text>Choose a plan</Button.Text>
-      </Button>
-      <Button>
-        <Button.Text>Compare plans</Button.Text>
-      </Button>
-    </XStack>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width={260} gap="xl">
+  <BodyText>Your trial ends in 3 days.</BodyText>
+  <XStack gap="xl" flexWrap="wrap">
+    <Button variant="primary">
+      <Button.Text>Choose a plan</Button.Text>
+    </Button>
+    <Button>
+      <Button.Text>Compare plans</Button.Text>
+    </Button>
+  </XStack>
+</YStack>
 
 ## Avoid
 
@@ -40,16 +37,14 @@ A fixed width cuts off the second action.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width={260} gap="xl" overflow="hidden">
-    <BodyText>Your trial ends in 3 days.</BodyText>
-    <XStack gap="xl" width={420}>
-      <Button variant="primary">
-        <Button.Text>Choose a plan</Button.Text>
-      </Button>
-      <Button>
-        <Button.Text>Compare plans</Button.Text>
-      </Button>
-    </XStack>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width={260} gap="xl" overflow="hidden">
+  <BodyText>Your trial ends in 3 days.</BodyText>
+  <XStack gap="xl" width={420}>
+    <Button variant="primary">
+      <Button.Text>Choose a plan</Button.Text>
+    </Button>
+    <Button>
+      <Button.Text>Compare plans</Button.Text>
+    </Button>
+  </XStack>
+</YStack>

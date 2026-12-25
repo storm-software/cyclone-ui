@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Tag } from "@cyclone-ui/tag"
 import { XStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Foundations/Color" />
 
@@ -25,34 +25,38 @@ Use `ink` for text, `subtle` for supporting text, `hairline` and `outline` for b
 
 Set a `theme`, and let the component resolve its colors.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>Deployed</Tag.Text>
-    </Tag>
-    <Tag theme="warning">
-      <Tag.Text>Expiring</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>Failed</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>Deployed</Tag.Text>
+  </Tag>
+  <Tag theme="warning">
+    <Tag.Text>Expiring</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>Failed</Tag.Text>
+  </Tag>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Do not use a status theme as decoration. People look for a problem that is not there.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="danger">
-      <Tag.Text>Design</Tag.Text>
-    </Tag>
-    <Tag theme="warning">
-      <Tag.Text>Engineering</Tag.Text>
-    </Tag>
-    <Tag theme="success">
-      <Tag.Text>Marketing</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="danger">
+    <Tag.Text>Design</Tag.Text>
+  </Tag>
+  <Tag theme="warning">
+    <Tag.Text>Engineering</Tag.Text>
+  </Tag>
+  <Tag theme="success">
+    <Tag.Text>Marketing</Tag.Text>
+  </Tag>
+</XStack>
+
+</Guideline.Preview>

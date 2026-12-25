@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import dialogsAvoid from "../../../../../assets/guidelines/dialogs-avoid.webp"
 import dialogsPrefer from "../../../../../assets/guidelines/dialogs-prefer.webp"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Components/Dialogs" />
 
@@ -18,22 +18,26 @@ A dialog stops everything else, so use it only when people must decide or finish
 
 A specific question, its consequence and named actions.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={dialogsPrefer}
-    alt="A dialog titled Remove Dana from Atlas, with the consequence and the buttons Cancel and Remove member."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success" padding={0}>
+
+<img
+  src={dialogsPrefer}
+  alt="A dialog titled Remove Dana from Atlas, with the consequence and the buttons Cancel and Remove member."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A vague question with generic buttons.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={dialogsAvoid}
-    alt="A dialog titled Are you sure, with the text This action will be performed and the buttons No and Yes."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger" padding={0}>
+
+<img
+  src={dialogsAvoid}
+  alt="A dialog titled Are you sure, with the text This action will be performed and the buttons No and Yes."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>

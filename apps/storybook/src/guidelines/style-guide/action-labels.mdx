@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Style Guide/Action Labels" />
 
@@ -17,28 +17,32 @@ Label an action with a verb and the thing it acts on. The label must make sense 
 
 The label names the result.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Text>Discard draft</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Publish post</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Text>Discard draft</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Publish post</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 The label only answers a question that people must read first.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Text>No</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>OK</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Text>No</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>OK</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>

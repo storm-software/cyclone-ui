@@ -5,8 +5,8 @@ description: "Design for the smallest screen first, then use extra room to show 
 
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack, YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Responsive Design
 
@@ -21,34 +21,38 @@ Design for the smallest screen first, then use extra room to show more. Every ta
 
 Actions wrap, and stay readable at a narrow width.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width={260} gap="xl">
-    <BodyText>Your trial ends in 3 days.</BodyText>
-    <XStack gap="xl" flexWrap="wrap">
-      <Button variant="primary">
-        <Button.Text>Choose a plan</Button.Text>
-      </Button>
-      <Button>
-        <Button.Text>Compare plans</Button.Text>
-      </Button>
-    </XStack>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack width={260} gap="xl">
+  <BodyText>Your trial ends in 3 days.</BodyText>
+  <XStack gap="xl" flexWrap="wrap">
+    <Button variant="primary">
+      <Button.Text>Choose a plan</Button.Text>
+    </Button>
+    <Button>
+      <Button.Text>Compare plans</Button.Text>
+    </Button>
+  </XStack>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A fixed width cuts off the second action.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width={260} gap="xl" overflow="hidden">
-    <BodyText>Your trial ends in 3 days.</BodyText>
-    <XStack gap="xl" width={420}>
-      <Button variant="primary">
-        <Button.Text>Choose a plan</Button.Text>
-      </Button>
-      <Button>
-        <Button.Text>Compare plans</Button.Text>
-      </Button>
-    </XStack>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<YStack width={260} gap="xl" overflow="hidden">
+  <BodyText>Your trial ends in 3 days.</BodyText>
+  <XStack gap="xl" width={420}>
+    <Button variant="primary">
+      <Button.Text>Choose a plan</Button.Text>
+    </Button>
+    <Button>
+      <Button.Text>Compare plans</Button.Text>
+    </Button>
+  </XStack>
+</YStack>
+
+</Guideline.Preview>

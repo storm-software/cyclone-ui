@@ -1,5 +1,4 @@
 import { Alert } from "@cyclone-ui/alert"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 
 # Voice and Tone
 
@@ -18,17 +17,15 @@ Say what happened and how to recover.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <Alert type="danger">
-    <Alert.Icon />
-    <Alert.Content>
-      <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
-      <Alert.Content.Body>
-        Check the card number, or use a different card.
-      </Alert.Content.Body>
-    </Alert.Content>
-  </Alert>
-</DesignGuideline.Preview>
+<Alert type="danger">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
+    <Alert.Content.Body>
+      Check the card number, or use a different card.
+    </Alert.Content.Body>
+  </Alert.Content>
+</Alert>
 
 ## Avoid
 
@@ -36,12 +33,10 @@ Do not make people decode the problem.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <Alert type="danger">
-    <Alert.Icon />
-    <Alert.Content>
-      <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
-      <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
-    </Alert.Content>
-  </Alert>
-</DesignGuideline.Preview>
+<Alert type="danger">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
+    <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
+  </Alert.Content>
+</Alert>

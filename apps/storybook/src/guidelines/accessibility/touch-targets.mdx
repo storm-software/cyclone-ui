@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Accessibility/Touch Targets" />
 
@@ -18,28 +18,32 @@ Make targets easy to hit with a thumb, on a moving train or with a tremor.
 
 Large targets with space between them.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button size="lg" flexGrow={0}>
-      <Button.Text>Decline</Button.Text>
-    </Button>
-    <Button size="lg" variant="primary" flexGrow={0}>
-      <Button.Text>Accept</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button size="lg" flexGrow={0}>
+    <Button.Text>Decline</Button.Text>
+  </Button>
+  <Button size="lg" variant="primary" flexGrow={0}>
+    <Button.Text>Accept</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Small targets that touch each other.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack justifyContent="center">
-    <Button size="5xl" flexGrow={0}>
-      <Button.Text>Decline</Button.Text>
-    </Button>
-    <Button size="5xl" variant="primary" flexGrow={0}>
-      <Button.Text>Accept</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack justifyContent="center">
+  <Button size="5xl" flexGrow={0}>
+    <Button.Text>Decline</Button.Text>
+  </Button>
+  <Button size="5xl" variant="primary" flexGrow={0}>
+    <Button.Text>Accept</Button.Text>
+  </Button>
+</XStack>
+
+</Guideline.Preview>

@@ -1,6 +1,5 @@
 import { BodyText } from "@cyclone-ui/body-text"
 import { Container } from "@cyclone-ui/container"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { HeadingText } from "@cyclone-ui/heading-text"
 import { YStack } from "@tamagui/stacks"
 
@@ -20,24 +19,22 @@ A small gap inside each group, and a larger gap between them.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container padding="8xl" gap="8xl">
-      <YStack gap="xl">
-        <HeadingText level={5}>Build command</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Runs on every push.
-        </BodyText>
-      </YStack>
-      <YStack gap="xl">
-        <HeadingText level={5}>Output folder</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Holds the files to deploy.
-        </BodyText>
-      </YStack>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container padding="8xl" gap="8xl">
+    <YStack gap="xl">
+      <HeadingText level={5}>Build command</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Runs on every push.
+      </BodyText>
+    </YStack>
+    <YStack gap="xl">
+      <HeadingText level={5}>Output folder</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Holds the files to deploy.
+      </BodyText>
+    </YStack>
+  </Container>
+</YStack>
 
 ## Avoid
 
@@ -45,21 +42,19 @@ Equal or uneven gaps hide which text belongs together.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container padding="4xl" gap="lg">
-      <YStack gap="8xl">
-        <HeadingText level={5}>Build command</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Runs on every push.
-        </BodyText>
-      </YStack>
-      <YStack gap="xs">
-        <HeadingText level={5}>Output folder</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Holds the files to deploy.
-        </BodyText>
-      </YStack>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container padding="4xl" gap="lg">
+    <YStack gap="8xl">
+      <HeadingText level={5}>Build command</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Runs on every push.
+      </BodyText>
+    </YStack>
+    <YStack gap="xs">
+      <HeadingText level={5}>Output folder</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Holds the files to deploy.
+      </BodyText>
+    </YStack>
+  </Container>
+</YStack>

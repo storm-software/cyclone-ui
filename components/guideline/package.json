@@ -1,12 +1,12 @@
 {
-  "name": "@cyclone-ui/design-guideline",
+  "name": "@cyclone-ui/guideline",
   "version": "0.0.22",
   "type": "module",
-  "description": "A documentation block that pairs a \"Do\" example with an \"Avoid\" example under a guideline title. Each side shows an image or any rendered preview in a framed panel, with a themed check or cross label and text explaining the proper or improper usage. Compound parts are DesignGuideline.Do and DesignGuideline.Avoid.",
+  "description": "A documentation block that pairs a \"Prefer\" example with an \"Avoid\" example under a guideline title. Each side shows an image or any rendered preview in a framed panel, with a themed check or cross label and text explaining the proper or improper usage. Compound parts are Guideline.Prefer and Guideline.Avoid.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
-    "directory": "components/design-guideline"
+    "directory": "components/guideline"
   },
   "private": false,
   "files": [
@@ -47,9 +47,9 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
-    "./DesignGuideline": {
-      "import": "./dist/DesignGuideline.mjs",
-      "require": "./dist/DesignGuideline.cjs"
+    "./Guideline": {
+      "import": "./dist/Guideline.mjs",
+      "require": "./dist/Guideline.cjs"
     },
     "./*": "./*"
   }

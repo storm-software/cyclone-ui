@@ -1,6 +1,5 @@
 import { Button } from "@cyclone-ui/button"
 import { Card } from "@cyclone-ui/card"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
 
 # Capitalization
@@ -19,19 +18,17 @@ Sentence case in the heading and the action.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Invite your team</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Members can view and edit every project.</Card.Body>
-      <Button size="sm">
-        <Button.Text>Send invites</Button.Text>
-      </Button>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Invite your team</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Members can view and edit every project.</Card.Body>
+    <Button size="sm">
+      <Button.Text>Send invites</Button.Text>
+    </Button>
+  </Card>
+</YStack>
 
 ## Avoid
 
@@ -39,16 +36,14 @@ Title case and all capitals.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Invite Your Team</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Members Can View And Edit Every Project.</Card.Body>
-      <Button size="sm">
-        <Button.Text>SEND INVITES</Button.Text>
-      </Button>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Invite Your Team</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Members Can View And Edit Every Project.</Card.Body>
+    <Button size="sm">
+      <Button.Text>SEND INVITES</Button.Text>
+    </Button>
+  </Card>
+</YStack>

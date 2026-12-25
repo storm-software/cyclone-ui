@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Accessibility/Keyboard and Focus" />
 
@@ -19,18 +19,22 @@ Everything that works with a pointer must work with a keyboard, and people must 
 
 A real button. Press Tab to see its focus ring.
 
-<DesignGuideline.Preview theme="success">
-  <Button flexGrow={0}>
-    <Button.Text>Rename</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<Button flexGrow={0}>
+  <Button.Text>Rename</Button.Text>
+</Button>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Text with a press handler. Tab skips it.
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText cursor="pointer" onPress={() => {}}>
-    Rename
-  </BodyText>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<BodyText cursor="pointer" onPress={() => {}}>
+  Rename
+</BodyText>
+
+</Guideline.Preview>

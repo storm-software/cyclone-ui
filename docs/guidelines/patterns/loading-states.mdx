@@ -1,4 +1,3 @@
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Skeleton } from "@cyclone-ui/skeleton"
 import { Spinner } from "@cyclone-ui/spinner"
 import { XStack, YStack } from "@tamagui/stacks"
@@ -23,15 +22,13 @@ A skeleton with the shape of the content.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
-    <Skeleton shape="circle" size={48} />
-    <YStack flex={1} gap="2xl">
-      <Skeleton width="60%" />
-      <Skeleton width="40%" height={12} />
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
+  <Skeleton shape="circle" size={48} />
+  <YStack flex={1} gap="2xl">
+    <Skeleton width="60%" />
+    <Skeleton width="40%" height={12} />
+  </YStack>
+</XStack>
 
 ## Avoid
 
@@ -39,6 +36,4 @@ A lone spinner that hides what is coming.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <Spinner size="large" />
-</DesignGuideline.Preview>
+<Spinner size="large" />

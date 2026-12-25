@@ -134,7 +134,7 @@
       "name": "@cyclone-ui/agent-approval",
       "type": "registry:component",
       "title": "@cyclone-ui/agent-approval",
-      "description": "A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
+      "description": "A change an AI agent asks to make, as a row with its time, title, risk and status. Pressing it expands it to all of the request's details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
@@ -146,9 +146,10 @@
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
         "@cyclone-ui/code-block",
-        "@cyclone-ui/empty",
+        "@cyclone-ui/container",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
         "@cyclone-ui/tag"
       ],
       "files": [
@@ -160,6 +161,32 @@
           "path": "components/agent-approval/src/utils.ts",
           "type": "registry:file",
           "target": "components/agent-approval/src/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/agent-approval-list",
+      "type": "registry:component",
+      "title": "@cyclone-ui/agent-approval-list",
+      "description": "A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.11",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/agent-approval",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/tag"
+      ],
+      "files": [
+        {
+          "path": "components/agent-approval-list/src/AgentApprovalList.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -1173,7 +1200,7 @@
         "@tamagui/stacks@3.3.2",
         "@tamagui/tabs@3.3.2",
         "@tamagui/web@3.3.2",
-        "shiki@^4.6.1"
+        "shiki@^4.8.2"
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
@@ -1715,35 +1742,6 @@
       ]
     },
     {
-      "name": "@cyclone-ui/design-guideline",
-      "type": "registry:component",
-      "title": "@cyclone-ui/design-guideline",
-      "description": "A documentation block that pairs a \"Do\" example with an \"Avoid\" example under a guideline title. Each side shows an image or any rendered preview in a framed panel, with a themed check or cross label and text explaining the proper or improper usage. Compound parts are DesignGuideline.Do and DesignGuideline.Avoid.",
-      "dependencies": [
-        "@tamagui/core@3.3.2",
-        "@tamagui/image@3.3.2",
-        "@tamagui/stacks@3.3.2",
-        "@tamagui/web@3.3.2"
-      ],
-      "devDependencies": [
-        "@storybook/react-vite@^10.6.11",
-        "react@^19.3.1",
-        "react-dom@^19.3.1",
-        "react-native@^0.87.1"
-      ],
-      "registryDependencies": [
-        "@cyclone-ui/body-text",
-        "@cyclone-ui/heading-text",
-        "@cyclone-ui/icons"
-      ],
-      "files": [
-        {
-          "path": "components/design-guideline/src/DesignGuideline.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "@cyclone-ui/dialog",
       "type": "registry:component",
       "title": "@cyclone-ui/dialog",
@@ -1880,13 +1878,13 @@
       "dependencies": [
         "@stryke/string-format@^0.17.60",
         "@tamagui/core@3.3.2",
-        "dompurify@^3.5.1"
+        "dompurify@^3.5.2"
       ],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
         "react@^19.3.1",
         "react-dom@^19.3.1",
-        "react-email@^6.11.21",
+        "react-email@^6.11.22",
         "react-native@^0.87.1",
         "zod@^4.6.7"
       ],
@@ -2613,6 +2611,35 @@
         },
         {
           "path": "components/graphql-docs/src/Playground.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/guideline",
+      "type": "registry:component",
+      "title": "@cyclone-ui/guideline",
+      "description": "A documentation block that pairs a \"Prefer\" example with an \"Avoid\" example under a guideline title. Each side shows an image or any rendered preview in a framed panel, with a themed check or cross label and text explaining the proper or improper usage. Compound parts are Guideline.Prefer and Guideline.Avoid.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/image@3.3.2",
+        "@tamagui/stacks@3.3.2",
+        "@tamagui/web@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.11",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/heading-text",
+        "@cyclone-ui/icons"
+      ],
+      "files": [
+        {
+          "path": "components/guideline/src/Guideline.tsx",
           "type": "registry:component"
         }
       ]
@@ -7506,6 +7533,11 @@
           "path": "components/icons/src/types.ts",
           "type": "registry:file",
           "target": "components/icons/src/types.ts"
+        },
+        {
+          "path": "components/icons/src/use-icon-color.ts",
+          "type": "registry:file",
+          "target": "components/icons/src/use-icon-color.ts"
         },
         {
           "path": "components/icons/src/vectors.ts",

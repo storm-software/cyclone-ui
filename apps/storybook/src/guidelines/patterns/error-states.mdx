@@ -1,8 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks"
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { ErrorState } from "@cyclone-ui/error-state"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Patterns/Error States" />
 
@@ -19,26 +19,30 @@ When something fails, say what failed, keep the work of the person, and offer a 
 
 A clear problem with a way to recover.
 
-<DesignGuideline.Preview theme="success">
-  <ErrorState title="Your orders did not load">
-    <ErrorState.Description>
-      Check your connection, then try again.
-    </ErrorState.Description>
-    <ErrorState.Detail label="Error code:">ORD-1206</ErrorState.Detail>
-    <ErrorState.Actions>
-      <Button size="sm">
-        <Button.Text>Try again</Button.Text>
-      </Button>
-    </ErrorState.Actions>
-  </ErrorState>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<ErrorState title="Your orders did not load">
+  <ErrorState.Description>
+    Check your connection, then try again.
+  </ErrorState.Description>
+  <ErrorState.Detail label="Error code:">ORD-1206</ErrorState.Detail>
+  <ErrorState.Actions>
+    <Button size="sm">
+      <Button.Text>Try again</Button.Text>
+    </Button>
+  </ErrorState.Actions>
+</ErrorState>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A technical message without a next step.
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText>
-    TypeError: Cannot read properties of undefined (reading 'orders')
-  </BodyText>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<BodyText>
+  TypeError: Cannot read properties of undefined (reading 'orders')
+</BodyText>
+
+</Guideline.Preview>

@@ -81,6 +81,13 @@
         "$description": "Default text and icon color for running copy and standard content. Used by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
         "semantic": true
       },
+      "on-secondary": {
+        "$type": "color",
+        "colorSpace": "display-p3",
+        "$value": "{color.white}",
+        "$description": "On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
+        "semantic": true
+      },
       "link": {
         "$type": "color",
         "colorSpace": "display-p3",
@@ -109,6 +116,13 @@
         "$value": "{color.red.4}",
         "$description": "Danger accent used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
         "semantic": true
+      },
+      "on-secondary": {
+        "$type": "color",
+        "colorSpace": "display-p3",
+        "$value": "{color.white}",
+        "$description": "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        "semantic": true
       }
     },
     "warning": {
@@ -126,6 +140,13 @@
         "colorSpace": "display-p3",
         "$value": "{color.yellow.8}",
         "$description": "Low-emphasis warning color for the `warning` theme. Exposed as `muted` inside that theme; use it for soft warning-tinted fills, such as a `subtle` Button or the decorative Callout icon and gradient in the warning theme.",
+        "semantic": true
+      },
+      "on-secondary": {
+        "$type": "color",
+        "colorSpace": "display-p3",
+        "$value": "{color.white}",
+        "$description": "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
         "semantic": true
       }
     },
@@ -145,6 +166,13 @@
         "$value": "{color.blue.8}",
         "$description": "Secondary info color used by the `info` theme. Use it for less prominent info elements. Applied by Alert `info` and `info` Messages and ValidationText.",
         "semantic": true
+      },
+      "on-secondary": {
+        "$type": "color",
+        "colorSpace": "display-p3",
+        "$value": "{color.white}",
+        "$description": "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        "semantic": true
       }
     },
     "discovery": {
@@ -163,6 +191,13 @@
         "$value": "{color.purple.9}",
         "$description": "Low-emphasis discovery color for the `discovery` theme. Exposed as `muted` inside that theme; use it for soft discovery-tinted fills, such as a `subtle` Button or the decorative Callout icon and gradient in the discovery theme.",
         "semantic": true
+      },
+      "on-secondary": {
+        "$type": "color",
+        "colorSpace": "display-p3",
+        "$value": "{color.white}",
+        "$description": "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+        "semantic": true
       }
     },
     "success": {
@@ -173,6 +208,13 @@
         "colorSpace": "display-p3",
         "$value": "{color.green.4}",
         "$description": "Success accent used by the `success` theme. Use it to confirm that an action completed or a value is valid. Applied by Alert `success` and `success` Messages and ValidationText.",
+        "semantic": true
+      },
+      "on-secondary": {
+        "$type": "color",
+        "colorSpace": "display-p3",
+        "$value": "{color.white}",
+        "$description": "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
         "semantic": true
       }
     },

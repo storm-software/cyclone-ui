@@ -852,6 +852,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.base.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-base-on-secondary",
+      description:
+        "On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.base.link",
       type: "color",
       value: "#00bcff",
@@ -876,16 +886,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-base-backdrop",
       description:
         "Generated base overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.base.on-secondary",
-      type: "color",
-      value: "#FAFAFA",
-      cssVar: "--cu-color-base-on-secondary",
-      description:
-        "Generated text and icon color on base secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -1215,6 +1215,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.danger.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-danger-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.danger.link",
       type: "color",
       value: "#d44267",
@@ -1250,16 +1260,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-danger-secondary",
       description:
         "Generated low-emphasis danger background for the dark theme",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.danger.on-secondary",
-      type: "color",
-      value: "#ffb6c0",
-      cssVar: "--cu-color-danger-on-secondary",
-      description:
-        "Generated text and icon color on danger secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -1414,6 +1414,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.warning.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-warning-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.warning.link",
       type: "color",
       value: "#f9c25e",
@@ -1439,16 +1449,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-warning-backdrop",
       description:
         "Generated warning overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.warning.on-secondary",
-      type: "color",
-      value: "#FAFAFA",
-      cssVar: "--cu-color-warning-on-secondary",
-      description:
-        "Generated text and icon color on warning secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -1603,6 +1603,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.info.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-info-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.info.link",
       type: "color",
       value: "#4d8eff",
@@ -1627,16 +1637,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-info-backdrop",
       description:
         "Generated info overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.info.on-secondary",
-      type: "color",
-      value: "#FAFAFA",
-      cssVar: "--cu-color-info-on-secondary",
-      description:
-        "Generated text and icon color on info secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -1791,6 +1791,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.discovery.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-discovery-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.discovery.link",
       type: "color",
       value: "#9277da",
@@ -1816,16 +1826,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-discovery-backdrop",
       description:
         "Generated discovery overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.discovery.on-secondary",
-      type: "color",
-      value: "#FAFAFA",
-      cssVar: "--cu-color-discovery-on-secondary",
-      description:
-        "Generated text and icon color on discovery secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -1970,6 +1970,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.success.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-success-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.success.link",
       type: "color",
       value: "#45c791",
@@ -2005,16 +2015,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-success-secondary",
       description:
         "Generated low-emphasis success background for the dark theme",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.success.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-success-on-secondary",
-      description:
-        "Generated text and icon color on success secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -6317,6 +6317,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.base.on-secondary",
+      type: "color",
+      value: "#d9d9d9",
+      cssVar: "--cu-color-base-on-secondary",
+      description:
+        "On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.base.link",
       type: "color",
       value: "#39a1c6",
@@ -6341,16 +6351,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-base-backdrop",
       description:
         "Generated base overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.base.on-secondary",
-      type: "color",
-      value: "#d5d5d5",
-      cssVar: "--cu-color-base-on-secondary",
-      description:
-        "Generated text and icon color on base secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -6680,6 +6680,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.danger.on-secondary",
+      type: "color",
+      value: "#d9d9d9",
+      cssVar: "--cu-color-danger-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.danger.link",
       type: "color",
       value: "#b15e73",
@@ -6715,16 +6725,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-danger-secondary",
       description:
         "Generated low-emphasis danger background for the dark theme",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.danger.on-secondary",
-      type: "color",
-      value: "#e29ca6",
-      cssVar: "--cu-color-danger-on-secondary",
-      description:
-        "Generated text and icon color on danger secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -6879,6 +6879,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.warning.on-secondary",
+      type: "color",
+      value: "#d9d9d9",
+      cssVar: "--cu-color-warning-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.warning.link",
       type: "color",
       value: "#d0ad6d",
@@ -6904,16 +6914,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-warning-backdrop",
       description:
         "Generated warning overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.warning.on-secondary",
-      type: "color",
-      value: "#d5d5d5",
-      cssVar: "--cu-color-warning-on-secondary",
-      description:
-        "Generated text and icon color on warning secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -7068,6 +7068,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.info.on-secondary",
+      type: "color",
+      value: "#d9d9d9",
+      cssVar: "--cu-color-info-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.info.link",
       type: "color",
       value: "#638cd2",
@@ -7092,16 +7102,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-info-backdrop",
       description:
         "Generated info overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.info.on-secondary",
-      type: "color",
-      value: "#d5d5d5",
-      cssVar: "--cu-color-info-on-secondary",
-      description:
-        "Generated text and icon color on info secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -7256,6 +7256,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.discovery.on-secondary",
+      type: "color",
+      value: "#d9d9d9",
+      cssVar: "--cu-color-discovery-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.discovery.link",
       type: "color",
       value: "#8e7dbb",
@@ -7281,16 +7291,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-discovery-backdrop",
       description:
         "Generated discovery overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.discovery.on-secondary",
-      type: "color",
-      value: "#d5d5d5",
-      cssVar: "--cu-color-discovery-on-secondary",
-      description:
-        "Generated text and icon color on discovery secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -7435,6 +7435,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.success.on-secondary",
+      type: "color",
+      value: "#d9d9d9",
+      cssVar: "--cu-color-success-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.success.link",
       type: "color",
       value: "#60a88a",
@@ -7470,16 +7480,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-success-secondary",
       description:
         "Generated low-emphasis success background for the dark theme",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.success.on-secondary",
-      type: "color",
-      value: "#d9d9d9",
-      cssVar: "--cu-color-success-on-secondary",
-      description:
-        "Generated text and icon color on success secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -11782,6 +11782,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.base.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-base-on-secondary",
+      description:
+        "On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.base.link",
       type: "color",
       value: "#00bcff",
@@ -11806,16 +11816,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-base-backdrop",
       description:
         "Generated base overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.base.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-base-on-secondary",
-      description:
-        "Generated text and icon color on base secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -12145,6 +12145,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.danger.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-danger-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.danger.link",
       type: "color",
       value: "#f42c5f",
@@ -12180,16 +12190,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-danger-secondary",
       description:
         "Generated low-emphasis danger background for the dark theme",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.danger.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-danger-on-secondary",
-      description:
-        "Generated text and icon color on danger secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -12344,6 +12344,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.warning.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-warning-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.warning.link",
       type: "color",
       value: "#ffd280",
@@ -12369,16 +12379,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-warning-backdrop",
       description:
         "Generated warning overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.warning.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-warning-on-secondary",
-      description:
-        "Generated text and icon color on warning secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -12533,6 +12533,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.info.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-info-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.info.link",
       type: "color",
       value: "#70a4ff",
@@ -12557,16 +12567,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-info-backdrop",
       description:
         "Generated info overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.info.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-info-on-secondary",
-      description:
-        "Generated text and icon color on info secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -12721,6 +12721,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.discovery.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-discovery-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.discovery.link",
       type: "color",
       value: "#a283f3",
@@ -12746,16 +12756,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-discovery-backdrop",
       description:
         "Generated discovery overlay backdrop color (primary, 30% darker at 75% opacity)",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.discovery.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-discovery-on-secondary",
-      description:
-        "Generated text and icon color on discovery secondary backgrounds",
       theme: undefined,
       typography: false
     },
@@ -12900,6 +12900,16 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       typography: false
     },
     {
+      path: "color.success.on-secondary",
+      type: "color",
+      value: "#ffffff",
+      cssVar: "--cu-color-success-on-secondary",
+      description:
+        "On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText.",
+      theme: undefined,
+      typography: false
+    },
+    {
       path: "color.success.link",
       type: "color",
       value: "#2de498",
@@ -12935,16 +12945,6 @@ const TOKEN_VARIANTS: Record<string, TokenTableRow[]> = {
       cssVar: "--cu-color-success-secondary",
       description:
         "Generated low-emphasis success background for the dark theme",
-      theme: undefined,
-      typography: false
-    },
-    {
-      path: "color.success.on-secondary",
-      type: "color",
-      value: "#ffffff",
-      cssVar: "--cu-color-success-on-secondary",
-      description:
-        "Generated text and icon color on success secondary backgrounds",
       theme: undefined,
       typography: false
     },

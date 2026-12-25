@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Agent Approval
 
-An `AgentApproval` queue of the changes an AI agent asks to make. Each row shows a request's title, risk, status and time, and expands to all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.
+An `AgentApproval` row for a change an AI agent asks to make. It shows the request's title, risk, status and time, and expands to all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided. For a queue of them, use [`AgentApprovalList`](../agent-approval-list/README.md).
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -69,12 +69,12 @@ An `AgentApproval` queue of the changes an AI agent asks to make. Each row shows
 
 ## Quick Features
 
-- A "3 waiting" count of the pending requests in the header
-- Aligned columns for each request's time (`Now`, `9:41`, `Yesterday`, `Mon`), title, risk badge (low, medium or high) and right-aligned status
-- Rows that expand to the request's description, facts, agent and time, and its tool call behind a Show request toggle
-- Approve and Reject buttons on pending requests when you pass `onApprove` and `onReject`
+- A row with the request's time (`Now`, `9:41`, `Yesterday`, `Mon`), title, risk badge (low, medium or high) and right-aligned status
+- Expands to the request's description, facts, agent and time, and its tool call behind a Show request toggle
+- Approve and Reject buttons while the request is pending, when you pass `onApprove` and `onReject`
 - The decision, who made it, when and why on approved, auto-approved, rejected, skipped and expired requests
-- The first pending request starts expanded, and deciding one moves on to the next
+- Details that are too tall or too wide scroll inside their panel
+- Keeps its own expanded state, or takes it from `expanded` and `onExpandedChange`
 
 ## Installation
 
@@ -99,18 +99,17 @@ pnpm add @cyclone-ui/agent-approval
 import { AgentApproval } from "@cyclone-ui/agent-approval";
 
 <AgentApproval
-  requests={[
-    {
-      id: "refund",
-      title: "Refund 3 duplicate charges to Acme Logistics",
-      status: "pending",
-      risk: "high",
-      agent: "Billing agent",
-      requestedAt: "2026-12-18T09:41:00Z",
-      details: [{ label: "Total", value: "$1,240.00" }],
-      request: `refund_charges({ account: "acme-logistics", reason: "duplicate" })`
-    }
-  ]}
+  defaultExpanded={true}
+  request={{
+    id: "refund",
+    title: "Refund 3 duplicate charges to Acme Logistics",
+    status: "pending",
+    risk: "high",
+    agent: "Billing agent",
+    requestedAt: "2026-12-18T09:41:00Z",
+    details: [{ label: "Total", value: "$1,240.00" }],
+    request: `refund_charges({ account: "acme-logistics", reason: "duplicate" })`
+  }}
   onApprove={request => approve(request.id)}
   onReject={request => reject(request.id)}
 />;

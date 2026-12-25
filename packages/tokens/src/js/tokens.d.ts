@@ -125,10 +125,10 @@ declare const tokens: {
     base: {
       primary: DesignToken;
       secondary: DesignToken;
+      "on-secondary": DesignToken;
       link: DesignToken;
       "on-primary": DesignToken;
       backdrop: DesignToken;
-      "on-secondary": DesignToken;
       border: DesignToken;
       "primary-hovered": DesignToken;
       "primary-active": DesignToken;
@@ -166,11 +166,11 @@ declare const tokens: {
     };
     danger: {
       primary: DesignToken;
+      "on-secondary": DesignToken;
       link: DesignToken;
       "on-primary": DesignToken;
       backdrop: DesignToken;
       secondary: DesignToken;
-      "on-secondary": DesignToken;
       border: DesignToken;
       "primary-hovered": DesignToken;
       "primary-active": DesignToken;
@@ -188,10 +188,10 @@ declare const tokens: {
     warning: {
       primary: DesignToken;
       secondary: DesignToken;
+      "on-secondary": DesignToken;
       link: DesignToken;
       "on-primary": DesignToken;
       backdrop: DesignToken;
-      "on-secondary": DesignToken;
       border: DesignToken;
       "primary-hovered": DesignToken;
       "primary-active": DesignToken;
@@ -209,10 +209,10 @@ declare const tokens: {
     info: {
       primary: DesignToken;
       secondary: DesignToken;
+      "on-secondary": DesignToken;
       link: DesignToken;
       "on-primary": DesignToken;
       backdrop: DesignToken;
-      "on-secondary": DesignToken;
       border: DesignToken;
       "primary-hovered": DesignToken;
       "primary-active": DesignToken;
@@ -230,10 +230,10 @@ declare const tokens: {
     discovery: {
       primary: DesignToken;
       secondary: DesignToken;
+      "on-secondary": DesignToken;
       link: DesignToken;
       "on-primary": DesignToken;
       backdrop: DesignToken;
-      "on-secondary": DesignToken;
       border: DesignToken;
       "primary-hovered": DesignToken;
       "primary-active": DesignToken;
@@ -250,11 +250,11 @@ declare const tokens: {
     };
     success: {
       primary: DesignToken;
+      "on-secondary": DesignToken;
       link: DesignToken;
       "on-primary": DesignToken;
       backdrop: DesignToken;
       secondary: DesignToken;
-      "on-secondary": DesignToken;
       border: DesignToken;
       "primary-hovered": DesignToken;
       "primary-active": DesignToken;

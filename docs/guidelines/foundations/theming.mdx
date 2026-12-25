@@ -1,6 +1,5 @@
 import { BodyText } from "@cyclone-ui/body-text"
 import { Container } from "@cyclone-ui/container"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
 
 # Theming
@@ -19,13 +18,11 @@ Token colors stay readable in every mode. Switch the mode of this page to compar
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="surface" padding="6xl">
-      <BodyText color="ink">Changes saved</BodyText>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container variant="surface" padding="6xl">
+    <BodyText color="ink">Changes saved</BodyText>
+  </Container>
+</YStack>
 
 ## Avoid
 
@@ -33,10 +30,8 @@ A fixed color that works in one mode only.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="surface" padding="6xl">
-      <BodyText color="#3a3a3d">Changes saved</BodyText>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container variant="surface" padding="6xl">
+    <BodyText color="#3a3a3d">Changes saved</BodyText>
+  </Container>
+</YStack>

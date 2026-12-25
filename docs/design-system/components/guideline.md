@@ -1,37 +1,37 @@
 ---
-title: Design Guideline
-description: Reference for the Design Guideline component, a documentation block that pairs a "Do" example with an "Avoid" example to show proper and improper usage.
+title: Guideline
+description: Reference for the Guideline component, a documentation block that pairs a "Prefer" example with an "Avoid" example to show proper and improper usage.
 documentType: reference
-tags: [component, docs, design-guideline, guideline, do, avoid, documentation]
+tags: [component, docs, guideline, do, avoid, documentation]
 component:
-  name: design-guideline
-  package: "@cyclone-ui/design-guideline"
+  name: guideline
+  package: "@cyclone-ui/guideline"
   stories:
-    - title: Docs/DesignGuideline
-      file: components/design-guideline/src/DesignGuideline.stories.tsx
+    - title: Docs/Guideline
+      file: components/guideline/src/Guideline.stories.tsx
 ---
 
-# Design Guideline
+# Guideline
 
-`DesignGuideline` shows one design rule as a pair of examples under a title. `DesignGuideline.Prefer` shows the proper usage with a green check and a "Do" label. `DesignGuideline.Avoid` shows the improper usage with a red cross and an "Avoid" label. Each example has a framed preview panel, holding an image or any rendered content, and a caption that explains it.
+`Guideline` shows one design rule as a pair of examples under a title. `Guideline.Prefer` shows the proper usage with a green check and a "Prefer" label. `Guideline.Avoid` shows the improper usage with a red cross and an "Avoid" label. Each example has a framed preview panel, holding an image or any rendered content, and a caption that explains it.
 
 ## Installation
 
 Copy the component into your project with the [Cyclone UI CLI](../../packages/cli.md), then install the packages that it adds:
 
 ```bash
-pnpm exec cyclone-ui add design-guideline
+pnpm exec cyclone-ui add guideline
 pnpm install
 ```
 
-- **File:** `DesignGuideline.tsx`. The CLI writes it to `<path>/design-guideline/`. `path` comes from `components.json` and defaults to `components`.
+- **File:** `Guideline.tsx`. The CLI writes it to `<path>/guideline/`. `path` comes from `components.json` and defaults to `components`.
 - **Also copies:** [Body Text](./body-text.md), [Heading Text](./heading-text.md), the icons it uses and the components they copy.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/image` and `@tamagui/stacks`.
 
 ## Import
 
 ```tsx
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Guideline } from "@cyclone-ui/guideline"
 ```
 
 ## Usage
@@ -39,20 +39,20 @@ import { DesignGuideline } from "@cyclone-ui/design-guideline"
 Render the examples as children, so the preview uses real components:
 
 ```tsx
-<DesignGuideline title="Keep material shadows translucent">
-  <DesignGuideline.Prefer description="Transparent shadows blend with the background.">
+<Guideline title="Keep material shadows translucent">
+  <Guideline.Prefer description="Transparent shadows blend with the background.">
     <Card boxShadow="0 8px 24px rgba(0, 0, 0, 0.35)" />
-  </DesignGuideline.Prefer>
-  <DesignGuideline.Avoid description="Opaque shadows leave a gray halo.">
+  </Guideline.Prefer>
+  <Guideline.Avoid description="Opaque shadows leave a gray halo.">
     <Card boxShadow="0 8px 24px #3a3a3a" />
-  </DesignGuideline.Avoid>
-</DesignGuideline>
+  </Guideline.Avoid>
+</Guideline>
 ```
 
 Or pass an image with `src` and `alt`. The image covers the preview panel:
 
 ```tsx
-<DesignGuideline.Prefer
+<Guideline.Prefer
   src="/guidelines/contrast-do.png"
   alt="A light button with dark label text"
   description="Use a label color with at least 4.5:1 contrast."
@@ -65,11 +65,11 @@ Or pass an image with `src` and `alt`. The image covers the preview panel:
 | -------------- | --------------------------------------------------------------------------------------------------------- |
 | `Base`         | The shadow guideline with rendered cards as previews. The play function checks the title and both labels. |
 | `Images`       | Both examples using `src` images.                                                                         |
-| `CustomLabels` | `label` replacing "Do" and "Avoid" with "Prefer" and "Don't".                                             |
+| `CustomLabels` | `label` replacing "Prefer" and "Avoid" with "Do" and "Don't".                                             |
 
 ## Props
 
-### `DesignGuideline`
+### `Guideline`
 
 Also accepts the props of a Tamagui `YStack`.
 
@@ -77,9 +77,9 @@ Also accepts the props of a Tamagui `YStack`.
 | ------------- | ----------- | ------- | ------------------------------------------------------------------ |
 | `title`       | `ReactNode` | —       | The guideline, shown above the examples.                           |
 | `description` | `ReactNode` | —       | Supporting text shown below the title.                             |
-| `children`    | `ReactNode` | —       | The `DesignGuideline.Prefer` and `DesignGuideline.Avoid` examples. |
+| `children`    | `ReactNode` | —       | The `Guideline.Prefer` and `Guideline.Avoid` examples. |
 
-### `DesignGuideline.Prefer` and `DesignGuideline.Avoid`
+### `Guideline.Prefer` and `Guideline.Avoid`
 
 Also accept the props of a Tamagui `YStack`, which apply to the example's outer frame.
 
@@ -91,11 +91,11 @@ Also accept the props of a Tamagui `YStack`, which apply to the example's outer 
 | `label`       | `ReactNode` | `"Prefer"` or `"Avoid"` | Replaces the default label.                                          |
 | `children`    | `ReactNode` | —                       | Rendered example shown in the preview panel.                         |
 
-### `DesignGuideline.Preview`
+### `Guideline.Preview`
 
 The preview panel on its own, for a page that has its own headings, such as the files in [`docs/guidelines`](../../guidelines). It accepts the props of a Tamagui `YStack`. `theme` colors the border. The content always uses the `base` theme.
 
-The package also exports `DesignGuidelinePrefer`, `DesignGuidelineAvoid` and `DesignGuidelinePreview` for React Server Components, and the `DesignGuidelineProps`, `DesignGuidelineExampleProps` and `DesignGuidelinePreviewProps` types.
+The package also exports `GuidelinePrefer`, `GuidelineAvoid` and `GuidelinePreview` for React Server Components, and the `GuidelineProps`, `GuidelineExampleProps` and `GuidelinePreviewProps` types.
 
 ## Behavior
 
@@ -110,5 +110,5 @@ The package also exports `DesignGuidelinePrefer`, `DesignGuidelineAvoid` and `De
 
 ## Source
 
-- [`components/design-guideline/src/DesignGuideline.tsx`](../../../components/design-guideline/src/DesignGuideline.tsx)
-- [`components/design-guideline/src/DesignGuideline.stories.tsx`](../../../components/design-guideline/src/DesignGuideline.stories.tsx) (title: `Docs/DesignGuideline`)
+- [`components/guideline/src/Guideline.tsx`](../../../components/guideline/src/Guideline.tsx)
+- [`components/guideline/src/Guideline.stories.tsx`](../../../components/guideline/src/Guideline.stories.tsx) (title: `Docs/Guideline`)

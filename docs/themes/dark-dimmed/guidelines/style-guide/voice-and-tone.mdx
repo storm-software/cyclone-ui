@@ -4,7 +4,7 @@ description: "Write interface text that is plain, specific and calm. People read
 ---
 
 import { Alert } from "@cyclone-ui/alert"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Voice and Tone
 
@@ -19,28 +19,32 @@ Write interface text that is plain, specific and calm. People read it while they
 
 Say what happened and how to recover.
 
-<DesignGuideline.Preview theme="success">
-  <Alert type="danger">
-    <Alert.Icon />
-    <Alert.Content>
-      <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
-      <Alert.Content.Body>
-        Check the card number, or use a different card.
-      </Alert.Content.Body>
-    </Alert.Content>
-  </Alert>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<Alert type="danger">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
+    <Alert.Content.Body>
+      Check the card number, or use a different card.
+    </Alert.Content.Body>
+  </Alert.Content>
+</Alert>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Do not make people decode the problem.
 
-<DesignGuideline.Preview theme="danger">
-  <Alert type="danger">
-    <Alert.Icon />
-    <Alert.Content>
-      <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
-      <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
-    </Alert.Content>
-  </Alert>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<Alert type="danger">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
+    <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
+  </Alert.Content>
+</Alert>
+
+</Guideline.Preview>

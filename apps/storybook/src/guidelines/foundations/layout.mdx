@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import layoutAvoid from "../../../../../assets/guidelines/layout-avoid.webp"
 import layoutPrefer from "../../../../../assets/guidelines/layout-prefer.webp"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Foundations/Layout" />
 
@@ -18,22 +18,26 @@ Arrange a page so that people see its purpose first, its main content second and
 
 One title, one primary action and content on a shared edge.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={layoutPrefer}
-    alt="A project page with a title and one primary button at the top, above three equal cards on a shared grid."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success" padding={0}>
+
+<img
+  src={layoutPrefer}
+  alt="A project page with a title and one primary button at the top, above three equal cards on a shared grid."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Competing actions, and content without a common edge.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={layoutAvoid}
-    alt="A project page with four primary buttons and cards of different widths that do not line up."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger" padding={0}>
+
+<img
+  src={layoutAvoid}
+  alt="A project page with four primary buttons and cards of different widths that do not line up."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>

@@ -4,8 +4,8 @@ description: "Every control and meaningful image needs a name that assistive tec
 ---
 
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Search } from "@cyclone-ui/icons"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Accessible Names
 
@@ -21,26 +21,30 @@ Every control and meaningful image needs a name that assistive technology can an
 
 An icon-only button with a name.
 
-<DesignGuideline.Preview theme="success">
-  <Button
-    circular={true}
-    variant="ghost"
-    flexGrow={0}
-    aria-label="Search projects">
-    <Button.Icon>
-      <Search />
-    </Button.Icon>
-  </Button>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<Button
+  circular={true}
+  variant="ghost"
+  flexGrow={0}
+  aria-label="Search projects">
+  <Button.Icon>
+    <Search />
+  </Button.Icon>
+</Button>
+
+</Guideline.Preview>
 
 ## Avoid
 
 The same button without a name. A screen reader only says "button".
 
-<DesignGuideline.Preview theme="danger">
-  <Button circular={true} variant="ghost" flexGrow={0}>
-    <Button.Icon>
-      <Search />
-    </Button.Icon>
-  </Button>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<Button circular={true} variant="ghost" flexGrow={0}>
+  <Button.Icon>
+    <Search />
+  </Button.Icon>
+</Button>
+
+</Guideline.Preview>

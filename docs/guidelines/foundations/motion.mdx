@@ -1,5 +1,4 @@
 import { BodyText } from "@cyclone-ui/body-text"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Progress } from "@cyclone-ui/progress"
 import { Spinner } from "@cyclone-ui/spinner"
 import { XStack, YStack } from "@tamagui/stacks"
@@ -21,12 +20,10 @@ Motion that reports the state of a task.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="xl" width="100%" maxWidth={420}>
-    <BodyText>Uploading 3 files</BodyText>
-    <Progress value={60} aria-label="Upload progress" />
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="xl" width="100%" maxWidth={420}>
+  <BodyText>Uploading 3 files</BodyText>
+  <Progress value={60} aria-label="Upload progress" />
+</YStack>
 
 ## Avoid
 
@@ -34,10 +31,8 @@ Several looping animations that compete for attention.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Spinner size="large" />
-    <Spinner size="large" />
-    <Spinner size="large" />
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Spinner size="large" />
+  <Spinner size="large" />
+  <Spinner size="large" />
+</XStack>

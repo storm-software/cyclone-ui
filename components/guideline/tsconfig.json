@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "../../dist/out-tsc/components/design-guideline/tsconfig.tsbuildinfo",
+    "tsBuildInfoFile": "../../dist/out-tsc/components/guideline/tsconfig.tsbuildinfo",
     "jsx": "preserve",
     "ignoreDeprecations": "6.0",
     "rootDir": ".",
@@ -10,7 +10,7 @@
       "@nx/react/typings/cssmodule.d.ts",
       "@nx/react/typings/image.d.ts"
     ],
-    "outDir": "../../dist/out-tsc/components/design-guideline"
+    "outDir": "../../dist/out-tsc/components/guideline"
   },
   "references": [
     {

@@ -3,9 +3,9 @@ title: "Navigation"
 description: "People must always know where they are, where they can go and how to get back."
 ---
 
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import navigationAvoid from "../../../../../assets/guidelines/navigation-avoid.webp"
 import navigationPrefer from "../../../../../assets/guidelines/navigation-prefer.webp"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Navigation
 
@@ -20,22 +20,26 @@ People must always know where they are, where they can go and how to get back.
 
 Grouped sections with a clear current page.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={navigationPrefer}
-    alt="A sidebar with the groups Workspace and Account. Each item has an icon and a short label, and Boards is marked as the current page."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success" padding={0}>
+
+<img
+  src={navigationPrefer}
+  alt="A sidebar with the groups Workspace and Account. Each item has an icon and a short label, and Boards is marked as the current page."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A long flat list that does not show the current page.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={navigationAvoid}
-    alt="A sidebar with one flat list of eleven unclear items. No item is marked as the current page."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger" padding={0}>
+
+<img
+  src={navigationAvoid}
+  alt="A sidebar with one flat list of eleven unclear items. No item is marked as the current page."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
+
+</Guideline.Preview>

@@ -5,8 +5,8 @@ description: "A card groups the content and actions of one subject, so that peop
 
 import { Button } from "@cyclone-ui/button"
 import { Card } from "@cyclone-ui/card"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack, YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Cards
 
@@ -21,44 +21,48 @@ A card groups the content and actions of one subject, so that people can compare
 
 One subject with one clear next step.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Atlas</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Deployed 2 hours ago from main.</Card.Body>
-      <Card.Footer>
-        <Card.Footer.Link href="#">View deployment</Card.Footer.Link>
-      </Card.Footer>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Atlas</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Deployed 2 hours ago from main.</Card.Body>
+    <Card.Footer>
+      <Card.Footer.Link href="#">View deployment</Card.Footer.Link>
+    </Card.Footer>
+  </Card>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Nested cards and competing actions.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
+<Guideline.Preview theme="danger">
+
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Atlas</Card.Header.Heading>
+    </Card.Header>
     <Card>
-      <Card.Header>
-        <Card.Header.Heading>Atlas</Card.Header.Heading>
-      </Card.Header>
-      <Card>
-        <Card.Body>Deployed 2 hours ago from main.</Card.Body>
-      </Card>
-      <XStack gap="lg" flexWrap="wrap">
-        <Button size="sm" variant="primary">
-          <Button.Text>View</Button.Text>
-        </Button>
-        <Button size="sm" variant="primary">
-          <Button.Text>Redeploy</Button.Text>
-        </Button>
-        <Button size="sm" variant="primary">
-          <Button.Text>Share</Button.Text>
-        </Button>
-      </XStack>
+      <Card.Body>Deployed 2 hours ago from main.</Card.Body>
     </Card>
-  </YStack>
-</DesignGuideline.Preview>
+    <XStack gap="lg" flexWrap="wrap">
+      <Button size="sm" variant="primary">
+        <Button.Text>View</Button.Text>
+      </Button>
+      <Button size="sm" variant="primary">
+        <Button.Text>Redeploy</Button.Text>
+      </Button>
+      <Button size="sm" variant="primary">
+        <Button.Text>Share</Button.Text>
+      </Button>
+    </XStack>
+  </Card>
+</YStack>
+
+</Guideline.Preview>

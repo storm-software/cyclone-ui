@@ -40,6 +40,12 @@ import baseLight from "./packages/shiki/base-theme/light.json" with { type: "jso
 import generate from "./packages/theme-builder/src/generate";
 import preprocessor from "./packages/theme-builder/src/preprocessor";
 
+/** The panel the `Prefer` and `Avoid` examples of `docs/guidelines` are shown in. */
+const guidelinePreview = {
+  component: "Guideline.Preview",
+  import: 'import { Guideline } from "@cyclone-ui/guideline";'
+};
+
 export default defineConfig({
   name: "cyclone-ui",
   title: "Cyclone UI",
@@ -187,7 +193,9 @@ export default defineConfig({
             /#([\da-f]{6})([\da-f]{2})?\b/giu,
             (match, rgb: string, alpha = "") => {
               const path = tokenPaths[`#${rgb.toLowerCase()}`];
-              const color = path?.startsWith("#") ? path : path && tokenColor(path);
+              const color = path?.startsWith("#")
+                ? path
+                : path && tokenColor(path);
 
               return color ? `${color}${alpha}` : match;
             }
@@ -208,6 +216,7 @@ export default defineConfig({
     }),
     docgen({
       outputPath: "docs/themes",
+      guidelinePreview,
       cssVarPrefix: "storm"
     }),
     llms({
@@ -280,6 +289,7 @@ export default defineConfig({
     }),
     storybook({
       outputPath: "apps/storybook/src",
+      guidelinePreview,
       mapTheme: (tokens: any) => {
         const tokenValue = (token: unknown) => {
           if (

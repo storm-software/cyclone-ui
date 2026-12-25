@@ -27,7 +27,10 @@
       "path": "../icons"
     },
     {
-      "path": "../empty"
+      "path": "../scroll-view"
+    },
+    {
+      "path": "../container"
     },
     {
       "path": "../code-block"

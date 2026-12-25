@@ -1,5 +1,4 @@
 import { BodyText } from "@cyclone-ui/body-text"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
 
 # Color Contrast
@@ -22,12 +21,10 @@ Token pairs such as `ink` on `surface` and `on-primary` on `primary` are made to
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="sm">
-    <BodyText color="ink">Last backup</BodyText>
-    <BodyText color="subtle">Today at 09:41</BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="sm">
+  <BodyText color="ink">Last backup</BodyText>
+  <BodyText color="subtle">Today at 09:41</BodyText>
+</YStack>
 
 ## Avoid
 
@@ -35,9 +32,7 @@ Do not fade text with opacity, or use a border color for text.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack gap="sm">
-    <BodyText opacity={0.35}>Last backup</BodyText>
-    <BodyText color="hairline">Today at 09:41</BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="sm">
+  <BodyText opacity={0.35}>Last backup</BodyText>
+  <BodyText color="hairline">Today at 09:41</BodyText>
+</YStack>

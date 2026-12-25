@@ -1,9 +1,9 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Field } from "@cyclone-ui/field"
 import { Form } from "@cyclone-ui/form"
 import { Input } from "@cyclone-ui/input"
 import { YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 <Meta title="Cyclone UI/Guidelines/Patterns/Validation" />
 
@@ -21,55 +21,59 @@ Help people to fix an answer when they are ready to hear it, next to the field t
 
 The message says how to fix the answer.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="validation-prefer" initialValues={{ email: "dana@example" }}>
-      <Field
-        name="email"
-        defaultValue="dana@example"
-        showErrorsBeforeSubmit={true}
-        validate={{
-          onChange: [
-            () => [
-              {
-                message: "Add the end of the address, such as .com",
-                type: "danger"
-              }
-            ]
+<Guideline.Preview theme="success">
+
+<YStack width="100%" maxWidth={420}>
+  <Form name="validation-prefer" initialValues={{ email: "dana@example" }}>
+    <Field
+      name="email"
+      defaultValue="dana@example"
+      showErrorsBeforeSubmit={true}
+      validate={{
+        onChange: [
+          () => [
+            {
+              message: "Add the end of the address, such as .com",
+              type: "danger"
+            }
           ]
-        }}>
-        <Field.Label>Email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+        ]
+      }}>
+      <Field.Label>Email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 The message only says that the answer is wrong.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="validation-avoid" initialValues={{ email: "dana@example" }}>
-      <Field
-        name="email"
-        defaultValue="dana@example"
-        showErrorsBeforeSubmit={true}
-        validate={{
-          onChange: [() => [{ message: "Invalid input", type: "danger" }]]
-        }}>
-        <Field.Label>Email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<YStack width="100%" maxWidth={420}>
+  <Form name="validation-avoid" initialValues={{ email: "dana@example" }}>
+    <Field
+      name="email"
+      defaultValue="dana@example"
+      showErrorsBeforeSubmit={true}
+      validate={{
+        onChange: [() => [{ message: "Invalid input", type: "danger" }]]
+      }}>
+      <Field.Label>Email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>
+
+</Guideline.Preview>

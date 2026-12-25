@@ -32,7 +32,7 @@ Support contacts from the CLI package manifest:
 The pages in [`docs/guidelines`](./guidelines) describe how to use the design system. Each folder is a group, and each `.mdx` file is one guideline.
 
 1. Start with a title and a one-paragraph summary. Put the rules under `## Content`, and add a `## Prefer` and `## Avoid` pair.
-2. Under `### Content`, render a real component in a `DesignGuideline.Preview`, with the `success` theme for `Prefer` and the `danger` theme for `Avoid`.
+2. Under `### Content`, render a real component. Do not wrap it in a `Guideline.Preview`: the documentation tool adds the preview panel.
 3. If the example is too large for the page, add a story to `apps/storybook/src/GuidelineImages.stories.tsx`. Start Storybook, run `pnpm guideline-images`, and import the image from `assets/guidelines`.
 4. Run `pnpm nx run monorepo:build-tokens` to update the generated pages. Do not edit those pages.
 

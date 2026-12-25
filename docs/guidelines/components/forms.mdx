@@ -1,4 +1,3 @@
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Field } from "@cyclone-ui/field"
 import { Form } from "@cyclone-ui/form"
 import { Input } from "@cyclone-ui/input"
@@ -23,24 +22,22 @@ A lasting label, with help next to the field.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="forms-prefer" initialValues={{ email: "" }}>
-      <Field name="email">
-        <Field.Label variant="above">Work email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value
-              autoComplete="email"
-              placeholder="dana@example.com"
-            />
-          </Input.TextBox>
-        </Input>
-        <Field.Details>We send the invoice to this address.</Field.Details>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="forms-prefer" initialValues={{ email: "" }}>
+    <Field name="email">
+      <Field.Label variant="above">Work email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value
+            autoComplete="email"
+            placeholder="dana@example.com"
+          />
+        </Input.TextBox>
+      </Input>
+      <Field.Details>We send the invoice to this address.</Field.Details>
+    </Field>
+  </Form>
+</YStack>
 
 ## Avoid
 
@@ -48,16 +45,14 @@ A placeholder as the label. It disappears when people type.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="forms-avoid" initialValues={{ email: "" }}>
-      <Field name="email">
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value placeholder="Work email" />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="forms-avoid" initialValues={{ email: "" }}>
+    <Field name="email">
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value placeholder="Work email" />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>

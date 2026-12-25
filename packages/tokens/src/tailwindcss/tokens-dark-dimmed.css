@@ -590,7 +590,7 @@
   --color-base-link-hovered: #85bddc;
   --color-base-link-inactive: #2f83a2;
   --color-base-on-primary: var(--color-neutral-16);
-  --color-base-on-secondary: var(--color-neutral-1);
+  --color-base-on-secondary: var(--color-white);
   --color-base-primary: var(--color-white);
   --color-base-primary-active: var(--color-white);
   --color-base-primary-disabled: var(--color-neutral-9);
@@ -643,7 +643,7 @@
   --color-danger-link-hovered: var(--color-danger-primary-hovered);
   --color-danger-link-inactive: var(--color-danger-primary-inactive);
   --color-danger-on-primary: var(--color-neutral-1);
-  --color-danger-on-secondary: #e29ca6;
+  --color-danger-on-secondary: var(--color-white);
   --color-danger-primary: var(--color-red-4);
   --color-danger-primary-active: #d97e90;
   --color-danger-primary-disabled: #705960;
@@ -678,7 +678,7 @@
   --color-discovery-link-hovered: var(--color-discovery-primary-hovered);
   --color-discovery-link-inactive: var(--color-discovery-primary-inactive);
   --color-discovery-on-primary: var(--color-neutral-1);
-  --color-discovery-on-secondary: var(--color-neutral-1);
+  --color-discovery-on-secondary: var(--color-white);
   --color-discovery-primary: var(--color-purple-4);
   --color-discovery-primary-active: #a998e1;
   --color-discovery-primary-disabled: #666273;
@@ -726,7 +726,7 @@
   --color-info-link-hovered: var(--color-info-primary-hovered);
   --color-info-link-inactive: var(--color-info-primary-inactive);
   --color-info-on-primary: var(--color-neutral-1);
-  --color-info-on-secondary: var(--color-neutral-1);
+  --color-info-on-secondary: var(--color-white);
   --color-info-primary: var(--color-blue-4);
   --color-info-primary-active: #93b0e0;
   --color-info-primary-disabled: #5c6679;
@@ -846,7 +846,7 @@
   --color-warning-link-hovered: var(--color-warning-primary-hovered);
   --color-warning-link-inactive: var(--color-warning-primary-inactive);
   --color-warning-on-primary: var(--color-neutral-16);
-  --color-warning-on-secondary: var(--color-neutral-1);
+  --color-warning-on-secondary: var(--color-white);
   --color-warning-primary: var(--color-yellow-2);
   --color-warning-primary-active: #e1c698;
   --color-warning-primary-disabled: #787063;

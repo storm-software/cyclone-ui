@@ -590,7 +590,7 @@
   --color-base-link-hovered: #caecff;
   --color-base-link-inactive: #0076a1;
   --color-base-on-primary: var(--color-neutral-13);
-  --color-base-on-secondary: var(--color-neutral-1);
+  --color-base-on-secondary: var(--color-white);
   --color-base-primary: var(--color-white);
   --color-base-primary-active: var(--color-neutral-1);
   --color-base-primary-disabled: var(--color-neutral-9);
@@ -643,7 +643,7 @@
   --color-danger-link-hovered: var(--color-danger-primary-hovered);
   --color-danger-link-inactive: var(--color-danger-primary-inactive);
   --color-danger-on-primary: var(--color-neutral-1);
-  --color-danger-on-secondary: var(--color-neutral-1);
+  --color-danger-on-secondary: var(--color-white);
   --color-danger-primary: var(--color-red-4);
   --color-danger-primary-active: #ffb7c5;
   --color-danger-primary-disabled: #5f313d;
@@ -678,7 +678,7 @@
   --color-discovery-link-hovered: var(--color-discovery-primary-hovered);
   --color-discovery-link-inactive: var(--color-discovery-primary-inactive);
   --color-discovery-on-primary: var(--color-neutral-1);
-  --color-discovery-on-secondary: var(--color-neutral-1);
+  --color-discovery-on-secondary: var(--color-white);
   --color-discovery-primary: var(--color-purple-4);
   --color-discovery-primary-active: #fdfcff;
   --color-discovery-primary-disabled: #494068;
@@ -726,7 +726,7 @@
   --color-info-link-hovered: var(--color-info-primary-hovered);
   --color-info-link-inactive: var(--color-info-primary-inactive);
   --color-info-on-primary: var(--color-neutral-1);
-  --color-info-on-secondary: var(--color-neutral-1);
+  --color-info-on-secondary: var(--color-white);
   --color-info-primary: var(--color-blue-4);
   --color-info-primary-active: #f1f6ff;
   --color-info-primary-disabled: #344a74;
@@ -817,7 +817,7 @@
   --color-success-link-hovered: var(--color-success-primary-hovered);
   --color-success-link-inactive: var(--color-success-primary-inactive);
   --color-success-on-primary: var(--color-neutral-1);
-  --color-success-on-secondary: var(--color-neutral-1);
+  --color-success-on-secondary: var(--color-white);
   --color-success-primary: var(--color-green-4);
   --color-success-primary-active: #94ffcf;
   --color-success-primary-disabled: #355d4e;
@@ -846,7 +846,7 @@
   --color-warning-link-hovered: var(--color-warning-primary-hovered);
   --color-warning-link-inactive: var(--color-warning-primary-inactive);
   --color-warning-on-primary: var(--color-neutral-13);
-  --color-warning-on-secondary: var(--color-neutral-1);
+  --color-warning-on-secondary: var(--color-white);
   --color-warning-primary: var(--color-yellow-2);
   --color-warning-primary-active: #fffffe;
   --color-warning-primary-disabled: #756040;

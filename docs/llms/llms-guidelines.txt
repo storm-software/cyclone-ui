@@ -20,29 +20,25 @@ Every control and meaningful image needs a name that assistive technology can an
 
 An icon-only button with a name.
 
-<DesignGuideline.Preview theme="success">
-  <Button
-    circular={true}
-    variant="ghost"
-    flexGrow={0}
-    aria-label="Search projects">
-    <Button.Icon>
-      <Search />
-    </Button.Icon>
-  </Button>
-</DesignGuideline.Preview>
+<Button
+  circular={true}
+  variant="ghost"
+  flexGrow={0}
+  aria-label="Search projects">
+  <Button.Icon>
+    <Search />
+  </Button.Icon>
+</Button>
 
 #### Avoid
 
 The same button without a name. A screen reader only says "button".
 
-<DesignGuideline.Preview theme="danger">
-  <Button circular={true} variant="ghost" flexGrow={0}>
-    <Button.Icon>
-      <Search />
-    </Button.Icon>
-  </Button>
-</DesignGuideline.Preview>
+<Button circular={true} variant="ghost" flexGrow={0}>
+  <Button.Icon>
+    <Search />
+  </Button.Icon>
+</Button>
 
 ### Color Contrast
 
@@ -62,23 +58,19 @@ Token pairs such as `ink` on `surface` and `on-primary` on `primary` are made to
 
 `ink` for text and `subtle` for supporting text.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="sm">
-    <BodyText color="ink">Last backup</BodyText>
-    <BodyText color="subtle">Today at 09:41</BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="sm">
+  <BodyText color="ink">Last backup</BodyText>
+  <BodyText color="subtle">Today at 09:41</BodyText>
+</YStack>
 
 #### Avoid
 
 Do not fade text with opacity, or use a border color for text.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack gap="sm">
-    <BodyText opacity={0.35}>Last backup</BodyText>
-    <BodyText color="hairline">Today at 09:41</BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="sm">
+  <BodyText opacity={0.35}>Last backup</BodyText>
+  <BodyText color="hairline">Today at 09:41</BodyText>
+</YStack>
 
 ### Keyboard and Focus
 
@@ -96,21 +88,17 @@ Everything that works with a pointer must work with a keyboard, and people must 
 
 A real button. Press Tab to see its focus ring.
 
-<DesignGuideline.Preview theme="success">
-  <Button flexGrow={0}>
-    <Button.Text>Rename</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Button flexGrow={0}>
+  <Button.Text>Rename</Button.Text>
+</Button>
 
 #### Avoid
 
 Text with a press handler. Tab skips it.
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText cursor="pointer" onPress={() => {}}>
-    Rename
-  </BodyText>
-</DesignGuideline.Preview>
+<BodyText cursor="pointer" onPress={() => {}}>
+  Rename
+</BodyText>
 
 ### Status Beyond Color
 
@@ -126,31 +114,27 @@ Never use color as the only sign of a status. Some people do not see the differe
 
 The word carries the meaning, and the color supports it.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>Healthy</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>Offline</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>Healthy</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>Offline</Tag.Text>
+  </Tag>
+</XStack>
 
 #### Avoid
 
 Only the color is different.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>API</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>API</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>API</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>API</Tag.Text>
+  </Tag>
+</XStack>
 
 ### Touch Targets
 
@@ -167,31 +151,27 @@ Make targets easy to hit with a thumb, on a moving train or with a tremor.
 
 Large targets with space between them.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button size="lg" flexGrow={0}>
-      <Button.Text>Decline</Button.Text>
-    </Button>
-    <Button size="lg" variant="primary" flexGrow={0}>
-      <Button.Text>Accept</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button size="lg" flexGrow={0}>
+    <Button.Text>Decline</Button.Text>
+  </Button>
+  <Button size="lg" variant="primary" flexGrow={0}>
+    <Button.Text>Accept</Button.Text>
+  </Button>
+</XStack>
 
 #### Avoid
 
 Small targets that touch each other.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack justifyContent="center">
-    <Button size="5xl" flexGrow={0}>
-      <Button.Text>Decline</Button.Text>
-    </Button>
-    <Button size="5xl" variant="primary" flexGrow={0}>
-      <Button.Text>Accept</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack justifyContent="center">
+  <Button size="5xl" flexGrow={0}>
+    <Button.Text>Decline</Button.Text>
+  </Button>
+  <Button size="5xl" variant="primary" flexGrow={0}>
+    <Button.Text>Accept</Button.Text>
+  </Button>
+</XStack>
 
 ## Components
 
@@ -216,7 +196,35 @@ Do not put an error or the only copy of important information in a `Message`, be
 
 One alert with the type that fits, and a next step.
 
-<DesignGuideline.Preview theme="success">
+<Alert type="warning">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Storage almost full</Alert.Content.Heading>
+    <Alert.Content.Body>
+      Delete files, or upgrade your plan, to keep uploading.
+    </Alert.Content.Body>
+  </Alert.Content>
+</Alert>
+
+#### Avoid
+
+Alerts for routine information hide the important one.
+
+<YStack gap="lg" width="100%">
+  <Alert type="info">
+    <Alert.Icon />
+    <Alert.Content>
+      <Alert.Content.Heading>Welcome back</Alert.Content.Heading>
+      <Alert.Content.Body>You signed in.</Alert.Content.Body>
+    </Alert.Content>
+  </Alert>
+  <Alert type="success">
+    <Alert.Icon />
+    <Alert.Content>
+      <Alert.Content.Heading>Page loaded</Alert.Content.Heading>
+      <Alert.Content.Body>Your files are up to date.</Alert.Content.Body>
+    </Alert.Content>
+  </Alert>
   <Alert type="warning">
     <Alert.Icon />
     <Alert.Content>
@@ -226,39 +234,7 @@ One alert with the type that fits, and a next step.
       </Alert.Content.Body>
     </Alert.Content>
   </Alert>
-</DesignGuideline.Preview>
-
-#### Avoid
-
-Alerts for routine information hide the important one.
-
-<DesignGuideline.Preview theme="danger">
-  <YStack gap="lg" width="100%">
-    <Alert type="info">
-      <Alert.Icon />
-      <Alert.Content>
-        <Alert.Content.Heading>Welcome back</Alert.Content.Heading>
-        <Alert.Content.Body>You signed in.</Alert.Content.Body>
-      </Alert.Content>
-    </Alert>
-    <Alert type="success">
-      <Alert.Icon />
-      <Alert.Content>
-        <Alert.Content.Heading>Page loaded</Alert.Content.Heading>
-        <Alert.Content.Body>Your files are up to date.</Alert.Content.Body>
-      </Alert.Content>
-    </Alert>
-    <Alert type="warning">
-      <Alert.Icon />
-      <Alert.Content>
-        <Alert.Content.Heading>Storage almost full</Alert.Content.Heading>
-        <Alert.Content.Body>
-          Delete files, or upgrade your plan, to keep uploading.
-        </Alert.Content.Body>
-      </Alert.Content>
-    </Alert>
-  </YStack>
-</DesignGuideline.Preview>
+</YStack>
 
 ### Buttons
 
@@ -279,34 +255,30 @@ Put the primary action last in a group, and keep that order in the whole product
 
 One primary action, with a quieter alternative.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Text>Save draft</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Publish</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Text>Save draft</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Publish</Button.Text>
+  </Button>
+</XStack>
 
 #### Avoid
 
 Several primary actions leave the choice to the person.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Preview</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Save draft</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Publish</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Preview</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Save draft</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Publish</Button.Text>
+  </Button>
+</XStack>
 
 ### Cards
 
@@ -323,47 +295,43 @@ A card groups the content and actions of one subject, so that people can compare
 
 One subject with one clear next step.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Atlas</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Deployed 2 hours ago from main.</Card.Body>
-      <Card.Footer>
-        <Card.Footer.Link href="#">View deployment</Card.Footer.Link>
-      </Card.Footer>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Atlas</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Deployed 2 hours ago from main.</Card.Body>
+    <Card.Footer>
+      <Card.Footer.Link href="#">View deployment</Card.Footer.Link>
+    </Card.Footer>
+  </Card>
+</YStack>
 
 #### Avoid
 
 Nested cards and competing actions.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Atlas</Card.Header.Heading>
+    </Card.Header>
     <Card>
-      <Card.Header>
-        <Card.Header.Heading>Atlas</Card.Header.Heading>
-      </Card.Header>
-      <Card>
-        <Card.Body>Deployed 2 hours ago from main.</Card.Body>
-      </Card>
-      <XStack gap="lg" flexWrap="wrap">
-        <Button size="sm" variant="primary">
-          <Button.Text>View</Button.Text>
-        </Button>
-        <Button size="sm" variant="primary">
-          <Button.Text>Redeploy</Button.Text>
-        </Button>
-        <Button size="sm" variant="primary">
-          <Button.Text>Share</Button.Text>
-        </Button>
-      </XStack>
+      <Card.Body>Deployed 2 hours ago from main.</Card.Body>
     </Card>
-  </YStack>
-</DesignGuideline.Preview>
+    <XStack gap="lg" flexWrap="wrap">
+      <Button size="sm" variant="primary">
+        <Button.Text>View</Button.Text>
+      </Button>
+      <Button size="sm" variant="primary">
+        <Button.Text>Redeploy</Button.Text>
+      </Button>
+      <Button size="sm" variant="primary">
+        <Button.Text>Share</Button.Text>
+      </Button>
+    </XStack>
+  </Card>
+</YStack>
 
 ### Charts
 
@@ -384,46 +352,42 @@ Use up to four series. Tell them apart with a legend and line styles as well as 
 
 Two labeled series with different line styles.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={560}>
-    <LineChart
-      data={visits}
-      xDataKey="month"
-      config={{ web: { label: "Web" }, mobile: { label: "Mobile" } }}>
-      <LineChart.XAxis dataKey="month" />
-      <LineChart.YAxis />
-      <LineChart.Line dataKey="web" />
-      <LineChart.Line dataKey="mobile" strokeVariant="dashed" />
-      <LineChart.Tooltip />
-      <LineChart.Legend />
-    </LineChart>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={560}>
+  <LineChart
+    data={visits}
+    xDataKey="month"
+    config={{ web: { label: "Web" }, mobile: { label: "Mobile" } }}>
+    <LineChart.XAxis dataKey="month" />
+    <LineChart.YAxis />
+    <LineChart.Line dataKey="web" />
+    <LineChart.Line dataKey="mobile" strokeVariant="dashed" />
+    <LineChart.Tooltip />
+    <LineChart.Legend />
+  </LineChart>
+</YStack>
 
 #### Avoid
 
 Many similar lines without a legend.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={560}>
-    <LineChart
-      data={visits}
-      xDataKey="month"
-      config={{
-        web: { label: "web" },
-        mobile: { label: "mobile" },
-        docs: { label: "docs" },
-        api: { label: "api" }
-      }}>
-      <LineChart.XAxis dataKey="month" />
-      <LineChart.YAxis />
-      <LineChart.Line dataKey="web" />
-      <LineChart.Line dataKey="mobile" />
-      <LineChart.Line dataKey="docs" />
-      <LineChart.Line dataKey="api" />
-    </LineChart>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={560}>
+  <LineChart
+    data={visits}
+    xDataKey="month"
+    config={{
+      web: { label: "web" },
+      mobile: { label: "mobile" },
+      docs: { label: "docs" },
+      api: { label: "api" }
+    }}>
+    <LineChart.XAxis dataKey="month" />
+    <LineChart.YAxis />
+    <LineChart.Line dataKey="web" />
+    <LineChart.Line dataKey="mobile" />
+    <LineChart.Line dataKey="docs" />
+    <LineChart.Line dataKey="api" />
+  </LineChart>
+</YStack>
 
 ### Dialogs
 
@@ -440,25 +404,21 @@ A dialog stops everything else, so use it only when people must decide or finish
 
 A specific question, its consequence and named actions.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={dialogsPrefer}
-    alt="A dialog titled Remove Dana from Atlas, with the consequence and the buttons Cancel and Remove member."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={dialogsPrefer}
+  alt="A dialog titled Remove Dana from Atlas, with the consequence and the buttons Cancel and Remove member."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 #### Avoid
 
 A vague question with generic buttons.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={dialogsAvoid}
-    alt="A dialog titled Are you sure, with the text This action will be performed and the buttons No and Yes."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={dialogsAvoid}
+  alt="A dialog titled Are you sure, with the text This action will be performed and the buttons No and Yes."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 ### Forms
 
@@ -477,42 +437,38 @@ Ask only for what you need now, and make each answer easy to give.
 
 A lasting label, with help next to the field.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="forms-prefer" initialValues={{ email: "" }}>
-      <Field name="email">
-        <Field.Label variant="above">Work email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value
-              autoComplete="email"
-              placeholder="dana@example.com"
-            />
-          </Input.TextBox>
-        </Input>
-        <Field.Details>We send the invoice to this address.</Field.Details>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="forms-prefer" initialValues={{ email: "" }}>
+    <Field name="email">
+      <Field.Label variant="above">Work email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value
+            autoComplete="email"
+            placeholder="dana@example.com"
+          />
+        </Input.TextBox>
+      </Input>
+      <Field.Details>We send the invoice to this address.</Field.Details>
+    </Field>
+  </Form>
+</YStack>
 
 #### Avoid
 
 A placeholder as the label. It disappears when people type.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="forms-avoid" initialValues={{ email: "" }}>
-      <Field name="email">
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value placeholder="Work email" />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="forms-avoid" initialValues={{ email: "" }}>
+    <Field name="email">
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value placeholder="Work email" />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>
 
 ### Links
 
@@ -529,21 +485,17 @@ A link goes to another place. Its text says where.
 
 The link text names the destination.
 
-<DesignGuideline.Preview theme="success">
-  <BodyText>
-    Learn how to rotate a key in the <Link href="#">API key guide</Link>.
-  </BodyText>
-</DesignGuideline.Preview>
+<BodyText>
+  Learn how to rotate a key in the <Link href="#">API key guide</Link>.
+</BodyText>
 
 #### Avoid
 
 The link text says nothing about the destination.
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText>
-    To learn how to rotate a key, <Link href="#">click here</Link>.
-  </BodyText>
-</DesignGuideline.Preview>
+<BodyText>
+  To learn how to rotate a key, <Link href="#">click here</Link>.
+</BodyText>
 
 ### Selection Controls
 
@@ -564,44 +516,38 @@ Write labels as positive statements. "Send me updates" is clearer than "Do not s
 
 A radio group for one choice between two options.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="selection-prefer" initialValues={{ visibility: "private" }}>
-      <Field name="visibility">
-        <Field.Label>Visibility</Field.Label>
-        <RadioGroup>
-          <RadioGroup.Item value="private">Private</RadioGroup.Item>
-          <RadioGroup.Item value="public">Public</RadioGroup.Item>
-        </RadioGroup>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="selection-prefer" initialValues={{ visibility: "private" }}>
+    <Field name="visibility">
+      <Field.Label>Visibility</Field.Label>
+      <RadioGroup>
+        <RadioGroup.Item value="private">Private</RadioGroup.Item>
+        <RadioGroup.Item value="public">Public</RadioGroup.Item>
+      </RadioGroup>
+    </Field>
+  </Form>
+</YStack>
 
 #### Avoid
 
 Checkboxes for options that exclude each other.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form
-      name="selection-avoid"
-      initialValues={{ private: true, public: true }}>
-      <Field name="private">
-        <XStack gap="3xl" alignItems="center">
-          <Checkbox />
-          <Field.Label paddingBottom={0}>Private</Field.Label>
-        </XStack>
-      </Field>
-      <Field name="public">
-        <XStack gap="3xl" alignItems="center">
-          <Checkbox />
-          <Field.Label paddingBottom={0}>Public</Field.Label>
-        </XStack>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="selection-avoid" initialValues={{ private: true, public: true }}>
+    <Field name="private">
+      <XStack gap="3xl" alignItems="center">
+        <Checkbox />
+        <Field.Label paddingBottom={0}>Private</Field.Label>
+      </XStack>
+    </Field>
+    <Field name="public">
+      <XStack gap="3xl" alignItems="center">
+        <Checkbox />
+        <Field.Label paddingBottom={0}>Public</Field.Label>
+      </XStack>
+    </Field>
+  </Form>
+</YStack>
 
 ### Tables
 
@@ -619,25 +565,21 @@ Use a table when people compare items across the same attributes. Use a list or 
 
 Few columns, readable values and statuses in words.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={tablesPrefer}
-    alt="A table of five invoices with the columns customer, status, due date and amount. The amounts align to the end."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={tablesPrefer}
+  alt="A table of five invoices with the columns customer, status, due date and amount. The amounts align to the end."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 #### Avoid
 
 Raw values, internal identifiers and repeated actions.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={tablesAvoid}
-    alt="A table of invoices with internal identifiers, raw timestamps, unaligned numbers and three buttons in every row."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={tablesAvoid}
+  alt="A table of invoices with internal identifiers, raw timestamps, unaligned numbers and three buttons in every row."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 ### Tabs
 
@@ -654,51 +596,47 @@ Tabs switch between views of the same subject. People can open them in any order
 
 Parallel views of one project.
 
-<DesignGuideline.Preview theme="success">
-  <Tabs defaultValue="t0" width="100%">
-    <Tabs.Header>
-      <Tabs.Header.Item value="t0">Overview</Tabs.Header.Item>
-      <Tabs.Header.Item value="t1">Deployments</Tabs.Header.Item>
-      <Tabs.Header.Item value="t2">Settings</Tabs.Header.Item>
-    </Tabs.Header>
-    <Tabs.Content>
-      <Tabs.Content.Item value="t0" padding="2xl">
-        <BodyText>The state of the project.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t1" padding="2xl">
-        <BodyText>The history of the project.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t2" padding="2xl">
-        <BodyText>The options of the project.</BodyText>
-      </Tabs.Content.Item>
-    </Tabs.Content>
-  </Tabs>
-</DesignGuideline.Preview>
+<Tabs defaultValue="t0" width="100%">
+  <Tabs.Header>
+    <Tabs.Header.Item value="t0">Overview</Tabs.Header.Item>
+    <Tabs.Header.Item value="t1">Deployments</Tabs.Header.Item>
+    <Tabs.Header.Item value="t2">Settings</Tabs.Header.Item>
+  </Tabs.Header>
+  <Tabs.Content>
+    <Tabs.Content.Item value="t0" padding="2xl">
+      <BodyText>The state of the project.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t1" padding="2xl">
+      <BodyText>The history of the project.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t2" padding="2xl">
+      <BodyText>The options of the project.</BodyText>
+    </Tabs.Content.Item>
+  </Tabs.Content>
+</Tabs>
 
 #### Avoid
 
 Steps in a fixed order. Use a `Stepper`.
 
-<DesignGuideline.Preview theme="danger">
-  <Tabs defaultValue="t0" width="100%">
-    <Tabs.Header>
-      <Tabs.Header.Item value="t0">1. Enter your address</Tabs.Header.Item>
-      <Tabs.Header.Item value="t1">2. Pay</Tabs.Header.Item>
-      <Tabs.Header.Item value="t2">3. Confirm your order</Tabs.Header.Item>
-    </Tabs.Header>
-    <Tabs.Content>
-      <Tabs.Content.Item value="t0" padding="2xl">
-        <BodyText>First, enter your address.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t1" padding="2xl">
-        <BodyText>Then pay.</BodyText>
-      </Tabs.Content.Item>
-      <Tabs.Content.Item value="t2" padding="2xl">
-        <BodyText>Then confirm.</BodyText>
-      </Tabs.Content.Item>
-    </Tabs.Content>
-  </Tabs>
-</DesignGuideline.Preview>
+<Tabs defaultValue="t0" width="100%">
+  <Tabs.Header>
+    <Tabs.Header.Item value="t0">1. Enter your address</Tabs.Header.Item>
+    <Tabs.Header.Item value="t1">2. Pay</Tabs.Header.Item>
+    <Tabs.Header.Item value="t2">3. Confirm your order</Tabs.Header.Item>
+  </Tabs.Header>
+  <Tabs.Content>
+    <Tabs.Content.Item value="t0" padding="2xl">
+      <BodyText>First, enter your address.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t1" padding="2xl">
+      <BodyText>Then pay.</BodyText>
+    </Tabs.Content.Item>
+    <Tabs.Content.Item value="t2" padding="2xl">
+      <BodyText>Then confirm.</BodyText>
+    </Tabs.Content.Item>
+  </Tabs.Content>
+</Tabs>
 
 ### Tags and Badges
 
@@ -715,40 +653,36 @@ A `Tag` labels an item with a word. A `Badge` puts a count or a dot on another e
 
 One status, and neutral labels for the rest.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>Active</Tag.Text>
-    </Tag>
-    <Tag>
-      <Tag.Text>Docs</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>Active</Tag.Text>
+  </Tag>
+  <Tag>
+    <Tag.Text>Docs</Tag.Text>
+  </Tag>
+</XStack>
 
 #### Avoid
 
 Every label competes for attention.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>Active</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>Docs</Tag.Text>
-    </Tag>
-    <Tag theme="warning">
-      <Tag.Text>Web</Tag.Text>
-    </Tag>
-    <Tag theme="discovery">
-      <Tag.Text>Team Atlas</Tag.Text>
-    </Tag>
-    <Tag theme="info">
-      <Tag.Text>Created in May</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>Active</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>Docs</Tag.Text>
+  </Tag>
+  <Tag theme="warning">
+    <Tag.Text>Web</Tag.Text>
+  </Tag>
+  <Tag theme="discovery">
+    <Tag.Text>Team Atlas</Tag.Text>
+  </Tag>
+  <Tag theme="info">
+    <Tag.Text>Created in May</Tag.Text>
+  </Tag>
+</XStack>
 
 ### Tooltips
 
@@ -765,39 +699,33 @@ A tooltip adds a short hint to a control. The interface must still work for peop
 
 A short name for an icon-only button. Hover over it, or focus it.
 
-<DesignGuideline.Preview theme="success">
-  <Tooltip>
-    <Tooltip.Trigger asChild>
-      <Button circular={true} flexGrow={0} aria-label="Edit name">
-        <Button.Icon>
-          <Edit />
-        </Button.Icon>
-      </Button>
-    </Tooltip.Trigger>
-    <Tooltip.Content>
-      <BodyText>Edit name</BodyText>
-    </Tooltip.Content>
-  </Tooltip>
-</DesignGuideline.Preview>
+<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Button circular={true} flexGrow={0} aria-label="Edit name">
+      <Button.Icon>
+        <Edit />
+      </Button.Icon>
+    </Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content>
+    <BodyText>Edit name</BodyText>
+  </Tooltip.Content>
+</Tooltip>
 
 #### Avoid
 
 A rule that people need before they act.
 
-<DesignGuideline.Preview theme="danger">
-  <Tooltip>
-    <Tooltip.Trigger asChild>
-      <Button flexGrow={0}>
-        <Button.Text>Create password</Button.Text>
-      </Button>
-    </Tooltip.Trigger>
-    <Tooltip.Content>
-      <BodyText>
-        Use at least 12 characters, one number and one symbol.
-      </BodyText>
-    </Tooltip.Content>
-  </Tooltip>
-</DesignGuideline.Preview>
+<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Button flexGrow={0}>
+      <Button.Text>Create password</Button.Text>
+    </Button>
+  </Tooltip.Trigger>
+  <Tooltip.Content>
+    <BodyText>Use at least 12 characters, one number and one symbol.</BodyText>
+  </Tooltip.Content>
+</Tooltip>
 
 ## Foundations
 
@@ -823,37 +751,33 @@ Use `ink` for text, `subtle` for supporting text, `hairline` and `outline` for b
 
 Set a `theme`, and let the component resolve its colors.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>Deployed</Tag.Text>
-    </Tag>
-    <Tag theme="warning">
-      <Tag.Text>Expiring</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>Failed</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>Deployed</Tag.Text>
+  </Tag>
+  <Tag theme="warning">
+    <Tag.Text>Expiring</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>Failed</Tag.Text>
+  </Tag>
+</XStack>
 
 #### Avoid
 
 Do not use a status theme as decoration. People look for a problem that is not there.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="danger">
-      <Tag.Text>Design</Tag.Text>
-    </Tag>
-    <Tag theme="warning">
-      <Tag.Text>Engineering</Tag.Text>
-    </Tag>
-    <Tag theme="success">
-      <Tag.Text>Marketing</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="danger">
+    <Tag.Text>Design</Tag.Text>
+  </Tag>
+  <Tag theme="warning">
+    <Tag.Text>Engineering</Tag.Text>
+  </Tag>
+  <Tag theme="success">
+    <Tag.Text>Marketing</Tag.Text>
+  </Tag>
+</XStack>
 
 ### Icons
 
@@ -870,40 +794,36 @@ Icons help people to find an action again. They support a label and rarely repla
 
 An icon next to a label that says the same thing.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Icon>
-        <Download />
-      </Button.Icon>
-      <Button.Text>Download report</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Icon>
+      <Download />
+    </Button.Icon>
+    <Button.Text>Download report</Button.Text>
+  </Button>
+</XStack>
 
 #### Avoid
 
 Icons that people must guess.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button circular={true} flexGrow={0} aria-label="Archive report">
-      <Button.Icon>
-        <Folder />
-      </Button.Icon>
-    </Button>
-    <Button circular={true} flexGrow={0} aria-label="Export report">
-      <Button.Icon>
-        <Download />
-      </Button.Icon>
-    </Button>
-    <Button circular={true} flexGrow={0} aria-label="Subscribe to report">
-      <Button.Icon>
-        <Bell />
-      </Button.Icon>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button circular={true} flexGrow={0} aria-label="Archive report">
+    <Button.Icon>
+      <Folder />
+    </Button.Icon>
+  </Button>
+  <Button circular={true} flexGrow={0} aria-label="Export report">
+    <Button.Icon>
+      <Download />
+    </Button.Icon>
+  </Button>
+  <Button circular={true} flexGrow={0} aria-label="Subscribe to report">
+    <Button.Icon>
+      <Bell />
+    </Button.Icon>
+  </Button>
+</XStack>
 
 ### Layout
 
@@ -920,25 +840,21 @@ Arrange a page so that people see its purpose first, its main content second and
 
 One title, one primary action and content on a shared edge.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={layoutPrefer}
-    alt="A project page with a title and one primary button at the top, above three equal cards on a shared grid."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={layoutPrefer}
+  alt="A project page with a title and one primary button at the top, above three equal cards on a shared grid."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 #### Avoid
 
 Competing actions, and content without a common edge.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={layoutAvoid}
-    alt="A project page with four primary buttons and cards of different widths that do not line up."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={layoutAvoid}
+  alt="A project page with four primary buttons and cards of different widths that do not line up."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 ### Motion
 
@@ -955,24 +871,20 @@ Motion explains a change: where something came from, or that work continues. If 
 
 Motion that reports the state of a task.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="xl" width="100%" maxWidth={420}>
-    <BodyText>Uploading 3 files</BodyText>
-    <Progress value={60} aria-label="Upload progress" />
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="xl" width="100%" maxWidth={420}>
+  <BodyText>Uploading 3 files</BodyText>
+  <Progress value={60} aria-label="Upload progress" />
+</YStack>
 
 #### Avoid
 
 Several looping animations that compete for attention.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Spinner size="large" />
-    <Spinner size="large" />
-    <Spinner size="large" />
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Spinner size="large" />
+  <Spinner size="large" />
+  <Spinner size="large" />
+</XStack>
 
 ### Responsive Design
 
@@ -989,37 +901,33 @@ Design for the smallest screen first, then use extra room to show more. Every ta
 
 Actions wrap, and stay readable at a narrow width.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width={260} gap="xl">
-    <BodyText>Your trial ends in 3 days.</BodyText>
-    <XStack gap="xl" flexWrap="wrap">
-      <Button variant="primary">
-        <Button.Text>Choose a plan</Button.Text>
-      </Button>
-      <Button>
-        <Button.Text>Compare plans</Button.Text>
-      </Button>
-    </XStack>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width={260} gap="xl">
+  <BodyText>Your trial ends in 3 days.</BodyText>
+  <XStack gap="xl" flexWrap="wrap">
+    <Button variant="primary">
+      <Button.Text>Choose a plan</Button.Text>
+    </Button>
+    <Button>
+      <Button.Text>Compare plans</Button.Text>
+    </Button>
+  </XStack>
+</YStack>
 
 #### Avoid
 
 A fixed width cuts off the second action.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width={260} gap="xl" overflow="hidden">
-    <BodyText>Your trial ends in 3 days.</BodyText>
-    <XStack gap="xl" width={420}>
-      <Button variant="primary">
-        <Button.Text>Choose a plan</Button.Text>
-      </Button>
-      <Button>
-        <Button.Text>Compare plans</Button.Text>
-      </Button>
-    </XStack>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width={260} gap="xl" overflow="hidden">
+  <BodyText>Your trial ends in 3 days.</BodyText>
+  <XStack gap="xl" width={420}>
+    <Button variant="primary">
+      <Button.Text>Choose a plan</Button.Text>
+    </Button>
+    <Button>
+      <Button.Text>Compare plans</Button.Text>
+    </Button>
+  </XStack>
+</YStack>
 
 ### Shape
 
@@ -1035,49 +943,45 @@ Corner radius identifies the kind of element. Use the semantic radius tokens, wh
 
 Sibling elements share one radius token.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="card" padding="4xl">
-        <BodyText>Usage</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="card" padding="4xl">
-        <BodyText>Billing</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="card" padding="4xl">
-        <BodyText>Members</BodyText>
-      </Container>
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="card" padding="4xl">
+      <BodyText>Usage</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="card" padding="4xl">
+      <BodyText>Billing</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="card" padding="4xl">
+      <BodyText>Members</BodyText>
+    </Container>
+  </YStack>
+</XStack>
 
 #### Avoid
 
 Do not mix radii among siblings.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="zero" padding="4xl">
-        <BodyText>Usage</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="container" padding="4xl">
-        <BodyText>Billing</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius={40} padding="4xl">
-        <BodyText>Members</BodyText>
-      </Container>
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="zero" padding="4xl">
+      <BodyText>Usage</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="container" padding="4xl">
+      <BodyText>Billing</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius={40} padding="4xl">
+      <BodyText>Members</BodyText>
+    </Container>
+  </YStack>
+</XStack>
 
 ### Spacing
 
@@ -1093,47 +997,43 @@ Space shows what belongs together. Put less space inside a group than between gr
 
 A small gap inside each group, and a larger gap between them.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container padding="8xl" gap="8xl">
-      <YStack gap="xl">
-        <HeadingText level={5}>Build command</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Runs on every push.
-        </BodyText>
-      </YStack>
-      <YStack gap="xl">
-        <HeadingText level={5}>Output folder</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Holds the files to deploy.
-        </BodyText>
-      </YStack>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container padding="8xl" gap="8xl">
+    <YStack gap="xl">
+      <HeadingText level={5}>Build command</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Runs on every push.
+      </BodyText>
+    </YStack>
+    <YStack gap="xl">
+      <HeadingText level={5}>Output folder</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Holds the files to deploy.
+      </BodyText>
+    </YStack>
+  </Container>
+</YStack>
 
 #### Avoid
 
 Equal or uneven gaps hide which text belongs together.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container padding="4xl" gap="lg">
-      <YStack gap="8xl">
-        <HeadingText level={5}>Build command</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Runs on every push.
-        </BodyText>
-      </YStack>
-      <YStack gap="xs">
-        <HeadingText level={5}>Output folder</HeadingText>
-        <BodyText color="subtle" paddingVertical={0}>
-          Holds the files to deploy.
-        </BodyText>
-      </YStack>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container padding="4xl" gap="lg">
+    <YStack gap="8xl">
+      <HeadingText level={5}>Build command</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Runs on every push.
+      </BodyText>
+    </YStack>
+    <YStack gap="xs">
+      <HeadingText level={5}>Output folder</HeadingText>
+      <BodyText color="subtle" paddingVertical={0}>
+        Holds the files to deploy.
+      </BodyText>
+    </YStack>
+  </Container>
+</YStack>
 
 ### Surfaces and Elevation
 
@@ -1155,29 +1055,25 @@ Keep shadows for content that floats above the page. For resting content, a bord
 
 The inner layer is one step above the outer layer.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="canvas" padding="8xl">
-      <Container variant="surface" padding="6xl">
-        <BodyText>Nested content</BodyText>
-      </Container>
+<YStack width="100%" maxWidth={420}>
+  <Container variant="canvas" padding="8xl">
+    <Container variant="surface" padding="6xl">
+      <BodyText>Nested content</BodyText>
     </Container>
-  </YStack>
-</DesignGuideline.Preview>
+  </Container>
+</YStack>
 
 #### Avoid
 
 Do not reverse the order, or use `floating` for resting content.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="floating" padding="8xl">
-      <Container variant="sunken" padding="6xl">
-        <BodyText>Nested content</BodyText>
-      </Container>
+<YStack width="100%" maxWidth={420}>
+  <Container variant="floating" padding="8xl">
+    <Container variant="sunken" padding="6xl">
+      <BodyText>Nested content</BodyText>
     </Container>
-  </YStack>
-</DesignGuideline.Preview>
+  </Container>
+</YStack>
 
 ### Theming
 
@@ -1193,25 +1089,21 @@ Design every screen for the light and dark modes, and for their dimmed and high 
 
 Token colors stay readable in every mode. Switch the mode of this page to compare.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="surface" padding="6xl">
-      <BodyText color="ink">Changes saved</BodyText>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container variant="surface" padding="6xl">
+    <BodyText color="ink">Changes saved</BodyText>
+  </Container>
+</YStack>
 
 #### Avoid
 
 A fixed color that works in one mode only.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="surface" padding="6xl">
-      <BodyText color="#3a3a3d">Changes saved</BodyText>
-    </Container>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Container variant="surface" padding="6xl">
+    <BodyText color="#3a3a3d">Changes saved</BodyText>
+  </Container>
+</YStack>
 
 ### Typography
 
@@ -1228,35 +1120,31 @@ Build hierarchy with the text components. They set the font family, size, weight
 
 Clear steps between the eyebrow, heading and body.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="lg" width="100%" maxWidth={460}>
-    <EyebrowText>Release notes</EyebrowText>
-    <HeadingText level={3}>Faster deployments</HeadingText>
-    <BodyText color="subtle">
-      Builds now reuse the cache from your last deployment, so most finish in
-      under a minute.
-    </BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="lg" width="100%" maxWidth={460}>
+  <EyebrowText>Release notes</EyebrowText>
+  <HeadingText level={3}>Faster deployments</HeadingText>
+  <BodyText color="subtle">
+    Builds now reuse the cache from your last deployment, so most finish in
+    under a minute.
+  </BodyText>
+</YStack>
 
 #### Avoid
 
 Do not build hierarchy from one-off sizes and weights.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack gap="lg" width="100%" maxWidth={460}>
-    <BodyText fontSize={13} fontWeight="bold">
-      Release notes
-    </BodyText>
-    <BodyText fontSize={15} fontWeight="bold">
-      Faster deployments
-    </BodyText>
-    <BodyText fontSize={14} fontWeight="bold">
-      Builds now reuse the cache from your last deployment, so most finish in
-      under a minute.
-    </BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="lg" width="100%" maxWidth={460}>
+  <BodyText fontSize={13} fontWeight="bold">
+    Release notes
+  </BodyText>
+  <BodyText fontSize={15} fontWeight="bold">
+    Faster deployments
+  </BodyText>
+  <BodyText fontSize={14} fontWeight="bold">
+    Builds now reuse the cache from your last deployment, so most finish in
+    under a minute.
+  </BodyText>
+</YStack>
 
 ## Patterns
 
@@ -1275,36 +1163,32 @@ An empty view is a chance to explain what belongs there and how to start.
 
 An explanation with a next step.
 
-<DesignGuideline.Preview theme="success">
-  <Empty>
-    <Empty.Header>
-      <Empty.Media variant="icon">
-        <Folder />
-      </Empty.Media>
-      <Empty.Title>No projects yet</Empty.Title>
-      <Empty.Description>
-        Projects hold your deployments and settings.
-      </Empty.Description>
-    </Empty.Header>
-    <Empty.Content>
-      <Button size="sm">
-        <Button.Text>Create project</Button.Text>
-      </Button>
-    </Empty.Content>
-  </Empty>
-</DesignGuideline.Preview>
+<Empty>
+  <Empty.Header>
+    <Empty.Media variant="icon">
+      <Folder />
+    </Empty.Media>
+    <Empty.Title>No projects yet</Empty.Title>
+    <Empty.Description>
+      Projects hold your deployments and settings.
+    </Empty.Description>
+  </Empty.Header>
+  <Empty.Content>
+    <Button size="sm">
+      <Button.Text>Create project</Button.Text>
+    </Button>
+  </Empty.Content>
+</Empty>
 
 #### Avoid
 
 A dead end.
 
-<DesignGuideline.Preview theme="danger">
-  <Empty>
-    <Empty.Header>
-      <Empty.Title>No data</Empty.Title>
-    </Empty.Header>
-  </Empty>
-</DesignGuideline.Preview>
+<Empty>
+  <Empty.Header>
+    <Empty.Title>No data</Empty.Title>
+  </Empty.Header>
+</Empty>
 
 ### Error States
 
@@ -1321,29 +1205,25 @@ When something fails, say what failed, keep the work of the person, and offer a 
 
 A clear problem with a way to recover.
 
-<DesignGuideline.Preview theme="success">
-  <ErrorState title="Your orders did not load">
-    <ErrorState.Description>
-      Check your connection, then try again.
-    </ErrorState.Description>
-    <ErrorState.Detail label="Error code:">ORD-1206</ErrorState.Detail>
-    <ErrorState.Actions>
-      <Button size="sm">
-        <Button.Text>Try again</Button.Text>
-      </Button>
-    </ErrorState.Actions>
-  </ErrorState>
-</DesignGuideline.Preview>
+<ErrorState title="Your orders did not load">
+  <ErrorState.Description>
+    Check your connection, then try again.
+  </ErrorState.Description>
+  <ErrorState.Detail label="Error code:">ORD-1206</ErrorState.Detail>
+  <ErrorState.Actions>
+    <Button size="sm">
+      <Button.Text>Try again</Button.Text>
+    </Button>
+  </ErrorState.Actions>
+</ErrorState>
 
 #### Avoid
 
 A technical message without a next step.
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText>
-    TypeError: Cannot read properties of undefined (reading 'orders')
-  </BodyText>
-</DesignGuideline.Preview>
+<BodyText>
+  TypeError: Cannot read properties of undefined (reading 'orders')
+</BodyText>
 
 ### Loading States
 
@@ -1363,23 +1243,19 @@ Match the skeleton to the size of the content, so that nothing jumps. Keep old c
 
 A skeleton with the shape of the content.
 
-<DesignGuideline.Preview theme="success">
-  <XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
-    <Skeleton shape="circle" size={48} />
-    <YStack flex={1} gap="2xl">
-      <Skeleton width="60%" />
-      <Skeleton width="40%" height={12} />
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack alignItems="center" gap="4xl" width="100%" maxWidth={420}>
+  <Skeleton shape="circle" size={48} />
+  <YStack flex={1} gap="2xl">
+    <Skeleton width="60%" />
+    <Skeleton width="40%" height={12} />
+  </YStack>
+</XStack>
 
 #### Avoid
 
 A lone spinner that hides what is coming.
 
-<DesignGuideline.Preview theme="danger">
-  <Spinner size="large" />
-</DesignGuideline.Preview>
+<Spinner size="large" />
 
 ### Navigation
 
@@ -1396,25 +1272,21 @@ People must always know where they are, where they can go and how to get back.
 
 Grouped sections with a clear current page.
 
-<DesignGuideline.Preview theme="success" padding={0}>
-  <img
-    src={navigationPrefer}
-    alt="A sidebar with the groups Workspace and Account. Each item has an icon and a short label, and Boards is marked as the current page."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={navigationPrefer}
+  alt="A sidebar with the groups Workspace and Account. Each item has an icon and a short label, and Boards is marked as the current page."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 #### Avoid
 
 A long flat list that does not show the current page.
 
-<DesignGuideline.Preview theme="danger" padding={0}>
-  <img
-    src={navigationAvoid}
-    alt="A sidebar with one flat list of eleven unclear items. No item is marked as the current page."
-    style={{ display: "block", width: "100%", height: "auto" }}
-  />
-</DesignGuideline.Preview>
+<img
+  src={navigationAvoid}
+  alt="A sidebar with one flat list of eleven unclear items. No item is marked as the current page."
+  style={{ display: "block", width: "100%", height: "auto" }}
+/>
 
 ### Unavailable Actions
 
@@ -1431,26 +1303,22 @@ Explain why an action is not available. A disabled control cannot explain itself
 
 The reason is visible next to the action.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="xl" alignItems="center">
-    <Button disabled={true} flexGrow={0}>
-      <Button.Text>Invite member</Button.Text>
-    </Button>
-    <BodyText color="subtle">
-      Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
-    </BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack gap="xl" alignItems="center">
+  <Button disabled={true} flexGrow={0}>
+    <Button.Text>Invite member</Button.Text>
+  </Button>
+  <BodyText color="subtle">
+    Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
+  </BodyText>
+</YStack>
 
 #### Avoid
 
 A disabled action without a reason.
 
-<DesignGuideline.Preview theme="danger">
-  <Button disabled={true} flexGrow={0}>
-    <Button.Text>Invite member</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Button disabled={true} flexGrow={0}>
+  <Button.Text>Invite member</Button.Text>
+</Button>
 
 ### Validation
 
@@ -1468,58 +1336,54 @@ Help people to fix an answer when they are ready to hear it, next to the field t
 
 The message says how to fix the answer.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="validation-prefer" initialValues={{ email: "dana@example" }}>
-      <Field
-        name="email"
-        defaultValue="dana@example"
-        showErrorsBeforeSubmit={true}
-        validate={{
-          onChange: [
-            () => [
-              {
-                message: "Add the end of the address, such as .com",
-                type: "danger"
-              }
-            ]
+<YStack width="100%" maxWidth={420}>
+  <Form name="validation-prefer" initialValues={{ email: "dana@example" }}>
+    <Field
+      name="email"
+      defaultValue="dana@example"
+      showErrorsBeforeSubmit={true}
+      validate={{
+        onChange: [
+          () => [
+            {
+              message: "Add the end of the address, such as .com",
+              type: "danger"
+            }
           ]
-        }}>
-        <Field.Label>Email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+        ]
+      }}>
+      <Field.Label>Email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>
 
 #### Avoid
 
 The message only says that the answer is wrong.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="validation-avoid" initialValues={{ email: "dana@example" }}>
-      <Field
-        name="email"
-        defaultValue="dana@example"
-        showErrorsBeforeSubmit={true}
-        validate={{
-          onChange: [() => [{ message: "Invalid input", type: "danger" }]]
-        }}>
-        <Field.Label>Email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Form name="validation-avoid" initialValues={{ email: "dana@example" }}>
+    <Field
+      name="email"
+      defaultValue="dana@example"
+      showErrorsBeforeSubmit={true}
+      validate={{
+        onChange: [() => [{ message: "Invalid input", type: "danger" }]]
+      }}>
+      <Field.Label>Email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>
 
 ## Style Guide
 
@@ -1537,31 +1401,27 @@ Label an action with a verb and the thing it acts on. The label must make sense 
 
 The label names the result.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Text>Discard draft</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>Publish post</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Text>Discard draft</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>Publish post</Button.Text>
+  </Button>
+</XStack>
 
 #### Avoid
 
 The label only answers a question that people must read first.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Button flexGrow={0}>
-      <Button.Text>No</Button.Text>
-    </Button>
-    <Button variant="primary" flexGrow={0}>
-      <Button.Text>OK</Button.Text>
-    </Button>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Button flexGrow={0}>
+    <Button.Text>No</Button.Text>
+  </Button>
+  <Button variant="primary" flexGrow={0}>
+    <Button.Text>OK</Button.Text>
+  </Button>
+</XStack>
 
 ### Capitalization
 
@@ -1577,37 +1437,33 @@ Use sentence case for headings, buttons, labels, tabs and menu items. Capitalize
 
 Sentence case in the heading and the action.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Invite your team</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Members can view and edit every project.</Card.Body>
-      <Button size="sm">
-        <Button.Text>Send invites</Button.Text>
-      </Button>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Invite your team</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Members can view and edit every project.</Card.Body>
+    <Button size="sm">
+      <Button.Text>Send invites</Button.Text>
+    </Button>
+  </Card>
+</YStack>
 
 #### Avoid
 
 Title case and all capitals.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Card>
-      <Card.Header>
-        <Card.Header.Heading>Invite Your Team</Card.Header.Heading>
-      </Card.Header>
-      <Card.Body>Members Can View And Edit Every Project.</Card.Body>
-      <Button size="sm">
-        <Button.Text>SEND INVITES</Button.Text>
-      </Button>
-    </Card>
-  </YStack>
-</DesignGuideline.Preview>
+<YStack width="100%" maxWidth={420}>
+  <Card>
+    <Card.Header>
+      <Card.Header.Heading>Invite Your Team</Card.Header.Heading>
+    </Card.Header>
+    <Card.Body>Members Can View And Edit Every Project.</Card.Body>
+    <Button size="sm">
+      <Button.Text>SEND INVITES</Button.Text>
+    </Button>
+  </Card>
+</YStack>
 
 ### Irreversible Actions
 
@@ -1624,49 +1480,45 @@ Any button that triggers an irreversible action (such as "Remove", "Revoke" or "
 
 Style the action with the `danger` theme, and confirm it in an `AlertDialog`. Press the button to try it.
 
-<DesignGuideline.Preview theme="success">
-  <AlertDialog theme="danger">
-    <AlertDialog.Trigger asChild={true}>
-      <Button variant="primary" theme="danger" flexGrow={0}>
-        <Button.Text>Delete project</Button.Text>
-      </Button>
-    </AlertDialog.Trigger>
-    <AlertDialog.Container>
-      <AlertDialog.Container.Icon />
-      <AlertDialog.Container.Content>
-        <AlertDialog.Container.Content.Heading>
-          Delete Atlas?
-        </AlertDialog.Container.Content.Heading>
-        <AlertDialog.Container.Content.Body>
-          This deletes the project and its 24 deployments. You cannot undo this
-          action.
-        </AlertDialog.Container.Content.Body>
-        <XStack gap="3xl" marginTop="3xl" width="100%" flexWrap="wrap">
-          <AlertDialog.Container.Close>
-            <AlertDialog.Container.Close.Text>
-              Cancel
-            </AlertDialog.Container.Close.Text>
-          </AlertDialog.Container.Close>
-          <AlertDialog.Container.Action>
-            <AlertDialog.Container.Action.Text>
-              Delete project
-            </AlertDialog.Container.Action.Text>
-          </AlertDialog.Container.Action>
-        </XStack>
-      </AlertDialog.Container.Content>
-    </AlertDialog.Container>
-  </AlertDialog>
-</DesignGuideline.Preview>
+<AlertDialog theme="danger">
+  <AlertDialog.Trigger asChild={true}>
+    <Button variant="primary" theme="danger" flexGrow={0}>
+      <Button.Text>Delete project</Button.Text>
+    </Button>
+  </AlertDialog.Trigger>
+  <AlertDialog.Container>
+    <AlertDialog.Container.Icon />
+    <AlertDialog.Container.Content>
+      <AlertDialog.Container.Content.Heading>
+        Delete Atlas?
+      </AlertDialog.Container.Content.Heading>
+      <AlertDialog.Container.Content.Body>
+        This deletes the project and its 24 deployments. You cannot undo this
+        action.
+      </AlertDialog.Container.Content.Body>
+      <XStack gap="3xl" marginTop="3xl" width="100%" flexWrap="wrap">
+        <AlertDialog.Container.Close>
+          <AlertDialog.Container.Close.Text>
+            Cancel
+          </AlertDialog.Container.Close.Text>
+        </AlertDialog.Container.Close>
+        <AlertDialog.Container.Action>
+          <AlertDialog.Container.Action.Text>
+            Delete project
+          </AlertDialog.Container.Action.Text>
+        </AlertDialog.Container.Action>
+      </XStack>
+    </AlertDialog.Container.Content>
+  </AlertDialog.Container>
+</AlertDialog>
 
 #### Avoid
 
 Do not use the `base`, `brand` or any other theme for an irreversible action, and do not run it on the first press.
 
-<DesignGuideline.Preview theme="danger">
-  <Button variant="primary" flexGrow={0}>
-    <Button.Text>Delete project</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Button variant="primary" flexGrow={0}>
+  <Button.Text>Delete project</Button.Text>
+</Button>
 
 ### Voice and Tone
 
@@ -1683,28 +1535,24 @@ Write interface text that is plain, specific and calm. People read it while they
 
 Say what happened and how to recover.
 
-<DesignGuideline.Preview theme="success">
-  <Alert type="danger">
-    <Alert.Icon />
-    <Alert.Content>
-      <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
-      <Alert.Content.Body>
-        Check the card number, or use a different card.
-      </Alert.Content.Body>
-    </Alert.Content>
-  </Alert>
-</DesignGuideline.Preview>
+<Alert type="danger">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Your card was declined</Alert.Content.Heading>
+    <Alert.Content.Body>
+      Check the card number, or use a different card.
+    </Alert.Content.Body>
+  </Alert.Content>
+</Alert>
 
 #### Avoid
 
 Do not make people decode the problem.
 
-<DesignGuideline.Preview theme="danger">
-  <Alert type="danger">
-    <Alert.Icon />
-    <Alert.Content>
-      <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
-      <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
-    </Alert.Content>
-  </Alert>
-</DesignGuideline.Preview>
+<Alert type="danger">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Oops! Something went wrong!</Alert.Content.Heading>
+    <Alert.Content.Body>Invalid request: ERR_PAYMENT_402.</Alert.Content.Body>
+  </Alert.Content>
+</Alert>

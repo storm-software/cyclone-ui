@@ -100,8 +100,8 @@ catalogs:
       specifier: ^0.0.92
       version: 0.0.92
     '@razorwind/core':
-      specifier: ^0.0.114
-      version: 0.0.114
+      specifier: ^0.0.115
+      version: 0.0.115
     '@razorwind/css':
       specifier: ^0.0.97
       version: 0.0.97
@@ -109,17 +109,17 @@ catalogs:
       specifier: ^0.0.112
       version: 0.0.112
     '@razorwind/docgen':
-      specifier: ^0.0.112
-      version: 0.0.112
+      specifier: ^0.0.113
+      version: 0.0.113
     '@razorwind/eslint':
-      specifier: ^0.0.43
-      version: 0.0.43
+      specifier: ^0.0.44
+      version: 0.0.44
     '@razorwind/llms':
       specifier: ^0.0.50
       version: 0.0.50
     '@razorwind/maplibre':
-      specifier: ^0.0.14
-      version: 0.0.14
+      specifier: ^0.0.15
+      version: 0.0.15
     '@razorwind/nx':
       specifier: ^0.0.110
       version: 0.0.110
@@ -127,14 +127,14 @@ catalogs:
       specifier: ^0.0.110
       version: 0.0.110
     '@razorwind/shell-shock':
-      specifier: ^0.0.35
-      version: 0.0.35
+      specifier: ^0.0.36
+      version: 0.0.36
     '@razorwind/shiki':
-      specifier: ^0.0.88
-      version: 0.0.88
+      specifier: ^0.0.89
+      version: 0.0.89
     '@razorwind/storybook':
-      specifier: ^0.0.114
-      version: 0.0.114
+      specifier: ^0.0.115
+      version: 0.0.115
     '@razorwind/style-dictionary':
       specifier: ^0.0.100
       version: 0.0.100
@@ -142,8 +142,8 @@ catalogs:
       specifier: ^0.0.43
       version: 0.0.43
     '@razorwind/tailwindcss':
-      specifier: ^0.0.112
-      version: 0.0.112
+      specifier: ^0.0.113
+      version: 0.0.113
     '@razorwind/tamagui':
       specifier: ^0.0.120
       version: 0.0.120
@@ -770,10 +770,10 @@ importers:
         version: 0.2.211(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))
       '@razorwind/color-variants':
         specifier: 'catalog:'
-        version: 0.0.92(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+        version: 0.0.92(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/core':
         specifier: 'catalog:'
-        version: 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+        version: 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/css':
         specifier: 'catalog:'
         version: 0.0.97(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
@@ -782,31 +782,31 @@ importers:
         version: 0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/docgen':
         specifier: 'catalog:'
-        version: 0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+        version: 0.0.113(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/eslint':
         specifier: 'catalog:'
-        version: 0.0.43(57513eaf309c58b354db10518c6d7e6a)
+        version: 0.0.44(57513eaf309c58b354db10518c6d7e6a)
       '@razorwind/llms':
         specifier: 'catalog:'
         version: 0.0.50(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/maplibre':
         specifier: 'catalog:'
-        version: 0.0.14(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+        version: 0.0.15(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/nx':
         specifier: 'catalog:'
-        version: 0.0.110(@babel/traverse@7.29.20)(@storm-software/pnpm-tools@0.7.177(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.13)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)
+        version: 0.0.110(@babel/traverse@7.29.20)(@storm-software/pnpm-tools@0.7.177(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.13)(magicast@0.5.5)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)
       '@razorwind/shadcn':
         specifier: 'catalog:'
-        version: 0.0.110(babel-plugin-macros@3.1.0)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+        version: 0.0.110(babel-plugin-macros@3.1.0)(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/shell-shock':
         specifier: 'catalog:'
-        version: 0.0.35(01512c25dca3819a0e4f0f1750e46c7a)
+        version: 0.0.36(01512c25dca3819a0e4f0f1750e46c7a)
       '@razorwind/shiki':
         specifier: 'catalog:'
-        version: 0.0.88(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+        version: 0.0.89(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/storybook':
         specifier: 'catalog:'
-        version: 0.0.114(@storybook/addon-docs@10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+        version: 0.0.115(@storybook/addon-docs@10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/style-dictionary':
         specifier: 'catalog:'
         version: 0.0.100(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
@@ -815,7 +815,7 @@ importers:
         version: 0.0.43(57513eaf309c58b354db10518c6d7e6a)
       '@razorwind/tailwindcss':
         specifier: 'catalog:'
-        version: 0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+        version: 0.0.113(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/tamagui':
         specifier: 'catalog:'
         version: 0.0.120(71b0cbe3e8744f9b1e787ea2ff5afc91)
@@ -1375,15 +1375,52 @@ importers:
       '@cyclone-ui/code-block':
         specifier: workspace:*
         version: link:../code-block
-      '@cyclone-ui/empty':
+      '@cyclone-ui/container':
         specifier: workspace:*
-        version: link:../empty
+        version: link:../container
       '@cyclone-ui/heading-text':
         specifier: workspace:*
         version: link:../heading-text
       '@cyclone-ui/helpers':
         specifier: workspace:*
         version: link:../../packages/helpers
+      '@cyclone-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@cyclone-ui/scroll-view':
+        specifier: workspace:*
+        version: link:../scroll-view
+      '@cyclone-ui/tag':
+        specifier: workspace:*
+        version: link:../tag
+      '@tamagui/core':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@4.14.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.71.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(typescript@7.0.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      react-native:
+        specifier: 'catalog:'
+        version: 0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1)
+
+  components/agent-approval-list:
+    dependencies:
+      '@cyclone-ui/agent-approval':
+        specifier: workspace:*
+        version: link:../agent-approval
+      '@cyclone-ui/empty':
+        specifier: workspace:*
+        version: link:../empty
+      '@cyclone-ui/heading-text':
+        specifier: workspace:*
+        version: link:../heading-text
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
@@ -3579,43 +3616,6 @@ importers:
         specifier: 'catalog:'
         version: 0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1)
 
-  components/design-guideline:
-    dependencies:
-      '@cyclone-ui/body-text':
-        specifier: workspace:*
-        version: link:../body-text
-      '@cyclone-ui/heading-text':
-        specifier: workspace:*
-        version: link:../heading-text
-      '@cyclone-ui/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@tamagui/core':
-        specifier: 'catalog:'
-        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
-      '@tamagui/image':
-        specifier: 'catalog:'
-        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
-      '@tamagui/stacks':
-        specifier: 'catalog:'
-        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
-      '@tamagui/web':
-        specifier: 'catalog:'
-        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
-    devDependencies:
-      '@storybook/react-vite':
-        specifier: 'catalog:'
-        version: 10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.71.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(typescript@7.0.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.3.1(react@19.3.1)
-      react-native:
-        specifier: 'catalog:'
-        version: 0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1)
-
   components/dialog:
     dependencies:
       '@cyclone-ui/body-text':
@@ -4827,6 +4827,43 @@ importers:
         specifier: workspace:*
         version: link:../type-table
       '@tamagui/core':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      '@tamagui/stacks':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      '@tamagui/web':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.71.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(typescript@7.0.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      react-native:
+        specifier: 'catalog:'
+        version: 0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1)
+
+  components/guideline:
+    dependencies:
+      '@cyclone-ui/body-text':
+        specifier: workspace:*
+        version: link:../body-text
+      '@cyclone-ui/heading-text':
+        specifier: workspace:*
+        version: link:../heading-text
+      '@cyclone-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@tamagui/core':
+        specifier: 'catalog:'
+        version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      '@tamagui/image':
         specifier: 'catalog:'
         version: 3.3.2(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@7.0.2))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@tamagui/stacks':
@@ -9447,10 +9484,10 @@ importers:
         version: 0.16.429(363c8c6b287b98ef0ba56d14e9351da0)
       '@razorwind/core':
         specifier: 'catalog:'
-        version: 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+        version: 0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/shell-shock':
         specifier: 'catalog:'
-        version: 0.0.35(0967497523fd30f399ddd86ffc27cb6f)
+        version: 0.0.36(0967497523fd30f399ddd86ffc27cb6f)
       '@shell-shock/core':
         specifier: 'catalog:'
         version: 0.17.39(4666f8633f73d452d15a18ffecea2134)
@@ -9490,7 +9527,7 @@ importers:
     dependencies:
       '@razorwind/eslint':
         specifier: 'catalog:'
-        version: 0.0.43(66da710c9d710f75de29681605e7e449)
+        version: 0.0.44(66da710c9d710f75de29681605e7e449)
     devDependencies:
       '@powerlines/plugin-tsdown':
         specifier: 'catalog:'
@@ -9687,7 +9724,7 @@ importers:
     dependencies:
       '@razorwind/core':
         specifier: 'catalog:'
-        version: 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+        version: 0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/tamagui':
         specifier: 'catalog:'
         version: 0.0.120(2d54cfc094a00a6cf89a36d8cc21b712)
@@ -15371,14 +15408,17 @@ packages:
   '@razorwind/core@0.0.114':
     resolution: {integrity: sha512-wDRlBeDgM5Wk1KbbfumLy6sEZyeuLLctC4AW8p+AmILBNtM7Y+oBSNaLWwST/s9nntyjPpIO+0sPwVAzSpenDg==}
 
+  '@razorwind/core@0.0.115':
+    resolution: {integrity: sha512-k9M8T53giEKuoCpcIsfxdJZ+/c2hfFUd+NuDMcVdftjITquMtd6uXI53Y/ayRCJGCFICsafRt/y9PVWGkHNG8A==}
+
   '@razorwind/css@0.0.97':
     resolution: {integrity: sha512-rQIgKXOcVH8bb6wLLFKEgjKbQReSny2bOnbp+omoJWjorfgmkjPJIMDwSFb9p7SmQfaO1SWMqQgEPeNEzq0EaQ==}
 
   '@razorwind/design-md@0.0.112':
     resolution: {integrity: sha512-+7xKtzJG+TpQIuCD+yeNpTEAI4lRQeqUbKw9SLIb5YIeA6RpTAxvCc1nHb/NA09TAwW+sEvZ2S0d4cf3nnz0mw==}
 
-  '@razorwind/docgen@0.0.112':
-    resolution: {integrity: sha512-vTW7zR9zJ+hol/OBXRUf7x4zD0wid8HCsI0TZMbcO+T7MEHC4biJZZx3uncllMukD5adjRx8ZsoO6Bq6EPsk0Q==}
+  '@razorwind/docgen@0.0.113':
+    resolution: {integrity: sha512-hvVWV2EenVdhBpPJ9xkFNOHglbmYiq7Y45rigiCiwyK0SOVc7lmjT9ELXEVEw2cSOsdlrXbWEj5OF2ZSA9oSqQ==}
 
   '@razorwind/eslint@0.0.43':
     resolution: {integrity: sha512-0p2f8LHLMghxHO7hpd/XVaSXTJe9MDEabPcOMzwtqdhjLGeQ2fKJ/rUjaFuSDQQ6HJ1bKaREuJj1H6uAyNSLBA==}
@@ -15388,11 +15428,19 @@ packages:
       eslint:
         optional: true
 
+  '@razorwind/eslint@0.0.44':
+    resolution: {integrity: sha512-VdGj252kKZ5xJ/4ZYB1Kc9TEQBBH5gdLbQw0eS06zCQZyMuVKS6Pg3nKumIBzPzoD7nuz6yV8Y9JTMkulOP1zw==}
+    peerDependencies:
+      eslint: '>=9.0.0'
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+
   '@razorwind/llms@0.0.50':
     resolution: {integrity: sha512-old9a1uh806tKE6WKo9d30nlO3hrvCH00v7DfdtOeb3lqe+dB4YzEl6aDWabqKlQIJgLeRw1SbZNe4cEt6/wHw==}
 
-  '@razorwind/maplibre@0.0.14':
-    resolution: {integrity: sha512-lFAl30c/4D8qtZYmGbV9IlyvydVKBVxIOX3NFv/UV6qZV7vv+blkWLea9juDxpEf8ysQuv7yFLyAY1/dUWWKVQ==}
+  '@razorwind/maplibre@0.0.15':
+    resolution: {integrity: sha512-uKgJHr+KXauTdB5hEhwdE4UuTZM3/vVt/M78+PTzA+ey8s3A9H5tnbkMxOK+LeFJTpzPCcCXFraHf5H0+r9xRQ==}
 
   '@razorwind/nx@0.0.110':
     resolution: {integrity: sha512-pdkRso6oIbIQbTwI0yi25R2S/3fqgicDPPBn9FMtIOdESscnBmhQufaqP+l3uOHtj1azaMPIWRnsPzkMEhPISw==}
@@ -15402,14 +15450,14 @@ packages:
   '@razorwind/shadcn@0.0.110':
     resolution: {integrity: sha512-VhI2qLH8PwO8mMtdekcSvtPrxmfkYVzfeAP9U/sAGaMKwk52LOkmsfM6S8PTGkBFBiHQ7oNOdk2biCkKdfREQw==}
 
-  '@razorwind/shell-shock@0.0.35':
-    resolution: {integrity: sha512-NEbEkqobXCbWGRIXJR8eHht9gnag/s8SmiPRc77khHLEfUo5SG3MgTxACE8w6bISB0RhE1IQoCTDqcoJFipNyw==}
+  '@razorwind/shell-shock@0.0.36':
+    resolution: {integrity: sha512-ey+L9Dh2YwjjRVsRYpBBxVhhYG9IrKOIClnYRlmtqMJ2IUNItx3ykjM/7Sk+z+zYAEBtZ6fHnEtuBWSQhWxkmQ==}
 
-  '@razorwind/shiki@0.0.88':
-    resolution: {integrity: sha512-fNSrE/39C+gBHi1Nag5Df83ILUOlOXi5EOun3d1QoDmSH5lpTRjqO6KkM3cY2I/dE3ulssSBGu0fXs+NdcX/+g==}
+  '@razorwind/shiki@0.0.89':
+    resolution: {integrity: sha512-4En3yldIOvM/8xGRI13CSpJ4wSGEMGH1xC9JGvFZM8+X9GnDufUF/VVLmhCwXDUPQawxNEy3VP2ii+fhRkvrlQ==}
 
-  '@razorwind/storybook@0.0.114':
-    resolution: {integrity: sha512-40UJ4QlggQZ40ukBa9lYfDI/+3XwndnpnhDsH03ovN/NOoEaoz6BQeQqYqsc50SUBoHcHb66b8v7Y6AwQvNHpw==}
+  '@razorwind/storybook@0.0.115':
+    resolution: {integrity: sha512-G5L9DlG24xIkS9h/l7tHadpVjJU1NGyd30Fc1N1VF0bQlrMAk5TxO5IM8Lzb53Ec78eulkI7PsDCseWFUUwxuQ==}
     peerDependencies:
       '@storybook/addon-docs': '>=8'
       react: '>=18'
@@ -15441,8 +15489,30 @@ packages:
       stylelint:
         optional: true
 
+  '@razorwind/tailwindcss@0.0.113':
+    resolution: {integrity: sha512-0hRWdEgc0zRKa3Q08hAZAXLReGrrlCgyrW50FxreZ4YtdBuwxR71ZCz3uz7NfreoZAGcx4SUsjMflVpAjBTJRQ==}
+    peerDependencies:
+      stylelint: ^16.8.2 || ^17.0.0
+    peerDependenciesMeta:
+      stylelint:
+        optional: true
+
   '@razorwind/tamagui@0.0.120':
     resolution: {integrity: sha512-ceFc+uLTqV2MvoGUS+onk2I7+dJnaCfliWKmkDRYx4BD/iICGixysjkPsZIoJJRTINpOa5znFHQIzkJNEoS47g==}
+    peerDependencies:
+      '@tamagui/config': '>=1.120.0'
+      react: '>=18'
+      tamagui: '>=1.120.0'
+    peerDependenciesMeta:
+      '@tamagui/config':
+        optional: true
+      react:
+        optional: true
+      tamagui:
+        optional: true
+
+  '@razorwind/tamagui@0.0.121':
+    resolution: {integrity: sha512-Qnn1LVZG+DeEXx1gwyjuAgpLAMsofYDlevCREOOXrMSqL5r+6h5kOMGlww2f+Rr0nibGbP3xegGrZye179FswA==}
     peerDependencies:
       '@tamagui/config': '>=1.120.0'
       react: '>=18'
@@ -36459,7 +36529,7 @@ snapshots:
   '@jest/console@30.0.5':
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       jest-message-util: 30.0.5
       jest-util: 30.0.5
@@ -36468,7 +36538,7 @@ snapshots:
   '@jest/console@30.5.2':
     dependencies:
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       jest-message-util: 30.5.1
       jest-util: 30.5.1
@@ -36482,14 +36552,14 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 4.5.0
       exit-x: 0.2.2
       graceful-fs: 4.2.12
       jest-changed-files: 30.0.5
-      jest-config: 30.0.5(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19))
+      jest-config: 30.0.5(@types/node@22.20.8)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19))
       jest-haste-map: 30.0.5
       jest-message-util: 30.0.5
       jest-regex-util: 30.0.1
@@ -36519,14 +36589,14 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 4.5.0
       exit-x: 0.2.2
       graceful-fs: 4.2.12
       jest-changed-files: 30.0.5
-      jest-config: 30.0.5(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2))
+      jest-config: 30.0.5(@types/node@22.20.8)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2))
       jest-haste-map: 30.0.5
       jest-message-util: 30.0.5
       jest-regex-util: 30.0.1
@@ -36555,14 +36625,14 @@ snapshots:
     dependencies:
       '@jest/fake-timers': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-mock: 30.0.5
 
   '@jest/environment@30.5.2':
     dependencies:
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-mock: 30.5.2
 
   '@jest/expect-utils@30.0.5':
@@ -36591,7 +36661,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.0.5
       '@sinonjs/fake-timers': 13.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-message-util: 30.0.5
       jest-mock: 30.0.5
       jest-util: 30.0.5
@@ -36600,7 +36670,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.5.1
       '@sinonjs/fake-timers': 15.5.0
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-message-util: 30.5.1
       jest-mock: 30.5.2
       jest-util: 30.5.1
@@ -36629,12 +36699,12 @@ snapshots:
 
   '@jest/pattern@30.0.1':
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-regex-util: 30.0.1
 
   '@jest/pattern@30.5.0':
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-regex-util: 30.5.0
 
   '@jest/reporters@30.0.5':
@@ -36645,7 +36715,7 @@ snapshots:
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
       '@jridgewell/trace-mapping': 0.3.31
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       collect-v8-coverage: 1.0.4
       exit-x: 0.2.2
@@ -36673,7 +36743,7 @@ snapshots:
       '@jest/transform': 30.5.2
       '@jest/types': 30.5.1
       '@jridgewell/trace-mapping': 0.3.31
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       collect-v8-coverage: 1.0.4
       exit-x: 0.2.2
@@ -36803,7 +36873,7 @@ snapshots:
     dependencies:
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       '@types/yargs': 15.0.20
       chalk: 4.1.2
     optional: true
@@ -36813,7 +36883,7 @@ snapshots:
       '@jest/schemas': 29.6.3
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -36823,7 +36893,7 @@ snapshots:
       '@jest/schemas': 30.0.5
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -36833,7 +36903,7 @@ snapshots:
       '@jest/schemas': 30.5.0
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -40089,7 +40159,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -40159,7 +40229,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -40229,7 +40299,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -40369,7 +40439,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -40439,7 +40509,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -40509,7 +40579,7 @@ snapshots:
       ts-morph: 27.0.2
       undici: 7.30.5
       unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
-      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
+      unplugin-combine: 2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13))
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -44096,9 +44166,9 @@ snapshots:
       react: 19.3.1
     optional: true
 
-  '@razorwind/color-variants@0.0.92(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
+  '@razorwind/color-variants@0.0.92(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -44133,6 +44203,64 @@ snapshots:
       - valibot
 
   '@razorwind/core@0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
+    dependencies:
+      '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
+      '@power-plant/prettier-formatter': 0.0.6(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/schema': 0.0.96(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/utils': 0.0.84(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@stryke/env': 0.20.137(zod@4.6.7)
+      '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
+      '@stryke/path': 0.29.45
+      '@stryke/string-format': 0.17.60
+      '@stryke/type-checks': 0.6.51
+      '@stryke/types': 0.12.46
+      '@stryke/url': 0.4.70(zod@4.6.7)
+      c12: 3.3.4(magicast@0.5.5)
+      defu: 6.1.7
+      fast-glob: 3.3.3
+      jiti: 2.7.0
+      json5: 2.2.3
+      smol-toml: 1.9.1
+      style-dictionary: 5.8.1
+      typescript: 6.0.3
+      yaml: 2.9.1
+      yuku-parser: 0.19.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - supports-color
+      - uploadthing
+      - valibot
+
+  '@razorwind/core@0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
       '@power-plant/core': 0.0.98(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
@@ -44190,7 +44318,7 @@ snapshots:
       - uploadthing
       - valibot
 
-  '@razorwind/core@0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
+  '@razorwind/core@0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
@@ -44252,7 +44380,7 @@ snapshots:
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/style-dictionary': 0.0.100(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
       '@stryke/path': 0.29.45
@@ -44297,7 +44425,7 @@ snapshots:
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
       '@stryke/path': 0.29.45
       '@stryke/type-checks': 0.6.51
@@ -44337,11 +44465,11 @@ snapshots:
       - valibot
       - zod
 
-  '@razorwind/docgen@0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
+  '@razorwind/docgen@0.0.113(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/path': 0.29.45
       '@stryke/type-checks': 0.6.51
     transitivePeerDependencies:
@@ -44382,57 +44510,9 @@ snapshots:
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/tailwindcss': 0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@razorwind/tamagui': 0.0.120(71b0cbe3e8744f9b1e787ea2ff5afc91)
-    optionalDependencies:
-      eslint: 10.17.0(jiti@2.7.0)
-    transitivePeerDependencies:
-      - '@azure/app-configuration'
-      - '@azure/cosmos'
-      - '@azure/data-tables'
-      - '@azure/identity'
-      - '@azure/keyvault-secrets'
-      - '@azure/storage-blob'
-      - '@capacitor/preferences'
-      - '@deno/kv'
-      - '@netlify/blobs'
-      - '@planetscale/database'
-      - '@tamagui/config'
-      - '@upstash/redis'
-      - '@vercel/blob'
-      - '@vercel/functions'
-      - '@vercel/kv'
-      - aws4fetch
-      - db0
-      - idb-keyval
-      - ioredis
-      - magicast
-      - prettier-plugin-astro
-      - prettier-plugin-jsdoc
-      - prettier-plugin-organize-imports
-      - prettier-plugin-packagejson
-      - prettier-plugin-prisma
-      - prettier-plugin-sh
-      - prettier-plugin-solidity
-      - prettier-plugin-tailwindcss
-      - prettier-plugin-toml
-      - react
-      - react-dom
-      - stylelint
-      - supports-color
-      - tamagui
-      - uploadthing
-      - valibot
-      - zod
-
-  '@razorwind/eslint@0.0.43(66da710c9d710f75de29681605e7e449)':
-    dependencies:
-      '@power-plant/core': 0.0.98(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
-      '@power-plant/dtcg-schema': 0.0.1(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/tailwindcss': 0.0.112(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
-      '@razorwind/tamagui': 0.0.120(2d54cfc094a00a6cf89a36d8cc21b712)
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
@@ -44522,11 +44602,107 @@ snapshots:
       - valibot
       - zod
 
+  '@razorwind/eslint@0.0.44(57513eaf309c58b354db10518c6d7e6a)':
+    dependencies:
+      '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/tailwindcss': 0.0.113(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@razorwind/tamagui': 0.0.121(71b0cbe3e8744f9b1e787ea2ff5afc91)
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@tamagui/config'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - react
+      - react-dom
+      - stylelint
+      - supports-color
+      - tamagui
+      - uploadthing
+      - valibot
+      - zod
+
+  '@razorwind/eslint@0.0.44(66da710c9d710f75de29681605e7e449)':
+    dependencies:
+      '@power-plant/core': 0.0.98(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/tailwindcss': 0.0.113(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@razorwind/tamagui': 0.0.121(2d54cfc094a00a6cf89a36d8cc21b712)
+    optionalDependencies:
+      eslint: 10.17.0(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@tamagui/config'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - react
+      - react-dom
+      - stylelint
+      - supports-color
+      - tamagui
+      - uploadthing
+      - valibot
+      - zod
+
   '@razorwind/llms@0.0.50(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -44561,12 +44737,12 @@ snapshots:
       - valibot
       - zod
 
-  '@razorwind/maplibre@0.0.14(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
+  '@razorwind/maplibre@0.0.15(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 24.10.0
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/type-checks': 0.6.51
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -44602,11 +44778,11 @@ snapshots:
       - valibot
       - zod
 
-  '@razorwind/nx@0.0.110(@babel/traverse@7.29.20)(@storm-software/pnpm-tools@0.7.177(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.13)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)':
+  '@razorwind/nx@0.0.110(@babel/traverse@7.29.20)(@storm-software/pnpm-tools@0.7.177(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.13)(magicast@0.5.5)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))(zod@4.6.7)':
     dependencies:
       '@nx/devkit': 23.1.0(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@storm-software/workspace-tools': 1.297.35(@babel/traverse@7.29.20)(@storm-software/pnpm-tools@0.7.177(zod@4.6.7))(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@25.9.13)(nx@24.0.3(@swc-node/register@1.11.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.15.41(@swc/helpers@0.5.23)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(verdaccio@6.7.2(encoding@0.1.13)(typanion@3.14.0))
       '@stryke/env': 0.20.137(zod@4.6.7)
       '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
@@ -44668,11 +44844,11 @@ snapshots:
       - verdaccio
       - zod
 
-  '@razorwind/shadcn@0.0.110(babel-plugin-macros@3.1.0)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
+  '@razorwind/shadcn@0.0.110(babel-plugin-macros@3.1.0)(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
       '@stryke/path': 0.29.45
       '@stryke/types': 0.12.46
@@ -44717,11 +44893,11 @@ snapshots:
       - uploadthing
       - valibot
 
-  '@razorwind/shell-shock@0.0.35(01512c25dca3819a0e4f0f1750e46c7a)':
+  '@razorwind/shell-shock@0.0.36(01512c25dca3819a0e4f0f1750e46c7a)':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@shell-shock/core': 0.17.39(b345f48bca1df0cab145fa8c2c8bc49e)
       '@shell-shock/plugin-mcp': 0.1.17(01512c25dca3819a0e4f0f1750e46c7a)
       '@shell-shock/plugin-theme': 0.4.52(cc8af895e7dd9820fe6cacb32df2202c)
@@ -44810,11 +44986,11 @@ snapshots:
       - webpack
       - zod
 
-  '@razorwind/shell-shock@0.0.35(0967497523fd30f399ddd86ffc27cb6f)':
+  '@razorwind/shell-shock@0.0.36(0967497523fd30f399ddd86ffc27cb6f)':
     dependencies:
       '@power-plant/core': 0.0.98(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@shell-shock/core': 0.17.39(4666f8633f73d452d15a18ffecea2134)
       '@shell-shock/plugin-mcp': 0.1.17(0967497523fd30f399ddd86ffc27cb6f)
       '@shell-shock/plugin-theme': 0.4.52(938189027f865fc6b3ddb859fea669ca)
@@ -44903,11 +45079,11 @@ snapshots:
       - webpack
       - zod
 
-  '@razorwind/shiki@0.0.88(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
+  '@razorwind/shiki@0.0.89(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/path': 0.29.45
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -44943,12 +45119,12 @@ snapshots:
       - valibot
       - zod
 
-  '@razorwind/storybook@0.0.114(@storybook/addon-docs@10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
+  '@razorwind/storybook@0.0.115(@storybook/addon-docs@10.6.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)))(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/docgen': 0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/docgen': 0.0.113(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@stryke/path': 0.29.45
       '@stryke/type-checks': 0.6.51
     optionalDependencies:
@@ -44992,7 +45168,7 @@ snapshots:
   '@razorwind/style-dictionary@0.0.100(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/type-checks': 0.6.51
       style-dictionary: 5.8.1
     transitivePeerDependencies:
@@ -45033,7 +45209,7 @@ snapshots:
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@razorwind/eslint': 0.0.43(57513eaf309c58b354db10518c6d7e6a)
       '@razorwind/tailwindcss': 0.0.112(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
     transitivePeerDependencies:
@@ -45171,7 +45347,99 @@ snapshots:
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
+      '@stryke/path': 0.29.45
+      '@stryke/type-checks': 0.6.51
+      '@stryke/types': 0.12.46
+      '@tailwindcss/node': 4.3.5
+      fast-glob: 3.3.3
+      tailwindcss: 4.3.5
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - supports-color
+      - uploadthing
+      - valibot
+      - zod
+
+  '@razorwind/tailwindcss@0.0.113(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
+    dependencies:
+      '@power-plant/core': 0.0.98(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
+      '@stryke/path': 0.29.45
+      '@stryke/type-checks': 0.6.51
+      '@stryke/types': 0.12.46
+      '@tailwindcss/node': 4.3.5
+      fast-glob: 3.3.3
+      tailwindcss: 4.3.5
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - supports-color
+      - uploadthing
+      - valibot
+      - zod
+
+  '@razorwind/tailwindcss@0.0.113(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)':
+    dependencies:
+      '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/fs': 0.33.120(magicast@0.5.5)(zod@4.6.7)
       '@stryke/path': 0.29.45
       '@stryke/type-checks': 0.6.51
@@ -45313,7 +45581,103 @@ snapshots:
     dependencies:
       '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
-      '@razorwind/core': 0.0.114(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.114(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@stryke/helpers': 0.10.58
+      '@stryke/string-format': 0.17.60
+      '@stryke/type-checks': 0.6.51
+      '@tamagui/theme-builder': 2.7.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    optionalDependencies:
+      '@tamagui/config': 3.3.2(b44845e9c10b971d15ae72c8e077d39d)
+      react: 19.3.1
+      tamagui: 3.3.2(@babel/core@8.1.9)(@react-native/babel-preset@0.88.2(@babel/core@8.1.9))(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@4.14.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - react-dom
+      - supports-color
+      - uploadthing
+      - valibot
+      - zod
+
+  '@razorwind/tamagui@0.0.121(2d54cfc094a00a6cf89a36d8cc21b712)':
+    dependencies:
+      '@power-plant/core': 0.0.98(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(magicast@0.5.5)(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
+      '@stryke/helpers': 0.10.58
+      '@stryke/string-format': 0.17.60
+      '@stryke/type-checks': 0.6.51
+      '@tamagui/theme-builder': 2.7.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    optionalDependencies:
+      '@tamagui/config': 3.3.2(5ccc6f727396e13e2650443fcea33fb8)
+      react: 19.3.1
+      tamagui: 3.3.2(@babel/core@8.1.9)(@react-native/babel-preset@0.88.2(@babel/core@8.1.9))(react-dom@19.3.1(react@19.3.1))(react-native-gesture-handler@3.3.0(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-safe-area-context@5.11.1(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native-web@0.19.12(encoding@0.1.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-native@0.87.1(@babel/core@8.1.9)(@react-native-community/cli@18.0.1(typescript@6.0.3))(@react-native/metro-config@0.87.1(@babel/core@8.1.9))(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - '@azure/app-configuration'
+      - '@azure/cosmos'
+      - '@azure/data-tables'
+      - '@azure/identity'
+      - '@azure/keyvault-secrets'
+      - '@azure/storage-blob'
+      - '@capacitor/preferences'
+      - '@deno/kv'
+      - '@netlify/blobs'
+      - '@planetscale/database'
+      - '@upstash/redis'
+      - '@vercel/blob'
+      - '@vercel/functions'
+      - '@vercel/kv'
+      - aws4fetch
+      - db0
+      - idb-keyval
+      - ioredis
+      - magicast
+      - prettier-plugin-astro
+      - prettier-plugin-jsdoc
+      - prettier-plugin-organize-imports
+      - prettier-plugin-packagejson
+      - prettier-plugin-prisma
+      - prettier-plugin-sh
+      - prettier-plugin-solidity
+      - prettier-plugin-tailwindcss
+      - prettier-plugin-toml
+      - react-dom
+      - supports-color
+      - uploadthing
+      - valibot
+      - zod
+
+  '@razorwind/tamagui@0.0.121(71b0cbe3e8744f9b1e787ea2ff5afc91)':
+    dependencies:
+      '@power-plant/core': 0.0.98(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
+      '@power-plant/dtcg-schema': 0.0.1(valibot@1.6.0(typescript@6.0.3))
+      '@razorwind/core': 0.0.115(prettier-plugin-astro@0.14.1)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(valibot@1.6.0(typescript@6.0.3))
       '@stryke/helpers': 0.10.58
       '@stryke/string-format': 0.17.60
       '@stryke/type-checks': 0.6.51
@@ -58293,7 +58657,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
 
   '@types/conventional-commits-parser@5.0.2':
     dependencies:
@@ -58515,11 +58879,11 @@ snapshots:
 
   '@types/ws@7.4.7':
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -64689,7 +65053,7 @@ snapshots:
 
   glob@13.0.7:
     dependencies:
-      minimatch: 10.2.5
+      minimatch: 10.2.6
       minipass: 7.1.3
       path-scurry: 2.0.2
 
@@ -65855,7 +66219,7 @@ snapshots:
       '@jest/expect': 30.0.5
       '@jest/test-result': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       co: 4.6.0
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
@@ -65881,7 +66245,7 @@ snapshots:
       '@jest/expect': 30.5.2
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       co: 4.6.0
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
@@ -65939,6 +66303,73 @@ snapshots:
       - esbuild-register
       - supports-color
       - ts-node
+
+  jest-config@30.0.5(@types/node@22.20.8)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19)):
+    dependencies:
+      '@babel/core': 7.29.21
+      '@jest/get-type': 30.0.1
+      '@jest/pattern': 30.0.1
+      '@jest/test-sequencer': 30.0.5
+      '@jest/types': 30.0.5
+      babel-jest: 30.0.5(@babel/core@7.29.21)
+      chalk: 4.1.2
+      ci-info: 4.5.0
+      deepmerge: 4.3.1
+      glob: 10.5.0
+      graceful-fs: 4.2.12
+      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
+      jest-docblock: 30.0.1
+      jest-environment-node: 30.0.5
+      jest-regex-util: 30.0.1
+      jest-resolve: 30.0.5
+      jest-runner: 30.0.5
+      jest-util: 30.0.5
+      jest-validate: 30.0.5
+      micromatch: 4.0.8
+      parse-json: 5.2.0
+      pretty-format: 30.0.5
+      slash: 3.0.0
+      strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 22.20.8
+      esbuild-register: 3.6.0(esbuild@0.17.19)
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
+    optional: true
+
+  jest-config@30.0.5(@types/node@22.20.8)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2)):
+    dependencies:
+      '@babel/core': 7.29.21
+      '@jest/get-type': 30.0.1
+      '@jest/pattern': 30.0.1
+      '@jest/test-sequencer': 30.0.5
+      '@jest/types': 30.0.5
+      babel-jest: 30.0.5(@babel/core@7.29.21)
+      chalk: 4.1.2
+      ci-info: 4.5.0
+      deepmerge: 4.3.1
+      glob: 10.5.0
+      graceful-fs: 4.2.12
+      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
+      jest-docblock: 30.0.1
+      jest-environment-node: 30.0.5
+      jest-regex-util: 30.0.1
+      jest-resolve: 30.0.5
+      jest-runner: 30.0.5
+      jest-util: 30.0.5
+      jest-validate: 30.0.5
+      micromatch: 4.0.8
+      parse-json: 5.2.0
+      pretty-format: 30.0.5
+      slash: 3.0.0
+      strip-json-comments: 3.1.1
+    optionalDependencies:
+      '@types/node': 22.20.8
+      esbuild-register: 3.6.0(esbuild@0.28.2)
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - supports-color
 
   jest-config@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19)):
     dependencies:
@@ -66002,73 +66433,6 @@ snapshots:
       strip-json-comments: 3.1.1
     optionalDependencies:
       '@types/node': 25.9.13
-      esbuild-register: 3.6.0(esbuild@0.28.2)
-    transitivePeerDependencies:
-      - babel-plugin-macros
-      - supports-color
-
-  jest-config@30.0.5(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.17.19)):
-    dependencies:
-      '@babel/core': 7.29.21
-      '@jest/get-type': 30.0.1
-      '@jest/pattern': 30.0.1
-      '@jest/test-sequencer': 30.0.5
-      '@jest/types': 30.0.5
-      babel-jest: 30.0.5(@babel/core@7.29.21)
-      chalk: 4.1.2
-      ci-info: 4.5.0
-      deepmerge: 4.3.1
-      glob: 10.5.0
-      graceful-fs: 4.2.12
-      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
-      jest-docblock: 30.0.1
-      jest-environment-node: 30.0.5
-      jest-regex-util: 30.0.1
-      jest-resolve: 30.0.5
-      jest-runner: 30.0.5
-      jest-util: 30.0.5
-      jest-validate: 30.0.5
-      micromatch: 4.0.8
-      parse-json: 5.2.0
-      pretty-format: 30.0.5
-      slash: 3.0.0
-      strip-json-comments: 3.1.1
-    optionalDependencies:
-      '@types/node': 26.6.12
-      esbuild-register: 3.6.0(esbuild@0.17.19)
-    transitivePeerDependencies:
-      - babel-plugin-macros
-      - supports-color
-    optional: true
-
-  jest-config@30.0.5(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(esbuild-register@3.6.0(esbuild@0.28.2)):
-    dependencies:
-      '@babel/core': 7.29.21
-      '@jest/get-type': 30.0.1
-      '@jest/pattern': 30.0.1
-      '@jest/test-sequencer': 30.0.5
-      '@jest/types': 30.0.5
-      babel-jest: 30.0.5(@babel/core@7.29.21)
-      chalk: 4.1.2
-      ci-info: 4.5.0
-      deepmerge: 4.3.1
-      glob: 10.5.0
-      graceful-fs: 4.2.12
-      jest-circus: 30.0.5(babel-plugin-macros@3.1.0)
-      jest-docblock: 30.0.1
-      jest-environment-node: 30.0.5
-      jest-regex-util: 30.0.1
-      jest-resolve: 30.0.5
-      jest-runner: 30.0.5
-      jest-util: 30.0.5
-      jest-validate: 30.0.5
-      micromatch: 4.0.8
-      parse-json: 5.2.0
-      pretty-format: 30.0.5
-      slash: 3.0.0
-      strip-json-comments: 3.1.1
-    optionalDependencies:
-      '@types/node': 26.6.12
       esbuild-register: 3.6.0(esbuild@0.28.2)
     transitivePeerDependencies:
       - babel-plugin-macros
@@ -66182,7 +66546,7 @@ snapshots:
       '@jest/environment': 30.0.5
       '@jest/fake-timers': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-mock: 30.0.5
       jest-util: 30.0.5
       jest-validate: 30.0.5
@@ -66192,7 +66556,7 @@ snapshots:
       '@jest/environment': 30.5.2
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-mock: 30.5.2
       jest-util: 30.5.1
       jest-validate: 30.5.1
@@ -66202,7 +66566,7 @@ snapshots:
   jest-haste-map@30.0.5:
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       anymatch: 3.1.3
       fb-watchman: 2.0.4
       graceful-fs: 4.2.12
@@ -66218,7 +66582,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.5.1
       '@parcel/watcher': 2.6.0
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       anymatch: 3.1.3
       fb-watchman: 2.0.4
       fdir: 6.5.0(picomatch@4.0.7)
@@ -66280,14 +66644,14 @@ snapshots:
   jest-mock@30.0.5:
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-util: 30.0.5
 
   jest-mock@30.5.2:
     dependencies:
       '@jest/expect-utils': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-util: 30.5.1
 
   jest-pnp-resolver@1.2.3(jest-resolve@30.0.5):
@@ -66333,7 +66697,7 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       emittery: 0.13.1
       exit-x: 0.2.2
@@ -66361,7 +66725,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       emittery: 0.13.1
       exit-x: 0.2.2
@@ -66389,7 +66753,7 @@ snapshots:
       '@jest/test-result': 30.0.5
       '@jest/transform': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       cjs-module-lexer: 2.3.0
       collect-v8-coverage: 1.0.4
@@ -66416,7 +66780,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       cjs-module-lexer: 2.3.0
       collect-v8-coverage: 1.0.4
@@ -66490,7 +66854,7 @@ snapshots:
   jest-util@29.7.0:
     dependencies:
       '@jest/types': 29.6.3
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       ci-info: 3.9.0
       graceful-fs: 4.2.12
@@ -66499,7 +66863,7 @@ snapshots:
   jest-util@30.0.5:
     dependencies:
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       ci-info: 4.5.0
       graceful-fs: 4.2.12
@@ -66508,7 +66872,7 @@ snapshots:
   jest-util@30.5.1:
     dependencies:
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       chalk: 4.1.2
       ci-info: 4.5.0
       graceful-fs: 4.2.12
@@ -66545,7 +66909,7 @@ snapshots:
     dependencies:
       '@jest/test-result': 30.0.5
       '@jest/types': 30.0.5
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       emittery: 0.13.1
@@ -66556,7 +66920,7 @@ snapshots:
     dependencies:
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       emittery: 0.13.1
@@ -66571,20 +66935,20 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@29.7.0:
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       jest-util: 29.7.0
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@30.0.5:
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       '@ungap/structured-clone': 1.4.0
       jest-util: 30.0.5
       merge-stream: 2.0.0
@@ -66592,7 +66956,7 @@ snapshots:
 
   jest-worker@30.5.1:
     dependencies:
-      '@types/node': 26.6.12
+      '@types/node': 22.20.8
       '@ungap/structured-clone': 1.4.0
       jest-util: 30.5.1
       merge-stream: 2.0.0
@@ -75623,7 +75987,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 10.5.0
-      minimatch: 10.2.5
+      minimatch: 10.2.6
 
   text-decoder@1.2.7:
     dependencies:
@@ -76404,15 +76768,25 @@ snapshots:
 
   unpipe@1.0.0: {}
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.23)
       esbuild: 0.17.19
       rolldown: 1.5.1
       rollup: 4.71.1
-      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)
+
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35)):
+    optionalDependencies:
+      '@rspack/core': 2.2.8(@swc/helpers@0.5.23)
+      esbuild: 0.28.2
+      rolldown: 1.5.1
+      rollup: 4.71.1
+      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      webpack: 5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35)
 
   unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)):
     optionalDependencies:
@@ -76424,43 +76798,33 @@ snapshots:
       vite: 8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35)):
-    optionalDependencies:
-      '@rspack/core': 2.2.8(@swc/helpers@0.5.23)
-      esbuild: 0.28.2
-      rolldown: 1.5.1
-      rollup: 4.71.1
-      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
-      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      webpack: 5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.5.35)
-
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
       esbuild: 0.28.2
       rolldown: 1.5.1
       rollup: 4.71.1
-      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
       esbuild: 0.28.2
       rolldown: 1.5.1
       rollup: 4.71.1
-      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)
 
-  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
+  unplugin-combine@2.4.0(@rspack/core@2.2.8(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(unplugin@3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)):
     optionalDependencies:
       '@rspack/core': 2.2.8(@swc/helpers@0.5.24)
       esbuild: 0.28.2
       rolldown: 1.5.1
       rollup: 4.71.1
-      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
+      unplugin: 3.8.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(esbuild@0.17.19)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.17.19)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.112.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(esbuild@0.17.19)(postcss@8.2.13))
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.105.1)(sass@1.105.1)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       webpack: 5.112.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(esbuild@0.28.2)(postcss@8.2.13)
 

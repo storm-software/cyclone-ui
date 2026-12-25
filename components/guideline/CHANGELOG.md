@@ -1,6 +1,6 @@
 ![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
 
-# Changelog for Cyclone UI - Design Guideline
+# Changelog for Cyclone UI - Guideline
 
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/design-guideline%400.0.22) (12/22/2026)
 

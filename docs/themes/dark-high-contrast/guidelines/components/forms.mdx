@@ -3,11 +3,11 @@ title: "Forms"
 description: "Ask only for what you need now, and make each answer easy to give."
 ---
 
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Field } from "@cyclone-ui/field"
 import { Form } from "@cyclone-ui/form"
 import { Input } from "@cyclone-ui/input"
 import { YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Forms
 
@@ -24,39 +24,43 @@ Ask only for what you need now, and make each answer easy to give.
 
 A lasting label, with help next to the field.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="forms-prefer" initialValues={{ email: "" }}>
-      <Field name="email">
-        <Field.Label variant="above">Work email</Field.Label>
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value
-              autoComplete="email"
-              placeholder="dana@example.com"
-            />
-          </Input.TextBox>
-        </Input>
-        <Field.Details>We send the invoice to this address.</Field.Details>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack width="100%" maxWidth={420}>
+  <Form name="forms-prefer" initialValues={{ email: "" }}>
+    <Field name="email">
+      <Field.Label variant="above">Work email</Field.Label>
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value
+            autoComplete="email"
+            placeholder="dana@example.com"
+          />
+        </Input.TextBox>
+      </Input>
+      <Field.Details>We send the invoice to this address.</Field.Details>
+    </Field>
+  </Form>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A placeholder as the label. It disappears when people type.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Form name="forms-avoid" initialValues={{ email: "" }}>
-      <Field name="email">
-        <Input>
-          <Input.TextBox>
-            <Input.TextBox.Value placeholder="Work email" />
-          </Input.TextBox>
-        </Input>
-      </Field>
-    </Form>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<YStack width="100%" maxWidth={420}>
+  <Form name="forms-avoid" initialValues={{ email: "" }}>
+    <Field name="email">
+      <Input>
+        <Input.TextBox>
+          <Input.TextBox.Value placeholder="Work email" />
+        </Input.TextBox>
+      </Input>
+    </Field>
+  </Form>
+</YStack>
+
+</Guideline.Preview>

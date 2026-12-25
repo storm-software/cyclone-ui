@@ -5,8 +5,8 @@ description: "A surface role says how close a layer is to the person. Move up on
 
 import { BodyText } from "@cyclone-ui/body-text"
 import { Container } from "@cyclone-ui/container"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Surfaces and Elevation
 
@@ -26,26 +26,30 @@ Keep shadows for content that floats above the page. For resting content, a bord
 
 The inner layer is one step above the outer layer.
 
-<DesignGuideline.Preview theme="success">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="canvas" padding="8xl">
-      <Container variant="surface" padding="6xl">
-        <BodyText>Nested content</BodyText>
-      </Container>
+<Guideline.Preview theme="success">
+
+<YStack width="100%" maxWidth={420}>
+  <Container variant="canvas" padding="8xl">
+    <Container variant="surface" padding="6xl">
+      <BodyText>Nested content</BodyText>
     </Container>
-  </YStack>
-</DesignGuideline.Preview>
+  </Container>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Do not reverse the order, or use `floating` for resting content.
 
-<DesignGuideline.Preview theme="danger">
-  <YStack width="100%" maxWidth={420}>
-    <Container variant="floating" padding="8xl">
-      <Container variant="sunken" padding="6xl">
-        <BodyText>Nested content</BodyText>
-      </Container>
+<Guideline.Preview theme="danger">
+
+<YStack width="100%" maxWidth={420}>
+  <Container variant="floating" padding="8xl">
+    <Container variant="sunken" padding="6xl">
+      <BodyText>Nested content</BodyText>
     </Container>
-  </YStack>
-</DesignGuideline.Preview>
+  </Container>
+</YStack>
+
+</Guideline.Preview>

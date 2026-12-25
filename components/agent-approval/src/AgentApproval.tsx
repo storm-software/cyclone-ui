@@ -21,10 +21,11 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Code, CodeBlock } from "@cyclone-ui/code-block";
-import { Empty } from "@cyclone-ui/empty";
-import { Heading4Text, Heading5Text } from "@cyclone-ui/heading-text";
+import { Container } from "@cyclone-ui/container";
+import { Heading6Text } from "@cyclone-ui/heading-text";
 import { useNonce } from "@cyclone-ui/helpers/nonce";
-import { Cancel, ChevronRight, Confirm, Inbox } from "@cyclone-ui/icons";
+import { Cancel, ChevronRight, Confirm } from "@cyclone-ui/icons";
+import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Tag } from "@cyclone-ui/tag";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
@@ -83,21 +84,21 @@ export interface AgentApprovalRequest {
 }
 
 export interface AgentApprovalProps extends Omit<ViewProps, "children"> {
-  /** The requests, in the order to list them. */
-  requests: AgentApprovalRequest[];
-  /** @defaultValue "Approvals" */
-  title?: string;
-  /** Adds an Approve button to expanded pending requests. */
-  onApprove?: (request: AgentApprovalRequest) => void;
-  /** Adds a Reject button to expanded pending requests. */
-  onReject?: (request: AgentApprovalRequest) => void;
+  request: AgentApprovalRequest;
+  /** Whether the details show. Leave unset to let the component keep it. */
+  expanded?: boolean;
   /**
-   * Fills the page edge to edge: drops the outer border and rounded corners,
-   * for a full-screen layout.
+   * Whether the details show at first, when `expanded` is unset.
    *
    * @defaultValue false
    */
-  fullScreen?: boolean;
+  defaultExpanded?: boolean;
+  /** Called when a press expands or collapses the details. */
+  onExpandedChange?: (expanded: boolean) => void;
+  /** Adds an Approve button while the request is pending. */
+  onApprove?: (request: AgentApprovalRequest) => void;
+  /** Adds a Reject button while the request is pending. */
+  onReject?: (request: AgentApprovalRequest) => void;
 }
 
 interface Tone {
@@ -120,6 +121,9 @@ const RISKS: Record<AgentApprovalRisk, Tone> = {
   medium: { label: "Medium risk", theme: "warning", color: "on-secondary" },
   high: { label: "High risk", theme: "danger", color: "on-secondary" }
 };
+
+// Past this the details scroll, which keeps the buttons under them in reach.
+const DETAILS_MAX_HEIGHT = 360;
 
 // `grid-template-rows` is what eases an auto height: a CSS `height` transition
 // can't, because the open size depends on the content.
@@ -177,23 +181,25 @@ const RiskTag = ({ risk }: { risk: AgentApprovalRisk }) => {
   );
 };
 
-interface RowProps {
-  request: AgentApprovalRequest;
-  now: Date;
-  expanded: boolean;
-  onToggle: () => void;
-  onApprove?: (request: AgentApprovalRequest) => void;
-  onReject?: (request: AgentApprovalRequest) => void;
-}
-
-const Row = ({
+/**
+ * A change an AI agent asks to make, as a row with its time, title, risk and
+ * status. Pressing it expands it into a card with all of its details and the
+ * tool call it would run, with Approve and Reject buttons while it waits, or
+ * the decision, who made it, when and why once it is decided.
+ */
+export const AgentApproval = ({
   request,
-  now,
-  expanded,
-  onToggle,
+  expanded: expandedProp,
+  defaultExpanded = false,
+  onExpandedChange,
   onApprove,
-  onReject
-}: RowProps) => {
+  onReject,
+  ...props
+}: AgentApprovalProps) => {
+  const nonce = useNonce();
+  const now = useNow();
+  const [ownExpanded, setOwnExpanded] = useState(defaultExpanded);
+  const expanded = expandedProp ?? ownExpanded;
   const id = useId();
   const [showRequest, setShowRequest] = useState(false);
   const status = STATUSES[request.status];
@@ -201,7 +207,8 @@ const Row = ({
   const time = new Date(request.decidedAt ?? request.requestedAt);
 
   return (
-    <View role="listitem">
+    <View {...props}>
+      {isWeb ? <style nonce={nonce}>{MOTION}</style> : null}
       {/* An expanded request is a card of its own. */}
       <View
         borderRadius="card"
@@ -230,7 +237,10 @@ const Row = ({
           outlineColor="primary"
           outlineOffset={-2}
           outlineWidth="0px focus-visible:2px"
-          onPress={onToggle}>
+          onPress={() => {
+            setOwnExpanded(!expanded);
+            onExpandedChange?.(!expanded);
+          }}>
           <Text
             display="flex"
             color="subtle"
@@ -258,9 +268,9 @@ const Row = ({
             {formatApprovalTime(time, now)}
           </BodyText>
           <View flex={1} minWidth={0} alignItems="flex-start" gap="lg">
-            <Heading5Text size="xs" color="emphasis" textAlign="left">
+            <Heading6Text color="emphasis" textAlign="left">
               {request.title}
-            </Heading5Text>
+            </Heading6Text>
             {/* Small screens have no room for a risk column. */}
             {request.risk ? (
               <View display="none max-sm:flex">
@@ -304,106 +314,119 @@ const Row = ({
             aria-hidden={!expanded}
             {...({ inert: !expanded } as object)}>
             <View gap="2xl" paddingHorizontal="2xl" paddingBottom="2xl">
-              <View
-                gap="xl"
-                padding="2xl"
-                borderRadius="md"
-                backgroundColor="sunken">
-                {request.description ? (
-                  <BodyText size="sm" color="ink">
-                    {request.description}
-                  </BodyText>
-                ) : null}
-                {request.details?.length ? (
-                  <View
-                    render="dl"
-                    flexDirection="row"
-                    flexWrap="wrap"
-                    columnGap="4xl"
-                    rowGap="md"
-                    margin={0}>
-                    {request.details.map(detail => (
-                      <View
-                        key={detail.label}
-                        flexDirection="row-reverse"
-                        alignItems="baseline"
-                        gap="lg">
-                        {/* Read label first, shown after the value: "$1,240.00 total". */}
-                        <BodyText render="dt" size="sm" color="subtle">
-                          {detail.label}
+              <Container variant="sunken" tight={true} overflow="hidden">
+                <ScrollView
+                  size="lg"
+                  maxHeight={DETAILS_MAX_HEIGHT}
+                  // Android doesn't scroll inside the page's scroll otherwise.
+                  nestedScrollEnabled={true}>
+                  {/* Text wraps to the panel's width; what can't wrap, such as
+                      a long id, scrolls sideways. */}
+                  <ScrollView
+                    horizontal={true}
+                    size="lg"
+                    contentContainerStyle={{ width: "100%" }}>
+                    <View width="100%" gap="xl" padding="2xl">
+                      {request.description ? (
+                        <BodyText size="sm" color="ink">
+                          {request.description}
                         </BodyText>
-                        <BodyText
-                          render="dd"
-                          size="sm"
-                          color="emphasis"
-                          fontFamily="code"
-                          fontWeight="normal"
-                          lineHeight={1.6}
+                      ) : null}
+                      {request.details?.length ? (
+                        <View
+                          render="dl"
+                          flexDirection="row"
+                          flexWrap="wrap"
+                          columnGap="4xl"
+                          rowGap="md"
                           margin={0}>
-                          {detail.value}
-                        </BodyText>
-                      </View>
-                    ))}
-                  </View>
-                ) : null}
-                <BodyText size="xs" color="subtle">
-                  {request.agent
-                    ? `Requested by ${request.agent} on `
-                    : "Requested on "}
-                  {formatApprovalDateTime(new Date(request.requestedAt))}
-                </BodyText>
-                {request.request ? (
-                  <View gap="md" alignItems="flex-start">
-                    <View
-                      render="button"
-                      {...({ type: "button" } as object)}
-                      aria-expanded={showRequest}
-                      aria-controls={showRequest ? `${id}-request` : undefined}
-                      flexDirection="row"
-                      alignItems="center"
-                      gap="lg"
-                      marginLeft={-4}
-                      paddingVertical="xs"
-                      paddingLeft="xs"
-                      paddingRight="lg"
-                      borderWidth={0}
-                      borderRadius="sm"
-                      cursor="pointer"
-                      backgroundColor="transparent hover:floating-hovered"
-                      outlineStyle="solid"
-                      outlineColor="primary"
-                      outlineWidth="0px focus-visible:2px"
-                      onPress={() => setShowRequest(value => !value)}>
-                      <Text
-                        display="flex"
-                        color="subtle"
-                        rotate={showRequest ? "90deg" : "0deg"}
-                        transition="150ms">
-                        <ChevronRight
-                          aria-hidden={true}
-                          size={14}
-                          color="currentColor"
-                          animated={false}
-                        />
-                      </Text>
-                      <BodyText size="sm" color="ink">
-                        {showRequest ? "Hide request" : "Show request"}
+                          {request.details.map(detail => (
+                            <View
+                              key={detail.label}
+                              flexDirection="row-reverse"
+                              alignItems="baseline"
+                              gap="lg">
+                              {/* Read label first, shown after the value: "$1,240.00 total". */}
+                              <BodyText render="dt" size="sm" color="subtle">
+                                {detail.label}
+                              </BodyText>
+                              <BodyText
+                                render="dd"
+                                size="sm"
+                                color="emphasis"
+                                fontFamily="code"
+                                fontWeight="normal"
+                                lineHeight={1.6}
+                                margin={0}>
+                                {detail.value}
+                              </BodyText>
+                            </View>
+                          ))}
+                        </View>
+                      ) : null}
+                      <BodyText size="xs" color="subtle">
+                        {request.agent
+                          ? `Requested by ${request.agent} on `
+                          : "Requested on "}
+                        {formatApprovalDateTime(new Date(request.requestedAt))}
                       </BodyText>
+                      {request.request ? (
+                        <View gap="md" alignItems="flex-start">
+                          <View
+                            render="button"
+                            {...({ type: "button" } as object)}
+                            aria-expanded={showRequest}
+                            aria-controls={
+                              showRequest ? `${id}-request` : undefined
+                            }
+                            flexDirection="row"
+                            alignItems="center"
+                            gap="lg"
+                            marginLeft={-4}
+                            paddingVertical="xs"
+                            paddingLeft="xs"
+                            paddingRight="lg"
+                            borderWidth={0}
+                            borderRadius="sm"
+                            cursor="pointer"
+                            backgroundColor="transparent hover:floating-hovered"
+                            outlineStyle="solid"
+                            outlineColor="primary"
+                            outlineWidth="0px focus-visible:2px"
+                            onPress={() => setShowRequest(value => !value)}>
+                            <Text
+                              display="flex"
+                              color="subtle"
+                              rotate={showRequest ? "90deg" : "0deg"}
+                              transition="150ms">
+                              <ChevronRight
+                                aria-hidden={true}
+                                size={14}
+                                color="currentColor"
+                                animated={false}
+                              />
+                            </Text>
+                            <BodyText size="sm" color="ink">
+                              {showRequest ? "Hide request" : "Show request"}
+                            </BodyText>
+                          </View>
+                          {showRequest ? (
+                            <CodeBlock
+                              id={`${id}-request`}
+                              allowCopy={true}
+                              alignSelf="stretch"
+                              margin={0}>
+                              <Code lang={request.requestLanguage ?? "ts"}>
+                                {request.request}
+                              </Code>
+                            </CodeBlock>
+                          ) : null}
+                        </View>
+                      ) : null}
                     </View>
-                    {showRequest ? (
-                      <CodeBlock
-                        id={`${id}-request`}
-                        allowCopy={true}
-                        alignSelf="stretch"
-                        margin={0}>
-                        <Code lang={request.requestLanguage ?? "ts"}>
-                          {request.request}
-                        </Code>
-                      </CodeBlock>
-                    ) : null}
-                  </View>
-                ) : null}
-              </View>
+                  </ScrollView>
+                </ScrollView>
+              </Container>
               {pending ? (
                 onApprove || onReject ? (
                   <View
@@ -458,114 +481,6 @@ const Row = ({
           </View>
         </View>
       </View>
-    </View>
-  );
-};
-
-/**
- * A queue of the changes an AI agent asks to make. The header counts the
- * requests that wait for a decision; each row shows a request's title, risk,
- * status and time. Pressing a row expands it to all of its details and the
- * tool call it would run, with Approve and Reject buttons while it waits, or
- * the decision, who made it, when and why once it is decided. The first
- * pending request starts expanded, and deciding one moves on to the next.
- */
-export const AgentApproval = ({
-  requests,
-  title = "Approvals",
-  onApprove,
-  onReject,
-  ...props
-}: AgentApprovalProps) => {
-  const nonce = useNonce();
-  const now = useNow();
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => {
-    const first = requests.find(request => request.status === "pending");
-
-    return new Set(first ? [first.id] : []);
-  });
-  const waiting = requests.filter(request => request.status === "pending");
-
-  const toggle = (id: string) =>
-    setExpanded(current => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-
-      return next;
-    });
-
-  // Collapses the decided request and opens the next one that waits.
-  const decide = (callback?: (request: AgentApprovalRequest) => void) =>
-    callback &&
-    ((request: AgentApprovalRequest) => {
-      const following = waiting.slice(waiting.indexOf(request) + 1);
-      const next = following[0] ?? waiting.find(item => item !== request);
-      setExpanded(current => {
-        const set = new Set(current);
-        set.delete(request.id);
-        if (next) set.add(next.id);
-
-        return set;
-      });
-      callback(request);
-    });
-
-  return (
-    <View flexDirection="column" minHeight={0} overflow="hidden" {...props}>
-      {isWeb ? <style nonce={nonce}>{MOTION}</style> : null}
-      <View
-        render="header"
-        flexDirection="row"
-        flexWrap="wrap"
-        alignItems="center"
-        justifyContent="space-between"
-        gap="3xl"
-        paddingHorizontal="4xl"
-        paddingTop="4xl"
-        paddingBottom="2xl">
-        <Heading4Text size="md">{title}</Heading4Text>
-        <Tag
-          role="status"
-          size="sm"
-          variant="outlined"
-          circular={true}
-          theme={waiting.length > 0 ? "warning" : undefined}>
-          <Tag.Text size="xs" color={waiting.length > 0 ? "primary" : "subtle"}>
-            {waiting.length} waiting
-          </Tag.Text>
-        </Tag>
-      </View>
-      {requests.length === 0 ? (
-        <Empty paddingVertical="7xl">
-          <Empty.Header>
-            <Empty.Media variant="icon">
-              <Inbox animated={true} />
-            </Empty.Media>
-            <Empty.Title>No requests</Empty.Title>
-            <Empty.Description>
-              Changes an agent asks to make show up here for your approval.
-            </Empty.Description>
-          </Empty.Header>
-        </Empty>
-      ) : (
-        <View
-          role="list"
-          aria-label={title}
-          paddingHorizontal="xl"
-          paddingBottom="xl">
-          {requests.map(request => (
-            <Row
-              key={request.id}
-              request={request}
-              now={now}
-              expanded={expanded.has(request.id)}
-              onToggle={() => toggle(request.id)}
-              onApprove={decide(onApprove)}
-              onReject={decide(onReject)}
-            />
-          ))}
-        </View>
-      )}
     </View>
   );
 };

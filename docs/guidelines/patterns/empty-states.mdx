@@ -1,5 +1,4 @@
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Empty } from "@cyclone-ui/empty"
 import { Folder } from "@cyclone-ui/icons"
 
@@ -20,24 +19,22 @@ An explanation with a next step.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <Empty>
-    <Empty.Header>
-      <Empty.Media variant="icon">
-        <Folder />
-      </Empty.Media>
-      <Empty.Title>No projects yet</Empty.Title>
-      <Empty.Description>
-        Projects hold your deployments and settings.
-      </Empty.Description>
-    </Empty.Header>
-    <Empty.Content>
-      <Button size="sm">
-        <Button.Text>Create project</Button.Text>
-      </Button>
-    </Empty.Content>
-  </Empty>
-</DesignGuideline.Preview>
+<Empty>
+  <Empty.Header>
+    <Empty.Media variant="icon">
+      <Folder />
+    </Empty.Media>
+    <Empty.Title>No projects yet</Empty.Title>
+    <Empty.Description>
+      Projects hold your deployments and settings.
+    </Empty.Description>
+  </Empty.Header>
+  <Empty.Content>
+    <Button size="sm">
+      <Button.Text>Create project</Button.Text>
+    </Button>
+  </Empty.Content>
+</Empty>
 
 ## Avoid
 
@@ -45,10 +42,8 @@ A dead end.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <Empty>
-    <Empty.Header>
-      <Empty.Title>No data</Empty.Title>
-    </Empty.Header>
-  </Empty>
-</DesignGuideline.Preview>
+<Empty>
+  <Empty.Header>
+    <Empty.Title>No data</Empty.Title>
+  </Empty.Header>
+</Empty>

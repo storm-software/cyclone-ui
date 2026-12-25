@@ -3,9 +3,9 @@ title: "Status Beyond Color"
 description: "Never use color as the only sign of a status. Some people do not see the difference, and color is lost in print and to screen readers."
 ---
 
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Tag } from "@cyclone-ui/tag"
 import { XStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Status Beyond Color
 
@@ -19,28 +19,32 @@ Never use color as the only sign of a status. Some people do not see the differe
 
 The word carries the meaning, and the color supports it.
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>Healthy</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>Offline</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>Healthy</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>Offline</Tag.Text>
+  </Tag>
+</XStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 Only the color is different.
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <Tag theme="success">
-      <Tag.Text>API</Tag.Text>
-    </Tag>
-    <Tag theme="danger">
-      <Tag.Text>API</Tag.Text>
-    </Tag>
-  </XStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <Tag theme="success">
+    <Tag.Text>API</Tag.Text>
+  </Tag>
+  <Tag theme="danger">
+    <Tag.Text>API</Tag.Text>
+  </Tag>
+</XStack>
+
+</Guideline.Preview>

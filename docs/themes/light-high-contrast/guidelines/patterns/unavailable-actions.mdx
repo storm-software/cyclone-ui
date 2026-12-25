@@ -5,9 +5,9 @@ description: "Explain why an action is not available. A disabled control cannot 
 
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Link } from "@cyclone-ui/link"
 import { YStack } from "@tamagui/stacks"
+import { Guideline } from "@cyclone-ui/guideline"
 
 # Unavailable Actions
 
@@ -22,23 +22,27 @@ Explain why an action is not available. A disabled control cannot explain itself
 
 The reason is visible next to the action.
 
-<DesignGuideline.Preview theme="success">
-  <YStack gap="xl" alignItems="center">
-    <Button disabled={true} flexGrow={0}>
-      <Button.Text>Invite member</Button.Text>
-    </Button>
-    <BodyText color="subtle">
-      Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
-    </BodyText>
-  </YStack>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="success">
+
+<YStack gap="xl" alignItems="center">
+  <Button disabled={true} flexGrow={0}>
+    <Button.Text>Invite member</Button.Text>
+  </Button>
+  <BodyText color="subtle">
+    Your plan includes 5 members. <Link href="#">Upgrade to add more</Link>.
+  </BodyText>
+</YStack>
+
+</Guideline.Preview>
 
 ## Avoid
 
 A disabled action without a reason.
 
-<DesignGuideline.Preview theme="danger">
-  <Button disabled={true} flexGrow={0}>
-    <Button.Text>Invite member</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Guideline.Preview theme="danger">
+
+<Button disabled={true} flexGrow={0}>
+  <Button.Text>Invite member</Button.Text>
+</Button>
+
+</Guideline.Preview>

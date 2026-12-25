@@ -1080,9 +1080,6 @@
   --storm-color-base-on-primary: var(
     --storm-color-neutral-13
   ); /** Generated text and icon color on base primary backgrounds */
-  --storm-color-base-on-secondary: var(
-    --storm-color-neutral-1
-  ); /** Generated text and icon color on base secondary backgrounds */
   --storm-color-base-primary-active: var(
     --storm-color-neutral-1
   ); /** Neutral, high-contrast accent used by the default `base` theme. Use it for primary controls and emphasized content that should not carry a brand or status color. Most components read it as `accent`, for example Button fills, the Switch thumb, Checkbox marks, LabelText, Spinner and Progress indicators. (active, dark contrast primitive) */
@@ -1125,9 +1122,6 @@
   --storm-color-danger-on-primary: var(
     --storm-color-neutral-1
   ); /** Generated text and icon color on danger primary backgrounds */
-  --storm-color-danger-on-secondary: var(
-    --storm-color-neutral-1
-  ); /** Generated text and icon color on danger secondary backgrounds */
   --storm-color-danger-secondary-active: var(
     --storm-color-danger-border
   ); /** Generated low-emphasis danger background for the dark theme (active, 25% brighter) */
@@ -1155,9 +1149,6 @@
   --storm-color-warning-on-primary: var(
     --storm-color-neutral-13
   ); /** Generated text and icon color on warning primary backgrounds */
-  --storm-color-warning-on-secondary: var(
-    --storm-color-neutral-1
-  ); /** Generated text and icon color on warning secondary backgrounds */
   --storm-color-warning-secondary-active: var(
     --storm-color-warning-border
   ); /** Low-emphasis warning color for the `warning` theme. Exposed as `muted` inside that theme; use it for soft warning-tinted fills, such as a `subtle` Button or the decorative Callout icon and gradient in the warning theme. (active, 25% brighter) */
@@ -1182,9 +1173,6 @@
   --storm-color-info-on-primary: var(
     --storm-color-neutral-1
   ); /** Generated text and icon color on info primary backgrounds */
-  --storm-color-info-on-secondary: var(
-    --storm-color-neutral-1
-  ); /** Generated text and icon color on info secondary backgrounds */
   --storm-color-info-secondary-active: var(
     --storm-color-info-border
   ); /** Secondary info color used by the `info` theme. Use it for less prominent info elements. Applied by Alert `info` and `info` Messages and ValidationText. (active, 25% brighter) */
@@ -1209,9 +1197,6 @@
   --storm-color-discovery-on-primary: var(
     --storm-color-neutral-1
   ); /** Generated text and icon color on discovery primary backgrounds */
-  --storm-color-discovery-on-secondary: var(
-    --storm-color-neutral-1
-  ); /** Generated text and icon color on discovery secondary backgrounds */
   --storm-color-discovery-secondary-active: var(
     --storm-color-discovery-border
   ); /** Low-emphasis discovery color for the `discovery` theme. Exposed as `muted` inside that theme; use it for soft discovery-tinted fills, such as a `subtle` Button or the decorative Callout icon and gradient in the discovery theme. (active, 25% brighter) */
@@ -1236,9 +1221,6 @@
   --storm-color-success-backdrop: var(
     --storm-color-brand-backdrop
   ); /** Generated success overlay backdrop color (primary, 30% darker at 75% opacity) */
-  --storm-color-success-on-secondary: var(
-    --storm-color-neutral-1
-  ); /** Generated text and icon color on success secondary backgrounds */
   --storm-color-success-secondary-active: var(
     --storm-color-success-border
   ); /** Generated low-emphasis success background for the dark theme (active, 25% brighter) */
@@ -1461,18 +1443,36 @@
   --storm-color-base-primary: var(
     --storm-color-white
   ); /** Neutral, high-contrast accent used by the default `base` theme. Use it for primary controls and emphasized content that should not carry a brand or status color. Most components read it as `accent`, for example Button fills, the Switch thumb, Checkbox marks, LabelText, Spinner and Progress indicators. */
+  --storm-color-base-on-secondary: var(
+    --storm-color-white
+  ); /** On secondary color used by the `base` theme. Use it for secondary content that should not carry a brand or status color. Applied by BodyText and body content in Card, Dialog, AlertDialog, Sheet, Accordion, CodeBlock, DataTable, TypeTable and Stepper. */
+  --storm-color-danger-on-secondary: var(
+    --storm-color-white
+  ); /** On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText. */
   --storm-color-danger-link: var(
     --storm-color-danger-primary
   ); /** Generated danger hyperlink text color (matches primary) */
+  --storm-color-warning-on-secondary: var(
+    --storm-color-white
+  ); /** On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText. */
   --storm-color-warning-link: var(
     --storm-color-warning-primary
   ); /** Generated warning hyperlink text color (matches primary) */
+  --storm-color-info-on-secondary: var(
+    --storm-color-white
+  ); /** On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText. */
   --storm-color-info-link: var(
     --storm-color-info-primary
   ); /** Generated info hyperlink text color (matches primary) */
+  --storm-color-discovery-on-secondary: var(
+    --storm-color-white
+  ); /** On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText. */
   --storm-color-discovery-link: var(
     --storm-color-discovery-primary
   ); /** Generated discovery hyperlink text color (matches primary) */
+  --storm-color-success-on-secondary: var(
+    --storm-color-white
+  ); /** On secondary danger color used by the `danger` theme. Use it for destructive actions, such as delete buttons, and for error states. Applied by Alert `danger` and `error` Messages and ValidationText. */
   --storm-color-success-link: var(
     --storm-color-success-primary
   ); /** Generated success hyperlink text color (matches primary) */

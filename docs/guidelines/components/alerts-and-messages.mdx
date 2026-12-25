@@ -1,5 +1,4 @@
 import { Alert } from "@cyclone-ui/alert"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { YStack } from "@tamagui/stacks"
 
 # Alerts and Messages
@@ -25,7 +24,37 @@ One alert with the type that fits, and a next step.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
+<Alert type="warning">
+  <Alert.Icon />
+  <Alert.Content>
+    <Alert.Content.Heading>Storage almost full</Alert.Content.Heading>
+    <Alert.Content.Body>
+      Delete files, or upgrade your plan, to keep uploading.
+    </Alert.Content.Body>
+  </Alert.Content>
+</Alert>
+
+## Avoid
+
+Alerts for routine information hide the important one.
+
+### Content
+
+<YStack gap="lg" width="100%">
+  <Alert type="info">
+    <Alert.Icon />
+    <Alert.Content>
+      <Alert.Content.Heading>Welcome back</Alert.Content.Heading>
+      <Alert.Content.Body>You signed in.</Alert.Content.Body>
+    </Alert.Content>
+  </Alert>
+  <Alert type="success">
+    <Alert.Icon />
+    <Alert.Content>
+      <Alert.Content.Heading>Page loaded</Alert.Content.Heading>
+      <Alert.Content.Body>Your files are up to date.</Alert.Content.Body>
+    </Alert.Content>
+  </Alert>
   <Alert type="warning">
     <Alert.Icon />
     <Alert.Content>
@@ -35,38 +64,4 @@ One alert with the type that fits, and a next step.
       </Alert.Content.Body>
     </Alert.Content>
   </Alert>
-</DesignGuideline.Preview>
-
-## Avoid
-
-Alerts for routine information hide the important one.
-
-### Content
-
-<DesignGuideline.Preview theme="danger">
-  <YStack gap="lg" width="100%">
-    <Alert type="info">
-      <Alert.Icon />
-      <Alert.Content>
-        <Alert.Content.Heading>Welcome back</Alert.Content.Heading>
-        <Alert.Content.Body>You signed in.</Alert.Content.Body>
-      </Alert.Content>
-    </Alert>
-    <Alert type="success">
-      <Alert.Icon />
-      <Alert.Content>
-        <Alert.Content.Heading>Page loaded</Alert.Content.Heading>
-        <Alert.Content.Body>Your files are up to date.</Alert.Content.Body>
-      </Alert.Content>
-    </Alert>
-    <Alert type="warning">
-      <Alert.Icon />
-      <Alert.Content>
-        <Alert.Content.Heading>Storage almost full</Alert.Content.Heading>
-        <Alert.Content.Body>
-          Delete files, or upgrade your plan, to keep uploading.
-        </Alert.Content.Body>
-      </Alert.Content>
-    </Alert>
-  </YStack>
-</DesignGuideline.Preview>
+</YStack>

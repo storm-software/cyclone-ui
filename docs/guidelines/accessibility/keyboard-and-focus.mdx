@@ -1,6 +1,5 @@
 import { BodyText } from "@cyclone-ui/body-text"
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 
 # Keyboard and Focus
 
@@ -20,11 +19,9 @@ A real button. Press Tab to see its focus ring.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <Button flexGrow={0}>
-    <Button.Text>Rename</Button.Text>
-  </Button>
-</DesignGuideline.Preview>
+<Button flexGrow={0}>
+  <Button.Text>Rename</Button.Text>
+</Button>
 
 ## Avoid
 
@@ -32,8 +29,6 @@ Text with a press handler. Tab skips it.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <BodyText cursor="pointer" onPress={() => {}}>
-    Rename
-  </BodyText>
-</DesignGuideline.Preview>
+<BodyText cursor="pointer" onPress={() => {}}>
+  Rename
+</BodyText>

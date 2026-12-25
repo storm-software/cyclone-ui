@@ -1,5 +1,4 @@
 import { Button } from "@cyclone-ui/button"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { Search } from "@cyclone-ui/icons"
 
 # Accessible Names
@@ -20,17 +19,15 @@ An icon-only button with a name.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <Button
-    circular={true}
-    variant="ghost"
-    flexGrow={0}
-    aria-label="Search projects">
-    <Button.Icon>
-      <Search />
-    </Button.Icon>
-  </Button>
-</DesignGuideline.Preview>
+<Button
+  circular={true}
+  variant="ghost"
+  flexGrow={0}
+  aria-label="Search projects">
+  <Button.Icon>
+    <Search />
+  </Button.Icon>
+</Button>
 
 ## Avoid
 
@@ -38,10 +35,8 @@ The same button without a name. A screen reader only says "button".
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <Button circular={true} variant="ghost" flexGrow={0}>
-    <Button.Icon>
-      <Search />
-    </Button.Icon>
-  </Button>
-</DesignGuideline.Preview>
+<Button circular={true} variant="ghost" flexGrow={0}>
+  <Button.Icon>
+    <Search />
+  </Button.Icon>
+</Button>

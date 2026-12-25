@@ -1,6 +1,5 @@
 import { BodyText } from "@cyclone-ui/body-text"
 import { Container } from "@cyclone-ui/container"
-import { DesignGuideline } from "@cyclone-ui/design-guideline"
 import { XStack, YStack } from "@tamagui/stacks"
 
 # Shape
@@ -19,25 +18,23 @@ Sibling elements share one radius token.
 
 ### Content
 
-<DesignGuideline.Preview theme="success">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="card" padding="4xl">
-        <BodyText>Usage</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="card" padding="4xl">
-        <BodyText>Billing</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="card" padding="4xl">
-        <BodyText>Members</BodyText>
-      </Container>
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="card" padding="4xl">
+      <BodyText>Usage</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="card" padding="4xl">
+      <BodyText>Billing</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="card" padding="4xl">
+      <BodyText>Members</BodyText>
+    </Container>
+  </YStack>
+</XStack>
 
 ## Avoid
 
@@ -45,22 +42,20 @@ Do not mix radii among siblings.
 
 ### Content
 
-<DesignGuideline.Preview theme="danger">
-  <XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="zero" padding="4xl">
-        <BodyText>Usage</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius="container" padding="4xl">
-        <BodyText>Billing</BodyText>
-      </Container>
-    </YStack>
-    <YStack width={120}>
-      <Container variant="surface" borderRadius={40} padding="4xl">
-        <BodyText>Members</BodyText>
-      </Container>
-    </YStack>
-  </XStack>
-</DesignGuideline.Preview>
+<XStack gap="2xl" flexWrap="wrap" justifyContent="center" alignItems="center">
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="zero" padding="4xl">
+      <BodyText>Usage</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius="container" padding="4xl">
+      <BodyText>Billing</BodyText>
+    </Container>
+  </YStack>
+  <YStack width={120}>
+    <Container variant="surface" borderRadius={40} padding="4xl">
+      <BodyText>Members</BodyText>
+    </Container>
+  </YStack>
+</XStack>

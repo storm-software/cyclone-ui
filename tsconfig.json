@@ -460,7 +460,7 @@
       "path": "./components/font-preview"
     },
     {
-      "path": "./components/design-guideline"
+      "path": "./components/guideline"
     },
     {
       "path": "./components/openapi-docs"
@@ -617,6 +617,9 @@
     },
     {
       "path": "./components/agent-approval"
+    },
+    {
+      "path": "./components/agent-approval-list"
     },
     {
       "path": "./components/system-status"

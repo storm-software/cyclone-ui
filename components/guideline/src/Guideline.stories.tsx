@@ -21,13 +21,13 @@ import { BodyText } from "@cyclone-ui/body-text";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { XStack, YStack } from "@tamagui/stacks";
 import { expect, within } from "storybook/test";
-import { DesignGuideline } from "./DesignGuideline";
+import { Guideline } from "./Guideline";
 
 const meta = {
-  title: "Docs/DesignGuideline",
-  component: DesignGuideline,
+  title: "Docs/Guideline",
+  component: Guideline,
   tags: ["autodocs"]
-} satisfies Meta<typeof DesignGuideline>;
+} satisfies Meta<typeof Guideline>;
 
 export default meta;
 
@@ -69,16 +69,16 @@ export const Base: Story = {
     description:
       "Shadows should darken the surface beneath them, not paint over it.",
     children: [
-      <DesignGuideline.Prefer
+      <Guideline.Prefer
         key="prefer"
         description="Transparent shadows blend with the background.">
         <DeploymentCard boxShadow="0 8px 24px rgba(0, 0, 0, 0.35)" />
-      </DesignGuideline.Prefer>,
-      <DesignGuideline.Avoid
+      </Guideline.Prefer>,
+      <Guideline.Avoid
         key="avoid"
         description="Opaque shadows leave a gray halo.">
         <DeploymentCard boxShadow="0 8px 24px #3a3a3a" />
-      </DesignGuideline.Avoid>
+      </Guideline.Avoid>
     ]
   },
   play: async ({ canvasElement }) => {
@@ -105,13 +105,13 @@ export const Images: Story = {
   args: {
     title: "Keep button labels legible",
     children: [
-      <DesignGuideline.Prefer
+      <Guideline.Prefer
         key="prefer"
         src={swatch("#e5e5e5", "#111")}
         alt="A light button with dark label text"
         description="Use a label color with at least 4.5:1 contrast."
       />,
-      <DesignGuideline.Avoid
+      <Guideline.Avoid
         key="avoid"
         src={swatch("#3a3a3a", "#555")}
         alt="A dark gray button with barely visible gray label text"
@@ -125,12 +125,12 @@ export const CustomLabels: Story = {
   args: {
     title: "Write button labels as verbs",
     children: [
-      <DesignGuideline.Prefer key="prefer" label="Do" description='"Save changes"'>
+      <Guideline.Prefer key="prefer" label="Do" description='"Save changes"'>
         <BodyText color="emphasis">Save changes</BodyText>
-      </DesignGuideline.Prefer>,
-      <DesignGuideline.Avoid key="avoid" label="Don't" description='"OK"'>
+      </Guideline.Prefer>,
+      <Guideline.Avoid key="avoid" label="Don't" description='"OK"'>
         <BodyText color="emphasis">OK</BodyText>
-      </DesignGuideline.Avoid>
+      </Guideline.Avoid>
     ]
   }
 };
