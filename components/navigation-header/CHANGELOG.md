@@ -2,6 +2,27 @@
 
 # Changelog for Cyclone UI - Navigation Header
 
+## [0.0.193](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.193) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.119**
+- Updated **badge** to **v0.3.186**
+- Updated **banner** to **v0.0.49**
+- Updated **body-text** to **v0.5.173**
+- Updated **button** to **v0.6.186**
+- Updated **context-menu** to **v0.0.179**
+- Updated **eyebrow-text** to **v0.5.173**
+- Updated **heading-text** to **v0.5.174**
+- Updated **helpers** to **v0.3.176**
+- Updated **icons** to **v0.0.178**
+- Updated **link** to **v0.5.184**
+- Updated **notifications** to **v0.0.77**
+- Updated **redacted-animation** to **v0.0.171**
+- Updated **search-dialog** to **v0.0.170**
+- Updated **state** to **v0.0.178**
+- Updated **theme-toggler** to **v0.0.112**
+
 ## [0.0.192](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-header%400.0.192) (12/25/2026)
 
 ### Updated Dependencies

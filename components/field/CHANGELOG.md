@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Field
 
+## [0.5.190](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.190) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.173**
+- Updated **button** to **v0.6.186**
+- Updated **form** to **v0.9.179**
+- Updated **helpers** to **v0.3.176**
+- Updated **icons** to **v0.0.178**
+- Updated **link** to **v0.5.184**
+- Updated **spinner** to **v0.5.173**
+- Updated **state** to **v0.0.178**
+- Updated **tooltip** to **v0.5.185**
+- Updated **validation-text** to **v0.5.182**
+
 ## [0.5.189](https://github.com/storm-software/cyclone-ui/releases/tag/field%400.5.189) (12/25/2026)
 
 ### Updated Dependencies

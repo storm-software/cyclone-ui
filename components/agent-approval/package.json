@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/agent-approval",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "type": "module",
   "description": "A change an AI agent asks to make, as a row with its time, title, risk and status. Pressing it expands it to all of the request's details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
   "repository": {

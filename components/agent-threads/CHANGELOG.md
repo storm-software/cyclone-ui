@@ -2,6 +2,44 @@
 
 # Changelog for Cyclone UI - Agent Threads
 
+## [0.0.4](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.4) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.11**
+- Updated **alert** to **v0.4.188**
+- Updated **alert-dialog** to **v0.4.190**
+- Updated **attachment** to **v0.0.72**
+- Updated **body-text** to **v0.5.173**
+- Updated **button** to **v0.6.186**
+- Updated **chat** to **v0.0.75**
+- Updated **code-block** to **v0.6.188**
+- Updated **container** to **v0.6.184**
+- Updated **context-menu** to **v0.0.179**
+- Updated **copy-button** to **v0.0.98**
+- Updated **empty** to **v0.0.62**
+- Updated **field** to **v0.5.190**
+- Updated **form** to **v0.9.179**
+- Updated **icons** to **v0.0.178**
+- Updated **input** to **v0.6.190**
+- Updated **modal** to **v0.0.156**
+- Updated **model-selector** to **v0.0.80**
+- Updated **navigation-sidebar** to **v0.0.125**
+- Updated **plan** to **v0.0.81**
+- Updated **prompt-input** to **v0.0.83**
+- Updated **prompt-message** to **v0.0.83**
+- Updated **queue** to **v0.0.81**
+- Updated **scroll-view** to **v0.5.183**
+- Updated **search-input** to **v0.1.193**
+- Updated **select** to **v0.6.193**
+- Updated **switch** to **v0.5.190**
+- Updated **tag** to **v0.0.180**
+- Updated **terminal** to **v0.0.81**
+- Updated **text-area** to **v0.1.191**
+- Updated **time-picker** to **v0.0.178**
+- Updated **tool** to **v0.0.81**
+- Updated **trace** to **v0.0.81**
+
 ## [0.0.3](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.3) (12/25/2026)
 
 ### Miscellaneous

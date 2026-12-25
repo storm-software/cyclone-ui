@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Rich Text Editor
 
+## [0.0.64](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.64) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update various block componentsa to support mobile rendering ([a39afc4a5](https://github.com/storm-software/cyclone-ui/commit/a39afc4a5))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.173**
+- Updated **button** to **v0.6.186**
+- Updated **context-menu** to **v0.0.179**
+- Updated **helpers** to **v0.3.176**
+- Updated **icons** to **v0.0.178**
+- Updated **input** to **v0.6.190**
+- Updated **popover** to **v0.5.189**
+- Updated **scroll-view** to **v0.5.183**
+- Updated **toggle** to **v0.0.174**
+- Updated **tooltip** to **v0.5.185**
+
 ## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/rich-text-editor%400.0.63) (12/25/2026)
 
 ### Updated Dependencies

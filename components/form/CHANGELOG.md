@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.179](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.179) (12/25/2026)
+
+### Miscellaneous
+
+- **form:** Added missing `tsconfig.json` changes ([7061fecde](https://github.com/storm-software/cyclone-ui/commit/7061fecde))
+
+### Bug Fixes
+
+- **monorepo:** Update various block componentsa to support mobile rendering ([a39afc4a5](https://github.com/storm-software/cyclone-ui/commit/a39afc4a5))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.176**
+- Updated **state** to **v0.0.178**
+- Updated **tokens** to **v0.3.162**
+
 ## [0.9.178](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.178) (12/25/2026)
 
 ### Updated Dependencies
