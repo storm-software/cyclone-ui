@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **Files:** `AgentApproval.tsx` and `utils.ts`. The CLI writes them to `<path>/agent-approval/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Code Block](./code-block.md), [Container](./container.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), and [Tag](./tag.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Code Block](./code-block.md), [Container](./container.md), [Copy Button](./copy-button.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), [Tag](./tag.md), [Terminal](./terminal.md), and [Trace](./trace.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -80,14 +80,14 @@ The details scroll inside their panel when they are taller than 360px, or wider 
 | Part | Renders | Purpose |
 | --- | --- | --- |
 | Row | A button: a chevron, a `<time>`, the title, the risk [Tag](./tag.md), and the status | Pressing it expands or collapses the details. |
-| Details | The `description`, the `details` as a `<dl>`, who asked and when, and a Show request toggle over a [Code Block](./code-block.md), in a `sunken` [Container](./container.md) with a [Scroll View](./scroll-view.md) | Shows inside the expanded card. |
+| Details | The `description`, the `details` as a `<dl>`, who asked and when, and a Show request toggle over a [Code Block](./code-block.md) or the [Terminal](./terminal.md) of a command that ran, in a `sunken` [Container](./container.md) with a [Scroll View](./scroll-view.md) | Shows inside the expanded card. |
 | Actions | Reject and Approve [Buttons](./button.md) | Show on an expanded pending request. |
 | Decision | The decision, who made it and when, and the `reason` | Shows on an expanded request that isn't pending. |
 
 ## Accessibility
 
 - The row's button is named by what it shows: the time, title, risk, and status. It sets `aria-expanded` and `aria-controls`. Enter and Space toggle it.
-- The Show request toggle is a button with `aria-expanded`, and `aria-controls` while the call shows.
+- The Show request toggle is a button with `aria-expanded`. The copy button beside it is named "Copy request".
 - Collapsed details are `inert`, which keeps them out of the tab order and away from screen readers.
 - The time is a `<time>` element with a machine-readable `dateTime`.
 
@@ -99,6 +99,7 @@ The examples are the stories in [`AgentApproval.stories.tsx`](../../../component
 | --- | --- |
 | `Base` | A pending request. The play function collapses and expands it, then approves it. |
 | `Decided` | A rejected request with who rejected it, when, and why. |
+| `TerminalResult` | An approved command with its output in a [Terminal](./terminal.md). |
 | `LongDetails` | Details that scroll both ways inside their panel. |
 
 ## Props
@@ -128,6 +129,7 @@ The examples are the stories in [`AgentApproval.stories.tsx`](../../../component
 | `details` | `AgentApprovalDetail[]` | No | Facts about the change, each a `label` and a `value`, shown as "$1,240.00 Total". |
 | `request` | `string` | No | The tool call the change runs, shown behind the Show request toggle. |
 | `requestLanguage` | `string` | No | The Shiki language that highlights `request`. Defaults to `"ts"`. |
+| `terminal` | `{ output: string; command?: string; exitCode?: number; isStreaming?: boolean }` | No | The result of the command the change runs, shown as a [Terminal](./terminal.md) instead of `request`. |
 | `decidedAt` | `Date \| string \| number` | No | When it was decided, skipped, or expired. Shown on the row instead of `requestedAt`. |
 | `decidedBy` | `string` | No | Who decided: a person, or the policy that auto-approved it. |
 | `reason` | `ReactNode` | No | Why it was decided that way, such as a rejection's reason. |

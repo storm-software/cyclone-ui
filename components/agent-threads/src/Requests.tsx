@@ -37,7 +37,7 @@ const Question = ({
   thread: AgentThread;
   question: AgentThreadQuestion;
 }) => {
-  const { onQuestionAnswer } = useAgentThreads().props;
+  const { onQuestionAnswer, onQuestionSkip } = useAgentThreads().props;
   const id = useId();
   const [picked, setPicked] = useState<string[]>([]);
   const [text, setText] = useState("");
@@ -82,34 +82,47 @@ const Question = ({
           })}
         </View>
       ) : null}
-      {onQuestionAnswer ? (
-        <View flexDirection="row" alignItems="center" gap="lg">
-          <View
-            flex={1}
-            minWidth={0}
-            borderWidth={1}
-            borderColor="hairline focus-within:primary"
-            borderRadius="md"
-            backgroundColor="canvas">
-            <InputValue
-              aria-label={
-                question.options?.length ? "Another answer" : "Your answer"
-              }
-              placeholder={
-                question.options?.length ? "Another answer" : "Your answer"
-              }
-              placeholderTextColor="primary-disabled"
-              paddingVertical="lg"
-              value={text}
-              onChange={(event: CustomEvent<string>) => setText(event.detail)}
-            />
-          </View>
-          <ActionButton
-            variant="primary"
-            disabled={answers.length === 0}
-            onAction={() => onQuestionAnswer(thread, question, answers)}>
-            Answer
-          </ActionButton>
+      {onQuestionAnswer || onQuestionSkip ? (
+        <View
+          flexDirection="row"
+          alignItems="center"
+          justifyContent="flex-end"
+          gap="lg">
+          {onQuestionAnswer ? (
+            <View
+              flex={1}
+              minWidth={0}
+              borderWidth={1}
+              borderColor="hairline focus-within:primary"
+              borderRadius="md"
+              backgroundColor="canvas">
+              <InputValue
+                aria-label={
+                  question.options?.length ? "Another answer" : "Your answer"
+                }
+                placeholder={
+                  question.options?.length ? "Another answer" : "Your answer"
+                }
+                placeholderTextColor="primary-disabled"
+                paddingVertical="lg"
+                value={text}
+                onChange={(event: CustomEvent<string>) => setText(event.detail)}
+              />
+            </View>
+          ) : null}
+          {onQuestionSkip ? (
+            <ActionButton onAction={() => onQuestionSkip(thread, question)}>
+              Skip
+            </ActionButton>
+          ) : null}
+          {onQuestionAnswer ? (
+            <ActionButton
+              variant="primary"
+              disabled={answers.length === 0}
+              onAction={() => onQuestionAnswer(thread, question, answers)}>
+              Answer
+            </ActionButton>
+          ) : null}
         </View>
       ) : null}
     </Container>

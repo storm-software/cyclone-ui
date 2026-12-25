@@ -23,10 +23,11 @@ import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { BodyText } from "@cyclone-ui/body-text";
 import { ActionButtons } from "@cyclone-ui/button";
 import { Close, Console, Diff, Menu } from "@cyclone-ui/icons";
+import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Changes } from "./Changes";
 import { ThreadComposer } from "./Composer";
 import { DevicesDialog } from "./Devices";
@@ -45,8 +46,12 @@ import { Sidebar } from "./Sidebar";
 import { TerminalPanel } from "./TerminalPanel";
 import { ThreadMenu } from "./ThreadMenu";
 import { Transcript } from "./Transcript";
-import type { AgentThread, AgentThreadsProps } from "./types";
-import { groupAgentThreads } from "./utils";
+import type {
+  AgentThread,
+  AgentThreadSettings,
+  AgentThreadsProps
+} from "./types";
+import { groupAgentThreads, readSaved, updateSaved } from "./utils";
 
 const SIDEBAR_WIDTH = 300;
 const CHANGES_WIDTH = 460;
@@ -211,20 +216,26 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     defaultThread,
     onThreadChange,
     fullScreen = false,
+    storageKey,
     // The rest of the callbacks and data are read from the context, and don't
     // belong on the frame.
     agents: _agents,
     projects: _projects,
     onCreateThread: _onCreateThread,
     onAddProject: _onAddProject,
+    onListBranches: _onListBranches,
+    onComplete: _onComplete,
     onSend: _onSend,
     onStop: _onStop,
     onQueuedSteer: _onQueuedSteer,
+    onQueuedEdit: _onQueuedEdit,
     onQueuedRemove: _onQueuedRemove,
     onSettingsChange: _onSettingsChange,
     onApprovalDecision: _onApprovalDecision,
     onQuestionAnswer: _onQuestionAnswer,
+    onQuestionSkip: _onQuestionSkip,
     onPlanDecision: _onPlanDecision,
+    onLoadChanges: _onLoadChanges,
     onCommit: _onCommit,
     onPush: _onPush,
     onCreatePullRequest: _onCreatePullRequest,
@@ -257,6 +268,14 @@ export const AgentThreads = (props: AgentThreadsProps) => {
   });
   // Text that hasn't been sent, by thread id.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  // The same, for callbacks that wait before they add to one.
+  const draftsRef = useRef(drafts);
+  // Files that came back to a composer, until it attaches them.
+  const [restored, setRestored] = useState<Record<string, PromptInputFile[]>>(
+    {}
+  );
+  const [lastSettings, setLastSettings] =
+    useState<Partial<AgentThreadSettings>>();
   const [error, setError] = useState<string>();
   const [confirm, setConfirm] = useState<ConfirmRequest>();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -268,8 +287,24 @@ export const AgentThreads = (props: AgentThreadsProps) => {
   const sidebarOverlay = useMedia()["max-md"] ?? false;
 
   const active = threads.find(item => item.id === threadId);
-  const setDraft = (id: string, text: string) =>
-    setDrafts(current => ({ ...current, [id]: text }));
+  const setDraft = (id: string, text: string) => {
+    draftsRef.current = { ...draftsRef.current, [id]: text };
+    setDrafts(draftsRef.current);
+    updateSaved(storageKey, saved => {
+      const { [id]: _previous, ...others } = saved.drafts;
+
+      return { ...saved, drafts: text ? { ...others, [id]: text } : others };
+    });
+  };
+  // After the first render, which has to match the server's.
+  useEffect(() => {
+    if (!storageKey) return;
+    const saved = readSaved(storageKey);
+    draftsRef.current = saved.drafts;
+    // eslint-disable-next-line react-hooks/set-state-in-effect, react/set-state-in-effect -- The saved text is only known in the browser, after hydration.
+    setDrafts(saved.drafts);
+    setLastSettings(saved.settings);
+  }, [storageKey]);
 
   const context = {
     props,
@@ -298,11 +333,22 @@ export const AgentThreads = (props: AgentThreadsProps) => {
       setChangesTurn(undefined);
       setError(undefined);
     },
-    addToDraft: (id: string, text: string) =>
-      setDrafts(current => ({
-        ...current,
-        [id]: current[id]?.trim() ? `${current[id]}\n\n${text}` : text
-      }))
+    addToDraft: (
+      id: string,
+      { text, files }: { text: string; files?: PromptInputFile[] }
+    ) => {
+      const current = draftsRef.current[id];
+      setDraft(id, current?.trim() ? `${current}\n\n${text}` : text);
+      if (files?.length) {
+        setRestored(all => ({ ...all, [id]: [...(all[id] ?? []), ...files] }));
+      }
+    },
+    clearDraft: (id: string) => setDraft(id, ""),
+    lastSettings,
+    setLastSettings: (settings: AgentThreadSettings) => {
+      setLastSettings(settings);
+      updateSaved(storageKey, saved => ({ ...saved, settings }));
+    }
   };
 
   const alert = error ? (
@@ -415,6 +461,12 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                       thread={active}
                       value={drafts[active.id] ?? ""}
                       onValueChange={text => setDraft(active.id, text)}
+                      files={restored[active.id]}
+                      onFilesRestored={() =>
+                        setRestored(
+                          ({ [active.id]: _files, ...others }) => others
+                        )
+                      }
                     />
                   </View>
                   {terminalOpen ? (

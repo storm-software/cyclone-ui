@@ -31,7 +31,7 @@ import { View } from "@tamagui/core";
 import { useState } from "react";
 import { ActionButton, ChangeCount, useAgentThreads } from "./parts";
 import type { AgentThread, AgentThreadTurn } from "./types";
-import { formatDuration } from "./utils";
+import { formatDuration, hasChanges } from "./utils";
 
 /** Asks whether to rewind only the chat, or the files too. */
 const RewindDialog = ({
@@ -49,7 +49,7 @@ const RewindDialog = ({
     // Closed first, so an error shows in the thread.
     onClose();
     await props.onRewind?.(thread, turn, { files });
-    addToDraft(thread.id, turn.prompt);
+    addToDraft(thread.id, { text: turn.prompt, files: turn.files });
   };
 
   return (
@@ -59,9 +59,9 @@ const RewindDialog = ({
           <Modal.Header closable={true}>
             <Modal.Title>Rewind to before this message?</Modal.Title>
             <Modal.Description>
-              This removes the message and everything after it, and puts its
-              text back in the composer. Rewinding the files also undoes every
-              change made since, including yours.
+              This removes the message and everything after it, and puts it back
+              in the composer. Rewinding the files also undoes every change made
+              since, including yours.
             </Modal.Description>
           </Modal.Header>
         </Modal.Content>
@@ -226,7 +226,7 @@ export const Transcript = ({
                     )}
                   </PromptMessage>
                 )}
-                {turn.changes?.length ? (
+                {hasChanges(turn) ? (
                   <Button
                     variant="quaternary"
                     size="sm"
@@ -237,14 +237,18 @@ export const Transcript = ({
                       <Diff />
                     </Button.Icon>
                     <Button.Text>
-                      {turn.changes.length === 1
-                        ? "1 file changed"
-                        : `${turn.changes.length} files changed`}
+                      {!turn.changes
+                        ? "Files changed"
+                        : turn.changes.length === 1
+                          ? "1 file changed"
+                          : `${turn.changes.length} files changed`}
                     </Button.Text>
-                    <ChangeCount
-                      additions={additions ?? 0}
-                      deletions={deletions ?? 0}
-                    />
+                    {turn.changes ? (
+                      <ChangeCount
+                        additions={additions ?? 0}
+                        deletions={deletions ?? 0}
+                      />
+                    ) : null}
                   </Button>
                 ) : null}
               </Chat.Item>

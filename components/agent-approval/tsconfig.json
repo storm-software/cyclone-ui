@@ -33,6 +33,15 @@
       "path": "../container"
     },
     {
+      "path": "../copy-button"
+    },
+    {
+      "path": "../terminal"
+    },
+    {
+      "path": "../trace"
+    },
+    {
       "path": "../code-block"
     },
     {

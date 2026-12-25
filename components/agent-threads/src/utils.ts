@@ -16,13 +16,16 @@
 
  ------------------------------------------------------------------- */
 
+import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import type {
   AgentThread,
   AgentThreadsAgent,
   AgentThreadSchedule,
+  AgentThreadsCompletionRequest,
   AgentThreadsDate,
   AgentThreadSettings,
-  AgentThreadsPermission
+  AgentThreadsPermission,
+  AgentThreadTurn
 } from "./types";
 
 /** What a thread waits for from you, if anything. */
@@ -128,6 +131,10 @@ export const formatDuration = (milliseconds: number) => {
     ? `${Math.floor(minutes / 60)}h ${minutes % 60}m`
     : `${minutes / 60}h`;
 };
+
+/** Whether a turn changed files, also when they aren't loaded yet. */
+export const hasChanges = (turn: AgentThreadTurn) =>
+  turn.changes ? turn.changes.length > 0 : Boolean(turn.hasChanges);
 
 /** The times the menu offers to snooze a thread until. */
 export const getSnoozeOptions = (now = new Date()) => {
@@ -245,6 +252,120 @@ export const changeModel = (
       : (permissions[0] ?? "supervised"),
     plan: settings.plan
   };
+};
+
+/**
+ * The settings used last, for a new thread. A model that is gone gives way to
+ * the agent's first, and an agent that is gone to the first agent. Plan mode
+ * is chosen for each thread.
+ */
+export const restoreSettings = (
+  agents: readonly AgentThreadsAgent[],
+  last?: Partial<AgentThreadSettings>
+): AgentThreadSettings | undefined => {
+  const agent = agents.find(item => item.id === last?.agent) ?? agents[0];
+  const model =
+    agent?.models.find(item => item.id === last?.model) ?? agent?.models[0];
+
+  return agent && model
+    ? changeModel(
+        {
+          effort: last?.effort,
+          permission: last?.permission ?? "supervised",
+          plan: false
+        },
+        agent,
+        model.id
+      )
+    : undefined;
+};
+
+/** The word at the caret, if it is one that can be completed. */
+export interface CompletedWord extends Pick<
+  AgentThreadsCompletionRequest,
+  "trigger" | "query"
+> {
+  /** Where it starts in the text. */
+  start: number;
+}
+
+/** Commands and skills start a message, and files can be anywhere in it. */
+export const getCompletedWord = (
+  text: string,
+  caret: number
+): CompletedWord | undefined => {
+  const word = /^[/$]\S*$|(?:^|\s)@\S*$/
+    .exec(text.slice(0, caret))?.[0]
+    .trimStart();
+
+  return word
+    ? {
+        trigger: word[0] as CompletedWord["trigger"],
+        query: word.slice(1),
+        start: caret - word.length
+      }
+    : undefined;
+};
+
+/** A sent file as a `File`, to attach it to a message again. */
+export const toFile = async ({ url, filename, mediaType }: PromptInputFile) => {
+  const name = filename ?? "Attachment";
+  // Not fetched, which a Content Security Policy can refuse for data URLs.
+  const base64 = /^data:[^,]*;base64,/.exec(url)?.[0];
+  if (base64) {
+    const bytes = Uint8Array.from(atob(url.slice(base64.length)), char =>
+      char.charCodeAt(0)
+    );
+
+    return new File([bytes], name, { type: mediaType });
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${name} could not be attached again.`);
+
+  return new File([await response.blob()], name, { type: mediaType });
+};
+
+interface SavedState {
+  /** Unsent text, by thread id. */
+  drafts: Record<string, string>;
+  /** The settings of the last new thread. */
+  settings?: Partial<AgentThreadSettings>;
+}
+
+/** Reads what `updateSaved` saved. */
+export const readSaved = (key?: string): SavedState => {
+  try {
+    const saved = JSON.parse(
+      (key && globalThis.localStorage?.getItem(key)) || "{}"
+    ) as Partial<SavedState> | null;
+
+    return {
+      drafts: Object.fromEntries(
+        Object.entries(saved?.drafts ?? {}).filter(
+          ([, text]) => typeof text === "string"
+        )
+      ),
+      settings: saved?.settings
+    };
+  } catch {
+    return { drafts: {} };
+  }
+};
+
+/** Read first, so two tabs don't drop each other's drafts. */
+export const updateSaved = (
+  key: string | undefined,
+  change: (saved: SavedState) => SavedState
+) => {
+  if (!key) return;
+  try {
+    globalThis.localStorage?.setItem(
+      key,
+      JSON.stringify(change(readSaved(key)))
+    );
+  } catch {
+    // Storage can be full, or unavailable in private browsing.
+  }
 };
 
 export const WEEKDAYS = [

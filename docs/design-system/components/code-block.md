@@ -97,7 +97,7 @@ To switch samples:
 | `CodeBlock.Header.Heading` | A Tamagui `Text` as `<span>`, in the `display` font, size `sm`, weight `medium`, and color `emphasis` | The caption text. It stays on one line and ends with an ellipsis when it is too long. |
 | `CodeBlock.Pre`, `CodeBlock.Body` | A Tamagui `Text` as `<pre>`, in the `code` font with `whiteSpace: pre` | Holds the code. `Body` is the same component as `Pre`. |
 | `CodeBlock.CopyButton` | A circular ghost [Button](./button.md) with the `ClipboardText` icon, which changes to a `Check` icon | Copies the text of the first `<pre>` in `containerRef`. |
-| `CodeBlock.Tabs` | Tamagui `Tabs` in a framed column | A tab set around several blocks. A block inside it loses its own border, radius, and margin. |
+| `CodeBlock.Tabs` | Tamagui `Tabs` in an unframed column | A tab set around several blocks. A block inside it loses its own border, radius, and margin. |
 | `CodeBlock.Tabs.List` | Tamagui `Tabs.List` in a row that scrolls on the x axis | Holds the triggers. |
 | `CodeBlock.Tabs.Trigger` | Tamagui `Tabs.Tab` with a `Text` label in the `display` font | One tab. The active tab has an `elevated` background and a `medium` label. |
 | `CodeBlock.Tabs.Content` | Tamagui `Tabs.Content` with an `elevated` background | The panel of one tab. |

@@ -20,12 +20,21 @@ import { Tool } from "@cyclone-ui/tool";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { useRef, useState } from "react";
-import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
+import {
+  expect,
+  fn,
+  mocked,
+  screen,
+  userEvent,
+  waitFor,
+  within
+} from "storybook/test";
 import { AgentThreads } from "./AgentThreads";
 import type {
   AgentThread,
   AgentThreadsAgent,
   AgentThreadSchedule,
+  AgentThreadsCompletionRequest,
   AgentThreadsDevice,
   AgentThreadSettings,
   AgentThreadsProject,
@@ -494,7 +503,8 @@ const Demo = (props: AgentThreadsProps) => {
         update(thread.id, () => ({
           status: "idle",
           approvals: undefined,
-          questions: undefined
+          questions: undefined,
+          queue: undefined
         }))
       }
       onQueuedSteer={(thread, message) => {
@@ -504,6 +514,17 @@ const Demo = (props: AgentThreadsProps) => {
         }));
       }}
       onQueuedRemove={(thread, message) => removeQueued(thread, message.id)}
+      onQueuedEdit={
+        props.onQueuedEdit &&
+        (async (thread, message, text) => {
+          await props.onQueuedEdit?.(thread, message, text);
+          update(thread.id, item => ({
+            queue: item.queue?.map(queued =>
+              queued.id === message.id ? { ...queued, text } : queued
+            )
+          }));
+        })
+      }
       onSettingsChange={(thread, next) => {
         void props.onSettingsChange?.(thread, next);
         update(thread.id, () => ({ settings: next }));
@@ -518,6 +539,23 @@ const Demo = (props: AgentThreadsProps) => {
         void props.onQuestionAnswer?.(thread, question, answers);
         update(thread.id, item => ({
           questions: item.questions?.filter(({ id }) => id !== question.id)
+        }));
+      }}
+      onQuestionSkip={
+        props.onQuestionSkip &&
+        ((thread, question) => {
+          void props.onQuestionSkip?.(thread, question);
+          update(thread.id, item => ({
+            questions: item.questions?.filter(({ id }) => id !== question.id)
+          }));
+        })
+      }
+      onLoadChanges={async (thread, { id }) => {
+        await props.onLoadChanges?.(thread, thread.turns[0]!);
+        update(thread.id, item => ({
+          turns: item.turns.map(old =>
+            old.id === id ? { ...old, changes: [LINKS_CHANGE] } : old
+          )
         }));
       }}
       onPlanDecision={(thread, plan, approved) => {
@@ -642,6 +680,37 @@ const Demo = (props: AgentThreadsProps) => {
   );
 };
 
+const COMPLETIONS: Partial<
+  Record<
+    AgentThreadsCompletionRequest["trigger"],
+    { value: string; description?: string }[]
+  >
+> = {
+  "/": [
+    { value: "review", description: "Review the changes so far" },
+    { value: "release", description: "Draft the release notes" }
+  ],
+  "@": [{ value: "src/share/links.ts" }, { value: "src/share/route.ts" }]
+};
+
+const STORAGE_KEY = "cyclone-ui:agent-threads-story";
+
+/** Mounts the block again, as a page reload would. */
+const Reloadable = (props: AgentThreadsProps) => {
+  const [loads, setLoads] = useState(0);
+
+  return (
+    <View height={860} padding="2xl" gap="lg">
+      <button type="button" onClick={() => setLoads(loads + 1)}>
+        Reload
+      </button>
+      <View flex={1} minHeight={0}>
+        <Demo key={loads} {...props} />
+      </View>
+    </View>
+  );
+};
+
 const meta: Meta<typeof AgentThreads> = {
   title: "Blocks/AgentThreads",
   component: AgentThreads,
@@ -739,6 +808,22 @@ export const AnswerQuestion: Story = {
   }
 };
 
+/** Skip goes on without an answer. */
+export const SkipQuestion: Story = {
+  args: { defaultThread: "login", onQuestionSkip: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Skip" }));
+    await expect(args.onQuestionSkip).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "login" }),
+      expect.objectContaining({ id: "q1" })
+    );
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: "Skip" })).toBeNull()
+    );
+  }
+};
+
 export const ReviewPlan: Story = {
   args: { defaultThread: "dark-mode" },
   play: async ({ canvasElement, args }) => {
@@ -795,6 +880,106 @@ export const QueueAndSteer: Story = {
   }
 };
 
+/** With `onQueuedEdit`, a queued message is edited in its place. */
+export const EditQueuedMessage: Story = {
+  args: { defaultThread: "upgrade", onQueuedEdit: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const edit = { name: "Edit: Then update the CI image too" };
+    await userEvent.click(canvas.getByRole("button", edit));
+    let editor = await canvas.findByRole("textbox", { name: "Queued message" });
+    await expect(editor).toHaveFocus();
+    await userEvent.type(editor, " and more{Escape}");
+    await expect(args.onQueuedEdit).not.toHaveBeenCalled();
+
+    await userEvent.click(await canvas.findByRole("button", edit));
+    editor = await canvas.findByRole("textbox", { name: "Queued message" });
+    await expect(editor).toHaveValue("Then update the CI image too");
+    await userEvent.clear(editor);
+    await expect(canvas.getByRole("button", { name: "Save" })).toBeDisabled();
+    await userEvent.type(editor, "Then update the docs{Enter}");
+    await expect(args.onQueuedEdit).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "upgrade" }),
+      expect.objectContaining({ id: "m1" }),
+      "Then update the docs"
+    );
+    await expect(
+      await canvas.findByRole("button", { name: "Edit: Then update the docs" })
+    ).toBeVisible();
+    await expect(canvas.getByRole("textbox", { name: "Message" })).toHaveValue(
+      ""
+    );
+
+    // A message that leaves the queue meanwhile keeps its new text.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Edit: Then update the docs" })
+    );
+    await userEvent.type(
+      await canvas.findByRole("textbox", { name: "Queued message" }),
+      "!"
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
+    await waitFor(() =>
+      expect(canvas.getByRole("textbox", { name: "Message" })).toHaveValue(
+        "Then update the docs!"
+      )
+    );
+  }
+};
+
+/** Commands complete at the start of a message, and files anywhere in it. */
+export const CompleteCommandsAndFiles: Story = {
+  args: {
+    defaultThread: "flaky-test",
+    onComplete: fn(
+      ({ trigger, query }: AgentThreadsCompletionRequest) =>
+        COMPLETIONS[trigger]?.filter(({ value }) => value.includes(query)) ?? []
+    )
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const message = canvas.getByRole("textbox", { name: "Message" });
+    await userEvent.type(message, "/re");
+    const commands = within(
+      await screen.findByRole("listbox", { name: "Commands" })
+    );
+    await expect(
+      commands.getByRole("option", { name: /^\/review/ })
+    ).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(message).toHaveValue("/release ");
+    await expect(args.onSend).not.toHaveBeenCalled();
+
+    await userEvent.type(message, "with @links");
+    await userEvent.click(
+      await screen.findByRole("option", { name: "@src/share/links.ts" })
+    );
+    await expect(message).toHaveValue("/release with @src/share/links.ts ");
+    await waitFor(() => expect(message).toHaveFocus());
+    await expect(args.onComplete).toHaveBeenLastCalledWith({
+      trigger: "@",
+      query: "links",
+      agent: "cursor",
+      projectId: "storefront",
+      thread: expect.objectContaining({ id: "flaky-test" })
+    });
+
+    // Escape closes the menu, and Enter then sends what is typed.
+    await userEvent.type(message, "@src");
+    await screen.findByRole("listbox", { name: "Files" });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onSend).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "flaky-test" }),
+      expect.objectContaining({
+        text: "/release with @src/share/links.ts @src"
+      }),
+      "start"
+    );
+  }
+};
+
 /** Cursor and OpenCode can't be steered: their messages only queue. */
 export const WithoutSteering: Story = {
   args: {
@@ -844,6 +1029,122 @@ export const NewThread: Story = {
   }
 };
 
+/** A new worktree can start from another branch. */
+export const BaseBranch: Story = {
+  args: {
+    defaultThread: null,
+    onListBranches: fn(() => ["main", "release/2.6"])
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^Work in/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^New worktree/ })
+    );
+    await userEvent.click(await canvas.findByRole("button", { name: /^From/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "release/2.6" })
+    );
+    // The closing menu still holds the focus.
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "release/2.6" })).toBeNull()
+    );
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Message" }),
+      "Backport it{Enter}"
+    );
+    await waitFor(() =>
+      expect(args.onCreateThread).toHaveBeenCalledWith(
+        expect.objectContaining({ worktree: true, base: "release/2.6" })
+      )
+    );
+  }
+};
+
+/**
+ * With a `storageKey`, unsent text and the last new thread's settings survive
+ * a reload.
+ */
+export const SurvivesReload: Story = {
+  args: { defaultThread: "flaky-test", storageKey: STORAGE_KEY },
+  beforeEach: () => {
+    localStorage.removeItem(STORAGE_KEY);
+
+    return () => localStorage.removeItem(STORAGE_KEY);
+  },
+  render: args => <Reloadable {...args} />,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const reload = () =>
+      userEvent.click(canvas.getByRole("button", { name: "Reload" }));
+    const message = () => canvas.getByRole("textbox", { name: "Message" });
+    await userEvent.type(message(), "Unsent");
+    await reload();
+    await waitFor(() => expect(message()).toHaveValue("Unsent"));
+
+    await userEvent.click(canvas.getByRole("button", { name: "New thread" }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Effort/ }));
+    await userEvent.click(await screen.findByRole("button", { name: "High" }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Permissions/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Full access/ })
+    );
+    // The closing menu still holds the focus.
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /^Full access/ })).toBeNull()
+    );
+    await userEvent.type(message(), "Start{Enter}");
+    await waitFor(() => expect(args.onCreateThread).toHaveBeenCalled());
+    await canvas.findByRole("heading", { name: "Start", level: 1 });
+
+    await reload();
+    await userEvent.click(canvas.getByRole("button", { name: "New thread" }));
+    await expect(message()).toHaveValue("");
+    await expect(
+      canvas.getByRole("button", { name: /^Effort/ })
+    ).toHaveTextContent("High");
+    await expect(
+      canvas.getByRole("button", { name: "Permissions: Full access" })
+    ).toBeVisible();
+  }
+};
+
+/** The changes of an older turn load once the panel shows them. */
+export const LoadChanges: Story = {
+  args: {
+    threads: [
+      {
+        ...THREADS[0]!,
+        status: "idle",
+        approvals: undefined,
+        turns: [
+          { ...THREADS[0]!.turns[0]!, changes: undefined, hasChanges: true },
+          THREADS[0]!.turns[1]!
+        ]
+      }
+    ],
+    onLoadChanges: fn()
+  },
+  beforeEach: ({ args }) => {
+    mocked(args.onLoadChanges!).mockRejectedValueOnce(
+      new Error("The server is busy.")
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Files changed" })
+    );
+    const panel = within(canvas.getByRole("region", { name: "Changes" }));
+    await userEvent.click(
+      await panel.findByRole("button", { name: "Load the changes again" })
+    );
+    await expect(
+      await panel.findByRole("button", { name: /src\/share\/links.ts/ })
+    ).toBeVisible();
+  }
+};
+
 /** The diff of the branch or a turn, with commit, push and pull request. */
 export const ReviewChanges: Story = {
   args: {
@@ -887,10 +1188,30 @@ export const ReviewChanges: Story = {
   }
 };
 
-/** Rewinding removes a message, and puts its text back in the composer. */
+/** Rewinding removes a message, and puts it back in the composer. */
 export const Rewind: Story = {
   args: {
-    threads: [{ ...THREADS[0]!, status: "idle", approvals: undefined }]
+    threads: [
+      {
+        ...THREADS[0]!,
+        status: "idle",
+        approvals: undefined,
+        turns: [
+          THREADS[0]!.turns[0]!,
+          {
+            ...THREADS[0]!.turns[1]!,
+            files: [
+              {
+                type: "file",
+                mediaType: "text/plain",
+                filename: "visits.txt",
+                url: `data:text/plain;base64,${btoa("12 visits")}`
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
@@ -910,6 +1231,11 @@ export const Rewind: Story = {
         "Make expired links return a 404, and count visits."
       )
     );
+    // Its file is attached again, once.
+    const composer = within(
+      canvas.getByRole("form", { name: /^Message Claude Code/ })
+    );
+    await expect(await composer.findAllByText("visits.txt")).toHaveLength(1);
   }
 };
 

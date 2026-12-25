@@ -47,7 +47,14 @@ interface MenuItem {
 
 /** A thread's menu: pin, settle, snooze, fork, archive and delete. */
 export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
-  const { props, now, run, confirm, open: openThread } = useAgentThreads();
+  const {
+    props,
+    now,
+    run,
+    confirm,
+    clearDraft,
+    open: openThread
+  } = useAgentThreads();
   const [open, setOpen] = useState(false);
   // Set when a choice opens a dialog, which keeps focus: the menu doesn't
   // return it to its button.
@@ -132,7 +139,10 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
           description:
             "This deletes the chat for good. Archive it instead to keep it.",
           action: "Delete",
-          onConfirm: () => onDelete(thread)
+          onConfirm: async () => {
+            await onDelete(thread);
+            clearDraft(thread.id);
+          }
         });
       }
     });

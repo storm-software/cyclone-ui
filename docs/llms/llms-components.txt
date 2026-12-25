@@ -145,11 +145,14 @@ A change an AI agent asks to make, as a row with its time, title, risk and statu
 - `@cyclone-ui/button`: `workspace:*`
 - `@cyclone-ui/code-block`: `workspace:*`
 - `@cyclone-ui/container`: `workspace:*`
+- `@cyclone-ui/copy-button`: `workspace:*`
 - `@cyclone-ui/heading-text`: `workspace:*`
 - `@cyclone-ui/helpers`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
 - `@cyclone-ui/scroll-view`: `workspace:*`
 - `@cyclone-ui/tag`: `workspace:*`
+- `@cyclone-ui/terminal`: `workspace:*`
+- `@cyclone-ui/trace`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 
 ### Development Dependencies
