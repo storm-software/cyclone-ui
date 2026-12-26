@@ -27,11 +27,11 @@ import type { SvgProps } from "react-native-svg";
  * ponytail: it can't follow a parent's text color on native; pass the icon an
  * explicit color where that matters.
  */
-export const useIconColor = (color: SvgProps["color"]): string => {
+export function useIconColor(color: SvgProps["color"]): string {
   const theme = useTheme();
   const resolved = useCurrentColor(color as never) as string;
 
   return !isWeb && resolved === "currentColor"
     ? (theme.primary?.get() as string)
     : resolved;
-};
+}

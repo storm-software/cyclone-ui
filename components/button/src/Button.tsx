@@ -66,6 +66,7 @@ import {
   useMemo,
   useRef
 } from "react";
+import { Linking } from "react-native";
 
 type ButtonCascadeEffect =
   | "cascade"
@@ -1248,13 +1249,16 @@ const ButtonContainerImpl = createStyledHOC(
           if (onClick) {
             onClick?.(event);
           }
-          // On the web the browser does this.
+          // On the web the browser does these.
           if (!isWeb && type === "submit" && formName) {
             submitForm(formName);
           }
+          if (!isWeb && href && !event.defaultPrevented) {
+            Linking.openURL(href).catch(() => {});
+          }
         }
       },
-      [disabled, onPress, onClick, render, type, formName]
+      [disabled, onPress, onClick, render, type, formName, href]
     );
 
     const cascadeState = isCascadeVariant(variant)

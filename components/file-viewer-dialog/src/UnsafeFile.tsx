@@ -22,10 +22,16 @@ import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { ActionButtons } from "@cyclone-ui/button";
 import { isWeb } from "@tamagui/core";
 import { useState } from "react";
+import { Linking } from "react-native";
 
-/** Downloads a file from script, as an `<a download>` click would. */
+/**
+ * Downloads a file from script, as an `<a download>` click would. On native
+ * the system opens it.
+ */
 export const downloadFile = (uri: string, name?: string) => {
   if (!isWeb) {
+    Linking.openURL(uri).catch(() => {});
+
     return;
   }
 
