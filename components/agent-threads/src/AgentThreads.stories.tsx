@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Button } from "@cyclone-ui/button";
 import { Tool } from "@cyclone-ui/tool";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -701,9 +702,12 @@ const Reloadable = (props: AgentThreadsProps) => {
 
   return (
     <View height={860} padding="2xl" gap="lg">
-      <button type="button" onClick={() => setLoads(loads + 1)}>
-        Reload
-      </button>
+      <Button
+        variant="quaternary"
+        flexGrow={0}
+        onPress={() => setLoads(loads + 1)}>
+        <Button.Text>Reload</Button.Text>
+      </Button>
       <View flex={1} minHeight={0}>
         <Demo key={loads} {...props} />
       </View>
@@ -1068,9 +1072,9 @@ export const BaseBranch: Story = {
 export const SurvivesReload: Story = {
   args: { defaultThread: "flaky-test", storageKey: STORAGE_KEY },
   beforeEach: () => {
-    localStorage.removeItem(STORAGE_KEY);
+    globalThis.localStorage?.removeItem(STORAGE_KEY);
 
-    return () => localStorage.removeItem(STORAGE_KEY);
+    return () => globalThis.localStorage?.removeItem(STORAGE_KEY);
   },
   render: args => <Reloadable {...args} />,
   play: async ({ canvasElement, args }) => {

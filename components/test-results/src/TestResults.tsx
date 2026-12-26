@@ -42,7 +42,7 @@ import type {
 import { Trace, useTraceStatus } from "@cyclone-ui/trace";
 import { VisuallyHidden } from "@cyclone-ui/visually-hidden";
 import type { TamaguiElement, TextProps, ViewProps } from "@tamagui/core";
-import { Text, View, withStaticProperties } from "@tamagui/core";
+import { isWeb, Text, View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
 import {
   Children,
@@ -552,14 +552,17 @@ export type TestErrorStackProps = TextProps;
 
 /** Where it went wrong, dimmed under the message. */
 const TestErrorStack = forwardRef<TamaguiElement, TestErrorStackProps>(
-  (props, forwardedRef) => (
+  ({ children, ...props }, forwardedRef) => (
     <Text
       ref={forwardedRef}
       render="span"
       color="subtle"
       marginTop="xl"
-      {...props}
-    />
+      {...props}>
+      {/* Native text inside text is inline, without margins. */}
+      {!isWeb && "\n\n"}
+      {children}
+    </Text>
   )
 );
 

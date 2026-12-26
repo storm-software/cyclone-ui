@@ -58,6 +58,10 @@ Others work with less than on the web:
 - `RichTextEditor` edits plain text. It takes and reports the same HTML, with a paragraph per line, but editing the text drops its formatting.
 - `EmailClient` shows an email's text and links, without its images, styles and layout, and a reply's quoted email shows under the editor.
 - The panels of `EmailClient` and `ChatClient` have no resize handles.
+- `Chat` opens at the end and follows it, instead of scrolling each new turn near the top.
+- In `PromptInput`, and everything built on it, return adds a line and the button sends.
+- Cards of `KanbanBoard` don't drag. Open one and pick a lane under **Move to**.
+- Files are picked with the system's file picker; there is no drag and drop or pasting.
 
 ## How it works
 

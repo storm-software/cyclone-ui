@@ -27,6 +27,8 @@ import {
   getChangeTicketPriorityTone
 } from "@cyclone-ui/change-ticket";
 import { ChatRound, DragVertical } from "@cyclone-ui/icons";
+import type { ScrollViewProps } from "@cyclone-ui/scroll-view";
+import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Tooltip } from "@cyclone-ui/tooltip";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
@@ -163,6 +165,15 @@ const LaneContext = createContext("");
 
 const CARD_ATTRIBUTE = "data-kanban-card";
 const LANE_ATTRIBUTE = "data-kanban-lane";
+
+const LaneScroller = ({ children }: { children: ReactNode }) =>
+  isWeb ? (
+    children
+  ) : (
+    <ScrollView size="lg" flexGrow={0} nestedScrollEnabled={true}>
+      {children}
+    </ScrollView>
+  );
 
 /**
  * Where a card dragged over `laneElement` at `clientY` would land: before the
@@ -306,10 +317,13 @@ const KanbanBoardLane = ({
           borderWidth={1}
           borderColor={isTarget ? "hairline-hovered" : "hairline"}
           backgroundColor="canvas"
-          overflowY="auto">
-          <View role="list" aria-labelledby={headingId} gap="lg">
-            {children}
-          </View>
+          // A native view doesn't scroll its overflow.
+          {...(isWeb ? { overflowY: "auto" } : { flexBasis: "auto" })}>
+          <LaneScroller>
+            <View role="list" aria-labelledby={headingId} gap="lg">
+              {children}
+            </View>
+          </LaneScroller>
           {isTarget && drop?.before === null ? (
             <View position="relative">
               <DropLine
@@ -606,14 +620,25 @@ const KanbanBoardFrame = ({
 
   return (
     <KanbanBoardContext value={context}>
-      <View
-        flexDirection="row"
-        alignItems="stretch"
-        gap="2xl"
-        overflowX="auto"
-        {...props}>
-        {children}
-      </View>
+      {isWeb ? (
+        <View
+          flexDirection="row"
+          alignItems="stretch"
+          gap="2xl"
+          overflowX="auto"
+          {...props}>
+          {children}
+        </View>
+      ) : (
+        <ScrollView
+          size="lg"
+          horizontal={true}
+          {...(props as Partial<ScrollViewProps>)}>
+          <View flexDirection="row" alignItems="stretch" gap="2xl">
+            {children}
+          </View>
+        </ScrollView>
+      )}
       {opened ? (
         <ChangeTicketDrawer
           {...opened.ticket}

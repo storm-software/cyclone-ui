@@ -59,6 +59,7 @@ const GalleryCard = ({
     flexDirection="column"
     alignItems="stretch"
     minWidth={0}
+    {...(!isWeb && { width: "47%" })}
     gap="xl"
     padding="lg"
     paddingBottom="2xl"
@@ -145,9 +146,13 @@ export const FileManagerGallery = ({
   <View
     render="section"
     aria-label="Folders and files"
-    display="grid"
     // Two columns on a phone.
-    gridTemplateColumns="repeat(auto-fill, minmax(min(200px, 40%), 1fr))"
+    {...(isWeb
+      ? {
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(200px, 40%), 1fr))"
+        }
+      : { flexDirection: "row", flexWrap: "wrap" })}
     gap="2xl">
     {folders.map(folder => (
       <GalleryCard

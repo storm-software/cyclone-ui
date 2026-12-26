@@ -441,7 +441,13 @@ const ReorderItem = createStyledHOC(
             <View
               flexShrink={0}
               transition="200ms"
-              opacity="0 group-hover/reorderItem:1 focus-within:1 touchable:1">
+              // On native, `focus-within` makes the views in the button take its
+              // presses.
+              opacity={
+                isWeb
+                  ? "0 group-hover/reorderItem:1 focus-within:1 touchable:1"
+                  : 1
+              }>
               <Button
                 aria-label={`Remove ${label}`}
                 variant="ghost"

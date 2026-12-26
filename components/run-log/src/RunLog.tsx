@@ -22,12 +22,13 @@ import type { BodyTextProps } from "@cyclone-ui/body-text";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Close, Confirm, Loading, Square } from "@cyclone-ui/icons";
-import { ScrollView } from "@cyclone-ui/scroll-view";
+import type { ScrollViewProps } from "@cyclone-ui/scroll-view";
+import { ScrollView, useNativeFollowEnd } from "@cyclone-ui/scroll-view";
 import { Tabs } from "@cyclone-ui/tabs";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
-import { Text, useMedia, View } from "@tamagui/core";
+import { isWeb, Text, useMedia, View } from "@tamagui/core";
 import type { ReactNode, Ref } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { formatRunDuration, formatRunTime } from "./utils";
@@ -182,11 +183,10 @@ const LogText = (props: BodyTextProps) => (
 const Panel = ({
   children,
   scrollRef,
-  onScroll
-}: {
+  ...props
+}: Pick<ScrollViewProps, "onScroll" | "onContentSizeChange" | "onLayout"> & {
   children: ReactNode;
   scrollRef?: Ref<HTMLElement>;
-  onScroll?: () => void;
 }) => (
   <View
     borderWidth={1}
@@ -199,8 +199,10 @@ const Panel = ({
       // Typed as the native ScrollView's methods; on the web it is the node.
       ref={scrollRef as never}
       maxHeight={PANEL_MAX_HEIGHT}
-      onScroll={onScroll}
-      scrollEventThrottle={16}>
+      scrollEventThrottle={16}
+      // Its parents scroll too: Android gives them the gesture without it.
+      nestedScrollEnabled={true}
+      {...props}>
       {children}
     </ScrollView>
   </View>
@@ -273,10 +275,11 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
   // Before paint, so a new line never shows above the fold.
   useLayoutEffect(() => {
     const node = scrollRef.current;
-    if (node && followingRef.current) {
+    if (isWeb && node && followingRef.current) {
       node.scrollTop = node.scrollHeight;
     }
   }, [visible]);
+  const followProps = useNativeFollowEnd(scrollRef);
 
   return (
     <View gap="xl">
@@ -316,7 +319,8 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
             followingRef.current =
               node.scrollTop + node.clientHeight >= node.scrollHeight - 8;
           }
-        }}>
+        }}
+        {...followProps}>
         {visible.length === 0 ? (
           <BodyText size="sm" color="subtle" padding="4xl" textAlign="center">
             {lines.length === 0 ? "Nothing logged yet." : "No matching lines."}
@@ -325,7 +329,8 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
           <View
             render="ol"
             role="log"
-            display="grid"
+            // Native has no grid: each line lays its cells out in a row there.
+            display={isWeb ? "grid" : "flex"}
             gridTemplateColumns={
               sourceColumn
                 ? "auto auto auto minmax(0, 1fr)"
@@ -342,7 +347,9 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
                 <View
                   key={line.id}
                   render="li"
-                  display="grid"
+                  {...(isWeb
+                    ? { display: "grid" }
+                    : { flexDirection: "row", gap: "2xl" })}
                   // The row spans the list's columns and lines its cells up
                   // with every other row's.
                   style={{
@@ -362,7 +369,11 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
                       ? formatRunTime(line.time)
                       : line.time}
                   </LogText>
-                  <Text theme={theme} display="flex">
+                  <Text
+                    theme={theme}
+                    display="flex"
+                    // Lines the messages up without the grid.
+                    {...(!isWeb && { minWidth: 40 })}>
                     <LogText color={color}>
                       {LEVELS.find(item => item.value === lineLevel)?.label}
                     </LogText>
@@ -371,6 +382,7 @@ const Log = ({ lines }: { lines: RunLogLine[] }) => {
                     <LogText color="subtle">{line.source}</LogText>
                   ) : null}
                   <LogText
+                    {...(!isWeb && { flex: 1 })}
                     color={lineLevel === "error" ? "emphasis" : "ink"}
                     wordBreak="break-word">
                     {!sourceColumn && line.source ? (

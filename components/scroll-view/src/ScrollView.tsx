@@ -23,6 +23,8 @@ import { isWeb } from "@tamagui/constants";
 import type { GetProps, TamaguiComponent } from "@tamagui/core";
 import { createStyledHOC, styled } from "@tamagui/core";
 import { ScrollView as TamaguiScrollView } from "@tamagui/scroll-view";
+import type { RefObject } from "react";
+import { useMemo, useRef } from "react";
 
 export const SCROLL_VIEW_CLASS_NAME = "cyclone-scroll-view";
 
@@ -153,5 +155,60 @@ export const ScrollView: ScrollViewComponent = createStyledHOC(
 );
 
 export type ScrollView = TamaguiScrollView;
+
+// How close to the end, in pixels, still counts as at the end.
+const END_SLOP = 8;
+
+/** Whether a scroll view keeps to its end after scrolling to `top`. */
+export const isFollowingEnd = (
+  following: boolean,
+  { top, lastTop, distance }: { top: number; lastTop: number; distance: number }
+) => distance <= END_SLOP || (following && top >= lastTop);
+
+/**
+ * Props that keep a native `ScrollView` at its end as its content grows or
+ * the keyboard opens, until the reader scrolls up. They are empty on the web,
+ * where the ref is the DOM node: set its `scrollTop` there.
+ */
+export const useNativeFollowEnd = (
+  scrollRef: RefObject<unknown>,
+  onAtEndChange?: (atEnd: boolean) => void
+): Pick<ScrollViewProps, "onScroll" | "onContentSizeChange" | "onLayout"> => {
+  const followingRef = useRef(true);
+  const lastTopRef = useRef(0);
+
+  return useMemo(() => {
+    if (isWeb) {
+      return {};
+    }
+    const follow = () => {
+      if (followingRef.current) {
+        (
+          scrollRef.current as {
+            scrollToEnd: (options: { animated: boolean }) => void;
+          } | null
+        )?.scrollToEnd({ animated: false });
+      }
+    };
+
+    return {
+      onContentSizeChange: follow,
+      // The end moves once the new size is applied.
+      onLayout: () => requestAnimationFrame(follow),
+      onScroll: ({ nativeEvent }) => {
+        const { contentOffset, contentSize, layoutMeasurement } = nativeEvent;
+        const top = contentOffset.y;
+        const distance = contentSize.height - layoutMeasurement.height - top;
+        followingRef.current = isFollowingEnd(followingRef.current, {
+          top,
+          lastTop: lastTopRef.current,
+          distance
+        });
+        lastTopRef.current = top;
+        onAtEndChange?.(distance <= END_SLOP);
+      }
+    };
+  }, [scrollRef, onAtEndChange]);
+};
 
 export type ScrollViewProps = GetProps<typeof ScrollView>;

@@ -25,6 +25,7 @@
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/drawer": "workspace:*",
     "@cyclone-ui/eyebrow-text": "workspace:*",
+    "@cyclone-ui/file-picker": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",

@@ -33,9 +33,10 @@ import { Suggestion, Suggestions } from "@cyclone-ui/suggestion";
 import { Trace } from "@cyclone-ui/trace";
 import { AnimatePresence } from "@tamagui/animate-presence";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
-import { useMedia, View } from "@tamagui/core";
+import { isWeb, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import { Fragment, useEffect, useRef, useState } from "react";
+import { useWindowDimensions } from "react-native";
 import type { ChatWidgetChat, ChatWidgetMessage } from "./utils";
 import { CHAT_WIDGET_INITIAL_STATE, syncChatWidgetState } from "./utils";
 
@@ -67,6 +68,11 @@ const HEADER_BUTTON = {
   flexGrow: 0
 } as const;
 
+// A native badge can't rise above the next avatar, which covers its right side.
+const NATIVE_BADGE = isWeb
+  ? {}
+  : ({ anchorOrigin: { vertical: "top", horizontal: "left" } } as const);
+
 const TIME = new Intl.DateTimeFormat(undefined, {
   hour: "numeric",
   minute: "2-digit"
@@ -74,6 +80,10 @@ const TIME = new Intl.DateTimeFormat(undefined, {
 
 const formatTime = (sentAt: ChatWidgetMessage["sentAt"]) =>
   sentAt === undefined ? "" : TIME.format(new Date(sentAt));
+
+// Native has no `CSS.escape`, and no selectors to use this in.
+const chatSelector = (id: string) =>
+  isWeb ? `[data-chat-id="${CSS.escape(id)}"]` : "";
 
 const unreadLabel = (name: string, unread: number) =>
   unread > 0
@@ -165,7 +175,8 @@ export const ChatWidget = ({
   const [dockHovered, setDockHovered] = useState(false);
   const [dockFocused, setDockFocused] = useState(false);
   // Touch screens can't hover the dock to reveal its close button.
-  const touchable = useMedia().touchable ?? false;
+  const touchable = (useMedia().touchable ?? false) || !isWeb;
+  const screen = useWindowDimensions();
 
   const open = (chatId: string | null) => {
     setOpenChatId(chatId);
@@ -174,13 +185,17 @@ export const ChatWidget = ({
 
   // Focus to the composer, or back to the taskbar once the panel (and the
   // button pressed in it) is gone.
-  const focus = (selector: string) =>
-    (rootRef.current as HTMLElement | null)
-      ?.querySelector<HTMLElement>(selector)
-      ?.focus();
+  const focus = (selector: string) => {
+    if (isWeb) {
+      (rootRef.current as HTMLElement | null)
+        ?.querySelector<HTMLElement>(selector)
+        ?.focus();
+    }
+  };
 
   useEffect(() => {
-    if (focusComposer) {
+    // On native it would open the keyboard over the chat.
+    if (isWeb && focusComposer) {
       (rootRef.current as HTMLElement | null)
         ?.querySelector<HTMLElement>("textarea")
         ?.focus();
@@ -235,10 +250,18 @@ export const ChatWidget = ({
               borderRadius="container"
               overflow="hidden"
               width={420}
-              maxWidth={`calc(100vw - ${INSET * 2}px)`}
               height={640}
               // Room for the taskbar under it.
-              maxHeight={`calc(100dvh - ${INSET * 2 + 90}px)`}>
+              {...(isWeb
+                ? {
+                    maxWidth: `calc(100vw - ${INSET * 2}px)`,
+                    maxHeight: `calc(100dvh - ${INSET * 2 + 90}px)`
+                  }
+                : {
+                    maxWidth: screen.width - INSET * 2,
+                    // And the status bar over it.
+                    maxHeight: screen.height - INSET * 2 - 120
+                  })}>
               <View
                 flexDirection="row"
                 alignItems="center"
@@ -262,9 +285,7 @@ export const ChatWidget = ({
                   onPress={() => {
                     open(null);
                     // Its own button, or the menu's while it is in the menu.
-                    focus(
-                      `[data-chat-id="${CSS.escape(active.id)}"], [data-chat-more]`
-                    );
+                    focus(`${chatSelector(active.id)}, [data-chat-more]`);
                   }}>
                   <Button.Icon>
                     <ChevronDown />
@@ -277,9 +298,7 @@ export const ChatWidget = ({
                     onPress={() => {
                       open(null);
                       onClose(active.id);
-                      focus(
-                        `[data-chat-id]:not([data-chat-id="${CSS.escape(active.id)}"])`
-                      );
+                      focus(`[data-chat-id]:not(${chatSelector(active.id)})`);
                     }}>
                     <Button.Icon>
                       <Close />
@@ -414,14 +433,15 @@ export const ChatWidget = ({
             // back to the dock, which mustn't keep the button up.
             onFocus={event =>
               setDockFocused(
-                (event.target as unknown as HTMLElement).matches(
-                  ":focus-visible"
-                )
+                isWeb &&
+                  (event.target as unknown as HTMLElement).matches(
+                    ":focus-visible"
+                  )
               )
             }
             onBlur={event => {
               const dock = event.currentTarget as unknown as HTMLElement;
-              if (!dock.contains(event.relatedTarget)) {
+              if (!isWeb || !dock.contains(event.relatedTarget)) {
                 setDockFocused(false);
               }
             }}>
@@ -454,6 +474,7 @@ export const ChatWidget = ({
                     theme="brand"
                     color="primary"
                     overlap="circular"
+                    {...NATIVE_BADGE}
                     // Its ring over the next avatar.
                     {...(expanded ? { zIndex: 1 } : {})}>
                     {/* The button fills the avatar, under its status dot: around
@@ -496,7 +517,8 @@ export const ChatWidget = ({
                     badgeContent={hiddenUnread}
                     theme="brand"
                     color="primary"
-                    overlap="circular">
+                    overlap="circular"
+                    {...NATIVE_BADGE}>
                     <ContextMenu.Trigger asChild={true}>
                       <Button
                         data-chat-more=""

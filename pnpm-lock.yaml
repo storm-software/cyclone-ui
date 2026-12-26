@@ -2596,6 +2596,9 @@ importers:
       '@cyclone-ui/eyebrow-text':
         specifier: workspace:*
         version: link:../eyebrow-text
+      '@cyclone-ui/file-picker':
+        specifier: workspace:*
+        version: link:../file-picker
       '@cyclone-ui/heading-text':
         specifier: workspace:*
         version: link:../heading-text
@@ -5369,6 +5372,9 @@ importers:
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
+      '@cyclone-ui/scroll-view':
+        specifier: workspace:*
+        version: link:../scroll-view
       '@cyclone-ui/tooltip':
         specifier: workspace:*
         version: link:../tooltip
@@ -6825,6 +6831,9 @@ importers:
       '@cyclone-ui/button':
         specifier: workspace:*
         version: link:../button
+      '@cyclone-ui/file-picker':
+        specifier: workspace:*
+        version: link:../file-picker
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
@@ -7475,6 +7484,9 @@ importers:
       '@cyclone-ui/kbd':
         specifier: workspace:*
         version: link:../kbd
+      '@cyclone-ui/scroll-view':
+        specifier: workspace:*
+        version: link:../scroll-view
       '@cyclone-ui/toggle-group':
         specifier: workspace:*
         version: link:../toggle-group

@@ -215,6 +215,11 @@ export interface DataTableProps<TData extends RowData> extends TableProps {
 const SELECTION_COLUMN_ID = "__selection";
 const ACTIONS_COLUMN_ID = "__actions";
 const EXPAND_COLUMN_ID = "__expand";
+const UTILITY_COLUMN_IDS = new Set([
+  SELECTION_COLUMN_ID,
+  ACTIONS_COLUMN_ID,
+  EXPAND_COLUMN_ID
+]);
 
 // A row click toggles its details, except on a control inside it.
 const ROW_CONTROL_SELECTOR =
@@ -681,7 +686,10 @@ const TableScroller = ({ children }: { children: ReactNode }) => {
       {children}
     </View>
   ) : (
-    <ScrollView horizontal={true} size="lg">
+    <ScrollView
+      horizontal={true}
+      size="lg"
+      contentContainerStyle={{ flexGrow: 1 }}>
       {children}
     </ScrollView>
   );
@@ -792,20 +800,27 @@ function DataTableImpl<TData extends RowData>({
     data
   });
 
-  const tableRef = useContentSizedColumns(
-    !resizable,
-    table.getVisibleLeafColumns().find(column => column.columnDef.meta?.grow)
-      ?.id
-  );
+  const growColumnId = table
+    .getVisibleLeafColumns()
+    .find(column => column.columnDef.meta?.grow)?.id;
+  const tableRef = useContentSizedColumns(!resizable, growColumnId);
   useInitialContentSizedColumns(tableRef, table, resizable && isWeb);
+  // A native cell is a flex item: in a table narrower than its container the
+  // `grow` column takes the rest, or every data column its share of it.
+  const getColumnStyle = (column: Column<TData>) => {
+    const width = column.getSize();
+    const grows = growColumnId
+      ? column.id === growColumnId
+      : !UTILITY_COLUMN_IDS.has(column.id);
+
+    return (isWeb ? { width } : { width, flexGrow: grows ? width : 0 }) as any;
+  };
 
   const leafColumnIds = table.getVisibleLeafColumns().map(column => column.id);
   const isReorderable = (column: Column<TData>) =>
     reorderable &&
     column.columns.length === 0 &&
-    column.id !== SELECTION_COLUMN_ID &&
-    column.id !== EXPAND_COLUMN_ID &&
-    column.id !== ACTIONS_COLUMN_ID;
+    !UTILITY_COLUMN_IDS.has(column.id);
 
   const handleColumnDragEnd = () => {
     setDraggedColumn(null);
@@ -861,7 +876,9 @@ function DataTableImpl<TData extends RowData>({
         <TableScroller>
           <Table
             ref={tableRef as any}
-            width={fixedColumns ? table.getTotalSize() : "100%"}
+            {...(isWeb
+              ? { width: resizable ? table.getTotalSize() : "100%" }
+              : { minWidth: table.getTotalSize(), flexGrow: 1 })}
             maxWidth="none"
             alignCells={{ x: "start", y: "center" }}
             alignHeaderCells={{ x: "start", y: "center" }}
@@ -998,7 +1015,7 @@ function DataTableImpl<TData extends RowData>({
                           : {})}
                         style={
                           fixedColumns
-                            ? ({ width: header.getSize() } as any)
+                            ? getColumnStyle(header.column)
                             : undefined
                         }
                         {...({
@@ -1136,7 +1153,7 @@ function DataTableImpl<TData extends RowData>({
                               : {})}
                           style={
                             fixedColumns
-                              ? ({ width: cell.column.getSize() } as any)
+                              ? getColumnStyle(cell.column)
                               : undefined
                           }
                           {...({ "data-column-id": cell.column.id } as any)}>
@@ -1481,7 +1498,7 @@ const DataTableHeaderFilterFields = <_TData extends RowData, _TValue = any>({
 const DataTableFilterButton = forwardRef<TamaguiElement, ButtonProps>(
   (props, ref) => (
     <Button
-      ref={ref as any}
+      ref={ref}
       theme="base"
       variant="ghost"
       circular={true}

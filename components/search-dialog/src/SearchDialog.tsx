@@ -23,14 +23,15 @@ import { Button } from "@cyclone-ui/button";
 import { Dialog } from "@cyclone-ui/dialog";
 import { Empty } from "@cyclone-ui/empty";
 import { AlignLeft, Close, Cog, FileDocument, Hash } from "@cyclone-ui/icons";
+import { SearchTrigger } from "@cyclone-ui/icons/vectors";
 import { Input } from "@cyclone-ui/input";
 import { Kbd, KbdGroup } from "@cyclone-ui/kbd";
+import type { ScrollViewProps } from "@cyclone-ui/scroll-view";
+import { ScrollView } from "@cyclone-ui/scroll-view";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
-import { SearchTrigger } from "@cyclone-ui/icons/vectors";
 import { VisuallyHidden } from "@cyclone-ui/visually-hidden";
 import type { GetProps } from "@tamagui/core";
-import { createStyledHOC, styled, Text, View } from "@tamagui/core";
-import { SearchDialogButton } from "./SearchDialogButton";
+import { createStyledHOC, isWeb, styled, Text, View } from "@tamagui/core";
 import {
   useEffect,
   useEffectEvent,
@@ -39,6 +40,8 @@ import {
   useRef,
   useState
 } from "react";
+import { Linking } from "react-native";
+import { SearchDialogButton } from "./SearchDialogButton";
 
 export interface SearchDialogResult {
   /**
@@ -192,6 +195,15 @@ const saveHistory = (key: string, history: SearchDialogResult[]) => {
   }
 };
 
+const openUrl = (url: string) => {
+  if (isWeb) {
+    globalThis.location.assign(url);
+  } else {
+    // A relative URL has no page to resolve against: pass `onSelect` for it.
+    void Linking.openURL(url).catch(() => {});
+  }
+};
+
 /** Matches any word of `query`, captured so `split` keeps the matches. */
 const getQueryPattern = (query: string) => {
   const source = query
@@ -211,10 +223,28 @@ const SearchDialogIcon = styled(View, {
 
 const SearchDialogList = styled(View, {
   displayName: "SearchDialogList",
-  maxHeight: "min(460px, 60dvh)",
+  maxHeight: isWeb ? "min(460px, 60dvh)" : undefined,
   overflowY: "auto",
   padding: "xl"
 });
+
+// A native view doesn't scroll its overflow.
+const NativeScroller = ({
+  children,
+  ...props
+}: Pick<ScrollViewProps, "children" | "horizontal" | "maxHeight">) =>
+  isWeb ? (
+    children
+  ) : (
+    <ScrollView
+      size="lg"
+      flexGrow={0}
+      // A tap on a result picks it, rather than only closing the keyboard.
+      keyboardShouldPersistTaps="handled"
+      {...props}>
+      {children}
+    </ScrollView>
+  );
 
 const SearchDialogOption = styled(View, {
   displayName: "SearchDialogOption",
@@ -454,7 +484,7 @@ export const SearchDialog = createStyledHOC(
       if (onSelect) {
         onSelect(result);
       } else {
-        globalThis.location?.assign(result.url);
+        openUrl(result.url);
       }
     };
 
@@ -643,91 +673,102 @@ export const SearchDialog = createStyledHOC(
                     display="flex"
                     transition="200ms"
                     color="subtle group-hover/button:subtle-hovered">
-                    <Close variant="bold" color="currentColor" animated={true} />
+                    <Close
+                      variant="bold"
+                      color="currentColor"
+                      animated={true}
+                    />
                   </Text>
                 </Input.Trigger.Icon>
               </Input.Trigger>
             </Input>
 
             {filters?.length ? (
-              <SearchDialogFilters>
-                {filters.map(filter => (
-                  <ToggleGroup
-                    key={filter.name}
-                    aria-label={filter.label}
-                    size="sm"
-                    multiple={true}
-                    flexShrink={0}
-                    value={filterValues[filter.name] ?? null}
-                    onValueChange={value =>
-                      setFilterValues(current => ({
-                        ...current,
-                        [filter.name]: value as string | null
-                      }))
-                    }>
-                    {filter.options.map(option => (
-                      <ToggleGroup.Item
-                        key={option.value}
-                        value={option.value}
-                        pressedBackgroundColor="hairline">
-                        {option.label}
-                      </ToggleGroup.Item>
-                    ))}
-                  </ToggleGroup>
-                ))}
-              </SearchDialogFilters>
+              <NativeScroller horizontal={true}>
+                <SearchDialogFilters>
+                  {filters.map(filter => (
+                    <ToggleGroup
+                      key={filter.name}
+                      aria-label={filter.label}
+                      size="sm"
+                      multiple={true}
+                      flexShrink={0}
+                      value={filterValues[filter.name] ?? null}
+                      onValueChange={value =>
+                        setFilterValues(current => ({
+                          ...current,
+                          [filter.name]: value as string | null
+                        }))
+                      }>
+                      {filter.options.map(option => (
+                        <ToggleGroup.Item
+                          key={option.value}
+                          value={option.value}
+                          pressedBackgroundColor="hairline">
+                          {option.label}
+                        </ToggleGroup.Item>
+                      ))}
+                    </ToggleGroup>
+                  ))}
+                </SearchDialogFilters>
+              </NativeScroller>
             ) : null}
 
             {results.length > 0 && (
-              <SearchDialogList>
-                {/* Before the listbox, which can only hold options. */}
-                {recentCount > 0 && (
-                  <View
-                    flexDirection="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    paddingLeft="2xl">
-                    <BodyText id={`${listId}-recent`} size="sm" color="subtle">
-                      Recent
-                    </BodyText>
-                    <Button
-                      variant="link"
-                      size="sm"
-                      flexGrow={0}
-                      tight={true}
-                      paddingHorizontal="2xl"
-                      aria-label="Clear recent results"
-                      tooltip="Clear recent results"
-                      onPress={() => updateHistory(EMPTY_RESULTS)}>
-                      <Button.Text>Clear</Button.Text>
-                    </Button>
-                  </View>
-                )}
-                <View
-                  id={listId}
-                  {...({ role: "listbox" } as object)}
-                  aria-label={`${label} results`}>
+              <NativeScroller maxHeight={300}>
+                <SearchDialogList>
+                  {/* Before the listbox, which can only hold options. */}
                   {recentCount > 0 && (
                     <View
-                      role="group"
-                      aria-labelledby={`${listId}-recent`}
-                      // Set apart from the default results that follow.
-                      {...(results.length > recentCount && {
-                        paddingBottom: "xl",
-                        marginBottom: "xl",
-                        borderBottomWidth: 1,
-                        borderBottomColor: "hairline"
-                      })}>
-                      {results.slice(0, recentCount).map(renderOption)}
+                      flexDirection="row"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      paddingLeft="2xl">
+                      <BodyText
+                        id={`${listId}-recent`}
+                        size="sm"
+                        color="subtle">
+                        Recent
+                      </BodyText>
+                      <Button
+                        variant="link"
+                        size="sm"
+                        flexGrow={0}
+                        tight={true}
+                        paddingHorizontal="2xl"
+                        aria-label="Clear recent results"
+                        tooltip="Clear recent results"
+                        onPress={() => updateHistory(EMPTY_RESULTS)}>
+                        <Button.Text>Clear</Button.Text>
+                      </Button>
                     </View>
                   )}
-                  {results
-                    .slice(recentCount)
-                    .map((result, index) =>
-                      renderOption(result, recentCount + index)
+                  <View
+                    id={listId}
+                    {...({ role: "listbox" } as object)}
+                    aria-label={`${label} results`}>
+                    {recentCount > 0 && (
+                      <View
+                        role="group"
+                        aria-labelledby={`${listId}-recent`}
+                        // Set apart from the default results that follow.
+                        {...(results.length > recentCount && {
+                          paddingBottom: "xl",
+                          marginBottom: "xl",
+                          borderBottomWidth: 1,
+                          borderBottomColor: "hairline"
+                        })}>
+                        {results.slice(0, recentCount).map(renderOption)}
+                      </View>
                     )}
-                </View>
-              </SearchDialogList>
+                    {results
+                      .slice(recentCount)
+                      .map((result, index) =>
+                        renderOption(result, recentCount + index)
+                      )}
+                  </View>
+                </SearchDialogList>
+              </NativeScroller>
             )}
 
             {results.length === 0 && (

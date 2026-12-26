@@ -26,11 +26,17 @@ import type {
   PromptInputFile,
   PromptInputMessage
 } from "@cyclone-ui/prompt-input";
-import { PromptInput, usePromptInput } from "@cyclone-ui/prompt-input";
+import {
+  PromptInput,
+  useKeyboardOverlap,
+  usePromptInput
+} from "@cyclone-ui/prompt-input";
 import { Queue } from "@cyclone-ui/queue";
-import { View } from "@tamagui/core";
+import type { TamaguiElement } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import type { KeyboardEvent, ReactNode, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
+import { Keyboard } from "react-native";
 import { CompletionTextarea } from "./CompletionTextarea";
 import {
   ActionButton,
@@ -267,9 +273,18 @@ const QueuedMessageEditor = ({
     setSaving(false);
     if (saved) onClose();
   };
+  const rootRef = useRef<TamaguiElement>(null);
+  const keyboardOverlap = useKeyboardOverlap(rootRef);
 
   return (
-    <View flex={1} minWidth={0} gap="lg" paddingVertical="md">
+    <View
+      ref={rootRef}
+      flex={1}
+      minWidth={0}
+      gap="lg"
+      paddingVertical="md"
+      // Keeps the editor above the keyboard, which opens over it.
+      {...(keyboardOverlap > 0 ? { marginBottom: keyboardOverlap } : {})}>
       <View
         flexDirection="row"
         borderWidth={1}
@@ -292,7 +307,7 @@ const QueuedMessageEditor = ({
               if (event.key === "Escape") {
                 event.preventDefault();
                 onClose();
-              } else if (event.key === "Enter" && !event.shiftKey) {
+              } else if (isWeb && event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
                 void save();
               }
@@ -338,6 +353,22 @@ const QueuedMessages = ({ thread }: { thread: AgentThread }) => {
       addToDraft(thread.id, { text: editing.text });
     }
   }, [addToDraft, editing, sent, thread.id]);
+
+  const startEditing = (message: AgentThreadQueuedMessage) => {
+    const start = () => setEditing({ message, text: message.text });
+    if (isWeb || !Keyboard.isVisible()) {
+      start();
+
+      return;
+    }
+    // The editor makes room for the keyboard as it opens, so it has to close
+    // first.
+    const subscription = Keyboard.addListener("keyboardDidHide", () => {
+      subscription.remove();
+      start();
+    });
+    Keyboard.dismiss();
+  };
 
   return thread.queue?.length ? (
     <View role="group" aria-label="Queued messages" paddingHorizontal="xl">
@@ -392,7 +423,7 @@ const QueuedMessages = ({ thread }: { thread: AgentThread }) => {
                           aria-label={`Edit: ${message.text}`}
                           onPress={() => {
                             if (onQueuedEdit) {
-                              setEditing({ message, text: message.text });
+                              startEditing(message);
 
                               return;
                             }

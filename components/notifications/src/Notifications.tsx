@@ -38,7 +38,7 @@ import { ScrollView } from "@cyclone-ui/scroll-view";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
-import { Text, useMedia, View } from "@tamagui/core";
+import { isWeb, Text, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ComponentType, Ref } from "react";
 import { useEffect, useState } from "react";
@@ -168,7 +168,13 @@ const Row = ({
       flexDirection="row"
       alignItems="flex-start"
       borderRadius="trigger"
-      backgroundColor="transparent hover:floating-hovered focus-within:floating-hovered">
+      backgroundColor={
+        // On native, `focus-within` makes the views in the row's buttons take
+        // their presses.
+        isWeb
+          ? "transparent hover:floating-hovered focus-within:floating-hovered"
+          : "transparent"
+      }>
       <View
         flex={1}
         minWidth={0}

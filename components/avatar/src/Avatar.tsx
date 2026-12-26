@@ -757,13 +757,17 @@ const AvatarGroupRoot = ({
         // Keyboard focus only, so a clicked avatar doesn't hold it open.
         onFocus={event => {
           setFocused(
-            (event.target as unknown as HTMLElement).matches(":focus-visible")
+            isWeb &&
+              (event.target as unknown as HTMLElement).matches(":focus-visible")
           );
           onFocus?.(event);
         }}
         onBlur={event => {
           const group = event.currentTarget as unknown as HTMLElement;
-          if (!(event.relatedTarget && group.contains(event.relatedTarget))) {
+          if (
+            !isWeb ||
+            !(event.relatedTarget && group.contains(event.relatedTarget))
+          ) {
             setFocused(false);
           }
           onBlur?.(event);
@@ -796,8 +800,10 @@ const AvatarGroupRoot = ({
             marginLeft={-sizes.ring - (index === 0 ? 0 : overlap)}
             {...(spacingOnHover ? { transition: "200ms" } : {})}
             // A focused avatar (such as a button's) rises above the next one,
-            // which would cover its focus ring.
-            zIndex="focus-within:10">
+            // which would cover its focus ring. Not on native, where
+            // `focus-within` makes the views in the child's button take its
+            // presses.
+            {...(isWeb && { zIndex: "focus-within:10" })}>
             {child}
           </View>
         ))}

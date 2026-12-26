@@ -233,10 +233,19 @@ const EventBlock = ({
     <View
       theme={event.theme ?? "base"}
       position="absolute"
-      top={`calc(${top * 100}% + 1px)`}
-      height={`calc(${height * 100}% - 3px)`}
-      left={`calc(${(lane / lanes) * 100}% + 3px)`}
-      width={`calc(${100 / lanes}% - 6px)`}
+      top={top * hours * HOUR_HEIGHT + 1}
+      height={blockHeight - 3}
+      {...(isWeb
+        ? {
+            left: `calc(${(lane / lanes) * 100}% + 3px)`,
+            width: `calc(${100 / lanes}% - 6px)`
+          }
+        : // Native has no `calc()`, but insets a box with no width.
+          {
+            left: `${(lane / lanes) * 100}%`,
+            right: `${(1 - (lane + 1) / lanes) * 100}%`,
+            marginHorizontal: 3
+          })}
       flexDirection={short ? "row" : "column"}
       alignItems={short ? "center" : "flex-start"}
       columnGap="md"
@@ -367,7 +376,7 @@ const ScheduleRoot = ({
       borderColor="hairline"
       backgroundColor={chromeColor as never}
       // The full day is taller than this, so the grid scrolls.
-      maxHeight={fullScreen ? "100dvh" : 720}
+      maxHeight={fullScreen ? (isWeb ? "100dvh" : "100%") : 720}
       {...props}>
       {chromeBackground ? (
         <View

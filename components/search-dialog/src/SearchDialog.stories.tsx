@@ -221,7 +221,7 @@ export const Base: Story = {
 export const History: Story = {
   args: { historyKey: "search-dialog-story-history" },
   beforeEach: () => {
-    globalThis.localStorage.setItem(
+    globalThis.localStorage?.setItem(
       "search-dialog-story-history",
       JSON.stringify([dialog, theming, registry])
     );

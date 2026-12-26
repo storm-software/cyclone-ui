@@ -64,6 +64,10 @@
       "import": "./dist/FilePicker.mjs",
       "require": "./dist/FilePicker.cjs"
     },
+    "./pickNativeFiles": {
+      "import": "./dist/pickNativeFiles.mjs",
+      "require": "./dist/pickNativeFiles.cjs"
+    },
     "./useDropZone": {
       "import": "./dist/useDropZone.mjs",
       "require": "./dist/useDropZone.cjs"

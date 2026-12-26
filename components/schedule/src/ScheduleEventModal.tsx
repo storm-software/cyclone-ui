@@ -36,7 +36,7 @@ import { TimePicker } from "@cyclone-ui/time-picker";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import { UserPicker } from "@cyclone-ui/user-picker";
-import { View } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -123,6 +123,10 @@ const at = (date: Date, time: string) => {
 const FocusFirstField = () => {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
+    // On native it would open the keyboard over the dialog.
+    if (!isWeb) {
+      return;
+    }
     ref.current
       ?.closest('[role="dialog"], dialog')
       ?.querySelector<HTMLElement>("input:not([disabled])")
@@ -155,6 +159,10 @@ const EndField = () => {
     </Field>
   );
 };
+
+// A grid of five tiles a row, with every corner rounded; four on native, which
+// breaks "Custom" in two where it doesn't fit.
+const DURATION_BASIS = isWeb ? "18%" : "22%";
 
 // Picking a duration moves Ends to that long after Starts. The selection
 // follows Starts and Ends, or stays on Custom once it is chosen. A duration
@@ -198,8 +206,7 @@ const DurationField = () => {
               key={minutes}
               value={String(minutes)}
               disabled={from === null || from + minutes >= 24 * 60}
-              // A grid of five a row, with every corner rounded.
-              flexBasis="18%"
+              flexBasis={DURATION_BASIS}
               squareCorners={undefined}>
               {label}
             </ToggleGroup.Item>
@@ -207,7 +214,7 @@ const DurationField = () => {
           <ToggleGroup.Item
             key="custom"
             value="custom"
-            flexBasis="18%"
+            flexBasis={DURATION_BASIS}
             squareCorners={undefined}>
             Custom
           </ToggleGroup.Item>

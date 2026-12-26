@@ -22,6 +22,7 @@ import type { AttachmentProps } from "@cyclone-ui/attachment";
 import { Attachment } from "@cyclone-ui/attachment";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import { pickNativeFiles } from "@cyclone-ui/file-picker/pickNativeFiles";
 import {
   ArrowUp,
   AudioLines,
@@ -58,6 +59,8 @@ import {
   useRef,
   useState
 } from "react";
+import type { HostInstance } from "react-native";
+import { Keyboard } from "react-native";
 
 /** The status of a chat, as the AI SDK's `useChat` reports it. */
 export type ChatStatus = "submitted" | "streaming" | "ready" | "error";
@@ -90,9 +93,9 @@ export interface PromptInputAttachedFile {
   file: File;
 }
 
-/** Why attached files were turned away. */
+/** Why files were not attached. */
 export interface PromptInputError {
-  code: "accept" | "max_file_size" | "max_files";
+  code: "accept" | "max_file_size" | "max_files" | "read";
   message: string;
 }
 
@@ -211,6 +214,50 @@ export type PromptInputProps = Omit<ViewProps, "onSubmit"> & {
   children?: ReactNode;
 };
 
+/** Space between the composer and the keyboard. */
+const KEYBOARD_GAP = 12;
+
+/**
+ * How much of the bottom of a native view the open keyboard covers, plus a gap.
+ * Always 0 on the web, where the browser scrolls a field into view.
+ */
+export const useKeyboardOverlap = (viewRef: RefObject<TamaguiElement | null>) => {
+  const [overlap, setOverlap] = useState(0);
+  // Measured once per opening: making room for the overlap moves the view.
+  const bottomRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (isWeb) return undefined;
+
+    const update = (keyboardTop: number) =>
+      setOverlap(
+        Math.max(0, (bottomRef.current ?? 0) + KEYBOARD_GAP - keyboardTop)
+      );
+    const subscriptions = [
+      Keyboard.addListener("keyboardDidShow", ({ endCoordinates }) => {
+        if (bottomRef.current !== null) {
+          update(endCoordinates.screenY);
+          return;
+        }
+        (viewRef.current as unknown as HostInstance | null)?.measure(
+          (_x, _y, _width, height, _pageX, pageY) => {
+            bottomRef.current = pageY + height;
+            update(endCoordinates.screenY);
+          }
+        );
+      }),
+      Keyboard.addListener("keyboardDidHide", () => {
+        bottomRef.current = null;
+        setOverlap(0);
+      })
+    ];
+
+    return () => subscriptions.forEach(item => item.remove());
+  }, [viewRef]);
+
+  return overlap;
+};
+
 /**
  * The field a person types a message to an agent in: a form with attached
  * files, a text box that grows with its text, and a footer of tools and a
@@ -300,8 +347,15 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
     }, []);
 
     const openFileDialog = useCallback(() => {
-      inputRef.current?.click();
-    }, []);
+      if (isWeb) {
+        inputRef.current?.click();
+
+        return;
+      }
+      pickNativeFiles({ accept, multiple: maxFiles !== 1 }).then(add, () =>
+        onError?.({ code: "read", message: "The files could not be read." })
+      );
+    }, [accept, add, maxFiles, onError]);
 
     const submit = useCallback(
       async (event?: FormEvent<HTMLFormElement>) => {
@@ -329,6 +383,10 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
       },
       [canSend, files, onSubmit, setText, text]
     );
+
+    const rootRef = useRef<TamaguiElement>(null);
+    const composedRef = useComposedRefs(forwardedRef, rootRef);
+    const keyboardOverlap = useKeyboardOverlap(rootRef);
 
     const context = useMemo<PromptInputContextValue>(
       () => ({
@@ -367,7 +425,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
     return (
       <PromptInputContext value={context}>
         <View
-          ref={forwardedRef}
+          ref={composedRef}
           render="form"
           position="relative"
           width="100%"
@@ -406,7 +464,11 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
                 add(event.dataTransfer.files);
               }
             } as object))}
-          {...props}>
+          {...props}
+          // Keeps the composer above the keyboard, which opens over it.
+          {...(focused && keyboardOverlap > 0
+            ? { marginBottom: keyboardOverlap }
+            : {})}>
           {isWeb && (
             <input
               ref={inputRef}
@@ -510,6 +572,7 @@ export type PromptInputTextareaProps = GetProps<typeof InputValue>;
 /**
  * The text box. It grows with its text up to a limit, then scrolls. Enter
  * sends the message, Shift+Enter adds a line, and pasted files are attached.
+ * On native Enter adds a line, and the submit button sends.
  */
 const PromptInputTextarea = forwardRef<
   HTMLTextAreaElement,
@@ -555,6 +618,8 @@ const PromptInputTextarea = forwardRef<
           onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => {
             onKeyDown?.(event as never);
             if (
+              // On native, return adds a line and the button sends.
+              !isWeb ||
               event.defaultPrevented ||
               event.key !== "Enter" ||
               event.shiftKey ||

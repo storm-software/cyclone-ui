@@ -494,6 +494,10 @@ export const StepperHeaderList = createStyledHOC(
                   key={item.value}
                   gridColumn="1"
                   gridRow="1"
+                  // Native has no grid cell: only the current one takes room.
+                  {...(!isWeb && index !== current
+                    ? { position: "absolute", top: 0, right: 0, left: 0 }
+                    : {})}
                   transition="300ms"
                   opacity={index === current ? 1 : 0}
                   x={index === current ? 0 : index < current ? -20 : 20}

@@ -25,6 +25,7 @@
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/kbd": "workspace:*",
+    "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/toggle-group": "workspace:*",
     "@cyclone-ui/visually-hidden": "workspace:*",
     "@tamagui/core": "catalog:"

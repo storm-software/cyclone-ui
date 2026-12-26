@@ -39,6 +39,9 @@
       "path": "../kbd"
     },
     {
+      "path": "../scroll-view"
+    },
+    {
       "path": "../toggle-group"
     },
     {

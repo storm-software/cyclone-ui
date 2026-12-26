@@ -22,9 +22,10 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import type { PromptInputTextareaProps } from "@cyclone-ui/prompt-input";
 import { PromptInput, usePromptInput } from "@cyclone-ui/prompt-input";
-import { useEvent, View } from "@tamagui/core";
+import { ScrollView } from "@cyclone-ui/scroll-view";
+import { isWeb, useEvent, View } from "@tamagui/core";
 import type { KeyboardEvent } from "react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useAgentThreads } from "./parts";
 import type {
   AgentThreadsCompletion,
@@ -38,7 +39,8 @@ const MAX_OPTIONS = 50;
 
 /**
  * The composer's text box, with a menu that completes commands and files: the
- * arrow keys move through it, Enter or Tab picks, and Escape closes it.
+ * arrow keys move through it, Enter or Tab picks, and Escape closes it. On
+ * native it is a list above the text box, to tap.
  */
 export const CompletionTextarea = ({
   destination,
@@ -109,29 +111,52 @@ export const CompletionTextarea = ({
   const open = options.length > 0 && start !== closed;
   const activeOption = open ? options[active] : undefined;
 
+  // A native text input only tells its selection as it changes.
+  const selectionRef = useRef({ start: 0, end: 0 });
+  const getSelection = () => {
+    const box = textareaRef.current;
+
+    return isWeb && box
+      ? { start: box.selectionStart, end: box.selectionEnd }
+      : selectionRef.current;
+  };
+
   // Reads the word at the caret, after a key or a click moved it.
-  const track = () => {
+  const track = useEvent(() => {
     const box = textareaRef.current;
     if (!onComplete || !box) return;
+    const selection = getSelection();
     const next =
-      box.selectionStart === box.selectionEnd
-        ? getCompletedWord(box.value, box.selectionStart)
+      selection.start === selection.end
+        ? getCompletedWord(isWeb ? box.value : text, selection.start)
         : undefined;
     setWord(next);
     if (next?.query !== query || next?.start !== start) setActive(0);
     if (next?.start !== closed) setClosed(undefined);
-  };
+  });
+  // A native selection can arrive before the text it belongs to.
+  useEffect(() => {
+    if (!isWeb) track();
+  }, [text, track]);
   const pick = (option: AgentThreadsCompletion) => {
     const box = textareaRef.current;
     if (!box || !word) return;
     const before = `${text.slice(0, word.start)}${word.trigger}${option.value} `;
     // The rest of the word goes too, if the caret is inside it.
-    const after = text.slice(box.selectionStart).replace(/^\S*\s?/, "");
+    const after = text.slice(getSelection().start).replace(/^\S*\s?/, "");
     setText(before + after);
     setWord(undefined);
     requestAnimationFrame(() => {
       box.focus();
-      box.setSelectionRange(before.length, before.length);
+      if (isWeb) {
+        box.setSelectionRange(before.length, before.length);
+      } else {
+        (
+          box as unknown as {
+            setSelection: (start: number, end: number) => void;
+          }
+        ).setSelection(before.length, before.length);
+      }
     });
   };
 
@@ -169,6 +194,60 @@ export const CompletionTextarea = ({
         ?.scrollIntoView({ block: "nearest" });
     }
   }, [active, id, open]);
+
+  if (!isWeb) {
+    // A native popover is a modal, which would take the keyboard away.
+    return (
+      <>
+        {open ? (
+          <ScrollView
+            size="lg"
+            maxHeight={200}
+            flexGrow={0}
+            keyboardShouldPersistTaps="always"
+            nestedScrollEnabled={true}
+            aria-label={trigger === "@" ? "Files" : "Commands"}
+            borderBottomWidth={1}
+            borderBottomColor="hairline">
+            {options.map(option => (
+              <View
+                key={option.value}
+                role="button"
+                gap="xs"
+                paddingHorizontal="3xl"
+                paddingVertical="xl"
+                backgroundColor="transparent press:floating-active"
+                onPress={() => pick(option)}>
+                <BodyText size="sm" color="emphasis" numberOfLines={1}>
+                  {`${trigger}${option.value}`}
+                </BodyText>
+                {option.description ? (
+                  <BodyText size="xs" color="subtle" numberOfLines={1}>
+                    {option.description}
+                  </BodyText>
+                ) : null}
+              </View>
+            ))}
+          </ScrollView>
+        ) : null}
+        <PromptInput.Textarea
+          {...props}
+          {...({
+            onKeyDown,
+            onSelectionChange: ({
+              nativeEvent
+            }: {
+              nativeEvent: { selection: { start: number; end: number } };
+            }) => {
+              selectionRef.current = nativeEvent.selection;
+              track();
+            }
+          } as object)}
+          onBlur={() => setWord(undefined)}
+        />
+      </>
+    );
+  }
 
   // Focus stays in the text box, so the menu never adapts to a sheet.
   return (

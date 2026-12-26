@@ -99,6 +99,10 @@ const StateRow = ({ active, before, direction, children }: StateRowProps) => {
     <XStack
       gridColumn="1"
       gridRow="1"
+      // Native has no grid cell to share: only the shown state takes up room.
+      {...(!isWeb && !active
+        ? { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }
+        : {})}
       gap="2xl"
       alignItems="center"
       justifyContent="center"

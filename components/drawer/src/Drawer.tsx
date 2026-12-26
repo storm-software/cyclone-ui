@@ -37,7 +37,7 @@ import type {
 } from "@cyclone-ui/sheet";
 import { Sheet } from "@cyclone-ui/sheet";
 import type { GetProps } from "@tamagui/core";
-import { styled, useMedia } from "@tamagui/core";
+import { isWeb, styled, useMedia } from "@tamagui/core";
 import { withStaticProperties } from "@tamagui/helpers";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { FC, ReactNode } from "react";
@@ -315,7 +315,8 @@ const DrawerContent: FC<DrawerContentProps> = ({ children, ...props }) => {
 const DrawerTitle = styled(Sheet.Heading, {
   displayName: "DrawerTitle",
   fontSize: "2xl",
-  lineHeight: "lg",
+  // Native clips a wrapped title to its line height.
+  lineHeight: isWeb ? "lg" : "2xl",
   fontWeight: "semibold"
 });
 

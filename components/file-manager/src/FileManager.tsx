@@ -25,6 +25,7 @@ import { Breadcrumb } from "@cyclone-ui/breadcrumb";
 import { ActionButtons, Button } from "@cyclone-ui/button";
 import { Empty } from "@cyclone-ui/empty";
 import { Field } from "@cyclone-ui/field";
+import { pickNativeFiles } from "@cyclone-ui/file-picker/pickNativeFiles";
 import { useFilePicker } from "@cyclone-ui/file-picker/useFilePicker";
 import { FileViewerDialog } from "@cyclone-ui/file-viewer-dialog";
 import { Form } from "@cyclone-ui/form";
@@ -404,6 +405,10 @@ const ConfirmDialog = ({
 const FocusFirstField = () => {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
+    // On native it would open the keyboard over the dialog.
+    if (!isWeb) {
+      return;
+    }
     ref.current
       ?.closest('[role="dialog"], dialog')
       ?.querySelector<HTMLElement>("input:not([disabled])")
@@ -895,7 +900,7 @@ export const FileManager = ({
           <View render="section" gap="2xl" aria-label="Folders">
             <SectionHeading count={subfolders.length}>Folders</SectionHeading>
             <View
-              display="grid"
+              display={isWeb ? "grid" : "flex"}
               gridTemplateColumns="repeat(auto-fill, minmax(200px, 1fr))"
               gap="2xl">
               {subfolders.map(folder => (
@@ -1044,7 +1049,12 @@ export const FileManager = ({
                   size="sm"
                   flexGrow={0}
                   aria-label="Upload"
-                  onPress={onOpen}>
+                  onPress={
+                    isWeb
+                      ? onOpen
+                      : () =>
+                          void pickNativeFiles().then(startUpload, showError)
+                  }>
                   <Button.Icon>
                     <Upload />
                   </Button.Icon>

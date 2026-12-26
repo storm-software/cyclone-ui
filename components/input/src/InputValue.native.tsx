@@ -88,10 +88,12 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
       enterKeyHint,
       returnKeyType,
       onKeyDown,
-      render: _render,
+      render,
       inputMode,
       ...rest
     } = inProps;
+    // `render="textarea"` is what makes the web's a text area.
+    const multiline = type === "textarea" || render === "textarea";
     const disabled = inProps.disabled ?? contextDisabled;
     const readOnly = inProps.readOnly ?? contextReadOnly;
     const name = inProps.name ?? behaviorName ?? contextName;
@@ -146,32 +148,48 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
       numberOfLines: rows ?? rest.numberOfLines
     } as Mutable<ComponentProps<typeof BaseInputValue>>;
 
-    if (type === "textarea") {
+    if (multiline) {
       finalProps.multiline = true;
       // Android centers the text of a tall input.
       finalProps.textAlignVertical = "top";
     }
 
     if (onKeyDown) {
+      // Handlers are written for the web's event. React Native can't cancel a
+      // key, so `preventDefault` only marks the event for other handlers.
+      const keyDown = (key: string) => {
+        const event = {
+          key,
+          type: "keydown",
+          altKey: false,
+          ctrlKey: false,
+          metaKey: false,
+          shiftKey: false,
+          defaultPrevented: false,
+          currentTarget: ref.current,
+          target: ref.current,
+          nativeEvent: { key, isComposing: false },
+          preventDefault: () => {
+            event.defaultPrevented = true;
+          },
+          stopPropagation: () => {}
+        };
+        onKeyDown(event as any);
+      };
+
       finalProps.onKeyPress = (e: TextInputKeyPressEvent) => {
         const { key } = e.nativeEvent;
         if (
           key === "Backspace" ||
-          (type === "textarea" && key === "Enter") ||
+          (multiline && key === "Enter") ||
           key.length === 1
         ) {
-          onKeyDown({
-            key,
-            type: "keydown"
-          } as any);
+          keyDown(key);
         }
       };
 
       finalProps.onSubmitEditing = (_e: TextInputSubmitEditingEvent) => {
-        onKeyDown({
-          key: "Enter",
-          type: "keydown"
-        } as any);
+        keyDown("Enter");
       };
     }
 

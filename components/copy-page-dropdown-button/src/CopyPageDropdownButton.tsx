@@ -31,8 +31,9 @@ import {
   LanguageMarkdown,
   OpenAI
 } from "@cyclone-ui/icons";
-import { View } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import type { JSX, ReactNode } from "react";
+import { Linking } from "react-native";
 
 export type CopyPageDropdownButtonProps = Omit<
   DropdownButtonProps,
@@ -40,7 +41,8 @@ export type CopyPageDropdownButtonProps = Omit<
 > & {
   /**
    * The URL of the page's Markdown source: the main button copies it, "View
-   * as Markdown" opens it, and the AI chats are asked to read it
+   * as Markdown" opens it, and the AI chats are asked to read it. On native it
+   * must be absolute.
    */
   markdownUrl: string;
 };
@@ -135,13 +137,16 @@ export const CopyPageDropdownButton = ({
               and class replay CopyButton's label fade, which only finds direct
               `Button.Text` children. */}
               <View display="grid">
-                <Button.Text
-                  gridColumn="1"
-                  gridRow="1"
-                  opacity={0}
-                  aria-hidden={true}>
-                  Copy page
-                </Button.Text>
+                {/* Native has no grid, where this would take a second line. */}
+                {isWeb && (
+                  <Button.Text
+                    gridColumn="1"
+                    gridRow="1"
+                    opacity={0}
+                    aria-hidden={true}>
+                    Copy page
+                  </Button.Text>
+                )}
                 <Button.Text
                   key={String(copied)}
                   gridColumn="1"
@@ -157,13 +162,16 @@ export const CopyPageDropdownButton = ({
       )}
       onValueChange={value => {
         const target = TARGETS.find(item => item.value === value);
-        if (target) {
+        if (target && isWeb) {
           // The chats fetch the page themselves, so it must be absolute.
           window.open(
             target.href(new URL(markdownUrl, window.location.href).href),
             "_blank",
             "noopener,noreferrer"
           );
+        } else if (target) {
+          // An app has no page to resolve a relative `markdownUrl` against.
+          void Linking.openURL(target.href(markdownUrl)).catch(() => {});
         }
       }}
       items={TARGETS.map(target => (

@@ -25,9 +25,10 @@ import { ActionButtons } from "@cyclone-ui/button";
 import { Close, Console, Diff, Menu } from "@cyclone-ui/icons";
 import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import { ScrollView } from "@cyclone-ui/scroll-view";
-import { useMedia, View } from "@tamagui/core";
+import { isWeb, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import { useEffect, useRef, useState } from "react";
+import { Keyboard } from "react-native";
 import { Changes } from "./Changes";
 import { ThreadComposer } from "./Composer";
 import { DevicesDialog } from "./Devices";
@@ -55,7 +56,6 @@ import { groupAgentThreads, readSaved, updateSaved } from "./utils";
 
 const SIDEBAR_WIDTH = 300;
 const CHANGES_WIDTH = 460;
-const TERMINAL_HEIGHT = 280;
 // The new thread page's key in the drafts; threads use their ids.
 const NEW_THREAD = "\0new";
 
@@ -427,7 +427,11 @@ export const AgentThreads = (props: AgentThreadsProps) => {
               <ThreadHeader
                 thread={active}
                 terminalOpen={terminalOpen}
-                onToggleTerminal={() => setTerminalOpen(!terminalOpen)}
+                onToggleTerminal={() => {
+                  // The terminal opens where the keyboard is.
+                  if (!isWeb) Keyboard.dismiss();
+                  setTerminalOpen(!terminalOpen);
+                }}
                 changesOpen={changesOpen}
                 onToggleChanges={() => setChangesOpen(!changesOpen)}
                 onOpenSidebar={() => setSidebarOpen(true)}
@@ -445,9 +449,11 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                   <View
                     width="100%"
                     maxWidth={820}
-                    maxHeight="65%"
                     alignSelf="center"
-                    flexShrink={0}
+                    // Native counts the open keyboard as part of the composer.
+                    {...(isWeb
+                      ? { maxHeight: "65%", flexShrink: 0 }
+                      : { minHeight: 0, flexShrink: 1 })}
                     gap="xl"
                     paddingHorizontal="4xl"
                     paddingBottom="3xl"
@@ -470,20 +476,11 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                     />
                   </View>
                   {terminalOpen ? (
-                    <View
-                      role="region"
-                      aria-label="Terminal"
-                      height={TERMINAL_HEIGHT}
-                      maxHeight="50%"
-                      flexShrink={0}
-                      borderTopWidth={1}
-                      borderTopColor="hairline">
-                      <TerminalPanel
-                        key={active.id}
-                        thread={active}
-                        onClose={() => setTerminalOpen(false)}
-                      />
-                    </View>
+                    <TerminalPanel
+                      key={`terminal-${active.id}`}
+                      thread={active}
+                      onClose={() => setTerminalOpen(false)}
+                    />
                   ) : null}
                 </>
               ) : (

@@ -448,7 +448,8 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
   /**
    * The `localStorage` key that unsent text and the settings of the last new
    * thread are saved under, so both survive a reload. Attached files are not
-   * saved. Without it, nothing is.
+   * saved. Without it, nothing is, and nor is anything on native, which has no
+   * `localStorage`.
    */
   storageKey?: string;
   /**

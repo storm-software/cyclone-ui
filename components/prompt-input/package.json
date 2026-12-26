@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/attachment": "workspace:*",
     "@cyclone-ui/button": "workspace:*",
+    "@cyclone-ui/file-picker": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@tamagui/core": "catalog:",

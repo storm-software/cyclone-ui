@@ -23,7 +23,7 @@ import { Button } from "@cyclone-ui/button";
 import type { EmptyProps } from "@cyclone-ui/empty";
 import { Empty } from "@cyclone-ui/empty";
 import { ArrowDown, Download } from "@cyclone-ui/icons";
-import { ScrollView } from "@cyclone-ui/scroll-view";
+import { ScrollView, useNativeFollowEnd } from "@cyclone-ui/scroll-view";
 import { isWeb } from "@tamagui/constants";
 import type { TamaguiElement, ViewProps } from "@tamagui/core";
 import { View, withStaticProperties } from "@tamagui/core";
@@ -121,6 +121,7 @@ export type ChatContentProps = ViewProps;
  * are until they scroll back down or press `Chat.ScrollButton`. Without
  * `scrollAnchor` rows it opens at the end, like a team chat; pass
  * `flexGrow={1} justifyContent="flex-end"` to keep a short one at the bottom.
+ * On native it always opens at the end and follows it.
  */
 const ChatContent = forwardRef<TamaguiElement, ChatContentProps>(
   ({ children, ...props }, forwardedRef) => {
@@ -129,8 +130,10 @@ const ChatContent = forwardRef<TamaguiElement, ChatContentProps>(
     const logRef = useRef<HTMLElement>(null);
     const roomRef = useRef<HTMLElement>(null);
 
-    // ponytail: web only. On native the transcript is a plain ScrollView;
-    // follow the end with onContentSizeChange if a native app needs it.
+    // ponytail: on native the transcript opens at the end and follows it; it
+    // doesn't scroll a new turn near the top.
+    const followProps = useNativeFollowEnd(viewportRef, setAtEnd);
+
     useLayoutEffect(() => {
       const scroller = viewportRef.current;
       const content = logRef.current;
@@ -214,6 +217,7 @@ const ChatContent = forwardRef<TamaguiElement, ChatContentProps>(
     return (
       <ScrollView
         ref={viewportRef as never}
+        {...followProps}
         size="lg"
         flex={1}
         minHeight={0}
@@ -301,7 +305,7 @@ const ChatScrollButton = forwardRef<TamaguiElement, ChatScrollButtonProps>(
           pointerEvents={atEnd ? "none" : "auto"}
           // `inert` is not typed on View; it keeps the hidden button out of
           // the tab order and the accessibility tree.
-          {...(atEnd ? { inert: true } : {})}>
+          {...(atEnd ? { [isWeb ? "inert" : "aria-hidden"]: true } : {})}>
           <Button
             ref={forwardedRef}
             circular={true}
@@ -313,7 +317,11 @@ const ChatScrollButton = forwardRef<TamaguiElement, ChatScrollButtonProps>(
             onPress={event => {
               onPress?.(event);
               const scroller = viewportRef.current;
-              if (scroller) {
+              if (!isWeb) {
+                (
+                  scroller as unknown as { scrollToEnd: () => void } | null
+                )?.scrollToEnd();
+              } else if (scroller) {
                 setFollowing(true);
                 scroller.scroll({
                   top: scroller.scrollHeight,

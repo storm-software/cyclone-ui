@@ -27,6 +27,7 @@ import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import { Drawer } from "@cyclone-ui/drawer";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
+import { pickNativeFiles } from "@cyclone-ui/file-picker/pickNativeFiles";
 import { Heading3Text } from "@cyclone-ui/heading-text";
 import {
   Alert,
@@ -570,8 +571,9 @@ const Body = ({
 }: ChangeTicketBaseProps) => {
   const now = useNow();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  // Picking files opens the browser's file dialog, so only the web has it.
-  const canAttach = isWeb && Boolean(onAttach);
+  const attach = (files: File[]) => {
+    if (files.length > 0) onAttach?.(files);
+  };
   const linkable = linkOptions.filter(
     option =>
       option.reference !== ticketId &&
@@ -657,16 +659,24 @@ const Body = ({
         </BodyText>
       ) : null}
 
-      {attachments.length > 0 || canAttach ? (
+      {attachments.length > 0 || onAttach ? (
         <Section
           title="Attachments"
           action={
-            canAttach ? (
+            onAttach ? (
               <Button
                 variant="ghost"
                 size="sm"
                 flexGrow={0}
-                onPress={() => fileInputRef.current?.click()}>
+                onPress={() => {
+                  if (isWeb) {
+                    fileInputRef.current?.click();
+                  } else {
+                    // ponytail: a file that can't be read is left out; report
+                    // it once the ticket has somewhere to show errors.
+                    void pickNativeFiles().then(attach, () => {});
+                  }
+                }}>
                 <Button.Icon>
                   <Paperclip />
                 </Button.Icon>
@@ -674,7 +684,7 @@ const Body = ({
               </Button>
             ) : null
           }>
-          {canAttach ? (
+          {isWeb && onAttach ? (
             <input
               ref={fileInputRef}
               type="file"
@@ -683,8 +693,7 @@ const Body = ({
               style={{ display: "none" }}
               tabIndex={-1}
               onChange={event => {
-                const files = Array.from(event.currentTarget.files ?? []);
-                if (files.length > 0) onAttach?.(files);
+                attach(Array.from(event.currentTarget.files ?? []));
                 // The same file can be picked again after it is removed.
                 event.currentTarget.value = "";
               }}
@@ -877,7 +886,7 @@ export const ChangeTicketDrawer = ({
               target.focus();
             }
           }
-        } as object)}>
+        })}>
         <Drawer.Content>
           <Drawer.Header closable={true}>
             <Reference

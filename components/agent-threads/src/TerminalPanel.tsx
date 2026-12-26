@@ -21,7 +21,8 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import { Close } from "@cyclone-ui/icons";
 import { InputValue } from "@cyclone-ui/input/InputValue";
-import { ScrollView } from "@cyclone-ui/scroll-view";
+import { useKeyboardOverlap } from "@cyclone-ui/prompt-input";
+import { ScrollView, useNativeFollowEnd } from "@cyclone-ui/scroll-view";
 import { Terminal } from "@cyclone-ui/terminal";
 import type { TamaguiElement } from "@tamagui/core";
 import { isWeb, View } from "@tamagui/core";
@@ -36,6 +37,7 @@ import {
 } from "./parts";
 import type { AgentThread } from "./types";
 
+const TERMINAL_HEIGHT = 280;
 const NO_COMMANDS: NonNullable<AgentThread["terminal"]> = [];
 
 /**
@@ -64,6 +66,12 @@ export const TerminalPanel = ({
     const scroller = scrollRef.current as HTMLElement | null;
     if (isWeb && scroller) scroller.scrollTop = scroller.scrollHeight;
   }, [commands]);
+  const followProps = useNativeFollowEnd(scrollRef);
+
+  // Lifts the panel over the composer while the keyboard would cover its input.
+  const rootRef = useRef<TamaguiElement>(null);
+  const [focused, setFocused] = useState(false);
+  const keyboardOverlap = useKeyboardOverlap(rootRef);
 
   const send = async () => {
     const line = text;
@@ -106,7 +114,20 @@ export const TerminalPanel = ({
   };
 
   return (
-    <>
+    <View
+      ref={rootRef}
+      role="region"
+      aria-label="Terminal"
+      height={TERMINAL_HEIGHT}
+      maxHeight="50%"
+      flexShrink={0}
+      borderTopWidth={1}
+      borderTopColor="hairline"
+      // Not a transform: gaining one moves the input to another native parent,
+      // so it loses the focus.
+      {...(focused && keyboardOverlap > 0
+        ? { top: -keyboardOverlap, backgroundColor: "canvas" }
+        : {})}>
       <PaneHeader minHeight={44}>
         <PaneTitle>Terminal</PaneTitle>
         {running ? (
@@ -118,6 +139,7 @@ export const TerminalPanel = ({
       </PaneHeader>
       <ScrollView
         ref={scrollRef as never}
+        {...followProps}
         flex={1}
         minHeight={0}
         role="log"
@@ -158,9 +180,14 @@ export const TerminalPanel = ({
           onChange={(event: CustomEvent<string>) => setText(event.detail)}
           {...(isWeb
             ? ({ autoCorrect: "off", onKeyDown: handleKeyDown } as object)
-            : { onSubmitEditing: () => void send() })}
+            : {
+                onSubmitEditing: () => void send(),
+                submitBehavior: "submit",
+                onFocus: () => setFocused(true),
+                onBlur: () => setFocused(false)
+              })}
         />
       </View>
-    </>
+    </View>
   );
 };
