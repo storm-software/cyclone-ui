@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Submit Button
 
+## [0.0.121](https://github.com/storm-software/cyclone-ui/releases/tag/submit-button%400.0.121) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.188**
+- Updated **icons** to **v0.0.180**
+
 ## [0.0.120](https://github.com/storm-software/cyclone-ui/releases/tag/submit-button%400.0.120) (12/25/2026)
 
 ### Updated Dependencies

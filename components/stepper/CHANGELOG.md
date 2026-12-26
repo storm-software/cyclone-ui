@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Stepper
 
+## [0.3.189](https://github.com/storm-software/cyclone-ui/releases/tag/stepper%400.3.189) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.175**
+- Updated **icons** to **v0.0.180**
+- Updated **next-button** to **v0.5.188**
+- Updated **number-text** to **v0.5.174**
+- Updated **previous-button** to **v0.5.188**
+
 ## [0.3.188](https://github.com/storm-software/cyclone-ui/releases/tag/stepper%400.3.188) (12/25/2026)
 
 ### Updated Dependencies

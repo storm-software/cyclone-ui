@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.191](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.191) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.174**
+- Updated **button** to **v0.6.188**
+- Updated **icons** to **v0.0.180**
+- Updated **sheet** to **v0.0.190**
+
 ## [0.1.190](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.190) (12/25/2026)
 
 ### Updated Dependencies

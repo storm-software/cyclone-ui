@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/toggle",
-  "version": "0.0.175",
+  "version": "0.0.176",
   "private": false,
   "description": "A clickable toggle component that exists in either an \"on\" or \"off\" state, with the Container variants (primary, secondary, tertiary, quaternary, outlined) drawn on its indicator, shadow styles and various styles and sizes.",
   "repository": {

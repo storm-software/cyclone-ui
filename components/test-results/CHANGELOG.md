@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Test Results
 
+## [0.0.83](https://github.com/storm-software/cyclone-ui/releases/tag/test-results%400.0.83) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.174**
+- Updated **code-block** to **v0.6.190**
+- Updated **icons** to **v0.0.180**
+- Updated **progress** to **v0.5.174**
+- Updated **trace** to **v0.0.83**
+- Updated **visually-hidden** to **v0.5.174**
+
 ## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/test-results%400.0.82) (12/25/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Kanban Board
 
+## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.50) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.121**
+- Updated **body-text** to **v0.5.174**
+- Updated **change-ticket** to **v0.0.50**
+- Updated **icons** to **v0.0.180**
+- Updated **scroll-view** to **v0.5.185**
+- Updated **tooltip** to **v0.5.186**
+
 ## [0.0.49](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.49) (12/25/2026)
 
 ### Updated Dependencies

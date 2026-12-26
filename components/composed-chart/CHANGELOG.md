@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Composed Chart
 
+## [0.0.146](https://github.com/storm-software/cyclone-ui/releases/tag/composed-chart%400.0.146) (12/25/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.146**
+
 ## [0.0.145](https://github.com/storm-software/cyclone-ui/releases/tag/composed-chart%400.0.145) (12/25/2026)
 
 ### Updated Dependencies

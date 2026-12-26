@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.192](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.192) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.188**
+- Updated **field** to **v0.5.192**
+- Updated **form** to **v0.9.180**
+- Updated **helpers** to **v0.3.177**
+- Updated **icons** to **v0.0.180**
+- Updated **submit-button** to **v0.0.121**
+
 ## [0.6.191](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.191) (12/25/2026)
 
 ### Updated Dependencies

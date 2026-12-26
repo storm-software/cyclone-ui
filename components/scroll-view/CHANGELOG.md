@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Scroll View
 
+## [0.5.185](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.185) (12/25/2026)
+
+### Bug Fixes
+
+- **monorepo:** Update block components to render on mobile ([e39366d75](https://github.com/storm-software/cyclone-ui/commit/e39366d75))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.177**
+- Updated **icons** to **v0.0.180**
+
 ## [0.5.184](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.184) (12/25/2026)
 
 ### Updated Dependencies
