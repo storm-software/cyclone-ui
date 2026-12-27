@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Color Picker
 
+## [0.0.181](https://github.com/storm-software/cyclone-ui/releases/tag/color-picker%400.0.181) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **color-area** to **v0.0.160**
+- Updated **color-swatches** to **v0.0.53**
+- Updated **field** to **v0.5.194**
+- Updated **form** to **v0.9.181**
+- Updated **helpers** to **v0.3.178**
+- Updated **icons** to **v0.0.182**
+- Updated **input** to **v0.6.194**
+- Updated **popover** to **v0.5.193**
+- Updated **toggle-group** to **v0.0.178**
+
 ## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/color-picker%400.0.180) (12/26/2026)
 
 ### Updated Dependencies

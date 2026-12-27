@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Avatar
 
+## [0.0.123](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.123) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.190**
+- Updated **body-text** to **v0.5.175**
+- Updated **button** to **v0.6.190**
+- Updated **icons** to **v0.0.182**
+- Updated **link** to **v0.5.188**
+- Updated **modal** to **v0.0.160**
+- Updated **popover** to **v0.5.193**
+- Updated **slider** to **v0.0.190**
+- Updated **spinner** to **v0.5.175**
+
 ## [0.0.122](https://github.com/storm-software/cyclone-ui/releases/tag/avatar%400.0.122) (12/26/2026)
 
 ### Updated Dependencies
