@@ -106,6 +106,7 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
       }
     }
   }
+
   if (onFork) {
     items.push({
       id: "fork",
@@ -118,6 +119,7 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
         })
     });
   }
+
   if (onArchivedChange) {
     items.push({
       id: "archive",
@@ -126,6 +128,7 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
       onSelect: () => void run(() => onArchivedChange(thread, !thread.archived))
     });
   }
+
   if (onDelete) {
     items.push({
       id: "delete",

@@ -477,7 +477,7 @@ const CodeBlockImpl = createStyledHOC(
         style={style}>
         {isWeb && <style nonce={nonce}>{CODE_BLOCK_STYLES}</style>}
         {header}
-        {!header ? (
+        {!header && actions ? (
           <XStack
             className="cyclone-code-block-floating-actions"
             position="absolute"
@@ -485,7 +485,10 @@ const CodeBlockImpl = createStyledHOC(
             right="xl"
             zIndex="20"
             padding="xs"
-            borderRadius="button">
+            borderRadius="full"
+            // Keeps the button legible while code scrolls underneath it.
+            backgroundColor="elevated/60"
+            {...(isWeb ? { backdropFilter: "blur(8px)" } : {})}>
             {actions}
           </XStack>
         ) : null}
