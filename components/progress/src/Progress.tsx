@@ -25,7 +25,7 @@ import type {
   TamaguiElement,
   ThemeTokens
 } from "@tamagui/core";
-import { createStyledHOC, View } from "@tamagui/core";
+import { createStyledHOC, isWeb, View } from "@tamagui/core";
 import { Progress as TamaguiProgress } from "@tamagui/progress";
 import { useEffect, useRef, useState } from "react";
 
@@ -191,7 +191,8 @@ export const Progress = createStyledHOC(
         value={value}
         max={max}>
         <TamaguiProgress.Indicator
-          transition="bouncy"
+          // On native the slide never starts, which leaves the bar full.
+          transition={isWeb ? "bouncy" : null}
           backgroundColor={color}
         />
       </TamaguiProgress>
