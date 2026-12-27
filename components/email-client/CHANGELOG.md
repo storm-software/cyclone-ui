@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.88) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **chat** to **v0.0.79**
+- Updated **prompt-input** to **v0.0.87**
+- Updated **text-area** to **v0.1.195**
+
 ## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.87) (12/26/2026)
 
 ### Updated Dependencies

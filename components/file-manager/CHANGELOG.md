@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - File Manager
 
+## [0.0.80](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.80) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **data-table** to **v0.6.199**
+- Updated **file-picker** to **v0.5.197**
+- Updated **progress** to **v0.5.175**
+- Updated **table** to **v0.4.188**
+
 ## [0.0.79](https://github.com/storm-software/cyclone-ui/releases/tag/file-manager%400.0.79) (12/26/2026)
 
 ### Updated Dependencies

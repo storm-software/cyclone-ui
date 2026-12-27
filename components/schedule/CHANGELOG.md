@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.78) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **file-picker** to **v0.5.197**
+- Updated **text-area** to **v0.1.195**
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.77) (12/26/2026)
 
 ### Updated Dependencies

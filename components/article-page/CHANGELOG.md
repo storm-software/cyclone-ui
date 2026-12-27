@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Article Page
 
+## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.185) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **feedback** to **v0.0.187**
+
 ## [0.0.184](https://github.com/storm-software/cyclone-ui/releases/tag/article-page%400.0.184) (12/26/2026)
 
 ### Updated Dependencies

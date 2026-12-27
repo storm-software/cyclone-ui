@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Agent Threads
 
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.8) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **chat** to **v0.0.79**
+- Updated **prompt-input** to **v0.0.87**
+- Updated **text-area** to **v0.1.195**
+
 ## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.7) (12/26/2026)
 
 ### Updated Dependencies
