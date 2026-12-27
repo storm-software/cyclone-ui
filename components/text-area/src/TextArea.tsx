@@ -77,7 +77,9 @@ const getTextAreaFirstLineInset = (size: FormControlSize) =>
 const TextAreaFrame = styled(InputValue, {
   displayName: "TextArea",
   render: "textarea",
-  transition: "200ms",
+  // On native it would render the animation driver's view in place of the
+  // field (see `InputValue.native`).
+  ...(isWeb && { transition: "200ms" }),
   // This prevents Firefox from collapsing newline-only content.
   // @ts-ignore -- forwarded as a textarea style on web.
   whiteSpace: "pre-wrap",
