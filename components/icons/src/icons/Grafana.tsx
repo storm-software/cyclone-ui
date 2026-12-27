@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `grafana` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `grafana` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Grafana = createIcon(
   "Grafana",
@@ -121,8 +122,5 @@ export const Grafana = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f46800", active: "#a64400", inactive: "#ffad87" },
-    dark: { base: "#f46800", active: "#ffb897", inactive: "#b54b00" }
-  }
+  getBrandColor
 );

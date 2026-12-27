@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `arxiv` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `arxiv` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Arxiv = createIcon(
   "Arxiv",
@@ -121,8 +122,5 @@ export const Arxiv = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#b31b1b", active: "#7d0007", inactive: "#d6423a" },
-    dark: { base: "#b31b1b", active: "#df4b42", inactive: "#880008" }
-  }
+  getBrandColor
 );

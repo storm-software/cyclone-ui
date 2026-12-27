@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `tuta` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `tuta` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Tuta = createIcon(
   "Tuta",
@@ -121,5 +122,5 @@ export const Tuta = createIcon(
       }
     ]
   },
-  { light: { base: "#850122", active: "#590013", inactive: "#9f2737" } }
+  getBrandColor
 );

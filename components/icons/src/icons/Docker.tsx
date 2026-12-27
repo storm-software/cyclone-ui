@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `docker` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `docker` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Docker = createIcon(
   "Docker",
@@ -405,8 +406,5 @@ export const Docker = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6172ff", active: "#3b3fc9", inactive: "#8fa3ff" },
-    dark: { base: "#6172ff", active: "#9cafff", inactive: "#424ad4" }
-  }
+  getBrandColor
 );

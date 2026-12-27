@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `github-sponsors` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `github-sponsors` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const GithubSponsors = createIcon(
   "GithubSponsors",
@@ -121,8 +122,5 @@ export const GithubSponsors = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ea4aaa", active: "#ad0077", inactive: "#ff93cc" },
-    dark: { base: "#ea4aaa", active: "#ffa6d4", inactive: "#bb0f81" }
-  }
+  getBrandColor
 );

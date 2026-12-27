@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `deepseek` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `deepseek` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Deepseek = createIcon(
   "Deepseek",
@@ -167,8 +168,5 @@ export const Deepseek = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#5786fe", active: "#2b53c6", inactive: "#94b5ff" },
-    dark: { base: "#5786fe", active: "#a3c0ff", inactive: "#345dd1" }
-  }
+  getBrandColor
 );

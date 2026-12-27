@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `qubes-os` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `qubes-os` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const QubesOs = createIcon(
   "QubesOs",
@@ -121,8 +122,5 @@ export const QubesOs = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3874d8", active: "#0948a8", inactive: "#5a98ff" },
-    dark: { base: "#3874d8", active: "#6aa2ff", inactive: "#1451b2" }
-  }
+  getBrandColor
 );

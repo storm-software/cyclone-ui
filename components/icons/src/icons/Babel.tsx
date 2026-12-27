@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `babel` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `babel` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Babel = createIcon(
   "Babel",
@@ -121,8 +122,5 @@ export const Babel = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f9dc3e", active: "#ac9500", inactive: "#ffffff" },
-    dark: { base: "#f9dc3e", active: "#ffef9e", inactive: "#bba300" }
-  }
+  getBrandColor
 );

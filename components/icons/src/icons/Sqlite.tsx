@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `sqlite` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `sqlite` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Sqlite = createIcon(
   "Sqlite",
@@ -121,5 +122,5 @@ export const Sqlite = createIcon(
       }
     ]
   },
-  { light: { base: "#003b57", active: "#002538", inactive: "#194d6a" } }
+  getBrandColor
 );

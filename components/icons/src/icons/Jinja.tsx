@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `jinja` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `jinja` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Jinja = createIcon(
   "Jinja",
@@ -121,5 +122,5 @@ export const Jinja = createIcon(
       }
     ]
   },
-  { light: { base: "#7e0c1b", active: "#56000c", inactive: "#972a2f" } }
+  getBrandColor
 );

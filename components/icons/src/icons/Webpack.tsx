@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `webpack` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `webpack` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Webpack = createIcon(
   "Webpack",
@@ -121,8 +122,5 @@ export const Webpack = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#8dd6f9", active: "#4b93b4", inactive: "#ffffff" },
-    dark: { base: "#8dd6f9", active: "#c5ecff", inactive: "#58a0c2" }
-  }
+  getBrandColor
 );

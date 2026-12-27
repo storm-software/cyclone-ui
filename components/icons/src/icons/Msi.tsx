@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `msi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `msi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Msi = createIcon(
   "Msi",
@@ -121,8 +122,5 @@ export const Msi = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff0000", active: "#ae0000", inactive: "#ff8777" },
-    dark: { base: "#ff0000", active: "#ff998a", inactive: "#be0000" }
-  }
+  getBrandColor
 );

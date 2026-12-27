@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `nodejs` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `nodejs` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Nodejs = createIcon(
   "Nodejs",
@@ -121,8 +122,5 @@ export const Nodejs = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#5fa04e", active: "#2f6f1b", inactive: "#86c975" },
-    dark: { base: "#5fa04e", active: "#90d47f", inactive: "#397926" }
-  }
+  getBrandColor
 );

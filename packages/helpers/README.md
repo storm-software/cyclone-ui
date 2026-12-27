@@ -74,6 +74,8 @@ A package containing various helper utilities used in Storm Software application
 - Font size and font weight helpers for `styled.dynamic` variants
 - Form control sizes (`sm`, `md`, `lg`) and the shared form-control context
   with hooks for fields
+- Brand colors of the logos in `@cyclone-ui/icons` (`getBrandColor`,
+  `BRAND_COLORS`)
 - Color palette generators based on the OKLCH color space
 
 ## Installing

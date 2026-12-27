@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `librewolf` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `librewolf` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Librewolf = createIcon(
   "Librewolf",
@@ -121,8 +122,5 @@ export const Librewolf = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#00acff", active: "#0074ae", inactive: "#a0d6ff" },
-    dark: { base: "#00acff", active: "#a1d7ff", inactive: "#007fbe" }
-  }
+  getBrandColor
 );

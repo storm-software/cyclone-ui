@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `fossa` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `fossa` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Fossa = createIcon(
   "Fossa",
@@ -121,8 +122,5 @@ export const Fossa = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#289e6d", active: "#006b46", inactive: "#58c692" },
-    dark: { base: "#289e6d", active: "#63d09c", inactive: "#00764d" }
-  }
+  getBrandColor
 );

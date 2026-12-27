@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `dribbble` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `dribbble` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Dribbble = createIcon(
   "Dribbble",
@@ -235,8 +236,5 @@ export const Dribbble = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ea4c89", active: "#af005a", inactive: "#ff90b3" },
-    dark: { base: "#ea4c89", active: "#ffa3be", inactive: "#bb1763" }
-  }
+  getBrandColor
 );

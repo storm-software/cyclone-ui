@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `opensuse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `opensuse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Opensuse = createIcon(
   "Opensuse",
@@ -121,8 +122,5 @@ export const Opensuse = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#73ba25", active: "#497e00", inactive: "#9fe95e" },
-    dark: { base: "#73ba25", active: "#9fe95d", inactive: "#508a00" }
-  }
+  getBrandColor
 );

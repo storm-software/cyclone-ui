@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-jsx` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `language-jsx` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const LanguageJsx = createIcon(
   "LanguageJsx",
@@ -293,8 +294,5 @@ export const LanguageJsx = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#61dafb", active: "#0097b5", inactive: "#feffff" },
-    dark: { base: "#61dafb", active: "#b6eeff", inactive: "#15a4c4" }
-  }
+  getBrandColor
 );

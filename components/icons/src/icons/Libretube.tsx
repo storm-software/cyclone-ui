@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `libretube` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `libretube` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Libretube = createIcon(
   "Libretube",
@@ -121,8 +122,5 @@ export const Libretube = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff9699", active: "#bc5a5f", inactive: "#ffe4e3" },
-    dark: { base: "#ff9699", active: "#ffcdcd", inactive: "#c9666a" }
-  }
+  getBrandColor
 );

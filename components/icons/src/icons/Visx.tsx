@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `visx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `visx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Visx = createIcon(
   "Visx",
@@ -121,8 +122,5 @@ export const Visx = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff1231", active: "#af001c", inactive: "#ff8a83" },
-    dark: { base: "#ff1231", active: "#ff9c95", inactive: "#bf001f" }
-  }
+  getBrandColor
 );

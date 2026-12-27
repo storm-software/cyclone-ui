@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `argo` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `argo` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Argo = createIcon(
   "Argo",
@@ -121,8 +122,5 @@ export const Argo = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ef7b4d", active: "#b2440c", inactive: "#ffbba1" },
-    dark: { base: "#ef7b4d", active: "#ffbda5", inactive: "#be4f1d" }
-  }
+  getBrandColor
 );

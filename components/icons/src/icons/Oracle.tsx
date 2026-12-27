@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `oracle` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `oracle` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Oracle = createIcon(
   "Oracle",
@@ -121,8 +122,5 @@ export const Oracle = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f80000", active: "#a90000", inactive: "#ff7e6d" },
-    dark: { base: "#f80000", active: "#ff9080", inactive: "#b80000" }
-  }
+  getBrandColor
 );

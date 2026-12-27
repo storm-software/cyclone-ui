@@ -34,7 +34,8 @@ export interface AIUsageLimit {
   label: string;
   /**
    * Shown before the label, such as the model's logo from `@cyclone-ui/icons`
-   * (`Claude`, `Gemini`) or `Wallet` for a spend cap.
+   * (`Claude`, `Gemini`) or `Wallet` for a spend cap. A logo is painted in its
+   * brand color.
    */
   icon?: ComponentType<IconProps>;
   /** How much of the limit this period has used. */
@@ -61,7 +62,7 @@ export interface AIUsageProvider {
   name: string;
   /**
    * The provider's logo, such as `Anthropic` or `OpenAI` from
-   * `@cyclone-ui/icons`, shown in its tab and before its name.
+   * `@cyclone-ui/icons`, shown in its brand color in its tab and before its name.
    */
   icon?: ComponentType<IconProps>;
   /** Shown after the name under the title, such as `Team plan`. */
@@ -101,12 +102,14 @@ const LabelIcon = ({
     aria-hidden={true}
     size={size}
     color="currentColor"
+    brandColor={true}
     animated={false}
     variant="filled"
   />
 );
 
-// An optional icon before a label, in the label's color.
+// An optional icon before a label: a logo in its brand color, others in the
+// label's color.
 const Label = ({
   icon,
   size,

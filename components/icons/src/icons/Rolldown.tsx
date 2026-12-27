@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `rolldown` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `rolldown` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Rolldown = createIcon(
   "Rolldown",
@@ -121,8 +122,5 @@ export const Rolldown = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff4100", active: "#ae2900", inactive: "#ff9c83" },
-    dark: { base: "#ff4100", active: "#ffad98", inactive: "#be2e00" }
-  }
+  getBrandColor
 );

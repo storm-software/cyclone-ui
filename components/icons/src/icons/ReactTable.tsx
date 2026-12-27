@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `react-table` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `react-table` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ReactTable = createIcon(
   "ReactTable",
@@ -121,8 +122,5 @@ export const ReactTable = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff4154", active: "#b9002c", inactive: "#ff9d9c" },
-    dark: { base: "#ff4154", active: "#ffafad", inactive: "#ca0031" }
-  }
+  getBrandColor
 );

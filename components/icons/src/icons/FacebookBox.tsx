@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `facebook-box` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `facebook-box` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const FacebookBox = createIcon(
   "FacebookBox",
@@ -167,8 +168,5 @@ export const FacebookBox = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0866ff", active: "#0042b0", inactive: "#5894ff" },
-    dark: { base: "#0866ff", active: "#689eff", inactive: "#0049c0" }
-  }
+  getBrandColor
 );

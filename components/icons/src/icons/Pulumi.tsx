@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pulumi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pulumi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pulumi = createIcon(
   "Pulumi",
@@ -121,8 +122,5 @@ export const Pulumi = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#8a3391", active: "#65046c", inactive: "#a951b0" },
-    dark: { base: "#8a3391", active: "#b158b7", inactive: "#6c1073" }
-  }
+  getBrandColor
 );

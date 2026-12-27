@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `vite-variant` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `vite-variant` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ViteVariant = createIcon(
   "ViteVariant",
@@ -121,8 +122,5 @@ export const ViteVariant = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#9135ff", active: "#6500bb", inactive: "#aa7cff" },
-    dark: { base: "#9135ff", active: "#b189ff", inactive: "#6e00cc" }
-  }
+  getBrandColor
 );

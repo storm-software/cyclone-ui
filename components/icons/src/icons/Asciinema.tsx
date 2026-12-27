@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `asciinema` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `asciinema` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Asciinema = createIcon(
   "Asciinema",
@@ -121,8 +122,5 @@ export const Asciinema = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#d40000", active: "#900000", inactive: "#fc4233" },
-    dark: { base: "#d40000", active: "#ff5747", inactive: "#9d0000" }
-  }
+  getBrandColor
 );

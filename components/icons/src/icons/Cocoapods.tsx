@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `cocoapods` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `cocoapods` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Cocoapods = createIcon(
   "Cocoapods",
@@ -121,8 +122,5 @@ export const Cocoapods = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ee3322", active: "#a80900", inactive: "#ff806e" },
-    dark: { base: "#ee3322", active: "#ff9281", inactive: "#b80b00" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `whitesource` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `whitesource` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Whitesource = createIcon(
   "Whitesource",
@@ -121,5 +122,5 @@ export const Whitesource = createIcon(
       }
     ]
   },
-  { light: { base: "#161d4e", active: "#090c3c", inactive: "#212b5d" } }
+  getBrandColor
 );

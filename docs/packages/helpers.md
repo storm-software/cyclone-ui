@@ -30,8 +30,10 @@ The root entry point re-exports every module. Each module also has its own subpa
 | Import path | Contents |
 | --- | --- |
 | `@cyclone-ui/helpers` | All exports below |
+| `@cyclone-ui/helpers/brand-colors` | `BRAND_COLORS` |
 | `@cyclone-ui/helpers/form-control` | Form-control context and hooks |
 | `@cyclone-ui/helpers/form-size` | Form-control size helpers |
+| `@cyclone-ui/helpers/get-brand-color` | `getBrandColor` |
 | `@cyclone-ui/helpers/get-button-sized` | `getButtonSized` |
 | `@cyclone-ui/helpers/get-colors` | Color palette helpers |
 | `@cyclone-ui/helpers/get-font-sized` | Font size helpers |
@@ -161,6 +163,21 @@ Palette keys: `surrounding`, `analogous`, `triadic`, `tetradic`, `complementary`
 
 Related types: `LCHColor`, `ColorScientificPaletteRecord`, `ColorStylePaletteRecord`, `DefaultStatusColorTheme`.
 
+## Brand colors
+
+`getBrandColor(name, options?)` returns the color of a product or company, such as `getBrandColor("Claude", { theme: useThemeName() })`. `name` is the component name of its [icon](../design-system/icons/index.md#brand-color).
+
+| Option | Type | Purpose |
+| --- | --- | --- |
+| `theme` | `string` | A theme name. Names that start with `light` are light, all others are dark. The default is `"light"`. |
+| `shade` | `"base" \| "active" \| "inactive"` | The color itself, or the shade that stands out more (`active`) or less (`inactive`). The default is `"base"`. |
+
+It returns a hex color. For a brand with no color that can be seen in the theme, such as GitHub's black, it returns the `ink`, `ink-active`, or `ink-inactive` theme key.
+
+`BRAND_COLORS` holds the shades of every brand by name and mode. It is generated from [`brand-colors.json`](../../components/icons/brand-colors.json) with the icons (`pnpm --filter @cyclone-ui/icons generate`).
+
+Types: `BrandName`, `BrandColors`, `BrandColorShades`, `GetBrandColorOptions`.
+
 ## Form-control context
 
 A `Field` shares state with the control inside it. Controls read this state with `useFormControl()`. The state holds plain values and callbacks. It does not depend on a form-state library.
@@ -191,7 +208,7 @@ Types:
 
 ## Tests
 
-The package has tests for form sizes (`test/form-size.spec.ts`) and token values (`test/token-value.spec.ts`).
+The package has tests for brand colors (`test/get-brand-color.spec.ts`), form sizes (`test/form-size.spec.ts`) and token values (`test/token-value.spec.ts`).
 
 ```bash
 pnpm nx test helpers

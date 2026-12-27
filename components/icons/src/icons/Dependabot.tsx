@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `dependabot` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `dependabot` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Dependabot = createIcon(
   "Dependabot",
@@ -121,8 +122,5 @@ export const Dependabot = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#025e8c", active: "#003d5e", inactive: "#2c79a9" },
-    dark: { base: "#025e8c", active: "#3480b0", inactive: "#004467" }
-  }
+  getBrandColor
 );

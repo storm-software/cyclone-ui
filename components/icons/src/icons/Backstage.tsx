@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `backstage` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `backstage` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Backstage = createIcon(
   "Backstage",
@@ -121,8 +122,5 @@ export const Backstage = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#9bf0e1", active: "#52a79a", inactive: "#ffffff" },
-    dark: { base: "#9bf0e1", active: "#b6fff2", inactive: "#61b5a8" }
-  }
+  getBrandColor
 );

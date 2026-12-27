@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `heroku` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `heroku` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Heroku = createIcon(
   "Heroku",
@@ -121,5 +122,5 @@ export const Heroku = createIcon(
       }
     ]
   },
-  { light: { base: "#430098", active: "#2b0066", inactive: "#5426af" } }
+  getBrandColor
 );

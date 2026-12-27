@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { Anthropic, OpenAI } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { Fragment, useState } from "react";
@@ -26,6 +27,7 @@ import { ModelSelector } from "./ModelSelector";
 const PROVIDERS = [
   {
     name: "OpenAI",
+    icon: <OpenAI brandColor={true} />,
     models: [
       { id: "gpt-5", name: "GPT-5", description: "Best for multi-step work" },
       {
@@ -37,6 +39,7 @@ const PROVIDERS = [
   },
   {
     name: "Anthropic",
+    icon: <Anthropic brandColor={true} />,
     models: [
       {
         id: "claude-sonnet-4-5",
@@ -52,7 +55,9 @@ const PROVIDERS = [
   }
 ];
 
-const MODELS = PROVIDERS.flatMap(provider => provider.models);
+const MODELS = PROVIDERS.flatMap(({ icon, models }) =>
+  models.map(model => ({ ...model, icon }))
+);
 
 const EFFORTS = [
   { id: "low", name: "Low" },
@@ -72,14 +77,16 @@ const ModelMenu = (props: ModelSelectorProps) => {
         setModel(value);
         props.onValueChange?.(value);
       }}>
-      <ModelSelector.Trigger aria-label={`Model: ${current.name}`}>
+      <ModelSelector.Trigger
+        aria-label={`Model: ${current.name}`}
+        icon={current.icon}>
         {current.name}
       </ModelSelector.Trigger>
       <ModelSelector.Content>
         {PROVIDERS.map((provider, index) => (
           <Fragment key={provider.name}>
             {index > 0 && <ModelSelector.Separator />}
-            <ModelSelector.Group heading={provider.name}>
+            <ModelSelector.Group heading={provider.name} icon={provider.icon}>
               {provider.models.map(item => (
                 <ModelSelector.Item
                   key={item.id}
@@ -189,6 +196,12 @@ export const Open: Story = {
     const color = (text: string) =>
       getComputedStyle(body.getByText(text)).color;
 
+    // Each provider's logo is painted in its brand color.
+    const anthropic = await body.findByRole("group", { name: "Anthropic" });
+    await expect(getComputedStyle(anthropic.querySelector("svg")!).color).toBe(
+      "rgb(217, 119, 87)"
+    );
+
     // The selected model's description is `subtle-active`, the rest
     // `subtle-inactive`.
     await body.findByText("Best for multi-step work");
@@ -240,6 +253,29 @@ export const Effort: Story = {
 export const EffortOpen: Story = {
   args: { defaultOpen: true },
   render: args => <EffortMenu {...args} />
+};
+
+/** A disabled trigger shows the logo in the inactive shade of its brand color. */
+export const Disabled: Story = {
+  render: () => (
+    <ModelSelector>
+      <ModelSelector.Trigger
+        icon={<Anthropic brandColor={true} />}
+        disabled={true}>
+        Claude Sonnet 4.5
+      </ModelSelector.Trigger>
+    </ModelSelector>
+  ),
+  play: async ({ canvasElement }) => {
+    const logo = within(canvasElement)
+      .getByRole("button", { name: "Claude Sonnet 4.5" })
+      .querySelector("svg")!;
+    await waitFor(async () =>
+      expect(["rgb(255, 166, 137)", "rgb(172, 78, 47)"]).toContain(
+        getComputedStyle(logo).color
+      )
+    );
+  }
 };
 
 export const Toolbar: Story = {

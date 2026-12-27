@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `turborepo` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `turborepo` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Turborepo = createIcon(
   "Turborepo",
@@ -121,8 +122,5 @@ export const Turborepo = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff1e56", active: "#b10036", inactive: "#ff8f96" },
-    dark: { base: "#ff1e56", active: "#ffa0a5", inactive: "#c1003c" }
-  }
+  getBrandColor
 );

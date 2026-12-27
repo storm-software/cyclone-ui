@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `llvm` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `llvm` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Llvm = createIcon(
   "Llvm",
@@ -121,5 +122,5 @@ export const Llvm = createIcon(
       }
     ]
   },
-  { light: { base: "#262d3a", active: "#151b27", inactive: "#353c4a" } }
+  getBrandColor
 );

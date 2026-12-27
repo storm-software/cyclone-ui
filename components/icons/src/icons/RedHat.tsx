@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `red-hat` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `red-hat` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const RedHat = createIcon(
   "RedHat",
@@ -121,8 +122,5 @@ export const RedHat = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ee0000", active: "#a20000", inactive: "#ff6f5e" },
-    dark: { base: "#ee0000", active: "#ff8271", inactive: "#b10000" }
-  }
+  getBrandColor
 );

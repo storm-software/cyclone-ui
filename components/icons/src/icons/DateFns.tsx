@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `date-fns` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `date-fns` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const DateFns = createIcon(
   "DateFns",
@@ -121,5 +122,5 @@ export const DateFns = createIcon(
       }
     ]
   },
-  { light: { base: "#770c56", active: "#510039", inactive: "#902a6c" } }
+  getBrandColor
 );

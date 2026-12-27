@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `keybase` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `keybase` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Keybase = createIcon(
   "Keybase",
@@ -121,8 +122,5 @@ export const Keybase = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#33a0ff", active: "#006bb7", inactive: "#9accff" },
-    dark: { base: "#33a0ff", active: "#a4d1ff", inactive: "#0075c8" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `cloudflare` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `cloudflare` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Cloudflare = createIcon(
   "Cloudflare",
@@ -121,8 +122,5 @@ export const Cloudflare = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f38020", active: "#a85300", inactive: "#ffc29b" },
-    dark: { base: "#f38020", active: "#ffc19a", inactive: "#b85b00" }
-  }
+  getBrandColor
 );

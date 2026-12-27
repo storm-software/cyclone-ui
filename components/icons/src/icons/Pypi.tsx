@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pypi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pypi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pypi = createIcon(
   "Pypi",
@@ -121,8 +122,5 @@ export const Pypi = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3775a9", active: "#054d7e", inactive: "#5896cc" },
-    dark: { base: "#3775a9", active: "#619fd5", inactive: "#125587" }
-  }
+  getBrandColor
 );

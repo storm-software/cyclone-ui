@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `jupyter` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `jupyter` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Jupyter = createIcon(
   "Jupyter",
@@ -121,8 +122,5 @@ export const Jupyter = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f37626", active: "#aa4a00", inactive: "#ffb995" },
-    dark: { base: "#f37626", active: "#ffbd9b", inactive: "#b95200" }
-  }
+  getBrandColor
 );

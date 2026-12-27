@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `dlthub` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `dlthub` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Dlthub = createIcon(
   "Dlthub",
@@ -121,8 +122,5 @@ export const Dlthub = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#59c1d5", active: "#008699", inactive: "#a3efff" },
-    dark: { base: "#59c1d5", active: "#82e9fd", inactive: "#1c91a5" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `openlayers` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `openlayers` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Openlayers = createIcon(
   "Openlayers",
@@ -121,8 +122,5 @@ export const Openlayers = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1f6b75", active: "#004750", inactive: "#408892" },
-    dark: { base: "#1f6b75", active: "#488f9a", inactive: "#004f57" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `alpine-linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `alpine-linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const AlpineLinux = createIcon(
   "AlpineLinux",
@@ -121,8 +122,5 @@ export const AlpineLinux = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0d597f", active: "#003a56", inactive: "#2f739a" },
-    dark: { base: "#0d597f", active: "#3679a1", inactive: "#00405f" }
-  }
+  getBrandColor
 );

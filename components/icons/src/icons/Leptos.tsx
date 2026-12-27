@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `leptos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `leptos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Leptos = createIcon(
   "Leptos",
@@ -121,8 +122,5 @@ export const Leptos = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ef3939", active: "#ac0014", inactive: "#ff857b" },
-    dark: { base: "#ef3939", active: "#ff978d", inactive: "#bc0017" }
-  }
+  getBrandColor
 );

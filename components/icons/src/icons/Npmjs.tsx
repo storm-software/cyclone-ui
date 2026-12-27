@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `npmjs` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `npmjs` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Npmjs = createIcon(
   "Npmjs",
@@ -167,8 +168,5 @@ export const Npmjs = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#cb3837", active: "#950012", inactive: "#f35f58" },
-    dark: { base: "#cb3837", active: "#fd6861", inactive: "#a30015" }
-  }
+  getBrandColor
 );

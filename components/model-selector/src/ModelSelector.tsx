@@ -27,7 +27,7 @@ import type {
 } from "@cyclone-ui/context-menu";
 import { ContextMenu, getContextMenuSize } from "@cyclone-ui/context-menu";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
-import { ChevronDown } from "@cyclone-ui/icons";
+import { ChevronDown, ThemeableIcon } from "@cyclone-ui/icons";
 import type { GetProps, TamaguiElement, ViewProps } from "@tamagui/core";
 import { View, withStaticProperties } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
@@ -135,16 +135,21 @@ const ModelSelectorRoot = ({
 export type ModelSelectorTriggerProps = ButtonProps & {
   /** A muted label before the selected option, such as `Effort`. */
   label?: string;
+  /**
+   * Shown first, such as the selected model's logo from `@cyclone-ui/icons`
+   * with `brandColor`. A disabled trigger shows it in its inactive shade.
+   */
+  icon?: ReactNode;
 };
 
 /**
  * A small ghost button that opens the menu: the selected option (its
- * `children`), after an optional muted `label`, and a chevron.
+ * `children`), after an optional `icon` and muted `label`, and a chevron.
  */
 const ModelSelectorTrigger = forwardRef<
   TamaguiElement,
   ModelSelectorTriggerProps
->(({ label, children, ...props }, forwardedRef) => (
+>(({ label, icon, children, ...props }, forwardedRef) => (
   <ContextMenu.Trigger asChild={true}>
     <Button
       ref={forwardedRef}
@@ -160,6 +165,7 @@ const ModelSelectorTrigger = forwardRef<
           : undefined
       }
       {...props}>
+      {icon && <Button.Icon>{icon}</Button.Icon>}
       {label && <Button.Text color="subtle">{label}</Button.Text>}
       <Button.Text>{children}</Button.Text>
       <Button.Icon>
@@ -186,11 +192,16 @@ const ModelSelectorContent = ({
 export type ModelSelectorGroupProps = ViewProps & {
   /** The group's name, such as the provider, shown above its items. */
   heading?: string;
+  /**
+   * Shown before the `heading`, such as the provider's logo from
+   * `@cyclone-ui/icons` with `brandColor`.
+   */
+  icon?: ReactNode;
 };
 
 /** Items under a heading, such as one provider's models. */
 const ModelSelectorGroup = forwardRef<TamaguiElement, ModelSelectorGroupProps>(
-  ({ heading, children, ...props }, forwardedRef) => {
+  ({ heading, icon, children, ...props }, forwardedRef) => {
     const id = useId();
     const { itemFramePaddingHorizontal, itemPaddingHorizontal } =
       getContextMenuSize(use(ModelSelectorSizeContext));
@@ -202,21 +213,30 @@ const ModelSelectorGroup = forwardRef<TamaguiElement, ModelSelectorGroupProps>(
         aria-labelledby={heading ? id : undefined}
         {...props}>
         {heading && (
-          <EyebrowText
-            id={id}
-            render="span"
+          <View
+            flexDirection="row"
+            alignItems="center"
+            gap="lg"
             // In line with the item text.
             paddingHorizontal={
               itemFramePaddingHorizontal + itemPaddingHorizontal
             }
-            paddingTop="xl"
-            paddingBottom="xl"
-            // Quieter than the item names below it.
-            fontSize={11}
-            lineHeight="16px"
-            fontWeight="normal">
-            {heading}
-          </EyebrowText>
+            paddingVertical="xl">
+            {icon && (
+              <ThemeableIcon aria-hidden={true} size="xl" color="subtle">
+                {icon}
+              </ThemeableIcon>
+            )}
+            <EyebrowText
+              id={id}
+              render="span"
+              // Quieter than the item names below it.
+              fontSize={11}
+              lineHeight="16px"
+              fontWeight="normal">
+              {heading}
+            </EyebrowText>
+          </View>
         )}
         {children}
       </View>

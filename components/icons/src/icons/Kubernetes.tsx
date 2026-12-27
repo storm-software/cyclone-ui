@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `kubernetes` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `kubernetes` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Kubernetes = createIcon(
   "Kubernetes",
@@ -246,8 +247,5 @@ export const Kubernetes = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#326ce5", active: "#063fb5", inactive: "#5c92ff" },
-    dark: { base: "#326ce5", active: "#6a9dff", inactive: "#1048be" }
-  }
+  getBrandColor
 );

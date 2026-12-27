@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `jsdelivr` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `jsdelivr` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Jsdelivr = createIcon(
   "Jsdelivr",
@@ -121,8 +122,5 @@ export const Jsdelivr = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e84d3d", active: "#af0300", inactive: "#ff8b7b" },
-    dark: { base: "#e84d3d", active: "#ff9d8e", inactive: "#bb1a11" }
-  }
+  getBrandColor
 );

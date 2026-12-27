@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `yubico` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `yubico` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Yubico = createIcon(
   "Yubico",
@@ -121,8 +122,5 @@ export const Yubico = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#84bd00", active: "#588000", inactive: "#b1ed53" },
-    dark: { base: "#84bd00", active: "#aeea4f", inactive: "#608c00" }
-  }
+  getBrandColor
 );

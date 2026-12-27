@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `proton-drive` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `proton-drive` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ProtonDrive = createIcon(
   "ProtonDrive",
@@ -121,8 +122,5 @@ export const ProtonDrive = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#eb508d", active: "#b0075d", inactive: "#ff95b7" },
-    dark: { base: "#eb508d", active: "#ffa7c2", inactive: "#bc1d66" }
-  }
+  getBrandColor
 );

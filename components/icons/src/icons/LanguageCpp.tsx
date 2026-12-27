@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-cpp` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `language-cpp` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const LanguageCpp = createIcon(
   "LanguageCpp",
@@ -155,8 +156,5 @@ export const LanguageCpp = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#00599c", active: "#003a69", inactive: "#2a74ba" },
-    dark: { base: "#00599c", active: "#317bc1", inactive: "#004073" }
-  }
+  getBrandColor
 );

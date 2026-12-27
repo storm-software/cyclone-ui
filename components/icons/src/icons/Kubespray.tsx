@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `kubespray` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `kubespray` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Kubespray = createIcon(
   "Kubespray",
@@ -121,8 +122,5 @@ export const Kubespray = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3d647f", active: "#1b425c", inactive: "#59809d" },
-    dark: { base: "#3d647f", active: "#6088a4", inactive: "#224963" }
-  }
+  getBrandColor
 );

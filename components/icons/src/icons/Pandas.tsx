@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pandas` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pandas` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pandas = createIcon(
   "Pandas",
@@ -121,5 +122,5 @@ export const Pandas = createIcon(
       }
     ]
   },
-  { light: { base: "#150458", active: "#0b003c", inactive: "#1d1566" } }
+  getBrandColor
 );

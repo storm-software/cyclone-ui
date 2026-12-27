@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `robinhood` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `robinhood` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Robinhood = createIcon(
   "Robinhood",
@@ -121,5 +122,5 @@ export const Robinhood = createIcon(
       }
     ]
   },
-  { dark: { base: "#ccff00", active: "#e7ffb7", inactive: "#97be00" } }
+  getBrandColor
 );

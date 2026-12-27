@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `puppet` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `puppet` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Puppet = createIcon(
   "Puppet",
@@ -121,8 +122,5 @@ export const Puppet = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ffae1a", active: "#af7500", inactive: "#fff4e5" },
-    dark: { base: "#ffae1a", active: "#ffd9a6", inactive: "#bf8000" }
-  }
+  getBrandColor
 );

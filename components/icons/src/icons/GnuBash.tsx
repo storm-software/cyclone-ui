@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `gnu-bash` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `gnu-bash` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const GnuBash = createIcon(
   "GnuBash",
@@ -121,8 +122,5 @@ export const GnuBash = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#4eaa25", active: "#2b7400", inactive: "#78d556" },
-    dark: { base: "#4eaa25", active: "#82e061", inactive: "#307f00" }
-  }
+  getBrandColor
 );

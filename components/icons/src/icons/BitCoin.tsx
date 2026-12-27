@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `bit-coin` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `bit-coin` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const BitCoin = createIcon(
   "BitCoin",
@@ -167,8 +168,5 @@ export const BitCoin = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f7931a", active: "#aa6100", inactive: "#ffd6b3" },
-    dark: { base: "#f7931a", active: "#ffcb9d", inactive: "#b96b00" }
-  }
+  getBrandColor
 );

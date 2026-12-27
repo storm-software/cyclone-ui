@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `razorwind` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `razorwind` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Razorwind = createIcon(
   "Razorwind",
@@ -229,8 +230,5 @@ export const Razorwind = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6ebbc4", active: "#32818a", inactive: "#9eecf5" },
-    dark: { base: "#a5f3fc", active: "#d1faff", inactive: "#6ab7c0" }
-  }
+  getBrandColor
 );

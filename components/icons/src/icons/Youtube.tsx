@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `youtube` icon, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `youtube` icon, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=youtube
  */
@@ -152,8 +153,5 @@ export const Youtube = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff0000", active: "#ae0000", inactive: "#ff8777" },
-    dark: { base: "#ff0000", active: "#ff998a", inactive: "#be0000" }
-  }
+  getBrandColor
 );

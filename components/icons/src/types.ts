@@ -46,26 +46,7 @@ export type IconSize = number | SizeTokens | FontSizeTokens | Variable;
 /**
  * Paint a logo in its brand color: `true` for the color itself, or its `active` or `inactive` shade.
  */
-export type IconColored = boolean | "active" | "inactive";
-
-/**
- * A brand color with the `active` and `inactive` shades the theme color tokens would give it.
- */
-export interface IconBrandShades {
-  base: string;
-  active: string;
-  inactive: string;
-}
-
-/**
- * The brand color shades of a logo in the light and dark theme modes.
- *
- * @remarks
- * A mode is missing when the brand color has no hue (GitHub's black) or cannot be seen on that mode's background. The theme's `ink` text color and its `ink-active` and `ink-inactive` shades are used there.
- */
-export type IconBrandColors = Partial<
-  Record<"light" | "dark", IconBrandShades>
->;
+export type IconBrandColor = boolean | "active" | "inactive";
 
 export type IconProps = Omit<TamaguiIconProps, "size"> & {
   /**
@@ -102,11 +83,11 @@ export type IconProps = Omit<TamaguiIconProps, "size"> & {
    * Paint a logo in its brand color, in place of `color`.
    *
    * @remarks
-   * `"active"` and `"inactive"` use the shades the theme color tokens would give the brand color (`active` stands out more, `inactive` less). The shades follow the light or dark theme. Icons that are not logos ignore this prop and keep `color`.
+   * `"active"` and `"inactive"` use the shades the theme color tokens would give the brand color (`active` stands out more, `inactive` less). The shades follow the light or dark theme. A disabled logo (`disabled`, or inside a disabled `Button` or `ThemeableIcon`) always uses `"inactive"`. Icons that are not logos ignore this prop and keep `color`.
    *
    * @defaultValue false
    */
-  colored?: IconColored;
+  brandColor?: IconBrandColor;
 
   /**
    * Flip the icon horizontally. Useful for right-to-left layouts.
@@ -123,11 +104,6 @@ export type IconComponent = ((props: IconProps) => JSX.Element) & {
    * The variants the icon has, in {@link ICON_VARIANTS} order.
    */
   variants: IconVariant[];
-
-  /**
-   * The brand color shades `colored` paints with. Only logos have them.
-   */
-  brand?: IconBrandColors;
 };
 
 /**

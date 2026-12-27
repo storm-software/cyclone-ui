@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `yarn` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `yarn` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Yarn = createIcon(
   "Yarn",
@@ -133,8 +134,5 @@ export const Yarn = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#2c8ebb", active: "#005f84", inactive: "#58b4e3" },
-    dark: { base: "#2c8ebb", active: "#62beed", inactive: "#006990" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `kde` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `kde` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Kde = createIcon(
   "Kde",
@@ -121,8 +122,5 @@ export const Kde = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1d99f3", active: "#0066a9", inactive: "#82c3ff" },
-    dark: { base: "#1d99f3", active: "#98cdff", inactive: "#0070b8" }
-  }
+  getBrandColor
 );

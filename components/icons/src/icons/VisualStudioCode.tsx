@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `visual-studio-code` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `visual-studio-code` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const VisualStudioCode = createIcon(
   "VisualStudioCode",
@@ -121,8 +122,5 @@ export const VisualStudioCode = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#007acc", active: "#00518a", inactive: "#3b9ef2" },
-    dark: { base: "#007acc", active: "#46a7fc", inactive: "#005997" }
-  }
+  getBrandColor
 );

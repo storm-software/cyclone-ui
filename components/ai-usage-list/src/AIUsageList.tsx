@@ -48,7 +48,7 @@ export interface AIUsageRequest {
   model: string;
   /**
    * Shown before the model's name, such as its logo from `@cyclone-ui/icons`
-   * (`Claude`, `OpenAI`, `Gemini`).
+   * (`Claude`, `OpenAI`, `Gemini`), which is painted in its brand color.
    */
   modelIcon?: ComponentType<IconProps>;
   /** @defaultValue "completed" */
@@ -127,6 +127,7 @@ const ModelIcon = ({
         aria-hidden={true}
         size={size}
         color="currentColor"
+        brandColor={true}
         animated={false}
         variant="filled"
       />

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `make` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `make` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Make = createIcon(
   "Make",
@@ -121,8 +122,5 @@ export const Make = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6d00cc", active: "#48008a", inactive: "#8638ec" },
-    dark: { base: "#6d00cc", active: "#8d41f4", inactive: "#4f0097" }
-  }
+  getBrandColor
 );

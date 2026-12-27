@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `sourcebook` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `sourcebook` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Sourcebook = createIcon(
   "Sourcebook",
@@ -305,8 +306,5 @@ export const Sourcebook = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#155dfc", active: "#0038b6", inactive: "#528bff" },
-    dark: { base: "#387dee", active: "#81b1ff", inactive: "#0e57c4" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `appimage` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `appimage` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Appimage = createIcon(
   "Appimage",
@@ -121,8 +122,5 @@ export const Appimage = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#739fb9", active: "#416c84", inactive: "#9dcae5" },
-    dark: { base: "#739fb9", active: "#a4d2ed", inactive: "#4b768f" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `prettier` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `prettier` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Prettier = createIcon(
   "Prettier",
@@ -121,8 +122,5 @@ export const Prettier = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f7b93e", active: "#ad7b00", inactive: "#fffaf2" },
-    dark: { base: "#f7b93e", active: "#ffdca2", inactive: "#bc8700" }
-  }
+  getBrandColor
 );

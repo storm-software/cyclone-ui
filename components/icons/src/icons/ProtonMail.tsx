@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `proton-mail` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `proton-mail` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ProtonMail = createIcon(
   "ProtonMail",
@@ -121,8 +122,5 @@ export const ProtonMail = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6d4aff", active: "#4c00cc", inactive: "#8b83ff" },
-    dark: { base: "#6d4aff", active: "#948eff", inactive: "#5217d7" }
-  }
+  getBrandColor
 );

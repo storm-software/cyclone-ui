@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `postcss` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `postcss` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Postcss = createIcon(
   "Postcss",
@@ -121,8 +122,5 @@ export const Postcss = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#dd3a0a", active: "#972200", inactive: "#ff6e4c" },
-    dark: { base: "#dd3a0a", active: "#ff8163", inactive: "#a52600" }
-  }
+  getBrandColor
 );

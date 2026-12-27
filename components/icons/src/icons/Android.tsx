@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `android` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `android` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Android = createIcon(
   "Android",
@@ -167,8 +168,5 @@ export const Android = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3ddc84", active: "#009753", inactive: "#c7ffd8" },
-    dark: { base: "#3ddc84", active: "#68ffa5", inactive: "#00a55b" }
-  }
+  getBrandColor
 );

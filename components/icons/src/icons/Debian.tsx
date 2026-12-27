@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `debian` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `debian` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Debian = createIcon(
   "Debian",
@@ -121,8 +122,5 @@ export const Debian = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#a81d33", active: "#76001b", inactive: "#c9414d" },
-    dark: { base: "#a81d33", active: "#d24954", inactive: "#81001f" }
-  }
+  getBrandColor
 );

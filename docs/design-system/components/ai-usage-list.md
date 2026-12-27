@@ -135,7 +135,7 @@ The examples are the stories in [`AIUsageList.stories.tsx`](../../../components/
 | `date` | `Date \| string \| number` | Yes | When the request was made. |
 | `endpoint` | `string` | Yes | The endpoint called, such as `/v1/messages`. |
 | `model` | `string` | Yes | The model that served it. |
-| `modelIcon` | `ComponentType<IconProps>` | No | Shown before the model's name in its column, the mobile second line and the details, such as the model's logo. Sized and colored like the text beside it, and hidden from screen readers. |
+| `modelIcon` | `ComponentType<IconProps>` | No | Shown before the model's name in its column, the mobile second line and the details, such as the model's logo. A logo is painted in its brand color, other icons in the color of the text beside it. Sized like that text, and hidden from screen readers. |
 | `status` | `"completed" \| "capped" \| "error"` | No | How the request ended. `capped` stopped at the output token limit. Defaults to `"completed"`. |
 | `statusText` | `string` | No | Says what happened, such as `Upstream timeout`. Defaults to the status's label. |
 | `inputTokens` | `number` | Yes | The prompt tokens. |

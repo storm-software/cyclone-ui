@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `omarchy` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `omarchy` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Omarchy = createIcon(
   "Omarchy",
@@ -121,8 +122,5 @@ export const Omarchy = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#9ece6a", active: "#628f28", inactive: "#d8ffb3" },
-    dark: { base: "#9ece6a", active: "#bef08b", inactive: "#6e9b36" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `soundcloud` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `soundcloud` icon, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=soundcloud
  */
@@ -367,8 +368,5 @@ export const Soundcloud = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff5500", active: "#ae3700", inactive: "#ffa88c" },
-    dark: { base: "#ff5500", active: "#ffb69e", inactive: "#be3d00" }
-  }
+  getBrandColor
 );

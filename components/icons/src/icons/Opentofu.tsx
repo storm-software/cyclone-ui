@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `opentofu` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `opentofu` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Opentofu = createIcon(
   "Opentofu",
@@ -121,8 +122,5 @@ export const Opentofu = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ffda18", active: "#ae9400", inactive: "#ffffff" },
-    dark: { base: "#ffda18", active: "#ffeea7", inactive: "#bea100" }
-  }
+  getBrandColor
 );

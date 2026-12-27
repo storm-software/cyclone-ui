@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `fastapi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `fastapi` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Fastapi = createIcon(
   "Fastapi",
@@ -121,8 +122,5 @@ export const Fastapi = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#009688", active: "#00645b", inactive: "#46bcad" },
-    dark: { base: "#009688", active: "#51c6b7", inactive: "#006e63" }
-  }
+  getBrandColor
 );

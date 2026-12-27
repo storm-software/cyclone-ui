@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `openstreetmap` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `openstreetmap` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Openstreetmap = createIcon(
   "Openstreetmap",
@@ -121,8 +122,5 @@ export const Openstreetmap = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#7ebc6f", active: "#478338", inactive: "#acec9d" },
-    dark: { base: "#7ebc6f", active: "#a8e798", inactive: "#528e43" }
-  }
+  getBrandColor
 );

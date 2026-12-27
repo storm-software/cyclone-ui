@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `onnx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `onnx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Onnx = createIcon(
   "Onnx",
@@ -121,8 +122,5 @@ export const Onnx = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#005ced", active: "#003ca1", inactive: "#4084ff" },
-    dark: { base: "#005ced", active: "#4f8eff", inactive: "#0042b0" }
-  }
+  getBrandColor
 );

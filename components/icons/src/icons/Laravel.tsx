@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `laravel` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `laravel` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Laravel = createIcon(
   "Laravel",
@@ -121,8 +122,5 @@ export const Laravel = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff2d20", active: "#b30200", inactive: "#ff9282" },
-    dark: { base: "#ff2d20", active: "#ffa395", inactive: "#c40200" }
-  }
+  getBrandColor
 );

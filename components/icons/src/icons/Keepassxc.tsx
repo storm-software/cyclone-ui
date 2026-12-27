@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `keepassxc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `keepassxc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Keepassxc = createIcon(
   "Keepassxc",
@@ -121,8 +122,5 @@ export const Keepassxc = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6cac4d", active: "#3a7711", inactive: "#96d878" },
-    dark: { base: "#6cac4d", active: "#9de07f", inactive: "#448220" }
-  }
+  getBrandColor
 );

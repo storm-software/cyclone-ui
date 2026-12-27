@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `stack-overflow` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `stack-overflow` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const StackOverflow = createIcon(
   "StackOverflow",
@@ -167,8 +168,5 @@ export const StackOverflow = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f58025", active: "#aa5200", inactive: "#ffc39f" },
-    dark: { base: "#f58025", active: "#ffc29d", inactive: "#ba5a00" }
-  }
+  getBrandColor
 );

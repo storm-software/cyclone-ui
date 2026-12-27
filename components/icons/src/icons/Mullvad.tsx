@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `mullvad` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `mullvad` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Mullvad = createIcon(
   "Mullvad",
@@ -121,8 +122,5 @@ export const Mullvad = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#294d73", active: "#0c3155", inactive: "#40648c" },
-    dark: { base: "#294d73", active: "#456a92", inactive: "#12375b" }
-  }
+  getBrandColor
 );

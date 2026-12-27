@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `oxc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `oxc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Oxc = createIcon(
   "Oxc",
@@ -121,8 +122,5 @@ export const Oxc = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#00f7f1", active: "#00a8a4", inactive: "#ffffff" },
-    dark: { base: "#00f7f1", active: "#a2fffa", inactive: "#00b7b3" }
-  }
+  getBrandColor
 );

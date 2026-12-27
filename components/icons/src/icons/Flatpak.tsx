@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `flatpak` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `flatpak` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Flatpak = createIcon(
   "Flatpak",
@@ -121,8 +122,5 @@ export const Flatpak = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#4a90d9", active: "#135fa4", inactive: "#78b9ff" },
-    dark: { base: "#4a90d9", active: "#8cc3ff", inactive: "#2069af" }
-  }
+  getBrandColor
 );

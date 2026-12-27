@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `rss-box` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `rss-box` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const RssBox = createIcon(
   "RssBox",
@@ -285,8 +286,5 @@ export const RssBox = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ffa500", active: "#ae6f00", inactive: "#ffebd5" },
-    dark: { base: "#ffa500", active: "#ffd5a3", inactive: "#be7900" }
-  }
+  getBrandColor
 );

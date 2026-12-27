@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `f-droid` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `f-droid` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const FDroid = createIcon(
   "FDroid",
@@ -121,8 +122,5 @@ export const FDroid = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1976d2", active: "#004e93", inactive: "#439af9" },
-    dark: { base: "#1976d2", active: "#51a3ff", inactive: "#0055a1" }
-  }
+  getBrandColor
 );

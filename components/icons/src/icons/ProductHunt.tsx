@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `product-hunt` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `product-hunt` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const ProductHunt = createIcon(
   "ProductHunt",
@@ -167,8 +168,5 @@ export const ProductHunt = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#da552f", active: "#9e2a00", inactive: "#ff8360" },
-    dark: { base: "#da552f", active: "#ff9477", inactive: "#ac2f00" }
-  }
+  getBrandColor
 );

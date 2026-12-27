@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `jsr` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `jsr` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Jsr = createIcon(
   "Jsr",
@@ -121,8 +122,5 @@ export const Jsr = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f7df1e", active: "#a99700", inactive: "#ffffff" },
-    dark: { base: "#f7df1e", active: "#fff18d", inactive: "#b8a500" }
-  }
+  getBrandColor
 );

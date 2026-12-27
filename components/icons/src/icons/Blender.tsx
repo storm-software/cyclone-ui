@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `blender` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `blender` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Blender = createIcon(
   "Blender",
@@ -167,8 +168,5 @@ export const Blender = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e87d0d", active: "#9e5200", inactive: "#ffb782" },
-    dark: { base: "#e87d0d", active: "#ffbd8d", inactive: "#ad5b00" }
-  }
+  getBrandColor
 );

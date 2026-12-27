@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `microsoft-sql-server` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `microsoft-sql-server` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const MicrosoftSqlServer = createIcon(
   "MicrosoftSqlServer",
@@ -121,8 +122,5 @@ export const MicrosoftSqlServer = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#cc2927", active: "#91000a", inactive: "#f45349" },
-    dark: { base: "#cc2927", active: "#fe5c52", inactive: "#9e000c" }
-  }
+  getBrandColor
 );

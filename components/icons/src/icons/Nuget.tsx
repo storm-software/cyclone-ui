@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `nuget` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `nuget` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Nuget = createIcon(
   "Nuget",
@@ -121,5 +122,5 @@ export const Nuget = createIcon(
       }
     ]
   },
-  { light: { base: "#004880", active: "#002e55", inactive: "#215f99" } }
+  getBrandColor
 );

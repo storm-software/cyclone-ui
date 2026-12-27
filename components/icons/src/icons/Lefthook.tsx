@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `lefthook` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `lefthook` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Lefthook = createIcon(
   "Lefthook",
@@ -121,8 +122,5 @@ export const Lefthook = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff1e1e", active: "#b10008", inactive: "#ff8d7f" },
-    dark: { base: "#ff1e1e", active: "#ff9e91", inactive: "#c1000a" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pino` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pino` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pino = createIcon(
   "Pino",
@@ -121,8 +122,5 @@ export const Pino = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#687634", active: "#434f06", inactive: "#879654" },
-    dark: { base: "#687634", active: "#8f9f5c", inactive: "#4a5711" }
-  }
+  getBrandColor
 );

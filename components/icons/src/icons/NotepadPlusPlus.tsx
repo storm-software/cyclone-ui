@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `notepad-plus-plus` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `notepad-plus-plus` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const NotepadPlusPlus = createIcon(
   "NotepadPlusPlus",
@@ -121,8 +122,5 @@ export const NotepadPlusPlus = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#90e59a", active: "#4ca059", inactive: "#ffffff" },
-    dark: { base: "#90e59a", active: "#a9feb2", inactive: "#5aae66" }
-  }
+  getBrandColor
 );

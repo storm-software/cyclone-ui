@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { BRAND_COLORS } from "@cyclone-ui/helpers/brand-colors";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -166,12 +167,12 @@ export const Mirrored: Story = {
   )
 };
 
-const COLORED = [true, "active", "inactive"] as const;
+const BRAND_SHADES = [true, "active", "inactive"] as const;
 
 /**
- * `colored` paints a logo in its brand color, or in that color's `active` or `inactive` shade. A logo without a hue (GitHub), or one that cannot be seen in the current mode (navy in a dark theme), uses the theme's text color. Other icons ignore the prop.
+ * `brandColor` paints a logo in its brand color, or in that color's `active` or `inactive` shade. A logo without a hue (GitHub), or one that cannot be seen in the current mode (navy in a dark theme), uses the theme's text color. A disabled logo always uses the `inactive` shade. Other icons ignore the prop.
  */
-export const Colored: Story = {
+export const BrandColor: Story = {
   args: {
     size: 24,
     animated: false
@@ -179,7 +180,7 @@ export const Colored: Story = {
   render: ({ filter: _filter, variant: _variant, ...args }) => (
     <View flexDirection="row" flexWrap="wrap" gap="md">
       {Object.entries(allIcons)
-        .filter(([, Icon]) => Icon.brand)
+        .filter(([name]) => name in BRAND_COLORS)
         .map(([name, Icon]) => (
           <View
             key={name}
@@ -190,12 +191,12 @@ export const Colored: Story = {
             gap="xs"
             paddingVertical="md">
             <View flexDirection="row" gap="sm">
-              {COLORED.map(colored => (
+              {BRAND_SHADES.map(shade => (
                 <Icon
-                  key={String(colored)}
+                  key={String(shade)}
                   {...args}
                   variant={Icon.variants.at(-1)}
-                  colored={colored}
+                  brandColor={shade}
                 />
               ))}
             </View>
@@ -256,7 +257,11 @@ export const Gallery: Story = {
                   overflowWrap="anywhere">
                   {name}
                 </Text>
-                <Text fontSize={10} color="primary" opacity={0.6} textAlign="center">
+                <Text
+                  fontSize={10}
+                  color="primary"
+                  opacity={0.6}
+                  textAlign="center">
                   {variant}
                 </Text>
               </View>

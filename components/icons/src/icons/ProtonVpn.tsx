@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `proton-vpn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `proton-vpn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ProtonVpn = createIcon(
   "ProtonVpn",
@@ -121,8 +122,5 @@ export const ProtonVpn = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#66deb1", active: "#029c73", inactive: "#ebfff6" },
-    dark: { base: "#66deb1", active: "#86fcce", inactive: "#24a97f" }
-  }
+  getBrandColor
 );

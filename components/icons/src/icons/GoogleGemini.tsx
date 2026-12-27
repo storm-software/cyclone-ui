@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `google-gemini` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `google-gemini` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const GoogleGemini = createIcon(
   "GoogleGemini",
@@ -121,8 +122,5 @@ export const GoogleGemini = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#8e75b2", active: "#624982", inactive: "#b49ada" },
-    dark: { base: "#8e75b2", active: "#bda3e4", inactive: "#6a528c" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `swagger` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `swagger` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Swagger = createIcon(
   "Swagger",
@@ -121,8 +122,5 @@ export const Swagger = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#85ea2d", active: "#55a000", inactive: "#ffffff" },
-    dark: { base: "#85ea2d", active: "#b0ff7e", inactive: "#5daf00" }
-  }
+  getBrandColor
 );

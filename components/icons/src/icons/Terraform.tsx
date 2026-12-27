@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `terraform` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `terraform` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Terraform = createIcon(
   "Terraform",
@@ -323,8 +324,5 @@ export const Terraform = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ffda18", active: "#ae9400", inactive: "#ffffff" },
-    dark: { base: "#ffda18", active: "#ffeea7", inactive: "#bea100" }
-  }
+  getBrandColor
 );

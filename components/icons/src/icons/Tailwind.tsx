@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `tailwind` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `tailwind` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Tailwind = createIcon(
   "Tailwind",
@@ -200,8 +201,5 @@ export const Tailwind = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#06b6d4", active: "#007b90", inactive: "#6be3ff" },
-    dark: { base: "#06b6d4", active: "#6be3ff", inactive: "#00869d" }
-  }
+  getBrandColor
 );

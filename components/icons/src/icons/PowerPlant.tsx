@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `power-plant` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants. `colored` paints it in its brand color.
+ * The `power-plant` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants. `brandColor` paints it in its brand color.
  */
 export const PowerPlant = createIcon(
   "PowerPlant",
@@ -229,8 +230,5 @@ export const PowerPlant = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#d7a033", active: "#966a00", inactive: "#ffd386" },
-    dark: { base: "#ffdc64", active: "#ffeeb9", inactive: "#c4a217" }
-  }
+  getBrandColor
 );

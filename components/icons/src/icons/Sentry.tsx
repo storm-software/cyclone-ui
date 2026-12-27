@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `sentry` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `sentry` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Sentry = createIcon(
   "Sentry",
@@ -87,5 +88,5 @@ export const Sentry = createIcon(
       }
     ]
   },
-  { light: { base: "#362d59", active: "#221842", inactive: "#473e6c" } }
+  getBrandColor
 );

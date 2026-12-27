@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `mindctl` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants. `colored` paints it in its brand color.
+ * The `mindctl` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants. `brandColor` paints it in its brand color.
  */
 export const Mindctl = createIcon(
   "Mindctl",
@@ -174,8 +175,5 @@ export const Mindctl = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#bb71c7", active: "#874092", inactive: "#e79af3" },
-    dark: { base: "#e99cf6", active: "#f8ccff", inactive: "#b46ac1" }
-  }
+  getBrandColor
 );

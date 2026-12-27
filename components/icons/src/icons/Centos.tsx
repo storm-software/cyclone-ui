@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `centos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `centos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Centos = createIcon(
   "Centos",
@@ -121,5 +122,5 @@ export const Centos = createIcon(
       }
     ]
   },
-  { light: { base: "#262577", active: "#16095e", inactive: "#35388b" } }
+  getBrandColor
 );

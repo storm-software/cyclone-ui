@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `iconify1` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `iconify1` icon, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=iconify1
  */
@@ -161,8 +162,5 @@ export const Iconify1 = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#026c9c", active: "#004769", inactive: "#348abc" },
-    dark: { base: "#026c9c", active: "#3c92c4", inactive: "#004e73" }
-  }
+  getBrandColor
 );

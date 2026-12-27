@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-go` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `language-go` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const LanguageGo = createIcon(
   "LanguageGo",
@@ -155,8 +156,5 @@ export const LanguageGo = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#00add8", active: "#007593", inactive: "#6bd8ff" },
-    dark: { base: "#00add8", active: "#7bdcff", inactive: "#007fa0" }
-  }
+  getBrandColor
 );

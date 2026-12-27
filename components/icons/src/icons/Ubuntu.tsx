@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `ubuntu` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `ubuntu` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Ubuntu = createIcon(
   "Ubuntu",
@@ -121,8 +122,5 @@ export const Ubuntu = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e95420", active: "#a33000", inactive: "#ff9270" },
-    dark: { base: "#e95420", active: "#ffa387", inactive: "#b23500" }
-  }
+  getBrandColor
 );

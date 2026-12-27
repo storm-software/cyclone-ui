@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `helm` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `helm` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Helm = createIcon(
   "Helm",
@@ -121,5 +122,5 @@ export const Helm = createIcon(
       }
     ]
   },
-  { light: { base: "#0f1689", active: "#070065", inactive: "#192d9d" } }
+  getBrandColor
 );

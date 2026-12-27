@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Linux = createIcon(
   "Linux",
@@ -121,8 +122,5 @@ export const Linux = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#fcc624", active: "#ad8600", inactive: "#ffffff" },
-    dark: { base: "#fcc624", active: "#ffe4a3", inactive: "#bd9200" }
-  }
+  getBrandColor
 );

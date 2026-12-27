@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-html5` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `language-html5` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const LanguageHtml5 = createIcon(
   "LanguageHtml5",
@@ -193,8 +194,5 @@ export const LanguageHtml5 = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e34f26", active: "#a12900", inactive: "#ff8768" },
-    dark: { base: "#e34f26", active: "#ff987d", inactive: "#b02e00" }
-  }
+  getBrandColor
 );

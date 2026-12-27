@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `mermaid` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `mermaid` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Mermaid = createIcon(
   "Mermaid",
@@ -121,8 +122,5 @@ export const Mermaid = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff3670", active: "#b60047", inactive: "#ff99a9" },
-    dark: { base: "#ff3670", active: "#ffabb7", inactive: "#c6004e" }
-  }
+  getBrandColor
 );

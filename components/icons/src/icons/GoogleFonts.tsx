@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `google-fonts` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `google-fonts` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const GoogleFonts = createIcon(
   "GoogleFonts",
@@ -121,8 +122,5 @@ export const GoogleFonts = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#4285f4", active: "#0e53be", inactive: "#80b0ff" },
-    dark: { base: "#4285f4", active: "#91bbff", inactive: "#1a5dc9" }
-  }
+  getBrandColor
 );

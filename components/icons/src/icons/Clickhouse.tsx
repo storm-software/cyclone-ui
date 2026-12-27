@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `clickhouse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `clickhouse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Clickhouse = createIcon(
   "Clickhouse",
@@ -121,8 +122,5 @@ export const Clickhouse = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ffcc01", active: "#ae8a00", inactive: "#ffffff" },
-    dark: { base: "#ffcc01", active: "#ffe7a5", inactive: "#be9700" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `have-i-been-pwned` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `have-i-been-pwned` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const HaveIBeenPwned = createIcon(
   "HaveIBeenPwned",
@@ -121,5 +122,5 @@ export const HaveIBeenPwned = createIcon(
       }
     ]
   },
-  {}
+  getBrandColor
 );

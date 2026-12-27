@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `discord` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `discord` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Discord = createIcon(
   "Discord",
@@ -231,8 +232,5 @@ export const Discord = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#5865f2", active: "#3634c0", inactive: "#7e92ff" },
-    dark: { base: "#5865f2", active: "#899dff", inactive: "#3c3fca" }
-  }
+  getBrandColor
 );

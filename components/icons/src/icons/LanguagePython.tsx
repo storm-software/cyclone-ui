@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-python` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `language-python` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const LanguagePython = createIcon(
   "LanguagePython",
@@ -311,8 +312,5 @@ export const LanguagePython = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3776ab", active: "#044e80", inactive: "#5997cf" },
-    dark: { base: "#3776ab", active: "#61a0d8", inactive: "#115689" }
-  }
+  getBrandColor
 );

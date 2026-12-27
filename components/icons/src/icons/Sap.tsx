@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `sap` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `sap` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Sap = createIcon(
   "Sap",
@@ -121,8 +122,5 @@ export const Sap = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0faaff", active: "#0072af", inactive: "#9fd5ff" },
-    dark: { base: "#0faaff", active: "#a2d6ff", inactive: "#007dbf" }
-  }
+  getBrandColor
 );

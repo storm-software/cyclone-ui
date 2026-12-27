@@ -52,7 +52,10 @@ export interface AgentThreadsAgent {
   id: "claude-code" | "codex" | "cursor" | "opencode" | (string & {});
   /** Defaults to the known agent's name, then the `id`. */
   name?: string;
-  /** Defaults to the known agent's icon. */
+  /**
+   * Defaults to the known agent's logo, in its brand color. Pass `brandColor`
+   * to a logo from `@cyclone-ui/icons` for the same look.
+   */
   icon?: ReactNode;
   models: AgentThreadsOption[];
   /** The effort levels it offers. Without any, the effort menu is hidden. */

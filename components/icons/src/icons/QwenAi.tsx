@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `qwen-ai` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `qwen-ai` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const QwenAi = createIcon(
   "QwenAi",
@@ -167,8 +168,5 @@ export const QwenAi = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6950ef", active: "#4819bf", inactive: "#877eff" },
-    dark: { base: "#6950ef", active: "#908aff", inactive: "#4e26c8" }
-  }
+  getBrandColor
 );

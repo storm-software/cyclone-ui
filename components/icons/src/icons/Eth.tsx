@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `eth` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `eth` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Eth = createIcon(
   "Eth",
@@ -167,8 +168,5 @@ export const Eth = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#627eea", active: "#394eb5", inactive: "#8fa9ff" },
-    dark: { base: "#627eea", active: "#9cb4ff", inactive: "#4157c0" }
-  }
+  getBrandColor
 );

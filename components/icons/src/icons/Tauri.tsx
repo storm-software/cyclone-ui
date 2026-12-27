@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `tauri` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `tauri` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Tauri = createIcon(
   "Tauri",
@@ -121,8 +122,5 @@ export const Tauri = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#24c8d8", active: "#008894", inactive: "#9bf4ff" },
-    dark: { base: "#24c8d8", active: "#60efff", inactive: "#0095a1" }
-  }
+  getBrandColor
 );

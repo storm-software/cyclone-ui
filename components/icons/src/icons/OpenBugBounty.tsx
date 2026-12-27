@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `open-bug-bounty` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `open-bug-bounty` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const OpenBugBounty = createIcon(
   "OpenBugBounty",
@@ -121,8 +122,5 @@ export const OpenBugBounty = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f67909", active: "#a85000", inactive: "#ffbd97" },
-    dark: { base: "#f67909", active: "#ffbf9a", inactive: "#b75800" }
-  }
+  getBrandColor
 );

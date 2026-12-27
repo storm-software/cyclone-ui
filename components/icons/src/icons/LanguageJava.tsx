@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-java` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `language-java` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const LanguageJava = createIcon(
   "LanguageJava",
@@ -291,8 +292,5 @@ export const LanguageJava = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#007396", active: "#004c64", inactive: "#3692b7" },
-    dark: { base: "#007396", active: "#3f9abf", inactive: "#00546e" }
-  }
+  getBrandColor
 );

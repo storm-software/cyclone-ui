@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `jest` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `jest` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Jest = createIcon(
   "Jest",
@@ -121,8 +122,5 @@ export const Jest = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#c21325", active: "#850013", inactive: "#e74244" },
-    dark: { base: "#c21325", active: "#f14c4c", inactive: "#920015" }
-  }
+  getBrandColor
 );

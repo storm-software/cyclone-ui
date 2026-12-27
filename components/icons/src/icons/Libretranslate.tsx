@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `libretranslate` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `libretranslate` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Libretranslate = createIcon(
   "Libretranslate",
@@ -121,8 +122,5 @@ export const Libretranslate = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1565c0", active: "#004187", inactive: "#3a85e3" },
-    dark: { base: "#1565c0", active: "#428deb", inactive: "#004893" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `microsoft-office` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `microsoft-office` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const MicrosoftOffice = createIcon(
   "MicrosoftOffice",
@@ -121,8 +122,5 @@ export const MicrosoftOffice = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#d83b01", active: "#932500", inactive: "#ff683f" },
-    dark: { base: "#d83b01", active: "#ff7b58", inactive: "#a02900" }
-  }
+  getBrandColor
 );

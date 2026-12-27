@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `tails` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `tails` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Tails = createIcon(
   "Tails",
@@ -121,5 +122,5 @@ export const Tails = createIcon(
       }
     ]
   },
-  { light: { base: "#56347c", active: "#3b175e", inactive: "#6d4b95" } }
+  getBrandColor
 );

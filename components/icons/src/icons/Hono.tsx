@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `hono` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `hono` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Hono = createIcon(
   "Hono",
@@ -121,8 +122,5 @@ export const Hono = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e36002", active: "#9a3f00", inactive: "#ff9664" },
-    dark: { base: "#e36002", active: "#ffa77e", inactive: "#a94500" }
-  }
+  getBrandColor
 );

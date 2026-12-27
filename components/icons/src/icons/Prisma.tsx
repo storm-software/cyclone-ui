@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `prisma` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `prisma` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Prisma = createIcon(
   "Prisma",
@@ -121,5 +122,5 @@ export const Prisma = createIcon(
       }
     ]
   },
-  { light: { base: "#2d3748", active: "#192232", inactive: "#3e495a" } }
+  getBrandColor
 );

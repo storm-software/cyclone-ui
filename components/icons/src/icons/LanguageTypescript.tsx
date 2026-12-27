@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-typescript` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `language-typescript` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const LanguageTypescript = createIcon(
   "LanguageTypescript",
@@ -240,8 +241,5 @@ export const LanguageTypescript = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3178c6", active: "#004e94", inactive: "#559bec" },
-    dark: { base: "#3178c6", active: "#5ea4f6", inactive: "#0256a1" }
-  }
+  getBrandColor
 );

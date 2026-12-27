@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pyscaffold` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pyscaffold` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pyscaffold = createIcon(
   "Pyscaffold",
@@ -121,8 +122,5 @@ export const Pyscaffold = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#005ca0", active: "#003c6b", inactive: "#2b78be" },
-    dark: { base: "#005ca0", active: "#337fc6", inactive: "#004276" }
-  }
+  getBrandColor
 );

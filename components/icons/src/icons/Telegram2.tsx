@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `telegram-2` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `telegram-2` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Telegram2 = createIcon(
   "Telegram2",
@@ -167,8 +168,5 @@ export const Telegram2 = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#26a5e4", active: "#006f9f", inactive: "#81cfff" },
-    dark: { base: "#26a5e4", active: "#91d5ff", inactive: "#007aad" }
-  }
+  getBrandColor
 );

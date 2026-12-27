@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `meta` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `meta` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Meta = createIcon(
   "Meta",
@@ -167,8 +168,5 @@ export const Meta = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0467df", active: "#004398", inactive: "#3b8bff" },
-    dark: { base: "#0467df", active: "#4d95ff", inactive: "#004aa6" }
-  }
+  getBrandColor
 );

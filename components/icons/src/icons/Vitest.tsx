@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `vitest` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `vitest` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Vitest = createIcon(
   "Vitest",
@@ -121,8 +122,5 @@ export const Vitest = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#00ff74", active: "#00ae4d", inactive: "#ffffff" },
-    dark: { base: "#00ff74", active: "#b6ffc3", inactive: "#00be54" }
-  }
+  getBrandColor
 );

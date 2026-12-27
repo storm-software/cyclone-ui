@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `home-assistant` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `home-assistant` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const HomeAssistant = createIcon(
   "HomeAssistant",
@@ -121,8 +122,5 @@ export const HomeAssistant = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#18bcf2", active: "#007fa6", inactive: "#ade5ff" },
-    dark: { base: "#18bcf2", active: "#9ce0ff", inactive: "#008bb5" }
-  }
+  getBrandColor
 );

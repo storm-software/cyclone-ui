@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `grapheneos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `grapheneos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Grapheneos = createIcon(
   "Grapheneos",
@@ -121,8 +122,5 @@ export const Grapheneos = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0053a3", active: "#00366e", inactive: "#276ec0" },
-    dark: { base: "#0053a3", active: "#2f75c8", inactive: "#003b78" }
-  }
+  getBrandColor
 );

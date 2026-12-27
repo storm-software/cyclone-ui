@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-php` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `language-php` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const LanguagePhp = createIcon(
   "LanguagePhp",
@@ -299,8 +300,5 @@ export const LanguagePhp = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#777bb4", active: "#4d4f85", inactive: "#9ba0db" },
-    dark: { base: "#777bb4", active: "#a4a9e5", inactive: "#55588e" }
-  }
+  getBrandColor
 );

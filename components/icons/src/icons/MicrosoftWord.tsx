@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `microsoft-word` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `microsoft-word` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const MicrosoftWord = createIcon(
   "MicrosoftWord",
@@ -121,8 +122,5 @@ export const MicrosoftWord = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#2b579a", active: "#093676", inactive: "#4572b8" },
-    dark: { base: "#2b579a", active: "#4c79bf", inactive: "#103d7d" }
-  }
+  getBrandColor
 );

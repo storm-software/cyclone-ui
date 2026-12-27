@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `peertube` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `peertube` icon, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=peertube
  */
@@ -97,8 +98,5 @@ export const Peertube = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f1680d", active: "#a54300", inactive: "#ffaa83" },
-    dark: { base: "#f1680d", active: "#ffb796", inactive: "#b44a00" }
-  }
+  getBrandColor
 );

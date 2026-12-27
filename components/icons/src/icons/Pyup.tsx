@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pyup` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pyup` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pyup = createIcon(
   "Pyup",
@@ -121,8 +122,5 @@ export const Pyup = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#9f55ff", active: "#7213c9", inactive: "#bb95ff" },
-    dark: { base: "#9f55ff", active: "#c3a3ff", inactive: "#7b25d3" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `microsoft-powerpoint` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `microsoft-powerpoint` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const MicrosoftPowerpoint = createIcon(
   "MicrosoftPowerpoint",
@@ -121,8 +122,5 @@ export const MicrosoftPowerpoint = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#b7472a", active: "#862000", inactive: "#dd694b" },
-    dark: { base: "#b7472a", active: "#e67254", inactive: "#922400" }
-  }
+  getBrandColor
 );

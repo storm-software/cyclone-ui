@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `suse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `suse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Suse = createIcon(
   "Suse",
@@ -121,5 +122,5 @@ export const Suse = createIcon(
       }
     ]
   },
-  { light: { base: "#0c322c", active: "#001f1b", inactive: "#1d413b" } }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `instagram` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `instagram` icon, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=instagram
  */
@@ -137,8 +138,5 @@ export const Instagram = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff0069", active: "#ae0045", inactive: "#ff8a9f" },
-    dark: { base: "#ff0069", active: "#ff9dad", inactive: "#be004c" }
-  }
+  getBrandColor
 );

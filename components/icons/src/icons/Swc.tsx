@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `swc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `swc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Swc = createIcon(
   "Swc",
@@ -121,8 +122,5 @@ export const Swc = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f8c457", active: "#b08200", inactive: "#ffffff" },
-    dark: { base: "#f8c457", active: "#ffe2aa", inactive: "#c08e06" }
-  }
+  getBrandColor
 );

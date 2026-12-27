@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `langgraph` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `langgraph` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Langgraph = createIcon(
   "Langgraph",
@@ -121,8 +122,5 @@ export const Langgraph = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#7fc8ff", active: "#3f88bc", inactive: "#ebf6ff" },
-    dark: { base: "#7fc8ff", active: "#c2e4ff", inactive: "#4c95c9" }
-  }
+  getBrandColor
 );

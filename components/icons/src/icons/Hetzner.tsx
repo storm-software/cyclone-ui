@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `hetzner` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `hetzner` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Hetzner = createIcon(
   "Hetzner",
@@ -121,8 +122,5 @@ export const Hetzner = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#d50c2d", active: "#91001a", inactive: "#fe464e" },
-    dark: { base: "#d50c2d", active: "#ff5d5f", inactive: "#9f001d" }
-  }
+  getBrandColor
 );

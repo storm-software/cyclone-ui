@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `reddit` icon, with the `regular`, `bold`, `loop` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `reddit` icon, with the `regular`, `bold`, `loop` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=reddit
  */
@@ -524,8 +525,5 @@ export const Reddit = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff4500", active: "#ae2c00", inactive: "#ff9e85" },
-    dark: { base: "#ff4500", active: "#ffaf9a", inactive: "#be3100" }
-  }
+  getBrandColor
 );

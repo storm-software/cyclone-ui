@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `ffmpeg` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `ffmpeg` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Ffmpeg = createIcon(
   "Ffmpeg",
@@ -121,8 +122,5 @@ export const Ffmpeg = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#007808", active: "#005003", inactive: "#339732" },
-    dark: { base: "#007808", active: "#3c9e3a", inactive: "#005704" }
-  }
+  getBrandColor
 );

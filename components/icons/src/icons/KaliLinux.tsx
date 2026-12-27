@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `kali-linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `kali-linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const KaliLinux = createIcon(
   "KaliLinux",
@@ -121,8 +122,5 @@ export const KaliLinux = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#557c94", active: "#2d536a", inactive: "#769eb7" },
-    dark: { base: "#557c94", active: "#7fa7c0", inactive: "#355b72" }
-  }
+  getBrandColor
 );

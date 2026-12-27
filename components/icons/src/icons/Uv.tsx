@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `uv` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `uv` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Uv = createIcon(
   "Uv",
@@ -121,8 +122,5 @@ export const Uv = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#de5fe9", active: "#a41daf", inactive: "#f9a5ff" },
-    dark: { base: "#de5fe9", active: "#faadff", inactive: "#af2dbb" }
-  }
+  getBrandColor
 );

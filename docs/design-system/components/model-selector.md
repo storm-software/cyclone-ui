@@ -33,6 +33,7 @@ pnpm install
 ## Import
 
 ```tsx
+import { Anthropic, OpenAI } from "@cyclone-ui/icons";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 ```
 
@@ -44,6 +45,7 @@ Keep the selected model in state, and show its name in the trigger:
 const PROVIDERS = [
   {
     name: "OpenAI",
+    icon: <OpenAI brandColor />,
     models: [
       { id: "gpt-5", name: "GPT-5", description: "Best for multi-step work" },
       { id: "gpt-5-mini", name: "GPT-5 mini", description: "Fast and affordable" }
@@ -51,25 +53,30 @@ const PROVIDERS = [
   },
   {
     name: "Anthropic",
+    icon: <Anthropic brandColor />,
     models: [
       { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5", description: "Best for coding and agents" }
     ]
   }
 ];
-const MODELS = PROVIDERS.flatMap(provider => provider.models);
+const MODELS = PROVIDERS.flatMap(({ icon, models }) =>
+  models.map(model => ({ ...model, icon }))
+);
 
 const [model, setModel] = useState("gpt-5");
 const current = MODELS.find(item => item.id === model)!;
 
 <ModelSelector value={model} onValueChange={setModel}>
-  <ModelSelector.Trigger aria-label={`Model: ${current.name}`}>
+  <ModelSelector.Trigger
+    aria-label={`Model: ${current.name}`}
+    icon={current.icon}>
     {current.name}
   </ModelSelector.Trigger>
   <ModelSelector.Content>
     {PROVIDERS.map((provider, index) => (
       <Fragment key={provider.name}>
         {index > 0 && <ModelSelector.Separator />}
-        <ModelSelector.Group heading={provider.name}>
+        <ModelSelector.Group heading={provider.name} icon={provider.icon}>
           {provider.models.map(item => (
             <ModelSelector.Item
               key={item.id}
@@ -128,7 +135,7 @@ sendMessage({ text }, { body: { model, effort } });
 | Part | Renders | Purpose |
 | --- | --- | --- |
 | `ModelSelector` | A [`ContextMenu`](./context-menu.md) (a [`Popover`](./popover.md) that adapts to a bottom [`Sheet`](./sheet.md) below the `sm` breakpoint) | Holds the selected value and the open state. Picking an option closes it. |
-| `ModelSelector.Trigger` | A `ghost`, `sm` [`Button`](./button.md) with the optional muted `label`, the `children` and a chevron | Opens the menu. |
+| `ModelSelector.Trigger` | A `ghost`, `sm` [`Button`](./button.md) with the optional `icon` and muted `label`, the `children` and a chevron | Opens the menu. |
 | `ModelSelector.Content` | A `ContextMenu.Content` with a scroll view, at least 192 px wide | The menu. |
 | `ModelSelector.Group` | A `View` with `role="group"`, named by an `EyebrowText` heading | Items under a heading, such as a provider's models. |
 | `ModelSelector.Item` | A `ContextMenu.Item` with the name and an optional second line | One option. |
@@ -142,9 +149,10 @@ The examples are the stories in [`ModelSelector.stories.tsx`](../../../component
 | Stories | What they show |
 | --- | --- |
 | `Base` | The model menu. The play function picks Claude Sonnet 4.5, checks `onValueChange`, the closed menu and the new trigger name, then reopens the menu and checks the check mark. |
-| `Open` | The model menu open, with the provider headings and the model descriptions. |
+| `Open` | The model menu open, with the provider logos and headings and the model descriptions. |
 | `Effort` | The effort menu. The play function opens it with `Enter`, moves to High with the arrow keys and picks it with `Enter`, then reopens it and closes it with `Escape` without picking. |
 | `EffortOpen` | The effort menu open. |
+| `Disabled` | A disabled trigger, with its logo in the inactive shade of its brand color. |
 | `Toolbar` | Both menus side by side, as in a prompt input footer. |
 
 ## Props
@@ -171,6 +179,7 @@ The examples are the stories in [`ModelSelector.stories.tsx`](../../../component
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | None | The selected option's name. |
 | `label` | `string` | None | A muted label before the name, such as "Effort". With a string `children`, the button is named "Effort: Medium". |
+| `icon` | `ReactNode` | None | Shown first, such as the selected model's logo with `brandColor`. A disabled trigger shows a logo in its inactive shade. |
 
 ### ModelSelector.Content
 
@@ -183,6 +192,7 @@ The examples are the stories in [`ModelSelector.stories.tsx`](../../../component
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `heading` | `string` | None | The group's name, shown above its items in line with their text. It also names the group. |
+| `icon` | `ReactNode` | None | Shown before the `heading`, such as the provider's logo with `brandColor`. |
 
 ### ModelSelector.Item
 

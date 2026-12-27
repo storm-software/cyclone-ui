@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `change-detection` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `change-detection` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ChangeDetection = createIcon(
   "ChangeDetection",
@@ -121,8 +122,5 @@ export const ChangeDetection = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3056d3", active: "#132ca8", inactive: "#4b76f6" },
-    dark: { base: "#3056d3", active: "#527eff", inactive: "#1835b1" }
-  }
+  getBrandColor
 );

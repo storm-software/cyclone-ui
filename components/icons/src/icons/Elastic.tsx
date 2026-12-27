@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `elastic` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `elastic` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Elastic = createIcon(
   "Elastic",
@@ -257,8 +258,5 @@ export const Elastic = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#005571", active: "#00374b", inactive: "#266d8a" },
-    dark: { base: "#005571", active: "#2d7391", inactive: "#003d52" }
-  }
+  getBrandColor
 );

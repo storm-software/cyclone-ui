@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `openvpn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `openvpn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Openvpn = createIcon(
   "Openvpn",
@@ -121,8 +122,5 @@ export const Openvpn = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ea7e20", active: "#a25200", inactive: "#ffb98b" },
-    dark: { base: "#ea7e20", active: "#ffbe92", inactive: "#b15a00" }
-  }
+  getBrandColor
 );

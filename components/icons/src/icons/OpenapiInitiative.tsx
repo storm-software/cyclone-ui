@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `openapi-initiative` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `openapi-initiative` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const OpenapiInitiative = createIcon(
   "OpenapiInitiative",
@@ -121,8 +122,5 @@ export const OpenapiInitiative = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6ba539", active: "#3f7100", inactive: "#93cf64" },
-    dark: { base: "#6ba539", active: "#9dda6f", inactive: "#467c00" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `slack` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `slack` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Slack = createIcon(
   "Slack",
@@ -167,5 +168,5 @@ export const Slack = createIcon(
       }
     ]
   },
-  { light: { base: "#4a154b", active: "#340036", inactive: "#5c265c" } }
+  getBrandColor
 );

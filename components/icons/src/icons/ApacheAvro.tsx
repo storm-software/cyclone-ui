@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `apache-avro` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `apache-avro` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ApacheAvro = createIcon(
   "ApacheAvro",
@@ -121,8 +122,5 @@ export const ApacheAvro = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#30638e", active: "#084169", inactive: "#4c80ac" },
-    dark: { base: "#30638e", active: "#5487b4", inactive: "#124871" }
-  }
+  getBrandColor
 );

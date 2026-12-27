@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `figma` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `figma` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Figma = createIcon(
   "Figma",
@@ -167,8 +168,5 @@ export const Figma = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f24e1e", active: "#a92c00", inactive: "#ff967b" },
-    dark: { base: "#f24e1e", active: "#ffa790", inactive: "#b83000" }
-  }
+  getBrandColor
 );

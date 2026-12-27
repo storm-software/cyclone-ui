@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1193 Cyclone UI icon components, with import paths and the size, color, variant, animated, mirrored, and colored props."
+description: "Catalog of all 1193 Cyclone UI icon components, with import paths and the size, color, variant, animated, mirrored, and brandColor props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -71,7 +71,7 @@ Package exports (from `components/icons/package.json`):
 
 ## Props
 
-Every icon takes the props of a Tamagui icon (`size`, `color`, `style`, `disableTheme`, and the other `react-native-svg` props). It adds `variant`, `animated`, `mirrored`, and `colored`.
+Every icon takes the props of a Tamagui icon (`size`, `color`, `style`, `disableTheme`, and the other `react-native-svg` props). It adds `variant`, `animated`, `mirrored`, and `brandColor`.
 
 | Prop       | Type                                                           | Default           | Description                                                        |
 | ---------- | -------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------ |
@@ -80,7 +80,7 @@ Every icon takes the props of a Tamagui icon (`size`, `color`, `style`, `disable
 | `variant`  | `"regular"`, `"bold"`, `"loop"`, `"filled"`, or `"filled-loop"` | `"regular"`      | The style of the icon.                                             |
 | `animated` | `boolean`                                                      | `true`            | Plays the drawing animation on mount and when the variant changes. |
 | `mirrored` | `boolean`                                                      | `false`           | Flips the icon horizontally, for right-to-left layouts.            |
-| `colored`  | `boolean`, `"active"`, or `"inactive"`                         | `false`           | Paints a logo in its brand color, or a shade of it.                |
+| `brandColor` | `boolean`, `"active"`, or `"inactive"`                         | `false`           | Paints a logo in its brand color, or a shade of it.                |
 
 The `disableTheme` prop comes from `@tamagui/helpers-icon`. Its effect is not documented here.
 
@@ -112,18 +112,19 @@ Source: [`types.ts`](../../../components/icons/src/types.ts) and [`create-icon.t
 
 ### Brand color
 
-- `colored` paints a logo in its brand color, in place of `color`. The catalog marks the 356 icons that have one.
-- `colored="active"` and `colored="inactive"` use the shades the theme color tokens would give that color, like `primary-active` and `primary-inactive`. `active` stands out more against the page and `inactive` less. The shades differ between the light and dark modes.
+- `brandColor` paints a logo in its brand color, in place of `color`. The catalog marks the 356 icons that have one.
+- `brandColor="active"` and `brandColor="inactive"` use the shades the theme color tokens would give that color, like `primary-active` and `primary-inactive`. `active` stands out more against the page and `inactive` less. The shades differ between the light and dark modes.
 - A logo with no hue in its brand color (`Github`, `Vercel`, `Apple`) uses the theme's `ink`, `ink-active`, and `ink-inactive` colors. So does a logo that would be close to invisible in the current mode, such as `Slack` in a dark theme or `Duckdb` in a light one.
-- `colored` wins over `color`. A `Button` gives its icon a `color`, so this lets a logo keep its brand color inside one. A disabled button's logo stays colored unless you pass `colored={!disabled}`.
-- Icons that are not logos ignore `colored`. `DeviceIcon`, `FileIcon`, and `FileExtensionIcon` pass it on to the icon they pick.
-- Each logo has one color. Multi-color marks such as `Microsoft` and `Slack` use a single representative color.
+- `brandColor` wins over `color`. A `Button` gives its icon a `color`, so this lets a logo keep its brand color inside one. A disabled logo (`disabled`, or inside a disabled `Button` or `ThemeableIcon`) always uses the `inactive` shade.
+- Icons that are not logos ignore `brandColor`. `DeviceIcon`, `FileIcon`, and `FileExtensionIcon` pass it on to the icon they pick.
+- Each logo has one color. Multi-color marks such as `Microsoft` and `Slack` use a single representative color. Some AI logos are black (`OpenAI`, `Anthropic`, `CursorAi`, `Copilot`, `GrokAi`, `MoonshotAi`, `Opencode`, `Pi`): they use the accent color of the company's own site instead.
+- [`getBrandColor` and `BRAND_COLORS`](../../packages/helpers.md#brand-colors) give the same colors outside an icon.
 
 ```tsx
-<Docker colored />
-<Docker colored="active" />
-<Docker colored="inactive" />
-<DeviceIcon os="Ubuntu" colored />
+<Docker brandColor />
+<Docker brandColor="active" />
+<Docker brandColor="inactive" />
+<DeviceIcon os="Ubuntu" brandColor />
 ```
 
 The colors are listed in [`brand-colors.json`](../../../components/icons/brand-colors.json). Most come from [Simple Icons](https://simpleicons.org).
@@ -159,13 +160,13 @@ The source does not add an accessible name to an icon. It does not hide an icon 
 
 ## Browse the icons in Storybook
 
-The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon and a text filter. It also has stories for the variants, the `Loading` spinner, static icons, colors, brand colors (`Colored`), sizes, and `mirrored`, plus a **Replay** button to play the drawing animation again. See [`Icons.stories.tsx`](../../../components/icons/src/Icons.stories.tsx).
+The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon and a text filter. It also has stories for the variants, the `Loading` spinner, static icons, colors, brand colors (`BrandColor`), sizes, and `mirrored`, plus a **Replay** button to play the drawing animation again. See [`Icons.stories.tsx`](../../../components/icons/src/Icons.stories.tsx).
 
 ## Catalog
 
 The catalog has 1193 icons. 761 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com), [Phosphor](https://phosphoricons.com), [EOS Icons](https://eos-icons.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes, or after the logos of Storm Software projects (`CycloneUI`, `Mindctl`, `PowerPlant`, `Razorwind`, `ShellShock`, `Sourcebook`). An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1186, `bold` 1186, `loop` 92, `filled` 445, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
-| Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` | `colored` |
+| Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` | `brandColor` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: | :-------: |
 | `Account`                      |     ✓     |   ✓    |        |          |               |           |
 | `AccountAdd`                   |     ✓     |   ✓    |        |          |               |           |

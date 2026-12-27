@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `talos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `talos` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Talos = createIcon(
   "Talos",
@@ -121,8 +122,5 @@ export const Talos = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff7300", active: "#ae4c00", inactive: "#ffbf9f" },
-    dark: { base: "#ff7300", active: "#ffc0a0", inactive: "#be5400" }
-  }
+  getBrandColor
 );

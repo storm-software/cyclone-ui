@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `open-source-initiative` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `open-source-initiative` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const OpenSourceInitiative = createIcon(
   "OpenSourceInitiative",
@@ -140,8 +141,5 @@ export const OpenSourceInitiative = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3da639", active: "#007302", inactive: "#69d063" },
-    dark: { base: "#3da639", active: "#73da6d", inactive: "#007e03" }
-  }
+  getBrandColor
 );

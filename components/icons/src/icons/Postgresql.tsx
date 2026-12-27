@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `postgresql` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `postgresql` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Postgresql = createIcon(
   "Postgresql",
@@ -121,8 +122,5 @@ export const Postgresql = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#4169e1", active: "#1e3cb1", inactive: "#648eff" },
-    dark: { base: "#4169e1", active: "#7199ff", inactive: "#2545bb" }
-  }
+  getBrandColor
 );

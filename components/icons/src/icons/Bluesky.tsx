@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `bluesky` icon, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `bluesky` icon, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=bluesky
  */
@@ -90,8 +91,5 @@ export const Bluesky = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1185fe", active: "#0058b0", inactive: "#75b1ff" },
-    dark: { base: "#1185fe", active: "#87bbff", inactive: "#0061c0" }
-  }
+  getBrandColor
 );

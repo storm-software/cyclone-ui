@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `dotnet` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `dotnet` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Dotnet = createIcon(
   "Dotnet",
@@ -121,8 +122,5 @@ export const Dotnet = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#512bd4", active: "#36009e", inactive: "#674ef5" },
-    dark: { base: "#512bd4", active: "#6d56fd", inactive: "#3c00ac" }
-  }
+  getBrandColor
 );

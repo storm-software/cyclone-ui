@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `chocolatey` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `chocolatey` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Chocolatey = createIcon(
   "Chocolatey",
@@ -121,8 +122,5 @@ export const Chocolatey = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#80b5e3", active: "#487ba6", inactive: "#c5e4ff" },
-    dark: { base: "#80b5e3", active: "#b4dcff", inactive: "#5386b2" }
-  }
+  getBrandColor
 );

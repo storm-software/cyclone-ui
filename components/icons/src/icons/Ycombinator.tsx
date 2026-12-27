@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `ycombinator` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `ycombinator` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Ycombinator = createIcon(
   "Ycombinator",
@@ -147,8 +148,5 @@ export const Ycombinator = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f0652f", active: "#ab3900", inactive: "#ffa788" },
-    dark: { base: "#f0652f", active: "#ffb59b", inactive: "#bb3f00" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `dbt` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `dbt` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Dbt = createIcon(
   "Dbt",
@@ -121,8 +122,5 @@ export const Dbt = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff694b", active: "#c02b09", inactive: "#ffb8a8" },
-    dark: { base: "#ff694b", active: "#ffbcac", inactive: "#cc391b" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `esbuild` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `esbuild` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Esbuild = createIcon(
   "Esbuild",
@@ -121,8 +122,5 @@ export const Esbuild = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ffcf00", active: "#ae8c00", inactive: "#ffffff" },
-    dark: { base: "#ffcf00", active: "#ffe9a5", inactive: "#be9900" }
-  }
+  getBrandColor
 );

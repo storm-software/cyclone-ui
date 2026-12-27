@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `zx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `zx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Zx = createIcon(
   "Zx",
@@ -121,8 +122,5 @@ export const Zx = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f11a7b", active: "#a60051", inactive: "#ff7da5" },
-    dark: { base: "#f11a7b", active: "#ff91b0", inactive: "#b60059" }
-  }
+  getBrandColor
 );

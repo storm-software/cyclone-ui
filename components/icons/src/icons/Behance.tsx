@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `behance` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `behance` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Behance = createIcon(
   "Behance",
@@ -167,8 +168,5 @@ export const Behance = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1769ff", active: "#0042b6", inactive: "#5e97ff" },
-    dark: { base: "#1769ff", active: "#6da1ff", inactive: "#0049c6" }
-  }
+  getBrandColor
 );

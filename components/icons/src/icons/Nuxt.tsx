@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `nuxt` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `nuxt` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Nuxt = createIcon(
   "Nuxt",
@@ -121,8 +122,5 @@ export const Nuxt = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#00dc82", active: "#009556", inactive: "#bbffd3" },
-    dark: { base: "#00dc82", active: "#5bffa6", inactive: "#00a35f" }
-  }
+  getBrandColor
 );

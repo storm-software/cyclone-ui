@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `databricks` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `databricks` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Databricks = createIcon(
   "Databricks",
@@ -87,8 +88,5 @@ export const Databricks = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff3621", active: "#b30f00", inactive: "#ff9685" },
-    dark: { base: "#ff3621", active: "#ffa798", inactive: "#c41200" }
-  }
+  getBrandColor
 );

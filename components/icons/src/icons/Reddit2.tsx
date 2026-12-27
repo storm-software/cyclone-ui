@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `reddit-2` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `reddit-2` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Reddit2 = createIcon(
   "Reddit2",
@@ -167,8 +168,5 @@ export const Reddit2 = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff4500", active: "#ae2c00", inactive: "#ff9e85" },
-    dark: { base: "#ff4500", active: "#ffaf9a", inactive: "#be3100" }
-  }
+  getBrandColor
 );

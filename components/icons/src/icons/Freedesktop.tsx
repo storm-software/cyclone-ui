@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `freedesktop` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `freedesktop` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Freedesktop = createIcon(
   "Freedesktop",
@@ -121,8 +122,5 @@ export const Freedesktop = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3b80ae", active: "#025681", inactive: "#5fa3d3" },
-    dark: { base: "#3b80ae", active: "#68addd", inactive: "#125e8a" }
-  }
+  getBrandColor
 );

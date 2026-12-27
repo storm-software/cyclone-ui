@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `lighthouse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `lighthouse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Lighthouse = createIcon(
   "Lighthouse",
@@ -121,8 +122,5 @@ export const Lighthouse = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f44b21", active: "#ab2700", inactive: "#ff967d" },
-    dark: { base: "#f44b21", active: "#ffa792", inactive: "#bb2c00" }
-  }
+  getBrandColor
 );

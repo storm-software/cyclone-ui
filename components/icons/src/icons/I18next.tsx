@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `i18next` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `i18next` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const I18next = createIcon(
   "I18next",
@@ -121,8 +122,5 @@ export const I18next = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#26a69a", active: "#007168", inactive: "#5cd0c3" },
-    dark: { base: "#26a69a", active: "#67dbce", inactive: "#007b72" }
-  }
+  getBrandColor
 );

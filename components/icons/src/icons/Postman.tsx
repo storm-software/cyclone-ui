@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `postman` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `postman` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Postman = createIcon(
   "Postman",
@@ -121,8 +122,5 @@ export const Postman = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff6c37", active: "#b83c00", inactive: "#ffbaa3" },
-    dark: { base: "#ff6c37", active: "#ffbda7", inactive: "#c84200" }
-  }
+  getBrandColor
 );

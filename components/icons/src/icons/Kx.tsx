@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `kx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `kx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Kx = createIcon(
   "Kx",
@@ -121,5 +122,5 @@ export const Kx = createIcon(
       }
     ]
   },
-  { light: { base: "#101820", active: "#060d14", inactive: "#19222a" } }
+  getBrandColor
 );

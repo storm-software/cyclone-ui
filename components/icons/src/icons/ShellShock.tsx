@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `shell-shock` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants. `colored` paints it in its brand color.
+ * The `shell-shock` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop` variants. `brandColor` paints it in its brand color.
  */
 export const ShellShock = createIcon(
   "ShellShock",
@@ -277,8 +278,5 @@ export const ShellShock = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#8fd00d", active: "#5f8d00", inactive: "#ccff8f" },
-    dark: { base: "#a2e436", active: "#bbfe57", inactive: "#74aa00" }
-  }
+  getBrandColor
 );

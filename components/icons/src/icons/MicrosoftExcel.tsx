@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `microsoft-excel` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `microsoft-excel` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const MicrosoftExcel = createIcon(
   "MicrosoftExcel",
@@ -121,8 +122,5 @@ export const MicrosoftExcel = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#217346", active: "#004e29", inactive: "#439162" },
-    dark: { base: "#217346", active: "#4b9869", inactive: "#00552e" }
-  }
+  getBrandColor
 );

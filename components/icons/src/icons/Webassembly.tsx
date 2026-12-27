@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `webassembly` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `webassembly` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Webassembly = createIcon(
   "Webassembly",
@@ -121,8 +122,5 @@ export const Webassembly = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#654ff0", active: "#4517c0", inactive: "#837eff" },
-    dark: { base: "#654ff0", active: "#8c89ff", inactive: "#4b25ca" }
-  }
+  getBrandColor
 );

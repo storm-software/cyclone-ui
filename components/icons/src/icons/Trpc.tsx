@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `trpc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `trpc` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Trpc = createIcon(
   "Trpc",
@@ -121,8 +122,5 @@ export const Trpc = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#2596be", active: "#006584", inactive: "#56bee7" },
-    dark: { base: "#2596be", active: "#61c8f2", inactive: "#006f90" }
-  }
+  getBrandColor
 );

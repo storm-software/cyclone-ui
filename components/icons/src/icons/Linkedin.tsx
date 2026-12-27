@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `linkedin` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `linkedin` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Linkedin = createIcon(
   "Linkedin",
@@ -318,8 +319,5 @@ export const Linkedin = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0a66c2", active: "#004385", inactive: "#3586e5" },
-    dark: { base: "#0a66c2", active: "#3e8eee", inactive: "#004991" }
-  }
+  getBrandColor
 );

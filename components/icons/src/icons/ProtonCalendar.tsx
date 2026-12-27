@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `proton-calendar` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `proton-calendar` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ProtonCalendar = createIcon(
   "ProtonCalendar",
@@ -121,8 +122,5 @@ export const ProtonCalendar = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#50b0e9", active: "#0078ac", inactive: "#a6dbff" },
-    dark: { base: "#50b0e9", active: "#a1daff", inactive: "#1583b9" }
-  }
+  getBrandColor
 );

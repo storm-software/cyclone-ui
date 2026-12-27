@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `aws` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `aws` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Aws = createIcon(
   "Aws",
@@ -257,8 +258,5 @@ export const Aws = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff9900", active: "#ae6700", inactive: "#ffe1c5" },
-    dark: { base: "#ff9900", active: "#ffcfa2", inactive: "#be7000" }
-  }
+  getBrandColor
 );

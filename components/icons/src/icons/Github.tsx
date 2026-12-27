@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `github` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop`, `filled`, `filled-loop` variants. `colored` paints it in its brand color.
+ * The `github` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `loop`, `filled`, `filled-loop` variants. `brandColor` paints it in its brand color.
  */
 export const Github = createIcon(
   "Github",
@@ -381,5 +382,5 @@ export const Github = createIcon(
       }
     ]
   },
-  {}
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `auth0` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `auth0` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Auth0 = createIcon(
   "Auth0",
@@ -121,8 +122,5 @@ export const Auth0 = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#eb5424", active: "#a62f00", inactive: "#ff9475" },
-    dark: { base: "#eb5424", active: "#ffa58b", inactive: "#b53400" }
-  }
+  getBrandColor
 );

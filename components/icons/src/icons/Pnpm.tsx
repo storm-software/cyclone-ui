@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pnpm` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pnpm` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pnpm = createIcon(
   "Pnpm",
@@ -121,8 +122,5 @@ export const Pnpm = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f69220", active: "#aa6000", inactive: "#ffd5b1" },
-    dark: { base: "#f69220", active: "#ffca9d", inactive: "#b96a00" }
-  }
+  getBrandColor
 );

@@ -265,7 +265,7 @@ interface FileExtensionIconExtraProps {
 type FileExtensionIconRenderProps = GetProps<typeof FileExtensionIconFrame> &
   Pick<
     IconProps,
-    "color" | "size" | "variant" | "animated" | "mirrored" | "colored"
+    "color" | "size" | "variant" | "animated" | "mirrored" | "brandColor"
   > &
   FileExtensionIconExtraProps;
 
@@ -288,7 +288,7 @@ export const FileExtensionIcon = createStyledHOC(
       variant,
       animated,
       mirrored = false,
-      colored,
+      brandColor,
       ...props
     }: FileExtensionIconRenderProps,
     forwardedRef
@@ -302,7 +302,7 @@ export const FileExtensionIcon = createStyledHOC(
           variant,
           animated,
           mirrored,
-          colored
+          brandColor
         })}
       </FileExtensionIconFrame>
     );

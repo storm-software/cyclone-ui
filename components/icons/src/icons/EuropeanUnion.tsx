@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `european-union` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `european-union` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const EuropeanUnion = createIcon(
   "EuropeanUnion",
@@ -121,5 +122,5 @@ export const EuropeanUnion = createIcon(
       }
     ]
   },
-  { light: { base: "#003399", active: "#001f67", inactive: "#174ab1" } }
+  getBrandColor
 );

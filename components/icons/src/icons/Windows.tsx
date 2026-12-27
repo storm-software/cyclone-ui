@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `windows` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `windows` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Windows = createIcon(
   "Windows",
@@ -167,8 +168,5 @@ export const Windows = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0078d4", active: "#005090", inactive: "#3b9cfb" },
-    dark: { base: "#0078d4", active: "#4da5ff", inactive: "#00579d" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `apache-parquet` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `apache-parquet` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ApacheParquet = createIcon(
   "ApacheParquet",
@@ -121,8 +122,5 @@ export const ApacheParquet = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#50abf1", active: "#0073b5", inactive: "#a8d7ff" },
-    dark: { base: "#50abf1", active: "#a7d6ff", inactive: "#197ec1" }
-  }
+  getBrandColor
 );

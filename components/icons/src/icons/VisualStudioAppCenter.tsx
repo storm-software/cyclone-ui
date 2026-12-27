@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `visual-studio-app-center` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `visual-studio-app-center` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const VisualStudioAppCenter = createIcon(
   "VisualStudioAppCenter",
@@ -121,8 +122,5 @@ export const VisualStudioAppCenter = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#cb2e63", active: "#91003f", inactive: "#f35784" },
-    dark: { base: "#cb2e63", active: "#fe608c", inactive: "#9f0045" }
-  }
+  getBrandColor
 );

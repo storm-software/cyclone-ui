@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `flask` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `flask` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Flask = createIcon(
   "Flask",
@@ -121,8 +122,5 @@ export const Flask = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#3babc3", active: "#007588", inactive: "#6dd7f0" },
-    dark: { base: "#3babc3", active: "#73ddf6", inactive: "#008095" }
-  }
+  getBrandColor
 );

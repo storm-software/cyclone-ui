@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `microsoft-teams` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `microsoft-teams` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const MicrosoftTeams = createIcon(
   "MicrosoftTeams",
@@ -121,8 +122,5 @@ export const MicrosoftTeams = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#6264a7", active: "#3f3e7d", inactive: "#8084c9" },
-    dark: { base: "#6264a7", active: "#888cd2", inactive: "#454686" }
-  }
+  getBrandColor
 );

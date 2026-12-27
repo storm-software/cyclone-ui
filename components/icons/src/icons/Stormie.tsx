@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `stormie` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `stormie` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Stormie = createIcon(
   "Stormie",
@@ -367,8 +368,5 @@ export const Stormie = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1fb2a6", active: "#007970", inactive: "#5ddfd2" },
-    dark: { base: "#3be4be", active: "#74ffdb", inactive: "#00ab8c" }
-  }
+  getBrandColor
 );

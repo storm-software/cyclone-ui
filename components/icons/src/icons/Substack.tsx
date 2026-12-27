@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `substack` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `substack` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Substack = createIcon(
   "Substack",
@@ -121,8 +122,5 @@ export const Substack = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff6719", active: "#b04100", inactive: "#ffb699" },
-    dark: { base: "#ff6719", active: "#ffbba1", inactive: "#c04800" }
-  }
+  getBrandColor
 );

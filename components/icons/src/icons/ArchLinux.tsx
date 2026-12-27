@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `arch-linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `arch-linux` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const ArchLinux = createIcon(
   "ArchLinux",
@@ -121,8 +122,5 @@ export const ArchLinux = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1793d1", active: "#006290", inactive: "#4ebbfc" },
-    dark: { base: "#1793d1", active: "#67c5ff", inactive: "#006c9d" }
-  }
+  getBrandColor
 );

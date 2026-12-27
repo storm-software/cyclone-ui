@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `openid` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `openid` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Openid = createIcon(
   "Openid",
@@ -121,8 +122,5 @@ export const Openid = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#f78c40", active: "#b25700", inactive: "#ffd0b4" },
-    dark: { base: "#f78c40", active: "#ffc7a5", inactive: "#c25f00" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `biome` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `biome` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Biome = createIcon(
   "Biome",
@@ -121,8 +122,5 @@ export const Biome = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#60a5fa", active: "#286dbe", inactive: "#b0d3ff" },
-    dark: { base: "#60a5fa", active: "#b0d3ff", inactive: "#3478ca" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `tor-project` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `tor-project` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const TorProject = createIcon(
   "TorProject",
@@ -121,8 +122,5 @@ export const TorProject = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#7d4698", active: "#592272", inactive: "#9b63b8" },
-    dark: { base: "#7d4698", active: "#a36bc0", inactive: "#602979" }
-  }
+  getBrandColor
 );

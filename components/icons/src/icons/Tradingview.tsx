@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `tradingview` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `tradingview` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Tradingview = createIcon(
   "Tradingview",
@@ -121,5 +122,5 @@ export const Tradingview = createIcon(
       }
     ]
   },
-  { light: { base: "#131622", active: "#080b16", inactive: "#1c1f2c" } }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `libreoffice-base` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `libreoffice-base` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const LibreofficeBase = createIcon(
   "LibreofficeBase",
@@ -121,8 +122,5 @@ export const LibreofficeBase = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#7324a9", active: "#50007b", inactive: "#8e44c7" },
-    dark: { base: "#7324a9", active: "#954bcf", inactive: "#580087" }
-  }
+  getBrandColor
 );

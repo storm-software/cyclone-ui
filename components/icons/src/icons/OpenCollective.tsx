@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `open-collective` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `open-collective` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const OpenCollective = createIcon(
   "OpenCollective",
@@ -121,8 +122,5 @@ export const OpenCollective = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#7fadf2", active: "#4974b4", inactive: "#c6ddff" },
-    dark: { base: "#7fadf2", active: "#bbd6ff", inactive: "#537fc1" }
-  }
+  getBrandColor
 );

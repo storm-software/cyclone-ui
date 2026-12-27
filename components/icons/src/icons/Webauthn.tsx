@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `webauthn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `webauthn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Webauthn = createIcon(
   "Webauthn",
@@ -121,5 +122,5 @@ export const Webauthn = createIcon(
       }
     ]
   },
-  { light: { base: "#3423a6", active: "#21007e", inactive: "#453ec0" } }
+  getBrandColor
 );

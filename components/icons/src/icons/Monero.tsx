@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `monero` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `monero` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Monero = createIcon(
   "Monero",
@@ -121,8 +122,5 @@ export const Monero = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ff6600", active: "#ae4300", inactive: "#ffb596" },
-    dark: { base: "#ff6600", active: "#ffbb9f", inactive: "#be4a00" }
-  }
+  getBrandColor
 );

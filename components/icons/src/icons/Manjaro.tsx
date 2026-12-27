@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `manjaro` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `manjaro` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Manjaro = createIcon(
   "Manjaro",
@@ -121,8 +122,5 @@ export const Manjaro = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#35bfa4", active: "#00836e", inactive: "#6eefd2" },
-    dark: { base: "#35bfa4", active: "#6ceccf", inactive: "#008f78" }
-  }
+  getBrandColor
 );

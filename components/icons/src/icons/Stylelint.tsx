@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `stylelint` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `stylelint` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Stylelint = createIcon(
   "Stylelint",
@@ -121,5 +122,5 @@ export const Stylelint = createIcon(
       }
     ]
   },
-  {}
+  getBrandColor
 );

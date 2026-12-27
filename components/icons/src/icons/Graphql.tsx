@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `graphql` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `graphql` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Graphql = createIcon(
   "Graphql",
@@ -319,8 +320,5 @@ export const Graphql = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e10098", active: "#990066", inactive: "#ff61ba" },
-    dark: { base: "#e10098", active: "#ff78c1", inactive: "#a70070" }
-  }
+  getBrandColor
 );

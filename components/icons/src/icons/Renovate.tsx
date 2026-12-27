@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `renovate` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `renovate` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Renovate = createIcon(
   "Renovate",
@@ -121,8 +122,5 @@ export const Renovate = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#308be3", active: "#005ca5", inactive: "#6cb3ff" },
-    dark: { base: "#308be3", active: "#81bdff", inactive: "#0065b4" }
-  }
+  getBrandColor
 );

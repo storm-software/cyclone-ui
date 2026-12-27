@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `polars` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `polars` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Polars = createIcon(
   "Polars",
@@ -121,8 +122,5 @@ export const Polars = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0075ff", active: "#004dae", inactive: "#64a2ff" },
-    dark: { base: "#0075ff", active: "#75acff", inactive: "#0055be" }
-  }
+  getBrandColor
 );

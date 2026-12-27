@@ -25,6 +25,20 @@
         "default": "./dist/index.mjs"
       }
     },
+    "./brand-colors": {
+      "require": {
+        "types": "./dist/brand-colors.d.cts",
+        "default": "./dist/brand-colors.cjs"
+      },
+      "import": {
+        "types": "./dist/brand-colors.d.mts",
+        "default": "./dist/brand-colors.mjs"
+      },
+      "default": {
+        "types": "./dist/brand-colors.d.mts",
+        "default": "./dist/brand-colors.mjs"
+      }
+    },
     "./form-control": {
       "require": {
         "types": "./dist/form-control.d.cts",
@@ -79,6 +93,20 @@
       "default": {
         "types": "./dist/format-relative-time.d.mts",
         "default": "./dist/format-relative-time.mjs"
+      }
+    },
+    "./get-brand-color": {
+      "require": {
+        "types": "./dist/get-brand-color.d.cts",
+        "default": "./dist/get-brand-color.cjs"
+      },
+      "import": {
+        "types": "./dist/get-brand-color.d.mts",
+        "default": "./dist/get-brand-color.mjs"
+      },
+      "default": {
+        "types": "./dist/get-brand-color.d.mts",
+        "default": "./dist/get-brand-color.mjs"
       }
     },
     "./get-button-sized": {

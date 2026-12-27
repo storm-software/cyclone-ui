@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `prometheus` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `prometheus` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Prometheus = createIcon(
   "Prometheus",
@@ -121,8 +122,5 @@ export const Prometheus = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e6522c", active: "#a52800", inactive: "#ff8d70" },
-    dark: { base: "#e6522c", active: "#ff9e85", inactive: "#b42d00" }
-  }
+  getBrandColor
 );

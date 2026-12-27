@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pydantic` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pydantic` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pydantic = createIcon(
   "Pydantic",
@@ -121,8 +122,5 @@ export const Pydantic = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#e92063", active: "#a2003f", inactive: "#ff728f" },
-    dark: { base: "#e92063", active: "#ff859b", inactive: "#b10046" }
-  }
+  getBrandColor
 );

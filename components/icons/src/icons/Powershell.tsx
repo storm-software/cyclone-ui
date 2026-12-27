@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `powershell` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `powershell` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Powershell = createIcon(
   "Powershell",
@@ -147,8 +148,5 @@ export const Powershell = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#5391fe", active: "#215dc5", inactive: "#9abfff" },
-    dark: { base: "#5391fe", active: "#aacaff", inactive: "#2b67d0" }
-  }
+  getBrandColor
 );

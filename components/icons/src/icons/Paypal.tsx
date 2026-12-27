@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `paypal` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The `paypal` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
 export const Paypal = createIcon(
   "Paypal",
@@ -167,5 +168,5 @@ export const Paypal = createIcon(
       }
     ]
   },
-  { light: { base: "#002991", active: "#001861", inactive: "#113fa8" } }
+  getBrandColor
 );

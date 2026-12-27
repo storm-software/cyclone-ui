@@ -24,11 +24,11 @@ import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
 import {
   ClaudeCode,
-  Code,
   Console,
   CursorAi,
   MapTrifold,
-  OpenAI
+  OpenAI,
+  Opencode
 } from "@cyclone-ui/icons";
 import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { ModelSelector } from "@cyclone-ui/model-selector";
@@ -104,10 +104,26 @@ const KNOWN_AGENTS: Record<
   string,
   { name: string; icon: ReactNode; canSteer: boolean }
 > = {
-  "claude-code": { name: "Claude Code", icon: <ClaudeCode />, canSteer: true },
-  codex: { name: "Codex", icon: <OpenAI />, canSteer: true },
-  cursor: { name: "Cursor", icon: <CursorAi />, canSteer: false },
-  opencode: { name: "OpenCode", icon: <Code />, canSteer: false }
+  "claude-code": {
+    name: "Claude Code",
+    icon: <ClaudeCode brandColor={true} />,
+    canSteer: true
+  },
+  codex: {
+    name: "Codex",
+    icon: <OpenAI brandColor={true} />,
+    canSteer: true
+  },
+  cursor: {
+    name: "Cursor",
+    icon: <CursorAi brandColor={true} />,
+    canSteer: false
+  },
+  opencode: {
+    name: "OpenCode",
+    icon: <Opencode brandColor={true} />,
+    canSteer: false
+  }
 };
 
 /** An agent with the known agents' name, icon and steering filled in. */
@@ -126,17 +142,26 @@ export const resolveAgent = (
   };
 };
 
-/** An icon at a size, in a color token. */
+/**
+ * An icon at a size, in a color token. A logo with `brandColor` keeps its own
+ * color, or its inactive shade while `disabled`.
+ */
 export const ThemedIcon = ({
   size = 16,
   color = "subtle",
+  disabled = false,
   children
 }: {
   size?: number;
   color?: string;
+  disabled?: boolean;
   children: ReactNode;
 }) => {
-  const getThemedIcon = useGetThemedIcon({ size, color: "currentColor" });
+  const getThemedIcon = useGetThemedIcon({
+    size,
+    color: "currentColor",
+    ...(disabled && { disabled })
+  });
 
   return (
     // A View can't carry `color` in v3, so this Text passes it to the icon's
@@ -348,7 +373,7 @@ export const SettingsMenus = ({
 
   return (
     <>
-      <ThemedIcon size={22} color="ink">
+      <ThemedIcon size={22} color="ink" disabled={isDisabled}>
         {icon}
       </ThemedIcon>
       <ModelSelector
@@ -369,7 +394,9 @@ export const SettingsMenus = ({
           {agents.map((item, index) => (
             <Fragment key={item.id}>
               {index > 0 ? <ModelSelector.Separator /> : null}
-              <ModelSelector.Group heading={resolveAgent(agents, item.id).name}>
+              <ModelSelector.Group
+                heading={resolveAgent(agents, item.id).name}
+                icon={resolveAgent(agents, item.id).icon}>
                 {item.models.map(option => (
                   <ModelSelector.Item
                     key={option.id}

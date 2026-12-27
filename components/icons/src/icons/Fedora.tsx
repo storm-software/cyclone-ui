@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `fedora` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `fedora` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Fedora = createIcon(
   "Fedora",
@@ -121,8 +122,5 @@ export const Fedora = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#51a2da", active: "#116ea2", inactive: "#89cdff" },
-    dark: { base: "#51a2da", active: "#98d3ff", inactive: "#2178ad" }
-  }
+  getBrandColor
 );

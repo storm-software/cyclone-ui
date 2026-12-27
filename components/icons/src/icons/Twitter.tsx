@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `twitter` icon, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `twitter` icon, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=twitter
  */
@@ -90,8 +91,5 @@ export const Twitter = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1d9bf0", active: "#0068a6", inactive: "#81c5ff" },
-    dark: { base: "#1d9bf0", active: "#98cfff", inactive: "#0072b6" }
-  }
+  getBrandColor
 );

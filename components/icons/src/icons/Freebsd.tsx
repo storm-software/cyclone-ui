@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `freebsd` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `freebsd` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Freebsd = createIcon(
   "Freebsd",
@@ -121,8 +122,5 @@ export const Freebsd = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ab2b28", active: "#7c0009", inactive: "#cd4c45" },
-    dark: { base: "#ab2b28", active: "#d6544c", inactive: "#88000b" }
-  }
+  getBrandColor
 );

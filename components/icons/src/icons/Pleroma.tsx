@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `pleroma` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `pleroma` icon, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=pleroma
  */
@@ -129,8 +130,5 @@ export const Pleroma = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#fba457", active: "#b86702", inactive: "#ffead9" },
-    dark: { base: "#fba457", active: "#ffd3b0", inactive: "#c5731c" }
-  }
+  getBrandColor
 );

@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `thunderbird` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `thunderbird` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Thunderbird = createIcon(
   "Thunderbird",
@@ -121,8 +122,5 @@ export const Thunderbird = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#0a84ff", active: "#0058af", inactive: "#73b0ff" },
-    dark: { base: "#0a84ff", active: "#86baff", inactive: "#0060bf" }
-  }
+  getBrandColor
 );

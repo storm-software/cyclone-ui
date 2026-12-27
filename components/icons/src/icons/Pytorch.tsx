@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `pytorch` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `pytorch` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Pytorch = createIcon(
   "Pytorch",
@@ -121,8 +122,5 @@ export const Pytorch = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#ee4c2c", active: "#ab2100", inactive: "#ff9179" },
-    dark: { base: "#ee4c2c", active: "#ffa28d", inactive: "#ba2500" }
-  }
+  getBrandColor
 );

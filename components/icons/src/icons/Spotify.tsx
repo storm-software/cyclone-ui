@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `spotify` icon, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
+ * The Material Line Icons `spotify` icon, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=spotify
  */
@@ -300,8 +301,5 @@ export const Spotify = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#1ed760", active: "#00923c", inactive: "#a4ffb3" },
-    dark: { base: "#1ed760", active: "#5afe85", inactive: "#00a043" }
-  }
+  getBrandColor
 );

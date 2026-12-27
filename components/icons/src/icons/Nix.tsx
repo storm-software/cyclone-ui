@@ -20,10 +20,11 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `nix` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
+ * The `nix` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
 export const Nix = createIcon(
   "Nix",
@@ -269,8 +270,5 @@ export const Nix = createIcon(
       }
     ]
   },
-  {
-    light: { base: "#5277c3", active: "#2b4c94", inactive: "#739bea" },
-    dark: { base: "#5277c3", active: "#7ca4f3", inactive: "#32559d" }
-  }
+  getBrandColor
 );
