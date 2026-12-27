@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Kbd
 
+## [0.0.139](https://github.com/storm-software/cyclone-ui/releases/tag/kbd%400.0.139) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.177**
+- Updated **button** to **v0.6.192**
+- Updated **icons** to **v0.0.184**
+
 ## [0.0.138](https://github.com/storm-software/cyclone-ui/releases/tag/kbd%400.0.138) (12/27/2026)
 
 ### Updated Dependencies

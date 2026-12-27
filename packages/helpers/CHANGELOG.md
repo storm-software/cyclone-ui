@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.180](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.180) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.166**
+
 ## [0.3.179](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.179) (12/27/2026)
 
 ### Updated Dependencies

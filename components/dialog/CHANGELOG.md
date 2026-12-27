@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Dialog
 
+## [0.3.195](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.195) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.177**
+- Updated **button** to **v0.6.192**
+- Updated **container** to **v0.6.188**
+- Updated **heading-text** to **v0.5.178**
+- Updated **icons** to **v0.0.184**
+- Updated **overlay** to **v0.0.165**
+
 ## [0.3.194](https://github.com/storm-software/cyclone-ui/releases/tag/dialog%400.3.194) (12/27/2026)
 
 ### Updated Dependencies
