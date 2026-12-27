@@ -2460,6 +2460,11 @@
           "type": "registry:component"
         },
         {
+          "path": "components/file-picker/src/pickNativeFiles.ts",
+          "type": "registry:file",
+          "target": "components/file-picker/src/pickNativeFiles.ts"
+        },
+        {
           "path": "components/file-picker/src/useDropZone.ts",
           "type": "registry:file",
           "target": "components/file-picker/src/useDropZone.ts"
@@ -4497,6 +4502,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/CycloneUI.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Database.tsx",
           "type": "registry:component"
         },
@@ -6069,6 +6078,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Mindctl.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MindMap.tsx",
           "type": "registry:component"
         },
@@ -6581,6 +6594,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/PowerPlant.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Powershell.tsx",
           "type": "registry:component"
         },
@@ -6694,6 +6711,10 @@
         },
         {
           "path": "components/icons/src/icons/Railway.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Razorwind.tsx",
           "type": "registry:component"
         },
         {
@@ -6909,6 +6930,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ShellShock.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Shimmer.tsx",
           "type": "registry:component"
         },
@@ -6978,6 +7003,10 @@
         },
         {
           "path": "components/icons/src/icons/Soundcloud.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sourcebook.tsx",
           "type": "registry:component"
         },
         {

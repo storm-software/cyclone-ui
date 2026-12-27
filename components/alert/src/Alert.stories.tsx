@@ -18,6 +18,7 @@
 
 import { QuestionCircle } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { YStack } from "@tamagui/stacks";
 import type { ComponentProps, ReactNode } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Alert } from "./Alert";
@@ -118,6 +119,63 @@ export const WithoutClose: Story = {
       </Alert.Content>
     </Alert>
   )
+};
+
+export const DefaultHeading: Story = {
+  args: {
+    children: bodyText
+  },
+  render: ({ children }: any) => (
+    <YStack gap="lg" width="100%">
+      <Alert type="danger">
+        <Alert.Icon />
+        <Alert.Content>
+          <Alert.Content.Body>{children}</Alert.Content.Body>
+        </Alert.Content>
+      </Alert>
+      <Alert type="success">
+        <Alert.Icon />
+        <Alert.Content>
+          <Alert.Content.Heading />
+          <Alert.Content.Body>{children}</Alert.Content.Body>
+        </Alert.Content>
+      </Alert>
+      <Alert theme="warning">
+        <Alert.Icon />
+        <Alert.Content>
+          <Alert.Content.Body>{children}</Alert.Content.Body>
+        </Alert.Content>
+      </Alert>
+      <Alert>
+        <Alert.Icon />
+        <Alert.Content>
+          <Alert.Content.Body>{children}</Alert.Content.Body>
+        </Alert.Content>
+      </Alert>
+      <Alert type="info">
+        <Alert.Icon />
+        <Alert.Content>
+          <Alert.Content.Heading>Custom heading</Alert.Content.Heading>
+          <Alert.Content.Body>{children}</Alert.Content.Body>
+        </Alert.Content>
+      </Alert>
+    </YStack>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const headings = within(canvasElement).getAllByRole("heading");
+    const expected = [
+      "Danger",
+      "Success",
+      "Warning",
+      "Notice",
+      "Custom heading"
+    ];
+
+    await expect(headings).toHaveLength(expected.length);
+    for (const [index, text] of expected.entries()) {
+      await expect(headings[index]).toHaveTextContent(text);
+    }
+  }
 };
 
 export const WithDetails: Story = {

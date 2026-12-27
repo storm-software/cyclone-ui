@@ -93,6 +93,37 @@ const CONTEXT_MENU_STYLES = `
   flex: 0 0 var(--context-menu-indicator-width);
   margin-left: auto;
 }
+
+/* Without separators, a list at the menu's top or bottom edge takes over the
+   menu's padding there (\`--context-menu-edge\`, unset in a sheet), and its
+   first or last item's highlight and hover area fill it. An item under a group
+   heading isn't at the edge. The negative margins stretch the highlight, which
+   is absolutely positioned. */
+[data-context-menu-content] > style:first-child + [data-context-menu-scroll-view] {
+  margin-top: calc(-1 * var(--context-menu-edge, 0px));
+}
+
+[data-context-menu-content] > [data-context-menu-scroll-view]:last-child {
+  margin-bottom: calc(-1 * var(--context-menu-edge, 0px));
+}
+
+[data-context-menu-content] > style:first-child + [data-context-menu-scroll-view] [data-context-menu-list] {
+  padding-top: var(--context-menu-edge, 0px);
+}
+
+[data-context-menu-content] > [data-context-menu-scroll-view]:last-child [data-context-menu-list] {
+  padding-bottom: var(--context-menu-edge, 0px);
+}
+
+[data-context-menu-content] > style:first-child + [data-context-menu-scroll-view] [data-context-menu-item]:first-child:not([data-context-menu-list] :not(:first-child) *) > [data-context-menu-item-background] {
+  margin-top: calc(-1 * var(--context-menu-edge, 0px));
+  pointer-events: auto !important;
+}
+
+[data-context-menu-content] > [data-context-menu-scroll-view]:last-child [data-context-menu-item]:last-child:not([data-context-menu-list] :not(:last-child) *) > [data-context-menu-item-background] {
+  margin-bottom: calc(-1 * var(--context-menu-edge, 0px));
+  pointer-events: auto !important;
+}
 `;
 
 const ENABLED_ITEM_SELECTOR =
@@ -270,7 +301,12 @@ const ContextMenuContent = ({
       // Without separators, item highlights run edge to edge.
       paddingHorizontal={separator ? contentHorizontalPadding : 0}
       // ...so clip them to the menu's rounded border.
-      {...(!separator && { overflow: "hidden" })}
+      {...(!separator && {
+        overflow: "hidden",
+        style: {
+          "--context-menu-edge": `var(--t-space-${contentVerticalPadding})`
+        } as object
+      })}
       paddingVertical={contentVerticalPadding}
       {...props}>
       {/* Adapted to a sheet, only the children render, so they carry the
@@ -333,6 +369,7 @@ const ContextMenuScrollView = ({
 
   return (
     <Popover.Content.ScrollView
+      data-context-menu-scroll-view
       size="lg"
       maxHeight="47xl"
       flexShrink={1}
@@ -347,7 +384,9 @@ const ContextMenuScrollView = ({
         setContentHeight(height);
         onContentSizeChange?.(width, height);
       }}>
-      <View width="100%">{children}</View>
+      <View width="100%" data-context-menu-list>
+        {children}
+      </View>
     </Popover.Content.ScrollView>
   );
 };
@@ -685,6 +724,7 @@ const ContextMenuItem = ({
         }
       }}>
       <ContextMenuItemBackground
+        data-context-menu-item-background
         size={size}
         highlighted={highlighted}
         disabled={disabled}

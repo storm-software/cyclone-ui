@@ -74,7 +74,9 @@ export const getContextMenuSize = (val: FormControlSize = "md") => {
     itemTextPaddingHorizontal: 0.8 * scale,
     itemPaddingHorizontal: scaleMetric(5, scale, 2),
     dividerInset: scaleMetric(10, scale, 4),
-    indicatorWidth: scaleMetric(20, scale, 14),
+    // Wider than its icon, which sits at the end: the rest separates it from
+    // the text.
+    indicatorWidth: scaleMetric(32, scale, 24),
     indicatorIconSize: 16 * getFormFontScale(val),
     confirmIconSize: 18.5 * getFormFontScale(val),
     scrollButtonHeight: scaleMetric(18, scale, 14),

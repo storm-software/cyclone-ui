@@ -288,7 +288,7 @@ export const SettingsMenus = ({
 
   return (
     <>
-      <ThemedIcon size={24} color="ink">
+      <ThemedIcon size={22} color="ink">
         {icon}
       </ThemedIcon>
       <ModelSelector

@@ -416,6 +416,7 @@ import { CurrencyZloty } from "./icons/CurrencyZloty";
 import { CursorAi } from "./icons/CursorAi";
 import { CustomerService } from "./icons/CustomerService";
 import { CustomerService2 } from "./icons/CustomerService2";
+import { CycloneUI } from "./icons/CycloneUI";
 import { Database } from "./icons/Database";
 import { Databricks } from "./icons/Databricks";
 import { DateFns } from "./icons/DateFns";
@@ -809,6 +810,7 @@ import { MicrosoftSqlServer } from "./icons/MicrosoftSqlServer";
 import { MicrosoftStore } from "./icons/MicrosoftStore";
 import { MicrosoftTeams } from "./icons/MicrosoftTeams";
 import { MicrosoftWord } from "./icons/MicrosoftWord";
+import { Mindctl } from "./icons/Mindctl";
 import { MindMap } from "./icons/MindMap";
 import { Minus } from "./icons/Minus";
 import { MinusCircle } from "./icons/MinusCircle";
@@ -937,6 +939,7 @@ import { Postcss } from "./icons/Postcss";
 import { Postgresql } from "./icons/Postgresql";
 import { Postman } from "./icons/Postman";
 import { Power } from "./icons/Power";
+import { PowerPlant } from "./icons/PowerPlant";
 import { Powershell } from "./icons/Powershell";
 import { Prettier } from "./icons/Prettier";
 import { Prisma } from "./icons/Prisma";
@@ -966,6 +969,7 @@ import { QuestionSquare } from "./icons/QuestionSquare";
 import { QwenAi } from "./icons/QwenAi";
 import { Radar } from "./icons/Radar";
 import { Railway } from "./icons/Railway";
+import { Razorwind } from "./icons/Razorwind";
 import { Reactjs } from "./icons/Reactjs";
 import { ReactQuery } from "./icons/ReactQuery";
 import { ReactTable } from "./icons/ReactTable";
@@ -1019,6 +1023,7 @@ import { Sentry } from "./icons/Sentry";
 import { Server } from "./icons/Server";
 import { Share } from "./icons/Share";
 import { ShareVariant } from "./icons/ShareVariant";
+import { ShellShock } from "./icons/ShellShock";
 import { Shimmer } from "./icons/Shimmer";
 import { Shredder } from "./icons/Shredder";
 import { Signal } from "./icons/Signal";
@@ -1037,6 +1042,7 @@ import { Solidity } from "./icons/Solidity";
 import { SortAscending } from "./icons/SortAscending";
 import { SortDescending } from "./icons/SortDescending";
 import { Soundcloud } from "./icons/Soundcloud";
+import { Sourcebook } from "./icons/Sourcebook";
 import { Sparkle } from "./icons/Sparkle";
 import { Sparkles } from "./icons/Sparkles";
 import { Speed } from "./icons/Speed";
@@ -1609,6 +1615,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   CursorAi,
   CustomerService,
   CustomerService2,
+  CycloneUI,
   Database,
   Databricks,
   DateFns,
@@ -2002,6 +2009,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   MicrosoftStore,
   MicrosoftTeams,
   MicrosoftWord,
+  Mindctl,
   MindMap,
   Minus,
   MinusCircle,
@@ -2130,6 +2138,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Postgresql,
   Postman,
   Power,
+  PowerPlant,
   Powershell,
   Prettier,
   Prisma,
@@ -2159,6 +2168,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   QwenAi,
   Radar,
   Railway,
+  Razorwind,
   Reactjs,
   ReactQuery,
   ReactTable,
@@ -2212,6 +2222,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Server,
   Share,
   ShareVariant,
+  ShellShock,
   Shimmer,
   Shredder,
   Signal,
@@ -2230,6 +2241,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   SortAscending,
   SortDescending,
   Soundcloud,
+  Sourcebook,
   Sparkle,
   Sparkles,
   Speed,

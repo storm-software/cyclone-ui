@@ -39,6 +39,36 @@ type ModelSelectorSize = NonNullable<ContextMenuProps["size"]>;
 // The menu's size, so group headings line up with the item text.
 const ModelSelectorSizeContext = createContext<ModelSelectorSize>("md");
 
+// The selected option, for the descriptions' colors. `null` on the filled menus,
+// where item text doesn't change color with its state.
+const ModelSelectorValueContext = createContext<string | null | undefined>(
+  undefined
+);
+
+// An item's description in each state: the `subtle` shades, as its name takes
+// the `primary` ones.
+const getDescriptionColor = (
+  selectedValue: string | null | undefined,
+  { value, disabled, highlighted, theme }: ContextMenuItemProps
+) => {
+  if (selectedValue === null) {
+    return "subtle";
+  }
+  if (disabled) {
+    return "subtle-disabled";
+  }
+  if (value !== undefined && value === selectedValue) {
+    return "subtle-active";
+  }
+  if (highlighted) {
+    return "subtle-hovered";
+  }
+
+  return selectedValue && !theme
+    ? "subtle-inactive group-hover/item:subtle-hovered group-focus-visible/item:subtle-hovered"
+    : "subtle group-hover/item:subtle-hovered group-focus-visible/item:subtle-hovered";
+};
+
 export type ModelSelectorProps = Omit<
   ContextMenuProps,
   "open" | "defaultOpen" | "onOpenChange" | "value" | "onValueChange"
@@ -80,17 +110,24 @@ const ModelSelectorRoot = ({
 
   return (
     <ModelSelectorSizeContext value={size}>
-      <ContextMenu
-        size={size}
-        separator={separator}
-        {...props}
-        open={open}
-        onOpenChange={(next: boolean) => setOpen(next)}
-        onValueChange={(value: string) => {
-          setOpen(false);
-          onValueChange?.(value);
-        }}
-      />
+      <ModelSelectorValueContext
+        value={
+          props.variant === "primary" || props.variant === "secondary"
+            ? null
+            : props.value
+        }>
+        <ContextMenu
+          size={size}
+          separator={separator}
+          {...props}
+          open={open}
+          onOpenChange={(next: boolean) => setOpen(next)}
+          onValueChange={(value: string) => {
+            setOpen(false);
+            onValueChange?.(value);
+          }}
+        />
+      </ModelSelectorValueContext>
     </ModelSelectorSizeContext>
   );
 };
@@ -173,7 +210,11 @@ const ModelSelectorGroup = forwardRef<TamaguiElement, ModelSelectorGroupProps>(
               itemFramePaddingHorizontal + itemPaddingHorizontal
             }
             paddingTop="xl"
-            paddingBottom="lg">
+            paddingBottom="xl"
+            // Quieter than the item names below it.
+            fontSize={11}
+            lineHeight="16px"
+            fontWeight="normal">
             {heading}
           </EyebrowText>
         )}
@@ -206,6 +247,7 @@ const ModelSelectorItem = ({
   children,
   ...props
 }: ModelSelectorItemProps): JSX.Element => {
+  const selectedValue = use(ModelSelectorValueContext);
   const name =
     typeof children === "string" ? (
       <ModelSelectorName paddingVertical={description == null ? undefined : 0}>
@@ -225,7 +267,7 @@ const ModelSelectorItem = ({
           <ContextMenu.Item.Text
             fontSize="0.875em"
             fontWeight="normal"
-            color="subtle"
+            color={getDescriptionColor(selectedValue, props)}
             paddingVertical={0}>
             {description}
           </ContextMenu.Item.Text>

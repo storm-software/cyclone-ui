@@ -143,12 +143,12 @@ const LINKS_PATCH = `@@ -0,0 +1,9 @@
 
 const ROUTE_PATCH = `@@ -12,7 +12,10 @@ export const GET = async (request: Request) => {
    const link = await findLink(token);
- 
+
 -  if (!link) {
 +  if (!link || link.expiresAt < new Date()) {
      return new Response("Not found", { status: 404 });
    }
- 
+
 +  await recordVisit(link);
 +
    return renderDraft(link.draftId);
@@ -717,7 +717,7 @@ const Reloadable = (props: AgentThreadsProps) => {
 };
 
 const meta: Meta<typeof AgentThreads> = {
-  title: "Blocks/AgentThreads",
+  title: "AI/AgentThreads",
   component: AgentThreads,
   tags: ["autodocs"],
   parameters: { layout: "fullscreen" },

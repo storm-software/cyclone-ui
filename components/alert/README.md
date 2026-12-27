@@ -72,6 +72,7 @@ A package containing the Alert component used by Storm Software
 - Compound API: `Alert`, `Alert.Icon`, `Alert.Content` (`Heading`, `Body`, `Details`) and `Alert.Close`.
 - An optional "Show details" toggle (`Alert.Content.Details`) that expands more information.
 - Seven types: `base`, `brand`, `danger`, `warning`, `info`, `success` and `discovery`.
+- A default heading that names the type, such as "Danger" or "Success", when you write none.
 - A status icon that follows the type, or a custom icon.
 - A circular close button.
 
