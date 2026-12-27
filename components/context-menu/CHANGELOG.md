@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.187](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.187) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.194**
+- Updated **body-text** to **v0.5.179**
+- Updated **button** to **v0.6.194**
+- Updated **container** to **v0.6.190**
+- Updated **helpers** to **v0.3.182**
+- Updated **icons** to **v0.0.186**
+- Updated **popover** to **v0.5.197**
+- Updated **tooltip** to **v0.5.191**
+
 ## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.186) (12/27/2026)
 
 ### Bug Fixes

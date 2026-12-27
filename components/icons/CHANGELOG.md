@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.186) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.182**
+
 ## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.185) (12/27/2026)
 
 ### Bug Fixes

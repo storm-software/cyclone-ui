@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - AI Usage List
 
+## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.86) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.179**
+- Updated **button** to **v0.6.194**
+- Updated **data-table** to **v0.6.204**
+- Updated **eyebrow-text** to **v0.5.179**
+- Updated **icons** to **v0.0.186**
+- Updated **progress** to **v0.5.180**
+- Updated **table** to **v0.4.193**
+- Updated **toggle** to **v0.0.182**
+- Updated **toggle-group** to **v0.0.182**
+
 ## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.85) (12/27/2026)
 
 ### Updated Dependencies

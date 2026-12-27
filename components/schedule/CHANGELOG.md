@@ -2,6 +2,33 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.83](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.83) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.198**
+- Updated **attachment** to **v0.0.80**
+- Updated **body-text** to **v0.5.179**
+- Updated **button** to **v0.6.194**
+- Updated **date-picker** to **v0.5.201**
+- Updated **drawer** to **v0.1.197**
+- Updated **field** to **v0.5.198**
+- Updated **file-picker** to **v0.5.202**
+- Updated **file-viewer-dialog** to **v0.0.91**
+- Updated **form** to **v0.9.185**
+- Updated **icons** to **v0.0.186**
+- Updated **input** to **v0.6.198**
+- Updated **mobile-page** to **v0.0.5**
+- Updated **modal** to **v0.0.164**
+- Updated **scroll-view** to **v0.5.191**
+- Updated **state** to **v0.0.184**
+- Updated **text-area** to **v0.1.200**
+- Updated **time-picker** to **v0.0.186**
+- Updated **toggle** to **v0.0.182**
+- Updated **toggle-group** to **v0.0.182**
+- Updated **topographic-background** to **v0.0.110**
+- Updated **user-picker** to **v0.0.60**
+
 ## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.82) (12/27/2026)
 
 ### Features

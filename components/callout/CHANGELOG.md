@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Callout
 
+## [0.4.194](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.194) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.179**
+- Updated **container** to **v0.6.190**
+- Updated **eyebrow-text** to **v0.5.179**
+- Updated **heading-text** to **v0.5.180**
+- Updated **icons** to **v0.0.186**
+- Updated **state** to **v0.0.184**
+
 ## [0.4.193](https://github.com/storm-software/cyclone-ui/releases/tag/callout%400.4.193) (12/27/2026)
 
 ### Updated Dependencies

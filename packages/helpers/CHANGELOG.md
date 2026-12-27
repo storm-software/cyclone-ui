@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.182](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.182) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.168**
+
 ## [0.3.181](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.181) (12/27/2026)
 
 ### Updated Dependencies

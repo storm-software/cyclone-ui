@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Model Selector
 
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.88) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.194**
+- Updated **context-menu** to **v0.0.187**
+- Updated **eyebrow-text** to **v0.5.179**
+- Updated **icons** to **v0.0.186**
+
 ## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.87) (12/27/2026)
 
 ### Bug Fixes
