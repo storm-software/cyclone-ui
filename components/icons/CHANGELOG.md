@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.181](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.181) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Open links and submit forms on native ([2f36808c5](https://github.com/storm-software/cyclone-ui/commit/2f36808c5))
+
 ## [0.0.180](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.180) (12/25/2026)
 
 ### Updated Dependencies

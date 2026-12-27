@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Article Progress Header
 
+## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.108) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **table-of-contents** to **v0.0.182**
+
 ## [0.0.107](https://github.com/storm-software/cyclone-ui/releases/tag/article-progress-header%400.0.107) (12/25/2026)
 
 ### Updated Dependencies

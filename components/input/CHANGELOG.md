@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Input
 
+## [0.6.193](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.193) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Open links and submit forms on native ([2f36808c5](https://github.com/storm-software/cyclone-ui/commit/2f36808c5))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.189**
+- Updated **field** to **v0.5.193**
+- Updated **icons** to **v0.0.181**
+- Updated **submit-button** to **v0.0.122**
+
 ## [0.6.192](https://github.com/storm-software/cyclone-ui/releases/tag/input%400.6.192) (12/25/2026)
 
 ### Bug Fixes

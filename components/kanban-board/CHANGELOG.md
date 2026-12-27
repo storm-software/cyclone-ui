@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Kanban Board
 
+## [0.0.51](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.51) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.122**
+- Updated **change-ticket** to **v0.0.51**
+- Updated **icons** to **v0.0.181**
+- Updated **scroll-view** to **v0.5.186**
+
 ## [0.0.50](https://github.com/storm-software/cyclone-ui/releases/tag/kanban-board%400.0.50) (12/25/2026)
 
 ### Bug Fixes

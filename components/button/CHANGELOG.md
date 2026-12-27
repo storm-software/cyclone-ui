@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.189](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.189) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Open links and submit forms on native ([2f36808c5](https://github.com/storm-software/cyclone-ui/commit/2f36808c5))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.181**
+
 ## [0.6.188](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.188) (12/25/2026)
 
 ### Updated Dependencies

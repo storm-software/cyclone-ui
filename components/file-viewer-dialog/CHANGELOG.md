@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - File Viewer Dialog
 
+## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer-dialog%400.0.86) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Open links and submit forms on native ([2f36808c5](https://github.com/storm-software/cyclone-ui/commit/2f36808c5))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.193**
+- Updated **button** to **v0.6.189**
+- Updated **icons** to **v0.0.181**
+- Updated **modal** to **v0.0.159**
+- Updated **pdf-document-display** to **v0.5.185**
+
 ## [0.0.85](https://github.com/storm-software/cyclone-ui/releases/tag/file-viewer-dialog%400.0.85) (12/25/2026)
 
 ### Updated Dependencies
