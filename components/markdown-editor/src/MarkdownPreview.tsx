@@ -41,12 +41,13 @@ import { getSafeMarkdownUrl } from "./utils";
 // The heading sizes, kept small enough for a pane: `#` is a section title.
 const HEADING_LEVELS = { 1: "md", 2: "sm" } as const;
 
-// Body text with room between wrapped lines. After `size`, whose variant
+// Body text with room between wrapped lines, as tall as a line with inline
+// code so that lines are evenly spaced. After `size`, whose variant
 // writes its own leading and a bold weight.
 const Prose = styled(BodyText, {
   size: "sm",
   fontWeight: "normal",
-  lineHeight: "21px"
+  lineHeight: "26px"
 });
 
 // Bold, italic and struck-through runs keep their paragraph's font; a bare
@@ -86,7 +87,13 @@ const renderInline = (tokens: Token[] = []): ReactNode[] =>
           </Inline>
         );
       case "codespan":
-        return <InlineCodeText key={index}>{token.text}</InlineCodeText>;
+        return (
+          // Taller than its box, whose padding doesn't grow the line, so that
+          // code on neighbouring lines doesn't overlap.
+          <InlineCodeText key={index} lineHeight={1.6}>
+            {token.text}
+          </InlineCodeText>
+        );
       case "br":
         return (
           <Inline key={index} whiteSpace="pre-line">

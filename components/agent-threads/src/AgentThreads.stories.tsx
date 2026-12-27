@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Tool } from "@cyclone-ui/tool";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -1393,6 +1394,53 @@ export const RemoteRelay: Story = {
     await expect(
       await canvas.findByRole("textbox", { name: "Message" })
     ).toBeVisible();
+  }
+};
+
+/** A reply that isn't a string is copied from `responseText`. */
+export const RichReply: Story = {
+  args: {
+    threads: [
+      {
+        id: "rich",
+        title: "List the directories",
+        projectId: "storefront",
+        settings: settings("claude-code", "claude-sonnet-5-6"),
+        status: "idle",
+        updatedAt: minutesAgo(15),
+        turns: [
+          {
+            id: "t1",
+            prompt: "List the directories in the workspace root",
+            sentAt: minutesAgo(15),
+            duration: 18_000,
+            response: <BodyText size="sm">docs, packages and tools</BodyText>,
+            responseText: "docs, packages and tools"
+          }
+        ]
+      }
+    ]
+  },
+  play: async ({ canvasElement }) => {
+    const transcript = within(canvasElement);
+    const fork = await transcript.findByRole("button", {
+      name: "Fork from here"
+    });
+    // The prompt's Copy button comes first, then the reply's.
+    const copy = transcript
+      .getAllByRole("button", { name: "Copy text" })
+      .at(-1)!;
+    await waitFor(async () => {
+      const copyBox = copy.getBoundingClientRect();
+      const forkBox = fork.getBoundingClientRect();
+      await expect(
+        Math.abs(
+          copyBox.y + copyBox.height / 2 - forkBox.y - forkBox.height / 2
+        )
+      ).toBeLessThan(1);
+      await expect(forkBox.left).toBeGreaterThanOrEqual(copyBox.right);
+      await expect(forkBox.left - copyBox.right).toBeLessThan(24);
+    });
   }
 };
 

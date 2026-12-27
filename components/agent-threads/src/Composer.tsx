@@ -40,6 +40,7 @@ import { Keyboard } from "react-native";
 import { CompletionTextarea } from "./CompletionTextarea";
 import {
   ActionButton,
+  FOOTER_PADDING,
   resolveAgent,
   SettingsMenus,
   useAgentThreads
@@ -159,6 +160,7 @@ const ComposerBody = ({
               variant="quaternary"
               size="sm"
               flexGrow={0}
+              paddingHorizontal={FOOTER_PADDING}
               disabled={!canSend}
               tooltip="Add to the current turn (Ctrl+Enter)"
               onPress={() => void steer()}>
@@ -480,7 +482,10 @@ export const ThreadComposer = ({
   const device = devices?.find(item => item.id === project?.deviceId);
   const stop =
     working && onStop ? (
-      <ActionButton icon={<Square />} onAction={() => onStop(thread)}>
+      <ActionButton
+        icon={<Square />}
+        paddingHorizontal={FOOTER_PADDING}
+        onAction={() => onStop(thread)}>
         Stop
       </ActionButton>
     ) : null;
