@@ -19,9 +19,12 @@
   },
   "dependencies": {
     "@cyclone-ui/agent-approval": "workspace:*",
+    "@cyclone-ui/body-text": "workspace:*",
     "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
+    "@cyclone-ui/mobile-page": "workspace:*",
+    "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
     "@tamagui/core": "catalog:"
   },

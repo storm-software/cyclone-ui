@@ -20,9 +20,12 @@
 
 import type { AgentApprovalRequest } from "@cyclone-ui/agent-approval";
 import { AgentApproval } from "@cyclone-ui/agent-approval";
+import { BodyText } from "@cyclone-ui/body-text";
 import { Empty } from "@cyclone-ui/empty";
 import { Heading4Text } from "@cyclone-ui/heading-text";
-import { Inbox } from "@cyclone-ui/icons";
+import { Inbox, Security } from "@cyclone-ui/icons";
+import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
+import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Tag } from "@cyclone-ui/tag";
 import type { ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
@@ -37,6 +40,11 @@ export interface AgentApprovalListProps extends Omit<ViewProps, "children"> {
   onApprove?: (request: AgentApprovalRequest) => void;
   /** Adds a Reject button to expanded pending requests. */
   onReject?: (request: AgentApprovalRequest) => void;
+  /**
+   * Why a decision didn't go through, by request `id`. The message shows
+   * under its request.
+   */
+  errors?: Record<string, string | undefined>;
 }
 
 /**
@@ -46,14 +54,20 @@ export interface AgentApprovalListProps extends Omit<ViewProps, "children"> {
  * tool call it would run, with Approve and Reject buttons while it waits, or
  * the decision, who made it, when and why once it is decided. The first
  * pending request starts expanded, and deciding one moves on to the next.
+ *
+ * The requests scroll when the list is given a height. Directly inside a
+ * `MobilePage` the header is the page's: its Back button, an icon, the
+ * title and the count.
  */
 export const AgentApprovalList = ({
   requests,
   title = "Approvals",
   onApprove,
   onReject,
+  errors,
   ...props
 }: AgentApprovalListProps) => {
+  const page = useMobilePage();
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => {
     const first = requests.find(request => request.status === "pending");
 
@@ -85,32 +99,44 @@ export const AgentApprovalList = ({
       callback(request);
     });
 
+  const count = (
+    <Tag
+      role="status"
+      size="sm"
+      variant={waiting.length > 0 ? "outlined" : "quaternary"}
+      circular={true}
+      theme={waiting.length > 0 ? "warning" : undefined}>
+      <Tag.Text size="xs" color={waiting.length > 0 ? "primary" : undefined}>
+        {waiting.length} waiting
+      </Tag.Text>
+    </Tag>
+  );
+
   return (
     <View flexDirection="column" minHeight={0} overflow="hidden" {...props}>
-      <View
-        render="header"
-        flexDirection="row"
-        flexWrap="wrap"
-        alignItems="center"
-        justifyContent="space-between"
-        gap="3xl"
-        paddingHorizontal="4xl"
-        paddingTop="4xl"
-        paddingBottom="2xl">
-        <Heading4Text size="md">{title}</Heading4Text>
-        <Tag
-          role="status"
-          size="sm"
-          variant={waiting.length > 0 ? "outlined" : "quaternary"}
-          circular={true}
-          theme={waiting.length > 0 ? "warning" : undefined}>
-          <Tag.Text
-            size="xs"
-            color={waiting.length > 0 ? "primary" : undefined}>
-            {waiting.length} waiting
-          </Tag.Text>
-        </Tag>
-      </View>
+      {page ? (
+        <MobilePage.Header>
+          <MobilePage.Icon>
+            <Security />
+          </MobilePage.Icon>
+          <MobilePage.Title>{title}</MobilePage.Title>
+          <MobilePage.Actions>{count}</MobilePage.Actions>
+        </MobilePage.Header>
+      ) : (
+        <View
+          render="header"
+          flexDirection="row"
+          flexWrap="wrap"
+          alignItems="center"
+          justifyContent="space-between"
+          gap="3xl"
+          paddingHorizontal="4xl"
+          paddingTop="4xl"
+          paddingBottom="2xl">
+          <Heading4Text size="md">{title}</Heading4Text>
+          {count}
+        </View>
+      )}
       {requests.length === 0 ? (
         <Empty paddingVertical="7xl">
           <Empty.Header>
@@ -124,23 +150,37 @@ export const AgentApprovalList = ({
           </Empty.Header>
         </Empty>
       ) : (
-        <View
-          role="list"
-          aria-label={title}
-          paddingHorizontal="xl"
-          paddingBottom="xl">
-          {requests.map(request => (
-            <AgentApproval
-              key={request.id}
-              role="listitem"
-              request={request}
-              expanded={expanded.has(request.id)}
-              onExpandedChange={() => toggle(request.id)}
-              onApprove={decide(onApprove)}
-              onReject={decide(onReject)}
-            />
-          ))}
-        </View>
+        <ScrollView size="lg" flexShrink={1} minHeight={0}>
+          <View
+            role="list"
+            aria-label={title}
+            paddingHorizontal="xl"
+            paddingTop={page ? "xl" : undefined}
+            paddingBottom="xl">
+            {requests.map(request => (
+              <View key={request.id} role="listitem">
+                <AgentApproval
+                  request={request}
+                  expanded={expanded.has(request.id)}
+                  onExpandedChange={() => toggle(request.id)}
+                  onApprove={decide(onApprove)}
+                  onReject={decide(onReject)}
+                />
+                {errors?.[request.id] ? (
+                  <BodyText
+                    role="alert"
+                    size="sm"
+                    theme="danger"
+                    color="primary"
+                    paddingHorizontal="4xl"
+                    paddingBottom="2xl">
+                    {errors[request.id]}
+                  </BodyText>
+                ) : null}
+              </View>
+            ))}
+          </View>
+        </ScrollView>
       )}
     </View>
   );

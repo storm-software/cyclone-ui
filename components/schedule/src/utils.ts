@@ -110,6 +110,18 @@ export const formatScheduleRange = (days: Date[], locale?: string) =>
         days.at(-1)!
       );
 
+/** The month, or months, the days are in, such as `Jun 2026`. */
+export const formatScheduleMonth = (days: Date[], locale?: string) => {
+  const format = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    year: "numeric"
+  });
+  const start = format.format(days[0]);
+  const end = format.format(days.at(-1));
+
+  return start === end ? start : `${start} – ${end}`;
+};
+
 export interface ScheduleEventLayout<TEvent> {
   event: TEvent;
   /** Where the event starts, as a fraction of the day's hours. */
