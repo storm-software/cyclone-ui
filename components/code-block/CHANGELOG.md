@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.192](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.192) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Export the native file picker and update registry docs ([c1c4b7bc3](https://github.com/storm-software/cyclone-ui/commit/c1c4b7bc3))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.190**
+- Updated **copy-button** to **v0.0.102**
+- Updated **helpers** to **v0.3.178**
+- Updated **icons** to **v0.0.182**
+- Updated **scroll-view** to **v0.5.187**
+- Updated **shiki** to **v0.0.165**
+
 ## [0.6.191](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.191) (12/26/2026)
 
 ### Updated Dependencies

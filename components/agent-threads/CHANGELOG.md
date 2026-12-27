@@ -2,6 +2,56 @@
 
 # Changelog for Cyclone UI - Agent Threads
 
+## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.9) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Export the native file picker and update registry docs ([c1c4b7bc3](https://github.com/storm-software/cyclone-ui/commit/c1c4b7bc3))
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.15**
+- Updated **alert** to **v0.4.192**
+- Updated **alert-dialog** to **v0.4.194**
+- Updated **attachment** to **v0.0.76**
+- Updated **body-text** to **v0.5.175**
+- Updated **button** to **v0.6.190**
+- Updated **chat** to **v0.0.80**
+- Updated **code-block** to **v0.6.192**
+- Updated **container** to **v0.6.186**
+- Updated **context-menu** to **v0.0.183**
+- Updated **copy-button** to **v0.0.102**
+- Updated **empty** to **v0.0.66**
+- Updated **field** to **v0.5.194**
+- Updated **form** to **v0.9.181**
+- Updated **icons** to **v0.0.182**
+- Updated **input** to **v0.6.194**
+- Updated **modal** to **v0.0.160**
+- Updated **model-selector** to **v0.0.84**
+- Updated **navigation-sidebar** to **v0.0.129**
+- Updated **plan** to **v0.0.85**
+- Updated **prompt-input** to **v0.0.88**
+- Updated **prompt-message** to **v0.0.87**
+- Updated **queue** to **v0.0.85**
+- Updated **scroll-view** to **v0.5.187**
+- Updated **search-input** to **v0.1.197**
+- Updated **select** to **v0.6.197**
+- Updated **switch** to **v0.5.194**
+- Updated **tag** to **v0.0.184**
+- Updated **terminal** to **v0.0.85**
+- Updated **text-area** to **v0.1.196**
+- Updated **time-picker** to **v0.0.182**
+- Updated **tool** to **v0.0.85**
+- Updated **trace** to **v0.0.85**
+
+## [0.0.8](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.8) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **chat** to **v0.0.79**
+- Updated **prompt-input** to **v0.0.87**
+- Updated **text-area** to **v0.1.195**
+
 ## [0.0.7](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.7) (12/26/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Stylelint Plugin
 
+## [0.0.165](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.165) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Export the native file picker and update registry docs ([c1c4b7bc3](https://github.com/storm-software/cyclone-ui/commit/c1c4b7bc3))
+
 ## [0.0.161](https://github.com/storm-software/cyclone-ui/releases/tag/stylelint-plugin%400.0.161) (12/25/2026)
 
 ### Features
