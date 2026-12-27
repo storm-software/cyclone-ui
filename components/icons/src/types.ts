@@ -43,6 +43,11 @@ export type IconVariant = (typeof ICON_VARIANTS)[number];
  */
 export type IconSize = number | SizeTokens | FontSizeTokens | Variable;
 
+/**
+ * Paint a logo in its brand color: `true` for the color itself, or its `active` or `inactive` shade.
+ */
+export type IconBrandColor = boolean | "active" | "inactive";
+
 export type IconProps = Omit<TamaguiIconProps, "size"> & {
   /**
    * The width and height of the icon.
@@ -73,6 +78,16 @@ export type IconProps = Omit<TamaguiIconProps, "size"> & {
    * @defaultValue true
    */
   animated?: boolean;
+
+  /**
+   * Paint a logo in its brand color, in place of `color`.
+   *
+   * @remarks
+   * `"active"` and `"inactive"` use the shades the theme color tokens would give the brand color (`active` stands out more, `inactive` less). The shades follow the light or dark theme. A disabled logo (`disabled`, or inside a disabled `Button` or `ThemeableIcon`) always uses `"inactive"`. Icons that are not logos ignore this prop and keep `color`.
+   *
+   * @defaultValue false
+   */
+  brandColor?: IconBrandColor;
 
   /**
    * Flip the icon horizontally. Useful for right-to-left layouts.

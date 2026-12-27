@@ -20,280 +20,285 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-php` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants.
+ * The `language-php` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `brandColor` paints it in its brand color.
  */
-export const LanguagePhp = createIcon("LanguagePhp", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 6.5a11 5.5 0 0 1 0 11M12 6.5a11 5.5 0 0 0 0 11",
-            strokeDasharray: 28
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [28, 0],
-              freeze: true
-            }
-          ]
+export const LanguagePhp = createIcon(
+  "LanguagePhp",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
         },
-        {
-          type: "path",
-          props: {
-            d: "M5.87 13.85L6.55 10.3L7.75 10.3C8.47 10.3 8.94 10.88 8.8 11.6C8.66 12.32 7.97 12.9 7.25 12.9L6.05 12.9",
-            strokeDasharray: 11,
-            strokeDashoffset: 11
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 6.5a11 5.5 0 0 1 0 11M12 6.5a11 5.5 0 0 0 0 11",
+              strokeDasharray: 28
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [28, 0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.6,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
+          {
+            type: "path",
+            props: {
+              d: "M5.87 13.85L6.55 10.3L7.75 10.3C8.47 10.3 8.94 10.88 8.8 11.6C8.66 12.32 7.97 12.9 7.25 12.9L6.05 12.9",
+              strokeDasharray: 11,
+              strokeDashoffset: 11
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.6,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M11.83 9L11.07 12.9M11.57 10.3L12.92 10.3C13.53 10.3 13.93 10.79 13.81 11.4L13.52 12.9",
+              strokeDasharray: 6,
+              strokeDashoffset: 6
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.8,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M15.86 13.85L16.54 10.3L17.74 10.3C18.46 10.3 18.93 10.88 18.79 11.6C18.65 12.32 17.96 12.9 17.24 12.9L16.04 12.9",
+              strokeDasharray: 11,
+              strokeDashoffset: 11
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
         },
-        {
-          type: "path",
-          props: {
-            d: "M11.83 9L11.07 12.9M11.57 10.3L12.92 10.3C13.53 10.3 13.93 10.79 13.81 11.4L13.52 12.9",
-            strokeDasharray: 6,
-            strokeDashoffset: 6
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 6.5a11 5.5 0 0 1 0 11M12 6.5a11 5.5 0 0 0 0 11",
+              strokeDasharray: 28
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [28, 0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.8,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M15.86 13.85L16.54 10.3L17.74 10.3C18.46 10.3 18.93 10.88 18.79 11.6C18.65 12.32 17.96 12.9 17.24 12.9L16.04 12.9",
-            strokeDasharray: 11,
-            strokeDashoffset: 11
+          {
+            type: "path",
+            props: {
+              d: "M5.87 13.85L6.55 10.3L7.75 10.3C8.47 10.3 8.94 10.88 8.8 11.6C8.66 12.32 7.97 12.9 7.25 12.9L6.05 12.9",
+              strokeDasharray: 11,
+              strokeDashoffset: 11
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.6,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 6.5a11 5.5 0 0 1 0 11M12 6.5a11 5.5 0 0 0 0 11",
-            strokeDasharray: 28
+          {
+            type: "path",
+            props: {
+              d: "M11.83 9L11.07 12.9M11.57 10.3L12.92 10.3C13.53 10.3 13.93 10.79 13.81 11.4L13.52 12.9",
+              strokeDasharray: 6,
+              strokeDashoffset: 6
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.8,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [28, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M5.87 13.85L6.55 10.3L7.75 10.3C8.47 10.3 8.94 10.88 8.8 11.6C8.66 12.32 7.97 12.9 7.25 12.9L6.05 12.9",
-            strokeDasharray: 11,
-            strokeDashoffset: 11
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.6,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M11.83 9L11.07 12.9M11.57 10.3L12.92 10.3C13.53 10.3 13.93 10.79 13.81 11.4L13.52 12.9",
-            strokeDasharray: 6,
-            strokeDashoffset: 6
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.8,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M15.86 13.85L16.54 10.3L17.74 10.3C18.46 10.3 18.93 10.88 18.79 11.6C18.65 12.32 17.96 12.9 17.24 12.9L16.04 12.9",
-            strokeDasharray: 11,
-            strokeDashoffset: 11
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  filled: [
-    {
-      type: "defs",
-      children: [
-        {
-          type: "mask",
-          props: { id: "m0" },
-          children: [
-            {
-              type: "g",
-              props: {
-                fill: "none",
-                strokeLinecap: "round",
-                strokeLinejoin: "round",
-                strokeWidth: 1.5
-              },
-              children: [
-                {
-                  type: "path",
-                  props: {
-                    d: "M12 6.92a11 5.08 0 0 1 0 10.16M12 6.92a11 5.08 0 0 0 0 10.16",
-                    stroke: "#fff",
-                    fill: "#fff",
-                    fillOpacity: 0,
-                    strokeDasharray: 27
-                  },
-                  animations: [
-                    {
-                      prop: "strokeDashoffset",
-                      dur: 0.6,
-                      values: [27, 0],
-                      freeze: true
+          {
+            type: "path",
+            props: {
+              d: "M15.86 13.85L16.54 10.3L17.74 10.3C18.46 10.3 18.93 10.88 18.79 11.6C18.65 12.32 17.96 12.9 17.24 12.9L16.04 12.9",
+              strokeDasharray: 11,
+              strokeDashoffset: 11
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    filled: [
+      {
+        type: "defs",
+        children: [
+          {
+            type: "mask",
+            props: { id: "m0" },
+            children: [
+              {
+                type: "g",
+                props: {
+                  fill: "none",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  strokeWidth: 1.5
+                },
+                children: [
+                  {
+                    type: "path",
+                    props: {
+                      d: "M12 6.92a11 5.08 0 0 1 0 10.16M12 6.92a11 5.08 0 0 0 0 10.16",
+                      stroke: "#fff",
+                      fill: "#fff",
+                      fillOpacity: 0,
+                      strokeDasharray: 27
                     },
-                    {
-                      prop: "fillOpacity",
-                      begin: 0.6,
-                      dur: 0.4,
-                      values: [1],
-                      freeze: true
-                    }
-                  ]
-                },
-                {
-                  type: "path",
-                  props: {
-                    d: "M4.17 14.98L5.21 9.62L7.25 9.62C8.29 9.62 8.97 10.47 8.77 11.52C8.57 12.56 7.55 13.41 6.51 13.41L4.47 13.41",
-                    stroke: "#000",
-                    strokeWidth: 1.4,
-                    strokeDasharray: 17,
-                    strokeDashoffset: 17
+                    animations: [
+                      {
+                        prop: "strokeDashoffset",
+                        dur: 0.6,
+                        values: [27, 0],
+                        freeze: true
+                      },
+                      {
+                        prop: "fillOpacity",
+                        begin: 0.6,
+                        dur: 0.4,
+                        values: [1],
+                        freeze: true
+                      }
+                    ]
                   },
-                  animations: [
-                    {
-                      prop: "strokeDashoffset",
-                      begin: 1,
-                      dur: 0.2,
-                      values: [0],
-                      freeze: true
-                    }
-                  ]
-                },
-                {
-                  type: "path",
-                  props: {
-                    d: "M11.13 8.05L10.13 13.23M10.82 9.63L13.25 9.63C13.86 9.63 14.26 10.12 14.14 10.73L13.66 13.23",
-                    stroke: "#000",
-                    strokeWidth: 1.4,
-                    strokeDasharray: 8,
-                    strokeDashoffset: 8
+                  {
+                    type: "path",
+                    props: {
+                      d: "M4.17 14.98L5.21 9.62L7.25 9.62C8.29 9.62 8.97 10.47 8.77 11.52C8.57 12.56 7.55 13.41 6.51 13.41L4.47 13.41",
+                      stroke: "#000",
+                      strokeWidth: 1.4,
+                      strokeDasharray: 17,
+                      strokeDashoffset: 17
+                    },
+                    animations: [
+                      {
+                        prop: "strokeDashoffset",
+                        begin: 1,
+                        dur: 0.2,
+                        values: [0],
+                        freeze: true
+                      }
+                    ]
                   },
-                  animations: [
-                    {
-                      prop: "strokeDashoffset",
-                      begin: 1.2,
-                      dur: 0.2,
-                      values: [0],
-                      freeze: true
-                    }
-                  ]
-                },
-                {
-                  type: "path",
-                  props: {
-                    d: "M15.36 14.98L16.4 9.62L18.43 9.62C19.48 9.62 20.16 10.47 19.96 11.52C19.76 12.56 18.74 13.41 17.69 13.41L15.66 13.41",
-                    stroke: "#000",
-                    strokeWidth: 1.4,
-                    strokeDasharray: 17,
-                    strokeDashoffset: 17
+                  {
+                    type: "path",
+                    props: {
+                      d: "M11.13 8.05L10.13 13.23M10.82 9.63L13.25 9.63C13.86 9.63 14.26 10.12 14.14 10.73L13.66 13.23",
+                      stroke: "#000",
+                      strokeWidth: 1.4,
+                      strokeDasharray: 8,
+                      strokeDashoffset: 8
+                    },
+                    animations: [
+                      {
+                        prop: "strokeDashoffset",
+                        begin: 1.2,
+                        dur: 0.2,
+                        values: [0],
+                        freeze: true
+                      }
+                    ]
                   },
-                  animations: [
-                    {
-                      prop: "strokeDashoffset",
-                      begin: 1.4,
-                      dur: 0.2,
-                      values: [0],
-                      freeze: true
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      type: "path",
-      props: { d: "M0 0h24v24H0z", fill: "currentColor", mask: "m0" }
-    }
-  ]
-});
+                  {
+                    type: "path",
+                    props: {
+                      d: "M15.36 14.98L16.4 9.62L18.43 9.62C19.48 9.62 20.16 10.47 19.96 11.52C19.76 12.56 18.74 13.41 17.69 13.41L15.66 13.41",
+                      stroke: "#000",
+                      strokeWidth: 1.4,
+                      strokeDasharray: 17,
+                      strokeDashoffset: 17
+                    },
+                    animations: [
+                      {
+                        prop: "strokeDashoffset",
+                        begin: 1.4,
+                        dur: 0.2,
+                        values: [0],
+                        freeze: true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        type: "path",
+        props: { d: "M0 0h24v24H0z", fill: "currentColor", mask: "m0" }
+      }
+    ]
+  },
+  getBrandColor
+);

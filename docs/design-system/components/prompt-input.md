@@ -135,6 +135,7 @@ The examples are the stories in [`PromptInput.stories.tsx`](../../../components/
 | `SendFiles` | The play function sends an image without text and checks that `onSubmit` receives it as a data URL. |
 | `AcceptImages` | `accept="image/*"`, `maxFiles={2}` and `maxFileSize={1024}`. The play function drops a PDF, a large image and three images, and checks each `onError` code and the attached files. |
 | `Submitted`, `Streaming`, `Error` | The submit button for each status. In `Streaming`, the play function checks that Enter doesn't send and that the button calls `onStop`. |
+| `QueueWhileStreaming` | `canQueue` while a reply streams. The play function stops the reply with an empty input, then types and sends a message. |
 | `Chat` | A simulated chat that moves from `submitted` to `streaming` to `ready`. The play function sends a message and stops the reply. |
 | `Controlled` | `value` and `onValueChange`, with suggestions that fill the text. |
 | `WithTools` | A footer with the attach button, a [Context](./context.md) meter, model and effort [Model Selector](./model-selector.md) menus, and the submit button. The play function picks a model and checks that the message isn't sent. |
@@ -151,8 +152,9 @@ The examples are the stories in [`PromptInput.stories.tsx`](../../../components/
 | `value` | `string` | None | The message text. Setting it makes the text controlled. |
 | `defaultValue` | `string` | `""` | The initial text when uncontrolled. |
 | `onValueChange` | `(text: string) => void` | None | Called with the new text, including `""` when the input clears after sending. |
-| `status` | `"ready" \| "submitted" \| "streaming" \| "error"` | `"ready"` | The chat's status, as `useChat` reports it. While `submitted` or `streaming`, the message can't be sent. |
+| `status` | `"ready" \| "submitted" \| "streaming" \| "error"` | `"ready"` | The chat's status, as `useChat` reports it. While `submitted` or `streaming`, the message can't be sent, unless `canQueue` is set. |
 | `onStop` | `() => void` | None | Stops the reply. While set and a reply is `submitted` or `streaming`, the submit button calls it. |
+| `canQueue` | `boolean` | `false` | Whether a message can be sent while a reply is on its way, for a chat that queues it. The submit button then stops the reply only while the input is empty. |
 | `accept` | `string` | None | The file types to accept, as in `<input type="file">`: `image/*`, `image/png` or `.pdf`, separated by commas. |
 | `maxFiles` | `number` | None | The most files a message can have. With `1`, the file dialog picks one file. |
 | `maxFileSize` | `number` | None | The largest file to accept, in bytes. |
@@ -202,7 +204,8 @@ These parts accept the [`Button`](./button.md) props, such as `tooltip`. `Prompt
 | `openFileDialog` | `() => void` | Opens the file dialog. |
 | `status` | `ChatStatus` | The chat's status. |
 | `onStop` | `() => void` | The `onStop` prop. |
-| `canSend` | `boolean` | Whether there is text or a file to send and no reply is on its way. |
+| `canSend` | `boolean` | Whether there is text or a file to send, and no reply on its way that it would have to wait for. |
+| `isWaiting` | `boolean` | Whether a reply on its way keeps the message from being sent, so the submit button stops the reply instead. |
 | `submit` | `(event?) => Promise<void>` | Sends the message, as the form's submit does. |
 
 The exported types are `PromptInputProps`, `PromptInputMessage`, `PromptInputFile`, `PromptInputAttachedFile`, `PromptInputError`, `PromptInputContextValue`, `ChatStatus`, `PromptInputHeaderProps`, `PromptInputAttachmentProps`, `PromptInputTextareaProps`, `PromptInputFooterProps`, `PromptInputToolsProps`, `PromptInputAddAttachmentsProps`, and `PromptInputSubmitProps`. For React Server Components, the parts are also exported as `PromptInputHeader`, `PromptInputAttachment`, `PromptInputTextarea`, `PromptInputFooter`, `PromptInputTools`, `PromptInputAddAttachments`, and `PromptInputSubmit`.
@@ -216,7 +219,7 @@ The exported types are `PromptInputProps`, `PromptInputMessage`, `PromptInputFil
 - The text box grows with its text from 62 to 192 px (in browsers that support `field-sizing`), then scrolls.
 - Files are attached with the plus button, pasted into the text box, or dropped anywhere on the input, which highlights while files are dragged over it. Files that don't match `accept`, are larger than `maxFileSize`, or are past `maxFiles` are turned away, and `onError` is called once for each reason.
 - Removing a file moves focus to the text box.
-- The submit button shows an arrow while `ready`, a spinner while `submitted`, a stop square while `streaming`, and an arrow in the `danger` theme after an `error`. While a reply is on its way and `onStop` is set, pressing it calls `onStop`.
+- The submit button shows an arrow while `ready`, a spinner while `submitted`, a stop square while `streaming`, and an arrow in the `danger` theme after an `error`. While a reply is on its way and `onStop` is set, pressing it calls `onStop`. With `canQueue`, it shows the arrow and sends as soon as something is typed or attached.
 - Attaching files uses the browser's file input, clipboard and drag and drop, so it works on the web only.
 
 ## Variants and states

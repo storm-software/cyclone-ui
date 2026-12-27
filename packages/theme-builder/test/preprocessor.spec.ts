@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { tamaguiPreprocessor } from "../src/preprocessor";
+import { colorStateShades, tamaguiPreprocessor } from "../src/preprocessor";
 
 const colorToken = (value: string) => ({
   $type: "color",
@@ -616,5 +616,22 @@ describe("tamaguiPreprocessor", () => {
         }
       }
     });
+  });
+});
+
+describe("colorStateShades", () => {
+  it("steps a saturated color toward the theme's contrast side when active", () => {
+    expect(colorStateShades("#1fb2a6", "light")).toEqual({
+      active: "#007970",
+      inactive: "#5ddfd2"
+    });
+    expect(colorStateShades("#3be4be", "dark")).toEqual({
+      active: "#74ffdb",
+      inactive: "#00ab8c"
+    });
+  });
+
+  it("has no shades for a color without a hue", () => {
+    expect(colorStateShades("#181717", "dark")).toBeUndefined();
   });
 });

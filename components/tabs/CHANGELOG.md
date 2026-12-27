@@ -2,6 +2,33 @@
 
 # Changelog for Cyclone UI - Tabs
 
+## [0.3.191](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.191) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.180**
+- Updated **container** to **v0.6.191**
+- Updated **heading-text** to **v0.5.181**
+- Updated **helpers** to **v0.3.183**
+
+## [0.3.190](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.190) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.179**
+- Updated **container** to **v0.6.190**
+- Updated **heading-text** to **v0.5.180**
+- Updated **helpers** to **v0.3.182**
+
+## [0.3.189](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.189) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.178**
+- Updated **container** to **v0.6.189**
+- Updated **heading-text** to **v0.5.179**
+- Updated **helpers** to **v0.3.181**
+
 ## [0.3.188](https://github.com/storm-software/cyclone-ui/releases/tag/tabs%400.3.188) (12/27/2026)
 
 ### Updated Dependencies

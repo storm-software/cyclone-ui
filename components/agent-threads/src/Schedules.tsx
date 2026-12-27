@@ -43,7 +43,7 @@ import {
   SettingsMenus,
   useAgentThreads
 } from "./parts";
-import type { AgentThreadSchedule } from "./types";
+import type { AgentThreadSchedule, AgentThreadScheduleTemplate } from "./types";
 import { changeModel, formatSchedule, WEEKDAYS } from "./utils";
 
 const REPEATS = [
@@ -97,7 +97,15 @@ const ScheduleDialog = ({
   onClose: () => void;
 }) => {
   const { props, run } = useAgentThreads();
-  const { agents, projects = [], onScheduleSave } = props;
+  const {
+    agents,
+    projects = [],
+    scheduleTemplates = [],
+    onScheduleSave
+  } = props;
+  const [template, setTemplate] = useState<AgentThreadScheduleTemplate>();
+  // What fills the form: the task being edited, or the template picked.
+  const start = schedule ?? template;
   const formName = `agent-threads-schedule-${useId()}`;
   const agent = agents[0];
   const [settings, setSettings] = useState(
@@ -124,15 +132,42 @@ const ScheduleDialog = ({
               Each run starts a new thread with this prompt.
             </Modal.Description>
           </Modal.Header>
+          {!schedule && scheduleTemplates.length > 0 ? (
+            <View
+              role="group"
+              aria-label="Start from a template"
+              gap="md"
+              paddingBottom="4xl">
+              <BodyText size="sm" color="subtle">
+                Start from a template
+              </BodyText>
+              <View flexDirection="row" flexWrap="wrap" gap="md">
+                {scheduleTemplates.map(item => (
+                  <Button
+                    key={item.name}
+                    variant={item === template ? "secondary" : "outlined"}
+                    size="sm"
+                    flexGrow={0}
+                    aria-pressed={item === template}
+                    onPress={() => setTemplate(item)}>
+                    <Button.Text>{item.name}</Button.Text>
+                  </Button>
+                ))}
+              </View>
+            </View>
+          ) : null}
           <Form
+            // A form reads its initial values once, so a template starts a
+            // new one.
+            key={template?.name ?? ""}
             name={formName}
             initialValues={{
-              scheduleName: schedule?.name ?? "",
-              prompt: schedule?.prompt ?? "",
+              scheduleName: start?.name ?? "",
+              prompt: start?.prompt ?? "",
               project: schedule?.projectId ?? projects[0]?.id ?? "",
-              repeat: schedule?.repeat ?? "daily",
-              weekday: String(schedule?.weekday ?? 1),
-              time: schedule?.time ?? "09:00"
+              repeat: start?.repeat ?? "daily",
+              weekday: String(start?.weekday ?? 1),
+              time: start?.time ?? "09:00"
             }}
             onSubmit={async ({ get, atoms }) => {
               if (!settings) return;

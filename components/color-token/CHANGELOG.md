@@ -2,6 +2,30 @@
 
 # Changelog for Cyclone UI - Color Token
 
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/color-token%400.0.101) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.180**
+- Updated **copy-button** to **v0.0.107**
+- Updated **tooltip** to **v0.5.192**
+
+## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/color-token%400.0.100) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.179**
+- Updated **copy-button** to **v0.0.106**
+- Updated **tooltip** to **v0.5.191**
+
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/color-token%400.0.99) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.178**
+- Updated **copy-button** to **v0.0.105**
+- Updated **tooltip** to **v0.5.190**
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/color-token%400.0.98) (12/27/2026)
 
 ### Updated Dependencies

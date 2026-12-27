@@ -20,7 +20,7 @@
  * Generates a Tamagui icon component for every icon in the Material Line Icons (line-md) collection, plus the extra icons in `assets/` (which replace any line-md icon of the same name).
  *
  * @remarks
- * The animated SVG assets are read from the `line-md` package and from `assets/*.svg` (drawn in the same style), parsed into element data with their animations, and turned into `src/icons/*.ts`, `src/index.ts`, and `src/all.ts` with a Power Plant generator. Only the `regular`, `loop`, `filled`, and `filled-loop` variants are included, plus a `bold` variant read from each `regular` file at the original stroke width. Run with `pnpm --filter @cyclone-ui/icons generate`.
+ * The animated SVG assets are read from the `line-md` package and from `assets/*.svg` (drawn in the same style), parsed into element data with their animations, and turned into `src/icons/*.tsx`, `src/index.ts`, and `src/all.ts` with a Power Plant generator. The logo colors in `brand-colors.json` become the `BRAND_COLORS` of `@cyclone-ui/helpers`. Only the `regular`, `loop`, `filled`, and `filled-loop` variants are included, plus a `bold` variant read from each `regular` file at the original stroke width. Run with `pnpm --filter @cyclone-ui/icons generate`.
  */
 
 import type { GeneratedDocument } from "@power-plant/core";
@@ -90,11 +90,21 @@ interface IconElement {
   animations?: IconAnimation[];
 }
 
+type ThemeMode = "light" | "dark";
+
+interface BrandShades {
+  base: string;
+  active: string;
+  inactive: string;
+}
+
 interface IconSpec {
   name: string;
   component: string;
   source: "line-md" | "assets";
   variants: Partial<Record<IconVariant, IconElement[]>>;
+  /** The brand color shades per theme mode. A missing mode uses the theme's text color. */
+  brand?: Partial<Record<ThemeMode, BrandShades>>;
 }
 
 interface IconsSpec {
@@ -121,6 +131,7 @@ const RESERVED = new Set([
   "FileIconProps",
   "ICON_VARIANTS",
   "IconAnimation",
+  "IconBrandColor",
   "IconComponent",
   "IconElement",
   "IconProps",
@@ -132,8 +143,67 @@ const RESERVED = new Set([
   "resolveIconSize"
 ]);
 
+/** The generated brand colors, which other packages read too. */
+const BRAND_COLORS_PATH = "../../packages/helpers/src/brand-colors.ts";
+
 interface IconsOptions {
   root: string;
+}
+
+/**
+ * The page backgrounds a brand color is checked against. Below {@link MINIMUM_BRAND_CONTRAST} the color is close to invisible (a navy logo in a dark theme), so that mode uses the theme's text color instead.
+ */
+const BRAND_BACKGROUNDS: Record<ThemeMode, string> = {
+  light: "#fafafa",
+  dark: "#151518"
+};
+
+/**
+ * The lowest WCAG contrast ratio a brand color may have against its mode's background. The ratio understates how fast dark colors vanish on a dark background (Slack's aubergine is 1.3), while a yellow at the same ratio on white still reads, so the dark cut-off is higher.
+ */
+// ponytail: one cut-off against one background per mode; give a logo that still reads badly a `{ light, dark }` entry in brand-colors.json
+const MINIMUM_BRAND_CONTRAST: Record<ThemeMode, number> = {
+  light: 1.25,
+  dark: 2
+};
+
+interface ColorMath {
+  colorStateShades: (
+    hex: string,
+    theme: ThemeMode
+  ) => Pick<BrandShades, "active" | "inactive"> | undefined;
+  contrastRatio: (first: string, second: string) => number;
+}
+
+/**
+ * The brand color shades of one `brand-colors.json` entry, with the `active` and `inactive` shades the theme color tokens would have.
+ *
+ * @remarks
+ * A mode is left out when the color has no hue to keep (GitHub's black) or cannot be seen on that mode's background.
+ */
+function brandShades(
+  color: string | Record<ThemeMode, string>,
+  { colorStateShades, contrastRatio }: ColorMath
+): IconSpec["brand"] {
+  const brand: IconSpec["brand"] = {};
+  for (const mode of ["light", "dark"] as const) {
+    const base = (
+      typeof color === "string" ? color : color[mode]
+    ).toLowerCase();
+    if (!/^#[\da-f]{6}$/.test(base)) {
+      throw new Error(`Invalid brand color: ${base}`);
+    }
+    const shades = colorStateShades(base, mode);
+    if (
+      shades &&
+      contrastRatio(base, BRAND_BACKGROUNDS[mode]) >=
+        MINIMUM_BRAND_CONTRAST[mode]
+    ) {
+      brand[mode] = { base, ...shades };
+    }
+  }
+
+  return brand;
 }
 
 const HEADER = `/* -------------------------------------------------------------------
@@ -181,6 +251,11 @@ const schema = {
             description: "The generated component name."
           },
           source: { type: "string", enum: ["line-md", "assets"] },
+          brand: {
+            type: "object",
+            description:
+              "The brand color shades of a logo, for the light and dark theme modes."
+          },
           variants: {
             type: "object",
             properties: Object.fromEntries(
@@ -655,7 +730,7 @@ ${GENERATED_NOTICE(icon.source === "line-md" ? LINE_MD_SOURCE(version) : `assets
 
 "use client";
 
-import { createIcon } from "../create-icon";
+${icon.brand ? `import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";\n` : ""}import { createIcon } from "../create-icon";
 
 /**
  * ${
@@ -663,6 +738,8 @@ import { createIcon } from "../create-icon";
      ? `The Material Line Icons \`${icon.name}\` icon`
      : `The \`${icon.name}\` icon, drawn in the Material Line Icons style`
  }, with the ${describeVariants(icon)} variants.${
+   icon.brand ? " `brandColor` paints it in its brand color." : ""
+ }${
    icon.source === "line-md"
      ? `\n *\n * @see https://icon-sets.iconify.design/line-md/?icon-filter=${icon.name}`
      : ""
@@ -675,7 +752,7 @@ export const ${icon.component} = createIcon("${icon.component}", ${toSource(
       icon.variants[variant]
     ])
   )
-)});
+)}${icon.brand ? ", getBrandColor" : ""});
 `;
 
 const renderIndex = (spec: IconsSpec) => `${HEADER}
@@ -712,6 +789,29 @@ export const allIcons: { [component: string]: IconComponent } = {
 ${spec.icons.map(icon => `  ${icon.component}`).join(",\n")}
 };
 `;
+
+const renderBrandColors = (spec: IconsSpec) => {
+  const logos = spec.icons.filter(icon => icon.brand);
+
+  return `${HEADER}
+// This file is generated by \`components/icons/scripts/generate.ts\` from \`components/icons/brand-colors.json\`. Do not edit it manually.
+
+import type { BrandColors } from "./get-brand-color";
+
+/**
+ * A brand with a color: the component name of its \`@cyclone-ui/icons\` logo.
+ */
+export type BrandName =
+${logos.map(icon => `  | "${icon.component}"`).join("\n")};
+
+/**
+ * The color of every brand that has a logo in \`@cyclone-ui/icons\`, with its \`active\` and \`inactive\` shades in the light and dark theme modes.
+ */
+export const BRAND_COLORS: Record<BrandName, BrandColors> = {
+${logos.map(icon => `  ${icon.component}: ${toSource(icon.brand)}`).join(",\n")}
+};
+`;
+};
 
 const document = (path: string, content: string): GeneratedDocument => ({
   path,
@@ -809,6 +909,28 @@ export const generator = defineGenerator<IconsSpec, IconsOptions, string[]>({
         ...assets
       ];
 
+      // The token state rules live in the theme builder. They are loaded by path, at generation time only, so building the icons does not depend on it.
+      const colorMath = (await import(
+        pathToFileURL(
+          join(root, "../../packages/theme-builder/src/preprocessor.ts")
+        ).href
+      )) as ColorMath;
+      const brandColors: Record<string, string | Record<ThemeMode, string>> =
+        JSON.parse(await readFile(join(root, "brand-colors.json"), "utf8"));
+      for (const icon of icons) {
+        const color = brandColors[icon.component];
+        if (color) {
+          icon.brand = brandShades(color, colorMath);
+          delete brandColors[icon.component];
+        }
+      }
+      const unknown = Object.keys(brandColors);
+      if (unknown.length > 0) {
+        throw new Error(
+          `brand-colors.json names icons that do not exist: ${unknown.join(", ")}`
+        );
+      }
+
       return { version, icons };
     }
   },
@@ -859,7 +981,8 @@ export const generator = defineGenerator<IconsSpec, IconsOptions, string[]>({
           )
         ),
         document("src/index.ts", renderIndex(spec)),
-        document("src/all.ts", renderAll(spec))
+        document("src/all.ts", renderAll(spec)),
+        document(BRAND_COLORS_PATH, renderBrandColors(spec))
       ].map(doc => [doc.path, doc])
     );
   },
@@ -908,7 +1031,7 @@ const written = await execute(generator, {
 });
 
 console.log(
-  ` ✔ Generated ${written.length - 2} Material Line Icons components in ${join(
+  ` ✔ Generated ${written.length - 3} Material Line Icons components in ${join(
     root,
     "src"
   )}`

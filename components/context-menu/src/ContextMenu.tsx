@@ -41,6 +41,7 @@ import {
   isWeb,
   styled,
   Theme,
+  useEvent,
   useMedia,
   useThemeName,
   View,
@@ -187,7 +188,9 @@ const ContextMenuItemStateContext = createContext({
   inactive: false,
   disabled: false,
   highlighted: false,
-  themed: false
+  themed: false,
+  // Presses the item. The text's tooltip trigger takes a press on it.
+  press: (_event: any) => {}
 });
 
 export interface ContextMenuExtraProps {
@@ -681,9 +684,23 @@ const ContextMenuItem = ({
   // expand inline: a submenu popover would fight the sheet's focus trap.
   const inline = Boolean((useMedia() as Record<string, boolean>)["max-sm"]);
 
+  const press = useEvent((event: any) => {
+    if (disabled) {
+      return;
+    }
+
+    onPress?.(event);
+    if (hasItems) {
+      setOpen(inline ? !open : true);
+    }
+    if (value !== undefined) {
+      onValueChange?.(value);
+    }
+  });
+
   const itemState = useMemo(
-    () => ({ selected, inactive, disabled, highlighted, themed }),
-    [selected, inactive, disabled, highlighted, themed]
+    () => ({ selected, inactive, disabled, highlighted, themed, press }),
+    [selected, inactive, disabled, highlighted, themed, press]
   );
 
   const frame = (
@@ -700,19 +717,7 @@ const ContextMenuItem = ({
       size={size}
       disabled={disabled}
       {...props}
-      onPress={event => {
-        if (disabled) {
-          return;
-        }
-
-        onPress?.(event);
-        if (hasItems) {
-          setOpen(inline ? !open : true);
-        }
-        if (value !== undefined) {
-          onValueChange?.(value);
-        }
-      }}
+      onPress={press}
       onKeyDown={(event: any) => {
         onKeyDown?.(event);
         if (hasItems && event.key === "ArrowRight") {
@@ -910,7 +915,17 @@ const ContextMenuItemText = (props: GetProps<typeof BodyText>): JSX.Element => {
   // otherwise mount a tooltip per item.
   return truncated ? (
     <Tooltip groupId="context-menu-item">
-      <Tooltip.Trigger asChild={true}>{content}</Tooltip.Trigger>
+      {/* A trigger takes the press, so the item under it never saw one and
+          an item with cut-off text could not be chosen. */}
+      <Tooltip.Trigger
+        asChild={true}
+        disablePressTrigger={true}
+        onPress={event => {
+          event.stopPropagation();
+          itemState.press(event);
+        }}>
+        {content}
+      </Tooltip.Trigger>
       <Tooltip.Content maxWidth="30xl">
         <View paddingVertical="2xl" paddingHorizontal="3xl">
           <BodyText>{props.children}</BodyText>

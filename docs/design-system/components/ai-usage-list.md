@@ -135,7 +135,7 @@ The examples are the stories in [`AIUsageList.stories.tsx`](../../../components/
 | `date` | `Date \| string \| number` | Yes | When the request was made. |
 | `endpoint` | `string` | Yes | The endpoint called, such as `/v1/messages`. |
 | `model` | `string` | Yes | The model that served it. |
-| `modelIcon` | `ComponentType<IconProps>` | No | Shown before the model's name in its column, the mobile second line and the details, such as the model's logo. Sized and colored like the text beside it, and hidden from screen readers. |
+| `modelIcon` | `ComponentType<IconProps>` | No | Shown before the model's name in its column, the mobile second line and the details, such as the model's logo. A logo is painted in its brand color, other icons in the color of the text beside it. Sized like that text, and hidden from screen readers. |
 | `status` | `"completed" \| "capped" \| "error"` | No | How the request ended. `capped` stopped at the output token limit. Defaults to `"completed"`. |
 | `statusText` | `string` | No | Says what happened, such as `Upstream timeout`. Defaults to the status's label. |
 | `inputTokens` | `number` | Yes | The prompt tokens. |
@@ -197,10 +197,13 @@ The icons are components that take `IconProps`, such as the brand logos in [Icon
 
 Amounts use grouped digits (`12,480`), or compact form (`9.6M`) when the amount or its limit reaches 100,000. Pass `format` (`Intl.NumberFormat` options) for other units, such as currency. Reset dates show as `Resets Dec 1`.
 
+Set `pace` to compare each limit's usage with its period. A limit with a `limit`, a `startsAt` and a `resetsAt` then shows the time left (`Resets in 1d 2h 24m`) and whether its usage is over, under or on pace, with the share expected by now: 50% halfway through a seven-day limit. Usage within 5 points of that share is on pace, and usage over pace shows in amber. A tick on the limit's meter marks the expected share. The card updates the time every minute. Other limits keep their reset date.
+
 | Story | What it shows |
 | --- | --- |
 | `Base` | Anthropic, OpenAI and DeepSeek, with their logos, a Details action and an upgrade footer. The play function checks the featured limit, its meter and the spend row, then switches to the second provider and checks an over-limit row and an unlimited one. |
 | `SingleProvider` | One provider: no tabs, and four meters. |
+| `Pace` | A subscription's 5-hour and 7-day limits with `pace`: one under, one on and one over the pace of its period. |
 | `OverLimit` | A featured limit at 125% (red) and a row at 92% (amber). |
 
 ### AIUsageLimits props
@@ -213,6 +216,7 @@ Amounts use grouped digits (`12,480`), or compact form (`9.6M`) when the amount 
 | `title` | `string` | `"Plan usage"` | The heading. |
 | `action` | `ReactNode` | - | Beside the title, such as a Details link. |
 | `footer` | `ReactNode` | - | Under the limits, inside the card, such as an upgrade prompt. |
+| `pace` | `boolean` | `false` | Shows the time left in each limit's period and whether its usage is over, under or on pace for it. |
 
 An `AIUsageProvider` has a unique `name` (its tab), an optional `icon` (its logo), an optional `plan`, and `limits`. An `AIUsageLimit` has:
 
@@ -223,6 +227,7 @@ An `AIUsageProvider` has a unique `name` (its tab), an optional `icon` (its logo
 | `used` | `number` | Yes | How much the period has used. |
 | `limit` | `number` | No | The period's cap. Leave it out for usage without a cap. |
 | `resetsAt` | `Date \| string \| number` | No | When the period's usage resets. |
+| `startsAt` | `Date \| string \| number` | No | When the period began. `pace` needs it, with `resetsAt`, for the period's length. |
 | `history` | `number[]` | No | Earlier periods' usage, oldest first, drawn as bars beside a featured limit. |
 | `format` | `Intl.NumberFormatOptions` | No | How `used` and `limit` are formatted. |
 

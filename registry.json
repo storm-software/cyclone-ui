@@ -236,7 +236,6 @@
         "@cyclone-ui/plan",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
-        "@cyclone-ui/queue",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/search-input",
         "@cyclone-ui/select",

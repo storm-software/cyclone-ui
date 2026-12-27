@@ -2,6 +2,39 @@
 
 # Changelog for Cyclone UI - Error Page
 
+## [0.0.112](https://github.com/storm-software/cyclone-ui/releases/tag/error-page%400.0.112) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.180**
+- Updated **eyebrow-text** to **v0.5.180**
+- Updated **heading-text** to **v0.5.181**
+- Updated **icons** to **v0.0.187**
+- Updated **illustrations** to **v0.0.109**
+- Updated **link** to **v0.5.193**
+
+## [0.0.111](https://github.com/storm-software/cyclone-ui/releases/tag/error-page%400.0.111) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.179**
+- Updated **eyebrow-text** to **v0.5.179**
+- Updated **heading-text** to **v0.5.180**
+- Updated **icons** to **v0.0.186**
+- Updated **illustrations** to **v0.0.108**
+- Updated **link** to **v0.5.192**
+
+## [0.0.110](https://github.com/storm-software/cyclone-ui/releases/tag/error-page%400.0.110) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.178**
+- Updated **eyebrow-text** to **v0.5.178**
+- Updated **heading-text** to **v0.5.179**
+- Updated **icons** to **v0.0.185**
+- Updated **illustrations** to **v0.0.107**
+- Updated **link** to **v0.5.191**
+
 ## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/error-page%400.0.109) (12/27/2026)
 
 ### Updated Dependencies

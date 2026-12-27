@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { BRAND_COLORS } from "@cyclone-ui/helpers/brand-colors";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -166,6 +167,53 @@ export const Mirrored: Story = {
   )
 };
 
+const BRAND_SHADES = [true, "active", "inactive"] as const;
+
+/**
+ * `brandColor` paints a logo in its brand color, or in that color's `active` or `inactive` shade. A logo without a hue (GitHub), or one that cannot be seen in the current mode (navy in a dark theme), uses the theme's text color. A disabled logo always uses the `inactive` shade. Other icons ignore the prop.
+ */
+export const BrandColor: Story = {
+  args: {
+    size: 24,
+    animated: false
+  },
+  render: ({ filter: _filter, variant: _variant, ...args }) => (
+    <View flexDirection="row" flexWrap="wrap" gap="md">
+      {Object.entries(allIcons)
+        .filter(([name]) => name in BRAND_COLORS)
+        .map(([name, Icon]) => (
+          <View
+            key={name}
+            width={120}
+            maxWidth="100%"
+            flexShrink={0}
+            alignItems="center"
+            gap="xs"
+            paddingVertical="md">
+            <View flexDirection="row" gap="sm">
+              {BRAND_SHADES.map(shade => (
+                <Icon
+                  key={String(shade)}
+                  {...args}
+                  variant={Icon.variants.at(-1)}
+                  brandColor={shade}
+                />
+              ))}
+            </View>
+            <Text
+              width="100%"
+              fontSize={10}
+              color="primary"
+              textAlign="center"
+              overflowWrap="anywhere">
+              {name}
+            </Text>
+          </View>
+        ))}
+    </View>
+  )
+};
+
 export const Gallery: Story = {
   args: {
     size: 24,
@@ -209,7 +257,11 @@ export const Gallery: Story = {
                   overflowWrap="anywhere">
                   {name}
                 </Text>
-                <Text fontSize={10} color="primary" opacity={0.6} textAlign="center">
+                <Text
+                  fontSize={10}
+                  color="primary"
+                  opacity={0.6}
+                  textAlign="center">
                   {variant}
                 </Text>
               </View>

@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1193 Cyclone UI icon components, with import paths and the size, color, variant, animated, and mirrored props."
+description: "Catalog of all 1193 Cyclone UI icon components, with import paths and the size, color, variant, animated, mirrored, and brandColor props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -71,7 +71,7 @@ Package exports (from `components/icons/package.json`):
 
 ## Props
 
-Every icon takes the props of a Tamagui icon (`size`, `color`, `style`, `disableTheme`, and the other `react-native-svg` props). It adds `variant`, `animated`, and `mirrored`.
+Every icon takes the props of a Tamagui icon (`size`, `color`, `style`, `disableTheme`, and the other `react-native-svg` props). It adds `variant`, `animated`, `mirrored`, and `brandColor`.
 
 | Prop       | Type                                                           | Default           | Description                                                        |
 | ---------- | -------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------ |
@@ -80,6 +80,7 @@ Every icon takes the props of a Tamagui icon (`size`, `color`, `style`, `disable
 | `variant`  | `"regular"`, `"bold"`, `"loop"`, `"filled"`, or `"filled-loop"` | `"regular"`      | The style of the icon.                                             |
 | `animated` | `boolean`                                                      | `true`            | Plays the drawing animation on mount and when the variant changes. |
 | `mirrored` | `boolean`                                                      | `false`           | Flips the icon horizontally, for right-to-left layouts.            |
+| `brandColor` | `boolean`, `"active"`, or `"inactive"`                         | `false`           | Paints a logo in its brand color, or a shade of it.                |
 
 The `disableTheme` prop comes from `@tamagui/helpers-icon`. Its effect is not documented here.
 
@@ -108,6 +109,25 @@ Source: [`types.ts`](../../../components/icons/src/types.ts) and [`create-icon.t
 <Heart color="red" />
 <Heart variant="filled" color="#1fb2a6" />
 ```
+
+### Brand color
+
+- `brandColor` paints a logo in its brand color, in place of `color`. The catalog marks the 356 icons that have one.
+- `brandColor="active"` and `brandColor="inactive"` use the shades the theme color tokens would give that color, like `primary-active` and `primary-inactive`. `active` stands out more against the page and `inactive` less. The shades differ between the light and dark modes.
+- A logo with no hue in its brand color (`Github`, `Vercel`, `Apple`) uses the theme's `ink`, `ink-active`, and `ink-inactive` colors. So does a logo that would be close to invisible in the current mode, such as `Slack` in a dark theme or `Duckdb` in a light one.
+- `brandColor` wins over `color`. A `Button` gives its icon a `color`, so this lets a logo keep its brand color inside one. A disabled logo (`disabled`, or inside a disabled `Button` or `ThemeableIcon`) always uses the `inactive` shade.
+- Icons that are not logos ignore `brandColor`. `DeviceIcon`, `FileIcon`, and `FileExtensionIcon` pass it on to the icon they pick.
+- Each logo has one color. Multi-color marks such as `Microsoft` and `Slack` use a single representative color. Some AI logos are black (`OpenAI`, `Anthropic`, `CursorAi`, `Copilot`, `GrokAi`, `MoonshotAi`, `Opencode`, `Pi`): they use the accent color of the company's own site instead.
+- [`getBrandColor` and `BRAND_COLORS`](../../packages/helpers.md#brand-colors) give the same colors outside an icon.
+
+```tsx
+<Docker brandColor />
+<Docker brandColor="active" />
+<Docker brandColor="inactive" />
+<DeviceIcon os="Ubuntu" brandColor />
+```
+
+The colors are listed in [`brand-colors.json`](../../../components/icons/brand-colors.json). Most come from [Simple Icons](https://simpleicons.org).
 
 ### Variant
 
@@ -140,1207 +160,1207 @@ The source does not add an accessible name to an icon. It does not hide an icon 
 
 ## Browse the icons in Storybook
 
-The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon and a text filter. It also has stories for the variants, the `Loading` spinner, static icons, colors, sizes, and `mirrored`, plus a **Replay** button to play the drawing animation again. See [`Icons.stories.tsx`](../../../components/icons/src/Icons.stories.tsx).
+The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon and a text filter. It also has stories for the variants, the `Loading` spinner, static icons, colors, brand colors (`BrandColor`), sizes, and `mirrored`, plus a **Replay** button to play the drawing animation again. See [`Icons.stories.tsx`](../../../components/icons/src/Icons.stories.tsx).
 
 ## Catalog
 
 The catalog has 1193 icons. 761 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com), [Phosphor](https://phosphoricons.com), [EOS Icons](https://eos-icons.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes, or after the logos of Storm Software projects (`CycloneUI`, `Mindctl`, `PowerPlant`, `Razorwind`, `ShellShock`, `Sourcebook`). An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1186, `bold` 1186, `loop` 92, `filled` 445, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
-| Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` |
-| ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: |
-| `Account`                      |     ✓     |   ✓    |        |          |               |
-| `AccountAdd`                   |     ✓     |   ✓    |        |          |               |
-| `AccountAlert`                 |     ✓     |   ✓    |   ✓    |          |               |
-| `AccountCircle` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `AccountDelete`                |     ✓     |   ✓    |        |          |               |
-| `AccountRemove`                |     ✓     |   ✓    |        |          |               |
-| `AccountSmall`                 |     ✓     |   ✓    |        |          |               |
-| `Ad` *                         |     ✓     |   ✓    |        |          |               |
-| `Admin` *                      |     ✓     |   ✓    |        |          |               |
-| `Ai` *                         |     ✓     |   ✓    |        |          |               |
-| `AiAgent` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `AiGenerate2` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `AiGenerate2Alt` *             |     ✓     |   ✓    |        |          |               |
-| `Alarm` *                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `AlarmCheck` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `AlarmOff` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `AlarmPlus` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Album` *                      |     ✓     |   ✓    |        |          |               |
-| `Alert`                        |     ✓     |   ✓    |   ✓    |          |               |
-| `AlertCircle`                  |     ✓     |   ✓    |   ✓    |          |               |
-| `AlertSquare`                  |     ✓     |   ✓    |   ✓    |          |               |
-| `AlignCenter`                  |     ✓     |   ✓    |        |          |               |
-| `AlignJustify`                 |     ✓     |   ✓    |        |          |               |
-| `AlignLeft`                    |     ✓     |   ✓    |        |          |               |
-| `AlignRight`                   |     ✓     |   ✓    |        |          |               |
-| `AlpineLinux` *                |     ✓     |   ✓    |        |          |               |
-| `Amazon` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Anchor` *                     |     ✓     |   ✓    |        |          |               |
-| `Android` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `AndroidVariant` *             |     ✓     |   ✓    |        |          |               |
-| `Ansible` *                    |     ✓     |   ✓    |        |          |               |
-| `Anthropic` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `ApacheAvro` *                 |     ✓     |   ✓    |        |          |               |
-| `ApacheKafka` *                |     ✓     |   ✓    |        |          |               |
-| `ApacheParquet` *              |     ✓     |   ✓    |        |          |               |
-| `ApiApp` *                     |     ✓     |   ✓    |        |          |               |
-| `Appimage` *                   |     ✓     |   ✓    |        |          |               |
-| `Apple` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `AppStore` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `AppStoreVariant` *            |     ✓     |   ✓    |        |          |               |
-| `Archive` *                    |     ✓     |   ✓    |        |          |               |
-| `Archive2` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `ArchiveStack` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `ArchiveX` *                   |     ✓     |   ✓    |        |          |               |
-| `ArchLinux` *                  |     ✓     |   ✓    |        |          |               |
-| `Argo` *                       |     ✓     |   ✓    |        |          |               |
-| `ArrowAlignBottom`             |     ✓     |   ✓    |        |          |               |
-| `ArrowAlignCenter`             |     ✓     |   ✓    |        |          |               |
-| `ArrowAlignLeft`               |     ✓     |   ✓    |        |          |               |
-| `ArrowAlignMiddle`             |     ✓     |   ✓    |        |          |               |
-| `ArrowAlignRight`              |     ✓     |   ✓    |        |          |               |
-| `ArrowAlignTop`                |     ✓     |   ✓    |        |          |               |
-| `ArrowCloseDown`               |     ✓     |   ✓    |        |          |               |
-| `ArrowCloseLeft`               |     ✓     |   ✓    |        |          |               |
-| `ArrowCloseRight`              |     ✓     |   ✓    |        |          |               |
-| `ArrowCloseUp`                 |     ✓     |   ✓    |        |          |               |
-| `ArrowDown`                    |     ✓     |   ✓    |        |          |               |
-| `ArrowDownCircle`              |     ✓     |   ✓    |        |          |               |
-| `ArrowDownSquare`              |     ✓     |   ✓    |        |          |               |
-| `ArrowInsert` *                |     ✓     |   ✓    |        |          |               |
-| `ArrowLeft`                    |     ✓     |   ✓    |        |          |               |
-| `ArrowLeftCircle`              |     ✓     |   ✓    |        |          |               |
-| `ArrowLeftSquare`              |     ✓     |   ✓    |        |          |               |
-| `ArrowOpenDown`                |     ✓     |   ✓    |        |          |               |
-| `ArrowOpenLeft`                |     ✓     |   ✓    |        |          |               |
-| `ArrowOpenRight`               |     ✓     |   ✓    |        |          |               |
-| `ArrowOpenUp`                  |     ✓     |   ✓    |        |          |               |
-| `ArrowOutward` *               |     ✓     |   ✓    |        |          |               |
-| `ArrowRight`                   |     ✓     |   ✓    |        |          |               |
-| `ArrowRightCircle`             |     ✓     |   ✓    |        |          |               |
-| `ArrowRightSquare`             |     ✓     |   ✓    |        |          |               |
-| `ArrowsDiagonal`               |     ✓     |   ✓    |        |          |               |
-| `ArrowsDiagonalRotated`        |     ✓     |   ✓    |        |          |               |
-| `ArrowsHorizontal`             |     ✓     |   ✓    |        |          |               |
-| `ArrowsHorizontalAlt`          |     ✓     |   ✓    |        |          |               |
-| `ArrowsLongDiagonal`           |     ✓     |   ✓    |        |          |               |
-| `ArrowsLongDiagonalRotated`    |     ✓     |   ✓    |        |          |               |
-| `ArrowSmallDown`               |     ✓     |   ✓    |        |          |               |
-| `ArrowSmallLeft`               |     ✓     |   ✓    |        |          |               |
-| `ArrowSmallRight`              |     ✓     |   ✓    |        |          |               |
-| `ArrowSmallUp`                 |     ✓     |   ✓    |        |          |               |
-| `ArrowsVertical`               |     ✓     |   ✓    |        |          |               |
-| `ArrowsVerticalAlt`            |     ✓     |   ✓    |        |          |               |
-| `ArrowUp`                      |     ✓     |   ✓    |        |          |               |
-| `ArrowUpCircle`                |     ✓     |   ✓    |        |          |               |
-| `ArrowUpSquare`                |     ✓     |   ✓    |        |          |               |
-| `Article` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Arxiv` *                      |     ✓     |   ✓    |        |          |               |
-| `Asciinema` *                  |     ✓     |   ✓    |        |          |               |
-| `Asterisk` *                   |     ✓     |   ✓    |        |          |               |
-| `At`                           |     ✓     |   ✓    |        |          |               |
-| `Atom` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Attachment` *                 |     ✓     |   ✓    |        |          |               |
-| `AudioLines` *                 |     ✓     |   ✓    |   ✓    |          |               |
-| `Auth0` *                      |     ✓     |   ✓    |        |          |               |
-| `AutoFix` *                    |     ✓     |   ✓    |   ✓    |          |               |
-| `AutoMode` *                   |     ✓     |   ✓    |   ✓    |          |               |
-| `Award` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Aws` *                        |     ✓     |   ✓    |        |          |               |
-| `Babel` *                      |     ✓     |   ✓    |        |          |               |
-| `Backstage` *                  |     ✓     |   ✓    |        |          |               |
-| `BackupRestore`                |     ✓     |   ✓    |        |          |               |
-| `BadgeAccount` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `BadgeAccountHorizontal` *     |     ✓     |   ✓    |        |    ✓     |               |
-| `Bank` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `BankCircle` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Barcode` *                    |     ✓     |   ✓    |        |          |               |
-| `BarcodeScan` *                |     ✓     |   ✓    |        |          |               |
-| `Battery` *                    |     ✓     |   ✓    |        |          |               |
-| `BatteryCharging` *            |     ✓     |   ✓    |        |          |               |
-| `BatteryExclamationPoint` *    |     ✓     |   ✓    |        |          |               |
-| `BatteryFull` *                |     ✓     |   ✓    |        |          |               |
-| `BatteryLow` *                 |     ✓     |   ✓    |        |          |               |
-| `BatteryMedium` *              |     ✓     |   ✓    |        |          |               |
-| `Beer`                         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `BeerAlt`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Behance` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Bell`                         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `BellAlert`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `BellOff` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `BellPlus` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `BellRemove` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `BellRing` *                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `BetterAuth` *                 |     ✓     |   ✓    |        |          |               |
-| `Biome` *                      |     ✓     |   ✓    |        |          |               |
-| `BitCoin` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Blender` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Bluesky`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Bluetooth` *                  |     ✓     |   ✓    |        |          |               |
-| `BluetoothConnected` *         |     ✓     |   ✓    |        |          |               |
-| `BluetoothOff` *               |     ✓     |   ✓    |        |          |               |
-| `BluetoothSearching` *         |     ✓     |   ✓    |        |          |               |
-| `BluetoothVariant` *           |     ✓     |   ✓    |        |          |               |
-| `Bold` *                       |     ✓     |   ✓    |        |          |               |
-| `Booklet` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Bookmark` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Bookmark2` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Bookmark3` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `BookMarked` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Brain` *                      |     ✓     |   ✓    |        |          |               |
-| `BrainCircuit` *               |     ✓     |   ✓    |        |          |               |
-| `Brake`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `BrakeAbs`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `BrakeAlert`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `BrakeHold`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `BrakeParking`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Briefcase`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `BriefcaseCancel`              |     ✓     |   ✓    |        |    ✓     |               |
-| `BriefcaseCheck`               |     ✓     |   ✓    |        |    ✓     |               |
-| `BriefcaseMinus`               |     ✓     |   ✓    |        |    ✓     |               |
-| `BriefcasePlus`                |     ✓     |   ✓    |        |    ✓     |               |
-| `BriefcaseRemove`              |     ✓     |   ✓    |        |    ✓     |               |
-| `Bruno` *                      |     ✓     |   ✓    |        |          |               |
-| `Btc` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Bug` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Bun` *                        |     ✓     |   ✓    |        |          |               |
-| `BuyMeACoffee`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Cachyos` *                    |     ✓     |   ✓    |        |          |               |
-| `Cake`                         |     ✓     |   ✓    |        |    ✓     |               |
-| `Calendar`                     |     ✓     |   ✓    |        |          |               |
-| `CalendarVariant` *            |     ✓     |   ✓    |        |          |               |
-| `Camera` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Cancel`                       |     ✓     |   ✓    |        |          |               |
-| `CardAccountDetails` *         |     ✓     |   ✓    |        |    ✓     |               |
-| `CarLight`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `CarLightAlert`                |     ✓     |   ✓    |        |    ✓     |               |
-| `CarLightAlertOff`             |     ✓     |   ✓    |        |    ✓     |               |
-| `CarLightDimmed`               |     ✓     |   ✓    |        |    ✓     |               |
-| `CarLightDimmedOff`            |     ✓     |   ✓    |        |    ✓     |               |
-| `CarLightOff`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Cart` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `CartVariant` *                |     ✓     |   ✓    |        |          |               |
-| `CaseLower` *                  |     ✓     |   ✓    |        |          |               |
-| `CaseSensitive` *              |     ✓     |   ✓    |        |          |               |
-| `CaseUpper` *                  |     ✓     |   ✓    |        |          |               |
-| `Cash` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Cctv` *                       |     ✓     |   ✓    |        |          |               |
-| `CctvOff` *                    |     ✓     |   ✓    |        |          |               |
-| `Cellphone`                    |     ✓     |   ✓    |        |          |               |
-| `CellphoneAndroid` *           |     ✓     |   ✓    |        |          |               |
-| `CellphoneArrowDown`           |     ✓     |   ✓    |        |          |               |
-| `CellphoneArrowUp`             |     ✓     |   ✓    |        |          |               |
-| `CellphoneCheck` *             |     ✓     |   ✓    |        |          |               |
-| `CellphoneKey` *               |     ✓     |   ✓    |        |          |               |
-| `CellphoneOff`                 |     ✓     |   ✓    |        |          |               |
-| `CellphoneScreenshot`          |     ✓     |   ✓    |        |          |               |
-| `Centos` *                     |     ✓     |   ✓    |        |          |               |
-| `Certificate` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `Certificate2` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `ChangeDetection` *            |     ✓     |   ✓    |        |          |               |
-| `ChartArea` *                  |     ✓     |   ✓    |        |          |               |
-| `ChartBar` *                   |     ✓     |   ✓    |        |          |               |
-| `ChartCandlestick` *           |     ✓     |   ✓    |        |          |               |
-| `ChartColumn` *                |     ✓     |   ✓    |        |          |               |
-| `ChartLine` *                  |     ✓     |   ✓    |        |          |               |
-| `ChartNetwork` *               |     ✓     |   ✓    |        |          |               |
-| `ChartPie` *                   |     ✓     |   ✓    |        |          |               |
-| `Chat`                         |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatAlert`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatAlertOff`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatBubble`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatBubbleOff`                |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatOff`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatRound`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatRoundAlert`               |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatRoundAlertOff`            |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatRoundDots`                |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatRoundDotsOff`             |     ✓     |   ✓    |        |    ✓     |               |
-| `ChatRoundOff`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `CheckAll`                     |     ✓     |   ✓    |        |          |               |
-| `CheckboxMultipleBlank` *      |     ✓     |   ✓    |        |    ✓     |               |
-| `CheckList3`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `ChevronDoubleDown`            |     ✓     |   ✓    |        |          |               |
-| `ChevronDoubleLeft`            |     ✓     |   ✓    |        |          |               |
-| `ChevronDoubleRight`           |     ✓     |   ✓    |        |          |               |
-| `ChevronDoubleUp`              |     ✓     |   ✓    |        |          |               |
-| `ChevronDown`                  |     ✓     |   ✓    |        |          |               |
-| `ChevronDownCircle`            |     ✓     |   ✓    |        |          |               |
-| `ChevronDownSquare`            |     ✓     |   ✓    |        |          |               |
-| `ChevronLeft`                  |     ✓     |   ✓    |        |          |               |
-| `ChevronLeftCircle`            |     ✓     |   ✓    |        |          |               |
-| `ChevronLeftSquare`            |     ✓     |   ✓    |        |          |               |
-| `ChevronRight`                 |     ✓     |   ✓    |        |          |               |
-| `ChevronRightCircle`           |     ✓     |   ✓    |        |          |               |
-| `ChevronRightSquare`           |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallDoubleDown`       |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallDoubleLeft`       |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallDoubleRight`      |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallDoubleUp`         |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallDown`             |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallLeft`             |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallRight`            |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallTripleDown`       |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallTripleLeft`       |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallTripleRight`      |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallTripleUp`         |     ✓     |   ✓    |        |          |               |
-| `ChevronSmallUp`               |     ✓     |   ✓    |        |          |               |
-| `ChevronTripleDown`            |     ✓     |   ✓    |        |          |               |
-| `ChevronTripleLeft`            |     ✓     |   ✓    |        |          |               |
-| `ChevronTripleRight`           |     ✓     |   ✓    |        |          |               |
-| `ChevronTripleUp`              |     ✓     |   ✓    |        |          |               |
-| `ChevronUp`                    |     ✓     |   ✓    |        |          |               |
-| `ChevronUpCircle`              |     ✓     |   ✓    |        |          |               |
-| `ChevronUpSquare`              |     ✓     |   ✓    |        |          |               |
-| `Chocolatey` *                 |     ✓     |   ✓    |        |          |               |
-| `Circle`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Clapperboard` *               |     ✓     |   ✓    |        |          |               |
-| `Claude` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `ClaudeCode` *                 |     ✓     |   ✓    |        |          |               |
-| `Clickhouse` *                 |     ✓     |   ✓    |        |          |               |
-| `Clipboard` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `ClipboardArrow` *             |     ✓     |   ✓    |        |          |               |
-| `ClipboardCheck` *             |     ✓     |   ✓    |        |          |               |
-| `ClipboardList` *              |     ✓     |   ✓    |        |          |               |
-| `ClipboardMinus` *             |     ✓     |   ✓    |        |          |               |
-| `ClipboardPlus` *              |     ✓     |   ✓    |        |          |               |
-| `ClipboardRemove` *            |     ✓     |   ✓    |        |          |               |
-| `ClipboardText` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Clock` *                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Close`                        |     ✓     |   ✓    |        |          |               |
-| `CloseCircle`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `ClosedCaption` *              |     ✓     |   ✓    |        |          |               |
-| `CloseSmall`                   |     ✓     |   ✓    |        |          |               |
-| `CloseSquare`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Cloud`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `CloudAlt`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CloudAltBraces`               |     ✓     |   ✓    |   ✓    |          |               |
-| `CloudAltDownload`             |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CloudAltOff`                  |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CloudAltPrint`                |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CloudAltTags`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CloudAltUpload`               |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CloudDown`                    |     ✓     |   ✓    |        |          |               |
-| `Cloudflare` *                 |     ✓     |   ✓    |        |          |               |
-| `CloudflareWorkers` *          |     ✓     |   ✓    |        |          |               |
-| `CloudOff`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `CloudUp`                      |     ✓     |   ✓    |        |          |               |
-| `Cmake` *                      |     ✓     |   ✓    |        |          |               |
-| `Cncf` *                       |     ✓     |   ✓    |        |          |               |
-| `Cocoapods` *                  |     ✓     |   ✓    |        |          |               |
-| `Code` *                       |     ✓     |   ✓    |        |          |               |
-| `Codepen` *                    |     ✓     |   ✓    |        |          |               |
-| `Codesandbox` *                |     ✓     |   ✓    |        |          |               |
-| `Coffee`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CoffeeArrow`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `CoffeeHalfEmpty`              |           |        |        |          |       ✓       |
-| `Cog`                          |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CogOff`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Coin` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Command` *                    |     ✓     |   ✓    |        |          |               |
-| `Commitlint` *                 |     ✓     |   ✓    |        |          |               |
-| `Compass`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `CompassOff`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Component` *                  |     ✓     |   ✓    |        |          |               |
-| `Computer`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `ComputerOff`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Confirm`                      |     ✓     |   ✓    |        |          |               |
-| `ConfirmCircle`                |     ✓     |   ✓    |        |    ✓     |               |
-| `ConfirmSquare`                |     ✓     |   ✓    |        |    ✓     |               |
-| `Console` *                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `ConsoleLine` *                |     ✓     |   ✓    |   ✓    |          |               |
-| `Construction`                 |     ✓     |   ✓    |        |          |               |
-| `ConstructionAlt` *            |     ✓     |   ✓    |        |          |               |
-| `ContactsBook` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `ContactsBook2` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `ContactsBook3` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Containerd` *                 |     ✓     |   ✓    |        |          |               |
-| `Contrast` *                   |     ✓     |   ✓    |        |          |               |
-| `Cookie`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `CookieCheck`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `CookieMinus`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `CookieOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `CookiePlus`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `CookieRemove`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `CookieSettings`               |     ✓     |   ✓    |        |    ✓     |               |
-| `Copilot` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `CreditCard` *                 |     ✓     |   ✓    |        |          |               |
-| `CreditCardCheck` *            |     ✓     |   ✓    |        |          |               |
-| `CreditCardMinus` *            |     ✓     |   ✓    |        |          |               |
-| `CreditCardPlus` *             |     ✓     |   ✓    |        |          |               |
-| `CreditCardReader` *           |     ✓     |   ✓    |        |          |               |
-| `CreditCardX` *                |     ✓     |   ✓    |        |          |               |
-| `Curl` *                       |     ✓     |   ✓    |        |          |               |
-| `Currency` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `CurrencyAfghani` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyAustralianDollar` *   |     ✓     |   ✓    |        |          |               |
-| `CurrencyBahrainiDinar` *      |     ✓     |   ✓    |        |          |               |
-| `CurrencyBaht` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyBalboa` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyBelarusianRuble` *    |     ✓     |   ✓    |        |          |               |
-| `CurrencyBolivar` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyBoliviano` *          |     ✓     |   ✓    |        |          |               |
-| `CurrencyBruneiDollar` *       |     ✓     |   ✓    |        |          |               |
-| `CurrencyCanadianDollar` *     |     ✓     |   ✓    |        |          |               |
-| `CurrencyCedi` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyColon` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyConvertibleMark` *    |     ✓     |   ✓    |        |          |               |
-| `CurrencyCordoba` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyDalasi` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyDirham` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyDollar` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyDong` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyDram` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyEuro` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyFlorin` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyForint` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyFranc` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyGourde` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyGuarani` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyGuyaneseDollar` *     |     ✓     |   ✓    |        |          |               |
-| `CurrencyHryvnia` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyIndianRupee` *        |     ✓     |   ✓    |        |          |               |
-| `CurrencyKip` *                |     ✓     |   ✓    |        |          |               |
-| `CurrencyKoruna` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyKrone` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyKuwaitiDinar` *       |     ✓     |   ✓    |        |          |               |
-| `CurrencyKwacha` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyLari` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyLempira` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyLev` *                |     ✓     |   ✓    |        |          |               |
-| `CurrencyLibyanDinar` *        |     ✓     |   ✓    |        |          |               |
-| `CurrencyLilangeni` *          |     ✓     |   ✓    |        |          |               |
-| `CurrencyManat` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyNaira` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyPaanga` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyPeso` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyPound` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyPula` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyQuetzal` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyRand` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyReal` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyRial` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyRiel` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyRinggit` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyRuble` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyRufiyaa` *            |     ✓     |   ✓    |        |          |               |
-| `CurrencyRupee` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyRupiah` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencySaudiRiyal` *         |     ✓     |   ✓    |        |          |               |
-| `CurrencyShekel` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyShilling` *           |     ✓     |   ✓    |        |          |               |
-| `CurrencySign` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencySingaporeDollar` *    |     ✓     |   ✓    |        |          |               |
-| `CurrencySol` *                |     ✓     |   ✓    |        |          |               |
-| `CurrencySom` *                |     ✓     |   ✓    |        |          |               |
-| `CurrencyTaka` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyTenge` *              |     ✓     |   ✓    |        |          |               |
-| `CurrencyTugrik` *             |     ✓     |   ✓    |        |          |               |
-| `CurrencyTurkishLira` *        |     ✓     |   ✓    |        |          |               |
-| `CurrencyUruguayanPeso` *      |     ✓     |   ✓    |        |          |               |
-| `CurrencyWon` *                |     ✓     |   ✓    |        |          |               |
-| `CurrencyYen` *                |     ✓     |   ✓    |        |          |               |
-| `CurrencyYuan` *               |     ✓     |   ✓    |        |          |               |
-| `CurrencyZimbabweanDollar` *   |     ✓     |   ✓    |        |          |               |
-| `CurrencyZloty` *              |     ✓     |   ✓    |        |          |               |
-| `CursorAi` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `CustomerService` *            |     ✓     |   ✓    |        |    ✓     |               |
-| `CustomerService2` *           |     ✓     |   ✓    |        |    ✓     |               |
-| `CycloneUI` *                  |     ✓     |   ✓    |   ✓    |          |               |
-| `Database` *                   |     ✓     |   ✓    |        |          |               |
-| `Databricks` *                 |     ✓     |   ✓    |        |          |               |
-| `DateFns` *                    |     ✓     |   ✓    |        |          |               |
-| `Dbt` *                        |     ✓     |   ✓    |        |          |               |
-| `Debian` *                     |     ✓     |   ✓    |        |          |               |
-| `Deepseek` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Deno` *                       |     ✓     |   ✓    |        |          |               |
-| `Dependabot` *                 |     ✓     |   ✓    |        |          |               |
-| `Dice5` *                      |     ✓     |   ✓    |        |          |               |
-| `Dices` *                      |     ✓     |   ✓    |        |          |               |
-| `Diff` *                       |     ✓     |   ✓    |        |          |               |
-| `Discord` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Dlthub` *                     |     ✓     |   ✓    |        |          |               |
-| `Dns` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Docker` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Document`                     |     ✓     |   ✓    |        |          |               |
-| `DocumentAdd`                  |     ✓     |   ✓    |        |          |               |
-| `DocumentCode`                 |     ✓     |   ✓    |        |          |               |
-| `DocumentDelete`               |     ✓     |   ✓    |        |          |               |
-| `DocumentList`                 |     ✓     |   ✓    |        |          |               |
-| `DocumentRemove`               |     ✓     |   ✓    |        |          |               |
-| `DocumentReport`               |     ✓     |   ✓    |        |          |               |
-| `Dot` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Dotenv` *                     |     ✓     |   ✓    |        |          |               |
-| `Dotnet` *                     |     ✓     |   ✓    |        |          |               |
-| `DotsHorizontal` *             |     ✓     |   ✓    |   ✓    |          |               |
-| `DotsVertical` *               |     ✓     |   ✓    |        |          |               |
-| `DoubleArrowHorizontal`        |     ✓     |   ✓    |        |          |               |
-| `DoubleArrowVertical`          |     ✓     |   ✓    |        |          |               |
-| `Download`                     |     ✓     |   ✓    |   ✓    |          |               |
-| `Downloading`                  |     ✓     |   ✓    |   ✓    |          |               |
-| `DownloadOff`                  |     ✓     |   ✓    |   ✓    |          |               |
-| `DownloadOffOutline`           |     ✓     |   ✓    |   ✓    |          |               |
-| `DownloadOutline`              |     ✓     |   ✓    |   ✓    |          |               |
-| `DragHorizontal` *             |     ✓     |   ✓    |        |          |               |
-| `DragVertical` *               |     ✓     |   ✓    |        |          |               |
-| `Dribbble` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Drizzle` *                    |     ✓     |   ✓    |        |          |               |
-| `Duckdb` *                     |     ✓     |   ✓    |        |          |               |
-| `Edit`                         |     ✓     |   ✓    |        |    ✓     |               |
-| `EditFull`                     |           |        |        |    ✓     |               |
-| `Editorconfig` *               |     ✓     |   ✓    |        |          |               |
-| `Effect` *                     |     ✓     |   ✓    |        |          |               |
-| `Eject` *                      |     ✓     |   ✓    |        |          |               |
-| `Elastic` *                    |     ✓     |   ✓    |        |          |               |
-| `Element` *                    |     ✓     |   ✓    |        |          |               |
-| `Email` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAi` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAlert` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAlt` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowDown` *             |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowLeft` *             |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowRight` *            |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailArrowUp` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAsterisk` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailAttachment` *            |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailCheck` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailContact` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailForbid` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailLock` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailMinus` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailMultiple` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailOff` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailOpen` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailOpenMultiple` *          |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailOpenMultipleAlt` *       |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailPerson` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailPlus` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailRemove` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailSend` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailSettings` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailShield` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailStar` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `EmailUnread` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiAngry`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiCry`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiFrown`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiFrownOpen`               |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiGrin`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiNeutral`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiSmile`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `EmojiSmileWink`               |     ✓     |   ✓    |        |    ✓     |               |
-| `Engine`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `EngineOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Esbuild` *                    |     ✓     |   ✓    |        |          |               |
-| `Eslint` *                     |     ✓     |   ✓    |        |          |               |
-| `Eth` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `EuropeanUnion` *              |     ✓     |   ✓    |        |          |               |
-| `Exchange` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Exchange2` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `ExchangeBox` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `ExchangeCny` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `ExchangeDollar` *             |     ✓     |   ✓    |        |    ✓     |               |
-| `ExchangeFunds` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Exclamation` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `Expo` *                       |     ✓     |   ✓    |        |          |               |
-| `ExternalLink`                 |     ✓     |   ✓    |        |          |               |
-| `ExternalLinkRounded`          |     ✓     |   ✓    |        |          |               |
-| `Facebook` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FacebookBox` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `Fastapi` *                    |     ✓     |   ✓    |        |          |               |
-| `Fastify` *                    |     ✓     |   ✓    |        |          |               |
-| `FDroid` *                     |     ✓     |   ✓    |        |          |               |
-| `Fedora` *                     |     ✓     |   ✓    |        |          |               |
-| `Ffmpeg` *                     |     ✓     |   ✓    |        |          |               |
-| `Figma` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `File`                         |     ✓     |   ✓    |        |    ✓     |               |
-| `FileCancel`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDocument`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDocumentCancel`           |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDocumentMinus`            |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDocumentOff`              |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDocumentPlus`             |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDocumentRemove`           |     ✓     |   ✓    |        |    ✓     |               |
-| `FileDownload`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `FileExport`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FileImport`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FileMinus`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `FileOff`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `FilePlus`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `FileRemove`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FileSearch`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FileUpload`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FileZip` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Film` *                       |     ✓     |   ✓    |        |          |               |
-| `Filter`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `FilterAlt`                    |     ✓     |   ✓    |        |          |               |
-| `FilterAltOff`                 |     ✓     |   ✓    |        |          |               |
-| `FilterConfirm`                |     ✓     |   ✓    |        |    ✓     |               |
-| `FilterMinus`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `FilterOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `FilterPlus`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FilterRemove`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `FilterVariant` *              |     ✓     |   ✓    |        |          |               |
-| `Fingerprint` *                |     ✓     |   ✓    |        |          |               |
-| `FingerprintPattern` *         |     ✓     |   ✓    |        |          |               |
-| `Flag` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Flask` *                      |     ✓     |   ✓    |        |          |               |
-| `Flat` *                       |     ✓     |   ✓    |        |          |               |
-| `Flathub` *                    |     ✓     |   ✓    |        |          |               |
-| `Flatpak` *                    |     ✓     |   ✓    |        |          |               |
-| `FlipHorizontal` *             |     ✓     |   ✓    |        |          |               |
-| `FlipToBack` *                 |     ✓     |   ✓    |        |          |               |
-| `FlipToFront` *                |     ✓     |   ✓    |        |          |               |
-| `FlipVertical` *               |     ✓     |   ✓    |        |          |               |
-| `FlyIo` *                      |     ✓     |   ✓    |        |          |               |
-| `Folder`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderArrowDown`              |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderArrowLeft`              |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderArrowRight`             |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderArrowUp`                |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderCancel`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderCheck`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderMinus`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderMultiple`               |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderMusic`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderNetwork`                |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderOpen` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderPlus`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderRemove`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderSettings`               |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderZip`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `FolderZipAlt` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `FontMono` *                   |     ✓     |   ✓    |        |          |               |
-| `FontSansSerif` *              |     ✓     |   ✓    |        |          |               |
-| `FontSerif` *                  |     ✓     |   ✓    |        |          |               |
-| `ForkLeft`                     |     ✓     |   ✓    |        |          |               |
-| `ForkRight`                    |     ✓     |   ✓    |        |          |               |
-| `Form` *                       |     ✓     |   ✓    |        |          |               |
-| `FormatQuoteClose` *           |     ✓     |   ✓    |        |    ✓     |               |
-| `FormatQuoteOpen` *            |     ✓     |   ✓    |        |    ✓     |               |
-| `Fossa` *                      |     ✓     |   ✓    |        |          |               |
-| `Freebsd` *                    |     ✓     |   ✓    |        |          |               |
-| `Freedesktop` *                |     ✓     |   ✓    |        |          |               |
-| `Fullscreen` *                 |     ✓     |   ✓    |        |          |               |
-| `Funds` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Gallery` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `GalleryView` *                |     ✓     |   ✓    |        |          |               |
-| `Gauge`                        |     ✓     |   ✓    |   ✓    |          |               |
-| `GaugeEmpty`                   |     ✓     |   ✓    |        |          |               |
-| `GaugeFull`                    |     ✓     |   ✓    |        |          |               |
-| `GaugeLow`                     |     ✓     |   ✓    |        |          |               |
-| `Gemini` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Ghost` *                      |     ✓     |   ✓    |        |          |               |
-| `Gift` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Git` *                        |     ✓     |   ✓    |        |          |               |
-| `Github` *                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `GithubAlt` *                  |     ✓     |   ✓    |        |          |               |
-| `GithubBox` *                  |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `GithubSponsors` *             |     ✓     |   ✓    |        |          |               |
-| `GnuBash` *                    |     ✓     |   ✓    |        |          |               |
-| `GolfBall` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `GoogleFonts` *                |     ✓     |   ✓    |        |          |               |
-| `GoogleGemini` *               |     ✓     |   ✓    |        |          |               |
-| `GooglePlay` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Government` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Gps` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `GraduationCap` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Grafana` *                    |     ✓     |   ✓    |        |          |               |
-| `Grapheneos` *                 |     ✓     |   ✓    |        |          |               |
-| `Graphql` *                    |     ✓     |   ✓    |        |          |               |
-| `Grid3`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `GrokAi` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `HandClap` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Handlebars` *                 |     ✓     |   ✓    |        |          |               |
-| `HardDrive` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Hash`                         |     ✓     |   ✓    |        |          |               |
-| `HashSmall`                    |     ✓     |   ✓    |        |          |               |
-| `HaveIBeenPwned` *             |     ✓     |   ✓    |        |          |               |
-| `HazardLights`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `HazardLightsOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Hd` *                         |     ✓     |   ✓    |        |          |               |
-| `Heading` *                    |     ✓     |   ✓    |        |          |               |
-| `Heading1` *                   |     ✓     |   ✓    |        |          |               |
-| `Heading2` *                   |     ✓     |   ✓    |        |          |               |
-| `Heading3` *                   |     ✓     |   ✓    |        |          |               |
-| `Heading4` *                   |     ✓     |   ✓    |        |          |               |
-| `Heading5` *                   |     ✓     |   ✓    |        |          |               |
-| `Heading6` *                   |     ✓     |   ✓    |        |          |               |
-| `Heart`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `HeartFilledHalf`              |     ✓     |   ✓    |        |          |               |
-| `HeartHalf`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Helm` *                       |     ✓     |   ✓    |        |          |               |
-| `Heroku` *                     |     ✓     |   ✓    |        |          |               |
-| `Hetzner` *                    |     ✓     |   ✓    |        |          |               |
-| `Home`                         |     ✓     |   ✓    |        |          |               |
-| `HomeAssistant` *              |     ✓     |   ✓    |        |          |               |
-| `Homebrew` *                   |     ✓     |   ✓    |        |          |               |
-| `HomeMd`                       |     ✓     |   ✓    |        |          |               |
-| `HomeSimple` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Hono` *                       |     ✓     |   ✓    |        |          |               |
-| `I18next` *                    |     ✓     |   ✓    |        |          |               |
-| `Iconify1`                     |     ✓     |   ✓    |        |          |               |
-| `Iconify2`                     |     ✓     |   ✓    |        |          |               |
-| `Iconify2Static`               |     ✓     |   ✓    |        |          |               |
-| `Image`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Inbox` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `IndentDecrease` *             |     ✓     |   ✓    |        |          |               |
-| `IndentIncrease` *             |     ✓     |   ✓    |        |          |               |
-| `InformationSlabCircle` *      |     ✓     |   ✓    |        |    ✓     |               |
-| `Inkscape` *                   |     ✓     |   ✓    |        |          |               |
-| `Instagram`                    |     ✓     |   ✓    |        |          |               |
-| `Install` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `IntellijIdea` *               |     ✓     |   ✓    |        |          |               |
-| `Ios` *                        |     ✓     |   ✓    |        |          |               |
-| `Italic` *                     |     ✓     |   ✓    |        |          |               |
-| `Jest` *                       |     ✓     |   ✓    |        |          |               |
-| `Jinja` *                      |     ✓     |   ✓    |        |          |               |
-| `Jpeg` *                       |     ✓     |   ✓    |        |          |               |
-| `Jsdelivr` *                   |     ✓     |   ✓    |        |          |               |
-| `Json` *                       |     ✓     |   ✓    |        |          |               |
-| `JsonWebTokens` *              |     ✓     |   ✓    |        |          |               |
-| `Jsr` *                        |     ✓     |   ✓    |        |          |               |
-| `Jupyter` *                    |     ✓     |   ✓    |        |          |               |
-| `KaliLinux` *                  |     ✓     |   ✓    |        |          |               |
-| `Kde` *                        |     ✓     |   ✓    |        |          |               |
-| `KdePlasma` *                  |     ✓     |   ✓    |        |          |               |
-| `Keepassxc` *                  |     ✓     |   ✓    |        |          |               |
-| `Key` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Keybase` *                    |     ✓     |   ✓    |        |          |               |
-| `KeyRound` *                   |     ✓     |   ✓    |        |          |               |
-| `KeySquare` *                  |     ✓     |   ✓    |        |          |               |
-| `KeyVariant` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Kubernetes` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Kubespray` *                  |     ✓     |   ✓    |        |          |               |
-| `Kx` *                         |     ✓     |   ✓    |        |          |               |
-| `LangchainCorporate` *         |     ✓     |   ✓    |        |          |               |
-| `Langflow` *                   |     ✓     |   ✓    |        |          |               |
-| `Langgraph` *                  |     ✓     |   ✓    |        |          |               |
-| `LanguageC` *                  |     ✓     |   ✓    |        |          |               |
-| `LanguageCpp` *                |     ✓     |   ✓    |        |          |               |
-| `LanguageCsharp` *             |     ✓     |   ✓    |        |          |               |
-| `LanguageGo` *                 |     ✓     |   ✓    |        |          |               |
-| `LanguageHtml5` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `LanguageJava` *               |     ✓     |   ✓    |        |          |               |
-| `LanguageJavascript` *         |     ✓     |   ✓    |        |    ✓     |               |
-| `LanguageJsx` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `LanguageMarkdown` *           |     ✓     |   ✓    |        |    ✓     |               |
-| `LanguagePhp` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `LanguagePython` *             |     ✓     |   ✓    |        |    ✓     |               |
-| `LanguageRust` *               |     ✓     |   ✓    |        |          |               |
-| `Languages` *                  |     ✓     |   ✓    |        |          |               |
-| `LanguageTypescript` *         |     ✓     |   ✓    |        |    ✓     |               |
-| `Laptop`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `LaptopOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Laravel` *                    |     ✓     |   ✓    |        |          |               |
-| `Launchpad` *                  |     ✓     |   ✓    |        |          |               |
-| `LayoutBottom2` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutBottombar` *            |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutBottombarCollapse` *    |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutBottombarExpand` *      |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutLeft2` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutNavbar` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutNavbarCollapse` *       |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutNavbarExpand` *         |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutRight2` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutSidebar` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutSidebarLeftCollapse` *  |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutSidebarLeftExpand` *    |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutSidebarRight` *         |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutSidebarRightCollapse` * |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutSidebarRightExpand` *   |     ✓     |   ✓    |        |    ✓     |               |
-| `LayoutTop2` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Lefthook` *                   |     ✓     |   ✓    |        |          |               |
-| `Leptos` *                     |     ✓     |   ✓    |        |          |               |
-| `LetterSpacing` *              |     ✓     |   ✓    |        |          |               |
-| `Library` *                    |     ✓     |   ✓    |        |          |               |
-| `Libreoffice` *                |     ✓     |   ✓    |        |          |               |
-| `LibreofficeBase` *            |     ✓     |   ✓    |        |          |               |
-| `LibreofficeCalc` *            |     ✓     |   ✓    |        |          |               |
-| `LibreofficeDraw` *            |     ✓     |   ✓    |        |          |               |
-| `LibreofficeImpress` *         |     ✓     |   ✓    |        |          |               |
-| `LibreofficeMath` *            |     ✓     |   ✓    |        |          |               |
-| `LibreofficeWriter` *          |     ✓     |   ✓    |        |          |               |
-| `Libretranslate` *             |     ✓     |   ✓    |        |          |               |
-| `Libretube` *                  |     ✓     |   ✓    |        |          |               |
-| `Librewolf` *                  |     ✓     |   ✓    |        |          |               |
-| `License` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Lightbulb`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `LightbulbOff`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `LightDark`                    |     ✓     |   ✓    |   ✓    |          |               |
-| `Lighthouse` *                 |     ✓     |   ✓    |        |          |               |
-| `Lightning` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `LineHeight` *                 |     ✓     |   ✓    |        |          |               |
-| `Link`                         |     ✓     |   ✓    |        |          |               |
-| `Linkedin` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Linux` *                      |     ✓     |   ✓    |        |          |               |
-| `LinuxFoundation` *            |     ✓     |   ✓    |        |          |               |
-| `LinuxMint` *                  |     ✓     |   ✓    |        |          |               |
-| `List`                         |     ✓     |   ✓    |        |          |               |
-| `List3`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `ListBox` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `ListIndented`                 |     ✓     |   ✓    |        |          |               |
-| `ListIndentedReversed`         |     ✓     |   ✓    |        |          |               |
-| `ListNumbered` *               |     ✓     |   ✓    |        |          |               |
-| `Llvm` *                       |     ✓     |   ✓    |        |          |               |
-| `Loading`                      |           |        |   ✓    |          |               |
-| `LoadingAlt`                   |           |        |   ✓    |          |               |
-| `Lock` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `LockOpen` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Login`                        |     ✓     |   ✓    |        |          |               |
-| `LogIn2`                       |     ✓     |   ✓    |        |          |               |
-| `Logout`                       |     ✓     |   ✓    |        |          |               |
-| `LogOut2`                      |     ✓     |   ✓    |        |          |               |
-| `Macos` *                      |     ✓     |   ✓    |        |          |               |
-| `Magnify` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Mail` *                       |     ✓     |   ✓    |        |          |               |
-| `Mailbox` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `MailboxUnread` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Make` *                       |     ✓     |   ✓    |        |          |               |
-| `Manjaro` *                    |     ✓     |   ✓    |        |          |               |
-| `MapMarker`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerAlt`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerAltOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerMinus`               |     ✓     |   ✓    |        |    ✓     |               |
-| `MapMarkerMultiple`            |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerMultipleAlt`         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerMultipleAltOff`      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerMultipleOff`         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerOff`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MapMarkerPlus`                |     ✓     |   ✓    |        |    ✓     |               |
-| `MapMarkerRadius`              |     ✓     |   ✓    |        |    ✓     |               |
-| `MapMarkerRemove`              |     ✓     |   ✓    |        |    ✓     |               |
-| `MapTrifold` *                 |     ✓     |   ✓    |        |          |               |
-| `Marker`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Mastodon`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Matrix` *                     |     ✓     |   ✓    |        |          |               |
-| `Mdbook` *                     |     ✓     |   ✓    |        |          |               |
-| `Mdx` *                        |     ✓     |   ✓    |        |          |               |
-| `MedicalServices`              |     ✓     |   ✓    |        |    ✓     |               |
-| `Medium` *                     |     ✓     |   ✓    |        |          |               |
-| `MediumAlt` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Menu`                         |     ✓     |   ✓    |        |          |               |
-| `MenuFoldLeft`                 |     ✓     |   ✓    |        |          |               |
-| `MenuFoldRight`                |     ✓     |   ✓    |        |          |               |
-| `MenuUnfoldLeft`               |     ✓     |   ✓    |        |          |               |
-| `MenuUnfoldRight`              |     ✓     |   ✓    |        |          |               |
-| `Mermaid` *                    |     ✓     |   ✓    |        |          |               |
-| `Message` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Meta` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `MetaAi` *                     |     ✓     |   ✓    |        |          |               |
-| `Microfrontends` *             |     ✓     |   ✓    |        |          |               |
-| `Microphone` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `MicrophoneOff` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Microsoft` *                  |     ✓     |   ✓    |        |          |               |
-| `MicrosoftExcel` *             |     ✓     |   ✓    |        |          |               |
-| `MicrosoftOffice` *            |     ✓     |   ✓    |        |          |               |
-| `MicrosoftPowerpoint` *        |     ✓     |   ✓    |        |          |               |
-| `MicrosoftSqlServer` *         |     ✓     |   ✓    |        |          |               |
-| `MicrosoftStore` *             |     ✓     |   ✓    |        |          |               |
-| `MicrosoftTeams` *             |     ✓     |   ✓    |        |          |               |
-| `MicrosoftWord` *              |     ✓     |   ✓    |        |          |               |
-| `Mindctl` *                    |     ✓     |   ✓    |   ✓    |          |               |
-| `MindMap` *                    |     ✓     |   ✓    |        |          |               |
-| `Minus`                        |     ✓     |   ✓    |        |          |               |
-| `MinusCircle`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `MinusSquare`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `ModelContextProtocol` *       |     ✓     |   ✓    |        |          |               |
-| `Monero` *                     |     ✓     |   ✓    |        |          |               |
-| `Monitor`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorArrowDown`             |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorArrowUp`               |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorMutlple`               |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorOff`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorScreenshot`            |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorSmall`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `MonitorSmallOff`              |     ✓     |   ✓    |        |    ✓     |               |
-| `Moon`                         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MoonAlt`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MoonAltOff`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MoonOff`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MoonRising`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MoonRisingAlt`                |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `MoonshotAi` *                 |     ✓     |   ✓    |        |          |               |
-| `MoonSimple`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `MoonSimpleOff`                |     ✓     |   ✓    |        |    ✓     |               |
-| `Msi` *                        |     ✓     |   ✓    |        |          |               |
-| `Mullvad` *                    |     ✓     |   ✓    |        |          |               |
-| `Mushroom`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `MushroomOff`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `MyLocation`                   |     ✓     |   ✓    |   ✓    |          |               |
-| `MyLocationOff`                |     ✓     |   ✓    |   ✓    |          |               |
-| `NavigationLeftDown`           |     ✓     |   ✓    |        |          |               |
-| `NavigationLeftUp`             |     ✓     |   ✓    |        |          |               |
-| `NavigationRightDown`          |     ✓     |   ✓    |        |          |               |
-| `NavigationRightUp`            |     ✓     |   ✓    |        |          |               |
-| `Netlify` *                    |     ✓     |   ✓    |        |          |               |
-| `Network` *                    |     ✓     |   ✓    |        |          |               |
-| `Newspaper` *                  |     ✓     |   ✓    |        |          |               |
-| `NewspaperVariant` *           |     ✓     |   ✓    |        |    ✓     |               |
-| `Nextjs` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Nix` *                        |     ✓     |   ✓    |        |          |               |
-| `Nixos` *                      |     ✓     |   ✓    |        |          |               |
-| `Nodejs` *                     |     ✓     |   ✓    |        |          |               |
-| `Notebook` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `NotepadPlusPlus` *            |     ✓     |   ✓    |        |          |               |
-| `Notion` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Npmjs` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Nuget` *                      |     ✓     |   ✓    |        |          |               |
-| `Nuxt` *                       |     ✓     |   ✓    |        |          |               |
-| `Nx` *                         |     ✓     |   ✓    |        |          |               |
-| `Oauth` *                      |     ✓     |   ✓    |        |          |               |
-| `Omarchy` *                    |     ✓     |   ✓    |        |          |               |
-| `Onnx` *                       |     ✓     |   ✓    |        |          |               |
-| `OpenAI` *                     |     ✓     |   ✓    |        |          |               |
-| `OpenAIAlt` *                  |     ✓     |   ✓    |        |          |               |
-| `OpenapiInitiative` *          |     ✓     |   ✓    |        |          |               |
-| `Openbsd` *                    |     ✓     |   ✓    |        |          |               |
-| `OpenBugBounty` *              |     ✓     |   ✓    |        |          |               |
-| `Opencode` *                   |     ✓     |   ✓    |        |          |               |
-| `OpenCollective` *             |     ✓     |   ✓    |        |          |               |
-| `Openid` *                     |     ✓     |   ✓    |        |          |               |
-| `Openlayers` *                 |     ✓     |   ✓    |        |          |               |
-| `OpenSourceInitiative` *       |     ✓     |   ✓    |        |    ✓     |               |
-| `Openstreetmap` *              |     ✓     |   ✓    |        |          |               |
-| `Opensuse` *                   |     ✓     |   ✓    |        |          |               |
-| `Opentelemetry` *              |     ✓     |   ✓    |        |          |               |
-| `Opentofu` *                   |     ✓     |   ✓    |        |          |               |
-| `Openvpn` *                    |     ✓     |   ✓    |        |          |               |
-| `Oracle` *                     |     ✓     |   ✓    |        |          |               |
-| `OrganizationChart` *          |     ✓     |   ✓    |        |          |               |
-| `Outbox` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Owasp` *                      |     ✓     |   ✓    |        |          |               |
-| `Oxc` *                        |     ✓     |   ✓    |        |          |               |
-| `Package` *                    |     ✓     |   ✓    |        |          |               |
-| `Paintbrush` *                 |     ✓     |   ✓    |        |          |               |
-| `PaintbrushVertical` *         |     ✓     |   ✓    |        |          |               |
-| `PaintDrop`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `PaintDropHalf`                |           |        |        |    ✓     |               |
-| `Palette` *                    |     ✓     |   ✓    |        |          |               |
-| `PaletteSwatch` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Pandas` *                     |     ✓     |   ✓    |        |          |               |
-| `Paperclip` *                  |     ✓     |   ✓    |        |          |               |
-| `Paragraph` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Patreon`                      |     ✓     |   ✓    |        |          |               |
-| `PatreonAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Pause`                        |     ✓     |   ✓    |        |          |               |
-| `PauseOff`                     |     ✓     |   ✓    |        |          |               |
-| `Paypal` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Peanut`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `PeanutOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Peertube`                     |     ✓     |   ✓    |        |          |               |
-| `PeertubeAlt`                  |     ✓     |   ✓    |        |          |               |
-| `Pen` *                        |     ✓     |   ✓    |        |          |               |
-| `PenAlt` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Pencil`                       |     ✓     |   ✓    |        |          |               |
-| `Person`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `PersonAdd`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `PersonOff`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `PersonRemove`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `PersonSearch`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Phone`                        |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `PhoneAdd`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `PhoneCall`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `PhoneIncoming`                |     ✓     |   ✓    |        |    ✓     |               |
-| `PhoneOff`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `PhoneOutgoing`                |     ✓     |   ✓    |        |    ✓     |               |
-| `PhoneRemove`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Pi` *                         |     ✓     |   ✓    |        |          |               |
-| `Pin` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Pino` *                       |     ✓     |   ✓    |        |          |               |
-| `PinOff` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Pixelfed`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Pizza`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `PizzaOff`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Play`                         |     ✓     |   ✓    |        |    ✓     |               |
-| `PlayingCards` *               |     ✓     |   ✓    |        |          |               |
-| `PlayingCardsFan` *            |     ✓     |   ✓    |        |          |               |
-| `PlayOff`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Playwright` *                 |     ✓     |   ✓    |        |          |               |
-| `Pleroma`                      |     ✓     |   ✓    |        |          |               |
-| `Plus`                         |     ✓     |   ✓    |        |          |               |
-| `PlusCircle`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `PlusSquare`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Pnpm` *                       |     ✓     |   ✓    |        |          |               |
-| `Podcast` *                    |     ✓     |   ✓    |        |          |               |
-| `Polars` *                     |     ✓     |   ✓    |        |          |               |
-| `Postcss` *                    |     ✓     |   ✓    |        |          |               |
-| `Postgresql` *                 |     ✓     |   ✓    |        |          |               |
-| `Postman` *                    |     ✓     |   ✓    |        |          |               |
-| `Power` *                      |     ✓     |   ✓    |        |          |               |
-| `PowerPlant` *                 |     ✓     |   ✓    |   ✓    |          |               |
-| `Powershell` *                 |     ✓     |   ✓    |        |          |               |
-| `Prettier` *                   |     ✓     |   ✓    |        |          |               |
-| `Prisma` *                     |     ✓     |   ✓    |        |          |               |
-| `ProductHunt` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `Prometheus` *                 |     ✓     |   ✓    |        |          |               |
-| `Proton` *                     |     ✓     |   ✓    |        |          |               |
-| `ProtonCalendar` *             |     ✓     |   ✓    |        |          |               |
-| `ProtonDrive` *                |     ✓     |   ✓    |        |          |               |
-| `ProtonMail` *                 |     ✓     |   ✓    |        |          |               |
-| `ProtonVpn` *                  |     ✓     |   ✓    |        |          |               |
-| `Pulumi` *                     |     ✓     |   ✓    |        |          |               |
-| `Puppet` *                     |     ✓     |   ✓    |        |          |               |
-| `Puppeteer` *                  |     ✓     |   ✓    |        |          |               |
-| `Puzzle` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Pwa` *                        |     ✓     |   ✓    |        |          |               |
-| `Pydantic` *                   |     ✓     |   ✓    |        |          |               |
-| `Pypi` *                       |     ✓     |   ✓    |        |          |               |
-| `Pypy` *                       |     ✓     |   ✓    |        |          |               |
-| `Pyscaffold` *                 |     ✓     |   ✓    |        |          |               |
-| `Pytorch` *                    |     ✓     |   ✓    |        |          |               |
-| `Pyup` *                       |     ✓     |   ✓    |        |          |               |
-| `Qrcode` *                     |     ✓     |   ✓    |        |          |               |
-| `QubesOs` *                    |     ✓     |   ✓    |        |          |               |
-| `Question`                     |     ✓     |   ✓    |        |          |               |
-| `QuestionCircle` *             |     ✓     |   ✓    |        |    ✓     |               |
-| `QuestionSquare` *             |     ✓     |   ✓    |        |    ✓     |               |
-| `QwenAi` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Radar` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Railway` *                    |     ✓     |   ✓    |        |          |               |
-| `Razorwind` *                  |     ✓     |   ✓    |        |          |               |
-| `Reactjs` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `ReactQuery` *                 |     ✓     |   ✓    |        |          |               |
-| `ReactTable` *                 |     ✓     |   ✓    |        |          |               |
-| `Reddit`                       |     ✓     |   ✓    |   ✓    |          |               |
-| `Reddit2` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `RedditCircle`                 |     ✓     |   ✓    |   ✓    |          |               |
-| `RedHat` *                     |     ✓     |   ✓    |        |          |               |
-| `Refresh` *                    |     ✓     |   ✓    |        |          |               |
-| `Regex` *                      |     ✓     |   ✓    |        |          |               |
-| `Remove`                       |     ✓     |   ✓    |        |          |               |
-| `Render` *                     |     ✓     |   ✓    |        |          |               |
-| `Renovate` *                   |     ✓     |   ✓    |        |          |               |
-| `Reply` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `ReplyAll` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Resend` *                     |     ✓     |   ✓    |        |          |               |
-| `Robinhood` *                  |     ✓     |   ✓    |        |          |               |
-| `Robot` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `RobotArm` *                   |     ✓     |   ✓    |        |          |               |
-| `Rolldown` *                   |     ✓     |   ✓    |        |          |               |
-| `Rollup` *                     |     ✓     |   ✓    |        |          |               |
-| `Rotate180`                    |     ✓     |   ✓    |        |          |               |
-| `Rotate270`                    |     ✓     |   ✓    |        |          |               |
-| `Rotate90`                     |     ✓     |   ✓    |        |          |               |
-| `Round360`                     |     ✓     |   ✓    |        |          |               |
-| `RoundaboutLeft`               |     ✓     |   ✓    |        |          |               |
-| `RoundaboutRight`              |     ✓     |   ✓    |        |          |               |
-| `RoundRampLeft`                |     ✓     |   ✓    |        |          |               |
-| `RoundRampRight`               |     ✓     |   ✓    |        |          |               |
-| `Rss` *                        |     ✓     |   ✓    |   ✓    |          |               |
-| `RssBox` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Ruler` *                      |     ✓     |   ✓    |        |          |               |
-| `RulerDimensionLine` *         |     ✓     |   ✓    |        |          |               |
-| `Safe2` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `SafeSquare` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Sap` *                        |     ✓     |   ✓    |        |          |               |
-| `Satellite` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `SatelliteUplink` *            |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Save` *                       |     ✓     |   ✓    |        |          |               |
-| `Save2` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `SaveAll` *                    |     ✓     |   ✓    |        |          |               |
-| `Scales` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Scroll` *                     |     ✓     |   ✓    |        |          |               |
-| `ScrollText` *                 |     ✓     |   ✓    |        |          |               |
-| `Search`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Security`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `SecurityOff`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `SemanticRelease` *            |     ✓     |   ✓    |        |          |               |
-| `Semver` *                     |     ✓     |   ✓    |        |          |               |
-| `Send` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Sentry` *                     |     ✓     |   ✓    |        |          |               |
-| `Server` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Share` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `ShareVariant` *               |     ✓     |   ✓    |        |    ✓     |               |
-| `ShellShock` *                 |     ✓     |   ✓    |   ✓    |          |               |
-| `Shimmer` *                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Shredder` *                   |     ✓     |   ✓    |        |          |               |
-| `Signal` *                     |     ✓     |   ✓    |        |          |               |
-| `SignalHigh` *                 |     ✓     |   ✓    |        |          |               |
-| `SignalLow` *                  |     ✓     |   ✓    |        |          |               |
-| `SignalMedium` *               |     ✓     |   ✓    |        |          |               |
-| `SignalZero` *                 |     ✓     |   ✓    |        |          |               |
-| `Signature` *                  |     ✓     |   ✓    |        |          |               |
-| `Sip` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `Skull` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Slack` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Slideshow` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Snapcraft` *                  |     ✓     |   ✓    |        |          |               |
-| `Snowflake` *                  |     ✓     |   ✓    |        |          |               |
-| `Solidity` *                   |     ✓     |   ✓    |        |          |               |
-| `SortAscending` *              |     ✓     |   ✓    |        |          |               |
-| `SortDescending` *             |     ✓     |   ✓    |        |          |               |
-| `Soundcloud`                   |     ✓     |   ✓    |        |          |               |
-| `Sourcebook` *                 |     ✓     |   ✓    |        |          |               |
-| `Sparkle` *                    |     ✓     |   ✓    |        |          |               |
-| `Sparkles` *                   |     ✓     |   ✓    |        |          |               |
-| `Speed`                        |     ✓     |   ✓    |   ✓    |          |               |
-| `Speedometer`                  |     ✓     |   ✓    |   ✓    |          |               |
-| `SpellCheck` *                 |     ✓     |   ✓    |        |          |               |
-| `Spotify`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Sqlite` *                     |     ✓     |   ✓    |        |          |               |
-| `Square`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `StackOverflow` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Star`                         |     ✓     |   ✓    |        |    ✓     |               |
-| `StarAlt`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `StarAltFilledHalf`            |     ✓     |   ✓    |        |          |               |
-| `StarAltFilledRightHalf`       |     ✓     |   ✓    |        |          |               |
-| `StarHalf`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `StarHalfAlt`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `StarPulsating`                |           |        |   ✓    |          |       ✓       |
-| `StarRightHalf`                |     ✓     |   ✓    |        |    ✓     |               |
-| `StarRightHalfAlt`             |     ✓     |   ✓    |        |    ✓     |               |
-| `Steering`                     |     ✓     |   ✓    |        |          |               |
-| `SteeringOff`                  |     ✓     |   ✓    |        |          |               |
-| `Stethoscope` *                |     ✓     |   ✓    |        |          |               |
-| `Stock` *                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Storefront` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Stormie` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Storybook` *                  |     ✓     |   ✓    |        |          |               |
-| `Strikethrough` *              |     ✓     |   ✓    |        |          |               |
-| `Stylelint` *                  |     ✓     |   ✓    |        |          |               |
-| `Subscript` *                  |     ✓     |   ✓    |        |          |               |
-| `Substack` *                   |     ✓     |   ✓    |        |          |               |
-| `Sunny`                        |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `SunnyOff`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `SunnyOutline`                 |     ✓     |   ✓    |   ✓    |          |               |
-| `SunRising`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |
-| `Superscript` *                |     ✓     |   ✓    |        |          |               |
-| `Survey` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Suse` *                       |     ✓     |   ✓    |        |          |               |
-| `Svg` *                        |     ✓     |   ✓    |        |          |               |
-| `Swagger` *                    |     ✓     |   ✓    |        |          |               |
-| `Swc` *                        |     ✓     |   ✓    |        |          |               |
-| `Switch`                       |     ✓     |   ✓    |        |    ✓     |               |
-| `SwitchOff`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Tablet`                       |     ✓     |   ✓    |        |          |               |
-| `TabletArrowDown`              |     ✓     |   ✓    |        |          |               |
-| `TabletArrowUp`                |     ✓     |   ✓    |        |          |               |
-| `TabletOff`                    |     ✓     |   ✓    |        |          |               |
-| `TabletScreenshot`             |     ✓     |   ✓    |        |          |               |
-| `Taco`                         |     ✓     |   ✓    |        |          |               |
-| `Tag` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `TagOff` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `TagPlus` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Tails` *                      |     ✓     |   ✓    |        |          |               |
-| `Tailscale` *                  |     ✓     |   ✓    |        |          |               |
-| `Tailwind` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Talos` *                      |     ✓     |   ✓    |        |          |               |
-| `Tanstack` *                   |     ✓     |   ✓    |        |          |               |
-| `Target` *                     |     ✓     |   ✓    |        |          |               |
-| `Tauri` *                      |     ✓     |   ✓    |        |          |               |
-| `Telegram` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Telegram2` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `TelegramVariant` *            |     ✓     |   ✓    |        |          |               |
-| `TerminalBox` *                |     ✓     |   ✓    |        |    ✓     |               |
-| `Terraform` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `TextBox`                      |     ✓     |   ✓    |        |          |               |
-| `TextBoxMultiple`              |     ✓     |   ✓    |        |          |               |
-| `Threejs` *                    |     ✓     |   ✓    |        |          |               |
-| `ThumbsDown` *                 |     ✓     |   ✓    |        |    ✓     |               |
-| `ThumbsUp` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Thunderbird` *                |     ✓     |   ✓    |        |          |               |
-| `Tiktok`                       |     ✓     |   ✓    |        |          |               |
-| `Timeline` *                   |     ✓     |   ✓    |        |          |               |
-| `Title` *                      |     ✓     |   ✓    |        |          |               |
-| `Tor` *                        |     ✓     |   ✓    |        |    ✓     |               |
-| `TorBrowser` *                 |     ✓     |   ✓    |        |          |               |
-| `TorProject` *                 |     ✓     |   ✓    |        |          |               |
-| `TowerControl` *               |     ✓     |   ✓    |        |          |               |
-| `Tradingview` *                |     ✓     |   ✓    |        |          |               |
-| `Trash`                        |     ✓     |   ✓    |        |          |               |
-| `TrayArrowDown` *              |     ✓     |   ✓    |   ✓    |          |               |
-| `TrayArrowUp` *                |     ✓     |   ✓    |   ✓    |          |               |
-| `Trophy` *                     |     ✓     |   ✓    |        |          |               |
-| `Trpc` *                       |     ✓     |   ✓    |        |          |               |
-| `Tune` *                       |     ✓     |   ✓    |   ✓    |          |               |
-| `TuneVertical` *               |     ✓     |   ✓    |   ✓    |          |               |
-| `Turborepo` *                  |     ✓     |   ✓    |        |          |               |
-| `TurnLeft`                     |     ✓     |   ✓    |        |          |               |
-| `TurnRight`                    |     ✓     |   ✓    |        |          |               |
-| `TurnSharpLeft`                |     ✓     |   ✓    |        |          |               |
-| `TurnSharpRight`               |     ✓     |   ✓    |        |          |               |
-| `TurnSlightLeft`               |     ✓     |   ✓    |        |          |               |
-| `TurnSlightRight`              |     ✓     |   ✓    |        |          |               |
-| `Tuta` *                       |     ✓     |   ✓    |        |          |               |
-| `Tv` *                         |     ✓     |   ✓    |        |          |               |
-| `TvMinimal` *                  |     ✓     |   ✓    |        |          |               |
-| `Twitter`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `TwitterX`                     |     ✓     |   ✓    |        |          |               |
-| `TwitterXAlt`                  |     ✓     |   ✓    |        |          |               |
-| `TwoFactorAuthentication` *    |     ✓     |   ✓    |        |          |               |
-| `Ubuntu` *                     |     ✓     |   ✓    |        |          |               |
-| `Underline` *                  |     ✓     |   ✓    |        |          |               |
-| `Undo` *                       |     ✓     |   ✓    |        |          |               |
-| `Undo2` *                      |     ✓     |   ✓    |        |          |               |
-| `Uninstall` *                  |     ✓     |   ✓    |        |    ✓     |               |
-| `Unpkg` *                      |     ✓     |   ✓    |        |          |               |
-| `Unsplash` *                   |     ✓     |   ✓    |        |    ✓     |               |
-| `Update` *                     |     ✓     |   ✓    |   ✓    |          |               |
-| `Upload`                       |     ✓     |   ✓    |   ✓    |          |               |
-| `Uploading`                    |     ✓     |   ✓    |   ✓    |          |               |
-| `UploadOff`                    |     ✓     |   ✓    |   ✓    |          |               |
-| `UploadOffOutline`             |     ✓     |   ✓    |   ✓    |          |               |
-| `UploadOutline`                |     ✓     |   ✓    |   ✓    |          |               |
-| `UsbFlashDrive` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `UTurnLeft`                    |     ✓     |   ✓    |        |          |               |
-| `UTurnRight`                   |     ✓     |   ✓    |        |          |               |
-| `Uv` *                         |     ✓     |   ✓    |        |          |               |
-| `V0` *                         |     ✓     |   ✓    |        |          |               |
-| `V8` *                         |     ✓     |   ✓    |        |          |               |
-| `ValignBaseline`               |     ✓     |   ✓    |        |          |               |
-| `ValignBottom`                 |     ✓     |   ✓    |        |          |               |
-| `ValignMiddle`                 |     ✓     |   ✓    |        |          |               |
-| `ValignTop`                    |     ✓     |   ✓    |        |          |               |
-| `Vercel` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `VerifiedBadge` *              |     ✓     |   ✓    |        |    ✓     |               |
-| `Video` *                      |     ✓     |   ✓    |        |          |               |
-| `VideoOff` *                   |     ✓     |   ✓    |        |          |               |
-| `VisualStudio` *               |     ✓     |   ✓    |        |          |               |
-| `VisualStudioAppCenter` *      |     ✓     |   ✓    |        |          |               |
-| `VisualStudioCode` *           |     ✓     |   ✓    |        |          |               |
-| `Visx` *                       |     ✓     |   ✓    |        |          |               |
-| `Vite` *                       |     ✓     |   ✓    |        |          |               |
-| `Vitest` *                     |     ✓     |   ✓    |        |          |               |
-| `ViteVariant` *                |     ✓     |   ✓    |        |          |               |
-| `Vlt` *                        |     ✓     |   ✓    |        |          |               |
-| `VoiceAi` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Voicemail` *                  |     ✓     |   ✓    |        |          |               |
-| `VolumeHigh`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeHighOff`                |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeLow`                    |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeLowOff`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeMedium`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeMediumOff`              |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeMinus`                  |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumePlus`                   |     ✓     |   ✓    |        |    ✓     |               |
-| `VolumeRemove`                 |     ✓     |   ✓    |        |    ✓     |               |
-| `Vscode` *                     |     ✓     |   ✓    |        |          |               |
-| `Wallet` *                     |     ✓     |   ✓    |        |          |               |
-| `WalletCards` *                |     ✓     |   ✓    |        |          |               |
-| `WalletMinimal` *              |     ✓     |   ✓    |        |          |               |
-| `Wand` *                       |     ✓     |   ✓    |        |          |               |
-| `WandSparkles` *               |     ✓     |   ✓    |        |          |               |
-| `Watch`                        |     ✓     |   ✓    |   ✓    |          |               |
-| `WatchOff`                     |     ✓     |   ✓    |   ✓    |          |               |
-| `Water`                        |     ✓     |   ✓    |        |    ✓     |               |
-| `WaterOff`                     |     ✓     |   ✓    |        |    ✓     |               |
-| `WeatherCloudy`                |           |        |   ✓    |          |               |
-| `Web` *                        |     ✓     |   ✓    |        |          |               |
-| `Webassembly` *                |     ✓     |   ✓    |        |          |               |
-| `Webauthn` *                   |     ✓     |   ✓    |        |          |               |
-| `WebBox` *                     |     ✓     |   ✓    |        |    ✓     |               |
-| `Webhook` *                    |     ✓     |   ✓    |        |          |               |
-| `Webpack` *                    |     ✓     |   ✓    |        |          |               |
-| `Whitesource` *                |     ✓     |   ✓    |        |          |               |
-| `Windows` *                    |     ✓     |   ✓    |        |    ✓     |               |
-| `Wrench` *                     |     ✓     |   ✓    |        |          |               |
-| `Yarn` *                       |     ✓     |   ✓    |        |    ✓     |               |
-| `Ycombinator` *                |     ✓     |   ✓    |        |          |               |
-| `Youtube`                      |     ✓     |   ✓    |        |    ✓     |               |
-| `Yubico` *                     |     ✓     |   ✓    |        |          |               |
-| `Zx` *                         |     ✓     |   ✓    |        |          |               |
+| Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` | `brandColor` |
+| ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: | :-------: |
+| `Account`                      |     ✓     |   ✓    |        |          |               |           |
+| `AccountAdd`                   |     ✓     |   ✓    |        |          |               |           |
+| `AccountAlert`                 |     ✓     |   ✓    |   ✓    |          |               |           |
+| `AccountCircle` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `AccountDelete`                |     ✓     |   ✓    |        |          |               |           |
+| `AccountRemove`                |     ✓     |   ✓    |        |          |               |           |
+| `AccountSmall`                 |     ✓     |   ✓    |        |          |               |           |
+| `Ad` *                         |     ✓     |   ✓    |        |          |               |           |
+| `Admin` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Ai` *                         |     ✓     |   ✓    |        |          |               |           |
+| `AiAgent` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `AiGenerate2` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `AiGenerate2Alt` *             |     ✓     |   ✓    |        |          |               |           |
+| `Alarm` *                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `AlarmCheck` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `AlarmOff` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `AlarmPlus` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Album` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Alert`                        |     ✓     |   ✓    |   ✓    |          |               |           |
+| `AlertCircle`                  |     ✓     |   ✓    |   ✓    |          |               |           |
+| `AlertSquare`                  |     ✓     |   ✓    |   ✓    |          |               |           |
+| `AlignCenter`                  |     ✓     |   ✓    |        |          |               |           |
+| `AlignJustify`                 |     ✓     |   ✓    |        |          |               |           |
+| `AlignLeft`                    |     ✓     |   ✓    |        |          |               |           |
+| `AlignRight`                   |     ✓     |   ✓    |        |          |               |           |
+| `AlpineLinux` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Amazon` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Anchor` *                     |     ✓     |   ✓    |        |          |               |           |
+| `Android` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `AndroidVariant` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Ansible` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Anthropic` *                  |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `ApacheAvro` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ApacheKafka` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ApacheParquet` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ApiApp` *                     |     ✓     |   ✓    |        |          |               |           |
+| `Appimage` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Apple` *                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `AppStore` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `AppStoreVariant` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Archive` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Archive2` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ArchiveStack` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ArchiveX` *                   |     ✓     |   ✓    |        |          |               |           |
+| `ArchLinux` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Argo` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ArrowAlignBottom`             |     ✓     |   ✓    |        |          |               |           |
+| `ArrowAlignCenter`             |     ✓     |   ✓    |        |          |               |           |
+| `ArrowAlignLeft`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowAlignMiddle`             |     ✓     |   ✓    |        |          |               |           |
+| `ArrowAlignRight`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowAlignTop`                |     ✓     |   ✓    |        |          |               |           |
+| `ArrowCloseDown`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowCloseLeft`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowCloseRight`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowCloseUp`                 |     ✓     |   ✓    |        |          |               |           |
+| `ArrowDown`                    |     ✓     |   ✓    |        |          |               |           |
+| `ArrowDownCircle`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowDownSquare`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowInsert` *                |     ✓     |   ✓    |        |          |               |           |
+| `ArrowLeft`                    |     ✓     |   ✓    |        |          |               |           |
+| `ArrowLeftCircle`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowLeftSquare`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowOpenDown`                |     ✓     |   ✓    |        |          |               |           |
+| `ArrowOpenLeft`                |     ✓     |   ✓    |        |          |               |           |
+| `ArrowOpenRight`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowOpenUp`                  |     ✓     |   ✓    |        |          |               |           |
+| `ArrowOutward` *               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowRight`                   |     ✓     |   ✓    |        |          |               |           |
+| `ArrowRightCircle`             |     ✓     |   ✓    |        |          |               |           |
+| `ArrowRightSquare`             |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsDiagonal`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsDiagonalRotated`        |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsHorizontal`             |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsHorizontalAlt`          |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsLongDiagonal`           |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsLongDiagonalRotated`    |     ✓     |   ✓    |        |          |               |           |
+| `ArrowSmallDown`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowSmallLeft`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowSmallRight`              |     ✓     |   ✓    |        |          |               |           |
+| `ArrowSmallUp`                 |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsVertical`               |     ✓     |   ✓    |        |          |               |           |
+| `ArrowsVerticalAlt`            |     ✓     |   ✓    |        |          |               |           |
+| `ArrowUp`                      |     ✓     |   ✓    |        |          |               |           |
+| `ArrowUpCircle`                |     ✓     |   ✓    |        |          |               |           |
+| `ArrowUpSquare`                |     ✓     |   ✓    |        |          |               |           |
+| `Article` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Arxiv` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Asciinema` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Asterisk` *                   |     ✓     |   ✓    |        |          |               |           |
+| `At`                           |     ✓     |   ✓    |        |          |               |           |
+| `Atom` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Attachment` *                 |     ✓     |   ✓    |        |          |               |           |
+| `AudioLines` *                 |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Auth0` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `AutoFix` *                    |     ✓     |   ✓    |   ✓    |          |               |           |
+| `AutoMode` *                   |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Award` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Aws` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Babel` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Backstage` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `BackupRestore`                |     ✓     |   ✓    |        |          |               |           |
+| `BadgeAccount` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BadgeAccountHorizontal` *     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Bank` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BankCircle` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Barcode` *                    |     ✓     |   ✓    |        |          |               |           |
+| `BarcodeScan` *                |     ✓     |   ✓    |        |          |               |           |
+| `Battery` *                    |     ✓     |   ✓    |        |          |               |           |
+| `BatteryCharging` *            |     ✓     |   ✓    |        |          |               |           |
+| `BatteryExclamationPoint` *    |     ✓     |   ✓    |        |          |               |           |
+| `BatteryFull` *                |     ✓     |   ✓    |        |          |               |           |
+| `BatteryLow` *                 |     ✓     |   ✓    |        |          |               |           |
+| `BatteryMedium` *              |     ✓     |   ✓    |        |          |               |           |
+| `Beer`                         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `BeerAlt`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Behance` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Bell`                         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `BellAlert`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `BellOff` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BellPlus` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BellRemove` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BellRing` *                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `BetterAuth` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Biome` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `BitCoin` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Blender` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Bluesky`                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Bluetooth` *                  |     ✓     |   ✓    |        |          |               |           |
+| `BluetoothConnected` *         |     ✓     |   ✓    |        |          |               |           |
+| `BluetoothOff` *               |     ✓     |   ✓    |        |          |               |           |
+| `BluetoothSearching` *         |     ✓     |   ✓    |        |          |               |           |
+| `BluetoothVariant` *           |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Bold` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Booklet` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Bookmark` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Bookmark2` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Bookmark3` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BookMarked` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Brain` *                      |     ✓     |   ✓    |        |          |               |           |
+| `BrainCircuit` *               |     ✓     |   ✓    |        |          |               |           |
+| `Brake`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BrakeAbs`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BrakeAlert`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BrakeHold`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BrakeParking`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Briefcase`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BriefcaseCancel`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BriefcaseCheck`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BriefcaseMinus`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BriefcasePlus`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `BriefcaseRemove`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Bruno` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Btc` *                        |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Bug` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Bun` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `BuyMeACoffee`                 |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Cachyos` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Cake`                         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Calendar`                     |     ✓     |   ✓    |        |          |               |           |
+| `CalendarVariant` *            |     ✓     |   ✓    |        |          |               |           |
+| `Camera` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Cancel`                       |     ✓     |   ✓    |        |          |               |           |
+| `CardAccountDetails` *         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CarLight`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CarLightAlert`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CarLightAlertOff`             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CarLightDimmed`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CarLightDimmedOff`            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CarLightOff`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Cart` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CartVariant` *                |     ✓     |   ✓    |        |          |               |           |
+| `CaseLower` *                  |     ✓     |   ✓    |        |          |               |           |
+| `CaseSensitive` *              |     ✓     |   ✓    |        |          |               |           |
+| `CaseUpper` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Cash` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Cctv` *                       |     ✓     |   ✓    |        |          |               |           |
+| `CctvOff` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Cellphone`                    |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneAndroid` *           |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneArrowDown`           |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneArrowUp`             |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneCheck` *             |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneKey` *               |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneOff`                 |     ✓     |   ✓    |        |          |               |           |
+| `CellphoneScreenshot`          |     ✓     |   ✓    |        |          |               |           |
+| `Centos` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Certificate` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Certificate2` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChangeDetection` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ChartArea` *                  |     ✓     |   ✓    |        |          |               |           |
+| `ChartBar` *                   |     ✓     |   ✓    |        |          |               |           |
+| `ChartCandlestick` *           |     ✓     |   ✓    |        |          |               |           |
+| `ChartColumn` *                |     ✓     |   ✓    |        |          |               |           |
+| `ChartLine` *                  |     ✓     |   ✓    |        |          |               |           |
+| `ChartNetwork` *               |     ✓     |   ✓    |        |          |               |           |
+| `ChartPie` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Chat`                         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatAlert`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatAlertOff`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatBubble`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatBubbleOff`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatOff`                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatRound`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatRoundAlert`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatRoundAlertOff`            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatRoundDots`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatRoundDotsOff`             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChatRoundOff`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CheckAll`                     |     ✓     |   ✓    |        |          |               |           |
+| `CheckboxMultipleBlank` *      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CheckList3`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ChevronDoubleDown`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronDoubleLeft`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronDoubleRight`           |     ✓     |   ✓    |        |          |               |           |
+| `ChevronDoubleUp`              |     ✓     |   ✓    |        |          |               |           |
+| `ChevronDown`                  |     ✓     |   ✓    |        |          |               |           |
+| `ChevronDownCircle`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronDownSquare`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronLeft`                  |     ✓     |   ✓    |        |          |               |           |
+| `ChevronLeftCircle`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronLeftSquare`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronRight`                 |     ✓     |   ✓    |        |          |               |           |
+| `ChevronRightCircle`           |     ✓     |   ✓    |        |          |               |           |
+| `ChevronRightSquare`           |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallDoubleDown`       |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallDoubleLeft`       |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallDoubleRight`      |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallDoubleUp`         |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallDown`             |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallLeft`             |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallRight`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallTripleDown`       |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallTripleLeft`       |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallTripleRight`      |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallTripleUp`         |     ✓     |   ✓    |        |          |               |           |
+| `ChevronSmallUp`               |     ✓     |   ✓    |        |          |               |           |
+| `ChevronTripleDown`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronTripleLeft`            |     ✓     |   ✓    |        |          |               |           |
+| `ChevronTripleRight`           |     ✓     |   ✓    |        |          |               |           |
+| `ChevronTripleUp`              |     ✓     |   ✓    |        |          |               |           |
+| `ChevronUp`                    |     ✓     |   ✓    |        |          |               |           |
+| `ChevronUpCircle`              |     ✓     |   ✓    |        |          |               |           |
+| `ChevronUpSquare`              |     ✓     |   ✓    |        |          |               |           |
+| `Chocolatey` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Circle`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Clapperboard` *               |     ✓     |   ✓    |        |          |               |           |
+| `Claude` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `ClaudeCode` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Clickhouse` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Clipboard` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ClipboardArrow` *             |     ✓     |   ✓    |        |          |               |           |
+| `ClipboardCheck` *             |     ✓     |   ✓    |        |          |               |           |
+| `ClipboardList` *              |     ✓     |   ✓    |        |          |               |           |
+| `ClipboardMinus` *             |     ✓     |   ✓    |        |          |               |           |
+| `ClipboardPlus` *              |     ✓     |   ✓    |        |          |               |           |
+| `ClipboardRemove` *            |     ✓     |   ✓    |        |          |               |           |
+| `ClipboardText` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Clock` *                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Close`                        |     ✓     |   ✓    |        |          |               |           |
+| `CloseCircle`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ClosedCaption` *              |     ✓     |   ✓    |        |          |               |           |
+| `CloseSmall`                   |     ✓     |   ✓    |        |          |               |           |
+| `CloseSquare`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Cloud`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CloudAlt`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CloudAltBraces`               |     ✓     |   ✓    |   ✓    |          |               |           |
+| `CloudAltDownload`             |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CloudAltOff`                  |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CloudAltPrint`                |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CloudAltTags`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CloudAltUpload`               |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CloudDown`                    |     ✓     |   ✓    |        |          |               |           |
+| `Cloudflare` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `CloudflareWorkers` *          |     ✓     |   ✓    |        |          |               |     ✓     |
+| `CloudOff`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CloudUp`                      |     ✓     |   ✓    |        |          |               |           |
+| `Cmake` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Cncf` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Cocoapods` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Code` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Codepen` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Codesandbox` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Coffee`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CoffeeArrow`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CoffeeHalfEmpty`              |           |        |        |          |       ✓       |           |
+| `Cog`                          |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CogOff`                       |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Coin` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Command` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Commitlint` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Compass`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `CompassOff`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Component` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Computer`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ComputerOff`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Confirm`                      |     ✓     |   ✓    |        |          |               |           |
+| `ConfirmCircle`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ConfirmSquare`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Console` *                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `ConsoleLine` *                |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Construction`                 |     ✓     |   ✓    |        |          |               |           |
+| `ConstructionAlt` *            |     ✓     |   ✓    |        |          |               |           |
+| `ContactsBook` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ContactsBook2` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ContactsBook3` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Containerd` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Contrast` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Cookie`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CookieCheck`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CookieMinus`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CookieOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CookiePlus`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CookieRemove`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CookieSettings`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Copilot` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `CreditCard` *                 |     ✓     |   ✓    |        |          |               |           |
+| `CreditCardCheck` *            |     ✓     |   ✓    |        |          |               |           |
+| `CreditCardMinus` *            |     ✓     |   ✓    |        |          |               |           |
+| `CreditCardPlus` *             |     ✓     |   ✓    |        |          |               |           |
+| `CreditCardReader` *           |     ✓     |   ✓    |        |          |               |           |
+| `CreditCardX` *                |     ✓     |   ✓    |        |          |               |           |
+| `Curl` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Currency` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CurrencyAfghani` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyAustralianDollar` *   |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBahrainiDinar` *      |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBaht` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBalboa` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBelarusianRuble` *    |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBolivar` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBoliviano` *          |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyBruneiDollar` *       |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyCanadianDollar` *     |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyCedi` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyColon` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyConvertibleMark` *    |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyCordoba` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyDalasi` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyDirham` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyDollar` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyDong` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyDram` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyEuro` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyFlorin` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyForint` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyFranc` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyGourde` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyGuarani` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyGuyaneseDollar` *     |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyHryvnia` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyIndianRupee` *        |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyKip` *                |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyKoruna` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyKrone` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyKuwaitiDinar` *       |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyKwacha` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyLari` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyLempira` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyLev` *                |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyLibyanDinar` *        |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyLilangeni` *          |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyManat` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyNaira` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyPaanga` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyPeso` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyPound` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyPula` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyQuetzal` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRand` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyReal` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRial` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRiel` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRinggit` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRuble` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRufiyaa` *            |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRupee` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyRupiah` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencySaudiRiyal` *         |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyShekel` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyShilling` *           |     ✓     |   ✓    |        |          |               |           |
+| `CurrencySign` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencySingaporeDollar` *    |     ✓     |   ✓    |        |          |               |           |
+| `CurrencySol` *                |     ✓     |   ✓    |        |          |               |           |
+| `CurrencySom` *                |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyTaka` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyTenge` *              |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyTugrik` *             |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyTurkishLira` *        |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyUruguayanPeso` *      |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyWon` *                |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyYen` *                |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyYuan` *               |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyZimbabweanDollar` *   |     ✓     |   ✓    |        |          |               |           |
+| `CurrencyZloty` *              |     ✓     |   ✓    |        |          |               |           |
+| `CursorAi` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `CustomerService` *            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CustomerService2` *           |     ✓     |   ✓    |        |    ✓     |               |           |
+| `CycloneUI` *                  |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `Database` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Databricks` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `DateFns` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Dbt` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Debian` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Deepseek` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Deno` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Dependabot` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Dice5` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Dices` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Diff` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Discord` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Dlthub` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Dns` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Docker` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Document`                     |     ✓     |   ✓    |        |          |               |           |
+| `DocumentAdd`                  |     ✓     |   ✓    |        |          |               |           |
+| `DocumentCode`                 |     ✓     |   ✓    |        |          |               |           |
+| `DocumentDelete`               |     ✓     |   ✓    |        |          |               |           |
+| `DocumentList`                 |     ✓     |   ✓    |        |          |               |           |
+| `DocumentRemove`               |     ✓     |   ✓    |        |          |               |           |
+| `DocumentReport`               |     ✓     |   ✓    |        |          |               |           |
+| `Dot` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Dotenv` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Dotnet` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `DotsHorizontal` *             |     ✓     |   ✓    |   ✓    |          |               |           |
+| `DotsVertical` *               |     ✓     |   ✓    |        |          |               |           |
+| `DoubleArrowHorizontal`        |     ✓     |   ✓    |        |          |               |           |
+| `DoubleArrowVertical`          |     ✓     |   ✓    |        |          |               |           |
+| `Download`                     |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Downloading`                  |     ✓     |   ✓    |   ✓    |          |               |           |
+| `DownloadOff`                  |     ✓     |   ✓    |   ✓    |          |               |           |
+| `DownloadOffOutline`           |     ✓     |   ✓    |   ✓    |          |               |           |
+| `DownloadOutline`              |     ✓     |   ✓    |   ✓    |          |               |           |
+| `DragHorizontal` *             |     ✓     |   ✓    |        |          |               |           |
+| `DragVertical` *               |     ✓     |   ✓    |        |          |               |           |
+| `Dribbble` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Drizzle` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Duckdb` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Edit`                         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EditFull`                     |           |        |        |    ✓     |               |           |
+| `Editorconfig` *               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Effect` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Eject` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Elastic` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Element` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Email` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailAi` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailAlert` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailAlt` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailArrowDown` *             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailArrowLeft` *             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailArrowRight` *            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailArrowUp` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailAsterisk` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailAttachment` *            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailCheck` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailContact` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailForbid` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailLock` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailMinus` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailMultiple` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailOff` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailOpen` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailOpenMultiple` *          |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailOpenMultipleAlt` *       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailPerson` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailPlus` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailRemove` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailSend` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailSettings` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailShield` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailStar` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmailUnread` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiAngry`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiCry`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiFrown`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiFrownOpen`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiGrin`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiNeutral`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiSmile`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EmojiSmileWink`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Engine`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `EngineOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Esbuild` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Eslint` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Eth` *                        |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `EuropeanUnion` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Exchange` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Exchange2` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ExchangeBox` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ExchangeCny` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ExchangeDollar` *             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ExchangeFunds` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Exclamation` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Expo` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ExternalLink`                 |     ✓     |   ✓    |        |          |               |           |
+| `ExternalLinkRounded`          |     ✓     |   ✓    |        |          |               |           |
+| `Facebook` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `FacebookBox` *                |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Fastapi` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Fastify` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `FDroid` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Fedora` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Ffmpeg` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Figma` *                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `File`                         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileCancel`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDocument`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDocumentCancel`           |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDocumentMinus`            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDocumentOff`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDocumentPlus`             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDocumentRemove`           |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileDownload`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileExport`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileImport`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileMinus`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileOff`                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilePlus`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileRemove`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileSearch`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileUpload`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FileZip` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Film` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Filter`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilterAlt`                    |     ✓     |   ✓    |        |          |               |           |
+| `FilterAltOff`                 |     ✓     |   ✓    |        |          |               |           |
+| `FilterConfirm`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilterMinus`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilterOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilterPlus`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilterRemove`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FilterVariant` *              |     ✓     |   ✓    |        |          |               |           |
+| `Fingerprint` *                |     ✓     |   ✓    |        |          |               |           |
+| `FingerprintPattern` *         |     ✓     |   ✓    |        |          |               |           |
+| `Flag` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Flask` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Flat` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Flathub` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Flatpak` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `FlipHorizontal` *             |     ✓     |   ✓    |        |          |               |           |
+| `FlipToBack` *                 |     ✓     |   ✓    |        |          |               |           |
+| `FlipToFront` *                |     ✓     |   ✓    |        |          |               |           |
+| `FlipVertical` *               |     ✓     |   ✓    |        |          |               |           |
+| `FlyIo` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Folder`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderArrowDown`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderArrowLeft`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderArrowRight`             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderArrowUp`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderCancel`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderCheck`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderMinus`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderMultiple`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderMusic`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderNetwork`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderOpen` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderPlus`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderRemove`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderSettings`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderZip`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FolderZipAlt` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FontMono` *                   |     ✓     |   ✓    |        |          |               |           |
+| `FontSansSerif` *              |     ✓     |   ✓    |        |          |               |           |
+| `FontSerif` *                  |     ✓     |   ✓    |        |          |               |           |
+| `ForkLeft`                     |     ✓     |   ✓    |        |          |               |           |
+| `ForkRight`                    |     ✓     |   ✓    |        |          |               |           |
+| `Form` *                       |     ✓     |   ✓    |        |          |               |           |
+| `FormatQuoteClose` *           |     ✓     |   ✓    |        |    ✓     |               |           |
+| `FormatQuoteOpen` *            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Fossa` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Freebsd` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Freedesktop` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Fullscreen` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Funds` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Gallery` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `GalleryView` *                |     ✓     |   ✓    |        |          |               |           |
+| `Gauge`                        |     ✓     |   ✓    |   ✓    |          |               |           |
+| `GaugeEmpty`                   |     ✓     |   ✓    |        |          |               |           |
+| `GaugeFull`                    |     ✓     |   ✓    |        |          |               |           |
+| `GaugeLow`                     |     ✓     |   ✓    |        |          |               |           |
+| `Gemini` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Ghost` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Gift` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Git` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Github` *                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |     ✓     |
+| `GithubAlt` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `GithubBox` *                  |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |     ✓     |
+| `GithubSponsors` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `GnuBash` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `GolfBall` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `GoogleFonts` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `GoogleGemini` *               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `GooglePlay` *                 |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Government` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Gps` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `GraduationCap` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Grafana` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Grapheneos` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Graphql` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Grid3`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `GrokAi` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `HandClap` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Handlebars` *                 |     ✓     |   ✓    |        |          |               |           |
+| `HardDrive` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Hash`                         |     ✓     |   ✓    |        |          |               |           |
+| `HashSmall`                    |     ✓     |   ✓    |        |          |               |           |
+| `HaveIBeenPwned` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `HazardLights`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `HazardLightsOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Hd` *                         |     ✓     |   ✓    |        |          |               |           |
+| `Heading` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Heading1` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Heading2` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Heading3` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Heading4` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Heading5` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Heading6` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Heart`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `HeartFilledHalf`              |     ✓     |   ✓    |        |          |               |           |
+| `HeartHalf`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Helm` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Heroku` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Hetzner` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Home`                         |     ✓     |   ✓    |        |          |               |           |
+| `HomeAssistant` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Homebrew` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `HomeMd`                       |     ✓     |   ✓    |        |          |               |           |
+| `HomeSimple` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Hono` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `I18next` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Iconify1`                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Iconify2`                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Iconify2Static`               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Image`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Inbox` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `IndentDecrease` *             |     ✓     |   ✓    |        |          |               |           |
+| `IndentIncrease` *             |     ✓     |   ✓    |        |          |               |           |
+| `InformationSlabCircle` *      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Inkscape` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Instagram`                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Install` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `IntellijIdea` *               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Ios` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Italic` *                     |     ✓     |   ✓    |        |          |               |           |
+| `Jest` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Jinja` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Jpeg` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Jsdelivr` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Json` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `JsonWebTokens` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Jsr` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Jupyter` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `KaliLinux` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Kde` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `KdePlasma` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Keepassxc` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Key` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Keybase` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `KeyRound` *                   |     ✓     |   ✓    |        |          |               |           |
+| `KeySquare` *                  |     ✓     |   ✓    |        |          |               |           |
+| `KeyVariant` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Kubernetes` *                 |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Kubespray` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Kx` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LangchainCorporate` *         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Langflow` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Langgraph` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LanguageC` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LanguageCpp` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LanguageCsharp` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LanguageGo` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LanguageHtml5` *              |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `LanguageJava` *               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LanguageJavascript` *         |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `LanguageJsx` *                |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `LanguageMarkdown` *           |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `LanguagePhp` *                |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `LanguagePython` *             |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `LanguageRust` *               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Languages` *                  |     ✓     |   ✓    |        |          |               |           |
+| `LanguageTypescript` *         |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Laptop`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LaptopOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Laravel` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Launchpad` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LayoutBottom2` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutBottombar` *            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutBottombarCollapse` *    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutBottombarExpand` *      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutLeft2` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutNavbar` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutNavbarCollapse` *       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutNavbarExpand` *         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutRight2` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutSidebar` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutSidebarLeftCollapse` *  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutSidebarLeftExpand` *    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutSidebarRight` *         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutSidebarRightCollapse` * |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutSidebarRightExpand` *   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LayoutTop2` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Lefthook` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Leptos` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LetterSpacing` *              |     ✓     |   ✓    |        |          |               |           |
+| `Library` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Libreoffice` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LibreofficeBase` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LibreofficeCalc` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LibreofficeDraw` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LibreofficeImpress` *         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LibreofficeMath` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LibreofficeWriter` *          |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Libretranslate` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Libretube` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Librewolf` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `License` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Lightbulb`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LightbulbOff`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `LightDark`                    |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Lighthouse` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Lightning` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LineHeight` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Link`                         |     ✓     |   ✓    |        |          |               |           |
+| `Linkedin` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Linux` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LinuxFoundation` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `LinuxMint` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `List`                         |     ✓     |   ✓    |        |          |               |           |
+| `List3`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ListBox` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ListIndented`                 |     ✓     |   ✓    |        |          |               |           |
+| `ListIndentedReversed`         |     ✓     |   ✓    |        |          |               |           |
+| `ListNumbered` *               |     ✓     |   ✓    |        |          |               |           |
+| `Llvm` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Loading`                      |           |        |   ✓    |          |               |           |
+| `LoadingAlt`                   |           |        |   ✓    |          |               |           |
+| `Lock` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `LockOpen` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Login`                        |     ✓     |   ✓    |        |          |               |           |
+| `LogIn2`                       |     ✓     |   ✓    |        |          |               |           |
+| `Logout`                       |     ✓     |   ✓    |        |          |               |           |
+| `LogOut2`                      |     ✓     |   ✓    |        |          |               |           |
+| `Macos` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Magnify` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Mail` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Mailbox` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MailboxUnread` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Make` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Manjaro` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MapMarker`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerAlt`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerAltOff`              |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerMinus`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MapMarkerMultiple`            |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerMultipleAlt`         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerMultipleAltOff`      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerMultipleOff`         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerOff`                 |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MapMarkerPlus`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MapMarkerRadius`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MapMarkerRemove`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MapTrifold` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Marker`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Mastodon`                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Matrix` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Mdbook` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Mdx` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MedicalServices`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Medium` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MediumAlt` *                  |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Menu`                         |     ✓     |   ✓    |        |          |               |           |
+| `MenuFoldLeft`                 |     ✓     |   ✓    |        |          |               |           |
+| `MenuFoldRight`                |     ✓     |   ✓    |        |          |               |           |
+| `MenuUnfoldLeft`               |     ✓     |   ✓    |        |          |               |           |
+| `MenuUnfoldRight`              |     ✓     |   ✓    |        |          |               |           |
+| `Mermaid` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Message` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Meta` *                       |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `MetaAi` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Microfrontends` *             |     ✓     |   ✓    |        |          |               |           |
+| `Microphone` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MicrophoneOff` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Microsoft` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftExcel` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftOffice` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftPowerpoint` *        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftSqlServer` *         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftStore` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftTeams` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MicrosoftWord` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Mindctl` *                    |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `MindMap` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Minus`                        |     ✓     |   ✓    |        |          |               |           |
+| `MinusCircle`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MinusSquare`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ModelContextProtocol` *       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Monero` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Monitor`                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorArrowDown`             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorArrowUp`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorMutlple`               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorOff`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorScreenshot`            |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorSmall`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MonitorSmallOff`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Moon`                         |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MoonAlt`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MoonAltOff`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MoonOff`                      |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MoonRising`                   |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MoonRisingAlt`                |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `MoonshotAi` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `MoonSimple`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MoonSimpleOff`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Msi` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Mullvad` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Mushroom`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MushroomOff`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `MyLocation`                   |     ✓     |   ✓    |   ✓    |          |               |           |
+| `MyLocationOff`                |     ✓     |   ✓    |   ✓    |          |               |           |
+| `NavigationLeftDown`           |     ✓     |   ✓    |        |          |               |           |
+| `NavigationLeftUp`             |     ✓     |   ✓    |        |          |               |           |
+| `NavigationRightDown`          |     ✓     |   ✓    |        |          |               |           |
+| `NavigationRightUp`            |     ✓     |   ✓    |        |          |               |           |
+| `Netlify` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Network` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Newspaper` *                  |     ✓     |   ✓    |        |          |               |           |
+| `NewspaperVariant` *           |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Nextjs` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Nix` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Nixos` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Nodejs` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Notebook` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `NotepadPlusPlus` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Notion` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Npmjs` *                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Nuget` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Nuxt` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Nx` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Oauth` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Omarchy` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Onnx` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OpenAI` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OpenAIAlt` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OpenapiInitiative` *          |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Openbsd` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OpenBugBounty` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Opencode` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OpenCollective` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Openid` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Openlayers` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OpenSourceInitiative` *       |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Openstreetmap` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Opensuse` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Opentelemetry` *              |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Opentofu` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Openvpn` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Oracle` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `OrganizationChart` *          |     ✓     |   ✓    |        |          |               |           |
+| `Outbox` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Owasp` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Oxc` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Package` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Paintbrush` *                 |     ✓     |   ✓    |        |          |               |           |
+| `PaintbrushVertical` *         |     ✓     |   ✓    |        |          |               |           |
+| `PaintDrop`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PaintDropHalf`                |           |        |        |    ✓     |               |           |
+| `Palette` *                    |     ✓     |   ✓    |        |          |               |           |
+| `PaletteSwatch` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pandas` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Paperclip` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Paragraph` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Patreon`                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `PatreonAlt` *                 |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Pause`                        |     ✓     |   ✓    |        |          |               |           |
+| `PauseOff`                     |     ✓     |   ✓    |        |          |               |           |
+| `Paypal` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Peanut`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PeanutOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Peertube`                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `PeertubeAlt`                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pen` *                        |     ✓     |   ✓    |        |          |               |           |
+| `PenAlt` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pencil`                       |     ✓     |   ✓    |        |          |               |           |
+| `Person`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PersonAdd`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PersonOff`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `PersonRemove`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PersonSearch`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Phone`                        |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `PhoneAdd`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PhoneCall`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `PhoneIncoming`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PhoneOff`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `PhoneOutgoing`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PhoneRemove`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pi` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pin` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pino` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `PinOff` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pixelfed`                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Pizza`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PizzaOff`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Play`                         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PlayingCards` *               |     ✓     |   ✓    |        |          |               |           |
+| `PlayingCardsFan` *            |     ✓     |   ✓    |        |          |               |           |
+| `PlayOff`                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Playwright` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Pleroma`                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Plus`                         |     ✓     |   ✓    |        |          |               |           |
+| `PlusCircle`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `PlusSquare`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pnpm` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Podcast` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Polars` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Postcss` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Postgresql` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Postman` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Power` *                      |     ✓     |   ✓    |        |          |               |           |
+| `PowerPlant` *                 |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `Powershell` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Prettier` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Prisma` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ProductHunt` *                |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Prometheus` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Proton` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ProtonCalendar` *             |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ProtonDrive` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ProtonMail` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ProtonVpn` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pulumi` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Puppet` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Puppeteer` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Puzzle` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Pwa` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pydantic` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pypi` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pypy` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pyscaffold` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pytorch` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Pyup` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Qrcode` *                     |     ✓     |   ✓    |        |          |               |           |
+| `QubesOs` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Question`                     |     ✓     |   ✓    |        |          |               |           |
+| `QuestionCircle` *             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `QuestionSquare` *             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `QwenAi` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Radar` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Railway` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Razorwind` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Reactjs` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `ReactQuery` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ReactTable` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Reddit`                       |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `Reddit2` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `RedditCircle`                 |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `RedHat` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Refresh` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Regex` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Remove`                       |     ✓     |   ✓    |        |          |               |           |
+| `Render` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Renovate` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Reply` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ReplyAll` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Resend` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Robinhood` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Robot` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `RobotArm` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Rolldown` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Rollup` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Rotate180`                    |     ✓     |   ✓    |        |          |               |           |
+| `Rotate270`                    |     ✓     |   ✓    |        |          |               |           |
+| `Rotate90`                     |     ✓     |   ✓    |        |          |               |           |
+| `Round360`                     |     ✓     |   ✓    |        |          |               |           |
+| `RoundaboutLeft`               |     ✓     |   ✓    |        |          |               |           |
+| `RoundaboutRight`              |     ✓     |   ✓    |        |          |               |           |
+| `RoundRampLeft`                |     ✓     |   ✓    |        |          |               |           |
+| `RoundRampRight`               |     ✓     |   ✓    |        |          |               |           |
+| `Rss` *                        |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `RssBox` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Ruler` *                      |     ✓     |   ✓    |        |          |               |           |
+| `RulerDimensionLine` *         |     ✓     |   ✓    |        |          |               |           |
+| `Safe2` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `SafeSquare` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Sap` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Satellite` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `SatelliteUplink` *            |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Save` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Save2` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `SaveAll` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Scales` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Scroll` *                     |     ✓     |   ✓    |        |          |               |           |
+| `ScrollText` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Search`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Security`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `SecurityOff`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `SemanticRelease` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Semver` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Send` *                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Sentry` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Server` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Share` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ShareVariant` *               |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ShellShock` *                 |     ✓     |   ✓    |   ✓    |          |               |     ✓     |
+| `Shimmer` *                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Shredder` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Signal` *                     |     ✓     |   ✓    |        |          |               |           |
+| `SignalHigh` *                 |     ✓     |   ✓    |        |          |               |           |
+| `SignalLow` *                  |     ✓     |   ✓    |        |          |               |           |
+| `SignalMedium` *               |     ✓     |   ✓    |        |          |               |           |
+| `SignalZero` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Signature` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Sip` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Skull` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Slack` *                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Slideshow` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Snapcraft` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Snowflake` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Solidity` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `SortAscending` *              |     ✓     |   ✓    |        |          |               |           |
+| `SortDescending` *             |     ✓     |   ✓    |        |          |               |           |
+| `Soundcloud`                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Sourcebook` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Sparkle` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Sparkles` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Speed`                        |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Speedometer`                  |     ✓     |   ✓    |   ✓    |          |               |           |
+| `SpellCheck` *                 |     ✓     |   ✓    |        |          |               |           |
+| `Spotify`                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Sqlite` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Square`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `StackOverflow` *              |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Star`                         |     ✓     |   ✓    |        |    ✓     |               |           |
+| `StarAlt`                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `StarAltFilledHalf`            |     ✓     |   ✓    |        |          |               |           |
+| `StarAltFilledRightHalf`       |     ✓     |   ✓    |        |          |               |           |
+| `StarHalf`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `StarHalfAlt`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `StarPulsating`                |           |        |   ✓    |          |       ✓       |           |
+| `StarRightHalf`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `StarRightHalfAlt`             |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Steering`                     |     ✓     |   ✓    |        |          |               |           |
+| `SteeringOff`                  |     ✓     |   ✓    |        |          |               |           |
+| `Stethoscope` *                |     ✓     |   ✓    |        |          |               |           |
+| `Stock` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Storefront` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Stormie` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Storybook` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Strikethrough` *              |     ✓     |   ✓    |        |          |               |           |
+| `Stylelint` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Subscript` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Substack` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Sunny`                        |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `SunnyOff`                     |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `SunnyOutline`                 |     ✓     |   ✓    |   ✓    |          |               |           |
+| `SunRising`                    |     ✓     |   ✓    |   ✓    |    ✓     |       ✓       |           |
+| `Superscript` *                |     ✓     |   ✓    |        |          |               |           |
+| `Survey` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Suse` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Svg` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Swagger` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Swc` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Switch`                       |     ✓     |   ✓    |        |    ✓     |               |           |
+| `SwitchOff`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Tablet`                       |     ✓     |   ✓    |        |          |               |           |
+| `TabletArrowDown`              |     ✓     |   ✓    |        |          |               |           |
+| `TabletArrowUp`                |     ✓     |   ✓    |        |          |               |           |
+| `TabletOff`                    |     ✓     |   ✓    |        |          |               |           |
+| `TabletScreenshot`             |     ✓     |   ✓    |        |          |               |           |
+| `Taco`                         |     ✓     |   ✓    |        |          |               |           |
+| `Tag` *                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `TagOff` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `TagPlus` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Tails` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Tailscale` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Tailwind` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Talos` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Tanstack` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Target` *                     |     ✓     |   ✓    |        |          |               |           |
+| `Tauri` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Telegram` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Telegram2` *                  |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `TelegramVariant` *            |     ✓     |   ✓    |        |          |               |     ✓     |
+| `TerminalBox` *                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Terraform` *                  |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `TextBox`                      |     ✓     |   ✓    |        |          |               |           |
+| `TextBoxMultiple`              |     ✓     |   ✓    |        |          |               |           |
+| `Threejs` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ThumbsDown` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `ThumbsUp` *                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Thunderbird` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Tiktok`                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Timeline` *                   |     ✓     |   ✓    |        |          |               |           |
+| `Title` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Tor` *                        |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `TorBrowser` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `TorProject` *                 |     ✓     |   ✓    |        |          |               |     ✓     |
+| `TowerControl` *               |     ✓     |   ✓    |        |          |               |           |
+| `Tradingview` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Trash`                        |     ✓     |   ✓    |        |          |               |           |
+| `TrayArrowDown` *              |     ✓     |   ✓    |   ✓    |          |               |           |
+| `TrayArrowUp` *                |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Trophy` *                     |     ✓     |   ✓    |        |          |               |           |
+| `Trpc` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Tune` *                       |     ✓     |   ✓    |   ✓    |          |               |           |
+| `TuneVertical` *               |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Turborepo` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `TurnLeft`                     |     ✓     |   ✓    |        |          |               |           |
+| `TurnRight`                    |     ✓     |   ✓    |        |          |               |           |
+| `TurnSharpLeft`                |     ✓     |   ✓    |        |          |               |           |
+| `TurnSharpRight`               |     ✓     |   ✓    |        |          |               |           |
+| `TurnSlightLeft`               |     ✓     |   ✓    |        |          |               |           |
+| `TurnSlightRight`              |     ✓     |   ✓    |        |          |               |           |
+| `Tuta` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Tv` *                         |     ✓     |   ✓    |        |          |               |           |
+| `TvMinimal` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Twitter`                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `TwitterX`                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `TwitterXAlt`                  |     ✓     |   ✓    |        |          |               |     ✓     |
+| `TwoFactorAuthentication` *    |     ✓     |   ✓    |        |          |               |           |
+| `Ubuntu` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Underline` *                  |     ✓     |   ✓    |        |          |               |           |
+| `Undo` *                       |     ✓     |   ✓    |        |          |               |           |
+| `Undo2` *                      |     ✓     |   ✓    |        |          |               |           |
+| `Uninstall` *                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Unpkg` *                      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Unsplash` *                   |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Update` *                     |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Upload`                       |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Uploading`                    |     ✓     |   ✓    |   ✓    |          |               |           |
+| `UploadOff`                    |     ✓     |   ✓    |   ✓    |          |               |           |
+| `UploadOffOutline`             |     ✓     |   ✓    |   ✓    |          |               |           |
+| `UploadOutline`                |     ✓     |   ✓    |   ✓    |          |               |           |
+| `UsbFlashDrive` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `UTurnLeft`                    |     ✓     |   ✓    |        |          |               |           |
+| `UTurnRight`                   |     ✓     |   ✓    |        |          |               |           |
+| `Uv` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `V0` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `V8` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ValignBaseline`               |     ✓     |   ✓    |        |          |               |           |
+| `ValignBottom`                 |     ✓     |   ✓    |        |          |               |           |
+| `ValignMiddle`                 |     ✓     |   ✓    |        |          |               |           |
+| `ValignTop`                    |     ✓     |   ✓    |        |          |               |           |
+| `Vercel` *                     |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `VerifiedBadge` *              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Video` *                      |     ✓     |   ✓    |        |          |               |           |
+| `VideoOff` *                   |     ✓     |   ✓    |        |          |               |           |
+| `VisualStudio` *               |     ✓     |   ✓    |        |          |               |     ✓     |
+| `VisualStudioAppCenter` *      |     ✓     |   ✓    |        |          |               |     ✓     |
+| `VisualStudioCode` *           |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Visx` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Vite` *                       |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Vitest` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `ViteVariant` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Vlt` *                        |     ✓     |   ✓    |        |          |               |     ✓     |
+| `VoiceAi` *                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Voicemail` *                  |     ✓     |   ✓    |        |          |               |           |
+| `VolumeHigh`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeHighOff`                |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeLow`                    |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeLowOff`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeMedium`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeMediumOff`              |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeMinus`                  |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumePlus`                   |     ✓     |   ✓    |        |    ✓     |               |           |
+| `VolumeRemove`                 |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Vscode` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Wallet` *                     |     ✓     |   ✓    |        |          |               |           |
+| `WalletCards` *                |     ✓     |   ✓    |        |          |               |           |
+| `WalletMinimal` *              |     ✓     |   ✓    |        |          |               |           |
+| `Wand` *                       |     ✓     |   ✓    |        |          |               |           |
+| `WandSparkles` *               |     ✓     |   ✓    |        |          |               |           |
+| `Watch`                        |     ✓     |   ✓    |   ✓    |          |               |           |
+| `WatchOff`                     |     ✓     |   ✓    |   ✓    |          |               |           |
+| `Water`                        |     ✓     |   ✓    |        |    ✓     |               |           |
+| `WaterOff`                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `WeatherCloudy`                |           |        |   ✓    |          |               |           |
+| `Web` *                        |     ✓     |   ✓    |        |          |               |           |
+| `Webassembly` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Webauthn` *                   |     ✓     |   ✓    |        |          |               |     ✓     |
+| `WebBox` *                     |     ✓     |   ✓    |        |    ✓     |               |           |
+| `Webhook` *                    |     ✓     |   ✓    |        |          |               |           |
+| `Webpack` *                    |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Whitesource` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Windows` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Wrench` *                     |     ✓     |   ✓    |        |          |               |           |
+| `Yarn` *                       |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Ycombinator` *                |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Youtube`                      |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `Yubico` *                     |     ✓     |   ✓    |        |          |               |     ✓     |
+| `Zx` *                         |     ✓     |   ✓    |        |          |               |     ✓     |
 
 ## Related
 

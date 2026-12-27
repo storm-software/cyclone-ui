@@ -2,6 +2,53 @@
 
 # Changelog for Cyclone UI - Prompt Input
 
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.93) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.81**
+- Updated **body-text** to **v0.5.180**
+- Updated **button** to **v0.6.195**
+- Updated **context** to **v0.0.92**
+- Updated **file-picker** to **v0.5.203**
+- Updated **icons** to **v0.0.187**
+- Updated **input** to **v0.6.199**
+- Updated **model-selector** to **v0.0.89**
+
+## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.92) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.80**
+- Updated **body-text** to **v0.5.179**
+- Updated **button** to **v0.6.194**
+- Updated **context** to **v0.0.91**
+- Updated **file-picker** to **v0.5.202**
+- Updated **icons** to **v0.0.186**
+- Updated **input** to **v0.6.198**
+- Updated **model-selector** to **v0.0.88**
+
+## [0.0.91](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.91) (12/27/2026)
+
+### Features
+
+- **prompt-input:** Let messages queue while the agent works ([faf8ae527](https://github.com/storm-software/cyclone-ui/commit/faf8ae527))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.79**
+- Updated **body-text** to **v0.5.178**
+- Updated **button** to **v0.6.193**
+- Updated **context** to **v0.0.90**
+- Updated **file-picker** to **v0.5.201**
+- Updated **icons** to **v0.0.185**
+- Updated **input** to **v0.6.197**
+- Updated **model-selector** to **v0.0.87**
+
 ## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.90) (12/27/2026)
 
 ### Updated Dependencies

@@ -18,23 +18,19 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Context } from "@cyclone-ui/context";
+import { Anthropic, OpenAI } from "@cyclone-ui/icons";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { Fragment, useEffect, useRef, useState } from "react";
-import {
-  expect,
-  fn,
-  userEvent,
-  waitFor,
-  within
-} from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import type { ChatStatus, PromptInputProps } from "./PromptInput";
 import { PromptInput } from "./PromptInput";
 
 const PROVIDERS = [
   {
     name: "OpenAI",
+    icon: <OpenAI brandColor={true} />,
     models: [
       { id: "gpt-5", name: "GPT-5", description: "Best for multi-step work" },
       {
@@ -46,6 +42,7 @@ const PROVIDERS = [
   },
   {
     name: "Anthropic",
+    icon: <Anthropic brandColor={true} />,
     models: [
       {
         id: "claude-sonnet-4-5",
@@ -61,7 +58,9 @@ const PROVIDERS = [
   }
 ];
 
-const MODELS = PROVIDERS.flatMap(provider => provider.models);
+const MODELS = PROVIDERS.flatMap(({ icon, models }) =>
+  models.map(model => ({ ...model, icon }))
+);
 
 const EFFORTS = [
   { id: "low", name: "Low" },
@@ -172,7 +171,8 @@ export const Attachments: Story = {
       canvas.getByRole("button", { name: "Remove brief.pdf" })
     );
     await waitFor(
-      async () => expect(canvas.queryByText("brief.pdf")).not.toBeInTheDocument(),
+      async () =>
+        expect(canvas.queryByText("brief.pdf")).not.toBeInTheDocument(),
       { timeout: 3000 }
     );
     await expect(message).toHaveFocus();
@@ -265,6 +265,31 @@ export const Streaming: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
     await expect(args.onStop).toHaveBeenCalledTimes(1);
     await expect(args.onSubmit).not.toHaveBeenCalled();
+  }
+};
+
+/** With `canQueue`, the button sends again once something is typed. */
+export const QueueWhileStreaming: Story = {
+  args: { status: "streaming", canQueue: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const message = canvas.getByRole("textbox", { name: "Message" });
+
+    await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
+    await expect(args.onStop).toHaveBeenCalledTimes(1);
+
+    await userEvent.type(message, "And the tests");
+    await expect(canvas.queryByRole("button", { name: "Stop" })).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Send" }));
+    await waitFor(async () =>
+      expect(args.onSubmit).toHaveBeenCalledWith(
+        { text: "And the tests", files: [] },
+        expect.anything()
+      )
+    );
+    await waitFor(async () => expect(message).toHaveValue(""));
+    await expect(canvas.getByRole("button", { name: "Stop" })).toBeEnabled();
+    await expect(args.onStop).toHaveBeenCalledTimes(1);
   }
 };
 
@@ -387,14 +412,16 @@ const ModelMenu = () => {
 
   return (
     <ModelSelector value={model} onValueChange={setModel}>
-      <ModelSelector.Trigger aria-label={`Model: ${current.name}`}>
+      <ModelSelector.Trigger
+        aria-label={`Model: ${current.name}`}
+        icon={current.icon}>
         {current.name}
       </ModelSelector.Trigger>
       <ModelSelector.Content>
         {PROVIDERS.map((provider, index) => (
           <Fragment key={provider.name}>
             {index > 0 && <ModelSelector.Separator />}
-            <ModelSelector.Group heading={provider.name}>
+            <ModelSelector.Group heading={provider.name} icon={provider.icon}>
               {provider.models.map(item => (
                 <ModelSelector.Item
                   key={item.id}
@@ -417,7 +444,9 @@ const EffortMenu = () => {
 
   return (
     <ModelSelector value={effort} onValueChange={setEffort}>
-      <ModelSelector.Trigger label="Effort">{current.name}</ModelSelector.Trigger>
+      <ModelSelector.Trigger label="Effort">
+        {current.name}
+      </ModelSelector.Trigger>
       <ModelSelector.Content>
         <ModelSelector.Group heading="Effort">
           {EFFORTS.map(item => (
@@ -483,4 +512,3 @@ export const WithTools: Story = {
     );
   }
 };
-

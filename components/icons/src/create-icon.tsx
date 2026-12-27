@@ -18,12 +18,14 @@
 
 "use client";
 
+import type { BrandName } from "@cyclone-ui/helpers/brand-colors";
+import type { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import type { FontSizeTokens } from "@tamagui/core";
-import { getVariableValue } from "@tamagui/core";
+import { getVariableValue, useThemeName } from "@tamagui/core";
 import type { IconProps as TamaguiIconProps } from "@tamagui/helpers-icon";
 import { themed } from "@tamagui/helpers-icon";
 import type { ComponentType, FC, ReactNode } from "react";
-import { memo, useEffect, useId, useState } from "react";
+import { createContext, memo, use, useEffect, useId, useState } from "react";
 import type { ViewStyle } from "react-native";
 import { AccessibilityInfo, StyleSheet } from "react-native";
 import type { NumberProp, SvgProps } from "react-native-svg";
@@ -205,6 +207,11 @@ function useAnimationTime(elements: IconElement[]) {
 }
 
 /**
+ * Whether the icons inside are disabled, which `ThemeableIcon` sets. A logo with `brandColor` then uses its `inactive` shade.
+ */
+export const IconDisabledContext = createContext(false);
+
+/**
  * Whether the icon's resolved variant has changed since it mounted.
  *
  * @remarks
@@ -237,11 +244,13 @@ const useNoVariantChange = (_resolvedVariant: IconVariant) => false;
  *
  * @param displayName - The display name of the icon component.
  * @param variants - The SVG elements of the icon for each variant it has.
+ * @param getColor - `getBrandColor`, for a logo with an entry in `BRAND_COLORS` under `displayName`. The `brandColor` prop paints with it. Passed in, so icons that are not logos don't bundle the colors.
  * @returns The themed icon component.
  */
 export function createIcon(
   displayName: string,
-  variants: IconVariants
+  variants: IconVariants,
+  getColor?: typeof getBrandColor
 ): IconComponent {
   // Declared here, not inline in `Icon`: React Compiler outlines inline
   // callbacks to module scope, where the `variants` they close over is
@@ -289,7 +298,8 @@ export function createIcon(
     const hasChangedVariant = useHasChangedVariant(resolvedVariant);
     // Checked against the requested variant, before any fallback
     const requestedLoop = variant === "loop" || variant === "filled-loop";
-    const playing = animated ?? (soleLoop || requestedLoop || hasChangedVariant);
+    const playing =
+      animated ?? (soleLoop || requestedLoop || hasChangedVariant);
 
     // Keyed by variant, so a new variant draws itself in
     const Body = playing ? PlayingBody : StaticBody;
@@ -318,12 +328,39 @@ export function createIcon(
 
   const ThemedIcon = themed(Icon as unknown as FC<TamaguiIconProps>);
 
-  const SizedIcon = ((props: IconProps) => (
-    <ThemedIcon
-      {...(props as TamaguiIconProps)}
-      size={resolveIconSize(props.size)}
-    />
-  )) as IconComponent;
+  // Only a logo reads the theme and whether it is disabled
+  const SizedIcon = (
+    getColor
+      ? ({ brandColor, ...props }: IconProps) => {
+          const theme = useThemeName();
+          const disabled = use(IconDisabledContext) || props.disabled;
+
+          return (
+            <ThemedIcon
+              {...(props as TamaguiIconProps)}
+              size={resolveIconSize(props.size)}
+              color={
+                brandColor
+                  ? getColor(displayName as BrandName, {
+                      theme,
+                      shade: disabled
+                        ? "inactive"
+                        : brandColor === true
+                          ? "base"
+                          : brandColor
+                    })
+                  : props.color
+              }
+            />
+          );
+        }
+      : ({ brandColor: _brandColor, ...props }: IconProps) => (
+          <ThemedIcon
+            {...(props as TamaguiIconProps)}
+            size={resolveIconSize(props.size)}
+          />
+        )
+  ) as IconComponent;
   SizedIcon.displayName = displayName;
   SizedIcon.variants = available;
 

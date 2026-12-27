@@ -20,68 +20,73 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `language-c` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `language-c` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
-export const LanguageC = createIcon("LanguageC", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M15.2 6.75C14.45 6.25 13.75 6 12.9 6C9.4 6 7 8.5 7 12C7 15.6 9.35 18 12.85 18C13.75 18 14.6 17.8 15.25 17.4",
-            strokeDasharray: 25
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.5,
-              values: [25, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M15.2 6.75C14.45 6.25 13.75 6 12.9 6C9.4 6 7 8.5 7 12C7 15.6 9.35 18 12.85 18C13.75 18 14.6 17.8 15.25 17.4",
-            strokeDasharray: 25
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.5,
-              values: [25, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+export const LanguageC = createIcon(
+  "LanguageC",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M15.2 6.75C14.45 6.25 13.75 6 12.9 6C9.4 6 7 8.5 7 12C7 15.6 9.35 18 12.85 18C13.75 18 14.6 17.8 15.25 17.4",
+              strokeDasharray: 25
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.5,
+                values: [25, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M15.2 6.75C14.45 6.25 13.75 6 12.9 6C9.4 6 7 8.5 7 12C7 15.6 9.35 18 12.85 18C13.75 18 14.6 17.8 15.25 17.4",
+              strokeDasharray: 25
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.5,
+                values: [25, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  getBrandColor
+);

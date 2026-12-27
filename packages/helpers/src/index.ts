@@ -25,10 +25,12 @@
  * @packageDocumentation
  */
 
+export * from "./brand-colors";
 export * from "./form-control";
 export * from "./form-size";
 export * from "./form-submit";
 export * from "./format-relative-time";
+export * from "./get-brand-color";
 export * from "./get-button-sized";
 export * from "./get-colors";
 export * from "./get-font-sized";

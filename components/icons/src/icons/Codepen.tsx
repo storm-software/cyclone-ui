@@ -20,182 +20,201 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `codepen` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `codepen` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
-export const Codepen = createIcon("Codepen", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: { d: "M12 2l10 6.5v7L12 22L2 15.5v-7z", strokeDasharray: 62 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [62, 0],
-              freeze: true
-            }
-          ]
+export const Codepen = createIcon(
+  "Codepen",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
         },
-        {
-          type: "path",
-          props: { d: "M12 22v-6.5", strokeDasharray: 7, strokeDashoffset: 7 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.6,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M22 8.5l-10 7l-10 -7",
-            strokeDasharray: 25,
-            strokeDashoffset: 25
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2l10 6.5v7L12 22L2 15.5v-7z",
+              strokeDasharray: 62
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [62, 0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.8,
-              dur: 0.4,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M2 15.5l10 -7l10 7",
-            strokeDasharray: 25,
-            strokeDashoffset: 25
+          {
+            type: "path",
+            props: {
+              d: "M12 22v-6.5",
+              strokeDasharray: 7,
+              strokeDashoffset: 7
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.6,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1.2,
-              dur: 0.4,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M12 2v6.5", strokeDasharray: 7, strokeDashoffset: 7 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1.6,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: { d: "M12 2l10 6.5v7L12 22L2 15.5v-7z", strokeDasharray: 62 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [62, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M12 22v-6.5", strokeDasharray: 7, strokeDashoffset: 7 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.6,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M22 8.5l-10 7l-10 -7",
-            strokeDasharray: 25,
-            strokeDashoffset: 25
+          {
+            type: "path",
+            props: {
+              d: "M22 8.5l-10 7l-10 -7",
+              strokeDasharray: 25,
+              strokeDashoffset: 25
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.8,
+                dur: 0.4,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.8,
-              dur: 0.4,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M2 15.5l10 -7l10 7",
-            strokeDasharray: 25,
-            strokeDashoffset: 25
+          {
+            type: "path",
+            props: {
+              d: "M2 15.5l10 -7l10 7",
+              strokeDasharray: 25,
+              strokeDashoffset: 25
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1.2,
+                dur: 0.4,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1.2,
-              dur: 0.4,
-              values: [0],
-              freeze: true
-            }
-          ]
+          {
+            type: "path",
+            props: { d: "M12 2v6.5", strokeDasharray: 7, strokeDashoffset: 7 },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1.6,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
         },
-        {
-          type: "path",
-          props: { d: "M12 2v6.5", strokeDasharray: 7, strokeDashoffset: 7 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1.6,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2l10 6.5v7L12 22L2 15.5v-7z",
+              strokeDasharray: 62
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [62, 0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M12 22v-6.5",
+              strokeDasharray: 7,
+              strokeDashoffset: 7
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.6,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M22 8.5l-10 7l-10 -7",
+              strokeDasharray: 25,
+              strokeDashoffset: 25
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.8,
+                dur: 0.4,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M2 15.5l10 -7l10 7",
+              strokeDasharray: 25,
+              strokeDashoffset: 25
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1.2,
+                dur: 0.4,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M12 2v6.5", strokeDasharray: 7, strokeDashoffset: 7 },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1.6,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  getBrandColor
+);

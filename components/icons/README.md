@@ -73,6 +73,7 @@ Animated [Tamagui](https://tamagui.dev) icon components (React Native and web) f
 - Variants: `regular` (default), `bold`, `loop`, `filled` and `filled-loop`. A missing variant falls back to the closest one.
 - Draws itself in on mount and when the variant changes. `animated={false}`, or a reduced-motion preference, shows the final frame.
 - `size` takes pixels, a size token or a font size token. `color` takes a theme key, a color token or a CSS color. `mirrored` flips the icon for right-to-left layouts.
+- `brandColor` paints a logo (`Docker`, `Figma`, `Slack`) in its brand color, or in that color's `active` or `inactive` shade.
 - One import path per icon (`@cyclone-ui/icons/icons/<Name>`) keeps imports small.
 - Also exports `ThemeableIcon`, `ThemedIcon`, `DeviceIcon`, `FileExtensionIcon`, `FileIcon`, `createIcon`, `allIcons` and the custom `vectors`.
 
@@ -134,10 +135,32 @@ Every icon accepts the same props as the `@tamagui/lucide-icons-2` icons (`size`
 | `variant`  | `"regular" \| "bold" \| "loop" \| "filled" \| "filled-loop"` | `"regular"` | The style to render. `bold` keeps the original 2px line-md strokes. An icon without the variant uses its closest one (same fill first, then same looping). |
 | `animated` | `boolean`                                                    | `true`      | Play the drawing animation on mount and when the variant changes. `false` renders the final frame.                                                         |
 | `mirrored` | `boolean`                                                    | `false`     | Flip the icon horizontally (for right-to-left UIs).                                                                                                        |
+| `brandColor` | `boolean \| "active" \| "inactive"`                          | `false`     | Paint a logo in its brand color, or in that color's `active` or `inactive` shade, in place of `color`. Icons that are not logos ignore it.                 |
 
 The `size` prop accepts a number of pixels or a token. A string is resolved against the theme's `size` tokens first (for example `size="4xl"`; a legacy `$` prefix is ignored). If it is not a `size` token, it is treated as a font size token so the icon matches text at that size. The `resolveIconSize` export applies the same resolution.
 
 `color` paints the icon's `currentColor` strokes and fills; `strokeWidth` has no effect. The `allIcons` export maps every component name to its component, and `createIcon` builds a custom icon with the same behavior.
+
+### Brand colors
+
+356 icons are logos of products, companies and projects. `brandColor` paints one in its brand color:
+
+```tsx
+<Docker brandColor />
+<Docker brandColor="active" />
+<Docker brandColor="inactive" />
+<DeviceIcon os="Ubuntu" brandColor />
+```
+
+- `"active"` and `"inactive"` are the shades the theme color tokens would give the brand color, so they match `primary-active` and `primary-inactive`: `active` stands out more against the page, `inactive` less. They differ between the light and dark modes.
+- A logo whose brand color has no hue (GitHub, Vercel, Apple), or that would be close to invisible in the current mode (Slack's aubergine in a dark theme, DuckDB's yellow in a light one), uses the theme's `ink`, `ink-active` and `ink-inactive` colors there.
+- `brandColor` wins over `color`, so it also works on an icon inside a `Button`, which gives its icon a `color`. A disabled logo (`disabled`, or inside a disabled `Button` or `ThemeableIcon`) always uses the `inactive` shade.
+- Icons that are not logos ignore `brandColor`, so `DeviceIcon`, `FileIcon` and `FileExtensionIcon` can pass it on to whichever icon they pick.
+- A logo has one color. Multi-color marks (Microsoft, Slack, Google) use a single representative color.
+- `BRAND_COLORS` and `getBrandColor` from `@cyclone-ui/helpers` give the same colors outside an icon, such as `getBrandColor("Docker", { theme: "dark", shade: "inactive" })`.
+- Some AI logos are black (OpenAI, Anthropic, Cursor, Copilot, Grok, Moonshot, OpenCode, Pi). They use the accent color of the company's own site instead.
+
+The colors are listed in [`brand-colors.json`](./brand-colors.json), by component name: a hex color, or `{ "light": …, "dark": … }` for a logo with a color per mode. Most come from [Simple Icons](https://simpleicons.org) (CC0 1.0). After changing the file, generate the icons again.
 
 ### Animation
 

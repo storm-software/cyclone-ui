@@ -20,102 +20,107 @@
 
 "use client";
 
+import { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import { createIcon } from "../create-icon";
 
 /**
- * The `manjaro` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `manjaro` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `brandColor` paints it in its brand color.
  */
-export const Manjaro = createIcon("Manjaro", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M4.023 2.25a1.768 1.768 0 0 0 -1.773 1.773v15.954c0 0.982 0.791 1.773 1.773 1.773h3.545v-14.182h7.091v-5.318zm12.409 0v19.5h3.545a1.768 1.768 0 0 0 1.773 -1.773v-15.954a1.768 1.768 0 0 0 -1.773 -1.773zm-7.091 7.091v12.409h5.318v-12.409z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 63
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [63, 0],
-              freeze: true
+export const Manjaro = createIcon(
+  "Manjaro",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M4.023 2.25a1.768 1.768 0 0 0 -1.773 1.773v15.954c0 0.982 0.791 1.773 1.773 1.773h3.545v-14.182h7.091v-5.318zm12.409 0v19.5h3.545a1.768 1.768 0 0 0 1.773 -1.773v-15.954a1.768 1.768 0 0 0 -1.773 -1.773zm-7.091 7.091v12.409h5.318v-12.409z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 63
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [63, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M4.023 2.25a1.768 1.768 0 0 0 -1.773 1.773v15.954c0 0.982 0.791 1.773 1.773 1.773h3.545v-14.182h7.091v-5.318zm12.409 0v19.5h3.545a1.768 1.768 0 0 0 1.773 -1.773v-15.954a1.768 1.768 0 0 0 -1.773 -1.773zm-7.091 7.091v12.409h5.318v-12.409z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 63
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M4.023 2.25a1.768 1.768 0 0 0 -1.773 1.773v15.954c0 0.982 0.791 1.773 1.773 1.773h3.545v-14.182h7.091v-5.318zm12.409 0v19.5h3.545a1.768 1.768 0 0 0 1.773 -1.773v-15.954a1.768 1.768 0 0 0 -1.773 -1.773zm-7.091 7.091v12.409h5.318v-12.409z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 63
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [63, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [63, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  getBrandColor
+);

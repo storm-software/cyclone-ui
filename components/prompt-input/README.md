@@ -72,7 +72,7 @@ A `PromptInput` for AI chats: the field a person types a message to an agent in.
 - Enter sends the message and Shift+Enter adds a line. Enter that picks a word from an input method editor doesn't send.
 - `onSubmit({ text, files }, event)` receives the files as data URLs in the AI SDK's `FileUIPart` shape, ready for `sendMessage`. The input clears once it returns or its promise resolves.
 - Files are attached with a plus button, or pasted or dropped in on the web, within `accept`, `maxFiles` and `maxFileSize`; `onError` reports the files it turns away.
-- `status` (`ready`, `submitted`, `streaming` or `error`) turns the submit button into a spinner or a stop button that calls `onStop`, and blocks sending while a reply is on its way.
+- `status` (`ready`, `submitted`, `streaming` or `error`) turns the submit button into a spinner or a stop button that calls `onStop`, and blocks sending while a reply is on its way. With `canQueue`, a message can be sent meanwhile: the button stops the reply only while the input is empty.
 - Controlled (`value`, `onValueChange`) or uncontrolled (`defaultValue`) text.
 - With no children it renders the attachments, the text box, an attach button and a submit button; the parts compose for custom footers.
 

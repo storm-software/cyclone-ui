@@ -22,6 +22,7 @@ import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, View } from "@tamagui/core";
 import { AlpineLinux } from "./icons/AlpineLinux";
 import { AndroidVariant } from "./icons/AndroidVariant";
+import { Apple } from "./icons/Apple";
 import { ArchLinux } from "./icons/ArchLinux";
 import { Cachyos } from "./icons/Cachyos";
 import { Centos } from "./icons/Centos";
@@ -33,7 +34,6 @@ import { Ios } from "./icons/Ios";
 import { KaliLinux } from "./icons/KaliLinux";
 import { Linux } from "./icons/Linux";
 import { LinuxMint } from "./icons/LinuxMint";
-import { Apple } from "./icons/Apple";
 import { Manjaro } from "./icons/Manjaro";
 import { Nixos } from "./icons/Nixos";
 import { Openbsd } from "./icons/Openbsd";
@@ -59,7 +59,7 @@ const OPERATING_SYSTEMS: [IconComponent, RegExp, "filled" | "regular"][] = [
   [Manjaro, /\bmanjaro\b/, "filled"],
   [Cachyos, /\bcachyos\b/, "filled"],
   [LinuxMint, /\bmint\b/, "filled"],
-  [Centos, /\bcentos\b/, "filled" ],
+  [Centos, /\bcentos\b/, "filled"],
   [RedHat, /\bred ?hat\b|\brhel\b/, "filled"],
   [Opensuse, /\bopensuse\b/, "filled"],
   [Suse, /\bsuse\b|\bsles\b/, "filled"],
@@ -102,7 +102,10 @@ interface DeviceIconExtraProps {
 }
 
 type DeviceIconRenderProps = GetProps<typeof DeviceIconFrame> &
-  Pick<IconProps, "color" | "size" | "variant" | "animated" | "mirrored"> &
+  Pick<
+    IconProps,
+    "color" | "size" | "variant" | "animated" | "mirrored" | "brandColor"
+  > &
   DeviceIconExtraProps;
 
 export const getIconByDevice = ({
@@ -129,6 +132,7 @@ export const DeviceIcon = createStyledHOC(
       variant,
       animated,
       mirrored = false,
+      brandColor,
       ...props
     }: DeviceIconRenderProps,
     forwardedRef
@@ -141,7 +145,8 @@ export const DeviceIcon = createStyledHOC(
           color,
           variant,
           animated,
-          mirrored
+          mirrored,
+          brandColor
         })}
       </DeviceIconFrame>
     );

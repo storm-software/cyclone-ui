@@ -2,6 +2,57 @@
 
 # Changelog for Cyclone UI - Agent Approval
 
+## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.20) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.180**
+- Updated **button** to **v0.6.195**
+- Updated **code-block** to **v0.6.197**
+- Updated **container** to **v0.6.191**
+- Updated **copy-button** to **v0.0.107**
+- Updated **heading-text** to **v0.5.181**
+- Updated **helpers** to **v0.3.183**
+- Updated **icons** to **v0.0.187**
+- Updated **scroll-view** to **v0.5.192**
+- Updated **tag** to **v0.0.189**
+- Updated **terminal** to **v0.0.90**
+- Updated **trace** to **v0.0.90**
+
+## [0.0.19](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.19) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.179**
+- Updated **button** to **v0.6.194**
+- Updated **code-block** to **v0.6.196**
+- Updated **container** to **v0.6.190**
+- Updated **copy-button** to **v0.0.106**
+- Updated **heading-text** to **v0.5.180**
+- Updated **helpers** to **v0.3.182**
+- Updated **icons** to **v0.0.186**
+- Updated **scroll-view** to **v0.5.191**
+- Updated **tag** to **v0.0.188**
+- Updated **terminal** to **v0.0.89**
+- Updated **trace** to **v0.0.89**
+
+## [0.0.18](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.18) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.178**
+- Updated **button** to **v0.6.193**
+- Updated **code-block** to **v0.6.195**
+- Updated **container** to **v0.6.189**
+- Updated **copy-button** to **v0.0.105**
+- Updated **heading-text** to **v0.5.179**
+- Updated **helpers** to **v0.3.181**
+- Updated **icons** to **v0.0.185**
+- Updated **scroll-view** to **v0.5.190**
+- Updated **tag** to **v0.0.187**
+- Updated **terminal** to **v0.0.88**
+- Updated **trace** to **v0.0.88**
+
 ## [0.0.17](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.17) (12/27/2026)
 
 ### Updated Dependencies

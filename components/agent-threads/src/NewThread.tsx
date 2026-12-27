@@ -19,6 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 import { useEvent, View } from "@tamagui/core";
 import { useEffect, useState } from "react";
@@ -60,7 +61,14 @@ export const NewThread = ({
   const deviceOf = (id?: string) => devices?.find(item => item.id === id);
   const device = deviceOf(project?.deviceId);
   const unreachable = device !== undefined && device.status !== "online";
-  const ownWorktree = Boolean(worktree && project?.git);
+  // A project that is a folder of repositories: the thread works in those
+  // that stay picked, which is all of them at first.
+  const repos = project?.repos ?? [];
+  const [skipped, setSkipped] = useState<{ of: string; names: string[] }>();
+  const members = repos.filter(
+    name => skipped?.of !== project?.id || !skipped?.names.includes(name)
+  );
+  const ownWorktree = Boolean(worktree && (project?.git || repos.length > 0));
   const names = branches?.of === project?.id ? (branches?.names ?? []) : [];
   const base =
     ownWorktree &&
@@ -69,8 +77,11 @@ export const NewThread = ({
     names.includes(picks.branch)
       ? picks.branch
       : undefined;
+  // Each repository of several starts from its own current branch.
   const branchesOf =
-    ownWorktree && !unreachable && onListBranches ? project?.id : undefined;
+    ownWorktree && project?.git && !unreachable && onListBranches
+      ? project?.id
+      : undefined;
   const listBranches = useEvent(async (isCurrent: () => boolean) => {
     if (!project) return;
     await run(async () => {
@@ -167,7 +178,47 @@ export const NewThread = ({
                 </ModelSelector.Content>
               </ModelSelector>
             ) : null}
-            {project?.git ? (
+            {project && repos.length > 0 ? (
+              <View
+                role="group"
+                aria-label="Repos"
+                flexDirection="row"
+                flexWrap="wrap"
+                alignItems="center"
+                gap="xs">
+                {repos.map(name => {
+                  const picked = members.includes(name);
+
+                  return (
+                    <Button
+                      key={name}
+                      size="sm"
+                      variant={picked ? "secondary" : "quaternary"}
+                      flexGrow={0}
+                      aria-pressed={picked}
+                      // The last one stays: a thread works somewhere.
+                      disabled={picked && members.length === 1}
+                      onPress={() =>
+                        setSkipped({
+                          of: project.id,
+                          names: picked
+                            ? repos.filter(
+                                other =>
+                                  other === name || !members.includes(other)
+                              )
+                            : repos.filter(
+                                other =>
+                                  other !== name && !members.includes(other)
+                              )
+                        })
+                      }>
+                      <Button.Text>{name}</Button.Text>
+                    </Button>
+                  );
+                })}
+              </View>
+            ) : null}
+            {project?.git || repos.length > 0 ? (
               <ModelSelector
                 size="sm"
                 value={ownWorktree ? "worktree" : "folder"}
@@ -222,6 +273,7 @@ export const NewThread = ({
               projectId: project?.id,
               worktree: ownWorktree,
               base,
+              members: repos.length > 0 ? members : undefined,
               settings,
               message
             });

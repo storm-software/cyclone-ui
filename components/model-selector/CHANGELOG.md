@@ -2,6 +2,41 @@
 
 # Changelog for Cyclone UI - Model Selector
 
+## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.89) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.195**
+- Updated **context-menu** to **v0.0.188**
+- Updated **eyebrow-text** to **v0.5.180**
+- Updated **icons** to **v0.0.187**
+
+## [0.0.88](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.88) (12/27/2026)
+
+### Bug Fixes
+
+- **helpers:** Added `BRAND_COLORS` to helper package ([be2348408](https://github.com/storm-software/cyclone-ui/commit/be2348408))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.194**
+- Updated **context-menu** to **v0.0.187**
+- Updated **eyebrow-text** to **v0.5.179**
+- Updated **icons** to **v0.0.186**
+
+## [0.0.87](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.87) (12/27/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Clean up the `AgentThreads` display and added Storm project icons ([90e90371f](https://github.com/storm-software/cyclone-ui/commit/90e90371f))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.193**
+- Updated **context-menu** to **v0.0.186**
+- Updated **eyebrow-text** to **v0.5.178**
+- Updated **icons** to **v0.0.185**
+
 ## [0.0.86](https://github.com/storm-software/cyclone-ui/releases/tag/model-selector%400.0.86) (12/27/2026)
 
 ### Bug Fixes

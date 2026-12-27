@@ -852,17 +852,42 @@ export const QueueAndSteer: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const message = canvas.getByRole("textbox", { name: "Message" });
+    const thinking = canvas.getByText("Thinking...");
+    await expect(thinking).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Steer" })).toBeNull();
 
-    await userEvent.type(message, "Keep strict mode on{Enter}");
+    // The send button stops the turn until something is typed.
+    await expect(canvas.getByRole("button", { name: "Stop" })).toBeEnabled();
+    await userEvent.type(message, "Keep strict mode on");
+    await expect(canvas.getByRole("button", { name: "Queue" })).toBeEnabled();
+    await expect(canvas.queryByRole("button", { name: "Stop" })).toBeNull();
+    await userEvent.keyboard("{Enter}");
     await expect(args.onSend).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: "upgrade" }),
       expect.objectContaining({ text: "Keep strict mode on" }),
       "queue"
     );
+    // It waits under the thinking line, and the button stops the turn again.
+    const queued = within(
+      canvas.getByRole("group", { name: "Queued messages" })
+    );
+    const queuedText = await queued.findByText("Keep strict mode on");
     await expect(
-      await canvas.findByRole("button", { name: /2 queued/ })
-    ).toBeVisible();
+      thinking.compareDocumentPosition(queuedText) &
+        4 /* DOCUMENT_POSITION_FOLLOWING */
+    ).toBeTruthy();
     await waitFor(() => expect(message).toHaveValue(""));
+    await expect(canvas.getByRole("button", { name: "Stop" })).toBeEnabled();
+
+    // Pressing the text under a queued message steers it.
+    const steer = {
+      name: "This message is queued. Click to steer it instead: Then update the CI image too"
+    };
+    await userEvent.click(queued.getByRole("button", steer));
+    await waitFor(() => expect(canvas.queryByRole("button", steer)).toBeNull());
+    await expect(
+      canvas.getByText("Then update the CI image too")
+    ).toBeInTheDocument();
 
     await userEvent.type(message, "Skip the tests folder");
     await userEvent.keyboard("{Control>}{Enter}{/Control}");
@@ -879,10 +904,12 @@ export const QueueAndSteer: Story = {
     );
     await waitFor(() => expect(message).toHaveValue("Keep strict mode on"));
 
+    await userEvent.clear(message);
     await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
-    await waitFor(() =>
-      expect(canvas.queryByRole("button", { name: "Steer" })).toBeNull()
-    );
+    await expect(
+      await canvas.findByRole("button", { name: "Send" })
+    ).toBeDisabled();
+    await expect(canvas.queryByText("Thinking...")).toBeNull();
   }
 };
 
@@ -989,12 +1016,18 @@ export const CompleteCommandsAndFiles: Story = {
 /** Cursor and OpenCode can't be steered: their messages only queue. */
 export const WithoutSteering: Story = {
   args: {
-    threads: [{ ...THREADS[4]!, status: "working" }]
+    threads: [
+      {
+        ...THREADS[4]!,
+        status: "working",
+        queue: [{ id: "m1", text: "Then run it on Windows too" }]
+      }
+    ]
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("button", { name: "Queue" })).toBeVisible();
-    await expect(canvas.queryByRole("button", { name: "Steer" })).toBeNull();
+    await expect(canvas.getByText("This message is queued")).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: /steer/i })).toBeNull();
   }
 };
 
@@ -1370,6 +1403,88 @@ export const ScheduledTasks: Story = {
     await expect(
       await canvas.findByRole("group", { name: "Check links" })
     ).toBeVisible();
+  }
+};
+
+/** A project of several repositories: the thread works in those picked. */
+export const SeveralRepositories: Story = {
+  args: {
+    defaultThread: undefined,
+    threads: [],
+    projects: [
+      { id: "platform", name: "Platform", repos: ["api", "web", "infra"] }
+    ]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const repos = within(await canvas.findByRole("group", { name: "Repos" }));
+    await userEvent.click(repos.getByRole("button", { name: "infra" }));
+    await expect(repos.getByRole("button", { name: "infra" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "New thread" }),
+      "Add pagination{Enter}"
+    );
+    await waitFor(() =>
+      expect(args.onCreateThread).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          projectId: "platform",
+          members: ["api", "web"]
+        })
+      )
+    );
+  }
+};
+
+/** A new scheduled task starts from a template, which fills its form. */
+export const ScheduleTemplates: Story = {
+  args: {
+    scheduleTemplates: [
+      {
+        name: "Write the changelog",
+        prompt: "Write this week's changelog from the merged pull requests.",
+        repeat: "weekly",
+        weekday: 5,
+        time: "16:00"
+      },
+      {
+        name: "Triage new issues",
+        prompt: "Label and answer the issues opened since yesterday.",
+        repeat: "daily"
+      }
+    ]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Scheduled tasks" })
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "New task" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Write the changelog" })
+    );
+    await waitFor(() =>
+      expect(dialog.getByRole("textbox", { name: /Name/ })).toHaveValue(
+        "Write the changelog"
+      )
+    );
+    // Nothing is saved until the task is added.
+    await expect(args.onScheduleSave).not.toHaveBeenCalled();
+    await userEvent.click(dialog.getByRole("button", { name: "Add task" }));
+    await waitFor(() =>
+      expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          name: "Write the changelog",
+          prompt: "Write this week's changelog from the merged pull requests.",
+          repeat: "weekly",
+          weekday: 5,
+          time: "16:00"
+        })
+      )
+    );
   }
 };
 
