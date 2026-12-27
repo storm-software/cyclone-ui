@@ -17,9 +17,11 @@
  ------------------------------------------------------------------- */
 
 import type { AgentApprovalRequest } from "@cyclone-ui/agent-approval";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { View } from "@tamagui/core";
 import { useState } from "react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import type { AgentApprovalListProps } from "./AgentApprovalList";
 import { AgentApprovalList } from "./AgentApprovalList";
 
@@ -239,4 +241,57 @@ export const ReadOnly: Story = {};
 
 export const Empty: Story = {
   args: { requests: [] }
+};
+
+const back = fn();
+
+/**
+ * Directly inside a `MobilePage` the list is the page: its header is the
+ * page's, with Back, and the requests scroll under it. A decision that
+ * didn't go through says why under its request.
+ */
+export const InMobilePage: Story = {
+  args: {
+    maxWidth: undefined,
+    onApprove: fn(),
+    onReject: fn(),
+    errors: { refund: "Couldn't reach the agent's machine. Try again." }
+  },
+  parameters: { layout: "fullscreen" },
+  globals: { viewport: { value: "mobile2" } },
+  render: args => (
+    <View height="100dvh">
+      <MobilePage onBack={back} insets={{ top: 32, bottom: 24 }}>
+        <AgentApprovalList {...args} flex={1} />
+      </MobilePage>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(
+      canvas.getByRole("heading", { name: "Approvals", level: 1 })
+    ).toBeVisible();
+    await expect(canvas.getByRole("alert")).toHaveTextContent(
+      "Couldn't reach the agent's machine. Try again."
+    );
+
+    // The requests scroll inside the page, under its header.
+    interface Box {
+      scrollHeight: number;
+      clientHeight: number;
+      parentElement: Box | null;
+    }
+    let scroller = canvas.getByRole("list") as unknown as Box;
+    while (
+      scroller.parentElement &&
+      scroller.scrollHeight <= scroller.clientHeight
+    ) {
+      scroller = scroller.parentElement;
+    }
+    await expect(canvasElement.contains(scroller as never)).toBe(true);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }));
+    await expect(back).toHaveBeenCalledOnce();
+  }
 };
