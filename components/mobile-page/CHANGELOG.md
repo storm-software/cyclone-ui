@@ -1,0 +1,20 @@
+![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
+
+# Changelog for Cyclone UI - Mobile Page
+
+## [0.0.2](https://github.com/storm-software/cyclone-ui/releases/tag/mobile-page%400.0.2) (12/27/2026)
+
+### Bug Fixes
+
+- **mobile-page:** Fix what a phone check of the page headers turned up ([b52823d1f](https://github.com/storm-software/cyclone-ui/commit/b52823d1f))
+
+### Features
+
+- **mobile-page:** Add a phone page template whose header blocks can be ([3ee248075](https://github.com/storm-software/cyclone-ui/commit/3ee248075))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.176**
+- Updated **button** to **v0.6.191**
+- Updated **icons** to **v0.0.183**
+- Updated **scroll-view** to **v0.5.188**

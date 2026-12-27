@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Heatmap Chart
 
+## [0.0.56](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.56) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.176**
+- Updated **chart** to **v0.0.148**
+- Updated **helpers** to **v0.3.179**
+
 ## [0.0.55](https://github.com/storm-software/cyclone-ui/releases/tag/heatmap-chart%400.0.55) (12/26/2026)
 
 ### Updated Dependencies

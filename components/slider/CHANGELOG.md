@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Slider
 
+## [0.0.191](https://github.com/storm-software/cyclone-ui/releases/tag/slider%400.0.191) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.195**
+- Updated **form** to **v0.9.182**
+- Updated **helpers** to **v0.3.179**
+- Updated **icons** to **v0.0.183**
+- Updated **tokens** to **v0.3.165**
+
 ## [0.0.190](https://github.com/storm-software/cyclone-ui/releases/tag/slider%400.0.190) (12/26/2026)
 
 ### Updated Dependencies

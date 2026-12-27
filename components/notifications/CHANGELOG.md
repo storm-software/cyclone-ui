@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Notifications
 
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.82) (12/27/2026)
+
+### Features
+
+- **mobile-page:** Add a phone page template whose header blocks can be ([3ee248075](https://github.com/storm-software/cyclone-ui/commit/3ee248075))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.191**
+- Updated **body-text** to **v0.5.176**
+- Updated **button** to **v0.6.191**
+- Updated **empty** to **v0.0.67**
+- Updated **icons** to **v0.0.183**
+- Updated **mobile-page** to **v0.0.2**
+- Updated **popover** to **v0.5.194**
+- Updated **scroll-view** to **v0.5.188**
+- Updated **toggle** to **v0.0.179**
+- Updated **toggle-group** to **v0.0.179**
+
 ## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/notifications%400.0.81) (12/26/2026)
 
 ### Updated Dependencies
