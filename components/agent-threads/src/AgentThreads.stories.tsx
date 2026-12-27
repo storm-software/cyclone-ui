@@ -1424,7 +1424,7 @@ export const SeveralRepositories: Story = {
       "false"
     );
     await userEvent.type(
-      canvas.getByRole("textbox", { name: "New thread" }),
+      canvas.getByRole("textbox", { name: "Message" }),
       "Add pagination{Enter}"
     );
     await waitFor(() =>
