@@ -47,7 +47,22 @@ try {
     );
   }
 
-  proc = $`pnpm exec storm-git release --base=${base} --head=${head}`.timeout(
+  // Nx creates hundreds of GitHub releases over one kept-alive socket and never
+  // retries, so a socket GitHub has just closed fails the release (ECONNRESET).
+  // Use a new connection per request. On any other failure Nx prompts, so stdin
+  // is closed to make it exit instead of hanging until the timeout.
+  const disableKeepAlive = `--import=data:text/javascript,${encodeURIComponent(
+    `import https from "node:https"; https.globalAgent.keepAlive = false;`
+  )}`;
+
+  proc = $({
+    stdio: ["ignore", "pipe", "pipe"],
+    env: {
+      ...process.env,
+      NODE_OPTIONS:
+        `${process.env.NODE_OPTIONS ?? ""} ${disableKeepAlive}`.trim()
+    }
+  })`pnpm exec storm-git release --base=${base} --head=${head}`.timeout(
     `${30 * 60}s`
   );
   proc.stdout.on("data", data => {
