@@ -21,6 +21,7 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Field } from "@cyclone-ui/field";
 import { Bell } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import type { ChatStatus } from "@cyclone-ui/prompt-input";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -2506,6 +2507,46 @@ export const Mobile: Story = {
     await expect(
       await canvas.findByRole("button", { name: "Back to list" })
     ).toBeVisible();
+  }
+};
+
+/**
+ * Inside a `MobilePage` the header is the page's: the Back button comes
+ * first, and the search box opens from its button.
+ */
+export const InMobilePage: Story = {
+  globals: { viewport: { value: "mobile2" } },
+  render: () => (
+    <View height="100dvh">
+      <MobilePage onBack={fn()} insets={{ top: 32, bottom: 24 }}>
+        <Demo />
+      </MobilePage>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = (name: string) => canvas.queryByRole("button", { name });
+
+    await expect(button("Back")).toBeVisible();
+    await expect(canvas.queryByLabelText("Search emails")).toBeNull();
+
+    // The search box takes the bar until it's closed.
+    await userEvent.click(button("Search")!);
+    await userEvent.type(
+      await canvas.findByLabelText("Search emails"),
+      "renewal{Enter}"
+    );
+    await expect(button("Back")).toBeNull();
+    await expect(
+      await canvas.findByRole("heading", { name: "Search Results" })
+    ).toBeVisible();
+
+    // Closing it ends the search.
+    await userEvent.click(button("Close search")!);
+    await expect(
+      await canvas.findByRole("heading", { name: "Inbox" })
+    ).toBeVisible();
+    await expect(button("Back")).toBeVisible();
   }
 };
 

@@ -662,6 +662,9 @@
     },
     {
       "path": "./components/agent-threads"
+    },
+    {
+      "path": "./components/mobile-page"
     }
   ],
   "files": []

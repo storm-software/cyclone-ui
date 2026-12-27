@@ -54,7 +54,7 @@ import { parse as parseTime, TimePicker } from "@cyclone-ui/time-picker";
 import { UserPicker } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
 import { isWeb, View } from "@tamagui/core";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { EmailClientComposeAIProps } from "./ComposeAI";
 import { ComposeAI } from "./ComposeAI";
@@ -353,6 +353,11 @@ export interface EmailClientComposeProps extends ViewProps {
   onGenerate?: EmailClientComposeAIProps["onGenerate"];
   /** Short replies the Write with AI popover offers, such as "Thanks". */
   onSuggest?: EmailClientComposeAIProps["onSuggest"];
+  /**
+   * Shown over the form, under the title's bar (or the modal's header), such
+   * as a notice or your own attachments.
+   */
+  children?: ReactNode;
 }
 
 /**
@@ -376,6 +381,7 @@ export const Compose = ({
   original,
   onGenerate,
   onSuggest,
+  children,
   ...props
 }: EmailClientComposeProps) => {
   const formName = `email-client-compose-${useId()}`;
@@ -930,6 +936,7 @@ export const Compose = ({
               <Modal.Title>{title}</Modal.Title>
             </Modal.Header>
             <EmailClientFocusFirstField />
+            {children}
             {form}
           </Modal.Content>
           <Modal.Footer>
@@ -949,19 +956,21 @@ export const Compose = ({
 
   return (
     <View flex={1} minHeight={0} flexDirection="column" {...props}>
-      <EmailClientBar justifyContent="space-between">
+      <EmailClientBar pageHeader={true}>
         <EmailClientBarTitle icon={ICONS[mode]} render="h2" size="md">
           {title}
         </EmailClientBarTitle>
         {onDiscard ? (
           <EmailClientIconButton
             label="Close compose"
+            marginLeft="auto"
             disabled={sending}
             onPress={onDiscard}>
             <Close />
           </EmailClientIconButton>
         ) : null}
       </EmailClientBar>
+      {children}
       <ScrollView size="lg" flex={1} minHeight={0} backgroundColor="canvas">
         <View padding="4xl" paddingBottom="7xl">
           {form}

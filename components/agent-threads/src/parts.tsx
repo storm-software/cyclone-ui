@@ -29,6 +29,7 @@ import {
   MapTrifold,
   OpenAI
 } from "@cyclone-ui/icons";
+import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import type { ViewProps } from "@tamagui/core";
@@ -200,20 +201,44 @@ export const ActionButton = ({
   );
 };
 
+export interface PaneHeaderProps extends ViewProps {
+  /**
+   * Makes the bar the header of the `MobilePage` the block is in: the page's
+   * Back button comes first, on the `floating` color.
+   */
+  pageHeader?: boolean;
+}
+
 /** A bar along the top of a pane, over a hairline. */
-export const PaneHeader = (props: ViewProps) => (
-  <View
-    flexDirection="row"
-    alignItems="center"
-    gap="lg"
-    flexShrink={0}
-    minHeight={56}
-    paddingHorizontal="3xl"
-    borderBottomWidth={1}
-    borderBottomColor="hairline"
-    {...props}
-  />
-);
+export const PaneHeader = ({
+  pageHeader = false,
+  children,
+  ...props
+}: PaneHeaderProps) => {
+  const page = useMobilePage();
+  const header = pageHeader && !!page;
+
+  return (
+    <View
+      flexDirection="row"
+      alignItems="center"
+      gap="lg"
+      flexShrink={0}
+      minHeight={56}
+      paddingHorizontal="3xl"
+      borderBottomWidth={1}
+      borderBottomColor="hairline"
+      {...(header && { backgroundColor: "floating" })}
+      {...props}>
+      {header ? <MobilePage.BackButton /> : null}
+      {children}
+    </View>
+  );
+};
+
+/** A pane's icon before its title, where its header is a `MobilePage`'s. */
+export const PaneIcon = ({ children }: { children: ReactNode }) =>
+  useMobilePage() ? <MobilePage.Icon>{children}</MobilePage.Icon> : null;
 
 /** A pane's title. */
 export const PaneTitle = ({ children }: { children: string }) => (

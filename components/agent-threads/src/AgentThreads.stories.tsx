@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import { Button } from "@cyclone-ui/button";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import { Tool } from "@cyclone-ui/tool";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -1414,4 +1415,32 @@ export const Failure: Story = {
 
 export const Empty: Story = {
   args: { threads: [], schedules: [], devices: [] }
+};
+
+const onBack = fn();
+
+/**
+ * In a `MobilePage` the open thread's header is the page's: Back comes
+ * first, then the agent's icon, on the page's `floating` color.
+ */
+export const InMobilePage: Story = {
+  // It shares the page's height with the safe-area strips.
+  args: { fullScreen: true, flex: 1 },
+  parameters: { layout: "fullscreen" },
+  globals: { viewport: { value: "mobile2" } },
+  render: args => (
+    <View height="100dvh">
+      <MobilePage onBack={onBack} insets={{ top: 32, bottom: 24 }}>
+        <Demo {...args} />
+      </MobilePage>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }));
+    await expect(onBack).toHaveBeenCalled();
+    await expect(
+      canvas.getByRole("button", { name: "Open threads" })
+    ).toBeVisible();
+  }
 };

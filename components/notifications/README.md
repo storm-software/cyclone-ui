@@ -75,6 +75,7 @@ A `Notifications` center that shows the user's notifications grouped under Today
 - Mark as read (or unread) and Dismiss buttons that show on hover and on keyboard focus
 - Controlled or uncontrolled list, and `onSelect` to open what a notification is about
 - Scrolls under a sticky header with `maxHeight`, so it fits in a popover or a drawer
+- `onBack` shows a Back button before the bell. Inside a [`MobilePage`](../mobile-page/README.md) the header is the page's: it shows the page's Back button by itself
 
 ## Installation
 

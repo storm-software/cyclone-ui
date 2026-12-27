@@ -53,6 +53,7 @@ import {
   Trash
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
+import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { Modal } from "@cyclone-ui/modal";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import { Popover } from "@cyclone-ui/popover";
@@ -328,7 +329,7 @@ export interface ChatClientProps extends ViewProps {
    * The color of the chrome: the sidebar, the header and the composer's row
    * around the messages. A color token or a CSS color.
    *
-   * @defaultValue "elevated"
+   * @defaultValue "elevated", or "floating" inside a `MobilePage`
    */
   chromeColor?: string;
   /**
@@ -1807,13 +1808,16 @@ const ChatClientRoot = ({
   onSettingsPress,
   onLeaveChannel,
   locale,
-  chromeColor = "elevated",
+  chromeColor: chromeColorProp,
   chromeBackground,
   fullScreen = false,
   children,
   actions,
   ...props
 }: ChatClientProps) => {
+  // Its header is the page's, in the page header's color.
+  const page = useMobilePage();
+  const chromeColor = chromeColorProp ?? (page ? "floating" : "elevated");
   const [channels, setChannels] = useControllableState({
     prop: channelsProp,
     defaultProp: defaultChannels,
@@ -2499,6 +2503,7 @@ const ChatClientRoot = ({
             minHeight={64}
             paddingHorizontal="3xl max-md:md"
             paddingVertical="xl">
+            <MobilePage.BackButton />
             <View display="none max-md:flex">
               <IconButton
                 label="Open channels"

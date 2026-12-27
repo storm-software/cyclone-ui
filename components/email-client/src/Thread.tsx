@@ -697,6 +697,7 @@ export const Thread = ({
       backgroundColor="canvas"
       {...props}>
       <EmailClientBar
+        pageHeader={true}
         role="toolbar"
         aria-label="Email actions"
         // A phone fits about ten of its twelve buttons on a line.

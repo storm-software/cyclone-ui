@@ -26,6 +26,7 @@ import type { Inbox } from "@cyclone-ui/icons";
 import {
   AiGenerate2,
   ChevronLeft,
+  Close,
   Cog,
   Folder,
   LayoutLeft2,
@@ -35,6 +36,7 @@ import {
   Search
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
+import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import { RichTextEditor } from "@cyclone-ui/rich-text-editor";
 import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
@@ -84,8 +86,8 @@ import {
   getFolderIcon,
   getFrameEdges
 } from "./parts";
-import { EmailClientSplitter } from "./Splitter";
 import { Settings } from "./Settings";
+import { EmailClientSplitter } from "./Splitter";
 import { Thread } from "./Thread";
 import type {
   EmailClientCreateFolder,
@@ -283,7 +285,10 @@ const EmailClientSidebar = ({
 
     return count === 0 ? undefined : count;
   };
-  interface SystemFolder { id: string; name: string }
+  interface SystemFolder {
+    id: string;
+    name: string;
+  }
   const system: readonly SystemFolder[] = quarantine
     ? EMAIL_CLIENT_SYSTEM_FOLDERS.flatMap<SystemFolder>(entry =>
         entry.id === "trash" ? [EMAIL_CLIENT_QUARANTINE_FOLDER, entry] : [entry]
@@ -454,7 +459,10 @@ const EmailClientSidebar = ({
                 label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                 color="subtle"
                 onPress={() => setCollapsedState(!collapsed)}>
-                <LayoutLeft2 variant={collapsed ? "filled" : "regular"} animated={true} />
+                <LayoutLeft2
+                  variant={collapsed ? "filled" : "regular"}
+                  animated={true}
+                />
               </EmailClientIconButton>
             </NavigationSidebar.Footer>
           )}
@@ -499,6 +507,11 @@ export interface EmailClientHeaderProps extends ViewProps {
   /** Disables the settings button (it stays visible). Omit `onSettings` to hide it. */
   settingsDisabled?: boolean;
   /**
+   * Shows a Back button before the menu button, such as to leave the screen.
+   * Inside a `MobilePage` it defaults to the page's.
+   */
+  onBack?: () => void;
+  /**
    * Shows the filters below the search box: views, an Add filter button and
    * a chip per filter. A `List` (and `SearchResults`) shows the
    * emails that match; see `EmailClient`'s `onFiltersChange`.
@@ -517,7 +530,10 @@ export interface EmailClientHeaderProps extends ViewProps {
  * The bar over the open view: a menu button for the sidebar on small screens,
  * the search box (it understands `from:`, `is:unread` and `has:attachment`
  * operators, if the consumer does) over the filters, and the agent and
- * settings buttons.
+ * settings buttons. On small screens the search box is a Search button, which
+ * opens it across the bar until its Close button; it starts open with a
+ * `defaultQuery`. Inside a `MobilePage` it is the page's header: the Back
+ * button comes first, on the `floating` color.
  */
 const EmailClientHeader = ({
   defaultQuery = "",
@@ -527,13 +543,22 @@ const EmailClientHeader = ({
   settingsActive = false,
   onSettings,
   settingsDisabled = false,
+  onBack,
   filterable = false,
   filterPresets,
   children,
   ...props
 }: EmailClientHeaderProps) => {
   const { setSidebarOpen } = use(EmailClientContext);
-  const formName = `email-client-search-${useId()}`;
+  const page = useMobilePage();
+  // Small screens: the search box opens from a button, over the others.
+  const compact = useMedia()["max-md"] ?? false;
+  const [searchOpen, setSearchOpen] = useState(!!defaultQuery);
+  const searching = compact && searchOpen;
+  // A form keeps its values by name: closing the search starts an empty one.
+  const [closed, setClosed] = useState(0);
+  const formName = `email-client-search-${useId()}-${closed}`;
+  const initialQuery = closed ? "" : defaultQuery;
   // Fields report their value on mount too, so only a change to empty clears.
   const lastQueryRef = useRef(defaultQuery);
 
@@ -544,21 +569,27 @@ const EmailClientHeader = ({
       paddingHorizontal="4xl max-md:2xl"
       borderBottomWidth={1}
       borderBottomColor="hairline"
+      {...(page && { backgroundColor: "floating" })}
       {...props}>
       <View flexDirection="row" alignItems="center" gap="2xl" minHeight={64}>
-        <View display="none max-md:flex">
-          <EmailClientIconButton
-            label="Open folders"
-            onPress={() => setSidebarOpen(true)}>
-            <Menu />
-          </EmailClientIconButton>
-        </View>
-        {onSearch ? (
+        {searching ? null : (
+          <>
+            <MobilePage.BackButton onPress={onBack} />
+            <View display="none max-md:flex">
+              <EmailClientIconButton
+                label="Open folders"
+                onPress={() => setSidebarOpen(true)}>
+                <Menu />
+              </EmailClientIconButton>
+            </View>
+          </>
+        )}
+        {onSearch && (searching || !compact) ? (
           <View flex={1} minWidth={0} maxWidth={560}>
             <Form
               name={formName}
               {...({ role: "search" } as object)}
-              initialValues={{ query: defaultQuery }}
+              initialValues={{ query: initialQuery }}
               resetOnSubmit={false}
               onSubmit={({ get, atoms }) =>
                 onSearch(String(get(atoms.values).query ?? "").trim())
@@ -589,6 +620,8 @@ const EmailClientHeader = ({
                     </Field.Icon>
                     <Input.TextBox.Value
                       aria-label="Search emails"
+                      // eslint-disable-next-line jsx-a11y/no-autofocus -- It replaces the Search button that was just pressed.
+                      autoFocus={compact}
                       enterKeyHint="search"
                       placeholder="Search emails... (try from:name, is:unread, has:attachment)"
                     />
@@ -598,33 +631,54 @@ const EmailClientHeader = ({
             </Form>
           </View>
         ) : null}
-        <View
-          flexDirection="row"
-          alignItems="center"
-          gap="2xl"
-          marginLeft="auto"
-          flexShrink={0}>
-          {children}
-          {onSettings ? (
-            <EmailClientIconToggle
-              label="Settings"
-              pressed={settingsActive}
-              disabled={settingsDisabled}
-              icon={Cog}
-              onPressedChange={() => onSettings()}
-            />
-          ) : null}
-          {onAgentOpenChange ? (
-            <View display="flex max-lg:none">
+        {searching ? (
+          <EmailClientIconButton
+            label="Close search"
+            onPress={() => {
+              setSearchOpen(false);
+              setClosed(count => count + 1);
+              // Closing it ends the search, whatever the box last reported.
+              lastQueryRef.current = "";
+              onSearch?.("");
+            }}>
+            <Close />
+          </EmailClientIconButton>
+        ) : (
+          <View
+            flexDirection="row"
+            alignItems="center"
+            gap="2xl"
+            marginLeft="auto"
+            flexShrink={0}>
+            {onSearch && compact ? (
+              <EmailClientIconButton
+                label="Search"
+                onPress={() => setSearchOpen(true)}>
+                <Search />
+              </EmailClientIconButton>
+            ) : null}
+            {children}
+            {onSettings ? (
               <EmailClientIconToggle
-                label={agentOpen ? "Hide agent panel" : "Show agent panel"}
-                pressed={agentOpen}
-                icon={AiGenerate2}
-                onPressedChange={onAgentOpenChange}
+                label="Settings"
+                pressed={settingsActive}
+                disabled={settingsDisabled}
+                icon={Cog}
+                onPressedChange={() => onSettings()}
               />
-            </View>
-          ) : null}
-        </View>
+            ) : null}
+            {onAgentOpenChange ? (
+              <View display="flex max-lg:none">
+                <EmailClientIconToggle
+                  label={agentOpen ? "Hide agent panel" : "Show agent panel"}
+                  pressed={agentOpen}
+                  icon={AiGenerate2}
+                  onPressedChange={onAgentOpenChange}
+                />
+              </View>
+            ) : null}
+          </View>
+        )}
       </View>
       {filterable ? <FilterBar presets={filterPresets} /> : null}
     </View>
