@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Email Client
 
+## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.95) (12/27/2026)
+
+### Bug Fixes
+
+- **email-client:** Focus the search box once its native field exists ([7d8371cb2](https://github.com/storm-software/cyclone-ui/commit/7d8371cb2))
+
 ## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/email-client%400.0.94) (12/27/2026)
 
 ### Updated Dependencies
