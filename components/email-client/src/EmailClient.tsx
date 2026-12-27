@@ -47,7 +47,6 @@ import {
   createContext,
   use,
   useCallback,
-  useEffect,
   useId,
   useMemo,
   useRef,
@@ -563,15 +562,11 @@ const EmailClientHeader = ({
   // Fields report their value on mount too, so only a change to empty clears.
   const lastQueryRef = useRef(defaultQuery);
   // Opened by its button, the box takes focus, so typing can start at once.
+  // It asks once, from its layout event: Android drops a `focus()` sent
+  // before the native field exists, then ignores later ones for that field.
   // (`autoFocus` doesn't take on Android.)
   const searchRef = useRef<{ focus: () => void }>(null);
   const openedRef = useRef(false);
-  useEffect(() => {
-    if (searching && openedRef.current) {
-      searchRef.current?.focus();
-    }
-    openedRef.current = false;
-  }, [searching]);
 
   return (
     <View
@@ -631,6 +626,12 @@ const EmailClientHeader = ({
                     </Field.Icon>
                     <Input.TextBox.Value
                       ref={searchRef as never}
+                      onLayout={() => {
+                        if (openedRef.current) {
+                          openedRef.current = false;
+                          searchRef.current?.focus();
+                        }
+                      }}
                       aria-label="Search emails"
                       enterKeyHint="search"
                       placeholder="Search emails... (try from:name, is:unread, has:attachment)"
