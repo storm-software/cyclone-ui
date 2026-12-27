@@ -18,12 +18,13 @@
 
 "use client";
 
+import { FormNameContext, submitForm } from "@cyclone-ui/helpers/form-submit";
 import type { Mutable } from "@stryke/types/base";
 import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, useComposedRefs } from "@tamagui/core";
 import { registerFocusable } from "@tamagui/focusable";
 import type { ComponentProps, ComponentType } from "react";
-import { useEffect, useRef } from "react";
+import { use, useEffect, useRef } from "react";
 import type {
   TextInputKeyPressEvent,
   TextInputSubmitEditingEvent
@@ -100,6 +101,7 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
     const onChange = inputOnChange ?? contextOnChange;
     const onInput = inputOnInput ?? contextOnInput;
 
+    const formName = use(FormNameContext);
     const ref = useRef<HTMLInputElement>(null);
     const composedRefs = useComposedRefs<any>(forwardedRef, ref);
 
@@ -190,6 +192,16 @@ export const InputValue: ComponentType<InputComponentProps> = createStyledHOC(
 
       finalProps.onSubmitEditing = (_e: TextInputSubmitEditingEvent) => {
         keyDown("Enter");
+      };
+    }
+
+    // On the web Enter submits the form. Here only a key that says so does:
+    // "done" (the default) is how people close the keyboard.
+    if (formName && ["go", "search", "send"].includes(enterKeyHint ?? "")) {
+      const { onSubmitEditing } = finalProps;
+      finalProps.onSubmitEditing = event => {
+        onSubmitEditing?.(event);
+        submitForm(formName);
       };
     }
 
