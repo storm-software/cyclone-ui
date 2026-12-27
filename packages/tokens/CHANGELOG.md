@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.169](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.169) (12/27/2026)
+
+### Bug Fixes
+
+- **ai-usage-list:** Add support for expected usage ticks ([cad3ed7a6](https://github.com/storm-software/cyclone-ui/commit/cad3ed7a6))
+
 ## [0.3.160](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.160) (12/25/2026)
 
 ### Bug Fixes

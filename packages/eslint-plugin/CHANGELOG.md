@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.170](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.170) (12/27/2026)
+
+### Bug Fixes
+
+- **ai-usage-list:** Add support for expected usage ticks ([cad3ed7a6](https://github.com/storm-software/cyclone-ui/commit/cad3ed7a6))
+
 ## [0.0.165](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.165) (12/26/2026)
 
 ### Bug Fixes
