@@ -49,10 +49,14 @@ interface EmailClientWidths {
  * The resized panels' widths, kept by the client so a panel that closes (the
  * agent panel, or the list when settings open) comes back at its width.
  */
-export const EmailClientWidthsContext = createContext<EmailClientWidths>({
-  widths: {},
-  setWidth: () => {}
-});
+const NO_CLIENT: EmailClientWidths = { widths: {}, setWidth: () => {} };
+
+export const EmailClientWidthsContext =
+  createContext<EmailClientWidths>(NO_CLIENT);
+
+/** Whether a pane is inside an `EmailClient`, not shown by itself. */
+export const useInEmailClient = () =>
+  use(EmailClientWidthsContext) !== NO_CLIENT;
 
 /** A panel's current width, and the splitter that resizes it. */
 export const useEmailClientPanelWidth = (

@@ -42,6 +42,7 @@ import {
   Trash
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
+import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { Modal } from "@cyclone-ui/modal";
 import type { ToggleProps } from "@cyclone-ui/toggle";
 import { Toggle, ToggleText } from "@cyclone-ui/toggle";
@@ -62,6 +63,7 @@ import {
   useRef,
   useState
 } from "react";
+import { useInEmailClient } from "./panels";
 import { SecurityLevel } from "./types";
 import { getLocalPart, parseAddress } from "./utils";
 
@@ -304,23 +306,44 @@ export const EmailClientChromeBackground = ({
     </View>
   ) : null;
 
+export interface EmailClientBarProps extends ViewProps {
+  /**
+   * Makes the bar the header of the `MobilePage` the pane is in, when the
+   * pane is shown by itself: the page's Back button comes first, on the
+   * `floating` color. Inside an `EmailClient`, its `Header` is the page's.
+   */
+  pageHeader?: boolean;
+}
+
 /** A bar of controls along the top of a pane, over a hairline. */
-export const EmailClientBar = (props: ViewProps) => (
-  <View
-    flexDirection="row"
-    alignItems="center"
-    gap="lg"
-    flexShrink={0}
-    minHeight={60}
-    paddingHorizontal="4xl"
-    paddingVertical="lg"
-    // A pane's own bar, over the client's chrome.
-    backgroundColor="canvas"
-    borderBottomWidth={1}
-    borderBottomColor="hairline"
-    {...props}
-  />
-);
+export const EmailClientBar = ({
+  pageHeader = false,
+  children,
+  ...props
+}: EmailClientBarProps) => {
+  const page = useMobilePage();
+  const inClient = useInEmailClient();
+  const header = pageHeader && !!page && !inClient;
+
+  return (
+    <View
+      flexDirection="row"
+      alignItems="center"
+      gap="lg"
+      flexShrink={0}
+      minHeight={60}
+      paddingHorizontal="4xl"
+      paddingVertical="lg"
+      // A pane's own bar, over the client's chrome.
+      backgroundColor={header ? "floating" : "canvas"}
+      borderBottomWidth={1}
+      borderBottomColor="hairline"
+      {...props}>
+      {header ? <MobilePage.BackButton /> : null}
+      {children}
+    </View>
+  );
+};
 
 const FOLDER_ICONS: Record<string, typeof Folder> = {
   inbox: Inbox,

@@ -34,6 +34,7 @@
     "@cyclone-ui/form": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
+    "@cyclone-ui/mobile-page": "workspace:*",
     "@cyclone-ui/modal": "workspace:*",
     "@cyclone-ui/model-selector": "workspace:*",
     "@cyclone-ui/navigation-sidebar": "workspace:*",

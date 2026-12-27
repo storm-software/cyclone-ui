@@ -37,6 +37,7 @@ import { useId, useState } from "react";
 import {
   IconButton,
   PaneHeader,
+  PaneIcon,
   PaneTitle,
   resolveAgent,
   SettingsMenus,
@@ -246,12 +247,15 @@ export const Schedules = ({ onOpenSidebar }: { onOpenSidebar: () => void }) => {
 
   return (
     <>
-      <PaneHeader>
+      <PaneHeader pageHeader={true}>
         <View display="none max-md:flex">
           <IconButton label="Open threads" onPress={onOpenSidebar}>
             <Menu />
           </IconButton>
         </View>
+        <PaneIcon>
+          <Calendar />
+        </PaneIcon>
         <PaneTitle>Scheduled tasks</PaneTitle>
         {onScheduleSave ? (
           <Button

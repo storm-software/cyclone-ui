@@ -18,31 +18,34 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../body-text"
-    },
-    {
-      "path": "../button"
-    },
-    {
-      "path": "../empty"
-    },
-    {
-      "path": "../icons"
-    },
-    {
-      "path": "../scroll-view"
+      "path": "../toggle-group"
     },
     {
       "path": "../toggle"
     },
     {
-      "path": "../toggle-group"
+      "path": "../scroll-view"
     },
     {
-      "path": "../badge"
+      "path": "../mobile-page"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../empty"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../body-text"
     },
     {
       "path": "../popover"
+    },
+    {
+      "path": "../badge"
     }
   ],
   "files": [],

@@ -26,6 +26,7 @@ import { Form } from "@cyclone-ui/form";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Email, Inbox, Mail, Plus, Trash } from "@cyclone-ui/icons";
 import { getInputSize, Input } from "@cyclone-ui/input";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import { Modal } from "@cyclone-ui/modal";
 import { Select } from "@cyclone-ui/select";
 import { Spinner } from "@cyclone-ui/spinner";
@@ -145,7 +146,11 @@ export const Mailboxes = ({
   // isn't media-aware.
   const iconSize = (useMedia()["max-sm"] ?? false) ? 32 : 42;
   const create = onCreate ? (
-    <Button variant="primary" size="sm" flexGrow={0} onPress={() => setCreating(true)}>
+    <Button
+      variant="primary"
+      size="sm"
+      flexGrow={0}
+      onPress={() => setCreating(true)}>
       <Button.Icon>
         <Plus variant="filled" />
       </Button.Icon>
@@ -183,6 +188,7 @@ export const Mailboxes = ({
             justifyContent="space-between"
             gap="2xl">
             <View flexDirection="row" alignItems="center" gap="2xl">
+              <MobilePage.BackButton />
               <Mail size={iconSize} color="primary" />
               <HeadingLargeText>Mailboxes</HeadingLargeText>
             </View>
@@ -409,7 +415,10 @@ export const Mailboxes = ({
             </Modal.Content>
             <Modal.Footer>
               <Modal.Footer.Actions.Secondary>
-                <Button variant="quaternary" size="sm" onPress={() => setCreating(false)}>
+                <Button
+                  variant="quaternary"
+                  size="sm"
+                  onPress={() => setCreating(false)}>
                   <Button.Text>Cancel</Button.Text>
                 </Button>
               </Modal.Footer.Actions.Secondary>

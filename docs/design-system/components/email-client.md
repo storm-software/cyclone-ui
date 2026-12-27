@@ -255,6 +255,7 @@ The examples are the stories in [`EmailClient.stories.tsx`](../../../components/
 | `MailboxesHeaderActions`     | A Notifications `EmailClient.HeaderAction` beside New Mailbox. The play presses it. |
 | `ResponsiveFullScreen`       | The mailboxes page with `fullScreen="max-sm"` on a wide screen. The play checks the border is still drawn. |
 | `ResponsiveFullScreenMobile` | `fullScreen="max-sm"` on a phone. The play checks the border is gone. |
+| `InMobilePage` | Inside a [Mobile Page](./mobile-page.md) on a phone. The play presses Search, searches, and closes the search box, which brings the Back button and the Inbox back. |
 
 ## Props
 
@@ -291,6 +292,11 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 | `settingsActive`    | `boolean`                 | `false` | Presses the settings button.                                                   |
 | `onSettings`        | `() => void`              | -       | Shows the settings button.                                                     |
 | `children`          | `ReactNode`               | -       | Custom actions, such as `EmailClient.HeaderAction`s, before the agent button.  |
+| `onBack`            | `() => void`              | -       | Shows a Back button first. Inside a [Mobile Page](./mobile-page.md) it defaults to the page's `onBack`. |
+
+On a phone (`max-md`) the search box is a Search button among the actions. Pressing it opens the box over the bar, with a Close search button that also ends the search.
+
+Inside a [Mobile Page](./mobile-page.md) the header takes the page's `floating` color and shows its Back button first. `EmailClient.Mailboxes`, and an `EmailClient.Thread` or `EmailClient.Compose` used on its own (outside an `EmailClient`), do the same with their bars.
 
 ### `EmailClient.List` and `EmailClient.SearchResults`
 
@@ -335,6 +341,7 @@ Every part also accepts the props of a Tamagui `View` (`Settings` and `Mailboxes
 | `templates`     | `EmailClientTemplate[]`                        | -           | Shows a Template field. A picked one adds its `schema`'s fields and replaces the editor with its preview. See [Templates](#templates).                  |
 | `mode`          | `"new" \| "reply" \| "reply-all" \| "forward"` | `"new"`     | Picks the title.                                                                                                                                        |
 | `title`         | `string`                                       | From `mode` | Such as "Edit Draft".                                                                                                                                   |
+| `children`      | `ReactNode`                                    | -           | Shown over the form, under the title's bar, such as a notice or your own attachments. |
 | `variant`       | `"panel" \| "modal"`                           | `"panel"`   | `modal` shows the form in a `Modal` while `open`.                                                                                                       |
 
 ### `EmailClient.Agent`

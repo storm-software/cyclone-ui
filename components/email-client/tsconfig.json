@@ -18,6 +18,9 @@
       "path": "../../tools/config"
     },
     {
+      "path": "../user-picker"
+    },
+    {
       "path": "../trace"
     },
     {
@@ -36,25 +39,16 @@
       "path": "../text-area"
     },
     {
-      "path": "../suggestion"
-    },
-    {
       "path": "../switch"
     },
     {
-      "path": "../../packages/state"
+      "path": "../suggestion"
     },
     {
       "path": "../stepper"
     },
     {
-      "path": "../drawer"
-    },
-    {
-      "path": "../next-button"
-    },
-    {
-      "path": "../previous-button"
+      "path": "../../packages/state"
     },
     {
       "path": "../spinner"
@@ -72,13 +66,16 @@
       "path": "../rich-text-editor"
     },
     {
-      "path": "../prompt-message"
-    },
-    {
       "path": "../reorder"
     },
     {
+      "path": "../prompt-message"
+    },
+    {
       "path": "../prompt-input"
+    },
+    {
+      "path": "../previous-button"
     },
     {
       "path": "../popover"
@@ -87,19 +84,28 @@
       "path": "../pagination"
     },
     {
+      "path": "../next-button"
+    },
+    {
       "path": "../navigation-sidebar"
     },
     {
-      "path": "../user-picker"
+      "path": "../modal"
     },
     {
-      "path": "../modal"
+      "path": "../mobile-page"
     },
     {
       "path": "../input"
     },
     {
       "path": "../icons"
+    },
+    {
+      "path": "../../packages/helpers"
+    },
+    {
+      "path": "../heading-text"
     },
     {
       "path": "../form"
@@ -114,6 +120,9 @@
       "path": "../dropdown-button"
     },
     {
+      "path": "../drawer"
+    },
+    {
       "path": "../date-picker"
     },
     {
@@ -123,22 +132,19 @@
       "path": "../context-menu"
     },
     {
-      "path": "../collapsible"
-    },
-    {
       "path": "../color-swatches"
     },
     {
-      "path": "../chat"
+      "path": "../collapsible"
     },
     {
       "path": "../checkbox"
     },
     {
-      "path": "../button"
+      "path": "../chat"
     },
     {
-      "path": "../heading-text"
+      "path": "../button"
     },
     {
       "path": "../body-text"
@@ -157,9 +163,6 @@
     },
     {
       "path": "../topographic-background"
-    },
-    {
-      "path": "../../packages/helpers"
     }
   ],
   "files": [],

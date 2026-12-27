@@ -82,6 +82,7 @@ An `EmailClient` block, a port of the UI of Cloudflare's [Agentic Inbox](https:/
 - Deleting, discarding and clearing ask first, in a `danger` `AlertDialog`.
 - `fullScreen` drops the border and rounded corners of the client (and of `EmailClient.Mailboxes`), always or only under a media query such as `"max-sm"` (in CSS, so server-rendered HTML already matches).
 - `EmailClient.Mailboxes` and `EmailClient.Settings`: the mailboxes page with create and delete dialogs and your own `EmailClient.HeaderAction` buttons (as its children), and the display name and agent prompt, plus any custom fields you pass as children (grouped in `EmailClient.Settings.Card`; `onSave` gets their values by name).
+- Inside a [`MobilePage`](../mobile-page/README.md) the `Header` is the page's: the page's Back button comes first (or pass `onBack`), on the `floating` color. A `Thread`, `Compose` or `Mailboxes` shown by itself does the same. On small screens the search box opens from a Search button
 
 ## Installation
 

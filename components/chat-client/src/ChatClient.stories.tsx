@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import { Clock, Fullscreen, MapMarker, Share, Video } from "@cyclone-ui/icons";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -1164,6 +1165,33 @@ export const ResponsiveFullScreenMobile: Story = {
     await expect(
       borderWidth(within(canvasElement).getByTestId("chat-client"))
     ).toBe("0px");
+  }
+};
+
+const onBack = fn();
+
+/**
+ * In a `MobilePage` the channel's header is the page's: Back comes first,
+ * and the bars take the page's `floating` color.
+ */
+export const InMobilePage: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" },
+  globals: { viewport: { value: "mobile2" } },
+  render: args => (
+    <View height="100dvh">
+      <MobilePage onBack={onBack} insets={{ top: 32, bottom: 24 }}>
+        <ChatClient {...args} flex={1} />
+      </MobilePage>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }));
+    await expect(onBack).toHaveBeenCalled();
+    await expect(
+      canvas.getByRole("button", { name: "Open channels" })
+    ).toBeVisible();
   }
 };
 

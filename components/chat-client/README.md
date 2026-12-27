@@ -78,6 +78,7 @@ A `ChatClient` team chat block with what a Matrix client needs: a sidebar of cha
 - Read-only channels, earlier messages on request, and controlled or uncontrolled channels, open channel and messages
 - `chromeColor` and `chromeBackground` around the messages, and an overlay sidebar and thread on small screens
 - `fullScreen` drops the outer border and rounded corners, always or only under a media query such as `"max-sm"` (in CSS, so server-rendered HTML already matches)
+- Inside a [`MobilePage`](../mobile-page/README.md) the header is the page's: the page's Back button comes before the channels button, and the chrome defaults to the `floating` color
 
 ## Installation
 

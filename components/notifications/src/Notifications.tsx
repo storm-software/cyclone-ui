@@ -23,7 +23,6 @@ import { Button } from "@cyclone-ui/button";
 import { Empty } from "@cyclone-ui/empty";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
-  ArrowLeft,
   At,
   Bell,
   ChatRound,
@@ -34,6 +33,7 @@ import {
   PersonAdd,
   Security
 } from "@cyclone-ui/icons";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
@@ -97,7 +97,10 @@ export interface NotificationsProps extends Omit<ViewProps, "children"> {
    * @defaultValue false
    */
   fullScreen?: boolean;
-  /** Shows a Back button in place of the bell, such as to return to a menu. */
+  /**
+   * Shows a Back button before the bell, such as to return to a menu. Inside
+   * a `MobilePage` it defaults to the page's.
+   */
   onBack?: () => void;
 }
 
@@ -439,27 +442,13 @@ export const Notifications = ({
         borderBottomColor="hairline"
         backgroundColor="floating">
         <View flexDirection="row" alignItems="center" gap="2xl" minWidth={0}>
-          {onBack ? (
-            <Button
-              aria-label="Back"
-              tooltip="Back"
-              variant="ghost"
-              size="sm"
-              circular={true}
-              flexGrow={0}
-              onPress={onBack}>
-              <Button.Icon>
-                <ArrowLeft color="currentColor" />
-              </Button.Icon>
-            </Button>
-          ) : (
-            <Bell
-              aria-hidden={true}
-              size={24}
-              color="emphasis"
-              variant="filled"
-            />
-          )}
+          <MobilePage.BackButton onPress={onBack} />
+          <Bell
+            aria-hidden={true}
+            size={24}
+            color="emphasis"
+            variant="filled"
+          />
           <BodyText
             render="h2"
             size="md"

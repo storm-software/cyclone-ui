@@ -38,6 +38,7 @@ import {
   AgentThreadsProvider,
   IconButton,
   PaneHeader,
+  PaneIcon,
   resolveAgent,
   THREAD_WIDTH,
   useAgentThreads
@@ -156,12 +157,15 @@ const ThreadHeader = ({
     : undefined;
 
   return (
-    <PaneHeader>
+    <PaneHeader pageHeader={true}>
       <View display="none max-md:flex">
         <IconButton label="Open threads" onPress={onOpenSidebar}>
           <Menu />
         </IconButton>
       </View>
+      <PaneIcon>
+        {resolveAgent(props.agents, thread?.settings.agent ?? "").icon}
+      </PaneIcon>
       <View flex={1} minWidth={0} gap="xs">
         <BodyText
           render="h1"

@@ -19,6 +19,7 @@
 import { Badge } from "@cyclone-ui/badge";
 import { Button } from "@cyclone-ui/button";
 import { Bell } from "@cyclone-ui/icons";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import { Popover } from "@cyclone-ui/popover";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -308,4 +309,41 @@ export const InPopover: Story = {
 export const FullScreen: Story = {
   args: { fullScreen: true },
   parameters: { layout: "fullscreen" }
+};
+
+const back = fn();
+
+/**
+ * Inside a `MobilePage` its header is the page's: the page's Back button
+ * comes before the bell, under the status bar in the same color.
+ */
+export const InMobilePage: Story = {
+  args: {
+    fullScreen: true,
+    borderWidth: 0,
+    borderRadius: 0
+  },
+  parameters: { layout: "fullscreen" },
+  globals: { viewport: { value: "mobile2" } },
+  render: args => (
+    <View height="100dvh">
+      <MobilePage onBack={back} insets={{ top: 32, bottom: 24 }}>
+        <Notifications {...args} flex={1} />
+        <MobilePage.Footer>
+          <Button variant="tertiary">
+            <Button.Text>Show more</Button.Text>
+          </Button>
+        </MobilePage.Footer>
+      </MobilePage>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(
+      canvas.getByRole("heading", { name: "Notifications" })
+    ).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }));
+    await expect(back).toHaveBeenCalledOnce();
+  }
 };

@@ -18,6 +18,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Page](./page.md) | A Page layout compound component with Banner, TopNav (Start, Middle and End slots), SideNav, SideNavToggle, Main and Panel areas. |
 | [Docs Page](./docs-page.md) | A DocsPage layout compound component for documentation and long-form reading, built on Page. |
 | [Article Page](./article-page.md) | An ArticlePage layout compound component for blog posts and documentation articles. |
+| [Mobile Page](./mobile-page.md) | A phone screen with a header (Back, icon, title, actions), content, and an optional footer on the floating color, which blocks such as Notifications and Email Client make their own header. |
 | [Container](./container.md) | A themed surface Container that wraps content in a padded, rounded box. |
 | [Card](./card.md) | A themed card container with a gradient background and an optional accent color. |
 | [Footer](./footer.md) | A responsive site footer with compound layout parts for an introduction, action, navigation sections, links, a bottom rail with brand, copyright and legal links, and a background logo. |

@@ -18,100 +18,103 @@
       "path": "../../tools/config"
     },
     {
-      "path": "../agent-approval"
-    },
-    {
-      "path": "../alert"
-    },
-    {
-      "path": "../alert-dialog"
-    },
-    {
-      "path": "../attachment"
-    },
-    {
-      "path": "../body-text"
-    },
-    {
-      "path": "../button"
-    },
-    {
-      "path": "../chat"
-    },
-    {
-      "path": "../code-block"
-    },
-    {
-      "path": "../container"
-    },
-    {
-      "path": "../context-menu"
-    },
-    {
-      "path": "../copy-button"
-    },
-    {
-      "path": "../empty"
-    },
-    {
-      "path": "../field"
-    },
-    {
-      "path": "../form"
-    },
-    {
-      "path": "../icons"
-    },
-    {
-      "path": "../input"
-    },
-    {
-      "path": "../modal"
-    },
-    {
-      "path": "../model-selector"
-    },
-    {
-      "path": "../navigation-sidebar"
-    },
-    {
-      "path": "../plan"
-    },
-    {
-      "path": "../prompt-input"
-    },
-    {
-      "path": "../prompt-message"
-    },
-    {
-      "path": "../queue"
-    },
-    {
-      "path": "../scroll-view"
-    },
-    {
-      "path": "../search-input"
-    },
-    {
-      "path": "../select"
-    },
-    {
-      "path": "../switch"
-    },
-    {
-      "path": "../tag"
-    },
-    {
-      "path": "../terminal"
-    },
-    {
-      "path": "../text-area"
+      "path": "../trace"
     },
     {
       "path": "../time-picker"
     },
     {
-      "path": "../trace"
+      "path": "../text-area"
+    },
+    {
+      "path": "../terminal"
+    },
+    {
+      "path": "../tag"
+    },
+    {
+      "path": "../switch"
+    },
+    {
+      "path": "../select"
+    },
+    {
+      "path": "../search-input"
+    },
+    {
+      "path": "../scroll-view"
+    },
+    {
+      "path": "../queue"
+    },
+    {
+      "path": "../prompt-message"
+    },
+    {
+      "path": "../prompt-input"
+    },
+    {
+      "path": "../plan"
+    },
+    {
+      "path": "../navigation-sidebar"
+    },
+    {
+      "path": "../model-selector"
+    },
+    {
+      "path": "../modal"
+    },
+    {
+      "path": "../mobile-page"
+    },
+    {
+      "path": "../input"
+    },
+    {
+      "path": "../icons"
+    },
+    {
+      "path": "../form"
+    },
+    {
+      "path": "../field"
+    },
+    {
+      "path": "../empty"
+    },
+    {
+      "path": "../copy-button"
+    },
+    {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../container"
+    },
+    {
+      "path": "../code-block"
+    },
+    {
+      "path": "../chat"
+    },
+    {
+      "path": "../button"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../attachment"
+    },
+    {
+      "path": "../alert-dialog"
+    },
+    {
+      "path": "../alert"
+    },
+    {
+      "path": "../agent-approval"
     },
     {
       "path": "../tool"
