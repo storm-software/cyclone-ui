@@ -268,6 +268,31 @@ export const Streaming: Story = {
   }
 };
 
+/** With `canQueue`, the button sends again once something is typed. */
+export const QueueWhileStreaming: Story = {
+  args: { status: "streaming", canQueue: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const message = canvas.getByRole("textbox", { name: "Message" });
+
+    await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
+    await expect(args.onStop).toHaveBeenCalledTimes(1);
+
+    await userEvent.type(message, "And the tests");
+    await expect(canvas.queryByRole("button", { name: "Stop" })).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Send" }));
+    await waitFor(async () =>
+      expect(args.onSubmit).toHaveBeenCalledWith(
+        { text: "And the tests", files: [] },
+        expect.anything()
+      )
+    );
+    await waitFor(async () => expect(message).toHaveValue(""));
+    await expect(canvas.getByRole("button", { name: "Stop" })).toBeEnabled();
+    await expect(args.onStop).toHaveBeenCalledTimes(1);
+  }
+};
+
 // Not `Error`: an export of that name shadows the global.
 export const ErrorStatus: Story = {
   name: "Error",

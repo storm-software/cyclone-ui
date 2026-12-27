@@ -115,8 +115,16 @@ export interface PromptInputContextValue {
   onStop?: () => void;
   /** Turns recorded speech into text; see `PromptInputProps.onTranscribe`. */
   onTranscribe?: (audio: Blob) => string | Promise<string>;
-  /** Whether there is text or a file to send and no reply is on its way. */
+  /**
+   * Whether there is text or a file to send, and no reply on its way that it
+   * would have to wait for; see `PromptInputProps.canQueue`.
+   */
   canSend: boolean;
+  /**
+   * Whether a reply on its way keeps the message from being sent, so the submit
+   * button stops the reply (with `onStop`) instead.
+   */
+  isWaiting: boolean;
   /** Sends the message, as the form's submit does. */
   submit: (event?: FormEvent<HTMLFormElement>) => Promise<void>;
   /** Internal: the text box, which focus returns to. */
@@ -192,6 +200,14 @@ export type PromptInputProps = Omit<ViewProps, "onSubmit"> & {
   status?: ChatStatus;
   /** Stops the reply. While set, the submit button stops a reply on its way. */
   onStop?: () => void;
+  /**
+   * Whether a message can be sent while a reply is on its way, for a chat that
+   * queues it. The submit button then stops the reply only while the input is
+   * empty, and sends once something is typed or attached.
+   *
+   * @defaultValue false
+   */
+  canQueue?: boolean;
   /** The file types to accept, as in an `<input type="file">`. */
   accept?: string;
   /** The most files a message can have. */
@@ -273,6 +289,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
       onValueChange,
       status = "ready",
       onStop,
+      canQueue = false,
       accept,
       maxFiles,
       maxFileSize,
@@ -294,8 +311,9 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
     const inputRef = useRef<HTMLInputElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const nextIdRef = useRef(0);
-    const canSend =
-      !isGenerating(status) && (text.trim() !== "" || files.length > 0);
+    const isWaiting =
+      isGenerating(status) && !(canQueue && (text !== "" || files.length > 0));
+    const canSend = !isWaiting && (text.trim() !== "" || files.length > 0);
 
     const add = useCallback(
       (incoming: File[] | FileList) => {
@@ -401,6 +419,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
         onStop,
         onTranscribe,
         canSend,
+        isWaiting,
         submit,
         textareaRef,
         setFocused
@@ -408,6 +427,7 @@ const PromptInputRoot = forwardRef<TamaguiElement, PromptInputProps>(
       [
         add,
         canSend,
+        isWaiting,
         clear,
         files,
         onStop,
@@ -836,12 +856,13 @@ export type PromptInputSubmitProps = ButtonProps;
  * A round primary button that follows the chat's `status`: an arrow that
  * sends the message (`ready`, or `error` in the danger theme), a spinner
  * (`submitted`) and a stop square (`streaming`). While a reply is on its way
- * and `onStop` is set, it stops the reply.
+ * and `onStop` is set, it stops the reply; with `canQueue`, it goes back to the
+ * arrow once there is something in the input.
  */
 const PromptInputSubmit = forwardRef<TamaguiElement, PromptInputSubmitProps>(
   ({ onPress, ...props }, forwardedRef) => {
-    const { status, onStop, canSend, submit } = usePromptInput();
-    const stops = isGenerating(status) && onStop !== undefined;
+    const { status, onStop, canSend, isWaiting, submit } = usePromptInput();
+    const stops = isWaiting && onStop !== undefined;
 
     return (
       <Button
@@ -862,12 +883,12 @@ const PromptInputSubmit = forwardRef<TamaguiElement, PromptInputSubmitProps>(
           else if (!isWeb) void submit();
         }}>
         <Button.Icon>
-          {status === "submitted" ? (
-            <Loading />
-          ) : status === "streaming" ? (
-            <Square variant="filled" animated={true} />
-          ) : (
+          {!isWaiting ? (
             <ArrowUp animated={true} />
+          ) : status === "submitted" ? (
+            <Loading />
+          ) : (
+            <Square variant="filled" animated={true} />
           )}
         </Button.Icon>
       </Button>
