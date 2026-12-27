@@ -194,6 +194,121 @@
       ]
     },
     {
+      "name": "@cyclone-ui/agent-threads",
+      "type": "registry:component",
+      "title": "@cyclone-ui/agent-threads",
+      "description": "An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, OpenCode) side by side. A sidebar lists the threads that wait for you first, then pinned, active, working, snoozed, settled and archived ones, with search and a menu to pin, settle, snooze, fork, archive or delete. A new thread picks a project folder or its own Git worktree, the agent, model, effort, permissions and plan mode. The open thread shows its turns, approvals, questions and plans to review, and a composer with voice dictation that queues messages, steers the current turn or stops it. Panels show the diff of each turn with commit, push and pull request buttons, and an interactive terminal. Turns can be rewound (the chat, or its files too) or forked, and dialogs manage scheduled tasks and the devices reached through a remote relay.",
+      "dependencies": [
+        "@tamagui/core@3.3.2",
+        "@tamagui/helpers-tamagui@3.3.2",
+        "@tamagui/use-controllable-state@3.3.2"
+      ],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.11",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/agent-approval",
+        "@cyclone-ui/alert",
+        "@cyclone-ui/alert-dialog",
+        "@cyclone-ui/attachment",
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/chat",
+        "@cyclone-ui/code-block",
+        "@cyclone-ui/container",
+        "@cyclone-ui/context-menu",
+        "@cyclone-ui/copy-button",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/field",
+        "@cyclone-ui/form",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/input",
+        "@cyclone-ui/modal",
+        "@cyclone-ui/model-selector",
+        "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/plan",
+        "@cyclone-ui/prompt-input",
+        "@cyclone-ui/prompt-message",
+        "@cyclone-ui/queue",
+        "@cyclone-ui/scroll-view",
+        "@cyclone-ui/search-input",
+        "@cyclone-ui/select",
+        "@cyclone-ui/switch",
+        "@cyclone-ui/tag",
+        "@cyclone-ui/terminal",
+        "@cyclone-ui/text-area",
+        "@cyclone-ui/time-picker",
+        "@cyclone-ui/trace"
+      ],
+      "files": [
+        {
+          "path": "components/agent-threads/src/AgentThreads.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Changes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/CompletionTextarea.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Devices.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/NewThread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Requests.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Schedules.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/TerminalPanel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/ThreadMenu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Transcript.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/types.ts",
+          "type": "registry:file",
+          "target": "components/agent-threads/src/types.ts"
+        },
+        {
+          "path": "components/agent-threads/src/utils.ts",
+          "type": "registry:file",
+          "target": "components/agent-threads/src/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/ai-usage-list",
       "type": "registry:component",
       "title": "@cyclone-ui/ai-usage-list",
@@ -927,6 +1042,7 @@
         "@cyclone-ui/context-menu",
         "@cyclone-ui/drawer",
         "@cyclone-ui/eyebrow-text",
+        "@cyclone-ui/file-picker",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/link",
@@ -1064,6 +1180,15 @@
       "files": [
         {
           "path": "components/chat-client/src/ChatClient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/chat-client/src/panels.ts",
+          "type": "registry:file",
+          "target": "components/chat-client/src/panels.ts"
+        },
+        {
+          "path": "components/chat-client/src/Splitter.tsx",
           "type": "registry:component"
         },
         {
@@ -1986,6 +2111,10 @@
         },
         {
           "path": "components/email-client/src/Settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/email-client/src/Splitter.tsx",
           "type": "registry:component"
         },
         {
@@ -7988,6 +8117,7 @@
         "@cyclone-ui/body-text",
         "@cyclone-ui/change-ticket",
         "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view",
         "@cyclone-ui/tooltip"
       ],
       "files": [
@@ -9021,6 +9151,7 @@
       "registryDependencies": [
         "@cyclone-ui/attachment",
         "@cyclone-ui/button",
+        "@cyclone-ui/file-picker",
         "@cyclone-ui/icons",
         "@cyclone-ui/input"
       ],
@@ -9479,6 +9610,7 @@
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
         "@cyclone-ui/kbd",
+        "@cyclone-ui/scroll-view",
         "@cyclone-ui/toggle-group",
         "@cyclone-ui/visually-hidden"
       ],

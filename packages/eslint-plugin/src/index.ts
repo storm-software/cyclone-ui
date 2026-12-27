@@ -4176,6 +4176,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/agent-threads",
+      jsx: ["AgentThreads"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/ai-usage-list",
       jsx: ["AiUsageList"],
       roles: []
