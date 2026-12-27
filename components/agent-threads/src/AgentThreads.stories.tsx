@@ -1406,6 +1406,88 @@ export const ScheduledTasks: Story = {
   }
 };
 
+/** A project of several repositories: the thread works in those picked. */
+export const SeveralRepositories: Story = {
+  args: {
+    defaultThread: undefined,
+    threads: [],
+    projects: [
+      { id: "platform", name: "Platform", repos: ["api", "web", "infra"] }
+    ]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const repos = within(await canvas.findByRole("group", { name: "Repos" }));
+    await userEvent.click(repos.getByRole("button", { name: "infra" }));
+    await expect(repos.getByRole("button", { name: "infra" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "New thread" }),
+      "Add pagination{Enter}"
+    );
+    await waitFor(() =>
+      expect(args.onCreateThread).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          projectId: "platform",
+          members: ["api", "web"]
+        })
+      )
+    );
+  }
+};
+
+/** A new scheduled task starts from a template, which fills its form. */
+export const ScheduleTemplates: Story = {
+  args: {
+    scheduleTemplates: [
+      {
+        name: "Write the changelog",
+        prompt: "Write this week's changelog from the merged pull requests.",
+        repeat: "weekly",
+        weekday: 5,
+        time: "16:00"
+      },
+      {
+        name: "Triage new issues",
+        prompt: "Label and answer the issues opened since yesterday.",
+        repeat: "daily"
+      }
+    ]
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Scheduled tasks" })
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "New task" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Write the changelog" })
+    );
+    await waitFor(() =>
+      expect(dialog.getByRole("textbox", { name: /Name/ })).toHaveValue(
+        "Write the changelog"
+      )
+    );
+    // Nothing is saved until the task is added.
+    await expect(args.onScheduleSave).not.toHaveBeenCalled();
+    await userEvent.click(dialog.getByRole("button", { name: "Add task" }));
+    await waitFor(() =>
+      expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          name: "Write the changelog",
+          prompt: "Write this week's changelog from the merged pull requests.",
+          repeat: "weekly",
+          weekday: 5,
+          time: "16:00"
+        })
+      )
+    );
+  }
+};
+
 /** A thread on a device that is offline waits until the relay connects it. */
 export const RemoteRelay: Story = {
   args: { defaultThread: "disk" },

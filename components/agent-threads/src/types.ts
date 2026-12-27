@@ -98,6 +98,11 @@ export interface AgentThreadsProject {
   deviceId?: string;
   /** Whether threads can have their own worktree: it is a Git repository. */
   git?: boolean;
+  /**
+   * The repositories inside a folder that is not one itself. A new thread
+   * picks which of them it works in, and can have a worktree of each.
+   */
+  repos?: string[];
 }
 
 /** One file of a diff. */
@@ -242,6 +247,12 @@ export interface AgentThreadSchedule {
   nextRunAt?: AgentThreadsDate;
 }
 
+/** A scheduled task to start from: it fills the form of a new one. */
+export type AgentThreadScheduleTemplate = Pick<
+  AgentThreadSchedule,
+  "name" | "prompt" | "repeat" | "time" | "weekday"
+>;
+
 /** A message from the composer. */
 export interface AgentThreadMessage {
   text: string;
@@ -289,6 +300,11 @@ export interface AgentThreadDraft {
    * current branch.
    */
   base?: string;
+  /**
+   * The repositories to work in, of a project that has several. Without
+   * any, it is all of them.
+   */
+  members?: string[];
   settings: AgentThreadSettings;
   message: AgentThreadMessage;
 }
@@ -434,6 +450,11 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
   onTranscribe?: (audio: Blob) => string | Promise<string>;
   /** The scheduled tasks. Shows Scheduled tasks in the sidebar. */
   schedules?: AgentThreadSchedule[];
+  /**
+   * Tasks to start a new scheduled task from. Picking one fills the form;
+   * nothing is saved until the user adds the task.
+   */
+  scheduleTemplates?: AgentThreadScheduleTemplate[];
   /** Adds a scheduled task (without an `id`), or saves a changed one. */
   onScheduleSave?: (
     schedule: Omit<AgentThreadSchedule, "id"> & { id?: string }

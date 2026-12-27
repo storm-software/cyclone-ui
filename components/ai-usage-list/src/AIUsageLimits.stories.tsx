@@ -21,8 +21,9 @@ import { Button } from "@cyclone-ui/button";
 import { Anthropic, Claude, Deepseek, OpenAI, Wallet } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
+import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
-import type { AIUsageProvider } from "./AIUsageLimits";
+import type { AIUsageLimitsProps, AIUsageProvider } from "./AIUsageLimits";
 import { AIUsageLimits } from "./AIUsageLimits";
 
 const resetsAt = new Date(2026, 11, 1);
@@ -102,6 +103,49 @@ const providers: AIUsageProvider[] = [
   }
 ];
 
+const HOUR = 3_600_000;
+
+// A subscription's rolling windows, as a share of each: one under, one on and
+// one over the pace of its period.
+const getPaceProviders = (): AIUsageProvider[] => {
+  // Half a minute ahead, so the minutes left don't tick over under the play
+  // function.
+  const now = Date.now() + 30_000;
+  const getWindow = (
+    label: string,
+    used: number,
+    hours: number,
+    hoursLeft: number
+  ) => ({
+    label,
+    used,
+    limit: 100,
+    format: { style: "unit", unit: "percent" } as const,
+    startsAt: now - (hours - hoursLeft) * HOUR,
+    resetsAt: now + hoursLeft * HOUR
+  });
+
+  return [
+    {
+      name: "Claude",
+      icon: Claude,
+      plan: "Max plan",
+      limits: [
+        getWindow("5-hour limit", 41, 5, 2),
+        getWindow("7-day limit", 52, 168, 84),
+        getWindow("7-day limit (Fable)", 92, 168, 26.4)
+      ]
+    }
+  ];
+};
+
+// Dated from when the story opens, not when the file loaded.
+const PaceCard = (props: AIUsageLimitsProps) => {
+  const [paceProviders] = useState(getPaceProviders);
+
+  return <AIUsageLimits {...props} providers={paceProviders} />;
+};
+
 const meta = {
   title: "AI/AIUsageLimits",
   component: AIUsageLimits,
@@ -175,6 +219,23 @@ export const SingleProvider: Story = {
       canvas.queryByRole("group", { name: "Provider" })
     ).not.toBeInTheDocument();
     await expect(canvas.getAllByRole("progressbar")).toHaveLength(4);
+  }
+};
+
+export const Pace: Story = {
+  args: { pace: true },
+  render: args => <PaceCard {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // 41% used, three of five hours in.
+    await expect(canvas.getByText("Resets in 2h")).toBeVisible();
+    await expect(canvas.getByText("Under pace (60% expected)")).toBeVisible();
+    // 52% used, halfway through seven days.
+    await expect(canvas.getByText("Resets in 3d 12h")).toBeVisible();
+    await expect(canvas.getByText("On pace (50% expected)")).toBeVisible();
+    await expect(canvas.getByText("Resets in 1d 2h 24m")).toBeVisible();
+    await expect(canvas.getByText("Over pace (84% expected)")).toBeVisible();
   }
 };
 
