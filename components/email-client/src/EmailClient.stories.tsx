@@ -2532,10 +2532,10 @@ export const InMobilePage: Story = {
 
     // The search box takes the bar until it's closed.
     await userEvent.click(button("Search")!);
-    await userEvent.type(
-      await canvas.findByLabelText("Search emails"),
-      "renewal{Enter}"
+    await waitFor(() =>
+      expect(canvas.getByLabelText("Search emails")).toHaveFocus()
     );
+    await userEvent.keyboard("renewal{Enter}");
     await expect(button("Back")).toBeNull();
     await expect(
       await canvas.findByRole("heading", { name: "Search Results" })

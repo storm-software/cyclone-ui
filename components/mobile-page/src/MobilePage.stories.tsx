@@ -104,6 +104,15 @@ export const Default: Story = {
     ).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Back" }));
     await expect(args.onBack).toHaveBeenCalledOnce();
+
+    // Scrolling content is as wide as the header.
+    const width = (element: unknown) =>
+      (
+        element as { getBoundingClientRect: () => { width: number } }
+      ).getBoundingClientRect().width;
+    await expect(width(canvas.getByRole("main"))).toBe(
+      width(canvas.getByRole("banner"))
+    );
   }
 };
 

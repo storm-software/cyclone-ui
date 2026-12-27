@@ -701,7 +701,9 @@ export const Thread = ({
         role="toolbar"
         aria-label="Email actions"
         // A phone fits about ten of its twelve buttons on a line.
-        flexWrap="nowrap max-md:wrap">
+        flexWrap="nowrap max-md:wrap"
+        // Native packs a wrapping row's lines at the top.
+        alignContent="center">
         {onClose ? (
           <View display="none max-md:flex">
             <EmailClientIconButton label="Back to list" onPress={onClose}>

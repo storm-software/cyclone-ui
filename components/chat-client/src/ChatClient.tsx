@@ -1818,6 +1818,14 @@ const ChatClientRoot = ({
   // Its header is the page's, in the page header's color.
   const page = useMobilePage();
   const chromeColor = chromeColorProp ?? (page ? "floating" : "elevated");
+  // The composer's row is at the page's bottom edge: in the page's color it
+  // runs down over the bottom safe area, as a footer does.
+  const setHasFooter = chromeColorProp ? undefined : page?.setHasFooter;
+  useEffect(() => {
+    setHasFooter?.(true);
+
+    return () => setHasFooter?.(false);
+  }, [setHasFooter]);
   const [channels, setChannels] = useControllableState({
     prop: channelsProp,
     defaultProp: defaultChannels,

@@ -238,6 +238,8 @@ const MobilePageContent = ({
   <MobilePageContext value={null}>
     {scroll ? (
       <ScrollView
+        // The page's whole width, where a `ScrollView` is 84% wide by default.
+        size="lg"
         flex={1}
         minHeight={0}
         // A tap on a button presses it, where it would only close the keyboard.

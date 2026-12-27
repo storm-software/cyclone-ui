@@ -302,7 +302,7 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `onSettingsPress` | `(channel: ChatClientChannel) => void` | None | Shows Settings in the header's menu. |
 | `onLeaveChannel` | `(channel: ChatClientChannel) => void \| Promise<void>` | None | Shows Leave in the header's menu, and is called once the user confirms. |
 | `locale` | `string` | The browser's | The locale for day labels and times. |
-| `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. Inside a [Mobile Page](./mobile-page.md) it defaults to `floating`, the page's header color. |
+| `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. Inside a [Mobile Page](./mobile-page.md) it defaults to `floating`, the page's header color, and the page's bottom strip (the safe area under the composer) takes that color too. |
 | `chromeBackground` | `ReactNode` | None | An element drawn behind the chrome, such as a `TopographicBackground`. |
 | `children` | `ReactNode` | None | Custom header actions, such as `ChatClient.HeaderAction`s, before the header's menu. |
 | `actions` | `ReactNode` | None | Header actions for the whole client, such as `ChatClient.Action`s, after the header's menu, whatever is open. |

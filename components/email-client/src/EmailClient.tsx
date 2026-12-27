@@ -47,6 +47,7 @@ import {
   createContext,
   use,
   useCallback,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -561,6 +562,16 @@ const EmailClientHeader = ({
   const initialQuery = closed ? "" : defaultQuery;
   // Fields report their value on mount too, so only a change to empty clears.
   const lastQueryRef = useRef(defaultQuery);
+  // Opened by its button, the box takes focus, so typing can start at once.
+  // (`autoFocus` doesn't take on Android.)
+  const searchRef = useRef<{ focus: () => void }>(null);
+  const openedRef = useRef(false);
+  useEffect(() => {
+    if (searching && openedRef.current) {
+      searchRef.current?.focus();
+    }
+    openedRef.current = false;
+  }, [searching]);
 
   return (
     <View
@@ -619,9 +630,8 @@ const EmailClientHeader = ({
                       <Search />
                     </Field.Icon>
                     <Input.TextBox.Value
+                      ref={searchRef as never}
                       aria-label="Search emails"
-                      // eslint-disable-next-line jsx-a11y/no-autofocus -- It replaces the Search button that was just pressed.
-                      autoFocus={compact}
                       enterKeyHint="search"
                       placeholder="Search emails... (try from:name, is:unread, has:attachment)"
                     />
@@ -653,7 +663,10 @@ const EmailClientHeader = ({
             {onSearch && compact ? (
               <EmailClientIconButton
                 label="Search"
-                onPress={() => setSearchOpen(true)}>
+                onPress={() => {
+                  openedRef.current = true;
+                  setSearchOpen(true);
+                }}>
                 <Search />
               </EmailClientIconButton>
             ) : null}
