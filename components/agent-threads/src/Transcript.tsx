@@ -29,7 +29,12 @@ import { PromptMessage } from "@cyclone-ui/prompt-message";
 import { Trace } from "@cyclone-ui/trace";
 import { isWeb, View } from "@tamagui/core";
 import { useState } from "react";
-import { ActionButton, ChangeCount, useAgentThreads } from "./parts";
+import {
+  ActionButton,
+  ChangeCount,
+  THREAD_WIDTH,
+  useAgentThreads
+} from "./parts";
 import type { AgentThread, AgentThreadTurn } from "./types";
 import { formatDuration, hasChanges } from "./utils";
 
@@ -155,12 +160,15 @@ export const Transcript = ({
         <Chat.Content
           key={thread.id}
           width="100%"
-          maxWidth={820}
+          maxWidth={THREAD_WIDTH}
           alignSelf="center"
           gap="6xl">
           {thread.turns.map((turn, index) => {
             const last = index === thread.turns.length - 1;
             const running = working && last;
+            const copyText =
+              turn.responseText ??
+              (typeof turn.response === "string" ? turn.response : undefined);
             const additions = turn.changes?.reduce(
               (sum, change) => sum + change.additions,
               0
@@ -205,10 +213,10 @@ export const Transcript = ({
                     <PromptMessage.Content>
                       {turn.response}
                     </PromptMessage.Content>
-                    {running ? null : (
+                    {running || !(copyText || onFork) ? null : (
                       <PromptMessage.Actions>
-                        {typeof turn.response === "string" ? (
-                          <PromptMessage.Copy value={turn.response} />
+                        {copyText ? (
+                          <PromptMessage.Copy value={copyText} />
                         ) : null}
                         {onFork ? (
                           <PromptMessage.Action

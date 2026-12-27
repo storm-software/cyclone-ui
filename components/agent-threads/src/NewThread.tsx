@@ -23,7 +23,7 @@ import { ModelSelector } from "@cyclone-ui/model-selector";
 import { useEvent, View } from "@tamagui/core";
 import { useEffect, useState } from "react";
 import { Composer } from "./Composer";
-import { useAgentThreads } from "./parts";
+import { THREAD_WIDTH, useAgentThreads } from "./parts";
 import type { AgentThreadSettings } from "./types";
 import { restoreSettings } from "./utils";
 
@@ -102,7 +102,7 @@ export const NewThread = ({
     <View
       flex={1}
       width="100%"
-      maxWidth={820}
+      maxWidth={THREAD_WIDTH}
       alignSelf="center"
       justifyContent="center"
       gap="4xl"

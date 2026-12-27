@@ -271,17 +271,18 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 
 ### AgentThreadTurn
 
-| Prop         | Type                      | Default  | Description                                                                                                                                         |
-| ------------ | ------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`         | `string`                  | Required | A unique id.                                                                                                                                        |
-| `prompt`     | `string`                  | Required | The person's message.                                                                                                                               |
-| `files`      | `PromptInputFile[]`       | None     | The attached files.                                                                                                                                 |
-| `sentAt`     | `AgentThreadsDate`        | Required | When it was sent.                                                                                                                                   |
-| `activity`   | `ReactNode`               | None     | What the agent did, such as `Tool`, `Terminal`, `Reasoning` or `Subagent` lines. It shows while the agent works, then folds under "Worked for 20s". |
-| `duration`   | `number`                  | None     | How long the turn took, in milliseconds, once it is done.                                                                                           |
-| `response`   | `ReactNode`               | None     | The agent's reply. A string is shown as text that keeps its line breaks.                                                                            |
-| `changes`    | `AgentThreadFileChange[]` | None     | The files the turn changed.                                                                                                                         |
-| `hasChanges` | `boolean`                 | None     | Whether it changed files that aren't in `changes` yet.                                                                                              |
+| Prop           | Type                      | Default  | Description                                                                                                                                         |
+| -------------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`           | `string`                  | Required | A unique id.                                                                                                                                        |
+| `prompt`       | `string`                  | Required | The person's message.                                                                                                                               |
+| `files`        | `PromptInputFile[]`       | None     | The attached files.                                                                                                                                 |
+| `sentAt`       | `AgentThreadsDate`        | Required | When it was sent.                                                                                                                                   |
+| `activity`     | `ReactNode`               | None     | What the agent did, such as `Tool`, `Terminal`, `Reasoning` or `Subagent` lines. It shows while the agent works, then folds under "Worked for 20s". |
+| `duration`     | `number`                  | None     | How long the turn took, in milliseconds, once it is done.                                                                                           |
+| `response`     | `ReactNode`               | None     | The agent's reply. A string is shown as text that keeps its line breaks.                                                                            |
+| `responseText` | `string`                  | None     | The reply as plain text or Markdown, for its Copy button. Pass it when `response` isn't a string.                                                   |
+| `changes`      | `AgentThreadFileChange[]` | None     | The files the turn changed.                                                                                                                         |
+| `hasChanges`   | `boolean`                 | None     | Whether it changed files that aren't in `changes` yet.                                                                                              |
 
 ### AgentThreadFileChange
 

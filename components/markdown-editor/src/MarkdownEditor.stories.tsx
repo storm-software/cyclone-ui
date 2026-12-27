@@ -168,6 +168,39 @@ export const Syntax: Story = {
   }
 };
 
+const NAMES = [
+  ".agents",
+  ".claude",
+  ".claude-plugin",
+  ".codex-plugin",
+  ".cursor",
+  ".devenv",
+  ".github",
+  ".vscode"
+];
+
+/** Inline code on neighbouring lines keeps a gap between its boxes. */
+export const InlineCode: Story = {
+  args: {
+    flex: 1,
+    maxWidth: 400,
+    defaultView: "preview",
+    defaultValue: `- **Hidden:** ${NAMES.map(name => `\`${name}\``).join(", ")}`
+  },
+  play: async ({ canvasElement }) => {
+    const boxes = NAMES.flatMap(name => [
+      ...within(canvasElement).getByText(name).getClientRects()
+    ]);
+    const lines = [...new Set(boxes.map(({ top }) => top))].sort(
+      (a, b) => a - b
+    );
+    await expect(lines.length).toBeGreaterThan(1);
+    for (const [index, top] of lines.slice(1).entries()) {
+      await expect(top - lines[index]!).toBeGreaterThan(boxes[0]!.height);
+    }
+  }
+};
+
 export const Empty: Story = {
   args: { flex: 1, title: undefined, defaultValue: "" },
   play: async ({ canvasElement }) => {
