@@ -260,6 +260,7 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 | `ResponsiveFullScreen` | `fullScreen="max-sm"` on a wide screen. The play function checks the border is still drawn. |
 | `ResponsiveFullScreenMobile` | `fullScreen="max-sm"` on a phone. The play function checks the border is gone. |
+| `InMobilePage` | Inside a [Mobile Page](./mobile-page.md) on a phone: the page's Back button comes before Open channels, and the chrome takes the page's `floating` color. The play function presses Back. |
 | `Actions` | A Full screen `ChatClient.Action` in `actions`. The play function presses it. |
 | `ActionsWithoutChannels` | `actions` with no channel open. The play function checks the action shows without the channel's menu. |
 
@@ -301,7 +302,7 @@ The examples are the stories in [`ChatClient.stories.tsx`](../../../components/c
 | `onSettingsPress` | `(channel: ChatClientChannel) => void` | None | Shows Settings in the header's menu. |
 | `onLeaveChannel` | `(channel: ChatClientChannel) => void \| Promise<void>` | None | Shows Leave in the header's menu, and is called once the user confirms. |
 | `locale` | `string` | The browser's | The locale for day labels and times. |
-| `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. |
+| `chromeColor` | `string` | `"elevated"` | The color of the sidebar, the header, and the composer's row. A color token or a CSS color. Inside a [Mobile Page](./mobile-page.md) it defaults to `floating`, the page's header color. |
 | `chromeBackground` | `ReactNode` | None | An element drawn behind the chrome, such as a `TopographicBackground`. |
 | `children` | `ReactNode` | None | Custom header actions, such as `ChatClient.HeaderAction`s, before the header's menu. |
 | `actions` | `ReactNode` | None | Header actions for the whole client, such as `ChatClient.Action`s, after the header's menu, whatever is open. |

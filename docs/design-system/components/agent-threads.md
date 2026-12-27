@@ -143,6 +143,10 @@ It works line by line, so full-screen programs such as `vim` need a terminal emu
 
 Pass `devices` and give each project a `deviceId`. A thread on a device that isn't `online` can be read, but not answered, until the device connects. `schedules` adds a page of prompts that start a thread on a schedule.
 
+### On a phone
+
+Inside a [Mobile Page](./mobile-page.md), the headers of the open thread and of the scheduled tasks are the page's header: they take its `floating` color and start with its Back button, then the agent's icon. Give the block `flex={1}`, as it shares the page's height with the safe areas. The `InMobilePage` story shows it.
+
 ## Accessibility
 
 - The sidebar is a navigation landmark, and the open thread has `aria-current="page"`. Each row's name includes its agent, project, branch, and state.
@@ -390,5 +394,6 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 - [Agent Approval List](./agent-approval-list.md)
 - [Chat](./chat.md)
 - [Chat Client](./chat-client.md)
+- [Mobile Page](./mobile-page.md)
 - [Prompt Input](./prompt-input.md)
 - [Terminal](./terminal.md)

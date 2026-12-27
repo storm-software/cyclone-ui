@@ -155,6 +155,7 @@ The examples are the stories in [`Notifications.stories.tsx`](../../../component
 | `Empty` | No notifications: the empty state, and a disabled Mark all read button. |
 | `InPopover` | A bell [Button](./button.md) with a [Badge](./badge.md) count that opens the notifications in a [Popover](./popover.md). Mark all read clears the badge. |
 | `FullScreen` | `fullScreen`: edge to edge, without the rounded corners. |
+| `InMobilePage` | Inside a [Mobile Page](./mobile-page.md) on a phone: the page's Back button comes before the bell, and a `MobilePage.Footer` holds Show more. The play function presses Back. |
 
 ## Props
 
@@ -168,6 +169,7 @@ The examples are the stories in [`Notifications.stories.tsx`](../../../component
 | `onSelect` | `(notification: NotificationItem) => void` | None | Makes each notification a button. Pressing one marks it read, then calls this. |
 | `title` | `string` | `"Notifications"` | The heading. |
 | `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the rounded corners. |
+| `onBack` | `() => void` | None | Shows a Back button before the bell. Inside a [Mobile Page](./mobile-page.md) it defaults to the page's `onBack`. |
 
 ### NotificationItem
 
@@ -188,3 +190,4 @@ The examples are the stories in [`Notifications.stories.tsx`](../../../component
 - [Toast](./toast.md) for notifications that appear for a moment, and [Message](./message.md) for toast alerts.
 - [Badge](./badge.md) for an unread count on a bell button.
 - [Email Client](./email-client.md) for a full inbox.
+- [Mobile Page](./mobile-page.md) for a phone screen whose header the notifications become.
