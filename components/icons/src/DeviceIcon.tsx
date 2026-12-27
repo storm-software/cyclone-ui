@@ -102,7 +102,10 @@ interface DeviceIconExtraProps {
 }
 
 type DeviceIconRenderProps = GetProps<typeof DeviceIconFrame> &
-  Pick<IconProps, "color" | "size" | "variant" | "animated" | "mirrored"> &
+  Pick<
+    IconProps,
+    "color" | "size" | "variant" | "animated" | "mirrored" | "colored"
+  > &
   DeviceIconExtraProps;
 
 export const getIconByDevice = ({
@@ -129,6 +132,7 @@ export const DeviceIcon = createStyledHOC(
       variant,
       animated,
       mirrored = false,
+      colored,
       ...props
     }: DeviceIconRenderProps,
     forwardedRef
@@ -141,7 +145,8 @@ export const DeviceIcon = createStyledHOC(
           color,
           variant,
           animated,
-          mirrored
+          mirrored,
+          colored
         })}
       </DeviceIconFrame>
     );

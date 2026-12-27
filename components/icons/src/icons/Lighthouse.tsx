@@ -23,99 +23,106 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `lighthouse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `lighthouse` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Lighthouse = createIcon("Lighthouse", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 2.25l4.469 2.844v4.062h2.031v2.438h-1.828l1.625 10.156h-12.594l1.625 -10.156h-1.828v-2.438h2.031v-4.038zm2.389 10.766l-5.054 1.836l-0.585 3.681l6.094 -2.235zm-2.389 -7.873l-2.031 1.308v2.705h4.062v-2.722z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 65
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [65, 0],
-              freeze: true
+export const Lighthouse = createIcon(
+  "Lighthouse",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2.25l4.469 2.844v4.062h2.031v2.438h-1.828l1.625 10.156h-12.594l1.625 -10.156h-1.828v-2.438h2.031v-4.038zm2.389 10.766l-5.054 1.836l-0.585 3.681l6.094 -2.235zm-2.389 -7.873l-2.031 1.308v2.705h4.062v-2.722z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 65
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [65, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2.25l4.469 2.844v4.062h2.031v2.438h-1.828l1.625 10.156h-12.594l1.625 -10.156h-1.828v-2.438h2.031v-4.038zm2.389 10.766l-5.054 1.836l-0.585 3.681l6.094 -2.235zm-2.389 -7.873l-2.031 1.308v2.705h4.062v-2.722z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 65
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 2.25l4.469 2.844v4.062h2.031v2.438h-1.828l1.625 10.156h-12.594l1.625 -10.156h-1.828v-2.438h2.031v-4.038zm2.389 10.766l-5.054 1.836l-0.585 3.681l6.094 -2.235zm-2.389 -7.873l-2.031 1.308v2.705h4.062v-2.722z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 65
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [65, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [65, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#f44b21", active: "#ab2700", inactive: "#ff967d" },
+    dark: { base: "#f44b21", active: "#ffa792", inactive: "#bb2c00" }
+  }
+);

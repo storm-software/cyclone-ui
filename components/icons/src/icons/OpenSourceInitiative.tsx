@@ -23,118 +23,125 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `open-source-initiative` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants.
+ * The `open-source-initiative` icon, drawn in the Material Line Icons style, with the `regular`, `bold`, `filled` variants. `colored` paints it in its brand color.
  */
-export const OpenSourceInitiative = createIcon("OpenSourceInitiative", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 3.25A9.25 9.25 0 0 1 15.65 21L13.49 15.39A3.25 3.25 0 0 0 12 9.25M12 3.25A9.25 9.25 0 0 0 8.35 21L10.51 15.39A3.25 3.25 0 0 1 12 9.25",
-            strokeDasharray: 41
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [41, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 3.25A9.25 9.25 0 0 1 15.65 21L13.49 15.39A3.25 3.25 0 0 0 12 9.25M12 3.25A9.25 9.25 0 0 0 8.35 21L10.51 15.39A3.25 3.25 0 0 1 12 9.25",
-            strokeDasharray: 41
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [41, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  filled: [
-    {
-      type: "defs",
-      children: [
-        {
-          type: "mask",
-          props: { id: "m0" },
-          children: [
-            {
-              type: "g",
-              props: {
-                fill: "none",
-                strokeLinecap: "round",
-                strokeLinejoin: "round",
-                strokeWidth: 1.5
-              },
-              children: [
-                {
-                  type: "path",
-                  props: {
-                    d: "M12 3.25A9.25 9.25 0 0 1 15.65 21L13.49 15.39A3.25 3.25 0 0 0 12 9.25M12 3.25A9.25 9.25 0 0 0 8.35 21L10.51 15.39A3.25 3.25 0 0 1 12 9.25",
-                    stroke: "#fff",
-                    fill: "#fff",
-                    fillOpacity: 0,
-                    strokeDasharray: 41
-                  },
-                  animations: [
-                    {
-                      prop: "strokeDashoffset",
-                      dur: 0.6,
-                      values: [41, 0],
-                      freeze: true
+export const OpenSourceInitiative = createIcon(
+  "OpenSourceInitiative",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 3.25A9.25 9.25 0 0 1 15.65 21L13.49 15.39A3.25 3.25 0 0 0 12 9.25M12 3.25A9.25 9.25 0 0 0 8.35 21L10.51 15.39A3.25 3.25 0 0 1 12 9.25",
+              strokeDasharray: 41
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [41, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 3.25A9.25 9.25 0 0 1 15.65 21L13.49 15.39A3.25 3.25 0 0 0 12 9.25M12 3.25A9.25 9.25 0 0 0 8.35 21L10.51 15.39A3.25 3.25 0 0 1 12 9.25",
+              strokeDasharray: 41
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [41, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    filled: [
+      {
+        type: "defs",
+        children: [
+          {
+            type: "mask",
+            props: { id: "m0" },
+            children: [
+              {
+                type: "g",
+                props: {
+                  fill: "none",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  strokeWidth: 1.5
+                },
+                children: [
+                  {
+                    type: "path",
+                    props: {
+                      d: "M12 3.25A9.25 9.25 0 0 1 15.65 21L13.49 15.39A3.25 3.25 0 0 0 12 9.25M12 3.25A9.25 9.25 0 0 0 8.35 21L10.51 15.39A3.25 3.25 0 0 1 12 9.25",
+                      stroke: "#fff",
+                      fill: "#fff",
+                      fillOpacity: 0,
+                      strokeDasharray: 41
                     },
-                    {
-                      prop: "fillOpacity",
-                      begin: 0.6,
-                      dur: 0.4,
-                      values: [1],
-                      freeze: true
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      type: "path",
-      props: { d: "M0 0h24v24H0z", fill: "currentColor", mask: "m0" }
-    }
-  ]
-});
+                    animations: [
+                      {
+                        prop: "strokeDashoffset",
+                        dur: 0.6,
+                        values: [41, 0],
+                        freeze: true
+                      },
+                      {
+                        prop: "fillOpacity",
+                        begin: 0.6,
+                        dur: 0.4,
+                        values: [1],
+                        freeze: true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        type: "path",
+        props: { d: "M0 0h24v24H0z", fill: "currentColor", mask: "m0" }
+      }
+    ]
+  },
+  {
+    light: { base: "#3da639", active: "#007302", inactive: "#69d063" },
+    dark: { base: "#3da639", active: "#73da6d", inactive: "#007e03" }
+  }
+);

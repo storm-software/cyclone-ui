@@ -1012,7 +1012,8 @@ function relativeLuminance(hex: string): number {
   return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
 }
 
-function contrastRatio(first: string, second: string): number {
+/** The WCAG contrast ratio of two `#rrggbb` colors, from 1 to 21. */
+export function contrastRatio(first: string, second: string): number {
   const firstLuminance = relativeLuminance(first);
   const secondLuminance = relativeLuminance(second);
   const lighter = Math.max(firstLuminance, secondLuminance);
@@ -1284,6 +1285,25 @@ function applyStateTransform(
   }
 
   return transformed;
+}
+
+/**
+ * The `active` and `inactive` shades of a saturated color in a dark or light theme, as the theme color tokens derive them.
+ *
+ * @param hex - The color, as `#rrggbb`.
+ * @param theme - The theme the color is shown in: brighter is lighter in a dark theme and darker in a light one.
+ * @returns The shades, or `undefined` for a low-saturation color, whose states come from the theme's contrast primitive.
+ */
+export function colorStateShades(
+  hex: string,
+  theme: ParentTheme
+): { active: string; inactive: string } | undefined {
+  return isLowSaturation(hex)
+    ? undefined
+    : {
+        active: applyStateTransform(hex, COLOR_STATE_ACTIVE, theme),
+        inactive: applyStateTransform(hex, COLOR_STATE_INACTIVE, theme)
+      };
 }
 
 function variantDetail(

@@ -23,99 +23,106 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `hono` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `hono` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Hono = createIcon("Hono", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12.362 2.252a36.968 36.968 0 0 0 -4.268 6.618 7.312 7.312 0 0 1 -0.451 -0.43 22.75 22.75 0 0 0 -0.979 -1.253 7.15 7.15 0 0 0 -1.016 1.722 16.818 16.818 0 0 0 -1.177 4.778 7.231 7.231 0 0 0 0.275 2.818q1.599 4.241 6.049 5.148 3.724 0.534 6.579 -1.878 3.262 -3.157 1.663 -7.42a27.056 27.056 0 0 0 -2.428 -4.542A73.937 73.937 0 0 0 12.5 2.293a0.178 0.178 0 0 0 -0.138 -0.041m-0.273 3.173a41.437 41.437 0 0 1 3.895 5.324q0.546 0.934 0.9 1.958 0.739 2.908 -1.585 4.797 -2.249 1.582 -4.934 0.939 -2.895 -0.898 -3.348 -3.895a4.143 4.143 0 0 1 0.197 -1.841q0.435 -1.106 1.056 -2.113l1.175 -1.724a322.562 322.562 0 0 0 2.644 -3.445",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 56
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [56, 0],
-              freeze: true
+export const Hono = createIcon(
+  "Hono",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12.362 2.252a36.968 36.968 0 0 0 -4.268 6.618 7.312 7.312 0 0 1 -0.451 -0.43 22.75 22.75 0 0 0 -0.979 -1.253 7.15 7.15 0 0 0 -1.016 1.722 16.818 16.818 0 0 0 -1.177 4.778 7.231 7.231 0 0 0 0.275 2.818q1.599 4.241 6.049 5.148 3.724 0.534 6.579 -1.878 3.262 -3.157 1.663 -7.42a27.056 27.056 0 0 0 -2.428 -4.542A73.937 73.937 0 0 0 12.5 2.293a0.178 0.178 0 0 0 -0.138 -0.041m-0.273 3.173a41.437 41.437 0 0 1 3.895 5.324q0.546 0.934 0.9 1.958 0.739 2.908 -1.585 4.797 -2.249 1.582 -4.934 0.939 -2.895 -0.898 -3.348 -3.895a4.143 4.143 0 0 1 0.197 -1.841q0.435 -1.106 1.056 -2.113l1.175 -1.724a322.562 322.562 0 0 0 2.644 -3.445",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 56
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [56, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12.362 2.252a36.968 36.968 0 0 0 -4.268 6.618 7.312 7.312 0 0 1 -0.451 -0.43 22.75 22.75 0 0 0 -0.979 -1.253 7.15 7.15 0 0 0 -1.016 1.722 16.818 16.818 0 0 0 -1.177 4.778 7.231 7.231 0 0 0 0.275 2.818q1.599 4.241 6.049 5.148 3.724 0.534 6.579 -1.878 3.262 -3.157 1.663 -7.42a27.056 27.056 0 0 0 -2.428 -4.542A73.937 73.937 0 0 0 12.5 2.293a0.178 0.178 0 0 0 -0.138 -0.041m-0.273 3.173a41.437 41.437 0 0 1 3.895 5.324q0.546 0.934 0.9 1.958 0.739 2.908 -1.585 4.797 -2.249 1.582 -4.934 0.939 -2.895 -0.898 -3.348 -3.895a4.143 4.143 0 0 1 0.197 -1.841q0.435 -1.106 1.056 -2.113l1.175 -1.724a322.562 322.562 0 0 0 2.644 -3.445",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 56
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12.362 2.252a36.968 36.968 0 0 0 -4.268 6.618 7.312 7.312 0 0 1 -0.451 -0.43 22.75 22.75 0 0 0 -0.979 -1.253 7.15 7.15 0 0 0 -1.016 1.722 16.818 16.818 0 0 0 -1.177 4.778 7.231 7.231 0 0 0 0.275 2.818q1.599 4.241 6.049 5.148 3.724 0.534 6.579 -1.878 3.262 -3.157 1.663 -7.42a27.056 27.056 0 0 0 -2.428 -4.542A73.937 73.937 0 0 0 12.5 2.293a0.178 0.178 0 0 0 -0.138 -0.041m-0.273 3.173a41.437 41.437 0 0 1 3.895 5.324q0.546 0.934 0.9 1.958 0.739 2.908 -1.585 4.797 -2.249 1.582 -4.934 0.939 -2.895 -0.898 -3.348 -3.895a4.143 4.143 0 0 1 0.197 -1.841q0.435 -1.106 1.056 -2.113l1.175 -1.724a322.562 322.562 0 0 0 2.644 -3.445",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 56
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [56, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [56, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#e36002", active: "#9a3f00", inactive: "#ff9664" },
+    dark: { base: "#e36002", active: "#ffa77e", inactive: "#a94500" }
+  }
+);

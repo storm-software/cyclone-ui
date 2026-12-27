@@ -19,7 +19,7 @@
 "use client";
 
 import type { FontSizeTokens } from "@tamagui/core";
-import { getVariableValue } from "@tamagui/core";
+import { getVariableValue, useThemeName } from "@tamagui/core";
 import type { IconProps as TamaguiIconProps } from "@tamagui/helpers-icon";
 import { themed } from "@tamagui/helpers-icon";
 import type { ComponentType, FC, ReactNode } from "react";
@@ -30,6 +30,8 @@ import type { NumberProp, SvgProps } from "react-native-svg";
 import { Circle, Defs, G, Mask, Path, Rect, Svg } from "react-native-svg";
 import { animatedProps, animationDuration } from "./animate";
 import type {
+  IconBrandColors,
+  IconBrandShades,
   IconComponent,
   IconElement,
   IconProps,
@@ -205,6 +207,15 @@ function useAnimationTime(elements: IconElement[]) {
 }
 
 /**
+ * The colors of a `colored` logo whose brand color has no hue, or cannot be seen in the current theme mode.
+ */
+const INK_SHADES: IconBrandShades = {
+  base: "ink",
+  active: "ink-active",
+  inactive: "ink-inactive"
+};
+
+/**
  * Whether the icon's resolved variant has changed since it mounted.
  *
  * @remarks
@@ -237,11 +248,13 @@ const useNoVariantChange = (_resolvedVariant: IconVariant) => false;
  *
  * @param displayName - The display name of the icon component.
  * @param variants - The SVG elements of the icon for each variant it has.
+ * @param brand - The brand color shades of a logo, which the `colored` prop paints with.
  * @returns The themed icon component.
  */
 export function createIcon(
   displayName: string,
-  variants: IconVariants
+  variants: IconVariants,
+  brand?: IconBrandColors
 ): IconComponent {
   // Declared here, not inline in `Icon`: React Compiler outlines inline
   // callbacks to module scope, where the `variants` they close over is
@@ -318,14 +331,36 @@ export function createIcon(
 
   const ThemedIcon = themed(Icon as unknown as FC<TamaguiIconProps>);
 
-  const SizedIcon = ((props: IconProps) => (
-    <ThemedIcon
-      {...(props as TamaguiIconProps)}
-      size={resolveIconSize(props.size)}
-    />
-  )) as IconComponent;
+  // Only a logo reads the theme mode
+  const SizedIcon = (
+    brand
+      ? ({ colored, ...props }: IconProps) => {
+          const mode = useThemeName().startsWith("light") ? "light" : "dark";
+
+          return (
+            <ThemedIcon
+              {...(props as TamaguiIconProps)}
+              size={resolveIconSize(props.size)}
+              color={
+                colored
+                  ? (brand[mode] ?? INK_SHADES)[
+                      colored === true ? "base" : colored
+                    ]
+                  : props.color
+              }
+            />
+          );
+        }
+      : ({ colored: _colored, ...props }: IconProps) => (
+          <ThemedIcon
+            {...(props as TamaguiIconProps)}
+            size={resolveIconSize(props.size)}
+          />
+        )
+  ) as IconComponent;
   SizedIcon.displayName = displayName;
   SizedIcon.variants = available;
+  SizedIcon.brand = brand;
 
   // Keep the static config added by `themed` so `styled()` works with the icon
   (SizedIcon as unknown as Record<string, unknown>).staticConfig = (

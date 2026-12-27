@@ -23,65 +23,72 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `databricks` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `databricks` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Databricks = createIcon("Databricks", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M3 17l9 5l9 -5v-3l-9 5l-9 -5v-3l9 5l9 -5V8l-9 5l-9 -5l9 -5l5.418 3.01",
-            strokeDasharray: 108
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [108, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M3 17l9 5l9 -5v-3l-9 5l-9 -5v-3l9 5l9 -5V8l-9 5l-9 -5l9 -5l5.418 3.01",
-            strokeDasharray: 108
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [108, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+export const Databricks = createIcon(
+  "Databricks",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M3 17l9 5l9 -5v-3l-9 5l-9 -5v-3l9 5l9 -5V8l-9 5l-9 -5l9 -5l5.418 3.01",
+              strokeDasharray: 108
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [108, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M3 17l9 5l9 -5v-3l-9 5l-9 -5v-3l9 5l9 -5V8l-9 5l-9 -5l9 -5l5.418 3.01",
+              strokeDasharray: 108
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [108, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#ff3621", active: "#b30f00", inactive: "#ff9685" },
+    dark: { base: "#ff3621", active: "#ffa798", inactive: "#c41200" }
+  }
+);

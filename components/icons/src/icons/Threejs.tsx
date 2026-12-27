@@ -23,161 +23,165 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `threejs` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `threejs` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Threejs = createIcon("Threejs", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: { d: "M8 22L3 3l19 5.5z", strokeDasharray: 59 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [59, 0],
-              freeze: true
-            }
-          ]
+export const Threejs = createIcon(
+  "Threejs",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
         },
-        {
-          type: "path",
-          props: {
-            d: "M12.573 17.58l-6.152 -1.576l8.796 -9.466l1.914 6.64",
-            strokeDasharray: 27,
-            strokeDashoffset: 27
+        children: [
+          {
+            type: "path",
+            props: { d: "M8 22L3 3l19 5.5z", strokeDasharray: 59 },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [59, 0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0],
-              freeze: true
-            }
-          ]
+          {
+            type: "path",
+            props: {
+              d: "M12.573 17.58l-6.152 -1.576l8.796 -9.466l1.914 6.64",
+              strokeDasharray: 27,
+              strokeDashoffset: 27
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M12.573 17.58L11 11l6.13 2.179",
+              strokeDasharray: 14,
+              strokeDashoffset: 14
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: {
+              d: "M9.527 4.893L11 11L4.69 9.436z",
+              strokeDasharray: 20,
+              strokeDashoffset: 20
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1.2,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
         },
-        {
-          type: "path",
-          props: {
-            d: "M12.573 17.58L11 11l6.13 2.179",
-            strokeDasharray: 14,
-            strokeDashoffset: 14
+        children: [
+          {
+            type: "path",
+            props: { d: "M8 22L3 3l19 5.5z", strokeDasharray: 59 },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [59, 0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M9.527 4.893L11 11L4.69 9.436z",
-            strokeDasharray: 20,
-            strokeDashoffset: 20
+          {
+            type: "path",
+            props: {
+              d: "M12.573 17.58l-6.152 -1.576l8.796 -9.466l1.914 6.64",
+              strokeDasharray: 27,
+              strokeDashoffset: 27
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1.2,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: { d: "M8 22L3 3l19 5.5z", strokeDasharray: 59 },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [59, 0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M12.573 17.58l-6.152 -1.576l8.796 -9.466l1.914 6.64",
-            strokeDasharray: 27,
-            strokeDashoffset: 27
+          {
+            type: "path",
+            props: {
+              d: "M12.573 17.58L11 11l6.13 2.179",
+              strokeDasharray: 14,
+              strokeDashoffset: 14
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
           },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M12.573 17.58L11 11l6.13 2.179",
-            strokeDasharray: 14,
-            strokeDashoffset: 14
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: {
-            d: "M9.527 4.893L11 11L4.69 9.436z",
-            strokeDasharray: 20,
-            strokeDashoffset: 20
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              begin: 1.2,
-              dur: 0.2,
-              values: [0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+          {
+            type: "path",
+            props: {
+              d: "M9.527 4.893L11 11L4.69 9.436z",
+              strokeDasharray: 20,
+              strokeDashoffset: 20
+            },
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                begin: 1.2,
+                dur: 0.2,
+                values: [0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {}
+);

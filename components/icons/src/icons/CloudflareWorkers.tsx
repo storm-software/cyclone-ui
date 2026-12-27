@@ -23,99 +23,106 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `cloudflare-workers` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `cloudflare-workers` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const CloudflareWorkers = createIcon("CloudflareWorkers", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M8.923 2.301l7.214 9.861 -7.044 9.538h2.012l7.04 -9.535 -7.223 -9.864Zm3.842 0l7.328 9.744 -7.327 9.655h2.028L21.75 12.533v-0.974L14.79 2.301ZM8.082 3.891L2.258 11.511l-0.008 0.975 5.852 7.836 1.006 -1.362 -5.196 -6.952 5.168 -6.754Z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 53
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [53, 0],
-              freeze: true
+export const CloudflareWorkers = createIcon(
+  "CloudflareWorkers",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M8.923 2.301l7.214 9.861 -7.044 9.538h2.012l7.04 -9.535 -7.223 -9.864Zm3.842 0l7.328 9.744 -7.327 9.655h2.028L21.75 12.533v-0.974L14.79 2.301ZM8.082 3.891L2.258 11.511l-0.008 0.975 5.852 7.836 1.006 -1.362 -5.196 -6.952 5.168 -6.754Z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 53
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [53, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M8.923 2.301l7.214 9.861 -7.044 9.538h2.012l7.04 -9.535 -7.223 -9.864Zm3.842 0l7.328 9.744 -7.327 9.655h2.028L21.75 12.533v-0.974L14.79 2.301ZM8.082 3.891L2.258 11.511l-0.008 0.975 5.852 7.836 1.006 -1.362 -5.196 -6.952 5.168 -6.754Z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 53
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M8.923 2.301l7.214 9.861 -7.044 9.538h2.012l7.04 -9.535 -7.223 -9.864Zm3.842 0l7.328 9.744 -7.327 9.655h2.028L21.75 12.533v-0.974L14.79 2.301ZM8.082 3.891L2.258 11.511l-0.008 0.975 5.852 7.836 1.006 -1.362 -5.196 -6.952 5.168 -6.754Z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 53
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [53, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [53, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#f38020", active: "#a85300", inactive: "#ffc29b" },
+    dark: { base: "#f38020", active: "#ffc19a", inactive: "#b85b00" }
+  }
+);

@@ -166,6 +166,53 @@ export const Mirrored: Story = {
   )
 };
 
+const COLORED = [true, "active", "inactive"] as const;
+
+/**
+ * `colored` paints a logo in its brand color, or in that color's `active` or `inactive` shade. A logo without a hue (GitHub), or one that cannot be seen in the current mode (navy in a dark theme), uses the theme's text color. Other icons ignore the prop.
+ */
+export const Colored: Story = {
+  args: {
+    size: 24,
+    animated: false
+  },
+  render: ({ filter: _filter, variant: _variant, ...args }) => (
+    <View flexDirection="row" flexWrap="wrap" gap="md">
+      {Object.entries(allIcons)
+        .filter(([, Icon]) => Icon.brand)
+        .map(([name, Icon]) => (
+          <View
+            key={name}
+            width={120}
+            maxWidth="100%"
+            flexShrink={0}
+            alignItems="center"
+            gap="xs"
+            paddingVertical="md">
+            <View flexDirection="row" gap="sm">
+              {COLORED.map(colored => (
+                <Icon
+                  key={String(colored)}
+                  {...args}
+                  variant={Icon.variants.at(-1)}
+                  colored={colored}
+                />
+              ))}
+            </View>
+            <Text
+              width="100%"
+              fontSize={10}
+              color="primary"
+              textAlign="center"
+              overflowWrap="anywhere">
+              {name}
+            </Text>
+          </View>
+        ))}
+    </View>
+  )
+};
+
 export const Gallery: Story = {
   args: {
     size: 24,

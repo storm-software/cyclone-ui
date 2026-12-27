@@ -23,107 +23,114 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `pleroma` icon, with the `regular`, `bold` variants.
+ * The Material Line Icons `pleroma` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=pleroma
  */
-export const Pleroma = createIcon("Pleroma", {
-  regular: [
-    {
-      type: "g",
-      props: { fill: "currentColor" },
-      children: [
-        {
-          type: "path",
-          props: { d: "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z" },
-          animations: [
-            {
-              prop: "d",
-              dur: 0.4,
-              values: [
-                "M6 2c0 0 0.75 0 1.5 0h3.5v0h-5Z",
-                "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z"
-              ],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M13.5 2h0v8.5c0 0.75 0 1.5 0 1.5h0Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.5,
-              dur: 0.2,
-              values: ["M13.5 2h5v8.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M13.5 17h0v0c0 0 0 0 0 0h0Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.8,
-              dur: 0.2,
-              values: ["M13.5 17h5v3.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: { fill: "currentColor" },
-      children: [
-        {
-          type: "path",
-          props: { d: "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z" },
-          animations: [
-            {
-              prop: "d",
-              dur: 0.4,
-              values: [
-                "M6 2c0 0 0.75 0 1.5 0h3.5v0h-5Z",
-                "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z"
-              ],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M13.5 2h0v8.5c0 0.75 0 1.5 0 1.5h0Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.5,
-              dur: 0.2,
-              values: ["M13.5 2h5v8.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M13.5 17h0v0c0 0 0 0 0 0h0Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.8,
-              dur: 0.2,
-              values: ["M13.5 17h5v3.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+export const Pleroma = createIcon(
+  "Pleroma",
+  {
+    regular: [
+      {
+        type: "g",
+        props: { fill: "currentColor" },
+        children: [
+          {
+            type: "path",
+            props: { d: "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z" },
+            animations: [
+              {
+                prop: "d",
+                dur: 0.4,
+                values: [
+                  "M6 2c0 0 0.75 0 1.5 0h3.5v0h-5Z",
+                  "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z"
+                ],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M13.5 2h0v8.5c0 0.75 0 1.5 0 1.5h0Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.5,
+                dur: 0.2,
+                values: ["M13.5 2h5v8.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M13.5 17h0v0c0 0 0 0 0 0h0Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.8,
+                dur: 0.2,
+                values: ["M13.5 17h5v3.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: { fill: "currentColor" },
+        children: [
+          {
+            type: "path",
+            props: { d: "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z" },
+            animations: [
+              {
+                prop: "d",
+                dur: 0.4,
+                values: [
+                  "M6 2c0 0 0.75 0 1.5 0h3.5v0h-5Z",
+                  "M6 3.5c0 -0.75 0.75 -1.5 1.5 -1.5h3.5v20h-5Z"
+                ],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M13.5 2h0v8.5c0 0.75 0 1.5 0 1.5h0Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.5,
+                dur: 0.2,
+                values: ["M13.5 2h5v8.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M13.5 17h0v0c0 0 0 0 0 0h0Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.8,
+                dur: 0.2,
+                values: ["M13.5 17h5v3.5c0 0.75 -0.75 1.5 -1.5 1.5h-3.5Z"],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#fba457", active: "#b86702", inactive: "#ffead9" },
+    dark: { base: "#fba457", active: "#ffd3b0", inactive: "#c5731c" }
+  }
+);

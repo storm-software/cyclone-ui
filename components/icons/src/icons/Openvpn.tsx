@@ -23,99 +23,106 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `openvpn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `openvpn` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Openvpn = createIcon("Openvpn", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 2.54C6.625 2.54 2.25 6.873 2.25 12.206c0 3.543 1.916 6.625 4.791 8.291l0.625 -4.124a5.728 5.728 0 0 1 -1.5 -3.834c0 -3.167 2.584 -5.75 5.793 -5.75 3.208 0 5.79 2.584 5.79 5.75 0 1.5 -0.582 2.834 -1.5 3.875L16.875 20.539c2.917 -1.665 4.875 -4.793 4.875 -8.334C21.75 6.873 17.375 2.54 12 2.54m-0.041 6.628a3.076 3.076 0 0 0 -3.084 3.083 3.038 3.038 0 0 0 2 2.876L9.668 21.46h4.583l-1.166 -6.333c1.125 -0.459 1.958 -1.543 1.958 -2.877a3.076 3.076 0 0 0 -3.084 -3.082",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 86
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [86, 0],
-              freeze: true
+export const Openvpn = createIcon(
+  "Openvpn",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2.54C6.625 2.54 2.25 6.873 2.25 12.206c0 3.543 1.916 6.625 4.791 8.291l0.625 -4.124a5.728 5.728 0 0 1 -1.5 -3.834c0 -3.167 2.584 -5.75 5.793 -5.75 3.208 0 5.79 2.584 5.79 5.75 0 1.5 -0.582 2.834 -1.5 3.875L16.875 20.539c2.917 -1.665 4.875 -4.793 4.875 -8.334C21.75 6.873 17.375 2.54 12 2.54m-0.041 6.628a3.076 3.076 0 0 0 -3.084 3.083 3.038 3.038 0 0 0 2 2.876L9.668 21.46h4.583l-1.166 -6.333c1.125 -0.459 1.958 -1.543 1.958 -2.877a3.076 3.076 0 0 0 -3.084 -3.082",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 86
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [86, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2.54C6.625 2.54 2.25 6.873 2.25 12.206c0 3.543 1.916 6.625 4.791 8.291l0.625 -4.124a5.728 5.728 0 0 1 -1.5 -3.834c0 -3.167 2.584 -5.75 5.793 -5.75 3.208 0 5.79 2.584 5.79 5.75 0 1.5 -0.582 2.834 -1.5 3.875L16.875 20.539c2.917 -1.665 4.875 -4.793 4.875 -8.334C21.75 6.873 17.375 2.54 12 2.54m-0.041 6.628a3.076 3.076 0 0 0 -3.084 3.083 3.038 3.038 0 0 0 2 2.876L9.668 21.46h4.583l-1.166 -6.333c1.125 -0.459 1.958 -1.543 1.958 -2.877a3.076 3.076 0 0 0 -3.084 -3.082",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 86
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 2.54C6.625 2.54 2.25 6.873 2.25 12.206c0 3.543 1.916 6.625 4.791 8.291l0.625 -4.124a5.728 5.728 0 0 1 -1.5 -3.834c0 -3.167 2.584 -5.75 5.793 -5.75 3.208 0 5.79 2.584 5.79 5.75 0 1.5 -0.582 2.834 -1.5 3.875L16.875 20.539c2.917 -1.665 4.875 -4.793 4.875 -8.334C21.75 6.873 17.375 2.54 12 2.54m-0.041 6.628a3.076 3.076 0 0 0 -3.084 3.083 3.038 3.038 0 0 0 2 2.876L9.668 21.46h4.583l-1.166 -6.333c1.125 -0.459 1.958 -1.543 1.958 -2.877a3.076 3.076 0 0 0 -3.084 -3.082",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 86
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [86, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [86, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#ea7e20", active: "#a25200", inactive: "#ffb98b" },
+    dark: { base: "#ea7e20", active: "#ffbe92", inactive: "#b15a00" }
+  }
+);

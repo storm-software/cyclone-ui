@@ -23,99 +23,106 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `esbuild` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `esbuild` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Esbuild = createIcon("Esbuild", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 2.25A9.75 9.75 0 0 0 2.25 12a9.75 9.75 0 0 0 9.75 9.75 9.75 9.75 0 0 0 9.75 -9.75A9.75 9.75 0 0 0 12 2.25M7.708 6.542L13.167 12l-5.459 5.458 -1.654 -1.654L9.858 12 6.054 8.196zm5.85 0L19.017 12l-5.459 5.458 -1.654 -1.654L15.708 12l-3.804 -3.804z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 62
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [62, 0],
-              freeze: true
+export const Esbuild = createIcon(
+  "Esbuild",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2.25A9.75 9.75 0 0 0 2.25 12a9.75 9.75 0 0 0 9.75 9.75 9.75 9.75 0 0 0 9.75 -9.75A9.75 9.75 0 0 0 12 2.25M7.708 6.542L13.167 12l-5.459 5.458 -1.654 -1.654L9.858 12 6.054 8.196zm5.85 0L19.017 12l-5.459 5.458 -1.654 -1.654L15.708 12l-3.804 -3.804z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 62
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [62, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M12 2.25A9.75 9.75 0 0 0 2.25 12a9.75 9.75 0 0 0 9.75 9.75 9.75 9.75 0 0 0 9.75 -9.75A9.75 9.75 0 0 0 12 2.25M7.708 6.542L13.167 12l-5.459 5.458 -1.654 -1.654L9.858 12 6.054 8.196zm5.85 0L19.017 12l-5.459 5.458 -1.654 -1.654L15.708 12l-3.804 -3.804z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 62
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M12 2.25A9.75 9.75 0 0 0 2.25 12a9.75 9.75 0 0 0 9.75 9.75 9.75 9.75 0 0 0 9.75 -9.75A9.75 9.75 0 0 0 12 2.25M7.708 6.542L13.167 12l-5.459 5.458 -1.654 -1.654L9.858 12 6.054 8.196zm5.85 0L19.017 12l-5.459 5.458 -1.654 -1.654L15.708 12l-3.804 -3.804z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 62
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [62, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [62, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#ffcf00", active: "#ae8c00", inactive: "#ffffff" },
+    dark: { base: "#ffcf00", active: "#ffe9a5", inactive: "#be9900" }
+  }
+);

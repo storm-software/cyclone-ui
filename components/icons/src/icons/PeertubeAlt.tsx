@@ -23,101 +23,108 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The Material Line Icons `peertube-alt` icon, with the `regular`, `bold` variants.
+ * The Material Line Icons `peertube-alt` icon, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  *
  * @see https://icon-sets.iconify.design/line-md/?icon-filter=peertube-alt
  */
-export const PeertubeAlt = createIcon("PeertubeAlt", {
-  regular: [
-    {
-      type: "g",
-      props: { fill: "currentColor" },
-      children: [
-        {
-          type: "path",
-          props: { d: "M12 6.67l8 5.33l-8 5.34Z" },
-          animations: [
-            {
-              prop: "d",
-              dur: 0.4,
-              values: ["M12 6.67l0 5.33l0 5.34Z", "M12 6.67l8 5.33l-8 5.34Z"],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M8 9.34l4 -2.67l-8 5.33Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.2,
-              dur: 0.4,
-              values: ["M4 1.34l8 5.33l-8 5.33Z"],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M4 12l8 5.34l-4 -2.67Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.4,
-              dur: 0.4,
-              values: ["M4 12l8 5.34l-8 5.33Z"],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: { fill: "currentColor" },
-      children: [
-        {
-          type: "path",
-          props: { d: "M12 6.67l8 5.33l-8 5.34Z" },
-          animations: [
-            {
-              prop: "d",
-              dur: 0.4,
-              values: ["M12 6.67l0 5.33l0 5.34Z", "M12 6.67l8 5.33l-8 5.34Z"],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M8 9.34l4 -2.67l-8 5.33Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.2,
-              dur: 0.4,
-              values: ["M4 1.34l8 5.33l-8 5.33Z"],
-              freeze: true
-            }
-          ]
-        },
-        {
-          type: "path",
-          props: { d: "M4 12l8 5.34l-4 -2.67Z" },
-          animations: [
-            {
-              prop: "d",
-              begin: 0.4,
-              dur: 0.4,
-              values: ["M4 12l8 5.34l-8 5.33Z"],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+export const PeertubeAlt = createIcon(
+  "PeertubeAlt",
+  {
+    regular: [
+      {
+        type: "g",
+        props: { fill: "currentColor" },
+        children: [
+          {
+            type: "path",
+            props: { d: "M12 6.67l8 5.33l-8 5.34Z" },
+            animations: [
+              {
+                prop: "d",
+                dur: 0.4,
+                values: ["M12 6.67l0 5.33l0 5.34Z", "M12 6.67l8 5.33l-8 5.34Z"],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M8 9.34l4 -2.67l-8 5.33Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.2,
+                dur: 0.4,
+                values: ["M4 1.34l8 5.33l-8 5.33Z"],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M4 12l8 5.34l-4 -2.67Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.4,
+                dur: 0.4,
+                values: ["M4 12l8 5.34l-8 5.33Z"],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: { fill: "currentColor" },
+        children: [
+          {
+            type: "path",
+            props: { d: "M12 6.67l8 5.33l-8 5.34Z" },
+            animations: [
+              {
+                prop: "d",
+                dur: 0.4,
+                values: ["M12 6.67l0 5.33l0 5.34Z", "M12 6.67l8 5.33l-8 5.34Z"],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M8 9.34l4 -2.67l-8 5.33Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.2,
+                dur: 0.4,
+                values: ["M4 1.34l8 5.33l-8 5.33Z"],
+                freeze: true
+              }
+            ]
+          },
+          {
+            type: "path",
+            props: { d: "M4 12l8 5.34l-4 -2.67Z" },
+            animations: [
+              {
+                prop: "d",
+                begin: 0.4,
+                dur: 0.4,
+                values: ["M4 12l8 5.34l-8 5.33Z"],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#f1680d", active: "#a54300", inactive: "#ffaa83" },
+    dark: { base: "#f1680d", active: "#ffb796", inactive: "#b44a00" }
+  }
+);

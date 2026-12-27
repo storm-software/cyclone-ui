@@ -23,99 +23,106 @@
 import { createIcon } from "../create-icon";
 
 /**
- * The `visx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants.
+ * The `visx` icon, drawn in the Material Line Icons style, with the `regular`, `bold` variants. `colored` paints it in its brand color.
  */
-export const Visx = createIcon("Visx", {
-  regular: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 1.5,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M2.252 2.25L12 11.61 21.748 2.25h-4.77L12 7.198 7.022 2.25Zm19.496 0l-9.36 9.748 9.36 9.749v-4.77l-4.948 -4.979 4.948 -4.978ZM2.252 2.253v4.77l4.948 4.979 -4.948 4.978V21.75l9.347 -9.748ZM2.252 21.75h4.77L12 16.802 16.978 21.75h4.77L12 12.382Z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 0.75,
-            strokeDasharray: 51
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [51, 0],
-              freeze: true
+export const Visx = createIcon(
+  "Visx",
+  {
+    regular: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 1.5,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M2.252 2.25L12 11.61 21.748 2.25h-4.77L12 7.198 7.022 2.25Zm19.496 0l-9.36 9.748 9.36 9.749v-4.77l-4.948 -4.979 4.948 -4.978ZM2.252 2.253v4.77l4.948 4.979 -4.948 4.978V21.75l9.347 -9.748ZM2.252 21.75h4.77L12 16.802 16.978 21.75h4.77L12 12.382Z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 0.75,
+              strokeDasharray: 51
             },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [51, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [0.75, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    bold: [
+      {
+        type: "g",
+        props: {
+          fill: "none",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          strokeWidth: 2,
+          stroke: "currentColor"
+        },
+        children: [
+          {
+            type: "path",
+            props: {
+              d: "M2.252 2.25L12 11.61 21.748 2.25h-4.77L12 7.198 7.022 2.25Zm19.496 0l-9.36 9.748 9.36 9.749v-4.77l-4.948 -4.979 4.948 -4.978ZM2.252 2.253v4.77l4.948 4.979 -4.948 4.978V21.75l9.347 -9.748ZM2.252 21.75h4.77L12 16.802 16.978 21.75h4.77L12 12.382Z",
+              fill: "currentColor",
+              fillOpacity: 0,
+              strokeWidth: 1,
+              strokeDasharray: 51
             },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [0.75, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  bold: [
-    {
-      type: "g",
-      props: {
-        fill: "none",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        strokeWidth: 2,
-        stroke: "currentColor"
-      },
-      children: [
-        {
-          type: "path",
-          props: {
-            d: "M2.252 2.25L12 11.61 21.748 2.25h-4.77L12 7.198 7.022 2.25Zm19.496 0l-9.36 9.748 9.36 9.749v-4.77l-4.948 -4.979 4.948 -4.978ZM2.252 2.253v4.77l4.948 4.979 -4.948 4.978V21.75l9.347 -9.748ZM2.252 21.75h4.77L12 16.802 16.978 21.75h4.77L12 12.382Z",
-            fill: "currentColor",
-            fillOpacity: 0,
-            strokeWidth: 1,
-            strokeDasharray: 51
-          },
-          animations: [
-            {
-              prop: "strokeDashoffset",
-              dur: 0.6,
-              values: [51, 0],
-              freeze: true
-            },
-            {
-              prop: "fillOpacity",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1],
-              freeze: true
-            },
-            {
-              prop: "strokeWidth",
-              begin: 0.6,
-              dur: 0.4,
-              values: [1, 0],
-              freeze: true
-            }
-          ]
-        }
-      ]
-    }
-  ]
-});
+            animations: [
+              {
+                prop: "strokeDashoffset",
+                dur: 0.6,
+                values: [51, 0],
+                freeze: true
+              },
+              {
+                prop: "fillOpacity",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1],
+                freeze: true
+              },
+              {
+                prop: "strokeWidth",
+                begin: 0.6,
+                dur: 0.4,
+                values: [1, 0],
+                freeze: true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    light: { base: "#ff1231", active: "#af001c", inactive: "#ff8a83" },
+    dark: { base: "#ff1231", active: "#ff9c95", inactive: "#bf001f" }
+  }
+);
