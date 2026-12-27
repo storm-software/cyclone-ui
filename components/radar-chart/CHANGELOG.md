@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Radar Chart
 
+## [0.0.150](https://github.com/storm-software/cyclone-ui/releases/tag/radar-chart%400.0.150) (12/27/2026)
+
+### Updated Dependencies
+
+- Updated **chart** to **v0.0.150**
+
 ## [0.0.149](https://github.com/storm-software/cyclone-ui/releases/tag/radar-chart%400.0.149) (12/27/2026)
 
 ### Updated Dependencies

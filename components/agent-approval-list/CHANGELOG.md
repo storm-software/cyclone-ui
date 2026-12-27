@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Agent Approval List
 
+## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval-list%400.0.10) (12/27/2026)
+
+### Features
+
+- **schedule:** Fit Schedule and AgentApprovalList on a phone ([a6ac03b4d](https://github.com/storm-software/cyclone-ui/commit/a6ac03b4d))
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.18**
+- Updated **body-text** to **v0.5.178**
+- Updated **empty** to **v0.0.69**
+- Updated **heading-text** to **v0.5.179**
+- Updated **icons** to **v0.0.185**
+- Updated **mobile-page** to **v0.0.4**
+- Updated **scroll-view** to **v0.5.190**
+- Updated **tag** to **v0.0.187**
+
 ## [0.0.9](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval-list%400.0.9) (12/27/2026)
 
 ### Features

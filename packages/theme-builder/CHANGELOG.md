@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Theme Builder
 
+## [0.0.168](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.168) (12/27/2026)
+
+### Features
+
+- **icons:** Add the `colored` prop that paints logos in their brand colors ([75ef9ecd2](https://github.com/storm-software/cyclone-ui/commit/75ef9ecd2))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.167**
+
 ## [0.0.167](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.167) (12/27/2026)
 
 ### Updated Dependencies

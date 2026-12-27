@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.185) (12/27/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Clean up the `AgentThreads` display and added Storm project icons ([90e90371f](https://github.com/storm-software/cyclone-ui/commit/90e90371f))
+
+### Features
+
+- **icons:** Add the `colored` prop that paints logos in their brand colors ([75ef9ecd2](https://github.com/storm-software/cyclone-ui/commit/75ef9ecd2))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.181**
+
 ## [0.0.184](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.184) (12/27/2026)
 
 ### Bug Fixes

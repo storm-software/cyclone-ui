@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Button
 
+## [0.6.193](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.193) (12/27/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Clean up the `AgentThreads` display and added Storm project icons ([90e90371f](https://github.com/storm-software/cyclone-ui/commit/90e90371f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.178**
+- Updated **container** to **v0.6.189**
+- Updated **helpers** to **v0.3.181**
+- Updated **icons** to **v0.0.185**
+- Updated **ripple-animation** to **v0.0.155**
+- Updated **tooltip** to **v0.5.190**
+
 ## [0.6.192](https://github.com/storm-software/cyclone-ui/releases/tag/button%400.6.192) (12/27/2026)
 
 ### Bug Fixes

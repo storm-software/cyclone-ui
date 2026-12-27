@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.186) (12/27/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Clean up the `AgentThreads` display and added Storm project icons ([90e90371f](https://github.com/storm-software/cyclone-ui/commit/90e90371f))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.193**
+- Updated **body-text** to **v0.5.178**
+- Updated **button** to **v0.6.193**
+- Updated **container** to **v0.6.189**
+- Updated **helpers** to **v0.3.181**
+- Updated **icons** to **v0.0.185**
+- Updated **popover** to **v0.5.196**
+- Updated **tooltip** to **v0.5.190**
+
 ## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.185) (12/27/2026)
 
 ### Bug Fixes

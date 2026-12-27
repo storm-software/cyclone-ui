@@ -2,6 +2,37 @@
 
 # Changelog for Cyclone UI - Schedule
 
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.82) (12/27/2026)
+
+### Features
+
+- **schedule:** Fit Schedule and AgentApprovalList on a phone ([a6ac03b4d](https://github.com/storm-software/cyclone-ui/commit/a6ac03b4d))
+
+### Updated Dependencies
+
+- Updated **alert-dialog** to **v0.4.197**
+- Updated **attachment** to **v0.0.79**
+- Updated **body-text** to **v0.5.178**
+- Updated **button** to **v0.6.193**
+- Updated **date-picker** to **v0.5.200**
+- Updated **drawer** to **v0.1.196**
+- Updated **field** to **v0.5.197**
+- Updated **file-picker** to **v0.5.201**
+- Updated **file-viewer-dialog** to **v0.0.90**
+- Updated **form** to **v0.9.184**
+- Updated **icons** to **v0.0.185**
+- Updated **input** to **v0.6.197**
+- Updated **mobile-page** to **v0.0.4**
+- Updated **modal** to **v0.0.163**
+- Updated **scroll-view** to **v0.5.190**
+- Updated **state** to **v0.0.183**
+- Updated **text-area** to **v0.1.199**
+- Updated **time-picker** to **v0.0.185**
+- Updated **toggle** to **v0.0.181**
+- Updated **toggle-group** to **v0.0.181**
+- Updated **topographic-background** to **v0.0.109**
+- Updated **user-picker** to **v0.0.59**
+
 ## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/schedule%400.0.81) (12/27/2026)
 
 ### Features

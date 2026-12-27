@@ -2,6 +2,52 @@
 
 # Changelog for Cyclone UI - Agent Threads
 
+## [0.0.12](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.12) (12/27/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Clean up the `AgentThreads` display and added Storm project icons ([90e90371f](https://github.com/storm-software/cyclone-ui/commit/90e90371f))
+
+### Features
+
+- **agent-threads:** Show queued messages in the transcript and stop from the send button ([76ab15b08](https://github.com/storm-software/cyclone-ui/commit/76ab15b08))
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.18**
+- Updated **alert** to **v0.4.195**
+- Updated **alert-dialog** to **v0.4.197**
+- Updated **attachment** to **v0.0.79**
+- Updated **body-text** to **v0.5.178**
+- Updated **button** to **v0.6.193**
+- Updated **chat** to **v0.0.83**
+- Updated **code-block** to **v0.6.195**
+- Updated **container** to **v0.6.189**
+- Updated **context-menu** to **v0.0.186**
+- Updated **copy-button** to **v0.0.105**
+- Updated **empty** to **v0.0.69**
+- Updated **field** to **v0.5.197**
+- Updated **form** to **v0.9.184**
+- Updated **icons** to **v0.0.185**
+- Updated **input** to **v0.6.197**
+- Updated **mobile-page** to **v0.0.4**
+- Updated **modal** to **v0.0.163**
+- Updated **model-selector** to **v0.0.87**
+- Updated **navigation-sidebar** to **v0.0.132**
+- Updated **plan** to **v0.0.88**
+- Updated **prompt-input** to **v0.0.91**
+- Updated **prompt-message** to **v0.0.90**
+- Updated **scroll-view** to **v0.5.190**
+- Updated **search-input** to **v0.1.200**
+- Updated **select** to **v0.6.200**
+- Updated **switch** to **v0.5.197**
+- Updated **tag** to **v0.0.187**
+- Updated **terminal** to **v0.0.88**
+- Updated **text-area** to **v0.1.199**
+- Updated **time-picker** to **v0.0.185**
+- Updated **tool** to **v0.0.88**
+- Updated **trace** to **v0.0.88**
+
 ## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.11) (12/27/2026)
 
 ### Bug Fixes
