@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Progress
 
+## [0.5.175](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.175) (12/26/2026)
+
+### Bug Fixes
+
+- **monorepo:** Make text areas and progress bars work on native ([2afaca0c8](https://github.com/storm-software/cyclone-ui/commit/2afaca0c8))
+
 ## [0.5.167](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.167) (12/18/2026)
 
 ### Bug Fixes

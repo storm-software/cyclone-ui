@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Nextjs
 
+## [0.0.166](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.166) (12/26/2026)
+
+### Updated Dependencies
+
+- Updated **text-area** to **v0.1.195**
+
 ## [0.0.165](https://github.com/storm-software/cyclone-ui/releases/tag/nextjs%400.0.165) (12/26/2026)
 
 ### Updated Dependencies
