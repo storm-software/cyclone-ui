@@ -4651,6 +4651,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/mobile-page",
+      jsx: ["MobilePage"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/modal",
       jsx: ["Modal"],
       roles: []

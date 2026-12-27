@@ -226,6 +226,7 @@
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
+        "@cyclone-ui/mobile-page",
         "@cyclone-ui/modal",
         "@cyclone-ui/model-selector",
         "@cyclone-ui/navigation-sidebar",
@@ -1168,6 +1169,7 @@
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
+        "@cyclone-ui/mobile-page",
         "@cyclone-ui/modal",
         "@cyclone-ui/navigation-sidebar",
         "@cyclone-ui/popover",
@@ -2038,6 +2040,7 @@
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
+        "@cyclone-ui/mobile-page",
         "@cyclone-ui/modal",
         "@cyclone-ui/navigation-sidebar",
         "@cyclone-ui/next-button",
@@ -2458,6 +2461,11 @@
         {
           "path": "components/file-picker/src/FilePicker.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "components/file-picker/src/pickNativeFiles.ts",
+          "type": "registry:file",
+          "target": "components/file-picker/src/pickNativeFiles.ts"
         },
         {
           "path": "components/file-picker/src/useDropZone.ts",
@@ -4497,6 +4505,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/CycloneUI.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Database.tsx",
           "type": "registry:component"
         },
@@ -6069,6 +6081,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/Mindctl.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/MindMap.tsx",
           "type": "registry:component"
         },
@@ -6581,6 +6597,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/PowerPlant.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Powershell.tsx",
           "type": "registry:component"
         },
@@ -6694,6 +6714,10 @@
         },
         {
           "path": "components/icons/src/icons/Railway.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Razorwind.tsx",
           "type": "registry:component"
         },
         {
@@ -6909,6 +6933,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/ShellShock.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Shimmer.tsx",
           "type": "registry:component"
         },
@@ -6978,6 +7006,10 @@
         },
         {
           "path": "components/icons/src/icons/Soundcloud.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/icons/Sourcebook.tsx",
           "type": "registry:component"
         },
         {
@@ -8338,6 +8370,32 @@
       ]
     },
     {
+      "name": "@cyclone-ui/mobile-page",
+      "type": "registry:component",
+      "title": "@cyclone-ui/mobile-page",
+      "description": "A phone screen template with compound parts (MobilePage.Header, MobilePage.BackButton, MobilePage.Icon, MobilePage.Title, MobilePage.Actions, MobilePage.Content, MobilePage.Footer). The header and footer use the floating surface and cover the status bar and the bottom safe area. Blocks such as Notifications and EmailClient show the page's Back button in their own header when they are inside one.",
+      "dependencies": ["@tamagui/core@3.3.2", "@tamagui/web@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.11",
+        "@tamagui/get-font-sized@3.3.2",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/scroll-view"
+      ],
+      "files": [
+        {
+          "path": "components/mobile-page/src/MobilePage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/modal",
       "type": "registry:component",
       "title": "@cyclone-ui/modal",
@@ -8570,6 +8628,7 @@
         "@cyclone-ui/button",
         "@cyclone-ui/empty",
         "@cyclone-ui/icons",
+        "@cyclone-ui/mobile-page",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/toggle",
         "@cyclone-ui/toggle-group"

@@ -1667,6 +1667,10 @@
       "import": "./dist/icons/CustomerService2.mjs",
       "require": "./dist/icons/CustomerService2.cjs"
     },
+    "./icons/CycloneUI": {
+      "import": "./dist/icons/CycloneUI.mjs",
+      "require": "./dist/icons/CycloneUI.cjs"
+    },
     "./icons/Database": {
       "import": "./dist/icons/Database.mjs",
       "require": "./dist/icons/Database.cjs"
@@ -3239,6 +3243,10 @@
       "import": "./dist/icons/MicrosoftWord.mjs",
       "require": "./dist/icons/MicrosoftWord.cjs"
     },
+    "./icons/Mindctl": {
+      "import": "./dist/icons/Mindctl.mjs",
+      "require": "./dist/icons/Mindctl.cjs"
+    },
     "./icons/MindMap": {
       "import": "./dist/icons/MindMap.mjs",
       "require": "./dist/icons/MindMap.cjs"
@@ -3751,6 +3759,10 @@
       "import": "./dist/icons/Power.mjs",
       "require": "./dist/icons/Power.cjs"
     },
+    "./icons/PowerPlant": {
+      "import": "./dist/icons/PowerPlant.mjs",
+      "require": "./dist/icons/PowerPlant.cjs"
+    },
     "./icons/Powershell": {
       "import": "./dist/icons/Powershell.mjs",
       "require": "./dist/icons/Powershell.cjs"
@@ -3866,6 +3878,10 @@
     "./icons/Railway": {
       "import": "./dist/icons/Railway.mjs",
       "require": "./dist/icons/Railway.cjs"
+    },
+    "./icons/Razorwind": {
+      "import": "./dist/icons/Razorwind.mjs",
+      "require": "./dist/icons/Razorwind.cjs"
     },
     "./icons/Reactjs": {
       "import": "./dist/icons/Reactjs.mjs",
@@ -4079,6 +4095,10 @@
       "import": "./dist/icons/ShareVariant.mjs",
       "require": "./dist/icons/ShareVariant.cjs"
     },
+    "./icons/ShellShock": {
+      "import": "./dist/icons/ShellShock.mjs",
+      "require": "./dist/icons/ShellShock.cjs"
+    },
     "./icons/Shimmer": {
       "import": "./dist/icons/Shimmer.mjs",
       "require": "./dist/icons/Shimmer.cjs"
@@ -4150,6 +4170,10 @@
     "./icons/Soundcloud": {
       "import": "./dist/icons/Soundcloud.mjs",
       "require": "./dist/icons/Soundcloud.cjs"
+    },
+    "./icons/Sourcebook": {
+      "import": "./dist/icons/Sourcebook.mjs",
+      "require": "./dist/icons/Sourcebook.cjs"
     },
     "./icons/Sparkle": {
       "import": "./dist/icons/Sparkle.mjs",

@@ -206,6 +206,7 @@ const toPascalCase = (name: string) =>
 
 /** Asset names whose component name is not the PascalCase of the file name. */
 const COMPONENT_NAMES: Record<string, string> = {
+  "cyclone-ui": "CycloneUI",
   openai: "OpenAI",
   "openai-alt": "OpenAIAlt"
 };

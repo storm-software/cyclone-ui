@@ -124,7 +124,7 @@ const ThreadRow = ({
           {thread.title}
         </BodyText>
         <View flexDirection="row" alignItems="center" gap="lg">
-          <ThemedIcon size={20}>{agent.icon}</ThemedIcon>
+          <ThemedIcon size={18}>{agent.icon}</ThemedIcon>
           <BodyText
             render="span"
             size="xs"

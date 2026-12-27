@@ -40,17 +40,17 @@ export const ClaudeCode = createIcon("ClaudeCode", {
         {
           type: "path",
           props: {
-            d: "M19.313 10.781h2.437v2.438h-2.437v2.437h-1.219v2.438H16.875v-2.438h-1.219v2.438H14.438v-2.438H9.563v2.438H8.344v-2.438H7.125v2.438H5.906v-2.438H4.688v-2.437H2.25v-2.438h2.438v-4.875h14.625Zm-12.188 0h1.219v-2.437H7.125Zm8.531 0H16.875v-2.437h-1.219z",
+            d: "M21 9.5h3v4h-3v4h-1.5v4H18v-4h-1.5v4H15v-4H9v4H7.5v-4H6v4H4.5v-4H3v-4H0v-4h3v-7h18ZM6 9.5h1.5V6H6Zm10.5 0H18V6h-1.5z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 0.75,
-            strokeDasharray: 79
+            strokeDasharray: 110
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [79, 0],
+              values: [110, 0],
               freeze: true
             },
             {
@@ -86,17 +86,17 @@ export const ClaudeCode = createIcon("ClaudeCode", {
         {
           type: "path",
           props: {
-            d: "M19.313 10.781h2.437v2.438h-2.437v2.437h-1.219v2.438H16.875v-2.438h-1.219v2.438H14.438v-2.438H9.563v2.438H8.344v-2.438H7.125v2.438H5.906v-2.438H4.688v-2.437H2.25v-2.438h2.438v-4.875h14.625Zm-12.188 0h1.219v-2.437H7.125Zm8.531 0H16.875v-2.437h-1.219z",
+            d: "M21 9.5h3v4h-3v4h-1.5v4H18v-4h-1.5v4H15v-4H9v4H7.5v-4H6v4H4.5v-4H3v-4H0v-4h3v-7h18ZM6 9.5h1.5V6H6Zm10.5 0H18V6h-1.5z",
             fill: "currentColor",
             fillOpacity: 0,
             strokeWidth: 1,
-            strokeDasharray: 79
+            strokeDasharray: 110
           },
           animations: [
             {
               prop: "strokeDashoffset",
               dur: 0.6,
-              values: [79, 0],
+              values: [110, 0],
               freeze: true
             },
             {

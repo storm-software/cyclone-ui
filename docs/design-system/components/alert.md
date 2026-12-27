@@ -68,7 +68,7 @@ import { Alert } from "@cyclone-ui/alert";
 | `Alert`                 | A Tamagui `YStack` that holds a [Container](./container.md) with the `floating` variant, no border, and hidden overflow | The frame. It fades and scales in on mount, and out when it is dismissed. It applies the `type` theme to its parts. |
 | `Alert.Icon`            | A `ThemeableIcon` in a round `floating` background, next to an accent stripe (a Tamagui `View` in the `primary` color) | The status icon. The stripe slides in from the left on mount. Pass children to use a custom icon. |
 | `Alert.Content`         | A Tamagui `YStack` | A vertical stack for the text. It fills the free width. |
-| `Alert.Content.Heading` | `HeadingMediumText` as `<h3>` | The heading, in the `primary` color of the `type` theme. |
+| `Alert.Content.Heading` | `HeadingMediumText` as `<h3>` | The heading, in the `primary` color of the `type` theme. Without text, it shows a [default heading](#alertcontentheading). |
 | `Alert.Content.Body`    | `BodyText` as `<p>`, in the `base` theme | The body text. |
 | `Alert.Content.Details` | A ghost, borderless [Collapsible](./collapsible.md) | Optional. A small "Show details" / "Hide details" toggle with a plus / minus `AccordionToggle` icon, in the `type` color, centered at the bottom of the content. Its children expand above it, under the body. A string child is rendered as `Alert.Content.Body`. |
 | `Alert.Close`           | A circular ghost [Button](./button.md) (`<button role="button">`) with an X icon and `tooltip="Dismiss"` | Dismisses the alert. Pass children to replace the icon. It also has `Text` and `Icon` parts. |
@@ -77,13 +77,14 @@ import { Alert } from "@cyclone-ui/alert";
 
 ## Examples
 
-The examples are the stories in [`Alert.stories.tsx`](../../../components/alert/src/Alert.stories.tsx). Each story renders all the parts, with the heading "Alert Heading" and a sample body.
+The examples are the stories in [`Alert.stories.tsx`](../../../components/alert/src/Alert.stories.tsx). Most stories render all the parts, with the heading "Alert Heading" and a sample body.
 
 | Stories | What they show |
 | ------- | -------------- |
 | `Base` | An alert without `type`. The icon comes from the current theme. |
 | `Brand`, `Danger`, `Warning`, `Info`, `Success`, `Discovery` | Each `type`. Each type changes the icon, the heading color, and the stripe color. |
 | `CustomIcon` | A `QuestionCircle` icon as the children of `Alert.Icon`. |
+| `DefaultHeading` | Alerts without heading text. Its play function checks the default headings. |
 | `WithDetails` | A `danger` alert with `Alert.Content.Details`. Its play function opens and closes the details. |
 
 ## Props
@@ -105,6 +106,10 @@ It accepts the props of [Container](./container.md) except `variant`, plus the p
 ### `Alert.Icon`
 
 If you pass no children, the icon comes from the theme (`getIconByTheme`). If the theme has no icon, a warning circle is used.
+
+### `Alert.Content.Heading`
+
+If you pass no children, the heading names the type: "Danger", "Warning", "Info", "Success", or "Discovery". For `base` and `brand` it is "Notice". Without `type`, the current theme is used. `Alert.Content` also adds this heading when its first child is `Alert.Content.Body`. Write your own heading when you can say what happened.
 
 ### `Alert.Content.Details`
 

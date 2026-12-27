@@ -250,39 +250,35 @@ const AlertIcon = createStyledHOC(
   }
 );
 
-const AlertContent = createStyledHOC(
-  YStack,
-  ({ children, ...props }, forwardedRef) => {
-    return (
-      <YStack
-        ref={forwardedRef}
-        flex={1}
-        gap="xxs"
-        {...props}
-        paddingVertical="3xl">
-        {children}
-      </YStack>
-    );
-  },
-  {
-    displayName: "Alert.Content"
-  }
-);
-
 const AlertHeading = styled(HeadingMediumText, {
   displayName: "AlertHeading",
   color: "primary"
 });
 
+const HEADING_LABELS = {
+  danger: "Danger",
+  warning: "Warning",
+  info: "Info",
+  success: "Success",
+  discovery: "Discovery"
+};
+
+// Matches on part of the name, like `getIconByTheme`, so it also accepts a full
+// theme name. `base` and `brand` have no status to name.
+const getDefaultHeading = (theme: string) =>
+  Object.entries(HEADING_LABELS).find(([type]) => theme.includes(type))?.[1] ??
+  "Notice";
+
 const AlertHeadingImpl = createStyledHOC(
   AlertHeading,
   ({ children, ...props }, forwardedRef) => {
+    const theme = useThemeName();
     const { type } = AlertContext.useStyledContext();
 
     return (
       <Theme name={type ?? "base"}>
         <AlertHeading ref={forwardedRef} {...props}>
-          {children}
+          {children || getDefaultHeading(type ?? theme)}
         </AlertHeading>
       </Theme>
     );
@@ -311,6 +307,32 @@ const AlertBodyImpl = createStyledHOC(
   },
   {
     displayName: "Alert.Content.Body"
+  }
+);
+
+const AlertContent = createStyledHOC(
+  YStack,
+  ({ children, ...props }, forwardedRef) => {
+    // Only when the body comes first, so a heading inside a wrapper component
+    // or fragment doesn't get a second one above it.
+    const first = Children.toArray(children)[0];
+    const missingHeading =
+      isValidElement(first) && first.type === AlertBodyImpl;
+
+    return (
+      <YStack
+        ref={forwardedRef}
+        flex={1}
+        gap="xxs"
+        {...props}
+        paddingVertical="3xl">
+        {missingHeading && <AlertHeadingImpl />}
+        {children}
+      </YStack>
+    );
+  },
+  {
+    displayName: "Alert.Content"
   }
 );
 

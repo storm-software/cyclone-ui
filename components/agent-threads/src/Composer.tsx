@@ -483,7 +483,7 @@ export const ThreadComposer = ({
   const stop =
     working && onStop ? (
       <ActionButton
-        icon={<Square />}
+        icon={<Square variant="bold" />}
         paddingHorizontal={FOOTER_PADDING}
         onAction={() => onStop(thread)}>
         Stop

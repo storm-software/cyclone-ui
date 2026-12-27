@@ -152,10 +152,24 @@ export const WithoutSeparators: Story = {
     ).toBeNull();
 
     // The highlight covers the whole row, so adjacent rows touch.
-    const highlight = copy.firstElementChild!.getBoundingClientRect();
-    const row = copy.getBoundingClientRect();
+    const middle = copy.nextElementSibling!;
+    const highlight = middle.firstElementChild!.getBoundingClientRect();
+    const row = middle.getBoundingClientRect();
     await expect(highlight.height).toBeCloseTo(row.height, 0);
     await expect(highlight.width).toBeCloseTo(row.width, 0);
+
+    // The first and last highlights also fill the menu's vertical padding (a
+    // small-screen sheet has none: they end with the list).
+    const list = copy.closest("[data-context-menu-list]")!;
+    const last = list.lastElementChild!.firstElementChild!;
+    const bounds = list.getBoundingClientRect();
+    await expect(
+      copy.firstElementChild!.getBoundingClientRect().top
+    ).toBeCloseTo(bounds.top, 0);
+    await expect(last.getBoundingClientRect().bottom).toBeCloseTo(
+      bounds.bottom,
+      0
+    );
   }
 };
 

@@ -108,7 +108,9 @@ const EffortMenu = (props: ModelSelectorProps) => {
         setEffort(value);
         props.onValueChange?.(value);
       }}>
-      <ModelSelector.Trigger label="Effort">{current.name}</ModelSelector.Trigger>
+      <ModelSelector.Trigger label="Effort">
+        {current.name}
+      </ModelSelector.Trigger>
       <ModelSelector.Content>
         <ModelSelector.Group heading="Effort">
           {EFFORTS.map(item => (
@@ -181,7 +183,21 @@ export const Base: Story = {
 };
 
 export const Open: Story = {
-  args: { defaultOpen: true }
+  args: { defaultOpen: true },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const color = (text: string) =>
+      getComputedStyle(body.getByText(text)).color;
+
+    // The selected model's description is `subtle-active`, the rest
+    // `subtle-inactive`.
+    await body.findByText("Best for multi-step work");
+    await waitFor(async () =>
+      expect(color("Fast and affordable")).not.toBe(
+        color("Best for multi-step work")
+      )
+    );
+  }
 };
 
 export const Effort: Story = {
