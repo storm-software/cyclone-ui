@@ -181,9 +181,12 @@
       ],
       "registryDependencies": [
         "@cyclone-ui/agent-approval",
+        "@cyclone-ui/body-text",
         "@cyclone-ui/empty",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
+        "@cyclone-ui/mobile-page",
+        "@cyclone-ui/scroll-view",
         "@cyclone-ui/tag"
       ],
       "files": [
@@ -9578,6 +9581,7 @@
         "@cyclone-ui/form",
         "@cyclone-ui/icons",
         "@cyclone-ui/input",
+        "@cyclone-ui/mobile-page",
         "@cyclone-ui/modal",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/text-area",

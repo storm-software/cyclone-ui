@@ -16,7 +16,12 @@
 
  ------------------------------------------------------------------- */
 
-import { getScheduleDays, layoutScheduleDay, stepScheduleDate } from "./utils";
+import {
+  formatScheduleMonth,
+  getScheduleDays,
+  layoutScheduleDay,
+  stepScheduleDate
+} from "./utils";
 
 const at = (time: string) => new Date(`2026-06-10T${time}:00`);
 const event = (id: string, start: string, end: string) => ({
@@ -34,6 +39,20 @@ describe("getScheduleDays", () => {
     expect(getScheduleDays("2026-06-14T09:00:00", "week")[0]!.getDate()).toBe(
       8
     );
+  });
+});
+
+describe("formatScheduleMonth", () => {
+  it("names the month, or both months of a week across two", () => {
+    expect(
+      formatScheduleMonth(getScheduleDays(at("12:00"), "week"), "en-US")
+    ).toBe("Jun 2026");
+    expect(
+      formatScheduleMonth(
+        getScheduleDays("2026-06-30T09:00:00", "week"),
+        "en-US"
+      )
+    ).toBe("Jun 2026 – Jul 2026");
   });
 });
 

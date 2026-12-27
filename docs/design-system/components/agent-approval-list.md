@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `AgentApprovalList.tsx`. The CLI writes it to `<path>/agent-approval-list/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Agent Approval](./agent-approval.md), [Empty](./empty.md), [Icons](../icons/index.md), and [Tag](./tag.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Agent Approval](./agent-approval.md), [Body Text](./body-text.md), [Empty](./empty.md), [Icons](../icons/index.md), [Mobile Page](./mobile-page.md), [Scroll View](./scroll-view.md), and [Tag](./tag.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -89,6 +89,24 @@ The component doesn't change the requests. Update `requests` from the callbacks,
 
 See [Agent Approval](./agent-approval.md#statuses-risk-and-times) for how a row shows its status, risk, and times.
 
+### A decision that didn't go through
+
+`errors` maps a request's `id` to why its decision failed. The message shows under that request, as an alert, until you clear it.
+
+```tsx
+<AgentApprovalList
+  requests={requests}
+  errors={{ refund: "Couldn't reach the agent's machine. Try again." }}
+  onApprove={approve}
+/>
+```
+
+### Height, and on a phone
+
+The requests scroll once the list has a height: give it `maxHeight`, or `flex={1}` in a column that has one.
+
+Directly inside a [Mobile Page](./mobile-page.md), the list is the page: its header is the page's header, with the Back button, an icon, the title, and the waiting count. Give the list `flex={1}`. The `InMobilePage` story shows it.
+
 ## Anatomy
 
 | Part | Renders | Purpose |
@@ -102,6 +120,7 @@ See [Agent Approval](./agent-approval.md#statuses-risk-and-times) for how a row 
 - The list is named with `title`, "Approvals" by default.
 - Each row is an [Agent Approval](./agent-approval.md#accessibility), a button that expands its details.
 - The waiting count is a `status` live region, so screen readers announce it when a decision changes it.
+- An `errors` message is an `alert`, so screen readers announce it when it appears.
 
 ## Examples
 
@@ -112,6 +131,7 @@ The examples are the stories in [`AgentApprovalList.stories.tsx`](../../../compo
 | `Base` | Eight requests: three pending, and one each approved, auto-approved, rejected, skipped, and expired. The play function checks the count and the expanded first request, shows its request, approves it (which opens the next pending request), rejects the next, and expands a decided request to check its decision and reason. |
 | `ReadOnly` | The same requests without callbacks: pending requests show their details and "Waiting for a decision." |
 | `Empty` | No requests: the empty state. |
+| `InMobilePage` | Inside a [Mobile Page](./mobile-page.md) on a phone, with an `errors` message under the first request. The play function checks the page header and the message, that the requests scroll, and presses Back. |
 
 ## Props
 
@@ -123,6 +143,7 @@ The examples are the stories in [`AgentApprovalList.stories.tsx`](../../../compo
 | `title` | `string` | `"Approvals"` | The heading, and the list's name. |
 | `onApprove` | `(request: AgentApprovalRequest) => void` | None | Adds an Approve button to expanded pending requests. |
 | `onReject` | `(request: AgentApprovalRequest) => void` | None | Adds a Reject button to expanded pending requests. |
+| `errors` | `Record<string, string \| undefined>` | None | Why a decision didn't go through, by request `id`. The message shows under its request. |
 
 The `AgentApprovalRequest` type comes from [Agent Approval](./agent-approval.md#agentapprovalrequest). The package also exports the `AgentApprovalListProps` type.
 

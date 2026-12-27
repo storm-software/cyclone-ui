@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import { Download, Share } from "@cyclone-ui/icons";
+import { MobilePage } from "@cyclone-ui/mobile-page";
 import { TopographicBackground } from "@cyclone-ui/topographic-background";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -382,4 +383,69 @@ export const HeaderActions: Story = {
 export const FullScreen: Story = {
   args: { fullScreen: true },
   parameters: { layout: "fullscreen" }
+};
+
+const back = fn();
+const fullDate = (day: Date) =>
+  new Intl.DateTimeFormat(undefined, { dateStyle: "full" }).format(day);
+
+/**
+ * Directly inside a `MobilePage` on a phone: the header is one row that
+ * starts with the page's Back button, the view starts on Day, and the week's
+ * days above the grid pick the day.
+ */
+export const InMobilePage: Story = {
+  args: { fullScreen: true },
+  parameters: { layout: "fullscreen" },
+  globals: { viewport: { value: "mobile2" } },
+  render: args => (
+    <View height="100dvh">
+      <MobilePage onBack={back} insets={{ top: 32, bottom: 24 }}>
+        <Schedule {...args} flex={1} />
+      </MobilePage>
+    </View>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const day = (offset: number) =>
+      canvas.getByRole("button", { name: fullDate(addDays(monday, offset)) });
+    const middle = (name: string) => {
+      const box = (
+        canvas.getByRole("button", { name }) as unknown as {
+          getBoundingClientRect: () => { top: number; height: number };
+        }
+      ).getBoundingClientRect();
+
+      return Math.round(box.top + box.height / 2);
+    };
+
+    // A phone starts on Day view, with the date picked among the weekdays.
+    await waitFor(async () =>
+      expect(day(0)).toHaveAttribute("aria-pressed", "true")
+    );
+    // The header is one row.
+    await expect(middle("Back")).toBe(middle("New"));
+
+    // The weekdays pick the day.
+    await userEvent.click(day(2));
+    await expect(day(2)).toHaveAttribute("aria-pressed", "true");
+    await expect(day(0)).toHaveAttribute("aria-pressed", "false");
+
+    // The buttons at their ends page the week.
+    await userEvent.click(canvas.getByRole("button", { name: "Next week" }));
+    await expect(day(9)).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Previous week" })
+    );
+
+    // One button names the view and switches it.
+    await userEvent.click(canvas.getByRole("button", { name: "Day view" }));
+    await expect(
+      canvas.getByRole("button", { name: "Week view" })
+    ).toBeVisible();
+    await expect(day(2)).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }));
+    await expect(back).toHaveBeenCalledOnce();
+  }
 };

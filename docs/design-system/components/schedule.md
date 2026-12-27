@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `Schedule.tsx`, `ScheduleEventDrawer.tsx`, `ScheduleEventModal.tsx` and `utils.ts`. The CLI writes them to `<path>/schedule/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Date Picker](./date-picker.md), [Drawer](./drawer.md), [Field](./field.md), [File Picker](./file-picker.md), [File Viewer Dialog](./file-viewer-dialog.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Scroll View](./scroll-view.md), [Tag Picker](./tag-picker.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Date Picker](./date-picker.md), [Drawer](./drawer.md), [Field](./field.md), [File Picker](./file-picker.md), [File Viewer Dialog](./file-viewer-dialog.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Mobile Page](./mobile-page.md), [Modal](./modal.md), [Scroll View](./scroll-view.md), [Tag Picker](./tag-picker.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core` and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -141,7 +141,17 @@ Add your own header buttons as children. `Schedule.HeaderAction` is a small ghos
 </Schedule>
 ```
 
-`utils.ts` exports the date and layout functions the component uses: `getScheduleDays`, `stepScheduleDate`, `formatScheduleRange`, and `layoutScheduleDay`.
+`utils.ts` exports the date and layout functions the component uses: `getScheduleDays`, `stepScheduleDate`, `formatScheduleRange`, `formatScheduleMonth`, and `layoutScheduleDay`.
+
+### On a phone
+
+Under the `sm` breakpoint the schedule changes to fit:
+
+- The header is one row: the month, Today, a button that names the view and switches it, and New as an icon.
+- The view starts on Day, unless you set `view` or `defaultView`.
+- The week's days stay above the grid in both views. In the Day view they pick the day, and the one shown is underlined. A Saturday or Sunday that is shown is among them, even without `weekends`. Previous week and Next week sit at the ends of that row.
+
+Directly inside a [Mobile Page](./mobile-page.md), the header is the page's header: it takes the page's `floating` color and starts with the Back button and a calendar icon. Give the schedule `fullScreen` and `flex={1}`. The `InMobilePage` story shows it.
 
 ## Anatomy
 
@@ -161,6 +171,7 @@ Add your own header buttons as children. `Schedule.HeaderAction` is a small ghos
 
 - The dates in the header are in a polite live region, so screen readers announce them after Previous, Next, or Today.
 - Previous and Next are named for the view, for example "Previous week", and the day headers in the Week view are buttons named with the full date.
+- On a phone the day headers are buttons in both views, pressed (`aria-pressed`) for the day shown, and the view button is named for the view it shows, such as "Day view".
 - Each day column is a group named with its full date. Each event is a button named with its title and its start and end times. Enter or Space opens its details drawer.
 - When the New or Edit appointment form opens, focus moves to the Name field. A field with an error shows its message after it loses focus or when the form is submitted.
 - The Duration presets are a toggle group named "Duration".
@@ -182,6 +193,7 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `ChromeColor` | The header on `sunken`. |
 | `HeaderActions` | Export and Share `Schedule.HeaderAction` children. The play function presses Export. |
 | `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
+| `InMobilePage` | Inside a [Mobile Page](./mobile-page.md) on a phone. The play function checks the one-row header and the Day view, picks a day, pages the week, switches the view, and presses Back. |
 
 ## Props
 
@@ -196,7 +208,7 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `defaultDate` | `Date \| string \| number` | Today | The initial date when uncontrolled. |
 | `onDateChange` | `(date: Date) => void` | None | Called with the new date. |
 | `view` | `"day" \| "week"` | None | Setting it makes the view controlled. |
-| `defaultView` | `"day" \| "week"` | `"week"` | The initial view when uncontrolled. |
+| `defaultView` | `"day" \| "week"` | `"week"`, or `"day"` on a phone | The initial view when uncontrolled. |
 | `onViewChange` | `(view: "day" \| "week") => void` | None | Called with the new view. |
 | `startHour` | `number` | `0` | The first hour on the rail. |
 | `endHour` | `number` | `24` | The hour the day ends, after the last one on the rail. |
@@ -204,7 +216,7 @@ The examples are the stories in [`Schedule.stories.tsx`](../../../components/sch
 | `weekends` | `boolean` | `false` | Shows Saturday and Sunday. |
 | `onEventPress` | `(event: ScheduleEvent) => void` | None | Called when an event is pressed, as its details drawer opens. |
 | `locale` | `string` | The browser's | The locale for dates and times. |
-| `chromeColor` | `string` | `"elevated"` | The header's color. A color token or a CSS color. |
+| `chromeColor` | `string` | `"elevated"` | The header's color. A color token or a CSS color. Inside a [Mobile Page](./mobile-page.md) it defaults to `floating`, the page's header color. |
 | `chromeBackground` | `ReactNode` | None | Drawn behind the header, over `chromeColor`. |
 | `children` | `ReactNode` | None | Custom header actions, such as `Schedule.HeaderAction`s, before the Day/Week switch. |
 | `fullScreen` | `boolean` | `false` | Fills the page edge to edge, without the outer border and rounded corners. |

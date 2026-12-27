@@ -179,9 +179,12 @@ A queue of the changes an AI agent asks to make: how many wait for a decision, a
 ### Dependencies
 
 - `@cyclone-ui/agent-approval`: `workspace:*`
+- `@cyclone-ui/body-text`: `workspace:*`
 - `@cyclone-ui/empty`: `workspace:*`
 - `@cyclone-ui/heading-text`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
+- `@cyclone-ui/mobile-page`: `workspace:*`
+- `@cyclone-ui/scroll-view`: `workspace:*`
 - `@cyclone-ui/tag`: `workspace:*`
 - `@tamagui/core`: `catalog:`
 
@@ -5998,6 +6001,7 @@ A large week calendar with an hour rail. Events are blocks sized to their times,
 - `@cyclone-ui/form`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
 - `@cyclone-ui/input`: `workspace:*`
+- `@cyclone-ui/mobile-page`: `workspace:*`
 - `@cyclone-ui/modal`: `workspace:*`
 - `@cyclone-ui/scroll-view`: `workspace:*`
 - `@cyclone-ui/state`: `workspace:*`

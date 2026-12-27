@@ -21,14 +21,15 @@
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
-import { ChevronLeft, ChevronRight, Plus } from "@cyclone-ui/icons";
+import { Calendar, ChevronLeft, ChevronRight, Plus } from "@cyclone-ui/icons";
+import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { ClientFileResult } from "@cyclone-ui/state";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { UserPickerUser } from "@cyclone-ui/user-picker";
 import type { ViewProps } from "@tamagui/core";
-import { isWeb, View, withStaticProperties } from "@tamagui/core";
+import { isWeb, useMedia, View, withStaticProperties } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -41,6 +42,7 @@ import type {
 } from "./utils";
 import {
   formatDateRange,
+  formatScheduleMonth,
   formatScheduleRange,
   getScheduleDays,
   isSameDay,
@@ -90,7 +92,7 @@ export interface ScheduleProps extends ViewProps {
   onDateChange?: (date: Date) => void;
   /** Shows one day or its week. Makes the view controlled. */
   view?: ScheduleView;
-  /** @defaultValue "week" */
+  /** @defaultValue "week", or "day" on a phone-width screen */
   defaultView?: ScheduleView;
   onViewChange?: (view: ScheduleView) => void;
   /**
@@ -132,7 +134,7 @@ export interface ScheduleProps extends ViewProps {
    * The color of the chrome: the header around the grid. A color token or a
    * CSS color.
    *
-   * @defaultValue "elevated"
+   * @defaultValue "elevated", or "floating" directly inside a `MobilePage`
    */
   chromeColor?: string;
   /**
@@ -159,6 +161,8 @@ const NO_EVENTS: ScheduleEvent[] = [];
 
 const HOUR_HEIGHT = 56;
 const RAIL_WIDTH = 56;
+// On a phone, the Next week button's column at the end of the weekdays.
+const END_WIDTH = 44;
 // Room above the first hour for its label.
 const GRID_INSET = 12;
 // Event blocks shorter than this show the time beside the title.
@@ -291,7 +295,7 @@ const ScheduleRoot = ({
   defaultDate,
   onDateChange,
   view: viewProp,
-  defaultView = "week",
+  defaultView,
   onViewChange,
   startHour = 0,
   endHour = 24,
@@ -300,12 +304,16 @@ const ScheduleRoot = ({
   onEventPress,
   locale,
   users,
-  chromeColor = "elevated",
+  chromeColor: chromeColorProp,
   chromeBackground,
   fullScreen = false,
   children,
   ...props
 }: ScheduleProps) => {
+  // Its header is the page's, in the page header's color.
+  const page = useMobilePage();
+  const chromeColor = chromeColorProp ?? (page ? "floating" : "elevated");
+  const phone = useMedia()["max-sm"] ?? false;
   const [events, setEvents] = useControllableState({
     prop: eventsProp,
     defaultProp: defaultEvents,
@@ -316,11 +324,13 @@ const ScheduleRoot = ({
     defaultProp: defaultDate === undefined ? undefined! : new Date(defaultDate),
     onChange: onDateChange
   });
-  const [view, setView] = useControllableState({
+  const [chosenView, setView] = useControllableState<ScheduleView>({
     prop: viewProp,
-    defaultProp: defaultView,
+    defaultProp: defaultView!,
     onChange: onViewChange
   });
+  // A phone fits one day; until a view is chosen, it follows the width.
+  const view = chosenView ?? (phone ? "day" : "week");
   const [details, setDetails] = useState<ScheduleEvent>();
   const [detailsOpen, setDetailsOpen] = useState(false);
   const openDetails = (event: ScheduleEvent) => {
@@ -347,6 +357,14 @@ const ScheduleRoot = ({
 
   const shown = date ?? now;
   const days = getScheduleDays(shown, view, weekends);
+  // A phone lists the week above the grid in both views: in Day view it
+  // picks the day, and the buttons at its ends page it.
+  // A Saturday or Sunday shown is among them, even without `weekends`.
+  const strip = phone
+    ? getScheduleDays(shown, "week", weekends || shown.getDay() % 6 === 0)
+    : days;
+  const paging = phone ? "week" : view;
+  const gutter = phone && view === "week" ? END_WIDTH : 0;
   const hours = Array.from(
     { length: endHour - startHour },
     (_, index) => startHour + index
@@ -358,7 +376,30 @@ const ScheduleRoot = ({
   const hour = new Intl.DateTimeFormat(locale, { hour: "numeric" });
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
   const fullDate = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
-  const unit = view === "week" ? "week" : "day";
+  const step = (direction: 1 | -1) =>
+    setDate(stepScheduleDate(shown, paging, direction, weekends));
+  const previous = (
+    <ScheduleHeaderAction label={`Previous ${paging}`} onPress={() => step(-1)}>
+      <ChevronLeft />
+    </ScheduleHeaderAction>
+  );
+  const next = (
+    <ScheduleHeaderAction label={`Next ${paging}`} onPress={() => step(1)}>
+      <ChevronRight />
+    </ScheduleHeaderAction>
+  );
+  const today = (
+    <Button
+      variant="outlined"
+      size="sm"
+      flexGrow={0}
+      flexShrink={0}
+      marginLeft={phone ? 0 : "md"}
+      onPress={() => setDate(new Date())}>
+      <Button.Text>Today</Button.Text>
+    </Button>
+  );
+  const other = VIEWS.find(item => item.value !== view)!;
   const nowTop =
     (now.getHours() + now.getMinutes() / 60 - startHour) /
     (endHour - startHour);
@@ -392,81 +433,95 @@ const ScheduleRoot = ({
       <View
         render="header"
         flexDirection="row"
-        flexWrap="wrap"
+        flexWrap={phone ? "nowrap" : "wrap"}
         alignItems="center"
-        gap="3xl"
+        gap={phone ? "xl" : "3xl"}
         flexShrink={0}
         paddingHorizontal="4xl"
         paddingVertical="3xl"
         borderBottomWidth={1}
         borderBottomColor="hairline">
-        <View flexDirection="row" alignItems="center" gap="2xl">
-          <View flexDirection="row" alignItems="center" gap="md">
-            <ScheduleHeaderAction
-              label={`Previous ${unit}`}
-              onPress={() =>
-                setDate(stepScheduleDate(shown, view, -1, weekends))
-              }>
-              <ChevronLeft />
-            </ScheduleHeaderAction>
-            <ScheduleHeaderAction
-              label={`Next ${unit}`}
-              onPress={() =>
-                setDate(stepScheduleDate(shown, view, 1, weekends))
-              }>
-              <ChevronRight />
-            </ScheduleHeaderAction>
+        <MobilePage.BackButton />
+        {page ? (
+          <MobilePage.Icon>
+            <Calendar />
+          </MobilePage.Icon>
+        ) : null}
+        {phone ? null : (
+          <View flexDirection="row" alignItems="center" gap="2xl">
+            <View flexDirection="row" alignItems="center" gap="md">
+              {previous}
+              {next}
+            </View>
+            {today}
           </View>
-          <Button
-            variant="outlined"
-            size="sm"
-            flexGrow={0}
-            marginLeft="md"
-            onPress={() => setDate(new Date())}>
-            <Button.Text>Today</Button.Text>
-          </Button>
-        </View>
+        )}
         <BodyText
           render="h2"
           size="md"
           color="emphasis"
           fontWeight="medium"
           flex={1}
-          minWidth={160}
+          minWidth={phone ? 0 : 160}
+          numberOfLines={phone ? 1 : undefined}
           aria-live="polite">
-          {formatScheduleRange(days, locale)}
+          {phone
+            ? formatScheduleMonth(strip, locale)
+            : formatScheduleRange(days, locale)}
         </BodyText>
         {children ? (
           <View flexDirection="row" alignItems="center" gap="md">
             {children}
           </View>
         ) : null}
-        <ToggleGroup
-          aria-label="View"
-          size="sm"
-          variant="quaternary"
-          allowEmpty={false}
-          value={view}
-          onValueChange={value => setView(value as ScheduleView)}>
-          {VIEWS.map(item => (
-            <ToggleGroup.Item key={item.value} value={item.value}>
-              {(pressed: boolean) => (
-                <ToggleText textSize="sm" active={pressed}>
-                  {item.label}
-                </ToggleText>
-              )}
-            </ToggleGroup.Item>
-          ))}
-        </ToggleGroup>
+        {phone ? today : null}
+        {phone ? (
+          // Two views fit one button: it names the view and switches it.
+          <Button
+            aria-label={`${VIEWS.find(item => item.value === view)!.label} view`}
+            tooltip={`Show the ${other.value}`}
+            variant="ghost"
+            size="sm"
+            flexGrow={0}
+            flexShrink={0}
+            onPress={() => setView(other.value)}>
+            <Button.Text>
+              {VIEWS.find(item => item.value === view)!.label}
+            </Button.Text>
+          </Button>
+        ) : (
+          <ToggleGroup
+            aria-label="View"
+            size="sm"
+            variant="quaternary"
+            allowEmpty={false}
+            value={view}
+            onValueChange={value => setView(value as ScheduleView)}>
+            {VIEWS.map(item => (
+              <ToggleGroup.Item key={item.value} value={item.value}>
+                {(pressed: boolean) => (
+                  <ToggleText textSize="sm" active={pressed}>
+                    {item.label}
+                  </ToggleText>
+                )}
+              </ToggleGroup.Item>
+            ))}
+          </ToggleGroup>
+        )}
         <ScheduleEventModal
           defaultDate={days.find(day => isSameDay(day, now)) ?? days[0]}
           onSave={event => setEvents([...events, event])}
           users={users}>
-          <Button variant="primary" size="sm" flexGrow={0}>
+          <Button
+            variant="primary"
+            size="sm"
+            flexGrow={0}
+            flexShrink={0}
+            {...(phone && { "aria-label": "New", circular: true })}>
             <Button.Icon>
               <Plus variant="bold" />
             </Button.Icon>
-            <Button.Text>New</Button.Text>
+            {phone ? null : <Button.Text>New</Button.Text>}
           </Button>
         </ScheduleEventModal>
       </View>
@@ -483,29 +538,44 @@ const ScheduleRoot = ({
           position="sticky native:relative"
           top={0}
           zIndex={2}
-          paddingLeft={RAIL_WIDTH}
+          paddingLeft={phone ? 0 : RAIL_WIDTH}
           borderBottomWidth={1}
           borderBottomColor="hairline"
           backgroundColor="surface">
-          {days.map(day => {
+          {phone ? (
+            <View
+              width={RAIL_WIDTH}
+              alignItems="center"
+              justifyContent="center">
+              {previous}
+            </View>
+          ) : null}
+          {strip.map(day => {
             const today = isSameDay(day, now);
+            const selected = view === "day" && isSameDay(day, shown);
 
             return (
               <View
                 key={day.toDateString()}
                 flex={1}
                 minWidth={0}
-                flexDirection="row"
+                flexDirection={phone ? "column" : "row"}
                 alignItems="center"
                 justifyContent="center"
-                gap="md"
+                gap={phone ? "xs" : "md"}
                 paddingVertical="lg"
                 backgroundColor="transparent"
-                {...(view === "week" &&
+                {...((phone || view === "week") &&
                   pressable(() => {
                     setDate(day);
                     setView("day");
-                  }, fullDate.format(day)))}>
+                  }, fullDate.format(day)))}
+                // The day shown, where the weekdays pick it.
+                {...(phone && {
+                  "aria-pressed": selected,
+                  borderBottomWidth: 2,
+                  borderBottomColor: selected ? "primary" : "transparent"
+                })}>
                 <BodyText size="xs" color="subtle">
                   {weekday.format(day)}
                 </BodyText>
@@ -525,12 +595,19 @@ const ScheduleRoot = ({
               </View>
             );
           })}
+          {phone ? (
+            <View width={END_WIDTH} alignItems="center" justifyContent="center">
+              {next}
+            </View>
+          ) : null}
         </View>
         <View
           flexDirection="row"
           position="relative"
           height={hours.length * HOUR_HEIGHT + GRID_INSET}
-          paddingTop={GRID_INSET}>
+          paddingTop={GRID_INSET}
+          // Under the Next week button, so days line up with their weekdays.
+          paddingRight={gutter}>
           <View width={RAIL_WIDTH} flexShrink={0} position="relative">
             {hours.map((value, index) => (
               <BodyText
@@ -551,7 +628,7 @@ const ScheduleRoot = ({
               key={value}
               position="absolute"
               left={RAIL_WIDTH}
-              right={0}
+              right={gutter}
               top={GRID_INSET + (index + 1) * HOUR_HEIGHT}
               borderTopWidth={1}
               borderTopColor="hairline"
@@ -635,7 +712,10 @@ const ScheduleRoot = ({
  * timeline: events are blocks sized to their times, side by side where they
  * overlap, and a line marks the current time. The header pages between weeks
  * or days, switches the view, and opens the New appointment form, which adds
- * an event. Pressing an event opens its details in a drawer, which
+ * an event. On a phone-width screen the header is one row, the view starts
+ * on Day, and the week's days above the grid pick the day, with the buttons
+ * that page the week at their ends. Directly inside a `MobilePage` the
+ * header is the page's, with its Back button first. Pressing an event opens its details in a drawer, which
  * edits or removes it. Children are custom header actions, such as
  * `Schedule.HeaderAction`s (`ScheduleHeaderAction` in React Server
  * Components, where `Schedule.HeaderAction` is undefined).

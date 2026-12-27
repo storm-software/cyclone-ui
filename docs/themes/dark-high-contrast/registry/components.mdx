@@ -271,9 +271,12 @@ A queue of the changes an AI agent asks to make: how many wait for a decision, a
 ### Dependencies
 
 - `@cyclone-ui/agent-approval@0.0.16`
+- `@cyclone-ui/body-text@0.5.176`
 - `@cyclone-ui/empty@0.0.67`
 - `@cyclone-ui/heading-text@0.5.177`
 - `@cyclone-ui/icons@0.0.183`
+- `@cyclone-ui/mobile-page@0.0.2`
+- `@cyclone-ui/scroll-view@0.5.188`
 - `@cyclone-ui/tag@0.0.185`
 - `@tamagui/core@3.3.2`
 
@@ -285,12 +288,13 @@ A queue of the changes an AI agent asks to make: how many wait for a decision, a
 
 ### Props
 
-| Prop        | Type                                      | Default       | Required | Description                                          |
-| ----------- | ----------------------------------------- | ------------- | -------- | ---------------------------------------------------- |
-| `requests`  | `AgentApprovalRequest[]`                  | —             | Yes      | The requests, in the order to list them.             |
-| `title`     | `string`                                  | `"Approvals"` | No       | —                                                    |
-| `onApprove` | `(request: AgentApprovalRequest) => void` | —             | No       | Adds an Approve button to expanded pending requests. |
-| `onReject`  | `(request: AgentApprovalRequest) => void` | —             | No       | Adds a Reject button to expanded pending requests.   |
+| Prop        | Type                                      | Default       | Required | Description                                                                             |
+| ----------- | ----------------------------------------- | ------------- | -------- | --------------------------------------------------------------------------------------- |
+| `requests`  | `AgentApprovalRequest[]`                  | —             | Yes      | The requests, in the order to list them.                                                |
+| `title`     | `string`                                  | `"Approvals"` | No       | —                                                                                       |
+| `onApprove` | `(request: AgentApprovalRequest) => void` | —             | No       | Adds an Approve button to expanded pending requests.                                    |
+| `onReject`  | `(request: AgentApprovalRequest) => void` | —             | No       | Adds a Reject button to expanded pending requests.                                      |
+| `errors`    | `Record<string, string \| undefined>`     | —             | No       | Why a decision didn't go through, by request `id`. The message shows under its request. |
 
 ## @cyclone-ui/agent-threads
 
@@ -8213,6 +8217,7 @@ A large week calendar with an hour rail. Events are blocks sized to their times,
 - `@cyclone-ui/form@0.9.182`
 - `@cyclone-ui/icons@0.0.183`
 - `@cyclone-ui/input@0.6.195`
+- `@cyclone-ui/mobile-page@0.0.2`
 - `@cyclone-ui/modal@0.0.161`
 - `@cyclone-ui/scroll-view@0.5.188`
 - `@cyclone-ui/state@0.0.181`
@@ -8237,28 +8242,28 @@ A large week calendar with an hour rail. Events are blocks sized to their times,
 
 #### `ScheduleProps`
 
-| Prop               | Type                                | Default      | Required | Description                                                                                                                                                    |
-| ------------------ | ----------------------------------- | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `events`           | `ScheduleEvent[]`                   | —            | No       | The events. Makes the schedule controlled.                                                                                                                     |
-| `defaultEvents`    | `ScheduleEvent[]`                   | —            | No       | The initial events when uncontrolled.                                                                                                                          |
-| `onEventsChange`   | `(events: ScheduleEvent[]) => void` | —            | No       | Called with the new list when an event is added, edited or removed.                                                                                            |
-| `date`             | `ScheduleDateInput`                 | —            | No       | The day shown, or a day in the week shown. Makes the date controlled.                                                                                          |
-| `defaultDate`      | `ScheduleDateInput`                 | `Today`      | No       | The initial date when uncontrolled.                                                                                                                            |
-| `onDateChange`     | `(date: Date) => void`              | —            | No       | —                                                                                                                                                              |
-| `view`             | `ScheduleView`                      | —            | No       | Shows one day or its week. Makes the view controlled.                                                                                                          |
-| `defaultView`      | `ScheduleView`                      | `"week"`     | No       | —                                                                                                                                                              |
-| `onViewChange`     | `(view: ScheduleView) => void`      | —            | No       | —                                                                                                                                                              |
-| `startHour`        | `number`                            | `0`          | No       | The first hour on the rail.                                                                                                                                    |
-| `endHour`          | `number`                            | `24`         | No       | The hour the day ends, after the last one on the rail.                                                                                                         |
-| `scrollToHour`     | `number`                            | `8`          | No       | The hour the grid first scrolls to, when the rail is taller than the schedule.                                                                                 |
-| `weekends`         | `boolean`                           | `false`      | No       | Shows Saturday and Sunday.                                                                                                                                     |
-| `onEventPress`     | `(event: ScheduleEvent) => void`    | —            | No       | Called when an event is pressed, as its details drawer opens.                                                                                                  |
-| `locale`           | `string`                            | —            | No       | The locale for dates and times. Defaults to the browser's.                                                                                                     |
-| `users`            | `readonly UserPickerUser[]`         | —            | No       | People the appointment form's Attendees field suggests by name or address, with their avatars. The details drawer shows attendees who are one of them by name. |
-| `chromeColor`      | `string`                            | `"elevated"` | No       | The color of the chrome: the header around the grid. A color token or a CSS color.                                                                             |
-| `chromeBackground` | `ReactNode`                         | —            | No       | Drawn behind the chrome, over `chromeColor`, such as a `\<TopographicBackground />` or an SVG. It fills the schedule; the grid covers the rest.                |
-| `fullScreen`       | `boolean`                           | `false`      | No       | Fills the page edge to edge: drops the outer border and rounded corners, for a full-screen layout.                                                             |
-| `children`         | `ReactNode`                         | —            | No       | Custom header actions, such as `Schedule.HeaderAction`s, shown before the Day/Week switch.                                                                     |
+| Prop               | Type                                | Default                                                        | Required | Description                                                                                                                                                    |
+| ------------------ | ----------------------------------- | -------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `events`           | `ScheduleEvent[]`                   | —                                                              | No       | The events. Makes the schedule controlled.                                                                                                                     |
+| `defaultEvents`    | `ScheduleEvent[]`                   | —                                                              | No       | The initial events when uncontrolled.                                                                                                                          |
+| `onEventsChange`   | `(events: ScheduleEvent[]) => void` | —                                                              | No       | Called with the new list when an event is added, edited or removed.                                                                                            |
+| `date`             | `ScheduleDateInput`                 | —                                                              | No       | The day shown, or a day in the week shown. Makes the date controlled.                                                                                          |
+| `defaultDate`      | `ScheduleDateInput`                 | `Today`                                                        | No       | The initial date when uncontrolled.                                                                                                                            |
+| `onDateChange`     | `(date: Date) => void`              | —                                                              | No       | —                                                                                                                                                              |
+| `view`             | `ScheduleView`                      | —                                                              | No       | Shows one day or its week. Makes the view controlled.                                                                                                          |
+| `defaultView`      | `ScheduleView`                      | `"week", or "day" on a phone-width screen`                     | No       | —                                                                                                                                                              |
+| `onViewChange`     | `(view: ScheduleView) => void`      | —                                                              | No       | —                                                                                                                                                              |
+| `startHour`        | `number`                            | `0`                                                            | No       | The first hour on the rail.                                                                                                                                    |
+| `endHour`          | `number`                            | `24`                                                           | No       | The hour the day ends, after the last one on the rail.                                                                                                         |
+| `scrollToHour`     | `number`                            | `8`                                                            | No       | The hour the grid first scrolls to, when the rail is taller than the schedule.                                                                                 |
+| `weekends`         | `boolean`                           | `false`                                                        | No       | Shows Saturday and Sunday.                                                                                                                                     |
+| `onEventPress`     | `(event: ScheduleEvent) => void`    | —                                                              | No       | Called when an event is pressed, as its details drawer opens.                                                                                                  |
+| `locale`           | `string`                            | —                                                              | No       | The locale for dates and times. Defaults to the browser's.                                                                                                     |
+| `users`            | `readonly UserPickerUser[]`         | —                                                              | No       | People the appointment form's Attendees field suggests by name or address, with their avatars. The details drawer shows attendees who are one of them by name. |
+| `chromeColor`      | `string`                            | `` "elevated", or "floating" directly inside a `MobilePage` `` | No       | The color of the chrome: the header around the grid. A color token or a CSS color.                                                                             |
+| `chromeBackground` | `ReactNode`                         | —                                                              | No       | Drawn behind the chrome, over `chromeColor`, such as a `\<TopographicBackground />` or an SVG. It fills the schedule; the grid covers the rest.                |
+| `fullScreen`       | `boolean`                           | `false`                                                        | No       | Fills the page edge to edge: drops the outer border and rounded corners, for a full-screen layout.                                                             |
+| `children`         | `ReactNode`                         | —                                                              | No       | Custom header actions, such as `Schedule.HeaderAction`s, shown before the Day/Week switch.                                                                     |
 
 #### `ScheduleHeaderActionProps`
 
