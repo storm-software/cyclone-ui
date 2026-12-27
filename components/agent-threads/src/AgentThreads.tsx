@@ -40,6 +40,7 @@ import {
   PaneHeader,
   PaneIcon,
   resolveAgent,
+  THREAD_WIDTH,
   useAgentThreads
 } from "./parts";
 import { Requests } from "./Requests";
@@ -452,7 +453,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                   />
                   <View
                     width="100%"
-                    maxWidth={820}
+                    maxWidth={THREAD_WIDTH}
                     alignSelf="center"
                     // Native counts the open keyboard as part of the composer.
                     {...(isWeb

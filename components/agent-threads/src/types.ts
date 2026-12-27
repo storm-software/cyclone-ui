@@ -126,6 +126,11 @@ export interface AgentThreadTurn {
   duration?: number;
   /** The agent's reply. A string is shown as text that keeps its line breaks. */
   response?: ReactNode;
+  /**
+   * The reply as plain text or Markdown, for its Copy button. Pass it when
+   * `response` isn't a string.
+   */
+  responseText?: string;
   /** The files the turn changed. */
   changes?: AgentThreadFileChange[];
   /**

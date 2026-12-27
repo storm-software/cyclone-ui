@@ -277,6 +277,12 @@ export const ChangeCount = ({
   </View>
 );
 
+/** The most a thread's messages and composer widen to. */
+export const THREAD_WIDTH = 960;
+
+/** Tighter than a button's own padding, so the composer's footer fits a line. */
+export const FOOTER_PADDING = "2xl";
+
 /** The model, effort, permission and plan mode menus. */
 export const SettingsMenus = ({
   settings,
@@ -307,7 +313,9 @@ export const SettingsMenus = ({
 
   return (
     <>
-      <ThemedIcon color="ink">{icon}</ThemedIcon>
+      <ThemedIcon size={24} color="ink">
+        {icon}
+      </ThemedIcon>
       <ModelSelector
         size="sm"
         value={`${settings.agent}:${settings.model}`}
@@ -317,6 +325,7 @@ export const SettingsMenus = ({
             onChange?.(changeModel(settings, next.agent, next.option.id));
         }}>
         <ModelSelector.Trigger
+          paddingHorizontal={FOOTER_PADDING}
           disabled={isDisabled}
           aria-label={`Model: ${name}, ${modelName}`}>
           {modelName}
@@ -344,7 +353,10 @@ export const SettingsMenus = ({
           size="sm"
           value={settings.effort}
           onValueChange={value => onChange?.({ ...settings, effort: value })}>
-          <ModelSelector.Trigger label="Effort" disabled={isDisabled}>
+          <ModelSelector.Trigger
+            label="Effort"
+            paddingHorizontal={FOOTER_PADDING}
+            disabled={isDisabled}>
             {effort?.name ?? "Default"}
           </ModelSelector.Trigger>
           <ModelSelector.Content>
@@ -371,6 +383,7 @@ export const SettingsMenus = ({
           })
         }>
         <ModelSelector.Trigger
+          paddingHorizontal={FOOTER_PADDING}
           disabled={isDisabled}
           aria-label={`Permissions: ${PERMISSIONS[settings.permission].name}`}>
           {PERMISSIONS[settings.permission].name}
@@ -391,6 +404,7 @@ export const SettingsMenus = ({
       <Button
         variant={settings.plan ? "tertiary" : "ghost"}
         size="sm"
+        paddingHorizontal={FOOTER_PADDING}
         flexGrow={0}
         disabled={isDisabled}
         aria-pressed={settings.plan}
