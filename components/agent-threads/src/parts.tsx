@@ -18,6 +18,7 @@
 
 "use client";
 
+import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
@@ -31,7 +32,11 @@ import {
 } from "@cyclone-ui/icons";
 import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { ModelSelector } from "@cyclone-ui/model-selector";
-import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
+import type {
+  PromptInputFile,
+  PromptInputMessage
+} from "@cyclone-ui/prompt-input";
+import { PromptMessage } from "@cyclone-ui/prompt-message";
 import type { ViewProps } from "@tamagui/core";
 import { Text, View } from "@tamagui/core";
 import { useGetThemedIcon } from "@tamagui/helpers-tamagui";
@@ -275,6 +280,36 @@ export const ChangeCount = ({
       −{deletions}
     </BodyText>
   </View>
+);
+
+/** The person's message: its files, and its text in a box as wide as the thread. */
+export const Prompt = ({
+  text,
+  files
+}: {
+  text: string;
+  files?: PromptInputFile[];
+}) => (
+  <>
+    {files?.length ? (
+      <View flexDirection="row" flexWrap="wrap" gap="lg" alignSelf="flex-start">
+        {files.map(file => (
+          <Attachment
+            key={file.url}
+            uri={file.url}
+            name={file.filename ?? "Attachment"}
+            mimeType={file.mediaType}
+            unsafe={file.unsafe}
+          />
+        ))}
+      </View>
+    ) : null}
+    {text ? (
+      <PromptMessage.Content alignSelf="stretch" maxWidth="100%">
+        {text}
+      </PromptMessage.Content>
+    ) : null}
+  </>
 );
 
 /** The most a thread's messages and composer widen to. */

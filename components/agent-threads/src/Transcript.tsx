@@ -18,20 +18,21 @@
 
 "use client";
 
-import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Chat } from "@cyclone-ui/chat";
 import { Empty } from "@cyclone-ui/empty";
-import { BackupRestore, Diff, ForkRight } from "@cyclone-ui/icons";
+import { BackupRestore, Diff, ForkRight, Loading } from "@cyclone-ui/icons";
 import { Modal } from "@cyclone-ui/modal";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 import { Trace } from "@cyclone-ui/trace";
-import { isWeb, View } from "@tamagui/core";
+import { isWeb } from "@tamagui/core";
 import { useState } from "react";
+import { QueuedMessages } from "./Composer";
 import {
   ActionButton,
   ChangeCount,
+  Prompt,
   THREAD_WIDTH,
   useAgentThreads
 } from "./parts";
@@ -93,7 +94,7 @@ const RewindDialog = ({
   );
 };
 
-/** The agent's work: open while it goes on, then under "Worked for 20s". */
+/** The agent's work: all of it while it goes on, then under "Worked for 20s". */
 const Activity = ({
   turn,
   working
@@ -101,26 +102,17 @@ const Activity = ({
   turn: AgentThreadTurn;
   working: boolean;
 }) =>
-  turn.activity == null ? (
-    working ? (
-      <Trace.Line status="running">
-        <Trace.Title>Working</Trace.Title>
-      </Trace.Line>
-    ) : null
+  turn.activity == null ? null : working ? (
+    <Trace>{turn.activity}</Trace>
   ) : (
     <Trace>
-      <Trace.Collapsible
-        // Folds once the turn ends.
-        key={working ? "working" : "done"}
-        defaultOpen={working}>
+      <Trace.Collapsible>
         <Trace.Collapsible.Trigger>
-          <Trace.Line status={working ? "running" : undefined}>
+          <Trace.Line>
             <Trace.Title>
-              {working
-                ? "Working"
-                : turn.duration === undefined
-                  ? "Worked"
-                  : `Worked for ${formatDuration(turn.duration)}`}
+              {turn.duration === undefined
+                ? "Worked"
+                : `Worked for ${formatDuration(turn.duration)}`}
             </Trace.Title>
           </Trace.Line>
         </Trace.Collapsible.Trigger>
@@ -130,6 +122,16 @@ const Activity = ({
       </Trace.Collapsible>
     </Trace>
   );
+
+/** Shows that the agent is at work, under what it has done so far. */
+const Thinking = () => (
+  <Trace.Line status="running">
+    <Trace.Icon color="primary">
+      <Loading />
+    </Trace.Icon>
+    <Trace.Title size="sm">Thinking...</Trace.Title>
+  </Trace.Line>
+);
 
 /** The thread's turns: each message, the agent's work, its reply and changes. */
 export const Transcript = ({
@@ -147,7 +149,7 @@ export const Transcript = ({
 
   return (
     <Chat minHeight={isWeb ? 120 : 0}>
-      {thread.turns.length === 0 ? (
+      {thread.turns.length === 0 && !thread.queue?.length ? (
         <Chat.EmptyState>
           <Empty.Header>
             <Empty.Title>{thread.title}</Empty.Title>
@@ -181,20 +183,7 @@ export const Transcript = ({
             return (
               <Chat.Item key={turn.id} scrollAnchor={true} gap="4xl">
                 <PromptMessage from="user">
-                  {turn.files?.length ? (
-                    <View flexDirection="row" flexWrap="wrap" gap="lg">
-                      {turn.files.map(file => (
-                        <Attachment
-                          key={file.url}
-                          uri={file.url}
-                          name={file.filename ?? "Attachment"}
-                          mimeType={file.mediaType}
-                          unsafe={file.unsafe}
-                        />
-                      ))}
-                    </View>
-                  ) : null}
-                  <PromptMessage.Content>{turn.prompt}</PromptMessage.Content>
+                  <Prompt text={turn.prompt} files={turn.files} />
                   <PromptMessage.Actions>
                     <PromptMessage.Copy value={turn.prompt} />
                     {/* The files change under the agent while it works. */}
@@ -259,6 +248,7 @@ export const Transcript = ({
                     ) : null}
                   </Button>
                 ) : null}
+                {running ? <Thinking /> : null}
               </Chat.Item>
             );
           })}
@@ -267,6 +257,7 @@ export const Transcript = ({
               The last turn failed. Send a message to try again.
             </BodyText>
           ) : null}
+          <QueuedMessages thread={thread} />
         </Chat.Content>
       )}
       <Chat.ScrollButton />

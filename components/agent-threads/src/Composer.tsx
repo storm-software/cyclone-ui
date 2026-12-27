@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Close, Edit, List, Send, Square } from "@cyclone-ui/icons";
+import { Close, Edit, Square } from "@cyclone-ui/icons";
 import { InputValue } from "@cyclone-ui/input/InputValue";
 import type {
   PromptInputFile,
@@ -31,7 +31,8 @@ import {
   useKeyboardOverlap,
   usePromptInput
 } from "@cyclone-ui/prompt-input";
-import { Queue } from "@cyclone-ui/queue";
+import { PromptMessage } from "@cyclone-ui/prompt-message";
+import { Trace } from "@cyclone-ui/trace";
 import type { TamaguiElement } from "@tamagui/core";
 import { isWeb, View } from "@tamagui/core";
 import type { KeyboardEvent, ReactNode, RefObject } from "react";
@@ -40,7 +41,7 @@ import { Keyboard } from "react-native";
 import { CompletionTextarea } from "./CompletionTextarea";
 import {
   ActionButton,
-  FOOTER_PADDING,
+  Prompt,
   resolveAgent,
   SettingsMenus,
   useAgentThreads
@@ -91,8 +92,7 @@ interface ComposerBodyProps {
   placeholder: string;
   /** The menus in the footer. */
   tools: ReactNode;
-  /** The buttons before the send button. */
-  actions?: ReactNode;
+  /** Whether Ctrl+Enter adds the message to the turn in progress. */
   canSteer: boolean;
   /** The send button's tooltip. */
   sendLabel: string;
@@ -107,12 +107,12 @@ const ComposerBody = ({
   steerRef,
   placeholder,
   tools,
-  actions,
   canSteer,
   sendLabel,
   destination
 }: ComposerBodyProps) => {
-  const { canSend, submit } = usePromptInput();
+  const { isWaiting, submit } = usePromptInput();
+  const submitLabel = isWaiting ? "Stop" : sendLabel;
   const steer = async () => {
     steerRef.current = true;
     try {
@@ -154,21 +154,8 @@ const ComposerBody = ({
           alignItems="center"
           gap="lg"
           marginLeft="auto">
-          {actions}
-          {canSteer ? (
-            <Button
-              variant="quaternary"
-              size="sm"
-              flexGrow={0}
-              paddingHorizontal={FOOTER_PADDING}
-              disabled={!canSend}
-              tooltip="Add to the current turn (Ctrl+Enter)"
-              onPress={() => void steer()}>
-              <Button.Text>Steer</Button.Text>
-            </Button>
-          ) : null}
           <PromptInput.Microphone />
-          <PromptInput.Submit tooltip={sendLabel} aria-label={sendLabel} />
+          <PromptInput.Submit tooltip={submitLabel} aria-label={submitLabel} />
         </View>
       </PromptInput.Footer>
     </>
@@ -190,7 +177,7 @@ export const Composer = ({
   files,
   onFilesRestored,
   header,
-  actions,
+  onStop,
   canSteer = false,
   sendLabel = "Send"
 }: {
@@ -210,7 +197,11 @@ export const Composer = ({
   onFilesRestored?: () => void;
   /** A row above the text box. */
   header?: ReactNode;
-  actions?: ReactNode;
+  /**
+   * Stops the turn in progress. While set, the send button does so until
+   * something is typed.
+   */
+  onStop?: () => void;
   canSteer?: boolean;
   sendLabel?: string;
 }) => {
@@ -223,6 +214,9 @@ export const Composer = ({
       value={value}
       onValueChange={onValueChange}
       onTranscribe={onTranscribe}
+      status={onStop ? "streaming" : "ready"}
+      onStop={onStop}
+      canQueue={true}
       onSubmit={async message => {
         if (!(await onSend(message, steerRef.current))) {
           // A rejected submit keeps the message in the text box.
@@ -235,7 +229,6 @@ export const Composer = ({
         destination={{ agent: settings.agent, projectId, thread }}
         steerRef={steerRef}
         placeholder={placeholder}
-        actions={actions}
         canSteer={canSteer}
         sendLabel={sendLabel}
         tools={
@@ -281,7 +274,7 @@ const QueuedMessageEditor = ({
   return (
     <View
       ref={rootRef}
-      flex={1}
+      width="100%"
       minWidth={0}
       gap="lg"
       paddingVertical="md"
@@ -334,8 +327,8 @@ const QueuedMessageEditor = ({
   );
 };
 
-/** The messages that wait for the turn in progress to end. */
-const QueuedMessages = ({ thread }: { thread: AgentThread }) => {
+/** The messages that wait for the turn in progress to end, under the turns. */
+export const QueuedMessages = ({ thread }: { thread: AgentThread }) => {
   const { props, run, addToDraft } = useAgentThreads();
   const { onQueuedSteer, onQueuedEdit, onQueuedRemove } = props;
   const [editing, setEditing] = useState<{
@@ -356,6 +349,19 @@ const QueuedMessages = ({ thread }: { thread: AgentThread }) => {
     }
   }, [addToDraft, editing, sent, thread.id]);
 
+  // A message that is added to the queue scrolls into view, as a new turn does.
+  const groupRef = useRef<TamaguiElement>(null);
+  const count = thread.queue?.length ?? 0;
+  const countRef = useRef(count);
+  useEffect(() => {
+    if (isWeb && count > countRef.current) {
+      (groupRef.current as HTMLElement | null)?.scrollIntoView({
+        block: "end"
+      });
+    }
+    countRef.current = count;
+  }, [count]);
+
   const startEditing = (message: AgentThreadQueuedMessage) => {
     const start = () => setEditing({ message, text: message.text });
     if (isWeb || !Keyboard.isVisible()) {
@@ -373,93 +379,93 @@ const QueuedMessages = ({ thread }: { thread: AgentThread }) => {
   };
 
   return thread.queue?.length ? (
-    <View role="group" aria-label="Queued messages" paddingHorizontal="xl">
-      <Queue>
-        <Queue.Section>
-          <Queue.SectionTrigger>
-            <Queue.SectionLabel
-              count={thread.queue.length}
-              label="queued"
-              icon={<List />}
+    <View ref={groupRef} role="group" aria-label="Queued messages" gap="4xl">
+      {thread.queue.map(message =>
+        onQueuedEdit && message.id === editing?.message.id ? (
+          <QueuedMessageEditor
+            key={message.id}
+            message={message}
+            text={editing.text}
+            onTextChange={text => setEditing({ message, text })}
+            onSave={() =>
+              run(() => onQueuedEdit(thread, message, editing.text.trim()))
+            }
+            onClose={() => setEditing(undefined)}
+          />
+        ) : (
+          <PromptMessage key={message.id} from="user">
+            <Prompt
+              text={
+                message.text || (message.files?.length ? "" : "Attached files")
+              }
+              files={message.files}
             />
-          </Queue.SectionTrigger>
-          <Queue.SectionContent>
-            <Queue.List>
-              {thread.queue.map(message =>
-                onQueuedEdit && message.id === editing?.message.id ? (
-                  <Queue.Item key={message.id} width="100%">
-                    <QueuedMessageEditor
-                      message={message}
-                      text={editing.text}
-                      onTextChange={text => setEditing({ message, text })}
-                      onSave={() =>
-                        run(() =>
-                          onQueuedEdit(thread, message, editing.text.trim())
-                        )
-                      }
-                      onClose={() => setEditing(undefined)}
-                    />
-                  </Queue.Item>
-                ) : (
-                  <Queue.Item key={message.id} width="100%">
-                    <Queue.ItemIndicator />
-                    <Queue.ItemContent flexGrow={1}>
-                      {message.text || "Attached files"}
-                    </Queue.ItemContent>
-                    <Queue.ItemActions>
-                      {onQueuedSteer &&
-                      canSteer &&
-                      thread.status === "working" ? (
-                        <Queue.ItemAction
-                          tooltip="Steer now"
-                          aria-label={`Steer now: ${message.text}`}
-                          onPress={() =>
-                            void run(() => onQueuedSteer(thread, message))
-                          }>
-                          <Send />
-                        </Queue.ItemAction>
-                      ) : null}
-                      {onQueuedEdit || onQueuedRemove ? (
-                        <Queue.ItemAction
-                          tooltip="Edit"
-                          aria-label={`Edit: ${message.text}`}
-                          onPress={() => {
-                            if (onQueuedEdit) {
-                              startEditing(message);
-
-                              return;
-                            }
-                            void run(async () => {
-                              await onQueuedRemove?.(thread, message);
-                              addToDraft(thread.id, message);
-                            });
-                          }}>
-                          <Edit />
-                        </Queue.ItemAction>
-                      ) : null}
-                      {onQueuedRemove ? (
-                        <Queue.ItemAction
-                          tooltip="Remove"
-                          aria-label={`Remove: ${message.text}`}
-                          onPress={() =>
-                            void run(() => onQueuedRemove(thread, message))
-                          }>
-                          <Close />
-                        </Queue.ItemAction>
-                      ) : null}
-                    </Queue.ItemActions>
-                  </Queue.Item>
-                )
+            <View
+              flexDirection="row"
+              alignItems="center"
+              justifyContent="space-between"
+              gap="lg"
+              width="100%">
+              {onQueuedSteer && canSteer && thread.status === "working" ? (
+                <Trace.Button
+                  flexShrink={1}
+                  aria-label={`This message is queued. Click to steer it instead: ${message.text}`}
+                  onPress={() =>
+                    void run(() => onQueuedSteer(thread, message))
+                  }>
+                  <Trace.Line>
+                    <Trace.Title
+                      // Wraps on a phone, where it doesn't fit on one line.
+                      numberOfLines={undefined}
+                      color="subtle group-hover/trace:emphasis">
+                      This message is queued. Click to steer it instead
+                    </Trace.Title>
+                  </Trace.Line>
+                </Trace.Button>
+              ) : (
+                <BodyText size="xs" color="subtle">
+                  This message is queued
+                </BodyText>
               )}
-            </Queue.List>
-          </Queue.SectionContent>
-        </Queue.Section>
-      </Queue>
+              <PromptMessage.Actions>
+                {onQueuedEdit || onQueuedRemove ? (
+                  <PromptMessage.Action
+                    tooltip="Edit"
+                    label={`Edit: ${message.text}`}
+                    onPress={() => {
+                      if (onQueuedEdit) {
+                        startEditing(message);
+
+                        return;
+                      }
+                      void run(async () => {
+                        await onQueuedRemove?.(thread, message);
+                        addToDraft(thread.id, message);
+                      });
+                    }}>
+                    <Edit />
+                  </PromptMessage.Action>
+                ) : null}
+                {onQueuedRemove ? (
+                  <PromptMessage.Action
+                    tooltip="Remove"
+                    label={`Remove: ${message.text}`}
+                    onPress={() =>
+                      void run(() => onQueuedRemove(thread, message))
+                    }>
+                    <Close />
+                  </PromptMessage.Action>
+                ) : null}
+              </PromptMessage.Actions>
+            </View>
+          </PromptMessage>
+        )
+      )}
     </View>
   ) : null;
 };
 
-/** An open thread's queue and message box. */
+/** An open thread's message box. */
 export const ThreadComposer = ({
   thread,
   value,
@@ -480,15 +486,6 @@ export const ThreadComposer = ({
   const working = thread.status === "working";
   const project = projects?.find(item => item.id === thread.projectId);
   const device = devices?.find(item => item.id === project?.deviceId);
-  const stop =
-    working && onStop ? (
-      <ActionButton
-        icon={<Square variant="bold" />}
-        paddingHorizontal={FOOTER_PADDING}
-        onAction={() => onStop(thread)}>
-        Stop
-      </ActionButton>
-    ) : null;
 
   if (device && device.status !== "online") {
     return (
@@ -499,45 +496,51 @@ export const ThreadComposer = ({
       </BodyText>
     );
   }
-  if (!onSend) return stop;
+  if (!onSend) {
+    // Without a message box to stop it from.
+    return working && onStop ? (
+      <ActionButton
+        icon={<Square variant="bold" />}
+        onAction={() => onStop(thread)}>
+        Stop
+      </ActionButton>
+    ) : null;
+  }
 
   return (
-    <>
-      <QueuedMessages key={`${thread.id}:queue`} thread={thread} />
-      <Composer
-        // Each thread keeps its own attached files.
-        key={thread.id}
-        label={`Message ${agent.name}`}
-        placeholder={
-          working ? "Queue a message for the next turn" : "Ask for anything"
-        }
-        value={value}
-        onValueChange={onValueChange}
-        projectId={thread.projectId}
-        thread={thread}
-        files={files}
-        onFilesRestored={onFilesRestored}
-        settings={thread.settings}
-        onSettingsChange={
-          onSettingsChange
-            ? settings => void run(() => onSettingsChange(thread, settings))
-            : undefined
-        }
-        // A thread stays with the agent that knows its history.
-        agents={agent.agent ? [agent.agent] : []}
-        actions={stop}
-        canSteer={working && agent.canSteer}
-        sendLabel={working ? "Queue" : "Send"}
-        onSend={(message, steer) => {
-          const delivery: AgentThreadDelivery = !working
-            ? "start"
-            : steer
-              ? "steer"
-              : "queue";
+    <Composer
+      // Each thread keeps its own attached files.
+      key={thread.id}
+      label={`Message ${agent.name}`}
+      placeholder={working ? "Queue another message…" : "Ask for anything"}
+      value={value}
+      onValueChange={onValueChange}
+      projectId={thread.projectId}
+      thread={thread}
+      files={files}
+      onFilesRestored={onFilesRestored}
+      settings={thread.settings}
+      onSettingsChange={
+        onSettingsChange
+          ? settings => void run(() => onSettingsChange(thread, settings))
+          : undefined
+      }
+      // A thread stays with the agent that knows its history.
+      agents={agent.agent ? [agent.agent] : []}
+      onStop={
+        working && onStop ? () => void run(() => onStop(thread)) : undefined
+      }
+      canSteer={working && agent.canSteer}
+      sendLabel={working ? "Queue" : "Send"}
+      onSend={(message, steer) => {
+        const delivery: AgentThreadDelivery = !working
+          ? "start"
+          : steer
+            ? "steer"
+            : "queue";
 
-          return run(() => onSend(thread, message, delivery));
-        }}
-      />
-    </>
+        return run(() => onSend(thread, message, delivery));
+      }}
+    />
   );
 };

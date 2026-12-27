@@ -41,7 +41,6 @@
     "@cyclone-ui/plan": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
     "@cyclone-ui/prompt-message": "workspace:*",
-    "@cyclone-ui/queue": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/search-input": "workspace:*",
     "@cyclone-ui/select": "workspace:*",

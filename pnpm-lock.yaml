@@ -1533,9 +1533,6 @@ importers:
       '@cyclone-ui/prompt-message':
         specifier: workspace:*
         version: link:../prompt-message
-      '@cyclone-ui/queue':
-        specifier: workspace:*
-        version: link:../queue
       '@cyclone-ui/scroll-view':
         specifier: workspace:*
         version: link:../scroll-view

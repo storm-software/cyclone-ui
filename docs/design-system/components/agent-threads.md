@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `AgentThreads.tsx`, `Changes.tsx`, `CompletionTextarea.tsx`, `Composer.tsx`, `Devices.tsx`, `NewThread.tsx`, `Requests.tsx`, `Schedules.tsx`, `Sidebar.tsx`, `TerminalPanel.tsx`, `ThreadMenu.tsx`, `Transcript.tsx`, `parts.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/agent-threads/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Plan](./plan.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Queue](./queue.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
+- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Plan](./plan.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/helpers-tamagui`, and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -97,7 +97,9 @@ Needs you is listed first, then Pinned, Active, Working, Snoozed, Settled, and A
 
 ### Sending while the agent works
 
-`onSend` says how to deliver a message. `start` begins a turn. While `status` is `working`, Enter sends `queue`, which waits for the turn to end, and Steer or Ctrl+Enter sends `steer`, which joins it. Steer shows only for agents that support it: Claude Code, Codex, and agents with `canSteer`.
+`onSend` says how to deliver a message. `start` begins a turn. While `status` is `working`, Enter or the send button sends `queue`, which waits for the turn to end, and Ctrl+Enter sends `steer`, which joins it.
+
+While the agent works, "Thinking..." with a loader shows under the turn. With `onStop`, the send button stops the turn while the composer is empty, and sends again once something is typed or attached. Queued messages show under the thinking line, and with `onQueuedSteer`, pressing the text under one steers it into the current turn. Only agents that support steering offer it: Claude Code, Codex, and agents with `canSteer`.
 
 With `onQueuedEdit`, a queued message is edited in its place: Enter or Save saves it, and Escape or Cancel doesn't. If it is sent in the meantime, the changed text goes to the composer. Without `onQueuedEdit`, editing removes the message with `onQueuedRemove`, and puts its text and files back in the composer.
 

@@ -74,7 +74,7 @@ An `AgentThreads` block for running coding agents side by side: a sidebar of thr
 - Menus for the model, effort and permissions, and a plan mode button
 - A sidebar that lists the threads that wait for you first, with search, and a menu to pin, settle, snooze, fork, archive or delete
 - Commands and edits to allow or deny, questions to answer, and plans to review
-- Messages that queue while the agent works, or steer the current turn, and a Stop button
+- Messages that queue under the turn while the agent works, and can be steered into it, and a send button that stops the turn while the composer is empty
 - Completion of commands, skills and files as you type
 - Unsent text and the last settings, saved across reloads if you want
 - The diff of each turn or of the whole branch, with commit, push and pull request buttons
