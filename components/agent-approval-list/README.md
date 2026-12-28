@@ -73,7 +73,8 @@ An `AgentApprovalList` queue of the changes an AI agent asks to make. Each row s
 - Rows that expand to the request's description, facts, agent and time, and its tool call behind a Show request toggle
 - Approve and Reject buttons on pending requests when you pass `onApprove` and `onReject`
 - The decision, who made it, when and why on approved, auto-approved, rejected, skipped and expired requests
-- The first pending request starts expanded, and deciding one moves on to the next
+- Pending requests first, then the latest of the others, with a See more button for older ones
+- The first pending request starts expanded, and the list moves on to the next once a decision has gone through
 
 ## Installation
 

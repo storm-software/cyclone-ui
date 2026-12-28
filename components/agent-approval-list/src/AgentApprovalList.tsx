@@ -21,6 +21,7 @@
 import type { AgentApprovalRequest } from "@cyclone-ui/agent-approval";
 import { AgentApproval } from "@cyclone-ui/agent-approval";
 import { BodyText } from "@cyclone-ui/body-text";
+import { Button } from "@cyclone-ui/button";
 import { Empty } from "@cyclone-ui/empty";
 import { Heading4Text } from "@cyclone-ui/heading-text";
 import { Inbox, Security } from "@cyclone-ui/icons";
@@ -32,7 +33,10 @@ import { View } from "@tamagui/core";
 import { useState } from "react";
 
 export interface AgentApprovalListProps extends Omit<ViewProps, "children"> {
-  /** The requests, in the order to list them. */
+  /**
+   * The requests, in any order: the list shows those that wait first, then the
+   * others, each from the newest to the oldest.
+   */
   requests: AgentApprovalRequest[];
   /** @defaultValue "Approvals" */
   title?: string;
@@ -47,13 +51,26 @@ export interface AgentApprovalListProps extends Omit<ViewProps, "children"> {
   errors?: Record<string, string | undefined>;
 }
 
+/** How many requests that don't wait show at first. */
+const SHOWN = 5;
+/** How many more each press of See more shows. */
+const MORE = 10;
+
+/** The time on a request's row. */
+const timeOf = ({ decidedAt, requestedAt }: AgentApprovalRequest) =>
+  new Date(decidedAt ?? requestedAt).getTime();
+
 /**
  * A queue of the changes an AI agent asks to make. The header counts the
  * requests that wait for a decision; each row shows a request's title, risk,
  * status and time. Pressing a row expands it to all of its details and the
  * tool call it would run, with Approve and Reject buttons while it waits, or
- * the decision, who made it, when and why once it is decided. The first
- * pending request starts expanded, and deciding one moves on to the next.
+ * the decision, who made it, when and why once it is decided.
+ *
+ * The requests that wait come first, then the latest of the others, with a
+ * See more button for older ones. The first request to wait expands by itself.
+ * One that is being decided stays expanded until `requests` says it was
+ * approved or rejected: then the list moves on to the next.
  *
  * The requests scroll when the list is given a height. Directly inside a
  * `MobilePage` the header is the page's: its Back button, an icon, the
@@ -68,12 +85,35 @@ export const AgentApprovalList = ({
   ...props
 }: AgentApprovalListProps) => {
   const page = useMobilePage();
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => {
-    const first = requests.find(request => request.status === "pending");
+  // Not `toSorted`: Hermes has none.
+  const sorted = [...requests].sort((a, b) => timeOf(b) - timeOf(a));
+  const waiting = sorted.filter(request => request.status === "pending");
+  const others = sorted.filter(request => request.status !== "pending");
+  const [shown, setShown] = useState(SHOWN);
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(
+    () => new Set()
+  );
+  const [waited, setWaited] = useState(false);
+  // Those whose Approve or Reject was pressed. A press can still fail, or wait
+  // for a passkey, so the request stays open until its status has changed.
+  const [pressed, setPressed] = useState<readonly string[]>([]);
+  const decided = pressed.filter(id => {
+    const status = requests.find(request => request.id === id)?.status;
 
-    return new Set(first ? [first.id] : []);
+    return status !== "pending" && status !== "expired" && status !== "skipped";
   });
-  const waiting = requests.filter(request => request.status === "pending");
+  // One was decided, or the first one came in: open what waits now.
+  if (decided.length > 0 || waited !== waiting.length > 0) {
+    const open = new Set(expanded);
+    for (const id of decided) open.delete(id);
+    // Not while another one is being read: it would move under the finger.
+    if (waiting[0] && !waiting.some(request => open.has(request.id))) {
+      open.add(waiting[0].id);
+    }
+    setWaited(waiting.length > 0);
+    setPressed(pressed.filter(id => !decided.includes(id)));
+    setExpanded(open);
+  }
 
   const toggle = (id: string) =>
     setExpanded(current => {
@@ -83,19 +123,10 @@ export const AgentApprovalList = ({
       return next;
     });
 
-  // Collapses the decided request and opens the next one that waits.
   const decide = (callback?: (request: AgentApprovalRequest) => void) =>
     callback &&
     ((request: AgentApprovalRequest) => {
-      const following = waiting.slice(waiting.indexOf(request) + 1);
-      const next = following[0] ?? waiting.find(item => item !== request);
-      setExpanded(current => {
-        const set = new Set(current);
-        set.delete(request.id);
-        if (next) set.add(next.id);
-
-        return set;
-      });
+      setPressed(current => [...current, request.id]);
       callback(request);
     });
 
@@ -157,7 +188,7 @@ export const AgentApprovalList = ({
             paddingHorizontal="xl"
             paddingTop={page ? "xl" : undefined}
             paddingBottom="xl">
-            {requests.map(request => (
+            {[...waiting, ...others.slice(0, shown)].map(request => (
               <View key={request.id} role="listitem">
                 <AgentApproval
                   request={request}
@@ -180,6 +211,17 @@ export const AgentApprovalList = ({
               </View>
             ))}
           </View>
+          {others.length > shown ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              flexGrow={0}
+              alignSelf="center"
+              marginBottom="xl"
+              onPress={() => setShown(shown + MORE)}>
+              <Button.Text>See more</Button.Text>
+            </Button>
+          ) : null}
         </ScrollView>
       )}
     </View>

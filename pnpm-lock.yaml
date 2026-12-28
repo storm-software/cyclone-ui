@@ -1424,6 +1424,9 @@ importers:
       '@cyclone-ui/body-text':
         specifier: workspace:*
         version: link:../body-text
+      '@cyclone-ui/button':
+        specifier: workspace:*
+        version: link:../button
       '@cyclone-ui/empty':
         specifier: workspace:*
         version: link:../empty
