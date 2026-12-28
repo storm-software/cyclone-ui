@@ -20,8 +20,8 @@ import { Button } from "@cyclone-ui/button";
 import { Link } from "@cyclone-ui/link";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
-import { Component } from "react";
 import type { ReactNode } from "react";
+import { Component } from "react";
 import { expect, within } from "storybook/test";
 import { ErrorState } from "./ErrorState";
 
@@ -47,7 +47,7 @@ export const Default: Story = {
       </ErrorState.Description>
       <ErrorState.Detail label="Error Code:">
         <Link href="#errors/ORD-1206" size="sm">
-          ORD-12064
+          ORD-1206
         </Link>
       </ErrorState.Detail>
       <ErrorState.Description>

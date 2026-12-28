@@ -73,7 +73,7 @@ A success state for the end of an in-app process, such as a submitted order: a t
 - A `title` heading at the top, announced to screen readers (`role="status"`), then an illustration: `FlagIllustration` (a flag run up its pole) by default, replaced with `illustration`, hidden with `illustration={null}`
 - Compound parts for the rest, in the order you give them: `SuccessState.Detail` (a labeled value such as an ID or a code, as a `<dl>`), `SuccessState.Description` and `SuccessState.Actions` (buttons all as wide as the widest, side by side, or stacked full width on small screens)
 - Drawn in the `success` theme, which tints the illustration, links and primary buttons; pass `theme` to change it
-- Built on `@cyclone-ui/empty`: a centered column that grows to fill its parent, with any style prop of a Tamagui `YStack` (such as `borderWidth={1}` for a dashed outline)
+- Built on `@cyclone-ui/base-state`, the layout that `SuccessState` and `ErrorState` share: a centered column that grows to fill its parent, with any style prop of a Tamagui `YStack` (such as `borderWidth={1}` for a dashed outline)
 - Flat named exports (`SuccessStateDetail`, `SuccessStateDescription`, `SuccessStateActions`) for React Server Components
 
 ## Installation

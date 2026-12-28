@@ -4254,6 +4254,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/base-state",
+      jsx: ["BaseState"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/body-text",
       jsx: ["BodyText"],
       roles: []
@@ -5159,7 +5164,14 @@ export const manifest: DesignSystemManifest = {
       roles: []
     }
   ],
-  fonts: [],
+  fonts: [
+    {
+      family: "Storm Sans"
+    },
+    {
+      family: "Storm Serif"
+    }
+  ],
   tailwind: {
     name: "cyclone-ui",
     version: "0.0.0",

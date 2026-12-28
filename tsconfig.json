@@ -565,6 +565,9 @@
       "path": "./components/empty"
     },
     {
+      "path": "./components/base-state"
+    },
+    {
       "path": "./components/error-state"
     },
     {

@@ -24,13 +24,9 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "dependencies": {
-    "@cyclone-ui/body-text": "workspace:*",
-    "@cyclone-ui/empty": "workspace:*",
-    "@cyclone-ui/heading-text": "workspace:*",
+    "@cyclone-ui/base-state": "workspace:*",
     "@cyclone-ui/illustrations": "workspace:*",
     "@tamagui/core": "catalog:"
   },

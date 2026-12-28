@@ -29,6 +29,7 @@ import { Drawer } from "@cyclone-ui/drawer";
 import { EyebrowText } from "@cyclone-ui/eyebrow-text";
 import { pickNativeFiles } from "@cyclone-ui/file-picker/pickNativeFiles";
 import { Heading3Text } from "@cyclone-ui/heading-text";
+import { formatRelativeTime } from "@cyclone-ui/helpers";
 import {
   Alert,
   ChevronDoubleUp,
@@ -44,7 +45,6 @@ import { Link } from "@cyclone-ui/link";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { Tag } from "@cyclone-ui/tag";
-import { formatRelativeTime } from "@cyclone-ui/helpers";
 import type { ColorTokens, ViewProps } from "@tamagui/core";
 import { isWeb, Text, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -298,14 +298,14 @@ const Reference = ({
           color="ink"
           fontFamily="code"
           fontWeight="medium"
-          lineHeight={1.6}>
+          lineHeight={1.25}>
           {ticketId}
         </BodyText>
       ) : null}
       {statusLabel ? (
         <Tag
           size="sm"
-          variant="outlined"
+          variant="quaternary"
           circular={true}
           aria-label={`Status: ${statusLabel}`}>
           <Tag.Text>{statusLabel}</Tag.Text>
@@ -332,9 +332,7 @@ const Section = ({
       gap="lg"
       // A section with a button lines its title up with one without.
       minHeight={32}>
-      <EyebrowText render="h3" size="sm">
-        {title}
-      </EyebrowText>
+      <EyebrowText render="h3">{title}</EyebrowText>
       {action}
     </View>
     {children}
@@ -393,12 +391,7 @@ const LinkKindIcon = ({ kind }: { kind: ChangeTicketLinkKind }) => {
 
   return (
     <Text display="flex" color="ink" role="img" aria-label={label}>
-      <Icon
-        aria-hidden={true}
-        size={16}
-        color="currentColor"
-        animated={true}
-      />
+      <Icon aria-hidden={true} size={16} color="currentColor" animated={true} />
     </Text>
   );
 };
@@ -423,7 +416,7 @@ const LinkMenu = ({
         if (link) onLink(link);
       }}>
       <ContextMenu.Trigger asChild={true}>
-        <Button variant="ghost" size="sm" flexGrow={0}>
+        <Button variant="ghost" size="xs" flexGrow={0}>
           <Button.Icon>
             <LinkIcon />
           </Button.Icon>
@@ -465,29 +458,30 @@ const LinkRow = ({
     gap="lg"
     minWidth={0}>
     <LinkKindIcon kind={link.kind} />
-    <BodyText
-      render="span"
-      size="sm"
-      color="ink"
-      fontFamily="code"
-      fontWeight="normal"
-      lineHeight={1.6}
-      flexShrink={0}>
-      {link.reference}
-    </BodyText>
+
     <View flex={1} minWidth={0}>
       {link.href ? (
-        <Link href={link.href} size="sm" numberOfLines={1}>
-          {link.title}
+        <Link
+          href={link.href}
+          size="sm"
+          numberOfLines={1}
+          flexDirection="row"
+          alignItems="center">
+          {`${link.reference} ${link.title}`}
         </Link>
       ) : (
-        <BodyText
-          size="sm"
-          color="emphasis"
-          fontWeight="semibold"
-          numberOfLines={1}>
-          {link.title}
-        </BodyText>
+        <View flexDirection="row" alignItems="center" gap="lg">
+          <BodyText render="span" size="sm" color="ink" flexShrink={0}>
+            {link.reference}
+          </BodyText>
+          <BodyText
+            size="sm"
+            color="emphasis"
+            fontWeight="normal"
+            numberOfLines={1}>
+            {link.title}
+          </BodyText>
+        </View>
       )}
     </View>
     {onUnlink ? (
@@ -495,7 +489,7 @@ const LinkRow = ({
         aria-label={`Unlink ${link.reference}`}
         tooltip={`Unlink ${link.reference}`}
         variant="ghost"
-        size="sm"
+        size="xs"
         circular={true}
         flexGrow={0}
         onPress={() => onUnlink(link)}>
@@ -582,6 +576,12 @@ const Body = ({
 
   return (
     <View gap="5xl">
+      {description ? (
+        <BodyText size="sm" color="emphasis" fontWeight="normal">
+          {description}
+        </BodyText>
+      ) : null}
+
       <View render="dl" marginVertical={0}>
         {createdAt ? (
           <Detail label="Created">
@@ -653,12 +653,6 @@ const Body = ({
         </Section>
       ) : null}
 
-      {description ? (
-        <BodyText size="sm" color="emphasis" fontWeight="normal">
-          {description}
-        </BodyText>
-      ) : null}
-
       {attachments.length > 0 || onAttach ? (
         <Section
           title="Attachments"
@@ -666,7 +660,7 @@ const Body = ({
             onAttach ? (
               <Button
                 variant="ghost"
-                size="sm"
+                size="xs"
                 flexGrow={0}
                 onPress={() => {
                   if (isWeb) {
@@ -811,7 +805,7 @@ export const ChangeTicket = ({
     <View
       render="article"
       aria-labelledby={titleId}
-      gap="5xl"
+      gap="xl"
       paddingHorizontal="5xl"
       paddingVertical="4xl"
       borderRadius="container"
@@ -819,7 +813,7 @@ export const ChangeTicket = ({
       borderColor="hairline"
       backgroundColor="elevated"
       {...props}>
-      <View render="header" gap="6xl">
+      <View render="header" gap="xl">
         <Reference ticketId={ticketId} status={status} statuses={statuses} />
         <Heading3Text id={titleId}>{title}</Heading3Text>
       </View>
@@ -866,7 +860,7 @@ export const ChangeTicketDrawer = ({
       <Drawer.Overlay />
       <Drawer.Frame
         // Typed off `Drawer.Frame`, but passed on to the dialog content.
-        {...({
+        {...{
           onOpenAutoFocus: () => {
             if (typeof document !== "undefined") {
               returnFocusRef.current = document.activeElement as HTMLElement;
@@ -886,7 +880,7 @@ export const ChangeTicketDrawer = ({
               target.focus();
             }
           }
-        })}>
+        }}>
         <Drawer.Content>
           <Drawer.Header closable={true}>
             <Reference

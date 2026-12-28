@@ -18,93 +18,25 @@
 
 "use client";
 
-import { BodyText } from "@cyclone-ui/body-text";
-import { Empty } from "@cyclone-ui/empty";
-import { FlagIllustration } from "@cyclone-ui/illustrations";
-import type { GetProps } from "@tamagui/core";
+import type {
+  BaseStateActionsProps,
+  BaseStateDescriptionProps,
+  BaseStateDetailProps,
+  BaseStateProps
+} from "@cyclone-ui/base-state";
 import {
-  createStyledHOC,
-  styled,
-  View,
-  withStaticProperties
-} from "@tamagui/core";
+  BaseState,
+  BaseStateActions,
+  BaseStateDescription,
+  BaseStateDetail
+} from "@cyclone-ui/base-state";
+import { FlagIllustration } from "@cyclone-ui/illustrations";
+import { createStyledHOC, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
-import { HeadingMediumText } from "@cyclone-ui/heading-text";
-
-/** The frame: `Empty`'s centered column, with its parts closer together. */
-const SuccessStateFrame = styled(Empty, {
-  displayName: "SuccessState",
-  gap: "4xl"
-});
-
-/** Text under the illustration, such as what happens next. */
-const SuccessStateDescription = styled(Empty.Description, {
-  displayName: "SuccessStateDescription",
-  maxWidth: 480
-});
-
-/**
- * Buttons for where to go next, all as wide as the widest: side by side and
- * hugging their content, or stacked full width on small screens (web: a CSS
- * grid of equal `1fr` tracks).
- */
-const SuccessStateActions = styled(View, {
-  displayName: "SuccessStateActions",
-  display: "grid",
-  gridAutoFlow: "column max-md:row",
-  gridAutoColumns: "1fr",
-  width: "auto max-md:100%",
-  maxWidth: "100%",
-  gap: "xl",
-  marginTop: "md"
-});
-
-const SuccessStateDetailFrame = styled(View, {
-  displayName: "SuccessStateDetail",
-  render: "dl",
-  margin: 0,
-  flexDirection: "row",
-  flexWrap: "wrap",
-  alignItems: "baseline",
-  justifyContent: "center",
-  gap: "xl"
-});
-
-export type SuccessStateDetailProps = GetProps<
-  typeof SuccessStateDetailFrame
-> & {
-  /** The name of the value, such as "Order ID:". */
-  label: ReactNode;
-};
-
-/**
- * A labeled value from the record the process made, such as an order ID. The
- * children are the value: text, or a `Link` to the record.
- */
-const SuccessStateDetail = createStyledHOC(
-  SuccessStateDetailFrame,
-  ({ label, children, ...props }: SuccessStateDetailProps, forwardedRef) => (
-    <SuccessStateDetailFrame ref={forwardedRef} {...props}>
-      <BodyText render="dt" size="sm" fontWeight="medium" margin={0}>
-        {label}
-      </BodyText>
-      <View render="dd" margin={0}>
-        {typeof children === "string" ? (
-          <BodyText size="sm" fontWeight="normal">
-            {children}
-          </BodyText>
-        ) : (
-          children
-        )}
-      </View>
-    </SuccessStateDetailFrame>
-  ),
-  { displayName: "SuccessStateDetail" }
-);
 
 export type SuccessStateProps = Omit<
-  GetProps<typeof SuccessStateFrame>,
-  "title"
+  BaseStateProps,
+  "title" | "titleRole" | "illustration"
 > & {
   /** The heading at the top, such as "Your order was submitted!". */
   title: ReactNode;
@@ -122,39 +54,41 @@ export type SuccessStateProps = Omit<
  * `success` theme; the title is announced as a status.
  */
 const SuccessStateImpl = createStyledHOC(
-  SuccessStateFrame,
+  BaseState,
   (
-    { title, illustration, children, ...props }: SuccessStateProps,
+    {
+      illustration = <FlagIllustration aria-hidden={true} maxWidth={280} />,
+      ...props
+    }: SuccessStateProps,
     forwardedRef
   ) => (
-    <SuccessStateFrame ref={forwardedRef} theme="success" {...props}>
-      <HeadingMediumText role="status">
-        {title}
-      </HeadingMediumText>
-      {illustration === undefined ? (
-        <FlagIllustration aria-hidden={true} maxWidth={280} />
-      ) : (
-        illustration
-      )}
-      {children}
-    </SuccessStateFrame>
+    <BaseState
+      ref={forwardedRef}
+      theme="success"
+      {...props}
+      titleRole="status"
+      illustration={illustration}
+    />
   ),
   { displayName: "SuccessState" }
 );
 
-export type SuccessStateDescriptionProps = GetProps<
-  typeof SuccessStateDescription
->;
-export type SuccessStateActionsProps = GetProps<typeof SuccessStateActions>;
+export type SuccessStateDetailProps = BaseStateDetailProps;
+export type SuccessStateDescriptionProps = BaseStateDescriptionProps;
+export type SuccessStateActionsProps = BaseStateActionsProps;
 
 export const SuccessState = withStaticProperties(SuccessStateImpl, {
-  Detail: SuccessStateDetail,
-  Description: SuccessStateDescription,
-  Actions: SuccessStateActions
+  Detail: BaseStateDetail,
+  Description: BaseStateDescription,
+  Actions: BaseStateActions
 });
 
 /**
  * Flat named exports for React Server Components, which cannot dot into a
  * client module.
  */
-export { SuccessStateActions, SuccessStateDescription, SuccessStateDetail };
+export {
+  BaseStateActions as SuccessStateActions,
+  BaseStateDescription as SuccessStateDescription,
+  BaseStateDetail as SuccessStateDetail
+};
