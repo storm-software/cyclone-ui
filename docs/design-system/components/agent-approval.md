@@ -27,7 +27,7 @@ pnpm install
 ```
 
 - **Files:** `AgentApproval.tsx` and `utils.ts`. The CLI writes them to `<path>/agent-approval/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Code Block](./code-block.md), [Container](./container.md), [Copy Button](./copy-button.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Scroll View](./scroll-view.md), [Tag](./tag.md), [Terminal](./terminal.md), and [Trace](./trace.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Code Block](./code-block.md), [Container](./container.md), [Copy Button](./copy-button.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Tag](./tag.md), [Terminal](./terminal.md), and [Trace](./trace.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -71,7 +71,7 @@ The component doesn't change the request. Update `request` from the callbacks, f
 - Risk shows as a badge after the title: Low risk in the subtle color, Medium risk in `warning`, and High risk in `danger`.
 - A row starts with `decidedAt` when the request has one, otherwise `requestedAt`, and the label refreshes every minute. The time hides on small screens, and the risk badge moves under the title.
 
-The details scroll inside their panel when they are taller than 360px, or wider than it, such as a long id that can't wrap. The buttons or the decision stay in view under it.
+The details wrap and show whole, so the panel grows with them. To limit a long part of the `description`, put it in a [Scroll View](./scroll-view.md) with a `maxHeight`.
 
 `utils.ts` exports the helpers the component uses: `formatApprovalTime(date, now?)` and `formatApprovalDateTime(date)`.
 
@@ -80,7 +80,7 @@ The details scroll inside their panel when they are taller than 360px, or wider 
 | Part | Renders | Purpose |
 | --- | --- | --- |
 | Row | A button: a chevron, a `<time>`, the title, the risk [Tag](./tag.md), and the status | Pressing it expands or collapses the details. |
-| Details | The `description`, the `details` as a `<dl>`, who asked and when, and a Show request toggle over a [Code Block](./code-block.md) or the [Terminal](./terminal.md) of a command that ran, in a `sunken` [Container](./container.md) with a [Scroll View](./scroll-view.md) | Shows inside the expanded card. |
+| Details | The `description`, the `details` as a `<dl>`, who asked and when, and a Show request toggle over a [Code Block](./code-block.md) or the [Terminal](./terminal.md) of a command that ran, in a `sunken` [Container](./container.md) | Shows inside the expanded card. |
 | Actions | Reject and Approve [Buttons](./button.md) | Show on an expanded pending request. |
 | Decision | The decision, who made it and when, and the `reason` | Shows on an expanded request that isn't pending. |
 
@@ -100,7 +100,7 @@ The examples are the stories in [`AgentApproval.stories.tsx`](../../../component
 | `Base` | A pending request. The play function collapses and expands it, then approves it. |
 | `Decided` | A rejected request with who rejected it, when, and why. |
 | `TerminalResult` | An approved command with its output in a [Terminal](./terminal.md). |
-| `LongDetails` | Details that scroll both ways inside their panel. |
+| `LongDetails` | Long details that wrap and show whole. |
 
 ## Props
 

@@ -80,6 +80,7 @@ An `AgentThreads` block for running coding agents side by side: a sidebar of thr
 - The diff of each turn or of the whole branch, with commit, push and pull request buttons
 - Turns to rewind (the chat, or its files too) or fork
 - An interactive terminal, voice dictation, scheduled tasks, and devices reached through a remote relay
+- `fullScreen` drops the outer border and rounded corners, always or only under a media query such as `"max-sm"` (in CSS, so server-rendered HTML already matches)
 - Inside a [`MobilePage`](../mobile-page/README.md) the thread's header is the page's: the page's Back button comes first, on the `floating` color
 
 ## Installation

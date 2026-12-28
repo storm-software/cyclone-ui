@@ -145,6 +145,18 @@ It works line by line, so full-screen programs such as `vim` need a terminal emu
 
 Pass `devices` and give each project a `deviceId`. A thread on a device that isn't `online` can be read, but not answered, until the device connects. `schedules` adds a page of prompts that start a thread on a schedule.
 
+### Full screen
+
+By default the block draws a border and rounded corners. Set `fullScreen` when it is the whole page, in a container as tall as the screen:
+
+```tsx
+<View height="100dvh">
+  <AgentThreads fullScreen threads={threads} agents={agents} />
+</View>
+```
+
+`fullScreen` also takes a media query key, such as `"max-sm"`, to drop them only under that query. It is applied in CSS, so server-rendered HTML already matches on phones. The `FullScreen`, `ResponsiveFullScreen` and `ResponsiveFullScreenMobile` stories show it.
+
 ### On a phone
 
 Inside a [Mobile Page](./mobile-page.md), the headers of the open thread and of the scheduled tasks are the page's header: they take its `floating` color and start with its Back button, then the agent's icon. Give the block `flex={1}`, as it shares the page's height with the safe areas. The `InMobilePage` story shows it.

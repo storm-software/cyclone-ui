@@ -73,7 +73,7 @@ An `AgentApproval` row for a change an AI agent asks to make. It shows the reque
 - Expands to the request's description, facts, agent and time, and its tool call behind a Show request toggle
 - Approve and Reject buttons while the request is pending, when you pass `onApprove` and `onReject`
 - The decision, who made it, when and why on approved, auto-approved, rejected, skipped and expired requests
-- Details that are too tall or too wide scroll inside their panel
+- Long details wrap and show whole, without a scroll bar of their own
 - Keeps its own expanded state, or takes it from `expanded` and `onExpandedChange`
 
 ## Installation
