@@ -150,7 +150,6 @@
         "@cyclone-ui/copy-button",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
-        "@cyclone-ui/scroll-view",
         "@cyclone-ui/tag",
         "@cyclone-ui/terminal",
         "@cyclone-ui/trace"
@@ -182,6 +181,7 @@
       "registryDependencies": [
         "@cyclone-ui/agent-approval",
         "@cyclone-ui/body-text",
+        "@cyclone-ui/button",
         "@cyclone-ui/empty",
         "@cyclone-ui/heading-text",
         "@cyclone-ui/icons",
@@ -747,6 +747,30 @@
       "files": [
         {
           "path": "components/bar-chart/src/BarChart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "@cyclone-ui/base-state",
+      "type": "registry:component",
+      "title": "@cyclone-ui/base-state",
+      "description": "The shared layout behind SuccessState and ErrorState: a centered title, an optional illustration, then labeled details (BaseState.Detail), descriptions (BaseState.Description) and actions (BaseState.Actions). It sets no theme, role or illustration of its own. Use it to build another result state; use SuccessState or ErrorState directly for those outcomes.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.11",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/empty",
+        "@cyclone-ui/heading-text"
+      ],
+      "files": [
+        {
+          "path": "components/base-state/src/BaseState.tsx",
           "type": "registry:component"
         }
       ]
@@ -2206,9 +2230,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/body-text",
-        "@cyclone-ui/empty",
-        "@cyclone-ui/heading-text",
+        "@cyclone-ui/base-state",
         "@cyclone-ui/illustrations"
       ],
       "files": [
@@ -10048,9 +10070,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/body-text",
-        "@cyclone-ui/empty",
-        "@cyclone-ui/heading-text",
+        "@cyclone-ui/base-state",
         "@cyclone-ui/illustrations"
       ],
       "files": [

@@ -20,13 +20,7 @@
       "path": "../illustrations"
     },
     {
-      "path": "../heading-text"
-    },
-    {
-      "path": "../empty"
-    },
-    {
-      "path": "../body-text"
+      "path": "../base-state"
     },
     {
       "path": "../link"

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Workflow
 
+## [0.0.59](https://github.com/storm-software/cyclone-ui/releases/tag/workflow%400.0.59) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.184**
+
 ## [0.0.58](https://github.com/storm-software/cyclone-ui/releases/tag/workflow%400.0.58) (12/27/2026)
 
 ### Updated Dependencies

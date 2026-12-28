@@ -73,7 +73,7 @@ An error state for a process or section that failed, such as an error boundary f
 - A `title` heading at the top, announced to screen readers (`role="alert"`), then an illustration: `DominoesIllustration` (a chain of dominoes stopped at a gap) by default, replaced with `illustration`, hidden with `illustration={null}`
 - Compound parts for the rest, in the order you give them: `ErrorState.Detail` (a labeled value such as an ID or a code, as a `<dl>`), `ErrorState.Description` and `ErrorState.Actions` (buttons all as wide as the widest, side by side, or stacked full width on small screens)
 - Drawn in the `danger` theme, which tints the illustration, links and primary buttons; pass `theme` to change it
-- Built on `@cyclone-ui/empty`: a centered column that grows to fill its parent, with any style prop of a Tamagui `YStack` (such as `borderWidth={1}` for a dashed outline)
+- Built on `@cyclone-ui/base-state`, the layout that `SuccessState` and `ErrorState` share: a centered column that grows to fill its parent, with any style prop of a Tamagui `YStack` (such as `borderWidth={1}` for a dashed outline)
 - Flat named exports (`ErrorStateDetail`, `ErrorStateDescription`, `ErrorStateActions`) for React Server Components
 
 ## Installation

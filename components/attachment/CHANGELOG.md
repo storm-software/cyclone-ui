@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Attachment
 
+## [0.0.82](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.82) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.181**
+- Updated **button** to **v0.6.196**
+- Updated **bytes-text** to **v0.5.181**
+- Updated **file-viewer-dialog** to **v0.0.93**
+- Updated **helpers** to **v0.3.184**
+- Updated **icons** to **v0.0.188**
+- Updated **state** to **v0.0.186**
+
 ## [0.0.81](https://github.com/storm-software/cyclone-ui/releases/tag/attachment%400.0.81) (12/27/2026)
 
 ### Updated Dependencies
