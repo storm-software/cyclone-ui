@@ -190,7 +190,8 @@ export const Folder = ({
         onMouseLeave={() => setHovered(false)}
         onKeyDown={event => onKeyDown(event)}>
         <View
-          className="file-tree-chevron"
+          // Native has no CSS to turn the chevron or, below, close the branch.
+          className={`file-tree-chevron ${!isWeb && open ? "rotate-[90deg]" : ""}`}
           data-open={open ? "true" : undefined}>
           <ChevronRight color={color} size="lg" aria-hidden />
         </View>
@@ -205,7 +206,9 @@ export const Folder = ({
         </View>
         <TreeLabel className={`text-${color}`}>{name}</TreeLabel>
       </TreeNode>
-      <View className="file-tree-branch" data-open={open ? "true" : undefined}>
+      <View
+        className={`file-tree-branch ${isWeb || open ? "" : "hidden"}`}
+        data-open={open ? "true" : undefined}>
         <View className="file-tree-branch-clip" {...{ inert: !open }}>
           <FileTreeOpenContext.Provider value={open || parentOpen}>
             <TreeChildren role="group">{children}</TreeChildren>

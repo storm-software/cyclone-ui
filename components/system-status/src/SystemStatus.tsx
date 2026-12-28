@@ -181,17 +181,16 @@ const Row = ({ service, range }: RowProps) => {
         outlineColor="primary"
         outlineWidth="0px focus-visible:2px"
         onPress={() => setExpanded(open => !open)}>
-        <Text
-          display="flex"
-          color="subtle"
-          rotate={expanded ? "90deg" : "0deg"}
-          transition="150ms">
-          <ChevronRight
-            aria-hidden={true}
-            size={16}
-            color="currentColor"
-            animated={false}
-          />
+        <Text display="flex" color="subtle">
+          {/* Android ignores a rotation on a `Text`, so a `View` in it turns. */}
+          <View rotate={expanded ? "90deg" : "0deg"} transition="150ms">
+            <ChevronRight
+              aria-hidden={true}
+              size={16}
+              color="currentColor"
+              animated={false}
+            />
+          </View>
         </Text>
         <BodyText
           render="span"

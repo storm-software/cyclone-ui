@@ -780,16 +780,20 @@ const ContextMenuItem = ({
                   render="span"
                   display="flex"
                   transition="200ms"
-                  rotate={inline && open ? "90deg" : "0deg"}
                   color={foreground ?? getItemColor(itemState)}>
-                  <ChevronRight
-                    size={indicatorIconSize}
-                    variant="bold"
-                    color="currentColor"
-                    // The wrapper animates the color; the icon's own CSS
-                    // transition would ease it a second time and lag.
-                    style={{ transition: "none" } as object}
-                  />
+                  {/* Android ignores a rotation on a `Text`, so a `View` in it turns. */}
+                  <View
+                    transition="200ms"
+                    rotate={inline && open ? "90deg" : "0deg"}>
+                    <ChevronRight
+                      size={indicatorIconSize}
+                      variant="bold"
+                      color="currentColor"
+                      // The wrapper animates the color; the icon's own CSS
+                      // transition would ease it a second time and lag.
+                      style={{ transition: "none" } as object}
+                    />
+                  </View>
                 </BodyText>
               )}
             </View>
