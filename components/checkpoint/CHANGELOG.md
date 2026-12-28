@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Checkpoint
 
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/checkpoint%400.0.94) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.182**
+- Updated **button** to **v0.6.197**
+- Updated **divider** to **v0.0.178**
+- Updated **icons** to **v0.0.189**
+- Updated **prompt-message** to **v0.0.94**
+
 ## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/checkpoint%400.0.93) (12/28/2026)
 
 ### Updated Dependencies

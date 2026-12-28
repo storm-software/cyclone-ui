@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Privacy Choices
 
+## [0.0.168](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.168) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.182**
+- Updated **button** to **v0.6.197**
+- Updated **dialog** to **v0.3.200**
+- Updated **heading-text** to **v0.5.183**
+- Updated **icons** to **v0.0.189**
+- Updated **scroll-view** to **v0.5.194**
+- Updated **switch** to **v0.5.201**
+- Updated **tabs** to **v0.3.193**
+
 ## [0.0.167](https://github.com/storm-software/cyclone-ui/releases/tag/privacy-choices%400.0.167) (12/28/2026)
 
 ### Updated Dependencies

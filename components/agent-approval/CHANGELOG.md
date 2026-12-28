@@ -2,6 +2,26 @@
 
 # Changelog for Cyclone UI - Agent Approval
 
+## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.22) (12/28/2026)
+
+### Bug Fixes
+
+- **components:** Turn the chevrons on Android ([75fc27be3](https://github.com/storm-software/cyclone-ui/commit/75fc27be3))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.182**
+- Updated **button** to **v0.6.197**
+- Updated **code-block** to **v0.6.199**
+- Updated **container** to **v0.6.193**
+- Updated **copy-button** to **v0.0.109**
+- Updated **heading-text** to **v0.5.183**
+- Updated **helpers** to **v0.3.185**
+- Updated **icons** to **v0.0.189**
+- Updated **tag** to **v0.0.191**
+- Updated **terminal** to **v0.0.92**
+- Updated **trace** to **v0.0.92**
+
 ## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.21) (12/28/2026)
 
 ### Bug Fixes

@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Context Menu
 
+## [0.0.190](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.190) (12/28/2026)
+
+### Bug Fixes
+
+- **components:** Turn the chevrons on Android ([75fc27be3](https://github.com/storm-software/cyclone-ui/commit/75fc27be3))
+
+### Updated Dependencies
+
+- Updated **badge** to **v0.3.197**
+- Updated **body-text** to **v0.5.182**
+- Updated **button** to **v0.6.197**
+- Updated **container** to **v0.6.193**
+- Updated **helpers** to **v0.3.185**
+- Updated **icons** to **v0.0.189**
+- Updated **popover** to **v0.5.200**
+- Updated **tooltip** to **v0.5.194**
+
 ## [0.0.189](https://github.com/storm-software/cyclone-ui/releases/tag/context-menu%400.0.189) (12/28/2026)
 
 ### Updated Dependencies

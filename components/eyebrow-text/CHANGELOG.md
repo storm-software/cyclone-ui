@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Eyebrow Text
 
+## [0.5.182](https://github.com/storm-software/cyclone-ui/releases/tag/eyebrow-text%400.5.182) (12/28/2026)
+
+### Features
+
+- **base-state:** Initial check-in of the `BaseState` display package ([25dc96711](https://github.com/storm-software/cyclone-ui/commit/25dc96711))
+
 ## [0.5.92](https://github.com/storm-software/cyclone-ui/releases/tag/eyebrow-text%400.5.92) (11/19/2026)
 
 ### Bug Fixes

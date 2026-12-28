@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Success State
 
+## [0.0.30](https://github.com/storm-software/cyclone-ui/releases/tag/success-state%400.0.30) (12/28/2026)
+
+### Features
+
+- **base-state:** Initial check-in of the `BaseState` display package ([25dc96711](https://github.com/storm-software/cyclone-ui/commit/25dc96711))
+
+### Updated Dependencies
+
+- Updated **base-state** to **v0.0.2**
+- Updated **button** to **v0.6.197**
+- Updated **illustrations** to **v0.0.111**
+- Updated **link** to **v0.5.195**
+
 ## [0.0.29](https://github.com/storm-software/cyclone-ui/releases/tag/success-state%400.0.29) (12/28/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Sheet
 
+## [0.0.199](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.199) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.182**
+- Updated **button** to **v0.6.197**
+- Updated **container** to **v0.6.193**
+- Updated **heading-text** to **v0.5.183**
+- Updated **helpers** to **v0.3.185**
+- Updated **icons** to **v0.0.189**
+- Updated **scroll-view** to **v0.5.194**
+
 ## [0.0.198](https://github.com/storm-software/cyclone-ui/releases/tag/sheet%400.0.198) (12/28/2026)
 
 ### Updated Dependencies

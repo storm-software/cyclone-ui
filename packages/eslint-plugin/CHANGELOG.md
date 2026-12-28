@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.172](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.172) (12/28/2026)
+
+### Features
+
+- **base-state:** Initial check-in of the `BaseState` display package ([25dc96711](https://github.com/storm-software/cyclone-ui/commit/25dc96711))
+
 ## [0.0.170](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.170) (12/27/2026)
 
 ### Bug Fixes
