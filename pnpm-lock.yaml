@@ -1390,9 +1390,6 @@ importers:
       '@cyclone-ui/icons':
         specifier: workspace:*
         version: link:../icons
-      '@cyclone-ui/scroll-view':
-        specifier: workspace:*
-        version: link:../scroll-view
       '@cyclone-ui/tag':
         specifier: workspace:*
         version: link:../tag

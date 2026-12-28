@@ -31,7 +31,6 @@ import {
   Code as CodeIcon,
   Confirm
 } from "@cyclone-ui/icons";
-import { ScrollView } from "@cyclone-ui/scroll-view";
 import { Tag } from "@cyclone-ui/tag";
 import type { TerminalProps } from "@cyclone-ui/terminal";
 import { Terminal } from "@cyclone-ui/terminal";
@@ -138,9 +137,6 @@ const RISKS: Record<AgentApprovalRisk, Tone> = {
   medium: { label: "Medium risk", theme: "warning", color: "on-secondary" },
   high: { label: "High risk", theme: "danger", color: "on-secondary" }
 };
-
-// Past this the details scroll, which keeps the buttons under them in reach.
-const DETAILS_MAX_HEIGHT = 360;
 
 // `grid-template-rows` is what eases an auto height: a CSS `height` transition
 // can't, because the open size depends on the content.
@@ -378,77 +374,74 @@ export const AgentApproval = ({
             {...({ inert: !expanded } as object)}>
             <View gap="2xl" paddingHorizontal="2xl" paddingBottom="2xl">
               <Container variant="sunken" tight={true} overflow="hidden">
-                <ScrollView
-                  size="lg"
-                  maxHeight={DETAILS_MAX_HEIGHT}
-                  // Android doesn't scroll inside the page's scroll otherwise.
-                  nestedScrollEnabled={true}>
-                  {/* Text wraps to the panel's width; what can't wrap, such as
-                      a long id, scrolls sideways. */}
-                  <ScrollView
-                    horizontal={true}
-                    size="lg"
-                    contentContainerStyle={{ width: "100%" }}>
-                    <View width="100%" gap="xl" padding="2xl">
-                      {request.description ? (
-                        <BodyText size="sm" color="ink">
-                          {request.description}
-                        </BodyText>
-                      ) : null}
-                      {request.details?.length ? (
+                <View gap="xl" padding="2xl">
+                  {request.description ? (
+                    // A `div`, as a `p` can't hold blocks such as a ScrollView.
+                    <BodyText
+                      render="div"
+                      size="sm"
+                      color="ink"
+                      wordBreak="break-word">
+                      {request.description}
+                    </BodyText>
+                  ) : null}
+                  {request.details?.length ? (
+                    <View
+                      render="dl"
+                      flexDirection="row"
+                      flexWrap="wrap"
+                      columnGap="4xl"
+                      rowGap="md"
+                      margin={0}>
+                      {request.details.map(detail => (
                         <View
-                          render="dl"
-                          flexDirection="row"
-                          flexWrap="wrap"
-                          columnGap="4xl"
-                          rowGap="md"
-                          margin={0}>
-                          {request.details.map(detail => (
-                            <View
-                              key={detail.label}
-                              flexDirection="row-reverse"
-                              alignItems="baseline"
-                              gap="lg">
-                              {/* Read label first, shown after the value: "$1,240.00 total". */}
-                              <BodyText render="dt" size="sm" color="subtle">
-                                {detail.label}
-                              </BodyText>
-                              <BodyText
-                                render="dd"
-                                size="sm"
-                                color="emphasis"
-                                fontFamily="code"
-                                fontWeight="normal"
-                                lineHeight={1.6}
-                                margin={0}>
-                                {detail.value}
-                              </BodyText>
-                            </View>
-                          ))}
+                          key={detail.label}
+                          flexDirection="row-reverse"
+                          alignItems="baseline"
+                          maxWidth="100%"
+                          gap="lg">
+                          {/* Read label first, shown after the value: "$1,240.00 total". */}
+                          <BodyText render="dt" size="sm" color="subtle">
+                            {detail.label}
+                          </BodyText>
+                          <BodyText
+                            render="dd"
+                            size="sm"
+                            color="emphasis"
+                            fontFamily="code"
+                            fontWeight="normal"
+                            lineHeight={1.6}
+                            // Wraps what has no spaces, such as a long id.
+                            flexShrink={1}
+                            minWidth={0}
+                            wordBreak="break-word"
+                            margin={0}>
+                            {detail.value}
+                          </BodyText>
                         </View>
-                      ) : null}
-                      <BodyText size="xs" color="subtle">
-                        {request.agent
-                          ? `Requested by ${request.agent} on `
-                          : "Requested on "}
-                        {formatApprovalDateTime(new Date(request.requestedAt))}
-                      </BodyText>
-                      {request.terminal || request.request ? (
-                        // Room for the line's focus ring under the text above.
-                        <View marginTop="lg">
-                          {request.terminal ? (
-                            <Terminal {...request.terminal} />
-                          ) : (
-                            <RequestCode
-                              code={request.request ?? ""}
-                              lang={request.requestLanguage}
-                            />
-                          )}
-                        </View>
-                      ) : null}
+                      ))}
                     </View>
-                  </ScrollView>
-                </ScrollView>
+                  ) : null}
+                  <BodyText size="xs" color="subtle">
+                    {request.agent
+                      ? `Requested by ${request.agent} on `
+                      : "Requested on "}
+                    {formatApprovalDateTime(new Date(request.requestedAt))}
+                  </BodyText>
+                  {request.terminal || request.request ? (
+                    // Room for the line's focus ring under the text above.
+                    <View marginTop="lg">
+                      {request.terminal ? (
+                        <Terminal {...request.terminal} />
+                      ) : (
+                        <RequestCode
+                          code={request.request ?? ""}
+                          lang={request.requestLanguage}
+                        />
+                      )}
+                    </View>
+                  ) : null}
+                </View>
               </Container>
               {pending ? (
                 onApprove || onReject ? (

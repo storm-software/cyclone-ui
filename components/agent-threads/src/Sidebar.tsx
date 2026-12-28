@@ -20,7 +20,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Calendar, Computer, Edit } from "@cyclone-ui/icons";
+import { Calendar, Computer, Pencil } from "@cyclone-ui/icons";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import { SearchInput } from "@cyclone-ui/search-input";
 import { View } from "@tamagui/core";
@@ -91,7 +91,7 @@ const ThreadRow = ({
       borderRadius="md"
       paddingRight="md"
       backgroundColor={
-        active ? "surface-active" : "transparent hover:surface-hovered"
+        active ? "floating-active" : "transparent hover:floating-hovered"
       }>
       <View
         render="button"
@@ -184,15 +184,15 @@ export const Sidebar = ({
       <NavigationSidebar.Header gap="4xl">
         {onCreateThread ? (
           <Button
-            variant={composing ? "tertiary" : "ghost"}
+            variant="primary"
             width="100%"
             flexGrow={0}
             aria-current={composing ? "page" : undefined}
             onPress={() => open(null)}>
             <Button.Icon>
-              <Edit />
+              <Pencil />
             </Button.Icon>
-            <Button.Text fontSize="md" fontWeight="700">
+            <Button.Text>
               New thread
             </Button.Text>
           </Button>

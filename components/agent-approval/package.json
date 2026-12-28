@@ -26,7 +26,6 @@
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
-    "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/tag": "workspace:*",
     "@cyclone-ui/terminal": "workspace:*",
     "@cyclone-ui/trace": "workspace:*",

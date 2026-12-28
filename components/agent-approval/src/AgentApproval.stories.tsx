@@ -161,7 +161,7 @@ export const TerminalResult: Story = {
   }
 };
 
-/** Details that are too tall or too wide scroll inside their panel. */
+/** Long details show whole: they wrap, and the panel grows with them. */
 export const LongDetails: Story = {
   args: {
     request: {
@@ -178,17 +178,14 @@ export const LongDetails: Story = {
     }
   },
   play: async ({ canvasElement }) => {
-    const horizontal = within(canvasElement)
+    const details = within(canvasElement)
       .getByText(/^ik_live_/)
-      .closest(".cyclone-scroll-view");
-    const vertical = horizontal?.parentElement?.closest(".cyclone-scroll-view");
+      .closest<HTMLElement>(".agent-approval-clip")!;
 
-    await expect(horizontal!.scrollWidth).toBeGreaterThan(
-      horizontal!.clientWidth
+    await expect(details.querySelector(".cyclone-scroll-view")).toBeNull();
+    await expect(details.scrollWidth).toBeLessThanOrEqual(details.clientWidth);
+    await waitFor(async () =>
+      expect(details.scrollHeight).toBeLessThanOrEqual(details.clientHeight)
     );
-    await expect(vertical!.scrollHeight).toBeGreaterThan(
-      vertical!.clientHeight
-    );
-    await expect(vertical!.clientHeight).toBeLessThanOrEqual(360);
   }
 };

@@ -744,11 +744,19 @@ const meta: Meta<typeof AgentThreads> = {
     onTranscribe: () => "Add a test for expired links",
     onPairDevice: () => "K7QF-2M9X"
   },
-  render: args => (
-    <View height={860} padding="2xl">
-      <Demo {...args} />
-    </View>
-  )
+  render: args =>
+    args.fullScreen === true ? (
+      <View height="100dvh">
+        <Demo {...args} />
+      </View>
+    ) : (
+      // A responsive `fullScreen` also fills the page under its query.
+      <View
+        height={args.fullScreen ? `860px ${args.fullScreen}:100dvh` : 860}
+        padding={args.fullScreen ? `2xl ${args.fullScreen}:0px` : "2xl"}>
+        <Demo {...args} />
+      </View>
+    )
 } satisfies Meta<typeof AgentThreads>;
 
 export default meta;
@@ -1578,6 +1586,51 @@ export const Failure: Story = {
 
 export const Empty: Story = {
   args: { threads: [], schedules: [], devices: [] }
+};
+
+// Story tsconfigs have no DOM lib.
+const borderWidth = (element: unknown) =>
+  (
+    globalThis as unknown as {
+      getComputedStyle: (element: unknown) => { borderTopWidth: string };
+    }
+  ).getComputedStyle(element).borderTopWidth;
+
+/**
+ * `fullScreen`: edge to edge, without the outer border and rounded corners,
+ * for a page that is all threads.
+ */
+export const FullScreen: Story = {
+  args: { fullScreen: true, testID: "agent-threads" },
+  play: async ({ canvasElement }) => {
+    await expect(
+      borderWidth(within(canvasElement).getByTestId("agent-threads"))
+    ).toBe("0px");
+  }
+};
+
+/**
+ * `fullScreen="max-sm"`: framed on wider screens and edge to edge on phones,
+ * in CSS, so server-rendered HTML already matches.
+ */
+export const ResponsiveFullScreen: Story = {
+  args: { fullScreen: "max-sm", testID: "agent-threads" },
+  play: async ({ canvasElement }) => {
+    await expect(
+      borderWidth(within(canvasElement).getByTestId("agent-threads"))
+    ).toBe("1px");
+  }
+};
+
+/** `fullScreen="max-sm"` on a phone: no border or rounded corners. */
+export const ResponsiveFullScreenMobile: Story = {
+  ...ResponsiveFullScreen,
+  globals: { viewport: { value: "mobile2" } },
+  play: async ({ canvasElement }) => {
+    await expect(
+      borderWidth(within(canvasElement).getByTestId("agent-threads"))
+    ).toBe("0px");
+  }
 };
 
 const onBack = fn();
