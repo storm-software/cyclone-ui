@@ -20,6 +20,7 @@
   "dependencies": {
     "@cyclone-ui/agent-approval": "workspace:*",
     "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/button": "workspace:*",
     "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/heading-text": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",

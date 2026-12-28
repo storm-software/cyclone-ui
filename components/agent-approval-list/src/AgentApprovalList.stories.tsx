@@ -17,6 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { AgentApprovalRequest } from "@cyclone-ui/agent-approval";
+import { Button } from "@cyclone-ui/button";
 import { MobilePage } from "@cyclone-ui/mobile-page";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -61,7 +62,7 @@ const requests: AgentApprovalRequest[] = [
     status: "pending",
     risk: "medium",
     agent: "Account agent",
-    requestedAt: minutesAgo(0),
+    requestedAt: minutesAgo(4),
     details: [
       { label: "Attachment", value: "renewal-risk.pdf" },
       { label: "Recipients", value: "4" }
@@ -78,7 +79,7 @@ const requests: AgentApprovalRequest[] = [
     status: "pending",
     risk: "low",
     agent: "Marketing agent",
-    requestedAt: minutesAgo(0),
+    requestedAt: minutesAgo(9),
     details: [{ label: "Campaigns", value: "312" }],
     request: `archive_campaigns({ status: "paused", olderThan: "18mo" })`
   },
@@ -233,6 +234,152 @@ export const Base: Story = {
       "aria-expanded",
       "false"
     );
+  }
+};
+
+/** The request rows' titles, from top to bottom. */
+const titles = (canvasElement: HTMLElement) =>
+  within(canvasElement)
+    .getAllByRole("listitem")
+    .map(item => within(item).getAllByRole("button")[0]?.textContent);
+
+/**
+ * Whatever order `requests` has, those that wait come first, then the latest
+ * of the others. See more shows older ones, ten at a time.
+ */
+export const SeeMore: Story = {
+  args: {
+    requests: [
+      ...Array.from({ length: 18 }, (_, index) => ({
+        id: `old-${index}`,
+        title: `Request ${18 - index}`,
+        status: "approved" as const,
+        requestedAt: minutesAgo(200 - index * 10),
+        decidedAt: minutesAgo(199 - index * 10)
+      })),
+      {
+        id: "waiting-older",
+        title: "Waiting longer",
+        status: "pending",
+        requestedAt: daysAgo(1, 9)
+      },
+      {
+        id: "waiting-newer",
+        title: "Just asked",
+        status: "pending",
+        requestedAt: minutesAgo(0)
+      }
+    ]
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const more = () => canvas.getByRole("button", { name: "See more" });
+    const expectRows = async (decided: number) => {
+      const rows = titles(canvasElement);
+      await expect(rows).toHaveLength(2 + decided);
+      await expect(rows[0]).toContain("Just asked");
+      await expect(rows[1]).toContain("Waiting longer");
+      for (let index = 0; index < decided; index++) {
+        await expect(rows[2 + index]).toMatch(
+          new RegExp(`Request ${index + 1}Approved$`)
+        );
+      }
+    };
+
+    await expectRows(5);
+    await userEvent.click(more());
+    await expectRows(15);
+    await userEvent.click(more());
+    await expectRows(18);
+    await expect(
+      canvas.queryByRole("button", { name: "See more" })
+    ).not.toBeInTheDocument();
+  }
+};
+
+/**
+ * A decision that takes a while, such as one that waits for a passkey, or
+ * that fails: the request stays open until its status has changed, so what is
+ * on screen is what is being decided.
+ */
+export const SlowDecision: Story = {
+  render: args => {
+    const [list, setList] = useState(args.requests);
+    const [asked, setAsked] = useState<AgentApprovalRequest>();
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    const ask = (request: AgentApprovalRequest) => {
+      setErrors({});
+      setAsked(request);
+    };
+
+    return (
+      <View gap="2xl">
+        <AgentApprovalList
+          {...args}
+          requests={list}
+          errors={errors}
+          onApprove={ask}
+        />
+        {asked ? (
+          <View flexDirection="row" gap="xl">
+            <Button
+              flexGrow={0}
+              onPress={() => {
+                setErrors({ [asked.id]: "The passkey was refused." });
+                setAsked(undefined);
+              }}>
+              <Button.Text>Refuse passkey</Button.Text>
+            </Button>
+            <Button
+              flexGrow={0}
+              onPress={() => {
+                setList(
+                  list.map(item =>
+                    item.id === asked.id
+                      ? { ...item, status: "approved", decidedAt: new Date() }
+                      : item
+                  )
+                );
+                setAsked(undefined);
+              }}>
+              <Button.Text>Use passkey</Button.Text>
+            </Button>
+          </View>
+        ) : null}
+      </View>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const press = async (name: string) =>
+      userEvent.click(canvas.getByRole("button", { name }));
+    const expectOpen = async (refund: boolean) => {
+      await waitFor(async () =>
+        expect(
+          canvas.getByRole("button", { name: /Refund 3 duplicate/ })
+        ).toHaveAttribute("aria-expanded", String(refund))
+      );
+      await expect(
+        canvas.getByRole("button", { name: /Email the Q3/ })
+      ).toHaveAttribute("aria-expanded", String(!refund));
+    };
+
+    // Waiting for the passkey, and after it failed, the same request is open.
+    await press("Approve");
+    await expect(
+      canvas.getByRole("button", { name: "Use passkey" })
+    ).toBeVisible();
+    await expectOpen(true);
+    await press("Refuse passkey");
+    await expect(canvas.getByRole("alert")).toHaveTextContent(
+      "The passkey was refused."
+    );
+    await expectOpen(true);
+
+    // Once it is approved, the list moves on.
+    await press("Approve");
+    await press("Use passkey");
+    await expectOpen(false);
   }
 };
 
