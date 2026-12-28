@@ -271,15 +271,16 @@ const Row = ({
           display="flex"
           color="subtle"
           pointerEvents="none"
-          opacity={expandable ? 1 : 0}
-          rotate={expanded ? "90deg" : "0deg"}
-          transition="150ms">
-          <ChevronRight
-            aria-hidden={true}
-            size={16}
-            color="currentColor"
-            animated={false}
-          />
+          opacity={expandable ? 1 : 0}>
+          {/* Android ignores a rotation on a `Text`, so a `View` in it turns. */}
+          <View rotate={expanded ? "90deg" : "0deg"} transition="150ms">
+            <ChevronRight
+              aria-hidden={true}
+              size={16}
+              color="currentColor"
+              animated={false}
+            />
+          </View>
         </Text>
         <View flex={1} minWidth={0} gap="xs" pointerEvents="none">
           <View
