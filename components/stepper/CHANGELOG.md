@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Stepper
 
+## [0.3.197](https://github.com/storm-software/cyclone-ui/releases/tag/stepper%400.3.197) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **heading-text** to **v0.5.182**
+- Updated **icons** to **v0.0.188**
+- Updated **next-button** to **v0.5.196**
+- Updated **number-text** to **v0.5.181**
+- Updated **previous-button** to **v0.5.196**
+
 ## [0.3.196](https://github.com/storm-software/cyclone-ui/releases/tag/stepper%400.3.196) (12/27/2026)
 
 ### Updated Dependencies

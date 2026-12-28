@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Scroll View
 
+## [0.5.193](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.193) (12/28/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.184**
+- Updated **icons** to **v0.0.188**
+
 ## [0.5.192](https://github.com/storm-software/cyclone-ui/releases/tag/scroll-view%400.5.192) (12/27/2026)
 
 ### Updated Dependencies

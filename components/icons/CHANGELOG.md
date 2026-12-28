@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.188](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.188) (12/28/2026)
+
+### Bug Fixes
+
+- **agent-approval:** Clean up agent approval views ([593bc84cb](https://github.com/storm-software/cyclone-ui/commit/593bc84cb))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.184**
+
 ## [0.0.187](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.187) (12/27/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Prompt Input
 
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.94) (12/28/2026)
+
+### Bug Fixes
+
+- **agent-approval:** Clean up agent approval views ([593bc84cb](https://github.com/storm-software/cyclone-ui/commit/593bc84cb))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.82**
+- Updated **body-text** to **v0.5.181**
+- Updated **button** to **v0.6.196**
+- Updated **context** to **v0.0.93**
+- Updated **file-picker** to **v0.5.204**
+- Updated **icons** to **v0.0.188**
+- Updated **input** to **v0.6.200**
+- Updated **model-selector** to **v0.0.90**
+
 ## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.93) (12/27/2026)
 
 ### Updated Dependencies
