@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Task
 
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/task%400.0.93) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.190**
+- Updated **inline-code-text** to **v0.5.182**
+- Updated **trace** to **v0.0.93**
+
 ## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/task%400.0.92) (12/28/2026)
 
 ### Updated Dependencies

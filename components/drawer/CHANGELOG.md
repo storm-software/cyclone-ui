@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Drawer
 
+## [0.1.201](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.201) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.183**
+- Updated **button** to **v0.6.198**
+- Updated **icons** to **v0.0.190**
+- Updated **sheet** to **v0.0.200**
+
 ## [0.1.200](https://github.com/storm-software/cyclone-ui/releases/tag/drawer%400.1.200) (12/28/2026)
 
 ### Updated Dependencies

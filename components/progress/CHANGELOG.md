@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Progress
 
+## [0.5.184](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.184) (12/29/2026)
+
+### Features
+
+- **ai-usage-limits:** Split out the `AIUsageLimits` component ([14fbaf2b4](https://github.com/storm-software/cyclone-ui/commit/14fbaf2b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.183**
+- Updated **tooltip** to **v0.5.195**
+
 ## [0.5.175](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.175) (12/26/2026)
 
 ### Bug Fixes

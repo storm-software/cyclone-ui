@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - AI Usage List
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.90) (12/29/2026)
+
+### Features
+
+- **ai-usage-limits:** Split out the `AIUsageLimits` component ([14fbaf2b4](https://github.com/storm-software/cyclone-ui/commit/14fbaf2b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.183**
+- Updated **data-table** to **v0.6.208**
+- Updated **icons** to **v0.0.190**
+- Updated **table** to **v0.4.197**
+- Updated **toggle** to **v0.0.186**
+- Updated **toggle-group** to **v0.0.186**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.89) (12/28/2026)
 
 ### Updated Dependencies

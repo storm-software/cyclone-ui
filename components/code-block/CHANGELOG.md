@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.200](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.200) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.198**
+- Updated **copy-button** to **v0.0.110**
+- Updated **helpers** to **v0.3.186**
+- Updated **icons** to **v0.0.190**
+- Updated **scroll-view** to **v0.5.195**
+- Updated **shiki** to **v0.0.173**
+
 ## [0.6.199](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.199) (12/28/2026)
 
 ### Updated Dependencies

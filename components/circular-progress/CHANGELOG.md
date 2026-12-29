@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Circular Progress
 
+## [0.0.181](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.181) (12/29/2026)
+
+### Features
+
+- **ai-usage-limits:** Split out the `AIUsageLimits` component ([14fbaf2b4](https://github.com/storm-software/cyclone-ui/commit/14fbaf2b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.183**
+- Updated **tooltip** to **v0.5.195**
+
 ## [0.0.131](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.131) (12/09/2026)
 
 ### Features

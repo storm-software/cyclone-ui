@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Tooltip
 
+## [0.5.195](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.195) (12/29/2026)
+
+### Features
+
+- **ai-usage-limits:** Split out the `AIUsageLimits` component ([14fbaf2b4](https://github.com/storm-software/cyclone-ui/commit/14fbaf2b4))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.183**
+- Updated **container** to **v0.6.194**
+
 ## [0.5.194](https://github.com/storm-software/cyclone-ui/releases/tag/tooltip%400.5.194) (12/28/2026)
 
 ### Updated Dependencies

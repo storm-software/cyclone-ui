@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Container
 
+## [0.6.194](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.194) (12/29/2026)
+
+### Features
+
+- **ai-usage-limits:** Split out the `AIUsageLimits` component ([14fbaf2b4](https://github.com/storm-software/cyclone-ui/commit/14fbaf2b4))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.186**
+
 ## [0.6.193](https://github.com/storm-software/cyclone-ui/releases/tag/container%400.6.193) (12/28/2026)
 
 ### Updated Dependencies
