@@ -117,7 +117,7 @@ Source: [`types.ts`](../../../components/icons/src/types.ts) and [`create-icon.t
 - A logo with no hue in its brand color (`Github`, `Vercel`, `Apple`) uses the theme's `ink`, `ink-active`, and `ink-inactive` colors. So does a logo that would be close to invisible in the current mode, such as `Slack` in a dark theme or `Duckdb` in a light one.
 - `brandColor` wins over `color`. A `Button` gives its icon a `color`, so this lets a logo keep its brand color inside one. A disabled logo (`disabled`, or inside a disabled `Button` or `ThemeableIcon`) always uses the `inactive` shade.
 - Icons that are not logos ignore `brandColor`. `DeviceIcon`, `FileIcon`, and `FileExtensionIcon` pass it on to the icon they pick.
-- Each logo has one color. Multi-color marks such as `Microsoft` and `Slack` use a single representative color. Some AI logos are black (`OpenAI`, `Anthropic`, `CursorAi`, `Copilot`, `GrokAi`, `MoonshotAi`, `Opencode`, `Pi`): they use the accent color of the company's own site instead.
+- Each logo has one color. Multi-color marks such as `Microsoft` and `Slack` use a single representative color. Some AI logos are black (`OpenAI`, `Anthropic`, `Copilot`, `GrokAi`, `MoonshotAi`, `Opencode`, `Pi`): they use the accent color of the company's own site instead. `CursorAi` uses Cursor's warm ink (`#26251e`) in the light theme and its light foreground (`#edecec`) in the dark theme. Those colors have no hue, so `brandColor` uses the theme's `ink`, `ink-active`, and `ink-inactive` shades.
 - [`getBrandColor` and `BRAND_COLORS`](../../packages/helpers.md#brand-colors) give the same colors outside an icon.
 
 ```tsx

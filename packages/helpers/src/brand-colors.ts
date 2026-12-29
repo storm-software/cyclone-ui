@@ -554,10 +554,7 @@ export const BRAND_COLORS: Record<BrandName, BrandColors> = {
     dark: { base: "#8534f3", active: "#a67dff", inactive: "#6500c4" }
   },
   Curl: { light: { base: "#073551", active: "#002136", inactive: "#1b4663" } },
-  CursorAi: {
-    light: { base: "#f54e00", active: "#a73200", inactive: "#ff997a" },
-    dark: { base: "#f54e00", active: "#ffaa90", inactive: "#b63800" }
-  },
+  CursorAi: {},
   CycloneUI: {
     light: { base: "#00bba7", active: "#007e70", inactive: "#58ead4" },
     dark: { base: "#46ecd5", active: "#8dffec", inactive: "#00b19e" }

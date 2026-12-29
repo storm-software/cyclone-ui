@@ -21,26 +21,9 @@ import razorwind from "@razorwind/shell-shock/plugin";
 import type { UserConfig } from "@shell-shock/core";
 import { defineConfig } from "@shell-shock/core/config";
 import preset from "@shell-shock/preset-cli";
+import { fileURLToPath } from "node:url";
 import { componentProtectionGuideline } from "./src/utilities/agent-guidance";
-
-/** Resolve a `color.*` token path (following `{color.*}` references) to its hex value. */
-function tokenColors(tokens: Record<string, any>) {
-  const lookup = (path: string) =>
-    path.split(".").reduce((group, key) => group?.[key], tokens.color)?.$value;
-
-  return (path: string): string => {
-    let value = lookup(path);
-    while (typeof value === "string" && value.startsWith("{color.")) {
-      value = lookup(value.slice("{color.".length, -1));
-    }
-
-    if (typeof value !== "string" || !/^#[0-9a-f]{6}$/i.test(value)) {
-      throw new Error(`Missing Cyclone color token: color.${path}`);
-    }
-
-    return value;
-  };
-}
+import { tokenColors } from "./src/utilities/token-colors";
 
 const CYCLONE_TEAL = "#46ecd5";
 
@@ -62,6 +45,10 @@ const config: UserConfig = defineConfig({
     }),
     razorwind({
       root: "../..",
+      // Adds the `codegen` plugins to the root `razorwind.config.ts`. An absolute path, because Razorwind silently falls back to the root config when it can't find a relative one
+      configFile: fileURLToPath(
+        new URL("razorwind.codegen.ts", import.meta.url)
+      ),
       guidelines: [componentProtectionGuideline],
       // The default heuristic picks unrelated tokens (for example, a color token for sub-headings), so map the semantic roles directly
       mapTheme: spec => {

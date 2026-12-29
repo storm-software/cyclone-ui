@@ -28,6 +28,7 @@ The Cyclone UI command-line interface application.
 - Finds and inspects components before you copy them (`search`, `view`, `docs`).
 - Compares copied components with the registry and updates them (`diff`, `update-components`), and reports the project configuration (`info`).
 - Builds a Tamagui config, and its CSS, from design tokens (`build`, `build-tokens`).
+- Generates Cyclone themes for editors, terminals, browsers, and other tools (`codegen <tool>`).
 - Validates a shadcn-format registry (`registry validate`).
 - Starts an MCP server on stdio that exposes the design-system commands as tools (`mcp`), and adds it to Claude Code, Cursor, VS Code, Codex, or OpenCode (`mcp init --client`, or `init --client` to install the skills too).
 
@@ -94,6 +95,20 @@ cyclone-ui build-tokens --config razorwind.config.ts
 # Validate a shadcn-format registry.
 cyclone-ui registry validate registry.json
 ```
+
+`codegen` writes the light and dark Cyclone themes, with their dimmed and
+high-contrast variants, for another tool to a directory you choose:
+
+```bash
+cyclone-ui codegen ghostty --output ghostty/themes
+cyclone-ui codegen vsce --output vscode-extension
+```
+
+It supports `chrome`, `cursor`, `ghostty`, `mermaid`, `notepad-plus-plus`,
+`sandpack`, `scalar`, `shiki`, `storybook`, `thunderbird`, `vivaldi`, `vsce`,
+`zed`, and `zsh`. The output of each one includes an `INSTALL.md` with setup
+steps. The themes are generated when the CLI is built, from
+`razorwind.codegen.ts`.
 
 `init` writes a `components.json` file containing the public registry URL, output
 path, and installed component manifest. `add` resolves internal component

@@ -10,6 +10,7 @@
     "src/**/*.ts",
     "types/**/*.d.ts",
     "shell-shock.config.ts",
+    "razorwind.codegen.ts",
     "shell-shock.d.ts"
   ],
   "exclude": ["vitest.config.mts", "src/**/*.spec.ts", "src/**/*.test.ts"],

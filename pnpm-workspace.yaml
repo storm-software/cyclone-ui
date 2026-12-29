@@ -93,15 +93,15 @@ catalog:
   "@tiptap/pm": ^3.35.3
   "@tiptap/react": ^3.35.3
   "@tiptap/starter-kit": ^3.35.3
-  "@nx/devkit": 24.0.3
-  "@nx/eslint-plugin": 24.0.3
-  "@nx/js": 24.0.3
-  "@nx/plugin": 24.0.3
-  "@nx/react": 24.0.3
-  "@nx/workspace": 24.0.3
-  "@nx/storybook": 24.0.3
-  "@nx/vite": 24.0.3
-  "@nx/vitest": 24.0.3
+  "@nx/devkit": 24.2.1
+  "@nx/eslint-plugin": 24.2.1
+  "@nx/js": 24.2.1
+  "@nx/plugin": 24.2.1
+  "@nx/react": 24.2.1
+  "@nx/workspace": 24.2.1
+  "@nx/storybook": 24.2.1
+  "@nx/vite": 24.2.1
+  "@nx/vitest": 24.2.1
   "@razorwind/core": ^0.0.116
   "@razorwind/css": ^0.0.99
   "@razorwind/design-md": ^0.0.114
@@ -166,7 +166,7 @@ catalog:
   log4brains: ^1.1.0
   markdownlint-cli2: ^0.17.2
   marked: ^15.0.12
-  nx: 24.0.3
+  nx: 24.2.1
   optics-ts: ^2.4.1
   powerlines: ^0.47.220
   prettier: ^3.10.3
@@ -221,12 +221,25 @@ catalog:
   "@shell-shock/plugin-skills": ^0.0.30
   "@razorwind/eslint": ^0.0.45
   "@razorwind/stylelint": ^0.0.45
+  "@razorwind/chrome": ^0.0.50
+  "@razorwind/cursor": ^0.0.91
+  "@razorwind/ghostty": ^0.0.90
+  "@razorwind/mermaid": ^0.0.6
+  "@razorwind/notepad-plus-plus": ^0.0.90
+  "@razorwind/preset": ^0.0.53
+  "@razorwind/sandpack": ^0.0.50
+  "@razorwind/scalar": ^0.0.6
+  "@razorwind/thunderbird": ^0.0.50
+  "@razorwind/vivaldi": ^0.0.64
+  "@razorwind/vsce": ^0.0.93
+  "@razorwind/zed": ^0.0.90
+  "@razorwind/zsh": ^0.0.90
   "@sourcebook/config": ^0.0.17
   "@tanstack/react-virtual": ^3.15.5
   "@xyflow/react": 13.0.3
-  "@nx/maven": 24.0.3
+  "@nx/maven": 24.2.1
   tsx: ^4.23.16
-  "@nx/docker": 24.0.3
+  "@nx/docker": 24.2.1
   yaml: ^2.9.1
   rimraf: ^6.1.6
   "@next/playwright": 16.4.4

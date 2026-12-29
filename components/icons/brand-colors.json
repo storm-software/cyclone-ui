@@ -49,7 +49,10 @@
   "Containerd": "#575757",
   "Copilot": "#8534f3",
   "Curl": "#073551",
-  "CursorAi": "#f54e00",
+  "CursorAi": {
+    "light": "#26251e",
+    "dark": "#edecec"
+  },
   "CycloneUI": {
     "light": "#00bba7",
     "dark": "#46ecd5"

@@ -1159,7 +1159,7 @@ declare module "shell-shock:env" {
      *
      * @alias APP_VERSION
      * @alias SHELL_SHOCK_APP_VERSION
-     * @defaultValue "0.6.159"
+     * @defaultValue "0.6.176"
      */
     CYCLONE_UI_APP_VERSION?: string;
     /**
@@ -1167,7 +1167,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_ID
      * @alias SHELL_SHOCK_BUILD_ID
-     * @defaultValue "6530512a-dcad-4e3b-8f0a-efa76290a27d"
+     * @defaultValue "5d9d05c4-6009-4ca5-8869-2a44760bb3de"
      */
     CYCLONE_UI_BUILD_ID: string;
     /**
@@ -1175,7 +1175,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_TIMESTAMP
      * @alias SHELL_SHOCK_BUILD_TIMESTAMP
-     * @defaultValue "2026-12-18T11:05:35.569Z"
+     * @defaultValue "2026-12-29T17:32:40.716Z"
      */
     CYCLONE_UI_BUILD_TIMESTAMP: string;
     /**
@@ -1183,7 +1183,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_CHECKSUM
      * @alias SHELL_SHOCK_BUILD_CHECKSUM
-     * @defaultValue "1r3cqQ6dvDalc6K0K2t9bcosJgxjK0-p"
+     * @defaultValue "mCI-L5jobAqKzXRSDopo5q1b4e24rh5w"
      */
     CYCLONE_UI_BUILD_CHECKSUM: string;
     /**
@@ -1191,7 +1191,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_ID
      * @alias SHELL_SHOCK_RELEASE_ID
-     * @defaultValue "30512adc-ad2e-4b4f-8aef-a76290a27d8b"
+     * @defaultValue "9d05c460-09ec-4508-a92a-44760bb3dec7"
      */
     CYCLONE_UI_RELEASE_ID: string;
     /**
@@ -1199,7 +1199,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_TAG
      * @alias SHELL_SHOCK_RELEASE_TAG
-     * @defaultValue "cyclone-ui@0.6.159"
+     * @defaultValue "cyclone-ui@0.6.176"
      */
     CYCLONE_UI_RELEASE_TAG: string;
     /**
@@ -1246,7 +1246,7 @@ declare module "shell-shock:env" {
      * @alias SHELL_SHOCK_NODE_ENV
      * @alias SHELL_SHOCK_ENV
      * @alias SHELL_SHOCK_VERCEL_ENV
-     * @defaultValue "development"
+     * @defaultValue "production"
      */
     CYCLONE_UI_MODE?: string;
     /**
@@ -1254,7 +1254,7 @@ declare module "shell-shock:env" {
      *
      * @alias ENVIRONMENT
      * @alias SHELL_SHOCK_ENVIRONMENT
-     * @defaultValue "development"
+     * @defaultValue "production"
      */
     CYCLONE_UI_ENVIRONMENT?: string;
     /**
@@ -1262,7 +1262,7 @@ declare module "shell-shock:env" {
      *
      * @alias DEBUG
      * @alias SHELL_SHOCK_DEBUG
-     * @defaultValue true
+     * @defaultValue false
      */
     CYCLONE_UI_DEBUG: boolean;
     /**
@@ -1424,7 +1424,7 @@ declare module "shell-shock:env" {
      *
      * @alias STACKTRACE
      * @alias SHELL_SHOCK_STACKTRACE
-     * @defaultValue true
+     * @defaultValue false
      */
     CYCLONE_UI_STACKTRACE: boolean;
     /**
@@ -2192,7 +2192,7 @@ declare module "shell-shock:env" {
      *
      * @alias APP_VERSION
      * @alias CYCLONE_UI_APP_VERSION
-     * @defaultValue "0.6.159"
+     * @defaultValue "0.6.176"
      */
     SHELL_SHOCK_APP_VERSION?: string;
     /**
@@ -2200,7 +2200,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_ID
      * @alias CYCLONE_UI_BUILD_ID
-     * @defaultValue "6530512a-dcad-4e3b-8f0a-efa76290a27d"
+     * @defaultValue "5d9d05c4-6009-4ca5-8869-2a44760bb3de"
      */
     SHELL_SHOCK_BUILD_ID: string;
     /**
@@ -2208,7 +2208,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_TIMESTAMP
      * @alias CYCLONE_UI_BUILD_TIMESTAMP
-     * @defaultValue "2026-12-18T11:05:35.569Z"
+     * @defaultValue "2026-12-29T17:32:40.716Z"
      */
     SHELL_SHOCK_BUILD_TIMESTAMP: string;
     /**
@@ -2216,7 +2216,7 @@ declare module "shell-shock:env" {
      *
      * @alias BUILD_CHECKSUM
      * @alias CYCLONE_UI_BUILD_CHECKSUM
-     * @defaultValue "1r3cqQ6dvDalc6K0K2t9bcosJgxjK0-p"
+     * @defaultValue "mCI-L5jobAqKzXRSDopo5q1b4e24rh5w"
      */
     SHELL_SHOCK_BUILD_CHECKSUM: string;
     /**
@@ -2224,7 +2224,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_ID
      * @alias CYCLONE_UI_RELEASE_ID
-     * @defaultValue "30512adc-ad2e-4b4f-8aef-a76290a27d8b"
+     * @defaultValue "9d05c460-09ec-4508-a92a-44760bb3dec7"
      */
     SHELL_SHOCK_RELEASE_ID: string;
     /**
@@ -2232,7 +2232,7 @@ declare module "shell-shock:env" {
      *
      * @alias RELEASE_TAG
      * @alias CYCLONE_UI_RELEASE_TAG
-     * @defaultValue "cyclone-ui@0.6.159"
+     * @defaultValue "cyclone-ui@0.6.176"
      */
     SHELL_SHOCK_RELEASE_TAG: string;
     /**
@@ -2279,7 +2279,7 @@ declare module "shell-shock:env" {
      * @alias SHELL_SHOCK_NODE_ENV
      * @alias SHELL_SHOCK_ENV
      * @alias SHELL_SHOCK_VERCEL_ENV
-     * @defaultValue "development"
+     * @defaultValue "production"
      */
     SHELL_SHOCK_MODE?: string;
     /**
@@ -2287,7 +2287,7 @@ declare module "shell-shock:env" {
      *
      * @alias ENVIRONMENT
      * @alias CYCLONE_UI_ENVIRONMENT
-     * @defaultValue "development"
+     * @defaultValue "production"
      */
     SHELL_SHOCK_ENVIRONMENT?: string;
     /**
@@ -2295,7 +2295,7 @@ declare module "shell-shock:env" {
      *
      * @alias DEBUG
      * @alias CYCLONE_UI_DEBUG
-     * @defaultValue true
+     * @defaultValue false
      */
     SHELL_SHOCK_DEBUG: boolean;
     /**
@@ -2457,7 +2457,7 @@ declare module "shell-shock:env" {
      *
      * @alias STACKTRACE
      * @alias CYCLONE_UI_STACKTRACE
-     * @defaultValue true
+     * @defaultValue false
      */
     SHELL_SHOCK_STACKTRACE: boolean;
     /**
@@ -9044,6 +9044,40 @@ declare module "shell-shock:banner/changelog" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Chrome command.
+ *
+ * @module shell-shock:banner/codegen/chrome
+ */
+declare module "shell-shock:banner/codegen/chrome" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Chrome command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen command.
+ *
+ * @module shell-shock:banner/codegen
+ */
+declare module "shell-shock:banner/codegen" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
  * A collection of utility functions that assist in displaying banner information for the Completions command.
  *
  * @module shell-shock:banner/completions
@@ -9129,6 +9163,23 @@ declare module "shell-shock:banner/completions/fish/config" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Cursor command.
+ *
+ * @module shell-shock:banner/codegen/cursor
+ */
+declare module "shell-shock:banner/codegen/cursor" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Cursor command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
  * A collection of utility functions that assist in displaying banner information for the Diff Components command.
  *
  * @module shell-shock:banner/diff
@@ -9187,6 +9238,23 @@ declare module "shell-shock:banner/completions/fish" {
 declare module "shell-shock:banner/gc" {
   /**
    * Write the Cyclone User Interface command-line interface application banner for the Garbage Collection command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Ghostty command.
+ *
+ * @module shell-shock:banner/codegen/ghostty
+ */
+declare module "shell-shock:banner/codegen/ghostty" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Ghostty command to the console.
    *
    * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
    *   displaying the banner. This can be used to create a delay before the banner
@@ -9367,6 +9435,40 @@ declare module "shell-shock:banner/mcp" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Mermaid command.
+ *
+ * @module shell-shock:banner/codegen/mermaid
+ */
+declare module "shell-shock:banner/codegen/mermaid" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Mermaid command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Notepad Plus Plus command.
+ *
+ * @module shell-shock:banner/codegen/notepad-plus-plus
+ */
+declare module "shell-shock:banner/codegen/notepad-plus-plus" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Notepad Plus Plus command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
  * A collection of utility functions that assist in displaying banner information for the Plan command.
  *
  * @module shell-shock:banner/plan
@@ -9408,6 +9510,40 @@ declare module "shell-shock:banner/completions/powershell" {
 declare module "shell-shock:banner/registry" {
   /**
    * Write the Cyclone User Interface command-line interface application banner for the Registry Commands command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Sandpack command.
+ *
+ * @module shell-shock:banner/codegen/sandpack
+ */
+declare module "shell-shock:banner/codegen/sandpack" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Sandpack command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Scalar command.
+ *
+ * @module shell-shock:banner/codegen/scalar
+ */
+declare module "shell-shock:banner/codegen/scalar" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Scalar command to the console.
    *
    * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
    *   displaying the banner. This can be used to create a delay before the banner
@@ -9571,6 +9707,23 @@ declare module "shell-shock:banner/search-tokens" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Shiki command.
+ *
+ * @module shell-shock:banner/codegen/shiki
+ */
+declare module "shell-shock:banner/codegen/shiki" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Shiki command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
  * A collection of utility functions that assist in displaying banner information for the Skills command.
  *
  * @module shell-shock:banner/skills
@@ -9578,6 +9731,40 @@ declare module "shell-shock:banner/search-tokens" {
 declare module "shell-shock:banner/skills" {
   /**
    * Write the Cyclone User Interface command-line interface application banner for the Skills command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Storybook command.
+ *
+ * @module shell-shock:banner/codegen/storybook
+ */
+declare module "shell-shock:banner/codegen/storybook" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Storybook command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Thunderbird command.
+ *
+ * @module shell-shock:banner/codegen/thunderbird
+ */
+declare module "shell-shock:banner/codegen/thunderbird" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Thunderbird command to the console.
    *
    * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
    *   displaying the banner. This can be used to create a delay before the banner
@@ -9656,6 +9843,57 @@ declare module "shell-shock:banner/view" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Vivaldi command.
+ *
+ * @module shell-shock:banner/codegen/vivaldi
+ */
+declare module "shell-shock:banner/codegen/vivaldi" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Vivaldi command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Vsce command.
+ *
+ * @module shell-shock:banner/codegen/vsce
+ */
+declare module "shell-shock:banner/codegen/vsce" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Vsce command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Zed command.
+ *
+ * @module shell-shock:banner/codegen/zed
+ */
+declare module "shell-shock:banner/codegen/zed" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Zed command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
  * A collection of utility functions that assist in displaying banner information for the Completions - Zsh command.
  *
  * @module shell-shock:banner/completions/zsh
@@ -9663,6 +9901,23 @@ declare module "shell-shock:banner/view" {
 declare module "shell-shock:banner/completions/zsh" {
   /**
    * Write the Cyclone User Interface command-line interface application banner for the Completions - Zsh command to the console.
+   *
+   * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
+   *   displaying the banner. This can be used to create a delay before the banner
+   *   is shown, allowing for any necessary setup or initialization to occur
+   *   first. The default value is 500 milliseconds.
+   */
+  export function showBanner(sleepTimeoutMs?: number): Promise<void>;
+}
+
+/**
+ * A collection of utility functions that assist in displaying banner information for the Codegen - Zsh command.
+ *
+ * @module shell-shock:banner/codegen/zsh
+ */
+declare module "shell-shock:banner/codegen/zsh" {
+  /**
+   * Write the Cyclone User Interface command-line interface application banner for the Codegen - Zsh command to the console.
    *
    * @param sleepTimeoutMs - The amount of time in milliseconds to sleep before
    *   displaying the banner. This can be used to create a delay before the banner
@@ -9799,6 +10054,42 @@ declare module "shell-shock:help/changelog" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Chrome command.
+ *
+ * @module shell-shock:help/codegen/chrome
+ */
+declare module "shell-shock:help/codegen/chrome" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Chrome command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Chrome command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Chrome command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen command.
+ *
+ * @module shell-shock:help/codegen
+ */
+declare module "shell-shock:help/codegen" {
+  /**
+   * Utility functions for displaying help information for the Codegen command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen command.
+   */
+  export function showHelp(): void;
+}
+
+/**
  * A collection of utility functions that assist in displaying help information for the Completions command.
  *
  * @module shell-shock:help/completions
@@ -9890,6 +10181,24 @@ declare module "shell-shock:help/completions/fish/config" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Cursor command.
+ *
+ * @module shell-shock:help/codegen/cursor
+ */
+declare module "shell-shock:help/codegen/cursor" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Cursor command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Cursor command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Cursor command.
+   */
+  export function showHelp(): void;
+}
+
+/**
  * A collection of utility functions that assist in displaying help information for the Diff Components command.
  *
  * @module shell-shock:help/diff
@@ -9957,6 +10266,24 @@ declare module "shell-shock:help/gc" {
    */
   /**
    * Display help information for the Garbage Collection command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Ghostty command.
+ *
+ * @module shell-shock:help/codegen/ghostty
+ */
+declare module "shell-shock:help/codegen/ghostty" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Ghostty command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Ghostty command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Ghostty command.
    */
   export function showHelp(): void;
 }
@@ -10142,6 +10469,42 @@ declare module "shell-shock:help/mcp" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Mermaid command.
+ *
+ * @module shell-shock:help/codegen/mermaid
+ */
+declare module "shell-shock:help/codegen/mermaid" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Mermaid command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Mermaid command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Mermaid command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Notepad Plus Plus command.
+ *
+ * @module shell-shock:help/codegen/notepad-plus-plus
+ */
+declare module "shell-shock:help/codegen/notepad-plus-plus" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Notepad Plus Plus command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Notepad Plus Plus command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Notepad Plus Plus command.
+   */
+  export function showHelp(): void;
+}
+
+/**
  * A collection of utility functions that assist in displaying help information for the Plan command.
  *
  * @module shell-shock:help/plan
@@ -10191,6 +10554,42 @@ declare module "shell-shock:help/registry" {
    */
   /**
    * Display help information for the Registry Commands command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Sandpack command.
+ *
+ * @module shell-shock:help/codegen/sandpack
+ */
+declare module "shell-shock:help/codegen/sandpack" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Sandpack command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Sandpack command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Sandpack command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Scalar command.
+ *
+ * @module shell-shock:help/codegen/scalar
+ */
+declare module "shell-shock:help/codegen/scalar" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Scalar command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Scalar command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Scalar command.
    */
   export function showHelp(): void;
 }
@@ -10358,6 +10757,24 @@ declare module "shell-shock:help/search-tokens" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Shiki command.
+ *
+ * @module shell-shock:help/codegen/shiki
+ */
+declare module "shell-shock:help/codegen/shiki" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Shiki command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Shiki command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Shiki command.
+   */
+  export function showHelp(): void;
+}
+
+/**
  * A collection of utility functions that assist in displaying help information for the Skills command.
  *
  * @module shell-shock:help/skills
@@ -10371,6 +10788,42 @@ declare module "shell-shock:help/skills" {
    */
   /**
    * Display help information for the Skills command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Storybook command.
+ *
+ * @module shell-shock:help/codegen/storybook
+ */
+declare module "shell-shock:help/codegen/storybook" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Storybook command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Storybook command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Storybook command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Thunderbird command.
+ *
+ * @module shell-shock:help/codegen/thunderbird
+ */
+declare module "shell-shock:help/codegen/thunderbird" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Thunderbird command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Thunderbird command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Thunderbird command.
    */
   export function showHelp(): void;
 }
@@ -10448,6 +10901,60 @@ declare module "shell-shock:help/view" {
 }
 
 /**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Vivaldi command.
+ *
+ * @module shell-shock:help/codegen/vivaldi
+ */
+declare module "shell-shock:help/codegen/vivaldi" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Vivaldi command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Vivaldi command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Vivaldi command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Vsce command.
+ *
+ * @module shell-shock:help/codegen/vsce
+ */
+declare module "shell-shock:help/codegen/vsce" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Vsce command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Vsce command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Vsce command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Zed command.
+ *
+ * @module shell-shock:help/codegen/zed
+ */
+declare module "shell-shock:help/codegen/zed" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Zed command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Zed command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Zed command.
+   */
+  export function showHelp(): void;
+}
+
+/**
  * A collection of utility functions that assist in displaying help information for the Completions - Zsh command.
  *
  * @module shell-shock:help/completions/zsh
@@ -10461,6 +10968,24 @@ declare module "shell-shock:help/completions/zsh" {
    */
   /**
    * Display help information for the Completions - Zsh command.
+   */
+  export function showHelp(): void;
+}
+
+/**
+ * A collection of utility functions that assist in displaying help information for the Codegen - Zsh command.
+ *
+ * @module shell-shock:help/codegen/zsh
+ */
+declare module "shell-shock:help/codegen/zsh" {
+  /**
+   * Utility functions for displaying help information for the Codegen - Zsh command.
+   *
+   * @remarks
+   * This module contains utility functions that assist in displaying help information for the Codegen - Zsh command. The main function exported by this module is the `showHelp` function, which can be used to display help information for the specified command or application. This function can be called from within the command's handler or from any other part of the application where help information needs to be displayed.
+   */
+  /**
+   * Display help information for the Codegen - Zsh command.
    */
   export function showHelp(): void;
 }

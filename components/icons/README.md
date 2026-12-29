@@ -158,7 +158,7 @@ The `size` prop accepts a number of pixels or a token. A string is resolved agai
 - Icons that are not logos ignore `brandColor`, so `DeviceIcon`, `FileIcon` and `FileExtensionIcon` can pass it on to whichever icon they pick.
 - A logo has one color. Multi-color marks (Microsoft, Slack, Google) use a single representative color.
 - `BRAND_COLORS` and `getBrandColor` from `@cyclone-ui/helpers` give the same colors outside an icon, such as `getBrandColor("Docker", { theme: "dark", shade: "inactive" })`.
-- Some AI logos are black (OpenAI, Anthropic, Cursor, Copilot, Grok, Moonshot, OpenCode, Pi). They use the accent color of the company's own site instead.
+- Some AI logos are black (OpenAI, Anthropic, Copilot, Grok, Moonshot, OpenCode, Pi). They use the accent color of the company's own site instead. Cursor uses its warm ink (`#26251e`) in the light theme and its light foreground (`#edecec`) in the dark theme. Those colors have no hue, so `brandColor` uses the theme's `ink` shades.
 
 The colors are listed in [`brand-colors.json`](./brand-colors.json), by component name: a hex color, or `{ "light": …, "dark": … }` for a logo with a color per mode. Most come from [Simple Icons](https://simpleicons.org) (CC0 1.0). After changing the file, generate the icons again.
 

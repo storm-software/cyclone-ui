@@ -326,7 +326,6 @@
       "registryDependencies": [
         "@cyclone-ui/body-text",
         "@cyclone-ui/eyebrow-text",
-        "@cyclone-ui/helpers",
         "@cyclone-ui/icons",
         "@cyclone-ui/progress",
         "@cyclone-ui/toggle",
@@ -1845,7 +1844,7 @@
         "@tamagui/helpers@3.3.2",
         "@tamagui/stacks@3.3.2",
         "@tanstack/react-table@^8.21.3",
-        "@tanstack/react-virtual@^3.15.4",
+        "@tanstack/react-virtual@^3.15.5",
         "@tanstack/table-core@^8.21.3"
       ],
       "devDependencies": [
@@ -2064,7 +2063,7 @@
         "@storybook/react-vite@^10.6.11",
         "react@^19.3.1",
         "react-dom@^19.3.1",
-        "react-email@^6.11.22",
+        "react-email@^6.11.23",
         "react-native@^0.87.1",
         "zod@^4.6.7"
       ],
