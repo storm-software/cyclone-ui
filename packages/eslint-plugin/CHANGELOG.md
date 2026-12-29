@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.175) (12/29/2026)
+
+### Bug Fixes
+
+- **shiki:** Update shiki themes to be more consistent with design system ([f7cf85287](https://github.com/storm-software/cyclone-ui/commit/f7cf85287))
+
 ## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.174) (12/29/2026)
 
 ### Features

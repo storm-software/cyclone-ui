@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/theme-builder",
-  "version": "0.0.174",
+  "version": "0.0.175",
   "private": false,
   "publishConfig": {
     "access": "public"
@@ -67,6 +67,20 @@
       "default": {
         "types": "./dist/preprocessor.d.mts",
         "default": "./dist/preprocessor.mjs"
+      }
+    },
+    "./shiki": {
+      "require": {
+        "types": "./dist/shiki.d.cts",
+        "default": "./dist/shiki.cjs"
+      },
+      "import": {
+        "types": "./dist/shiki.d.mts",
+        "default": "./dist/shiki.mjs"
+      },
+      "default": {
+        "types": "./dist/shiki.d.mts",
+        "default": "./dist/shiki.mjs"
       }
     },
     "./tailwind": {

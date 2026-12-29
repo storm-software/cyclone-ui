@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Mobile Page
 
+## [0.0.11](https://github.com/storm-software/cyclone-ui/releases/tag/mobile-page%400.0.11) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.185**
+- Updated **button** to **v0.6.200**
+- Updated **icons** to **v0.0.192**
+- Updated **scroll-view** to **v0.5.197**
+
 ## [0.0.10](https://github.com/storm-software/cyclone-ui/releases/tag/mobile-page%400.0.10) (12/29/2026)
 
 ### Updated Dependencies

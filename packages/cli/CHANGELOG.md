@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.178](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.178) (12/29/2026)
+
+### Bug Fixes
+
+- **shiki:** Update shiki themes to be more consistent with design system ([f7cf85287](https://github.com/storm-software/cyclone-ui/commit/f7cf85287))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.185**
+- Updated **theme-builder** to **v0.0.175**
+
 ## [0.6.177](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.177) (12/29/2026)
 
 ### Features

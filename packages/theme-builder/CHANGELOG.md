@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Theme Builder
 
+## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.175) (12/29/2026)
+
+### Bug Fixes
+
+- **shiki:** Update shiki themes to be more consistent with design system ([f7cf85287](https://github.com/storm-software/cyclone-ui/commit/f7cf85287))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.174**
+
 ## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/theme-builder%400.0.174) (12/29/2026)
 
 ### Updated Dependencies

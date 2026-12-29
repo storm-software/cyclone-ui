@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.174](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.174) (12/29/2026)
+
+### Bug Fixes
+
+- **shiki:** Update shiki themes to be more consistent with design system ([f7cf85287](https://github.com/storm-software/cyclone-ui/commit/f7cf85287))
+
 ## [0.3.173](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.173) (12/29/2026)
 
 ### Features

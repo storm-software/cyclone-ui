@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Manual Address Input
 
+## [0.0.144](https://github.com/storm-software/cyclone-ui/releases/tag/manual-address-input%400.0.144) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **address-map** to **v0.0.97**
+- Updated **field** to **v0.5.204**
+- Updated **form** to **v0.9.191**
+- Updated **helpers** to **v0.3.188**
+- Updated **input** to **v0.6.204**
+- Updated **select** to **v0.6.207**
+- Updated **state** to **v0.0.190**
+
 ## [0.0.143](https://github.com/storm-software/cyclone-ui/releases/tag/manual-address-input%400.0.143) (12/29/2026)
 
 ### Updated Dependencies
