@@ -16,7 +16,12 @@
 
  ------------------------------------------------------------------- */
 
-import { animatedProps, animationDuration, sample } from "./animate";
+import {
+  animatedProps,
+  animationDuration,
+  sample,
+  steadyRotation
+} from "./animate";
 import type { IconElement } from "./types";
 
 // The line-md `bell-filled-loop` pattern: drawn in, filled, then swinging forever
@@ -102,5 +107,41 @@ describe("animationDuration", () => {
       animationDuration([{ ...bell, animations: bell.animations!.slice(1) }])
     ).toBeCloseTo(1.3);
     expect(animationDuration([{ type: "g", children: [bell] }])).toBe(Infinity);
+  });
+});
+
+describe("steadyRotation", () => {
+  const spinner: IconElement = {
+    type: "path",
+    props: { d: "M20 9" },
+    animations: [
+      { prop: "strokeDashoffset", dur: 0.6, values: [48, 0], freeze: true },
+      {
+        prop: "transform",
+        transform: "rotate",
+        begin: 1.4,
+        dur: 8,
+        values: ["0 12 12", "360 12 12"],
+        repeat: true
+      }
+    ]
+  };
+
+  it("turns around the pivot, and leaves the rest of the timeline finite", () => {
+    expect(steadyRotation(spinner)).toEqual({
+      keyframes: [
+        "translate(12px, 12px) rotate(0deg) translate(-12px, -12px)",
+        "translate(12px, 12px) rotate(360deg) translate(-12px, -12px)"
+      ],
+      begin: 1.4,
+      dur: 8
+    });
+    expect(animationDuration([spinner])).toBe(Infinity);
+    expect(animationDuration([spinner], true)).toBe(0.6);
+  });
+
+  it("ignores a swing", () => {
+    expect(steadyRotation(bell)).toBeUndefined();
+    expect(animationDuration([bell], true)).toBe(Infinity);
   });
 });

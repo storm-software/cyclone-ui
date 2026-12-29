@@ -21,6 +21,14 @@
 import { Avatar } from "@cyclone-ui/avatar";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import type {
+  ChangeTicketAttachment,
+  ChangeTicketLink
+} from "@cyclone-ui/change-ticket";
+import {
+  ChangeTicketAttachmentsSection,
+  ChangeTicketLinksSection
+} from "@cyclone-ui/change-ticket";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import type { IconProps } from "@cyclone-ui/icons";
 import {
@@ -29,10 +37,10 @@ import {
   ArrowsVertical,
   Clock,
   Confirm,
+  Dot as DotIcon,
   Person,
   Radar,
-  Security,
-  Dot as DotIcon
+  Security
 } from "@cyclone-ui/icons";
 import { Progress } from "@cyclone-ui/progress";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
@@ -88,11 +96,19 @@ export interface IncidentAffectedComponent {
   status: IncidentComponentStatus;
 }
 
+/** A file attached to the incident, shown as an `Attachment` chip. */
+export type IncidentAttachment = ChangeTicketAttachment;
+
+/** A ticket or another incident this one is linked to. */
+export type IncidentLink = ChangeTicketLink;
+
 export interface IncidentProps extends Omit<ViewProps, "children"> {
   /** The incident's reference, such as "INC-2841". */
   incidentId?: string;
   /** The headline, such as "Elevated checkout latency". */
   title: string;
+  /** What is happening and who it affects, shown under the title. */
+  description?: ReactNode;
   status: IncidentStatus;
   /** Colors the icon beside the title, and shows after the reference. */
   severity?: IncidentSeverity;
@@ -107,6 +123,22 @@ export interface IncidentProps extends Omit<ViewProps, "children"> {
   /** The updates, newest first. */
   updates?: IncidentUpdate[];
   affectedComponents?: IncidentAffectedComponent[];
+  attachments?: IncidentAttachment[];
+  /** Adds an Attach button that calls this with the files picked. */
+  onAttach?: (files: File[]) => void;
+  /** Adds a remove button to each attachment. */
+  onRemoveAttachment?: (attachment: IncidentAttachment) => void;
+  /** The tickets and other incidents this one is linked to. */
+  links?: IncidentLink[];
+  /**
+   * The tickets and incidents the Link menu offers. Those already linked, and
+   * the incident itself, are left out.
+   */
+  linkOptions?: IncidentLink[];
+  /** Adds a Link menu of `linkOptions`, which calls this with the one picked. */
+  onLink?: (link: IncidentLink) => void;
+  /** Adds an unlink button to each link. */
+  onUnlink?: (link: IncidentLink) => void;
   responders?: IncidentResponder[];
   /** The share of the monthly error budget this incident spent, 0 to 100. */
   errorBudget?: number;
@@ -162,6 +194,8 @@ const STATUS_ORDER = Object.keys(STATUSES) as IncidentStatus[];
 
 const toDate = (value: DateInput | undefined) =>
   value === undefined ? undefined : new Date(value);
+
+const SIDEBAR_WIDTH = 300;
 
 /** A time that ticks each minute, so ongoing durations stay current. */
 const useNow = () => {
@@ -266,15 +300,19 @@ const StatusMenu = ({
   );
 };
 
+const SectionTitle = ({ children }: { children: string }) => (
+  <BodyText render="h3" size="sm" color="emphasis" fontWeight="medium">
+    {children}
+  </BodyText>
+);
+
 const Section = ({
   title,
   children,
   ...props
 }: ViewProps & { title: string }) => (
   <View render="section" gap="2xl" {...props}>
-    <BodyText render="h3" size="sm" color="emphasis" fontWeight="medium">
-      {title}
-    </BodyText>
+    <SectionTitle>{title}</SectionTitle>
     {children}
   </View>
 );
@@ -388,14 +426,17 @@ const UpdateContent = ({
 
 /**
  * An incident's details and response: the title, reference, severity, team
- * and status (a menu with a Resolve button when it can change), when it was
- * detected, acknowledged and mitigated and how long it has lasted, a timeline
- * of updates from responders and AI agents with a box to post a new one, and
- * a side panel of affected components, responders and the error budget spent.
+ * and status (a menu with a Resolve button when it can change), the
+ * description, when it was detected, acknowledged and mitigated and how long
+ * it has lasted, a timeline of updates from responders and AI agents with a
+ * box to post a new one, and a side panel of affected components, file
+ * attachments, links to tickets and other incidents, responders and the error
+ * budget spent.
  */
 export const Incident = ({
   incidentId,
   title,
+  description,
   status,
   severity,
   team,
@@ -405,6 +446,13 @@ export const Incident = ({
   resolvedAt,
   updates = NONE,
   affectedComponents = NONE,
+  attachments = NONE,
+  onAttach,
+  onRemoveAttachment,
+  links = NONE,
+  linkOptions,
+  onLink,
+  onUnlink,
   responders = NONE,
   errorBudget,
   onStatusChange,
@@ -424,6 +472,10 @@ export const Incident = ({
   const accent = severity ? SEVERITIES[severity] : STATUSES[status];
   const hasSidebar =
     affectedComponents.length > 0 ||
+    attachments.length > 0 ||
+    onAttach !== undefined ||
+    links.length > 0 ||
+    onLink !== undefined ||
     responders.length > 0 ||
     errorBudget !== undefined;
 
@@ -545,6 +597,22 @@ export const Incident = ({
           </View>
         )}
       </View>
+      {description ? (
+        <View
+          paddingHorizontal="5xl"
+          paddingBottom="3xl"
+          backgroundColor="floating">
+          {/* As wide as the updates, so it stops where the side panel starts. */}
+          <BodyText
+            size="sm"
+            color="ink"
+            marginRight={
+              hasSidebar ? `${SIDEBAR_WIDTH}px max-md:0px` : undefined
+            }>
+            {description}
+          </BodyText>
+        </View>
+      ) : null}
       <View
         render="dl"
         marginVertical={0}
@@ -636,7 +704,7 @@ export const Incident = ({
         {hasSidebar ? (
           <View
             render="aside"
-            width="300px max-md:auto"
+            width={`${SIDEBAR_WIDTH}px max-md:auto`}
             flexShrink={0}
             gap="5xl"
             paddingHorizontal="5xl"
@@ -667,6 +735,21 @@ export const Incident = ({
                 </View>
               </Section>
             ) : null}
+            <ChangeTicketAttachmentsSection
+              title={<SectionTitle>Attachments</SectionTitle>}
+              fullWidth={true}
+              attachments={attachments}
+              onAttach={onAttach}
+              onRemoveAttachment={onRemoveAttachment}
+            />
+            <ChangeTicketLinksSection
+              title={<SectionTitle>Links</SectionTitle>}
+              ticketId={incidentId}
+              links={links}
+              linkOptions={linkOptions}
+              onLink={onLink}
+              onUnlink={onUnlink}
+            />
             {responders.length > 0 ? (
               <Section title="Responders">
                 <View role="list" gap="2xl">

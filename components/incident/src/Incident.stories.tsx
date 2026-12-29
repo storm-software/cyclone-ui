@@ -19,7 +19,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import type { IncidentProps, IncidentStatus, IncidentUpdate } from "./Incident";
+import type {
+  IncidentAttachment,
+  IncidentLink,
+  IncidentProps,
+  IncidentStatus,
+  IncidentUpdate
+} from "./Incident";
 import { Incident } from "./Incident";
 
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
@@ -59,6 +65,49 @@ const updates: IncidentUpdate[] = [
   }
 ];
 
+const attachments: IncidentAttachment[] = [
+  {
+    id: "attachment-1",
+    name: "checkout-p99.csv",
+    mimeType: "text/csv",
+    size: 48_120
+  },
+  {
+    id: "attachment-2",
+    name: "charge-worker.log",
+    mimeType: "text/plain",
+    size: 182_400
+  }
+];
+
+const links: IncidentLink[] = [
+  {
+    reference: "BUG-118",
+    kind: "ticket",
+    title: "Raise the charge worker's pool limit",
+    href: "#BUG-118"
+  },
+  {
+    reference: "INC-2798",
+    kind: "incident",
+    title: "Orders table locked by a migration"
+  }
+];
+
+const linkOptions: IncidentLink[] = [
+  ...links,
+  {
+    reference: "BUG-121",
+    kind: "ticket",
+    title: "Build indexes concurrently in migrations"
+  },
+  {
+    reference: "INC-2841",
+    kind: "incident",
+    title: "Elevated checkout latency"
+  }
+];
+
 const meta = {
   title: "Blocks/Incident",
   component: Incident,
@@ -66,6 +115,8 @@ const meta = {
   args: {
     incidentId: "INC-2841",
     title: "Elevated checkout latency",
+    description:
+      "Checkout requests are taking up to 8 seconds, and about 4% time out before the payment is confirmed. Customers in every region are affected; no payments have been lost or charged twice.",
     status: "monitoring",
     severity: "critical",
     team: "payments team",
@@ -79,6 +130,9 @@ const meta = {
       { name: "Order history", status: "degraded" },
       { name: "Webhooks", status: "operational" }
     ],
+    attachments,
+    links,
+    linkOptions,
     responders: [
       { name: "Priya Patel", role: "Incident lead" },
       { name: "Theo Park", role: "Payments" },
@@ -95,11 +149,13 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Keeps the status and updates in state, as an app would. */
+/** Keeps the status, updates, attachments and links in state, as an app would. */
 const Stateful = (props: IncidentProps) => {
   const [status, setStatus] = useState<IncidentStatus>(props.status);
   const [list, setList] = useState(props.updates ?? []);
   const [resolvedAt, setResolvedAt] = useState<Date>();
+  const [files, setFiles] = useState(props.attachments ?? []);
+  const [linked, setLinked] = useState(props.links ?? []);
 
   return (
     <Incident
@@ -107,6 +163,26 @@ const Stateful = (props: IncidentProps) => {
       status={status}
       updates={list}
       resolvedAt={resolvedAt}
+      attachments={files}
+      onAttach={picked =>
+        setFiles(current => [
+          ...current,
+          ...picked.map((file, index) => ({
+            id: `${file.name}-${Date.now()}-${index}`,
+            file
+          }))
+        ])
+      }
+      onRemoveAttachment={attachment =>
+        setFiles(current => current.filter(file => file.id !== attachment.id))
+      }
+      links={linked}
+      onLink={link => setLinked(current => [...current, link])}
+      onUnlink={link =>
+        setLinked(current =>
+          current.filter(item => item.reference !== link.reference)
+        )
+      }
       onStatusChange={next => {
         setStatus(next);
         setResolvedAt(next === "resolved" ? new Date() : undefined);
@@ -137,7 +213,10 @@ export const Base: Story = {
       canvas.getByRole("heading", { name: "Elevated checkout latency" })
     ).toBeVisible();
     await expect(canvas.getByText("37m")).toBeVisible();
-    await expect(canvas.getByRole("img", { name: "AI agent" })).toBeVisible();
+    // One on the agent's update, and one in the responders.
+    await expect(canvas.getAllByRole("img", { name: "AI agent" })).toHaveLength(
+      2
+    );
 
     // Posting adds the update to the top of the timeline and clears the box.
     const box = canvas.getByRole("textbox", { name: "Update" });
@@ -145,6 +224,43 @@ export const Base: Story = {
     await waitFor(async () => expect(box).toHaveValue(""));
     const items = canvas.getAllByRole("listitem");
     await expect(items[0]).toHaveTextContent("Customer comms sent.");
+
+    await expect(
+      canvas.getByText(/^Checkout requests are taking/)
+    ).toBeVisible();
+
+    // The Link menu leaves out what is linked, and the incident itself.
+    await userEvent.click(canvas.getByRole("button", { name: "Link" }));
+    await waitFor(async () =>
+      expect(
+        page.getByRole("button", { name: /^Ticket BUG-121/ })
+      ).toBeVisible()
+    );
+    await expect(
+      page.queryByRole("button", { name: /^(Ticket BUG-118|Incident INC-)/ })
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      page.getByRole("button", { name: /^Ticket BUG-121/ })
+    );
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Unlink BUG-121" })
+    );
+    await waitFor(async () =>
+      expect(canvas.queryByText("BUG-121")).not.toBeInTheDocument()
+    );
+
+    // Attaching adds a file, and removing takes it off. The post box has a
+    // file input too, so this looks in the side panel.
+    await userEvent.upload(
+      canvasElement.querySelector<HTMLInputElement>("aside input[type=file]")!,
+      new File(["ok"], "trace.txt", { type: "text/plain" })
+    );
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Remove trace.txt" })
+    );
+    await waitFor(async () =>
+      expect(canvas.queryByText("trace.txt")).not.toBeInTheDocument()
+    );
 
     // The status menu changes the status.
     await userEvent.click(
@@ -172,10 +288,13 @@ export const Base: Story = {
   }
 };
 
-/** Without `onStatusChange` or `onPostUpdate`, a read-only record. */
+/** Without callbacks, a read-only record; what isn't set is left out. */
 export const Resolved: Story = {
   args: {
     title: "Search index degraded",
+    description: undefined,
+    attachments: undefined,
+    links: undefined,
     incidentId: "INC-2838",
     status: "resolved",
     severity: "minor",
@@ -214,6 +333,9 @@ export const Resolved: Story = {
     await expect(canvas.queryByRole("textbox")).not.toBeInTheDocument();
     await expect(
       canvas.queryByRole("button", { name: /Incident status/ })
+    ).not.toBeInTheDocument();
+    await expect(
+      canvas.queryByRole("heading", { name: /^(Attachments|Links)$/ })
     ).not.toBeInTheDocument();
   }
 };

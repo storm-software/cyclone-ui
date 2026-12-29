@@ -1,6 +1,6 @@
 ---
 title: Incident
-description: An incident's details and response, with its severity, status, and milestones, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders, and the error budget spent.
+description: An incident's details and response, with its severity, status, and milestones, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, attachments, links to tickets and other incidents, responders, and the error budget spent.
 documentType: reference
 tags: [component, incident, monitoring, timeline, block]
 component:
@@ -13,9 +13,9 @@ component:
 
 # Incident
 
-`Incident` shows one incident and the response to it. The header has the title, the reference (such as `INC-2841`), the severity, when the incident was opened, the team that owns it, and its status. Under the header, four milestones show when it was detected, acknowledged, and mitigated, and how long it has lasted.
+`Incident` shows one incident and the response to it. The header has the title, the reference (such as `INC-2841`), the severity, when the incident was opened, the team that owns it, and its status. A description can follow. Under it, four milestones show when it was detected, acknowledged, and mitigated, and how long it has lasted.
 
-The updates run down a [Timeline](./timeline.md), newest first. Each one has its author's avatar and name, the incident's status when it was posted, the time, and the message. Updates from AI agents have an AI icon after the name and a dot on the avatar. A side panel lists the affected components and their health, the responders and their roles, and the share of the monthly error budget that the incident spent.
+The updates run down a [Timeline](./timeline.md), newest first. Each one has its author's avatar and name, the incident's status when it was posted, the time, and the message. Updates from AI agents have an AI icon after the name and a dot on the avatar. A side panel lists the affected components and their health, the attachments, the links to tickets and other incidents, the responders and their roles, and the share of the monthly error budget that the incident spent.
 
 Pass `onStatusChange` to turn the status into a menu with a Resolve button beside it. Pass `onPostUpdate` to add a box under the updates for posting a new one.
 
@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `Incident.tsx` and `utils.ts`. The CLI writes them to `<path>/incident/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Context Menu](./context-menu.md), [Icons](../icons/index.md), [Progress](./progress.md), [Prompt Input](./prompt-input.md), and [Timeline](./timeline.md), and the components they use. Imports between copied components become relative paths.
+- **Also copies:** [Avatar](./avatar.md), [Body Text](./body-text.md), [Button](./button.md), [Change Ticket](./change-ticket.md), [Context Menu](./context-menu.md), [Icons](../icons/index.md), [Progress](./progress.md), [Prompt Input](./prompt-input.md), and [Timeline](./timeline.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -115,6 +115,33 @@ The status menu lists Investigating, Identified, Monitoring, and Resolved. Picki
 
 In the post box, Enter posts the update and Shift+Enter adds a line. The box clears once `onPostUpdate` returns, or once its promise resolves. If the promise rejects, the text stays so the responder can try again.
 
+### Adding attachments and links
+
+Attachments and links work as they do in a [Change Ticket](./change-ticket.md). Pass `onAttach`, `onRemoveAttachment`, `onLink`, and `onUnlink` to make them editable, and update `attachments` and `links` from the callbacks:
+
+```tsx
+<Incident
+  incidentId="INC-2841"
+  title="Elevated checkout latency"
+  description="Checkout requests are taking up to 8 seconds in every region."
+  status="identified"
+  detectedAt={detectedAt}
+  attachments={attachments}
+  onAttach={uploadFiles}
+  onRemoveAttachment={removeFile}
+  links={links}
+  linkOptions={linkOptions}
+  onLink={link => setLinks(current => [...current, link])}
+  onUnlink={link =>
+    setLinks(current =>
+      current.filter(item => item.reference !== link.reference)
+    )
+  }
+/>;
+```
+
+The Link menu leaves out what is already linked and the incident itself. It shows when there is something left to link.
+
 ### Statuses and colors
 
 Status, severity, and component health show as words in a theme's color:
@@ -144,14 +171,15 @@ The alert icon beside the title takes the severity's color, or the status's colo
 | Part | Renders | Purpose |
 | --- | --- | --- |
 | Header | A `<header>` with an alert icon, an `<h2>` title, the reference, severity, opened time, and team, and the status | Without `onStatusChange`, the status is a dot and a label. With it, the status is a menu button and a Resolve [Button](./button.md). Stacks on small screens. |
+| Description | The text under the header, as wide as the updates | Shows with `description`. |
 | Milestones | A `<dl>` with Detected, Acknowledged, Mitigated, and Duration | Four in a row, or two per row on small screens. |
 | Updates | A `<section>` with an `<h3>` and a [Timeline](./timeline.md) with an [Avatar](./avatar.md) marker per update | Shows "No updates yet." when there are none. |
 | Post box | A [Prompt Input](./prompt-input.md) with a Post update button | Shows with `onPostUpdate`. `postUpdateHint` shows in its footer. |
-| Side panel | An `<aside>`, 300 px wide | The Affected components, Responders, and Error budget ([Progress](./progress.md)) sections. Each shows when it has something to list, and the panel hides when none do. On medium and small screens it moves under the updates. |
+| Side panel | An `<aside>`, 300 px wide | The Affected components, Attachments, Links, Responders, and Error budget ([Progress](./progress.md)) sections. Each shows when it has something to list (Attachments and Links also show with `onAttach` and `onLink`), and the panel hides when none do. On medium and small screens it moves under the updates. |
 
 ## Accessibility
 
-- The title is an `<h2>`, and Updates, Affected components, Responders, and Error budget are `<section>`s with `<h3>` headings. The milestones are a description list.
+- The title is an `<h2>`, and Updates, Affected components, Attachments, Links, Responders, and Error budget are `<section>`s with `<h3>` headings. The milestones are a description list.
 - The status menu's button is named with the status, such as "Incident status: Monitoring". It has `type="button"`, so it never submits a surrounding form.
 - An AI agent's update has an image named "AI agent" after the author's name.
 - Update times are `<time>` elements with a machine-readable `dateTime`.
@@ -166,7 +194,7 @@ The examples are the stories in [`Incident.stories.tsx`](../../../components/inc
 | Stories | What they show |
 | --- | --- |
 | `Base` | A critical incident in Monitoring with four updates (one from an AI agent), four affected components, four responders, and 38% of the error budget spent. The play function posts an update and checks that it tops the timeline and the box clears, changes the status from the menu, then presses Resolve, which ends the duration and hides the button. |
-| `Resolved` | A minor incident resolved 11 minutes after it was detected, with no callbacks: the status is plain text, and there is no post box. |
+| `Resolved` | A minor incident resolved 11 minutes after it was detected, with no callbacks, description, attachments, or links: the status is plain text, and there is no post box. |
 | `FullScreen` | `fullScreen`: edge to edge, without the outer border and rounded corners. |
 
 ## Props
@@ -179,6 +207,7 @@ The examples are the stories in [`Incident.stories.tsx`](../../../components/inc
 | `status` | `IncidentStatus` | Required | Where the response stands: `investigating`, `identified`, `monitoring`, or `resolved`. |
 | `detectedAt` | `Date \| string \| number` | Required | When the incident was detected. The header's "opened" time shows it, and the duration counts from it. |
 | `incidentId` | `string` | None | The reference, such as "INC-2841". |
+| `description` | `ReactNode` | None | What is happening and who it affects, shown under the title. |
 | `severity` | `IncidentSeverity` | None | `critical`, `major`, or `minor`. Shows after the reference and colors the icon beside the title. |
 | `team` | `string` | None | The team that owns the incident, such as "payments team". |
 | `acknowledgedAt` | `Date \| string \| number` | None | When a responder acknowledged it. |
@@ -186,6 +215,13 @@ The examples are the stories in [`Incident.stories.tsx`](../../../components/inc
 | `resolvedAt` | `Date \| string \| number` | None | Ends the duration. Without it, the duration keeps counting. |
 | `updates` | `IncidentUpdate[]` | `[]` | The updates, newest first. |
 | `affectedComponents` | `IncidentAffectedComponent[]` | `[]` | The components the incident touches. Names must be unique. |
+| `attachments` | `IncidentAttachment[]` | `[]` | The attached files, with the same fields as a [ChangeTicketAttachment](./change-ticket.md#changeticketattachment). |
+| `onAttach` | `(files: File[]) => void` | None | Adds an Attach button that calls this with the files picked. |
+| `onRemoveAttachment` | `(attachment: IncidentAttachment) => void` | None | Adds a remove button to each attachment. |
+| `links` | `IncidentLink[]` | `[]` | The linked tickets and incidents, with the same fields as a [ChangeTicketLink](./change-ticket.md#changeticketlink). |
+| `linkOptions` | `IncidentLink[]` | `[]` | What the Link menu offers. |
+| `onLink` | `(link: IncidentLink) => void` | None | Adds a Link menu of `linkOptions`, which calls this with the one picked. |
+| `onUnlink` | `(link: IncidentLink) => void` | None | Adds an unlink button to each link. |
 | `responders` | `IncidentResponder[]` | `[]` | The people and agents working on it. Names must be unique. |
 | `errorBudget` | `number` | None | The share of the monthly error budget the incident spent, 0 to 100. |
 | `onStatusChange` | `(status: IncidentStatus) => void` | None | Turns the status into a menu and adds a Resolve button, which calls this with `resolved`. |

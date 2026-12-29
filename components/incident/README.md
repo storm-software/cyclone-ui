@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Incident
 
-An `Incident` view of one incident and the response to it: the title, reference, severity, team and status, when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.
+An `Incident` view of one incident and the response to it: the title, reference, severity, team and status, when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, file attachments, links to tickets and other incidents, responders and the error budget spent.
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -71,10 +71,11 @@ An `Incident` view of one incident and the response to it: the title, reference,
 
 - A header with the title, a reference such as `INC-2841`, the severity, the team and the status
 - A status menu and a Resolve button when you pass `onStatusChange`
+- A description under the title
 - Detected, Acknowledged, Mitigated and Duration milestones, with a duration that keeps counting until the incident is resolved
 - A timeline of updates, newest first, with an AI icon on updates from AI agents
 - A box to post an update when you pass `onPostUpdate`, which keeps the text if posting fails
-- A side panel with the affected components and their health, the responders and their roles, and the share of the error budget spent
+- A side panel with the affected components and their health, file attachments, links to tickets and other incidents, the responders and their roles, and the share of the error budget spent
 
 ## Installation
 

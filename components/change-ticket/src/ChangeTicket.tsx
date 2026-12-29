@@ -320,7 +320,8 @@ const Section = ({
   action,
   children
 }: {
-  title: string;
+  /** Text shows as an eyebrow heading; pass an element for another style. */
+  title: ReactNode;
   action?: ReactNode;
   children?: ReactNode;
 }) => (
@@ -332,7 +333,11 @@ const Section = ({
       gap="lg"
       // A section with a button lines its title up with one without.
       minHeight={32}>
-      <EyebrowText render="h3">{title}</EyebrowText>
+      {typeof title === "string" ? (
+        <EyebrowText render="h3">{title}</EyebrowText>
+      ) : (
+        title
+      )}
       {action}
     </View>
     {children}
@@ -501,6 +506,167 @@ const LinkRow = ({
   </View>
 );
 
+export type ChangeTicketAttachmentsSectionProps = Pick<
+  ChangeTicketBaseProps,
+  "attachments" | "onAttach" | "onRemoveAttachment"
+> & {
+  /**
+   * The heading. Pass an element to replace the eyebrow style.
+   *
+   * @defaultValue "Attachments"
+   */
+  title?: ReactNode;
+  /**
+   * Stacks the attachments, each as wide as the section, for a narrow column.
+   *
+   * @defaultValue false
+   */
+  fullWidth?: boolean;
+};
+
+/**
+ * The attachments of a ticket or an incident, with an Attach button when
+ * `onAttach` is set. Shows nothing without attachments or `onAttach`.
+ */
+export const ChangeTicketAttachmentsSection = ({
+  title = "Attachments",
+  fullWidth = false,
+  attachments = NONE,
+  onAttach,
+  onRemoveAttachment
+}: ChangeTicketAttachmentsSectionProps) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const attach = (files: File[]) => {
+    if (files.length > 0) onAttach?.(files);
+  };
+  if (attachments.length === 0 && !onAttach) {
+    return null;
+  }
+
+  return (
+    <Section
+      title={title}
+      action={
+        onAttach ? (
+          <Button
+            variant="ghost"
+            size="xs"
+            flexGrow={0}
+            onPress={() => {
+              if (isWeb) {
+                fileInputRef.current?.click();
+              } else {
+                // ponytail: a file that can't be read is left out; report
+                // it once the ticket has somewhere to show errors.
+                void pickNativeFiles().then(attach, () => {});
+              }
+            }}>
+            <Button.Icon>
+              <Paperclip />
+            </Button.Icon>
+            <Button.Text>Attach</Button.Text>
+          </Button>
+        ) : null
+      }>
+      {isWeb && onAttach ? (
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple={true}
+          // Not `hidden`: global CSS can override that attribute.
+          style={{ display: "none" }}
+          tabIndex={-1}
+          onChange={event => {
+            attach(Array.from(event.currentTarget.files ?? []));
+            // The same file can be picked again after it is removed.
+            event.currentTarget.value = "";
+          }}
+        />
+      ) : null}
+      {attachments.length === 0 ? (
+        <Placeholder>No attachments.</Placeholder>
+      ) : (
+        <View role="list" flexDirection="row" flexWrap="wrap" gap="lg">
+          {attachments.map(({ id, ...attachment }) => (
+            <View
+              key={id}
+              role="listitem"
+              width={fullWidth ? "100%" : undefined}
+              maxWidth="100%">
+              <Attachment
+                {...attachment}
+                alignSelf={fullWidth ? "stretch" : "flex-start"}
+                controlSize="sm"
+                onRemove={
+                  onRemoveAttachment
+                    ? () => onRemoveAttachment({ id, ...attachment })
+                    : undefined
+                }
+              />
+            </View>
+          ))}
+        </View>
+      )}
+    </Section>
+  );
+};
+
+export type ChangeTicketLinksSectionProps = Pick<
+  ChangeTicketBaseProps,
+  "links" | "linkOptions" | "onLink" | "onUnlink"
+> & {
+  /** The reference of the ticket or incident itself, left out of the menu. */
+  ticketId?: string;
+  /**
+   * The heading. Pass an element to replace the eyebrow style.
+   *
+   * @defaultValue "Links"
+   */
+  title?: ReactNode;
+};
+
+/**
+ * The tickets and incidents a ticket or an incident is linked to, with a Link
+ * menu when `onLink` is set. Shows nothing without links or `onLink`.
+ */
+export const ChangeTicketLinksSection = ({
+  title = "Links",
+  ticketId,
+  links = NONE,
+  linkOptions = NONE,
+  onLink,
+  onUnlink
+}: ChangeTicketLinksSectionProps) => {
+  const linkable = linkOptions.filter(
+    option =>
+      option.reference !== ticketId &&
+      !links.some(link => link.reference === option.reference)
+  );
+  if (links.length === 0 && !onLink) {
+    return null;
+  }
+
+  return (
+    <Section
+      title={title}
+      action={
+        onLink && linkable.length > 0 ? (
+          <LinkMenu options={linkable} onLink={onLink} />
+        ) : null
+      }>
+      {links.length === 0 ? (
+        <Placeholder>No linked tickets or incidents.</Placeholder>
+      ) : (
+        <View role="list" gap="md">
+          {links.map(link => (
+            <LinkRow key={link.reference} link={link} onUnlink={onUnlink} />
+          ))}
+        </View>
+      )}
+    </Section>
+  );
+};
+
 const CommentRow = ({
   comment,
   now
@@ -553,26 +719,17 @@ const Body = ({
   estimate,
   createdAt,
   description,
-  attachments = NONE,
+  attachments,
   onAttach,
   onRemoveAttachment,
-  links = NONE,
-  linkOptions = NONE,
+  links,
+  linkOptions,
   onLink,
   onUnlink,
   comments = NONE,
   onComment
 }: ChangeTicketBaseProps) => {
   const now = useNow();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const attach = (files: File[]) => {
-    if (files.length > 0) onAttach?.(files);
-  };
-  const linkable = linkOptions.filter(
-    option =>
-      option.reference !== ticketId &&
-      !links.some(link => link.reference === option.reference)
-  );
 
   return (
     <View gap="5xl">
@@ -653,87 +810,19 @@ const Body = ({
         </Section>
       ) : null}
 
-      {attachments.length > 0 || onAttach ? (
-        <Section
-          title="Attachments"
-          action={
-            onAttach ? (
-              <Button
-                variant="ghost"
-                size="xs"
-                flexGrow={0}
-                onPress={() => {
-                  if (isWeb) {
-                    fileInputRef.current?.click();
-                  } else {
-                    // ponytail: a file that can't be read is left out; report
-                    // it once the ticket has somewhere to show errors.
-                    void pickNativeFiles().then(attach, () => {});
-                  }
-                }}>
-                <Button.Icon>
-                  <Paperclip />
-                </Button.Icon>
-                <Button.Text>Attach</Button.Text>
-              </Button>
-            ) : null
-          }>
-          {isWeb && onAttach ? (
-            <input
-              ref={fileInputRef}
-              type="file"
-              multiple={true}
-              // Not `hidden`: global CSS can override that attribute.
-              style={{ display: "none" }}
-              tabIndex={-1}
-              onChange={event => {
-                attach(Array.from(event.currentTarget.files ?? []));
-                // The same file can be picked again after it is removed.
-                event.currentTarget.value = "";
-              }}
-            />
-          ) : null}
-          {attachments.length === 0 ? (
-            <Placeholder>No attachments.</Placeholder>
-          ) : (
-            <View role="list" flexDirection="row" flexWrap="wrap" gap="lg">
-              {attachments.map(({ id, ...attachment }) => (
-                <View key={id} role="listitem" maxWidth="100%">
-                  <Attachment
-                    {...attachment}
-                    controlSize="sm"
-                    onRemove={
-                      onRemoveAttachment
-                        ? () => onRemoveAttachment({ id, ...attachment })
-                        : undefined
-                    }
-                  />
-                </View>
-              ))}
-            </View>
-          )}
-        </Section>
-      ) : null}
+      <ChangeTicketAttachmentsSection
+        attachments={attachments}
+        onAttach={onAttach}
+        onRemoveAttachment={onRemoveAttachment}
+      />
 
-      {links.length > 0 || onLink ? (
-        <Section
-          title="Links"
-          action={
-            onLink && linkable.length > 0 ? (
-              <LinkMenu options={linkable} onLink={onLink} />
-            ) : null
-          }>
-          {links.length === 0 ? (
-            <Placeholder>No linked tickets or incidents.</Placeholder>
-          ) : (
-            <View role="list" gap="md">
-              {links.map(link => (
-                <LinkRow key={link.reference} link={link} onUnlink={onUnlink} />
-              ))}
-            </View>
-          )}
-        </Section>
-      ) : null}
+      <ChangeTicketLinksSection
+        ticketId={ticketId}
+        links={links}
+        linkOptions={linkOptions}
+        onLink={onLink}
+        onUnlink={onUnlink}
+      />
 
       <Section title="Activity">
         {comments.length === 0 ? (

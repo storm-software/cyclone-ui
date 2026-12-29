@@ -111,6 +111,8 @@ const FRAGMENT = (paint = NO_PAINT) => /* glsl */ `
   uniform vec2 uCover;
   uniform float uAspect;
   uniform float uInvert;
+  // The colour that tints the grey map (sRGB), and how strongly.
+  uniform vec4 uTint;
   uniform float uTime;
   // The canvas's client rect, the viewport size (CSS pixels) and the frame
   // clock, for \`paint\`, which reduced motion (uStill) turns off.
@@ -155,12 +157,30 @@ const FRAGMENT = (paint = NO_PAINT) => /* glsl */ `
     vec3 map = texture2D(uMap, st).rgb;
     if (uInvert > 0.5) map = 1.0 - map;
 
+    // The CSS \`mix-blend-mode: color\` of the overlay underneath: the hue and
+    // saturation of the tint at the map's own luminosity.
+    if (uTint.a > 0.0) {
+      vec3 weights = vec3(0.3, 0.59, 0.11);
+      float lum = dot(map, weights);
+      vec3 tinted = uTint.rgb - dot(uTint.rgb, weights) + lum;
+      float low = min(min(tinted.r, tinted.g), tinted.b);
+      float high = max(max(tinted.r, tinted.g), tinted.b);
+      if (low < 0.0) tinted = lum + (tinted - lum) * lum / (lum - low);
+      if (high > 1.0) tinted = lum + (tinted - lum) * (1.0 - lum) / (high - lum);
+      map = mix(map, tinted, uTint.a);
+    }
+
     // Pigment pools a little darker at the rim of wet paint.
     vec3 color = toLinear(texture2D(uColor, st).rgb);
     color *= 1.0 - 0.6 * wet * (1.0 - wet);
     gl_FragColor = vec4(pow(mix(toLinear(map), color, wet), vec3(1.0 / 2.2)), 1.0);
   }
 `;
+
+/** Red, green, blue (sRGB) and strength, each 0 to 1. */
+export type TopographyTint = [number, number, number, number];
+
+const NO_TINT: TopographyTint = [0, 0, 0, 0];
 
 export interface Topography {
   /** Re-render the current frame, e.g. after a theme change. */
@@ -178,6 +198,7 @@ export interface Topography {
  * @param paintShader - GLSL that also paints colour in, without a pointer
  *   (see `TopographicBackgroundProps.paintShader`).
  * @param pointerPaint - Whether the pointer paints; off for touch-first devices.
+ * @param getTint - The colour that tints the grey map, read on every frame.
  * @returns Controls for the running renderer.
  */
 export const startTopography = (
@@ -186,7 +207,8 @@ export const startTopography = (
   colorSrc: string,
   isLight: () => boolean,
   paintShader?: string,
-  pointerPaint = true
+  pointerPaint = true,
+  getTint?: () => TopographyTint | undefined
 ): Topography => {
   const gl = canvas.getContext("webgl2", { antialias: false });
   // The static CSS topography remains if WebGL is unavailable.
@@ -238,7 +260,14 @@ export const startTopography = (
     );
     if (image) {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        image
+      );
       // The map is far larger than the canvas; mipmaps keep thin lines smooth.
       gl.generateMipmap(gl.TEXTURE_2D);
     }
@@ -333,6 +362,7 @@ export const startTopography = (
     gl.uniform1f(uniform("uAspect"), size.aspect);
     // Checked per render, so a theme toggle applies without a restart.
     gl.uniform1f(uniform("uInvert"), isLight() ? 1 : 0);
+    gl.uniform4fv(uniform("uTint"), getTint?.() ?? NO_TINT);
     gl.uniform1f(uniform("uTime"), time);
     if (paintShader) {
       const { left, top, width, height } = canvas.getBoundingClientRect();

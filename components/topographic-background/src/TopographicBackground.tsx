@@ -18,8 +18,17 @@
 
 "use client";
 
-import type { GetProps } from "@tamagui/core";
-import { isWeb, styled, useThemeName, View } from "@tamagui/core";
+import type { ColorTokens, GetProps } from "@tamagui/core";
+import {
+  getTokens,
+  getVariableValue,
+  isWeb,
+  styled,
+  useTheme,
+  useThemeName,
+  View
+} from "@tamagui/core";
+import type { Ref } from "react";
 import { useEffect, useRef } from "react";
 import {
   topographyColorSrc,
@@ -30,7 +39,7 @@ import {
   topographyLightLowContrastSrc,
   topographyLightSrc
 } from "./images";
-import type { Topography } from "./topography";
+import type { Topography, TopographyTint } from "./topography";
 import { startTopography } from "./topography";
 
 const TopographicBackgroundFrame = styled(View, {
@@ -51,6 +60,70 @@ const fill = {
   width: "100%",
   height: "100%"
 } as const;
+
+/**
+ * How much of the tint's saturation the map takes on. The tint never changes
+ * the map's luminosity, so this only sets how vivid it looks.
+ */
+const TINT_STRENGTH = 0.5;
+
+/**
+ * The most OKLCH chroma a neutral token has (`secondary` in the `base` theme,
+ * the highest, has 0.0104 in its active state).
+ */
+const NEUTRAL_CHROMA = 0.015;
+
+/**
+ * Colours the grey map under it. The maps are a ladder of lightness steps at
+ * the neutral tokens' hue, so any other colour's map is the same ladder at that
+ * colour's hue, which is what the `color` blend mode draws. A neutral colour's
+ * map is the image itself, so it draws nothing.
+ */
+const TopographicTint = ({
+  ref,
+  color
+}: {
+  ref: Ref<HTMLElement>;
+  color: string;
+}) => {
+  const theme = useTheme() as Record<string, unknown>;
+  const tokens = getTokens().color as Record<string, unknown> | undefined;
+  const value = String(getVariableValue(theme[color] ?? tokens?.[color]));
+  const chroma = /^oklch\(\S+ ([\d.]+)/.exec(value)?.[1];
+
+  return chroma !== undefined && Number(chroma) < NEUTRAL_CHROMA ? null : (
+    <View
+      ref={ref as never}
+      position="absolute"
+      inset={0}
+      opacity={TINT_STRENGTH}
+      backgroundColor={color}
+      style={{ mixBlendMode: "color" }}
+    />
+  );
+};
+
+let colorContext: CanvasRenderingContext2D | null | undefined;
+
+/** The tint the overlay shows, in sRGB, for the renderer to match. */
+const readTint = (overlay: HTMLElement): TopographyTint => {
+  colorContext ??= document
+    .createElement("canvas")
+    .getContext("2d", { willReadFrequently: true });
+  if (!colorContext) return [0, 0, 0, 0];
+
+  colorContext.clearRect(0, 0, 1, 1);
+  colorContext.fillStyle = getComputedStyle(overlay).backgroundColor;
+  colorContext.fillRect(0, 0, 1, 1);
+  const [r = 0, g = 0, b = 0, a = 0] = colorContext.getImageData(
+    0,
+    0,
+    1,
+    1
+  ).data;
+
+  return [r / 255, g / 255, b / 255, (a / 255) * TINT_STRENGTH];
+};
 
 /**
  * - `interactive`: the grey map for the current theme, gently warping, with
@@ -79,11 +152,31 @@ const CONTRAST_SRC = {
   "light-low-contrast": topographyLightLowContrastSrc
 };
 
-export type TopographicBackgroundProps = GetProps<
-  typeof TopographicBackgroundFrame
+/** How far apart the lightness steps of the map are. */
+export type TopographicBackgroundContrast = "low" | "normal" | "high";
+
+export type TopographicBackgroundProps = Omit<
+  GetProps<typeof TopographicBackgroundFrame>,
+  "color"
 > & {
   /** @defaultValue "interactive" */
   variant?: TopographicBackgroundVariant;
+  /**
+   * Tints the map: a color token (`"primary"`, `"pink5"`) or any CSS color.
+   * The map keeps its lightness steps and takes the color's hue. Neutral
+   * tokens show the image unchanged, and so does the `color` variant.
+   *
+   * @defaultValue `"primary"` of the `theme` prop, if there is one
+   */
+  color?: ColorTokens | (string & {});
+  /**
+   * How far apart the map's lightness steps are. It applies to the
+   * `interactive`, `dark` and `light` variants, and shows the package's own
+   * image in place of `darkSrc` or `lightSrc` unless it is `normal`.
+   *
+   * @defaultValue "normal"
+   */
+  contrast?: TopographicBackgroundContrast;
   /**
    * URL of the dark (grey) topography image.
    *
@@ -127,6 +220,8 @@ export type TopographicBackgroundProps = GetProps<
  */
 export const TopographicBackground = ({
   variant = "interactive",
+  color,
+  contrast = "normal",
   darkSrc = topographyDarkSrc,
   lightSrc = topographyLightSrc,
   colorSrc = topographyColorSrc,
@@ -138,6 +233,24 @@ export const TopographicBackground = ({
   const light = useThemeName().startsWith("light");
   const lightRef = useRef(light);
   const interactive = variant === "interactive";
+  const tintRef = useRef<HTMLElement>(null);
+  // Only an explicit `theme` tints the map, not one inherited from the page.
+  const tint =
+    variant === "color" ? undefined : color || (props.theme && "primary");
+
+  const sources = {
+    dark: darkSrc,
+    light: lightSrc,
+    color: colorSrc,
+    ...CONTRAST_SRC
+  };
+  const withContrast = <T extends "dark" | "light">(mode: T) =>
+    contrast === "normal" ? mode : (`${mode}-${contrast}-contrast` as const);
+  const base = interactive ? (light ? "light" : "dark") : variant;
+  const src =
+    sources[base === "dark" || base === "light" ? withContrast(base) : base];
+  // The renderer inverts the dark map itself in a light theme.
+  const mapSrc = sources[withContrast("dark")];
 
   useEffect(() => {
     // Checked after hydration so the server-rendered (static shell) markup is
@@ -148,11 +261,12 @@ export const TopographicBackground = ({
     }
     const instance = startTopography(
       canvasRef.current,
-      darkSrc,
+      mapSrc,
       colorSrc,
       () => lightRef.current,
       paintShader,
-      brush
+      brush,
+      () => (tintRef.current ? readTint(tintRef.current) : undefined)
     );
     topographyRef.current = instance;
 
@@ -160,18 +274,20 @@ export const TopographicBackground = ({
       instance.stop();
       topographyRef.current = null;
     };
-  }, [interactive, darkSrc, colorSrc, paintShader]);
+  }, [interactive, mapSrc, colorSrc, paintShader]);
 
   useEffect(() => {
     lightRef.current = light;
     topographyRef.current?.draw();
-  }, [light]);
+  }, [light, tint, props.theme]);
 
   return (
     <TopographicBackgroundFrame
       aria-hidden={true}
       accessibilityElementsHidden={true}
       importantForAccessibility="no-hide-descendants"
+      // Keeps the tint's blend mode off the page behind the frame.
+      {...(tint ? { isolation: "isolate" } : undefined)}
       {...props}>
       {isWeb ? (
         <>
@@ -182,20 +298,10 @@ export const TopographicBackground = ({
           <img
             alt=""
             draggable={false}
-            src={
-              variant === "interactive"
-                ? light
-                  ? lightSrc
-                  : darkSrc
-                : {
-                    dark: darkSrc,
-                    light: lightSrc,
-                    color: colorSrc,
-                    ...CONTRAST_SRC
-                  }[variant]
-            }
+            src={src}
             style={{ ...fill, objectFit: "cover" }}
           />
+          {tint ? <TopographicTint ref={tintRef} color={tint} /> : null}
           {interactive ? <canvas ref={canvasRef} style={fill} /> : null}
         </>
       ) : null}

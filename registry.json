@@ -7156,6 +7156,10 @@
           "type": "registry:component"
         },
         {
+          "path": "components/icons/src/icons/StormSoftware.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "components/icons/src/icons/Storybook.tsx",
           "type": "registry:component"
         },
@@ -8055,7 +8059,7 @@
       "name": "@cyclone-ui/incident",
       "type": "registry:component",
       "title": "@cyclone-ui/incident",
-      "description": "An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.",
+      "description": "An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), the description, when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, file attachments, links to tickets and other incidents, responders and the error budget spent.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
@@ -8067,6 +8071,7 @@
         "@cyclone-ui/avatar",
         "@cyclone-ui/body-text",
         "@cyclone-ui/button",
+        "@cyclone-ui/change-ticket",
         "@cyclone-ui/context-menu",
         "@cyclone-ui/icons",
         "@cyclone-ui/progress",

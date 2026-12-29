@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-description: "Catalog of all 1193 Cyclone UI icon components, with import paths and the size, color, variant, animated, mirrored, and brandColor props."
+description: "Catalog of all 1194 Cyclone UI icon components, with import paths and the size, color, variant, animated, mirrored, and brandColor props."
 documentType: reference
 tags: [icons, line-md, tamagui, animation]
 component:
@@ -64,7 +64,7 @@ Package exports (from `components/icons/package.json`):
 | `@cyclone-ui/icons/create-icon`  | `createIcon` and `resolveIconSize`.                                     |
 | `@cyclone-ui/icons/types`        | `ICON_VARIANTS` and the TypeScript types.                               |
 | `@cyclone-ui/icons/ThemeableIcon` | [`ThemeableIcon`, `ThemedIcon`, and `getIconByTheme`](./themeable-icon.md). The package root exports them too. |
-| `@cyclone-ui/icons/DeviceIcon` | `DeviceIcon` and `getDeviceIcon`, which pick an icon for a device's operating system from its name or a user-agent string (`"Mac OS"` → `Macos`, `"iPhone; CPU iPhone OS 18_1 like Mac OS X"` → `Ios`) and fall back to `Computer`. The package root exports them too. |
+| `@cyclone-ui/icons/DeviceIcon` | `DeviceIcon` and `getDeviceIcon`, which pick an icon for a device's operating system from its name or a user-agent string (`"Mac OS"` → `Apple`, `"iPhone; CPU iPhone OS 18_1 like Mac OS X"` → `Ios`) and fall back to `Computer`. The package root exports them too. |
 | `@cyclone-ui/icons/FileExtensionIcon` | `FileExtensionIcon`, `getFileExtensionIcon`, and `getIconByFileExtension`, which pick an icon for a file extension. The package root exports them too. |
 | `@cyclone-ui/icons/FileIcon` | `FileIcon` and `getFileIcon`, which pick an icon for a file name (`package.json` → `Npmjs`, `vite.config.ts` → `Vite`) and fall back to the extension icon. The package root exports them too. |
 | `@cyclone-ui/icons/vectors`      | The [vectors](./vectors.md). The package root exports them as the `vectors` namespace. |
@@ -164,7 +164,7 @@ The `Display/Icons` story has a `Gallery` view. It shows a preview of every icon
 
 ## Catalog
 
-The catalog has 1193 icons. 761 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com), [Phosphor](https://phosphoricons.com), [EOS Icons](https://eos-icons.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes, or after the logos of Storm Software projects (`CycloneUI`, `Mindctl`, `PowerPlant`, `Razorwind`, `ShellShock`, `Sourcebook`). An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1186, `bold` 1186, `loop` 92, `filled` 445, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
+The catalog has 1194 icons. 762 of them (marked *) are drawn for Cyclone UI in the line-md style, after [Material Design Icons](https://pictogrammers.com/library/mdi/), [Lucide](https://lucide.dev), [Tabler](https://tabler.io/icons), [Andrsrxn](https://github.com/andrsrxn/icons), [Solar](https://www.figma.com/community/file/1166831539721848736), [Remix Icon](https://remixicon.com), [Simple Icons](https://simpleicons.org), [Flowbite](https://flowbite.com/icons/), [Material Symbols](https://fonts.google.com/icons), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [uiw icons](https://github.com/uiwjs/icons), [Ionicons](https://ionic.io/ionicons), [MingCute](https://www.mingcute.com), [Phosphor](https://phosphoricons.com), [EOS Icons](https://eos-icons.com) and [OpenSearch UI](https://github.com/opensearch-project/oui) shapes, or after the logos of Storm Software projects (`CycloneUI`, `Mindctl`, `PowerPlant`, `Razorwind`, `ShellShock`, `Sourcebook`) and Storm Software itself (`StormSoftware`). An icon whose name was already taken has an `Alt` or `Variant` suffix, for example `GithubAlt`, `MediumAlt`, and `ViteVariant`. The variant counts are: `regular` 1187, `bold` 1187, `loop` 92, `filled` 445, `filled-loop` 49. Brand icons drop the `brand-` prefix of their source name, for example `Docker` and `Vercel`.
 
 | Component                      | `regular` | `bold` | `loop` | `filled` | `filled-loop` | `brandColor` |
 | ------------------------------ | :-------: | :----: | :----: | :------: | :-----------: | :-------: |
@@ -1217,6 +1217,7 @@ The catalog has 1193 icons. 761 of them (marked *) are drawn for Cyclone UI in t
 | `Stock` *                      |     ✓     |   ✓    |        |    ✓     |               |           |
 | `Storefront` *                 |     ✓     |   ✓    |        |    ✓     |               |           |
 | `Stormie` *                    |     ✓     |   ✓    |        |    ✓     |               |     ✓     |
+| `StormSoftware` *              |     ✓     |   ✓    |        |          |               |     ✓     |
 | `Storybook` *                  |     ✓     |   ✓    |        |          |               |     ✓     |
 | `Strikethrough` *              |     ✓     |   ✓    |        |          |               |           |
 | `Stylelint` *                  |     ✓     |   ✓    |        |          |               |     ✓     |

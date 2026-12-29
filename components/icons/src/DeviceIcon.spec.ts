@@ -1,12 +1,12 @@
 import { expect, it } from "vitest";
 import { getDeviceIcon } from "./DeviceIcon";
-import { Android } from "./icons/Android";
+import { AndroidVariant } from "./icons/AndroidVariant";
+import { Apple } from "./icons/Apple";
 import { ArchLinux } from "./icons/ArchLinux";
 import { Computer } from "./icons/Computer";
 import { Fedora } from "./icons/Fedora";
 import { Ios } from "./icons/Ios";
 import { Linux } from "./icons/Linux";
-import { Macos } from "./icons/Macos";
 import { Opensuse } from "./icons/Opensuse";
 import { RedHat } from "./icons/RedHat";
 import { Suse } from "./icons/Suse";
@@ -15,11 +15,11 @@ import { Windows } from "./icons/Windows";
 
 it("maps operating system names to icons", () => {
   expect(getDeviceIcon("Windows")).toBe(Windows);
-  expect(getDeviceIcon("Mac OS")).toBe(Macos);
-  expect(getDeviceIcon("macOS")).toBe(Macos);
+  expect(getDeviceIcon("Mac OS")).toBe(Apple);
+  expect(getDeviceIcon("macOS")).toBe(Apple);
   expect(getDeviceIcon("iOS")).toBe(Ios);
   expect(getDeviceIcon("iPadOS")).toBe(Ios);
-  expect(getDeviceIcon(" Android ")).toBe(Android);
+  expect(getDeviceIcon(" Android ")).toBe(AndroidVariant);
   expect(getDeviceIcon("Arch")).toBe(ArchLinux);
   expect(getDeviceIcon("Red Hat")).toBe(RedHat);
   expect(getDeviceIcon("openSUSE")).toBe(Opensuse);
@@ -39,7 +39,7 @@ it("reads the operating system from a user-agent string", () => {
     getDeviceIcon(
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15"
     )
-  ).toBe(Macos);
+  ).toBe(Apple);
   expect(
     getDeviceIcon(
       "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
@@ -49,7 +49,7 @@ it("reads the operating system from a user-agent string", () => {
     getDeviceIcon(
       "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
     )
-  ).toBe(Android);
+  ).toBe(AndroidVariant);
   expect(
     getDeviceIcon(
       "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0"

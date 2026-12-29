@@ -1075,6 +1075,7 @@ export { Stethoscope } from "./icons/Stethoscope";
 export { Stock } from "./icons/Stock";
 export { Storefront } from "./icons/Storefront";
 export { Stormie } from "./icons/Stormie";
+export { StormSoftware } from "./icons/StormSoftware";
 export { Storybook } from "./icons/Storybook";
 export { Strikethrough } from "./icons/Strikethrough";
 export { Stylelint } from "./icons/Stylelint";

@@ -1067,6 +1067,7 @@ import { Stethoscope } from "./icons/Stethoscope";
 import { Stock } from "./icons/Stock";
 import { Storefront } from "./icons/Storefront";
 import { Stormie } from "./icons/Stormie";
+import { StormSoftware } from "./icons/StormSoftware";
 import { Storybook } from "./icons/Storybook";
 import { Strikethrough } from "./icons/Strikethrough";
 import { Stylelint } from "./icons/Stylelint";
@@ -2266,6 +2267,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   Stock,
   Storefront,
   Stormie,
+  StormSoftware,
   Storybook,
   Strikethrough,
   Stylelint,

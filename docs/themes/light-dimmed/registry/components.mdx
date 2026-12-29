@@ -1619,6 +1619,20 @@ A change ticket's details: the reference, status and title, the assignee, priori
 | ---------- | ---------------------- | ------- | -------- | ----------- |
 | `priority` | `ChangeTicketPriority` | —       | Yes      | —           |
 
+#### `ChangeTicketAttachmentsSectionProps`
+
+| Prop        | Type        | Default         | Required | Description                                                               |
+| ----------- | ----------- | --------------- | -------- | ------------------------------------------------------------------------- |
+| `title`     | `ReactNode` | `"Attachments"` | No       | The heading. Pass an element to replace the eyebrow style.                |
+| `fullWidth` | `boolean`   | `false`         | No       | Stacks the attachments, each as wide as the section, for a narrow column. |
+
+#### `ChangeTicketLinksSectionProps`
+
+| Prop       | Type        | Default   | Required | Description                                                           |
+| ---------- | ----------- | --------- | -------- | --------------------------------------------------------------------- |
+| `ticketId` | `string`    | —         | No       | The reference of the ticket or incident itself, left out of the menu. |
+| `title`    | `ReactNode` | `"Links"` | No       | The heading. Pass an element to replace the eyebrow style.            |
+
 ## @cyclone-ui/chart
 
 Shared building blocks for the Cyclone UI chart packages, built on Recharts. It provides the chart container, which maps each series to theme data colors, and the tooltip, legend, point markers, zoom brush, background patterns, reveal animation and loading skeleton that the charts reuse. Use it to build a custom Recharts chart that looks like the other Cyclone charts.
@@ -5426,6 +5440,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `components/icons/src/icons/Stock.tsx`                      | `component` | —      |
 | `components/icons/src/icons/Storefront.tsx`                 | `component` | —      |
 | `components/icons/src/icons/Stormie.tsx`                    | `component` | —      |
+| `components/icons/src/icons/StormSoftware.tsx`              | `component` | —      |
 | `components/icons/src/icons/Storybook.tsx`                  | `component` | —      |
 | `components/icons/src/icons/Strikethrough.tsx`              | `component` | —      |
 | `components/icons/src/icons/Stylelint.tsx`                  | `component` | —      |
@@ -5781,7 +5796,7 @@ Isometric line illustrations that answer the pointer, built on the Hairline engi
 
 ## @cyclone-ui/incident
 
-An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, responders and the error budget spent.
+An incident's details and response: the title, reference, severity, team and status (a menu with a Resolve button when it can change), the description, when it was detected, acknowledged and mitigated and how long it has lasted, a timeline of updates from responders and AI agents with a box to post a new one, and a side panel of affected components, file attachments, links to tickets and other incidents, responders and the error budget spent.
 
 - **Name:** `@cyclone-ui/incident`
 - **Type:** `component`
@@ -5791,6 +5806,7 @@ An incident's details and response: the title, reference, severity, team and sta
 - `@cyclone-ui/avatar@0.0.132`
 - `@cyclone-ui/body-text@0.5.184`
 - `@cyclone-ui/button@0.6.199`
+- `@cyclone-ui/change-ticket@0.0.62`
 - `@cyclone-ui/context-menu@0.0.192`
 - `@cyclone-ui/icons@0.0.191`
 - `@cyclone-ui/progress@0.5.185`
@@ -5811,6 +5827,7 @@ An incident's details and response: the title, reference, severity, team and sta
 | -------------------- | -------------------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `incidentId`         | `string`                                     | —       | No       | The incident's reference, such as "INC-2841".                                                                                                |
 | `title`              | `string`                                     | —       | Yes      | The headline, such as "Elevated checkout latency".                                                                                           |
+| `description`        | `ReactNode`                                  | —       | No       | What is happening and who it affects, shown under the title.                                                                                 |
 | `status`             | `IncidentStatus`                             | —       | Yes      | —                                                                                                                                            |
 | `severity`           | `IncidentSeverity`                           | —       | No       | Colors the icon beside the title, and shows after the reference.                                                                             |
 | `team`               | `string`                                     | —       | No       | The team that owns it, such as "payments team".                                                                                              |
@@ -5820,6 +5837,13 @@ An incident's details and response: the title, reference, severity, team and sta
 | `resolvedAt`         | `DateInput`                                  | —       | No       | Ends the duration. Without it, the duration keeps counting.                                                                                  |
 | `updates`            | `IncidentUpdate[]`                           | —       | No       | The updates, newest first.                                                                                                                   |
 | `affectedComponents` | `IncidentAffectedComponent[]`                | —       | No       | —                                                                                                                                            |
+| `attachments`        | `IncidentAttachment[]`                       | —       | No       | —                                                                                                                                            |
+| `onAttach`           | `(files: File[]) => void`                    | —       | No       | Adds an Attach button that calls this with the files picked.                                                                                 |
+| `onRemoveAttachment` | `(attachment: IncidentAttachment) => void`   | —       | No       | Adds a remove button to each attachment.                                                                                                     |
+| `links`              | `IncidentLink[]`                             | —       | No       | The tickets and other incidents this one is linked to.                                                                                       |
+| `linkOptions`        | `IncidentLink[]`                             | —       | No       | The tickets and incidents the Link menu offers. Those already linked, and the incident itself, are left out.                                 |
+| `onLink`             | `(link: IncidentLink) => void`               | —       | No       | Adds a Link menu of `linkOptions`, which calls this with the one picked.                                                                     |
+| `onUnlink`           | `(link: IncidentLink) => void`               | —       | No       | Adds an unlink button to each link.                                                                                                          |
 | `responders`         | `IncidentResponder[]`                        | —       | No       | —                                                                                                                                            |
 | `errorBudget`        | `number`                                     | —       | No       | The share of the monthly error budget this incident spent, 0 to 100.                                                                         |
 | `onStatusChange`     | `(status: IncidentStatus) => void`           | —       | No       | Turns the status into a menu and adds a Resolve button, which calls this with `resolved`.                                                    |

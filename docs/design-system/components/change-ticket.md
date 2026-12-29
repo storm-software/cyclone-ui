@@ -139,6 +139,8 @@ const [links, setLinks] = useState(initialLinks);
 - **Link** opens a [Context Menu](./context-menu.md) of `linkOptions`, leaving out what is already linked and the ticket itself (by `reference` and `ticketId`). Picking one calls `onLink` with it. The button hides when there is nothing left to link. With `onUnlink`, each link has an unlink button.
 - **The comment box** is a [Prompt Input](./prompt-input.md). Enter posts the comment and Shift+Enter adds a line. The box clears once `onComment` returns, or once its promise resolves. If the promise rejects, the text stays so the commenter can try again.
 
+The Attachments and Links sections are also exported on their own, as `ChangeTicketAttachmentsSection` and `ChangeTicketLinksSection`. [Incident](./incident.md) uses them in its side panel. Pass an element as `title` to replace the heading's style, and `fullWidth` to the attachments section to stack them at the full width of a narrow column.
+
 ### In a drawer
 
 `ChangeTicketDrawer` takes the same props as `ChangeTicket`, without the `View` props, plus `open` and `onOpenChange`:

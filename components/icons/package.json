@@ -4271,6 +4271,10 @@
       "import": "./dist/icons/Stormie.mjs",
       "require": "./dist/icons/Stormie.cjs"
     },
+    "./icons/StormSoftware": {
+      "import": "./dist/icons/StormSoftware.mjs",
+      "require": "./dist/icons/StormSoftware.cjs"
+    },
     "./icons/Storybook": {
       "import": "./dist/icons/Storybook.mjs",
       "require": "./dist/icons/Storybook.cjs"

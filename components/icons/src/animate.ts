@@ -145,18 +145,73 @@ export function animatedProps(
 }
 
 /**
- * The time, in seconds, after which the elements no longer change. `Infinity` if any animation repeats.
+ * The endless steady rotation of an element as Web Animations API arguments (times in animation seconds), or `undefined` when it has none.
+ *
+ * @remarks
+ * Only a two-value rotation around a fixed point, on an element without another transform, qualifies. The pivot is part of the keyframes, because SVG elements rotate around the `0 0` corner of the view box by default.
  */
-export function animationDuration(elements: IconElement[]): number {
+export function steadyRotation(
+  element: IconElement
+): { keyframes: [string, string]; begin: number; dur: number } | undefined {
+  const rotations = element.animations?.filter(({ transform }) => transform);
+  const [rotation] = rotations ?? [];
+  if (
+    rotations?.length !== 1 ||
+    rotation?.transform !== "rotate" ||
+    !rotation.repeat ||
+    !rotation.dur ||
+    rotation.keyTimes ||
+    rotation.values.length !== 2 ||
+    element.origin ||
+    element.props?.transform !== undefined
+  ) {
+    return undefined;
+  }
+
+  const [from, to] = rotation.values.map(value =>
+    String(value).split(" ").map(Number)
+  );
+  const [start, x = 0, y = 0] = from!;
+  const [end, endX = 0, endY = 0] = to!;
+  if (x !== endX || y !== endY) {
+    return undefined;
+  }
+  const keyframe = (degrees: number) =>
+    `translate(${x}px, ${y}px) rotate(${degrees}deg) translate(${-x}px, ${-y}px)`;
+
+  return {
+    keyframes: [keyframe(start!), keyframe(end!)],
+    begin: rotation.begin ?? 0,
+    dur: rotation.dur
+  };
+}
+
+/**
+ * The time, in seconds, after which the elements no longer change. `Infinity` if any animation repeats.
+ *
+ * @param elements - The elements to check.
+ * @param skipSteadyRotations - Leave out each {@link steadyRotation}, for a platform that plays them itself.
+ */
+export function animationDuration(
+  elements: IconElement[],
+  skipSteadyRotations = false
+): number {
   let end = 0;
   for (const element of elements) {
+    const skipRotation = skipSteadyRotations && steadyRotation(element);
     for (const animation of element.animations ?? []) {
+      if (skipRotation && animation.transform) {
+        continue;
+      }
       if (animation.repeat) {
         return Infinity;
       }
       end = Math.max(end, (animation.begin ?? 0) + (animation.dur ?? 0));
     }
-    end = Math.max(end, animationDuration(element.children ?? []));
+    end = Math.max(
+      end,
+      animationDuration(element.children ?? [], skipSteadyRotations)
+    );
   }
 
   return end;

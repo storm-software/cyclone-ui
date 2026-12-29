@@ -326,6 +326,10 @@
     "light": "#1fb2a6",
     "dark": "#3be4be"
   },
+  "StormSoftware": {
+    "light": "#1d1e22",
+    "dark": "#ffffff"
+  },
   "Storybook": "#ff4785",
   "Stylelint": "#263238",
   "Substack": "#ff6719",

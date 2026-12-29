@@ -21,16 +21,24 @@
 import type { BrandName } from "@cyclone-ui/helpers/brand-colors";
 import type { getBrandColor } from "@cyclone-ui/helpers/get-brand-color";
 import type { FontSizeTokens } from "@tamagui/core";
-import { getVariableValue, useThemeName } from "@tamagui/core";
+import { getVariableValue, isWeb, useThemeName } from "@tamagui/core";
 import type { IconProps as TamaguiIconProps } from "@tamagui/helpers-icon";
 import { themed } from "@tamagui/helpers-icon";
-import type { ComponentType, FC, ReactNode } from "react";
-import { createContext, memo, use, useEffect, useId, useState } from "react";
+import type { ComponentType, FC, ReactNode, Ref } from "react";
+import {
+  createContext,
+  memo,
+  use,
+  useEffect,
+  useId,
+  useRef,
+  useState
+} from "react";
 import type { ViewStyle } from "react-native";
 import { AccessibilityInfo, StyleSheet } from "react-native";
 import type { NumberProp, SvgProps } from "react-native-svg";
 import { Circle, Defs, G, Mask, Path, Rect, Svg } from "react-native-svg";
-import { animatedProps, animationDuration } from "./animate";
+import { animatedProps, animationDuration, steadyRotation } from "./animate";
 import type {
   IconComponent,
   IconElement,
@@ -106,7 +114,7 @@ const ELEMENTS = {
   rect: Rect
 } as unknown as Record<
   IconElement["type"],
-  ComponentType<{ children?: ReactNode }>
+  ComponentType<{ children?: ReactNode; ref?: Ref<unknown> }>
 >;
 
 /**
@@ -116,10 +124,75 @@ const COLOR_TRANSITION = {
   transition: "color 200ms"
 } as unknown as ViewStyle;
 
+/**
+ * The playback rate of every icon animation, relative to the line-md timings: 1.6× plays each one in ~62% of its authored duration (~38% shorter).
+ */
+const ANIMATION_SPEED = 1.6;
+
+/**
+ * The web APIs used by {@link RotatingElement} (the package has no DOM types).
+ */
+interface AnimatableNode {
+  animate?: (
+    keyframes: { transform: string[] },
+    options: { delay: number; duration: number; iterations: number }
+  ) => { cancel: () => void };
+}
+interface WebGlobals {
+  matchMedia?: (query: string) => { matches: boolean };
+}
+
+/**
+ * A web element that turns forever, played by the browser.
+ *
+ * @remarks
+ * Re-rendering a rotation on every frame stutters when the main thread is busy (a page with many looping icons). A Web Animation needs no renders, and the browser can run it off the main thread. It overrides the `transform` attribute.
+ */
+function RotatingElement({
+  element,
+  ...props
+}: {
+  element: IconElement;
+  children?: ReactNode;
+}) {
+  const Element = ELEMENTS[element.type];
+  const ref = useRef<
+    | (AnimatableNode & { elementRef?: { current: AnimatableNode | null } })
+    | null
+  >(null);
+
+  useEffect(() => {
+    const rotation = steadyRotation(element);
+    // The DOM node (`@tamagui/react-native-svg`), or the component instance that holds it (`react-native-svg`)
+    const node = ref.current?.elementRef?.current ?? ref.current;
+    const { matchMedia } = globalThis as WebGlobals;
+    if (
+      !rotation ||
+      !node?.animate ||
+      matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const animation = node.animate(
+      { transform: rotation.keyframes },
+      {
+        delay: (rotation.begin / ANIMATION_SPEED) * 1000,
+        duration: (rotation.dur / ANIMATION_SPEED) * 1000,
+        iterations: Infinity
+      }
+    );
+
+    return () => animation.cancel();
+  }, [element]);
+
+  return <Element ref={ref} {...props} />;
+}
+
 function renderElements(
   elements: IconElement[],
   time: number,
-  idPrefix: string
+  idPrefix: string,
+  playing = false
 ): ReactNode[] {
   return elements.map((element, index) => {
     const Element = ELEMENTS[element.type];
@@ -131,19 +204,23 @@ function renderElements(
       props.mask = `url(#${idPrefix}${props.mask})`;
     }
 
-    return (
+    const children =
+      element.children &&
+      renderElements(element.children, time, idPrefix, playing);
+
+    return isWeb && playing && steadyRotation(element) ? (
+      // eslint-disable-next-line react/no-array-index-key -- generated elements are never reordered
+      <RotatingElement key={index} element={element} {...props}>
+        {children}
+      </RotatingElement>
+    ) : (
       // eslint-disable-next-line react/no-array-index-key -- generated elements are never reordered
       <Element key={index} {...props}>
-        {element.children && renderElements(element.children, time, idPrefix)}
+        {children}
       </Element>
     );
   });
 }
-
-/**
- * The playback rate of every icon animation, relative to the line-md timings: 1.6× plays each one in ~62% of its authored duration (~38% shorter).
- */
-const ANIMATION_SPEED = 1.6;
 
 /**
  * The animation time, in seconds, of an icon's playing elements.
@@ -152,7 +229,7 @@ const ANIMATION_SPEED = 1.6;
  * The elements of a mounted body never change: the body is keyed by variant, so a new variant remounts and restarts at 0. Server and client both start at 0, so hydration matches. Reduced motion is checked before the first frame is scheduled; when it is preferred, the final frame is shown instead.
  */
 function useAnimationTime(elements: IconElement[]) {
-  const [duration] = useState(() => animationDuration(elements));
+  const [duration] = useState(() => animationDuration(elements, isWeb));
   const [time, setTime] = useState(duration > 0 ? 0 : Infinity);
 
   useEffect(() => {
@@ -238,7 +315,7 @@ const useNoVariantChange = (_resolvedVariant: IconVariant) => false;
  * Create a themed Tamagui icon component from the SVG elements of each of its variants.
  *
  * @remarks
- * The elements are drawn on a 24×24 grid. `currentColor` paints with the resolved `color`, and the SVG animations are played with `requestAnimationFrame`, so the icon animates the same way on web and React Native. The `strokeWidth` prop supplied by `themed` is ignored.
+ * The elements are drawn on a 24×24 grid. `currentColor` paints with the resolved `color`, and the SVG animations are played with `requestAnimationFrame`, so the icon animates the same way on web and React Native. On web, the browser plays endless steady rotations instead, which keeps them smooth on a busy page. The `strokeWidth` prop supplied by `themed` is ignored.
  *
  * When `animated` is omitted, an icon renders its final frame on mount, unless it is a loop: either its only variant is `loop` or `filled-loop`, or one of those is requested with `variant`. A later change of the resolved variant draws the new variant in.
  *
@@ -276,7 +353,7 @@ export function createIcon(
     const time = useAnimationTime(elements);
     const idPrefix = `${useId().replace(/[^\w-]/g, "")}-`;
 
-    return <>{renderElements(elements, time, idPrefix)}</>;
+    return <>{renderElements(elements, time, idPrefix, true)}</>;
   };
 
   const Icon = memo((props: ResolvedIconProps) => {

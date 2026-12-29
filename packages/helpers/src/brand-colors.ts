@@ -324,6 +324,7 @@ export type BrandName =
   | "Sqlite"
   | "StackOverflow"
   | "Stormie"
+  | "StormSoftware"
   | "Storybook"
   | "Stylelint"
   | "Substack"
@@ -1385,6 +1386,7 @@ export const BRAND_COLORS: Record<BrandName, BrandColors> = {
     light: { base: "#1fb2a6", active: "#007970", inactive: "#5ddfd2" },
     dark: { base: "#3be4be", active: "#74ffdb", inactive: "#00ab8c" }
   },
+  StormSoftware: {},
   Storybook: {
     light: { base: "#ff4785", active: "#bb0056", inactive: "#ffa4b9" },
     dark: { base: "#ff4785", active: "#ffb1c2", inactive: "#cc005e" }
