@@ -152,9 +152,11 @@ const getBackground = (variant: ContainerVariant) => {
   return color === "transparent" ? undefined : color;
 };
 
-// `dark_brand` / `brand` -> `brand`; `light`, `dark` and `dark_base` are
-// uncolored.
-const isUncoloredTheme = (themeName: string | null | undefined) => {
+/**
+ * Whether a theme has no color: the color of `dark_brand` and `brand` is `brand`; `light`,
+ * `dark` and `dark_base` are uncolored.
+ */
+export const isUncoloredTheme = (themeName: string | null | undefined) => {
   const parts = themeName?.split("_") ?? [];
   const color = parts.length > 1 ? parts[1] : parts[0];
 

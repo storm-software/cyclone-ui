@@ -544,6 +544,9 @@
       "path": "./components/ai-usage-list"
     },
     {
+      "path": "./components/ai-usage-limits"
+    },
+    {
       "path": "./components/file-manager"
     },
     {

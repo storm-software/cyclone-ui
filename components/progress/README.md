@@ -74,6 +74,7 @@ A Progress component meant to be shared in many other components
 - `value` and `max` props (defaults `0` and `100`).
 - Indicator `color` accepts a color or theme token (default `primary`).
 - Follows the `theme` prop.
+- Optional `tooltip` with more info on hover or keyboard focus. The fill takes its hovered shade while the tooltip shows.
 
 ## Installing
 

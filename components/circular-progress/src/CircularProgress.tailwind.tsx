@@ -21,11 +21,13 @@
 // The `@tamagui/tailwind` variant of CircularProgress.tsx, installed in its
 // place by `cyclone-ui init --style tailwind`. Keep the exports in sync.
 
+import { BodyText } from "@cyclone-ui/body-text";
+import { Tooltip } from "@cyclone-ui/tooltip";
 import type { ColorTokens, ThemeTokens, TransitionProp } from "@tamagui/core";
 import { getVariableValue, useTheme } from "@tamagui/core";
 import type { TailwindViewElement } from "@tamagui/tailwind";
 import { styled, View } from "@tamagui/tailwind";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { Circle, Path, Svg } from "react-native-svg";
 
@@ -80,11 +82,13 @@ const fade: { transition: TransitionProp } = { transition: "150ms" };
 const ProgressSegment = ({
   filled,
   color,
-  width
+  width,
+  style
 }: {
   filled: boolean;
   color: ColorTokens | ThemeTokens;
   width: string;
+  style?: { backgroundImage: string };
 }) => {
   const [popping, setPopping] = useState(false);
   const wasFilledRef = useRef(filled);
@@ -106,6 +110,7 @@ const ProgressSegment = ({
   return (
     <View
       {...fade}
+      style={style}
       className={`h-[24%] w-[${width}] rounded-[999px] bg-${filled ? color : "elevated-inactive"} ${popping ? "scale-[1.3]" : "scale-100"}`}
     />
   );
@@ -114,7 +119,7 @@ const ProgressSegment = ({
 // Other sizes come from `className`, e.g. `size-12xl min-w-12xl`.
 const CircularProgressFrame = styled(
   View,
-  "items-center justify-center overflow-hidden bg-transparent",
+  "items-center justify-center overflow-hidden bg-transparent focus-visible:outline-[2px] focus-visible:outline-offset-[2px] focus-visible:outline-solid focus-visible:outline-primary-active",
   {
     displayName: "CircularProgress",
     variants: {
@@ -149,6 +154,13 @@ export interface CircularProgressProps extends Omit<
   variant?: "solid" | "dashed";
   /** The number of dashed segments around the ring. Defaults to 20. */
   segments?: number;
+  /**
+   * Additional info about the progress, such as "32 of 80 files uploaded". It
+   * shows in a `Tooltip` when the pointer hovers over the ring, or keyboard
+   * focus lands on it (a tooltip makes the ring focusable). While it shows, the
+   * fill takes the hovered shade of its color.
+   */
+  tooltip?: ReactNode;
 }
 
 // The same value handling and ARIA output as `@tamagui/progress`.
@@ -159,6 +171,31 @@ const isValidNumber = (value: unknown): value is number =>
 
 const defaultGetValueLabel = (value: number, max: number) =>
   `${Math.round((value / max) * 100)}%`;
+
+/** How long the pointer rests on the ring before its `tooltip` shows. */
+const TOOLTIP_DELAY = { open: 200 };
+
+/**
+ * The fill while the `tooltip` is open: the color's `-hovered` shade or, for a
+ * color without one (`data-*` and brand colors), a mix with the theme's ink,
+ * which is brighter in dark mode and deeper in light mode. Native never opens
+ * a tooltip, so this only needs to be CSS.
+ */
+const getHoveredColor = (
+  color: string,
+  theme: ReturnType<typeof useTheme>
+): string =>
+  theme[`${color}-hovered`]
+    ? `var(--${color}-hovered)`
+    : `color-mix(in oklab, ${theme[color] ? `var(--${color})` : color} 75%, var(--ink-active))`;
+
+/**
+ * Lays the hovered color over the fill. Not `background`: clearing that
+ * shorthand also clears the `backgroundColor` the animation driver sets inline.
+ */
+const getHoveredFill = (color: string) => ({
+  backgroundImage: `linear-gradient(${color}, ${color})`
+});
 
 export const CircularProgress = forwardRef<
   TailwindViewElement,
@@ -172,6 +209,7 @@ export const CircularProgress = forwardRef<
       getValueLabel = defaultGetValueLabel,
       variant = "solid",
       segments = DASHED_SEGMENTS,
+      tooltip,
       ...props
     },
     forwardedRef
@@ -181,7 +219,10 @@ export const CircularProgress = forwardRef<
       isValidNumber(valueProp) && valueProp >= 0 && valueProp <= max
         ? Math.round(valueProp)
         : null;
+    const [tooltipOpen, setTooltipOpen] = useState(false);
+    const hovered = Boolean(tooltip) && tooltipOpen;
     const theme = useTheme();
+    const hoveredColor = hovered ? getHoveredColor(color, theme) : undefined;
     const indicatorColor = getVariableValue(
       theme[color as any] ?? color,
       "color"
@@ -195,7 +236,7 @@ export const CircularProgress = forwardRef<
     // Segments thin out as the count grows: 7% of the diameter at 20.
     const segmentWidth = `${Math.min(12, 140 / count)}%`;
 
-    return (
+    const ring = (
       <CircularProgressFrame
         ref={forwardedRef}
         role="progressbar"
@@ -212,6 +253,8 @@ export const CircularProgress = forwardRef<
         }
         data-value={value ?? undefined}
         data-max={max}
+        // A `tooltip` makes the ring focusable, so the keyboard can open it too.
+        tabIndex={tooltip ? 0 : undefined}
         {...props}>
         {variant === "dashed" ? (
           Array.from({ length: count }, (_, index) => (
@@ -223,6 +266,11 @@ export const CircularProgress = forwardRef<
               <ProgressSegment
                 filled={index < filled}
                 color={color}
+                style={
+                  hoveredColor && index < filled
+                    ? getHoveredFill(hoveredColor)
+                    : undefined
+                }
                 width={segmentWidth}
               />
             </View>
@@ -244,7 +292,7 @@ export const CircularProgress = forwardRef<
             <Path
               d={INDICATOR_PATH}
               fill="none"
-              stroke={indicatorColor}
+              stroke={hoveredColor ?? indicatorColor}
               strokeDasharray={CIRCUMFERENCE}
               strokeDashoffset={CIRCUMFERENCE * (1 - progressRatio)}
               strokeLinecap="round"
@@ -254,6 +302,33 @@ export const CircularProgress = forwardRef<
           </Svg>
         )}
       </CircularProgressFrame>
+    );
+
+    if (!tooltip) {
+      return ring;
+    }
+
+    return (
+      <Tooltip
+        delay={TOOLTIP_DELAY}
+        open={tooltipOpen}
+        onOpenChange={setTooltipOpen}
+        placement="top">
+        {/* The trigger marks its child `aria-expanded`, but the ring doesn't
+            expand anything. */}
+        <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
+          {ring}
+        </Tooltip.Trigger>
+        <Tooltip.Content>
+          <View className="px-3xl py-2xl">
+            {typeof tooltip === "string" ? (
+              <BodyText color="emphasis">{tooltip}</BodyText>
+            ) : (
+              tooltip
+            )}
+          </View>
+        </Tooltip.Content>
+      </Tooltip>
     );
   }
 );

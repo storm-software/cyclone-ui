@@ -28,6 +28,7 @@ pnpm install
 ```
 
 - **File:** `Progress.tsx`. The CLI writes it to `<path>/progress/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Body Text](./body-text.md) and [Tooltip](./tooltip.md).
 - **Adds to `package.json`:** `@tamagui/core` and `@tamagui/progress`.
 - **Tailwind:** with `style: "tailwind"` in `components.json`, the CLI copies the Tailwind CSS version of this component. See the [CLI configuration](../../packages/cli.md).
 
@@ -43,6 +44,7 @@ import { Progress } from "@cyclone-ui/progress";
 <Progress value={40} />
 <Progress value={75} theme="success" />
 <Progress value={20} max={50} color="data-pink-emphasis" />
+<Progress value={40} tooltip="32 of 80 files uploaded" />
 ```
 
 ## Anatomy
@@ -68,6 +70,7 @@ The examples are the stories in [`Progress.stories.tsx`](../../../components/pro
 | `Dashed`, `DashedBrand` | The `dashed` variant, without a theme and in the `brand` theme. |
 | `DashedCustomSegments` | The `dashed` variant with `segments={24}`. |
 | `DataColor` | `color="data-pink-emphasis"`. |
+| `Tooltip`, `TooltipDashed`, `TooltipDataColor` | A `tooltip` on the `solid` and `dashed` variants, and with a `data-*` color. |
 
 [`Progress.tailwind.stories.tsx`](../../../components/progress/src/Progress.tailwind.stories.tsx) (title: `Display/Progress/Tailwind`) has the same stories for the Tailwind CSS version in `Progress.tailwind.tsx`.
 
@@ -84,6 +87,8 @@ The examples are the stories in [`Progress.stories.tsx`](../../../components/pro
 | `theme` | theme name | — | Theme. The `primary` color follows it. |
 | `variant` | `"solid" \| "dashed"` | `"solid"` | `solid` fills a continuous bar. `dashed` splits the track into segments that fill as the value increases. |
 | `segments` | `number` | — | The number of `dashed` segments. By default, the bar shows as many segments as fit the track width, with each segment a tall pill. |
+| `tooltip` | `ReactNode` | — | Additional info about the progress, such as "32 of 80 files uploaded". It shows in a `Tooltip` when the pointer hovers over the bar, or keyboard focus lands on it (a tooltip makes the bar focusable). While it shows, the fill takes the hovered shade of its color. |
+| `onTooltipOpenChange` | `(open: boolean) => void` | — | Called when the `tooltip` opens or closes, such as to dim what is drawn beside the bar. |
 
 The `solid` track uses the `sunken` background color. A value below `0` or above `max` shows as empty.
 
@@ -93,16 +98,22 @@ The `solid` track uses the `sunken` background color. A value below `0` or above
 - **`dashed`:** Segments. A segment that fills grows to 1.3 times its size for 150 ms. When one update fills several segments, they fill one after another: 40 ms apart, and in 600 ms at most for the full sweep. Segments empty at once.
 - **Themes and colors:** The stories show the `brand`, `discovery`, `info`, `success`, `warning`, and `danger` themes. A `DataColor` story sets `color="data-pink-emphasis"`.
 
+## Tooltip
+
+- The tooltip opens 200 ms after the pointer enters the bar, or on keyboard focus. On touch screens in a browser, a tap opens it and a tap elsewhere closes it. Native apps do not show it.
+- While it is open, the fill takes the `-hovered` shade of `color`, such as `primary-hovered`. A color without that shade, such as a `data-*` color or a hex value, mixes with `ink-active`: brighter in dark mode, deeper in light mode.
+
 ## Accessibility
 
 - The source adds no extra labels. It relies on the Tamagui `Progress` primitive.
 - The track has `role="progressbar"`, `aria-valuemin="0"`, and `aria-valuemax` set to `max`. `aria-valuenow` is the rounded value, and `aria-valuetext` is the percent, for example "40%". The Tamagui `getValueLabel(value, max)` prop changes this text.
 - A value below `0` or above `max` has no `aria-valuenow` or `aria-valuetext`.
 - The bar has no accessible name. Set `aria-label`, or `aria-labelledby` to point at a visible label.
-- The bar does not take keyboard focus.
+- Without a `tooltip`, the bar does not take keyboard focus. With one, the bar is a tab stop with a focus ring, focus opens the tooltip, Escape closes it, and `aria-describedby` points at it while it shows.
 
 ## Related
 
+- [Tooltip](./tooltip.md)
 - [Spinner](./spinner.md)
 - [Design tokens](../tokens/index.md)
 

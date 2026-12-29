@@ -26,7 +26,8 @@ import type {
 import {
   ContainerBackground,
   containerShadows,
-  containerVariants
+  containerVariants,
+  isUncoloredTheme
 } from "@cyclone-ui/container";
 import { AdaptContext, useAdaptContext } from "@tamagui/adapt";
 import type { GetProps, SizeTokens, TamaguiElement } from "@tamagui/core";
@@ -35,11 +36,16 @@ import {
   createStyledHOC,
   isWeb,
   styled,
+  useThemeName,
   withStaticProperties
 } from "@tamagui/core";
 import { usePopperContext, usePopperContextSlow } from "@tamagui/popper";
 import type { TooltipProps as TamaguiTooltipProps } from "@tamagui/tooltip";
-import { Tooltip as TamaguiTooltip } from "@tamagui/tooltip";
+import {
+  Tooltip as TamaguiTooltip,
+  TooltipGroup as TamaguiTooltipGroup
+} from "@tamagui/tooltip";
+import type { CSSProperties, ReactNode } from "react";
 import { forwardRef, Suspense } from "react";
 
 export type TooltipVariant = ContainerSurfaceVariant;
@@ -165,6 +171,21 @@ const TooltipContent = styled(
   }
 );
 
+// Text defaults to `ink`; without a color theme, a tooltip's defaults to
+// `emphasis`. Remapping the variable reaches text at any depth, while an
+// explicit color still wins. Web only, like the content.
+const TooltipText = ({ children }: { children?: ReactNode }) =>
+  isUncoloredTheme(useThemeName()) ? (
+    <div
+      style={
+        { display: "contents", "--ink": "var(--emphasis)" } as CSSProperties
+      }>
+      {children}
+    </div>
+  ) : (
+    children
+  );
+
 interface TooltipContentExtraProps extends ContainerSurfaceProps {
   hasArrow?: boolean;
   arrowBorderColor?: GetProps<typeof TooltipContent>["borderColor"];
@@ -250,7 +271,7 @@ const TooltipContentImpl = createStyledHOC(
           {typeof children === "string" ? (
             <BodyText color="emphasis">{children}</BodyText>
           ) : (
-            children
+            <TooltipText>{children}</TooltipText>
           )}
         </TooltipContent>
       </AdaptContext.Provider>
@@ -301,3 +322,14 @@ export const Tooltip = withStaticProperties(TooltipFrameImpl, {
  */
 export { TooltipContentImpl as TooltipContent };
 export const TooltipTrigger = TooltipTriggerImpl;
+
+/**
+ * Shows one of its tooltips at a time: opening one closes the others. Use it
+ * for triggers that overlap: a tooltip stays open while the pointer is within
+ * its trigger's box, even over another trigger.
+ */
+export const TooltipGroup = (
+  props: GetProps<typeof TamaguiTooltipGroup>
+): ReactNode =>
+  // Tamagui's native group renders nothing, not even its children.
+  isWeb ? <TamaguiTooltipGroup {...props} /> : props.children;

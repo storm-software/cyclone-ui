@@ -73,6 +73,8 @@ export function Example() {
 | `Tooltip.Trigger` | The Tamagui `Tooltip.Trigger`. | The element that shows the tooltip on hover or keyboard focus. Use `asChild` to use your own element. |
 | `Tooltip.Content` | The Tamagui `Tooltip.Content` in a portal, with `role="tooltip"` from Floating UI and `pointerEvents="none"`. A `ContainerBackground` draws the surface under the children. With `hasArrow`, a Tamagui `Tooltip.Arrow` is added and moved inward by the border width. | The popup. It shows an arrow by default. |
 
+`TooltipGroup` wraps several `Tooltip`s and shows one at a time: opening one closes the others. It takes a `delay` for its tooltips. Use it for triggers that overlap, because a tooltip stays open while the pointer is within its trigger's box, even over another trigger.
+
 `TooltipTrigger` and `TooltipContent` are also exported by name. Use them in React Server Components, which cannot read `Tooltip.Content` from a client module.
 
 The `Suspense` boundary lets Next.js Cache Components prerender the page around a tooltip. During that prerender, the tooltip itself streams in later. Ordinary server rendering includes the trigger.
@@ -126,6 +128,7 @@ The root passes all other props to the Tamagui `Tooltip`. These are the main one
 - **Focus:** The content shows a `3px` solid `primary-active` outline, offset by `lg`, when it has keyboard focus.
 - **Shape:** The content uses the `tooltip` radius, a `3xl` vertical padding, and a `2xl` horizontal padding.
 - **Context size:** The root puts `size` in `TooltipContext` (`true` when you omit it). The context default, `12xl`, applies only without a `Tooltip` root. The tooltip parts do not read `size`.
+- **Text color:** without a color theme, text in `Tooltip.Content` defaults to `emphasis` instead of `ink`. An explicit `color` wins. In a color theme such as `brand`, a `BodyText` child keeps that theme's `ink`.
 - **Variants:** a [Container](./container.md) of the `variant` (the same set as on [Button](./button.md)) draws the surface behind the content, and the arrow takes its background and border. `outlined` and `quaternary` keep an opaque `elevated` backing. Explicit `backgroundColor`, `borderColor`, and `borderWidth` on `Tooltip.Content` win over the variant, on the surface and the arrow. Text inside a `primary` or `secondary` tooltip should use `getContainerForeground(variant, themeName)` from `@cyclone-ui/container`.
 
 ## Accessibility

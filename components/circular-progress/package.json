@@ -18,6 +18,8 @@
     "react-native": "catalog:"
   },
   "dependencies": {
+    "@cyclone-ui/body-text": "workspace:*",
+    "@cyclone-ui/tooltip": "workspace:*",
     "@tamagui/core": "catalog:",
     "@tamagui/progress": "catalog:",
     "react-native-svg": "catalog:"

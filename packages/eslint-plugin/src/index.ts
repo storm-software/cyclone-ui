@@ -4181,6 +4181,11 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
+      name: "@cyclone-ui/ai-usage-limits",
+      jsx: ["AiUsageLimits"],
+      roles: []
+    },
+    {
       name: "@cyclone-ui/ai-usage-list",
       jsx: ["AiUsageList"],
       roles: []

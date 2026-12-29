@@ -22,7 +22,7 @@ import { Anthropic, Claude, Deepseek, OpenAI, Wallet } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import type { AIUsageLimitsProps, AIUsageProvider } from "./AIUsageLimits";
 import { AIUsageLimits } from "./AIUsageLimits";
 
@@ -102,6 +102,37 @@ const providers: AIUsageProvider[] = [
     ]
   }
 ];
+
+// The meter's layers: the pace bar, if any, and the filled part.
+const getMeter = (canvasElement: HTMLElement, label: string) => {
+  const progress = within(canvasElement).getByRole("progressbar", {
+    name: `${label} used`
+  });
+  const mark = progress.parentElement!.querySelector<HTMLElement>(
+    ":scope > [aria-hidden]"
+  );
+
+  return {
+    fill: getComputedStyle(progress.firstElementChild!).backgroundColor,
+    track: progress.getBoundingClientRect(),
+    mark: mark?.getBoundingClientRect(),
+    markColor: mark && getComputedStyle(mark).backgroundColor,
+    // Whether the pace bar covers the used part at the start of the meter.
+    isMarkOnTop: () => {
+      const { left, top, height } = progress.getBoundingClientRect();
+      const layers = document.elementsFromPoint(left + 2, top + height / 2);
+
+      return (
+        layers.findIndex(layer => mark?.contains(layer)) <
+        layers.findIndex(layer => progress.contains(layer))
+      );
+    }
+  };
+};
+
+// `#d97757` and `#10a37f`, the logos' colors in `@cyclone-ui/helpers`.
+const CLAUDE_COLOR = "rgb(217, 119, 87)";
+const OPENAI_COLOR = "rgb(16, 163, 127)";
 
 const HOUR = 3_600_000;
 
@@ -194,13 +225,34 @@ export const Base: Story = {
     await expect(
       canvas.getByRole("progressbar", { name: "Claude Opus tokens used" })
     ).toBeVisible();
-    await expect(canvas.getByText("$412.50 / $500.00")).toBeVisible();
+    await expect(canvas.getByText("$412.50").parentElement).toHaveTextContent(
+      "$412.50 / $500.00"
+    );
+
+    // The logo's brand color, the provider's for a limit without a logo, and
+    // the warning theme's color from 90%.
+    await expect(getMeter(canvasElement, "Claude Sonnet tokens").fill).toBe(
+      CLAUDE_COLOR
+    );
+    await expect(getMeter(canvasElement, "Monthly spend").fill).toBe(
+      CLAUDE_COLOR
+    );
+    await expect(getMeter(canvasElement, "Claude Opus tokens").fill).not.toBe(
+      CLAUDE_COLOR
+    );
 
     // The logos are hidden from screen readers; the tabs keep their names.
     await userEvent.click(canvas.getByRole("button", { name: "OpenAI" }));
     await expect(canvas.getByText("OpenAI · Pay as you go")).toBeVisible();
-    await expect(canvas.getByText("12,480 / 10,000")).toBeVisible();
-    await expect(canvas.getByText("31M · Unlimited")).toBeVisible();
+    await expect(canvas.getByText("12,480").parentElement).toHaveTextContent(
+      "12,480 / 10,000"
+    );
+    await expect(canvas.getByText("31M").parentElement).toHaveTextContent(
+      "31M · Unlimited"
+    );
+    await expect(getMeter(canvasElement, "GPT requests").fill).toBe(
+      OPENAI_COLOR
+    );
     await expect(
       canvas.queryByText("Claude Opus tokens")
     ).not.toBeInTheDocument();
@@ -236,6 +288,71 @@ export const Pace: Story = {
     await expect(canvas.getByText("On pace (50% expected)")).toBeVisible();
     await expect(canvas.getByText("Resets in 1d 2h 24m")).toBeVisible();
     await expect(canvas.getByText("Over pace (84% expected)")).toBeVisible();
+
+    // Under pace: a bar from the start of the meter to the expected share.
+    const under = getMeter(canvasElement, "5-hour limit");
+    await expect(under.markColor).toBe(CLAUDE_COLOR);
+    await expect(under.mark!.left).toBeCloseTo(under.track.left, 0);
+    await expect(under.mark!.width / under.track.width).toBeCloseTo(0.6, 1);
+    await expect(under.isMarkOnTop()).toBe(false);
+
+    // Past the expected share: the same bar, over the used part.
+    const over = getMeter(canvasElement, "7-day limit (Fable)");
+    await expect(over.markColor).toBe(CLAUDE_COLOR);
+    await expect(over.mark!.left).toBeCloseTo(over.track.left, 0);
+    await expect(over.mark!.width / over.track.width).toBeCloseTo(0.84, 1);
+    await expect(over.isMarkOnTop()).toBe(true);
+
+    // The used part and the pace bar each have a tooltip, which dims the other.
+    const [paceCover, usedCover] = [
+      ...canvas
+        .getByRole("progressbar", { name: "5-hour limit used" })
+        .parentElement!.querySelectorAll<HTMLElement>(":scope > [aria-hidden]")
+    ].map(bar => bar.firstElementChild);
+    const getCovers = () =>
+      [paceCover, usedCover].map(cover =>
+        Number(getComputedStyle(cover!).opacity).toFixed(2)
+      );
+    await expect(getCovers()).toEqual(["0.40", "0.00"]);
+    const user = userEvent.setup();
+    const usage = canvas.getByRole("img", { name: "5-hour limit usage" });
+    const pace = canvas.getByRole("img", { name: "5-hour limit pace" });
+    // Each tooltip points at its section, not at the whole meter. Its arrow
+    // does: the bubble can shift to stay on the screen.
+    const expectAnchored = async (text: string, section: Element) => {
+      const tooltip = (await screen.findByText(text)).closest(
+        "[role=tooltip]"
+      )!;
+      await waitFor(() => {
+        const arrow = tooltip
+          .querySelector(".is_Tooltip")!
+          .getBoundingClientRect();
+        const anchor = section.getBoundingClientRect();
+        // Within a pixel or two: positions are rounded.
+        void expect(
+          Math.abs(
+            arrow.left + arrow.width / 2 - anchor.left - anchor.width / 2
+          )
+        ).toBeLessThan(3);
+      });
+    };
+    await user.hover(usage);
+    await expectAnchored("41% of 100% used, 59% left", usage);
+    await waitFor(() => expect(getCovers()).toEqual(["0.70", "0.00"]));
+    // Opening the pace bar's closes the used part's.
+    await user.hover(pace);
+    await expectAnchored("60% expected by now, 19% under pace", pace);
+    await waitFor(() =>
+      expect(
+        screen.queryByText("41% of 100% used, 59% left")
+      ).not.toBeInTheDocument()
+    );
+    await waitFor(() => expect(getCovers()).toEqual(["0.15", "0.45"]));
+    await user.unhover(pace);
+    await waitFor(() =>
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument()
+    );
+    await waitFor(() => expect(getCovers()).toEqual(["0.40", "0.00"]));
   }
 };
 

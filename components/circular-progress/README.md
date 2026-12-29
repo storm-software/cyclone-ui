@@ -71,6 +71,7 @@ A Progress component meant to be shared in many other components
 - `value` and `max` props.
 - Sizes `sm`, `md`, `lg` and `xl`, or any size token.
 - Arc color through `color` or the `theme` prop.
+- Optional `tooltip` with more info on hover or keyboard focus. The fill takes its hovered shade while the tooltip shows.
 
 ## Installation
 

@@ -18,6 +18,8 @@
 
 "use client";
 
+import { BodyText } from "@cyclone-ui/body-text";
+import { Tooltip } from "@cyclone-ui/tooltip";
 import type {
   ColorTokens,
   GetProps,
@@ -25,8 +27,9 @@ import type {
   TamaguiElement,
   ThemeTokens
 } from "@tamagui/core";
-import { createStyledHOC, isWeb, View } from "@tamagui/core";
+import { createStyledHOC, isWeb, useTheme, View } from "@tamagui/core";
 import { Progress as TamaguiProgress } from "@tamagui/progress";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 export type ProgressVariant = "solid" | "dashed";
@@ -43,6 +46,18 @@ export type ProgressProps = GetProps<typeof TamaguiProgress> & {
    * width while keeping each segment a tall pill.
    */
   segments?: number;
+  /**
+   * Additional info about the progress, such as "32 of 80 files uploaded". It
+   * shows in a `Tooltip` when the pointer hovers over the bar, or keyboard
+   * focus lands on it (a tooltip makes the bar focusable). While it shows, the
+   * fill takes the hovered shade of its color.
+   */
+  tooltip?: ReactNode;
+  /**
+   * Called when the `tooltip` opens or closes, such as to dim what is drawn
+   * beside the bar.
+   */
+  onTooltipOpenChange?: (open: boolean) => void;
 };
 
 // A dashed segment's pitch (segment + gap) and gap, as multiples of the
@@ -122,6 +137,40 @@ const ProgressSegment = ({
   );
 };
 
+/** How long the pointer rests on the bar before its `tooltip` shows. */
+const TOOLTIP_DELAY = { open: 200 };
+
+// A `tooltip` makes the bar focusable, so the keyboard can open it too.
+const focusableProps = {
+  tabIndex: 0,
+  outlineColor: "focus-visible:primary-active",
+  outlineOffset: "focus-visible:2px",
+  outlineStyle: "focus-visible:solid",
+  outlineWidth: "focus-visible:2px"
+} as const;
+
+/**
+ * The fill while the `tooltip` is open: the color's `-hovered` shade or, for a
+ * color without one (`data-*` and brand colors), a mix with the theme's ink,
+ * which is brighter in dark mode and deeper in light mode. Native never opens
+ * a tooltip, so this only needs to be CSS.
+ */
+const getHoveredColor = (
+  color: string,
+  theme: ReturnType<typeof useTheme>
+): string =>
+  theme[`${color}-hovered`]
+    ? `var(--${color}-hovered)`
+    : `color-mix(in oklab, ${theme[color] ? `var(--${color})` : color} 75%, var(--ink-active))`;
+
+/**
+ * Lays the hovered color over the fill. Not `background`: clearing that
+ * shorthand also clears the `backgroundColor` the animation driver sets inline.
+ */
+const getHoveredFill = (color: string) => ({
+  backgroundImage: `linear-gradient(${color}, ${color})`
+});
+
 export const Progress = createStyledHOC(
   TamaguiProgress,
   (
@@ -132,10 +181,18 @@ export const Progress = createStyledHOC(
       max = 100,
       variant = "solid",
       segments,
+      tooltip,
+      onTooltipOpenChange,
       ...props
     }: ProgressProps,
     forwardRef
   ) => {
+    const [tooltipOpen, setTooltipOpen] = useState(false);
+    const hovered = Boolean(tooltip) && tooltipOpen;
+    const theme = useTheme();
+    const hoveredFill = hovered
+      ? getHoveredFill(getHoveredColor(color, theme))
+      : undefined;
     const [track, setTrack] = useState({ width: 0, height: 0 });
     const count =
       variant !== "dashed"
@@ -152,11 +209,12 @@ export const Progress = createStyledHOC(
       Math.round(getProgressRatio(value, max) * count)
     );
 
-    if (variant === "dashed") {
-      return (
+    const bar =
+      variant === "dashed" ? (
         <TamaguiProgress
           ref={forwardRef}
           size={size}
+          {...(tooltip ? focusableProps : null)}
           {...props}
           value={value}
           max={max}
@@ -174,28 +232,58 @@ export const Progress = createStyledHOC(
               key={index}
               filled={index < filled}
               color={color}
+              style={index < filled ? hoveredFill : undefined}
               flex={1}
               borderRadius={track.height}
             />
           ))}
         </TamaguiProgress>
+      ) : (
+        <TamaguiProgress
+          ref={forwardRef}
+          size={size}
+          {...(tooltip ? focusableProps : null)}
+          backgroundColor="hairline"
+          {...props}
+          value={value}
+          max={max}>
+          <TamaguiProgress.Indicator
+            // On native the slide never starts, which leaves the bar full.
+            transition={isWeb ? "bouncy" : null}
+            backgroundColor={color}
+            style={hoveredFill}
+          />
+        </TamaguiProgress>
       );
+
+    if (!tooltip) {
+      return bar;
     }
 
     return (
-      <TamaguiProgress
-        ref={forwardRef}
-        size={size}
-        backgroundColor="hairline"
-        {...props}
-        value={value}
-        max={max}>
-        <TamaguiProgress.Indicator
-          // On native the slide never starts, which leaves the bar full.
-          transition={isWeb ? "bouncy" : null}
-          backgroundColor={color}
-        />
-      </TamaguiProgress>
+      <Tooltip
+        delay={TOOLTIP_DELAY}
+        open={tooltipOpen}
+        onOpenChange={open => {
+          setTooltipOpen(open);
+          onTooltipOpenChange?.(open);
+        }}
+        placement="top">
+        {/* The trigger marks its child `aria-expanded`, but the bar doesn't
+            expand anything. */}
+        <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
+          {bar}
+        </Tooltip.Trigger>
+        <Tooltip.Content>
+          <View paddingVertical="2xl" paddingHorizontal="3xl">
+            {typeof tooltip === "string" ? (
+              <BodyText color="emphasis">{tooltip}</BodyText>
+            ) : (
+              tooltip
+            )}
+          </View>
+        </Tooltip.Content>
+      </Tooltip>
     );
   },
   {

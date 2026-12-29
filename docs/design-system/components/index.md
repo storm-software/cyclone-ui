@@ -230,7 +230,8 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Suggestion](./suggestion.md) | A row of prompts that the person can send in one press. It scrolls sideways when the prompts don't fit. |
 | [Checkpoint](./checkpoint.md) | A marker in a conversation that the person can restore the work to, as a divider, a bordered row or an inline label. |
 | [Model Selector](./model-selector.md) | A menu for picking the model (or effort) a prompt is sent to, from a ghost trigger in the prompt input's footer. |
-| [AI Usage List](./ai-usage-list.md) | A log of AI API requests with their status, endpoint, model, tokens, latency, and cost, which open one at a time into their details, and a card of plan limits and usage across providers and models. |
+| [AI Usage Limits](./ai-usage-limits.md) | A card of plan limits and usage across AI providers and models, with meters in brand colors and optional pacing. |
+| [AI Usage List](./ai-usage-list.md) | A log of AI API requests with their status, endpoint, model, tokens, latency, and cost, which open one at a time into their details. |
 | [Context](./context.md) | A meter of how much of the model's context window a conversation uses, with a card that breaks the tokens and cost down. |
 | [Trace](./trace.md) | The building block of the AI components: lines that report what an agent did, each with an icon, a title, a status and an optional expandable detail. |
 | [Reasoning](./reasoning.md) | A line that reads "Thinking" while the model reasons and "Thought for Ns" when it is done, opening to show the reasoning. |

@@ -74,7 +74,6 @@ An `AIUsageList` log of AI API requests with their status, endpoint, model, toke
 - All, Capped and Errors filters, with the count and the total billed for the requests shown
 - Built on the Cyclone UI Data Table and its expandable rows
 - On small screens the time and model move under the endpoint and the numeric columns hide
-- `AIUsageLimits`: a plan usage card with provider tabs and optional provider and model logos, a featured limit with usage history and reset date, and meters for per-model tokens or spend caps that turn amber at 90% and red past the limit
 
 ## Installation
 
@@ -117,26 +116,7 @@ import { Claude } from "@cyclone-ui/icons";
 />;
 ```
 
-For limits across providers and models, pass `providers` to `AIUsageLimits`:
-
-```tsx
-import { AIUsageLimits } from "@cyclone-ui/ai-usage-list";
-import { Anthropic, Claude, Wallet } from "@cyclone-ui/icons";
-
-<AIUsageLimits
-  providers={[
-    {
-      name: "Anthropic",
-      icon: Anthropic,
-      plan: "Team plan",
-      limits: [
-        { label: "Claude Opus tokens", icon: Claude, used: 1_842_000, limit: 2_000_000 },
-        { label: "Monthly spend", icon: Wallet, used: 412.5, limit: 500, format: { style: "currency", currency: "USD" } }
-      ]
-    }
-  ]}
-/>;
-```
+For limits across providers and models, use [`@cyclone-ui/ai-usage-limits`](../ai-usage-limits/README.md).
 
 See the [AI Usage List documentation](../../docs/design-system/components/ai-usage-list.md) for the formatting rules and all props.
 

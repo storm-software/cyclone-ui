@@ -312,10 +312,39 @@
       ]
     },
     {
+      "name": "@cyclone-ui/ai-usage-limits",
+      "type": "registry:component",
+      "title": "@cyclone-ui/ai-usage-limits",
+      "description": "A compact card of plan limits and usage for one or more AI providers, with optional provider and model logos. Tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows. Meters use the brand color of the limit's or provider's logo, and turn amber from 90% and red past the limit. The pace prop compares each limit's usage with the share of its period that has passed.",
+      "dependencies": ["@tamagui/core@3.3.2"],
+      "devDependencies": [
+        "@storybook/react-vite@^10.6.11",
+        "react@^19.3.1",
+        "react-dom@^19.3.1",
+        "react-native@^0.87.1"
+      ],
+      "registryDependencies": [
+        "@cyclone-ui/body-text",
+        "@cyclone-ui/eyebrow-text",
+        "@cyclone-ui/helpers",
+        "@cyclone-ui/icons",
+        "@cyclone-ui/progress",
+        "@cyclone-ui/toggle",
+        "@cyclone-ui/toggle-group",
+        "@cyclone-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ai-usage-limits/src/AIUsageLimits.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "@cyclone-ui/ai-usage-list",
       "type": "registry:component",
       "title": "@cyclone-ui/ai-usage-list",
-      "description": "A log of AI API requests built on the Cyclone UI DataTable. Each row shows the request's time, a status icon (completed, truncated at max tokens, or failed), the endpoint, model (with an optional logo), total tokens, latency and cost, and expands (one at a time) to show the request ID, model, status, input and output tokens and exact latency. The header counts the shown requests and totals their cost, and All, Capped and Errors filters narrow the list. On small screens the time and model move under the endpoint, and the model, tokens and latency columns hide. AIUsageLimits is a compact plan usage card for one or more AI providers, with optional provider and model logos: tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows with meters that turn amber from 90% and red past the limit.",
+      "description": "A log of AI API requests built on the Cyclone UI DataTable. Each row shows the request's time, a status icon (completed, truncated at max tokens, or failed), the endpoint, model (with an optional logo), total tokens, latency and cost, and expands (one at a time) to show the request ID, model, status, input and output tokens and exact latency. The header counts the shown requests and totals their cost, and All, Capped and Errors filters narrow the list. On small screens the time and model move under the endpoint, and the model, tokens and latency columns hide.",
       "dependencies": ["@tamagui/core@3.3.2", "@tanstack/react-table@^8.21.3"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
@@ -326,18 +355,12 @@
       "registryDependencies": [
         "@cyclone-ui/body-text",
         "@cyclone-ui/data-table",
-        "@cyclone-ui/eyebrow-text",
         "@cyclone-ui/icons",
-        "@cyclone-ui/progress",
         "@cyclone-ui/table",
         "@cyclone-ui/toggle",
         "@cyclone-ui/toggle-group"
       ],
       "files": [
-        {
-          "path": "components/ai-usage-list/src/AIUsageLimits.tsx",
-          "type": "registry:component"
-        },
         {
           "path": "components/ai-usage-list/src/AIUsageList.tsx",
           "type": "registry:component"
@@ -1337,6 +1360,7 @@
         "react-dom@^19.3.1",
         "react-native@^0.87.1"
       ],
+      "registryDependencies": ["@cyclone-ui/body-text", "@cyclone-ui/tooltip"],
       "files": [
         {
           "path": "components/circular-progress/src/CircularProgress.tsx",
@@ -9209,6 +9233,7 @@
         "react-dom@^19.3.1",
         "react-native@^0.87.1"
       ],
+      "registryDependencies": ["@cyclone-ui/body-text", "@cyclone-ui/tooltip"],
       "files": [
         {
           "path": "components/progress/src/Progress.tsx",

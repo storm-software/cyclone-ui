@@ -21,18 +21,20 @@
 // The `@tamagui/tailwind` variant of Progress.tsx, installed in its place by
 // `cyclone-ui init --style tailwind`. Keep the exports in sync.
 
+import { BodyText } from "@cyclone-ui/body-text";
+import { Tooltip } from "@cyclone-ui/tooltip";
 import type { ColorTokens, ThemeTokens, TransitionProp } from "@tamagui/core";
-import { isWeb } from "@tamagui/core";
+import { isWeb, useTheme } from "@tamagui/core";
 import type { TailwindViewElement } from "@tamagui/tailwind";
 import { styled, View } from "@tamagui/tailwind";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { forwardRef, useEffect, useRef, useState } from "react";
 
 // The track heights of `@tamagui/progress`: the default is a quarter of the
 // `10xl` size token, and the minimum width is 20 track heights.
 const ProgressFrame = styled(
   View,
-  "h-[11px] w-full min-w-[220px] overflow-hidden bg-hairline",
+  "h-[11px] w-full min-w-[220px] overflow-hidden bg-hairline focus-visible:outline-[2px] focus-visible:outline-offset-[2px] focus-visible:outline-solid focus-visible:outline-primary-active",
   {
     displayName: "Progress",
     variants: {
@@ -69,6 +71,18 @@ export interface ProgressProps extends Omit<
    * width while keeping each segment a tall pill.
    */
   segments?: number;
+  /**
+   * Additional info about the progress, such as "32 of 80 files uploaded". It
+   * shows in a `Tooltip` when the pointer hovers over the bar, or keyboard
+   * focus lands on it (a tooltip makes the bar focusable). While it shows, the
+   * fill takes the hovered shade of its color.
+   */
+  tooltip?: ReactNode;
+  /**
+   * Called when the `tooltip` opens or closes, such as to dim what is drawn
+   * beside the bar.
+   */
+  onTooltipOpenChange?: (open: boolean) => void;
 }
 
 // The same value handling and ARIA output as `@tamagui/progress`.
@@ -121,11 +135,13 @@ const fade: { transition: TransitionProp } = { transition: "150ms" };
 const ProgressSegment = ({
   filled,
   color,
-  height
+  height,
+  style
 }: {
   filled: boolean;
   color: ColorTokens | ThemeTokens;
   height: number;
+  style?: { backgroundImage: string };
 }) => {
   const [popping, setPopping] = useState(false);
   const wasFilledRef = useRef(filled);
@@ -147,6 +163,7 @@ const ProgressSegment = ({
   return (
     <View
       {...fade}
+      style={style}
       className={`h-full flex-1 rounded-[${height}px] mx-[${(height * SEGMENT_GAP) / 2}px] bg-${filled ? color : "hairline"} ${popping ? "scale-[1.3]" : "scale-100"}`}
     />
   );
@@ -159,6 +176,31 @@ const slide: { transition: TransitionProp } = {
   transition: { transform: "bouncy" }
 };
 
+/** How long the pointer rests on the bar before its `tooltip` shows. */
+const TOOLTIP_DELAY = { open: 200 };
+
+/**
+ * The fill while the `tooltip` is open: the color's `-hovered` shade or, for a
+ * color without one (`data-*` and brand colors), a mix with the theme's ink,
+ * which is brighter in dark mode and deeper in light mode. Native never opens
+ * a tooltip, so this only needs to be CSS.
+ */
+const getHoveredColor = (
+  color: string,
+  theme: ReturnType<typeof useTheme>
+): string =>
+  theme[`${color}-hovered`]
+    ? `var(--${color}-hovered)`
+    : `color-mix(in oklab, ${theme[color] ? `var(--${color})` : color} 75%, var(--ink-active))`;
+
+/**
+ * Lays the hovered color over the fill. Not `background`: clearing that
+ * shorthand also clears the `backgroundColor` the animation driver sets inline.
+ */
+const getHoveredFill = (color: string) => ({
+  backgroundImage: `linear-gradient(${color}, ${color})`
+});
+
 export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
   (
     {
@@ -168,6 +210,8 @@ export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
       getValueLabel = defaultGetValueLabel,
       variant = "solid",
       segments,
+      tooltip,
+      onTooltipOpenChange,
       onLayout,
       ...props
     },
@@ -183,6 +227,12 @@ export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
     const progressRatio = (value ?? 0) / max;
     // Native can't translate by a percentage, so it measures the track. The
     // dashed variant measures everywhere to fit its segments.
+    const [tooltipOpen, setTooltipOpen] = useState(false);
+    const hovered = Boolean(tooltip) && tooltipOpen;
+    const theme = useTheme();
+    const hoveredFill = hovered
+      ? getHoveredFill(getHoveredColor(color, theme))
+      : undefined;
     const [track, setTrack] = useState({ width: 0, height: 0 });
     const { width } = track;
     const dashed = variant === "dashed";
@@ -205,7 +255,7 @@ export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
       ? `${-100 + progressRatio * 50}%`
       : `${Math.ceil(-width * (2 - progressRatio))}px`;
 
-    return (
+    const bar = (
       <ProgressFrame
         ref={forwardedRef}
         role="progressbar"
@@ -216,6 +266,8 @@ export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
         data-state={state}
         data-value={value ?? undefined}
         data-max={max}
+        // A `tooltip` makes the bar focusable, so the keyboard can open it too.
+        tabIndex={tooltip ? 0 : undefined}
         {...props}
         variant={variant}
         onLayout={event => {
@@ -235,6 +287,7 @@ export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
               filled={index < filled}
               color={color}
               height={track.height}
+              style={index < filled ? hoveredFill : undefined}
             />
           ))
         ) : (
@@ -243,10 +296,41 @@ export const Progress = forwardRef<TailwindViewElement, ProgressProps>(
             data-value={value ?? undefined}
             data-max={max}
             {...((isWeb || width > 0) && slide)}
+            style={hoveredFill}
             className={`h-full w-[200%] bg-${color} translate-x-[${x}] ${!isWeb && width === 0 ? "opacity-0" : ""}`}
           />
         )}
       </ProgressFrame>
+    );
+
+    if (!tooltip) {
+      return bar;
+    }
+
+    return (
+      <Tooltip
+        delay={TOOLTIP_DELAY}
+        open={tooltipOpen}
+        onOpenChange={open => {
+          setTooltipOpen(open);
+          onTooltipOpenChange?.(open);
+        }}
+        placement="top">
+        {/* The trigger marks its child `aria-expanded`, but the bar doesn't
+            expand anything. */}
+        <Tooltip.Trigger asChild={true} aria-expanded={undefined}>
+          {bar}
+        </Tooltip.Trigger>
+        <Tooltip.Content>
+          <View className="px-3xl py-2xl">
+            {typeof tooltip === "string" ? (
+              <BodyText color="emphasis">{tooltip}</BodyText>
+            ) : (
+              tooltip
+            )}
+          </View>
+        </Tooltip.Content>
+      </Tooltip>
     );
   }
 );

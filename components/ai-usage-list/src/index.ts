@@ -16,5 +16,4 @@
 
  ------------------------------------------------------------------- */
 
-export * from "./AIUsageLimits";
 export * from "./AIUsageList";

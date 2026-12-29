@@ -30,6 +30,7 @@ pnpm install
 ```
 
 - **File:** `CircularProgress.tsx`. The CLI writes it to `<path>/circular-progress/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Body Text](./body-text.md) and [Tooltip](./tooltip.md).
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/progress`, and `react-native-svg`.
 - **Tailwind:** with `style: "tailwind"` in `components.json`, the CLI copies the Tailwind CSS version of this component. See the [CLI configuration](../../packages/cli.md).
 
@@ -44,6 +45,7 @@ import { CircularProgress } from "@cyclone-ui/circular-progress";
 ```tsx
 <CircularProgress value={40} size="md" theme="success" />
 <CircularProgress value={75} color="data-pink-emphasis" />
+<CircularProgress value={40} tooltip="32 of 80 files uploaded" />
 ```
 
 ## Anatomy
@@ -70,6 +72,7 @@ The examples are the stories in [`CircularProgress.stories.tsx`](../../../compon
 | `Dashed`, `DashedBrand`, `DashedLarge` | The `dashed` variant, in the `brand` theme, and at the `lg` size. |
 | `DashedCustomSegments` | The `dashed` variant with `segments={12}`. |
 | `DataColor` | `color="data-pink-emphasis"`. |
+| `Tooltip`, `TooltipDashed`, `TooltipDataColor` | A `tooltip` on the `solid` and `dashed` variants, and with a `data-*` color. |
 
 [`CircularProgress.tailwind.stories.tsx`](../../../components/circular-progress/src/CircularProgress.tailwind.stories.tsx) (title: `Display/CircularProgress/Tailwind`) has the same stories for the Tailwind CSS version in `CircularProgress.tailwind.tsx`.
 
@@ -87,6 +90,7 @@ The examples are the stories in [`CircularProgress.stories.tsx`](../../../compon
 | `variant` | `"solid" \| "dashed"`              | `"solid"`   | `solid` draws a continuous ring that sweeps to each new value. `dashed` splits the ring into segments that fill as the value increases. |
 | `segments` | `number`                           | `20`        | The number of `dashed` segments around the ring. More segments are thinner. |
 | `trackColor` | color or theme token             | `"hairline"` | The color of the `solid` track. |
+| `tooltip` | `ReactNode` | — | Additional info about the progress, such as "32 of 80 files uploaded". It shows in a `Tooltip` when the pointer hovers over the ring, or keyboard focus lands on it (a tooltip makes the ring focusable). While it shows, the fill takes the hovered shade of its color. |
 
 ## Sizes
 
@@ -106,15 +110,21 @@ See [Design tokens](../tokens/index.md).
 - In the `dashed` variant, a segment that fills grows to 1.3 times its size for 150 ms. When one update fills several segments, they fill one after another: 40 ms apart, and in 600 ms at most for the full sweep. Segments empty at once.
 - The `DataColor` story sets `color` to `data-pink-emphasis`.
 
+## Tooltip
+
+- The tooltip opens 200 ms after the pointer enters the ring, or on keyboard focus. On touch screens in a browser, a tap opens it and a tap elsewhere closes it. Native apps do not show it.
+- While it is open, the fill takes the `-hovered` shade of `color`, such as `primary-hovered`. A color without that shade, such as a `data-*` color or a hex value, mixes with `ink-active`: brighter in dark mode, deeper in light mode.
+
 ## Accessibility
 
 - The ring comes from the Tamagui `Progress` primitive, which receives `value` and `max`. The component adds no label. Add a text label near the ring if the value is important.
 - The frame has `role="progressbar"`, `aria-valuemin="0"`, and `aria-valuemax` set to `max`. `aria-valuenow` is the rounded value, and `aria-valuetext` is the percent, for example "40%". A value below `0` or above `max` has neither.
 - The ring has no accessible name. Set `aria-label`, or `aria-labelledby` to point at a visible label.
-- The SVG and the segments ignore the pointer. The ring does not take keyboard focus.
+- The SVG and the segments ignore the pointer. Without a `tooltip`, the ring does not take keyboard focus. With one, the ring is a tab stop with a focus ring, focus opens the tooltip, Escape closes it, and `aria-describedby` points at it while it shows.
 
 ## Related
 
+- [Tooltip](./tooltip.md)
 - [Progress](./progress.md)
 - [Spinner](./spinner.md)
 

@@ -15,6 +15,12 @@
   "references": [
     {
       "path": "../../tools/config"
+    },
+    {
+      "path": "../body-text"
+    },
+    {
+      "path": "../tooltip"
     }
   ],
   "files": [],

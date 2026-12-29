@@ -18,6 +18,7 @@
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState } from "react";
+import { expect, screen, waitFor } from "storybook/test";
 import { Progress } from "./Progress.tailwind";
 
 const meta: Meta<typeof Progress> = {
@@ -67,6 +68,43 @@ export const DashedCustomSegments: Story = {
   args: {
     variant: "dashed",
     segments: 24
+  }
+};
+
+/** Hover over the bar, or focus it, to see the tooltip and the hovered fill. */
+export const Tooltip: Story = {
+  args: {
+    value: 40,
+    tooltip: "32 of 80 files uploaded"
+  },
+  play: async ({ canvas, userEvent }) => {
+    const progress = canvas.getByRole("progressbar");
+
+    await userEvent.tab();
+    await expect(progress).toHaveFocus();
+    await expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "32 of 80 files uploaded"
+    );
+    await expect(progress).not.toHaveAttribute("aria-expanded");
+
+    await userEvent.tab();
+    await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+  }
+};
+
+export const TooltipDashed: Story = {
+  args: {
+    value: 40,
+    variant: "dashed",
+    tooltip: "32 of 80 files uploaded"
+  }
+};
+
+export const TooltipDataColor: Story = {
+  args: {
+    value: 40,
+    color: "data-pink-emphasis",
+    tooltip: "32 of 80 files uploaded"
   }
 };
 

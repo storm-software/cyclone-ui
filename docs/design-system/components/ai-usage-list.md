@@ -1,6 +1,6 @@
 ---
 title: AI Usage List
-description: A log of AI API requests with their status, endpoint, model, tokens, latency, and cost, and a card of plan limits and usage across AI providers and models.
+description: A log of AI API requests with their status, endpoint, model, tokens, latency, and cost.
 documentType: reference
 tags: [component, ai, usage, billing, table, log]
 component:
@@ -9,8 +9,6 @@ component:
   stories:
     - title: AI/AIUsageList
       file: components/ai-usage-list/src/AIUsageList.stories.tsx
-    - title: AI/AIUsageLimits
-      file: components/ai-usage-list/src/AIUsageLimits.stories.tsx
 ---
 
 # AI Usage List
@@ -21,7 +19,7 @@ The header counts the requests shown and totals their cost. The All, Capped, and
 
 It is built on [Data Table](./data-table.md) and its [expandable rows](./data-table.md#expandable-rows).
 
-The package also has [`AIUsageLimits`](#aiusagelimits), a compact card of plan limits and usage for one or more providers and their models.
+For plan limits and usage across providers and models, use [AI Usage Limits](./ai-usage-limits.md).
 
 ## Installation
 
@@ -32,16 +30,16 @@ pnpm exec cyclone-ui add ai-usage-list
 pnpm install
 ```
 
-- **Files:** `AIUsageLimits.tsx` and `AIUsageList.tsx`. The CLI writes them to `<path>/ai-usage-list/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Data Table](./data-table.md), [Icons](../icons/index.md), [Progress](./progress.md), [Table](./table.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
+- **Files:** `AIUsageList.tsx`. The CLI writes it to `<path>/ai-usage-list/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Body Text](./body-text.md), [Data Table](./data-table.md), [Icons](../icons/index.md), [Table](./table.md), [Toggle](./toggle.md), and [Toggle Group](./toggle-group.md), and the components they use. Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core` and `@tanstack/react-table`.
 
 ## Import
 
 ```tsx
-import { AIUsageLimits, AIUsageList } from "@cyclone-ui/ai-usage-list";
-import type { AIUsageProvider, AIUsageRequest } from "@cyclone-ui/ai-usage-list";
-import { Anthropic, Claude, Deepseek, OpenAI, Wallet } from "@cyclone-ui/icons";
+import { AIUsageList } from "@cyclone-ui/ai-usage-list";
+import type { AIUsageRequest } from "@cyclone-ui/ai-usage-list";
+import { Claude, Deepseek } from "@cyclone-ui/icons";
 ```
 
 ## Usage
@@ -143,97 +141,8 @@ The examples are the stories in [`AIUsageList.stories.tsx`](../../../components/
 | `latency` | `number` | Yes | How long the request took, in milliseconds. |
 | `cost` | `number` | Yes | What the request cost, in US dollars. |
 
-## AIUsageLimits
-
-`AIUsageLimits` shows how much of each limit a plan has used, for one or more AI providers. Each provider has a list of limits, such as tokens per model and a monthly spend cap. With more than one provider, tabs pick which one shows, and the provider's name and plan show under the title. A provider's `icon` (its logo) shows in its tab and before its name, and a limit's `icon` (such as its model's logo) shows before its label.
-
-The provider's first limit is featured: its usage in large type, its earlier periods as bars, a meter, the percentage used, and the reset date. The other limits are rows with the used and limit amounts and a thinner meter. Meters turn amber from 90% of a limit and red past it. A limit without a cap shows "Unlimited" and no meter.
-
-```tsx
-const providers: AIUsageProvider[] = [
-  {
-    name: "Anthropic",
-    icon: Anthropic,
-    plan: "Team plan",
-    limits: [
-      {
-        label: "Claude Opus tokens",
-        icon: Claude,
-        used: 1_842_000,
-        limit: 2_000_000,
-        resetsAt: "2026-12-01",
-        history: [450_000, 825_000, 1_025_000, 1_300_000, 1_842_000]
-      },
-      { label: "Claude Sonnet tokens", icon: Claude, used: 9_640_000, limit: 25_000_000 },
-      {
-        label: "Monthly spend",
-        icon: Wallet,
-        used: 412.5,
-        limit: 500,
-        format: { style: "currency", currency: "USD" }
-      }
-    ]
-  },
-  {
-    name: "OpenAI",
-    icon: OpenAI,
-    plan: "Pay as you go",
-    limits: [{ label: "Embedding tokens", icon: OpenAI, used: 31_000_000 }]
-  }
-];
-
-<AIUsageLimits
-  providers={providers}
-  action={
-    <Button variant="ghost" size="sm" flexGrow={0}>
-      <Button.Text>Details</Button.Text>
-    </Button>
-  }
-  footer={<UpgradePrompt />}
-/>;
-```
-
-The icons are components that take `IconProps`, such as the brand logos in [Icons](../icons/index.md) (`Anthropic`, `Claude`, `OpenAI`, `Gemini`, `Deepseek`, `GrokAi`, `Meta`). The card sizes them to the text beside them, colors them with it (in a tab, they follow the tab's active and hover colors), and hides them from screen readers, because the text names the same thing. To show an image instead, pass a component that renders one at the `size` it receives.
-
-Amounts use grouped digits (`12,480`), or compact form (`9.6M`) when the amount or its limit reaches 100,000. Pass `format` (`Intl.NumberFormat` options) for other units, such as currency. Reset dates show as `Resets Dec 1`.
-
-Set `pace` to compare each limit's usage with its period. A limit with a `limit`, a `startsAt` and a `resetsAt` then shows the time left (`Resets in 1d 2h 24m`) and whether its usage is over, under or on pace, with the share expected by now: 50% halfway through a seven-day limit. Usage within 5 points of that share is on pace, and usage over pace shows in amber. A tick on the limit's meter marks the expected share. The card updates the time every minute. Other limits keep their reset date.
-
-| Story | What it shows |
-| --- | --- |
-| `Base` | Anthropic, OpenAI and DeepSeek, with their logos, a Details action and an upgrade footer. The play function checks the featured limit, its meter and the spend row, then switches to the second provider and checks an over-limit row and an unlimited one. |
-| `SingleProvider` | One provider: no tabs, and four meters. |
-| `Pace` | A subscription's 5-hour and 7-day limits with `pace`: one under, one on and one over the pace of its period. |
-| `OverLimit` | A featured limit at 125% (red) and a row at 92% (amber). |
-
-### AIUsageLimits props
-
-`AIUsageLimits` accepts the `View` props and adds these props:
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `providers` | `AIUsageProvider[]` | - | The providers, each with its limits. Required. |
-| `title` | `string` | `"Plan usage"` | The heading. |
-| `action` | `ReactNode` | - | Beside the title, such as a Details link. |
-| `footer` | `ReactNode` | - | Under the limits, inside the card, such as an upgrade prompt. |
-| `pace` | `boolean` | `false` | Shows the time left in each limit's period and whether its usage is over, under or on pace for it. |
-
-An `AIUsageProvider` has a unique `name` (its tab), an optional `icon` (its logo), an optional `plan`, and `limits`. An `AIUsageLimit` has:
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `label` | `string` | Yes | What is metered, such as a model's tokens or the monthly spend. |
-| `icon` | `ComponentType<IconProps>` | No | Shown before the label, such as the model's logo or `Wallet` for a spend cap. |
-| `used` | `number` | Yes | How much the period has used. |
-| `limit` | `number` | No | The period's cap. Leave it out for usage without a cap. |
-| `resetsAt` | `Date \| string \| number` | No | When the period's usage resets. |
-| `startsAt` | `Date \| string \| number` | No | When the period began. `pace` needs it, with `resetsAt`, for the period's length. |
-| `history` | `number[]` | No | Earlier periods' usage, oldest first, drawn as bars beside a featured limit. |
-| `format` | `Intl.NumberFormatOptions` | No | How `used` and `limit` are formatted. |
-
-Each meter is a [Progress](./progress.md) bar named after its limit, such as "Claude Opus tokens used". The provider tabs are toggle buttons in a group named "Provider".
-
 ## Related
 
+- [AI Usage Limits](./ai-usage-limits.md) for a card of plan limits and usage.
 - [Context](./context.md) for one conversation's token use and cost.
 - [Data Table](./data-table.md) for the grid it is built on.

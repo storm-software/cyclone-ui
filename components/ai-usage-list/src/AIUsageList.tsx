@@ -111,15 +111,19 @@ const usd = new Intl.NumberFormat("en-US", {
 const seconds = (ms: number, digits: number) =>
   `${(ms / 1000).toFixed(digits)}s`;
 
+// Text colors that follow the hovered row.
+const SUBTLE = "subtle group-hover/row:subtle-hovered";
+const INK = "ink group-hover/row:ink-hovered";
+
 // Decorative: the model's name follows it.
 const ModelIcon = ({
   icon: Icon,
   size = 14,
-  color = "subtle"
+  color
 }: {
   icon?: ComponentType<IconProps>;
   size?: number;
-  color?: "subtle" | "ink";
+  color: typeof SUBTLE | "ink";
 }) =>
   Icon ? (
     <Text display="flex" color={color}>
@@ -183,7 +187,7 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
     header: () => <HeaderText>Time</HeaderText>,
     cell: ({ row }) => (
       <TableCellText
-        color="subtle"
+        color={SUBTLE}
         fontVariant={["tabular-nums"]}
         marginLeft={FIRST_COLUMN_INSET}>
         {time.format(new Date(row.original.date))}
@@ -209,19 +213,19 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
             <StatusIcon status={status} />
           </View>
           <View>
-            <TableCellText fontFamily="code" fontWeight="400">
+            <TableCellText color={INK} fontFamily="code" fontWeight="400">
               {original.endpoint}
             </TableCellText>
             {compactLayout && (
               <View flexDirection="row" alignItems="center" gap="md">
                 <TableCellText
                   size="xxs"
-                  color="subtle"
+                  color={SUBTLE}
                   fontVariant={["tabular-nums"]}>
                   {`${time.format(new Date(original.date))} ·`}
                 </TableCellText>
-                <ModelIcon icon={original.modelIcon} size={12} />
-                <TableCellText size="xxs" color="subtle">
+                <ModelIcon color={SUBTLE} icon={original.modelIcon} size={12} />
+                <TableCellText size="xxs" color={SUBTLE}>
                   {original.model}
                 </TableCellText>
               </View>
@@ -236,8 +240,8 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
     header: () => <HeaderText>Model</HeaderText>,
     cell: ({ row: { original } }) => (
       <View flexDirection="row" alignItems="center" gap="lg">
-        <ModelIcon icon={original.modelIcon} />
-        <TableCellText color="subtle">{original.model}</TableCellText>
+        <ModelIcon color={SUBTLE} icon={original.modelIcon} />
+        <TableCellText color={SUBTLE}>{original.model}</TableCellText>
       </View>
     )
   },
@@ -246,7 +250,7 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
     header: () => <HeaderText end={true}>Tokens</HeaderText>,
     cell: ({ row: { original } }) => (
       <End>
-        <TableCellText color="subtle" fontVariant={["tabular-nums"]}>
+        <TableCellText color={SUBTLE} fontVariant={["tabular-nums"]}>
           {compact.format(original.inputTokens + original.outputTokens)}
         </TableCellText>
       </End>
@@ -257,7 +261,7 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
     header: () => <HeaderText end={true}>Latency</HeaderText>,
     cell: ({ row }) => (
       <End>
-        <TableCellText color="subtle" fontVariant={["tabular-nums"]}>
+        <TableCellText color={SUBTLE} fontVariant={["tabular-nums"]}>
           {seconds(row.original.latency, 1)}
         </TableCellText>
       </End>
@@ -268,7 +272,10 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
     header: () => <HeaderText end={true}>Cost</HeaderText>,
     cell: ({ row }) => (
       <End>
-        <TableCellText fontWeight="600" fontVariant={["tabular-nums"]}>
+        <TableCellText
+          color={INK}
+          fontWeight="600"
+          fontVariant={["tabular-nums"]}>
           {usd.format(row.original.cost)}
         </TableCellText>
       </End>
