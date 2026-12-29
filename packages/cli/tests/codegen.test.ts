@@ -95,7 +95,10 @@ describe("codegen documents", () => {
       for (const { path } of manifest.contributes.themes) {
         const theme = JSON.parse(read(plugin, path.replace("./", "")));
         expect(theme.colors["editor.background"]).toMatch(/^#/);
-        expect(theme.tokenColors.length).toBeGreaterThan(50);
+        expect(
+          theme.tokenColors.flatMap((rule: { scope: string[] }) => rule.scope)
+            .length
+        ).toBeGreaterThan(200);
       }
     }
   );

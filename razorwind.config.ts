@@ -26,7 +26,6 @@ import eslint from "@razorwind/eslint";
 import llms from "@razorwind/llms/generate";
 import maplibre from "@razorwind/maplibre";
 import shadcn from "@razorwind/shadcn/generate";
-import type { ShikiTheme } from "@razorwind/shiki/generate";
 import shiki from "@razorwind/shiki/generate";
 import storybook from "@razorwind/storybook/generate";
 import styleDictionary from "@razorwind/style-dictionary";
@@ -35,10 +34,10 @@ import tailwindcss from "@razorwind/tailwindcss/generate";
 import { tokenColors } from "./maps/styles/src/create-flavor";
 import { createStyle } from "./maps/styles/src/create-style";
 import { COMPONENT_PROTECTION_INSTRUCTIONS } from "./packages/cli/src/utilities/agent-guidance";
-import baseDark from "./packages/shiki/base-theme/dark.json" with { type: "json" };
-import baseLight from "./packages/shiki/base-theme/light.json" with { type: "json" };
+import { tokenColors as semanticColors } from "./packages/cli/src/utilities/token-colors";
 import generate from "./packages/theme-builder/src/generate";
 import preprocessor from "./packages/theme-builder/src/preprocessor";
+import { createShikiTheme } from "./packages/theme-builder/src/shiki";
 
 /** The panel the `Prefer` and `Avoid` examples of `docs/guidelines` are shown in. */
 const guidelinePreview = {
@@ -93,126 +92,11 @@ export default defineConfig({
     shiki({
       outputPath: "packages/shiki/src",
       fileName: "theme.json",
-      mapTheme: (spec: Schema) => {
-        const tokenGroup = (token: unknown): Record<string, unknown> =>
-          typeof token === "object" && token !== null
-            ? (token as Record<string, unknown>)
-            : {};
-
-        const tokenColor = (
-          path: string,
-          resolvedPaths = new Set<string>()
-        ): string => {
-          if (resolvedPaths.has(path)) {
-            throw new Error(`Circular Shiki color token reference: ${path}`);
-          }
-
-          let token: unknown = spec.tokens;
-          for (const pathPart of path.split(".")) {
-            token = tokenGroup(token)[pathPart];
-          }
-
-          const value = tokenGroup(token).$value;
-          const reference =
-            typeof value === "string"
-              ? /^\{([^{}]+)\}$/u.exec(value)?.[1]
-              : undefined;
-          if (reference) {
-            return tokenColor(reference, new Set([...resolvedPaths, path]));
-          }
-
-          if (typeof value !== "string" || !/^#[\da-f]{6}/iu.test(value)) {
-            throw new Error(
-              `Shiki color token "${path}" (${String(spec.theme)}) is not a hex color`
-            );
-          }
-
-          return value.slice(0, 7);
-        };
-
-        const variant = String(spec.theme ?? "dark");
-        const words = variant.replace(/([a-z\d])([A-Z])/gu, "$1 $2").split(" ");
-        const type = variant.startsWith("light") ? "light" : "dark";
-
-        // Cyclone color token -> the base theme (dark and light) colors it replaces; alpha suffixes are kept
-        const palette: Record<string, string[]> = {
-          "color.surface": ["#1b1e28", "#f9f9fb"],
-          "color.elevated": ["#202430", "#eef0f5"],
-          "color.floating": ["#2d2d30", "#e6e8ee"],
-          "color.hairline": ["#303340", "#525252", "#d9dbe5", "#b8b8b8"],
-          "color.subtle": [
-            "#7c7c7c",
-            "#a0a0a0",
-            "#8193a6",
-            "#8a8fa8",
-            "#9a9a9a",
-            "#8c8c8c"
-          ],
-          "color.ink": ["#a6accd"],
-          "color.emphasis": [
-            "#e3e4e2",
-            "#e4f0fb",
-            "#ffffff",
-            "#2b2d34",
-            "#1c2033",
-            "#0b0c10"
-          ],
-          [type === "light" ? "#0ea5e9" : "#7dd3fc"]: [
-            "#add7ff",
-            "#264f78",
-            "#717cb4",
-            "#2f6fb3",
-            "#9cc3ec",
-            "#89ddff",
-            "#0d8fbf"
-          ],
-          [type === "light" ? "#5b21b6" : "#a78bfa"]: ["#91b4d5", "#557aa0"],
-          "color.brand.primary": [
-            "#5fb3a1",
-            "#42675a",
-            "#2c7f6e",
-            "#6b9a89",
-            "#5de4c7",
-            "#1a9e83",
-            "#7abd7a",
-            "#3f8f3f"
-          ],
-          "color.danger.primary": ["#d0679d", "#b8407c"],
-          [type === "light" ? "#ec4899" : "#f472b6"]: ["#f087bd", "#c9488d"],
-          "color.warning.primary": ["#fffac2", "#ffff00", "#a68a00", "#e0c000"]
-        };
-
-        const tokenPaths = Object.fromEntries(
-          Object.entries(palette).flatMap(([path, colors]) =>
-            colors.map(color => [color, path])
-          )
-        );
-
-        const theme = JSON.parse(
-          JSON.stringify(type === "light" ? baseLight : baseDark).replace(
-            /#([\da-f]{6})([\da-f]{2})?\b/giu,
-            (match, rgb: string, alpha = "") => {
-              const path = tokenPaths[`#${rgb.toLowerCase()}`];
-              const color = path?.startsWith("#")
-                ? path
-                : path && tokenColor(path);
-
-              return color ? `${color}${alpha}` : match;
-            }
-          )
-        ) as Required<Pick<ShikiTheme, "colors">> & ShikiTheme;
-
-        return {
-          ...theme,
-          name: `cyclone-${words.join("-").toLowerCase()}`,
-          displayName: `Cyclone ${words
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ")}`,
-          type,
-          bg: theme.colors["editor.background"],
-          fg: theme.colors["editor.foreground"]
-        };
-      }
+      mapTheme: (spec: Schema) =>
+        createShikiTheme(
+          String(spec.theme ?? "dark"),
+          semanticColors(spec.tokens as Record<string, any>)
+        )
     }),
     docgen({
       outputPath: "docs/themes",

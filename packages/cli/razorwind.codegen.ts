@@ -44,8 +44,11 @@ import vsce from "@razorwind/vsce";
 import type { ZedTheme } from "@razorwind/zed";
 import zed from "@razorwind/zed";
 import zsh from "@razorwind/zsh";
-import { readFileSync } from "node:fs";
+import { createShikiTheme } from "../theme-builder/src/shiki";
 import { tokenColors } from "./src/utilities/token-colors";
+
+/** The complete VS Code theme that `@cyclone-ui/shiki` is generated from. */
+type CycloneTheme = ReturnType<typeof createShikiTheme>;
 
 /** Map one Cyclone theme's tokens, keyed by theme id, to the roles every plugin shares. */
 function mapTheme(themes: Record<string, any>): PresetTheme {
@@ -82,45 +85,36 @@ function mapTheme(themes: Record<string, any>): PresetTheme {
   };
 }
 
-/** The generated `@cyclone-ui/shiki` theme, which is a complete VS Code theme. */
-function shikiTheme(id: string) {
-  return JSON.parse(
-    readFileSync(
-      new URL(
-        `../shiki/src/${slugifyThemeName(id)}/theme.json`,
-        import.meta.url
-      ),
-      "utf8"
-    )
-  ) as Required<ShikiTheme>;
-}
-
-/** Look up the color the Cyclone Shiki theme gives a TextMate scope. */
-function syntaxColors({ name, settings }: ShikiTheme) {
+/** Look up the color a Cyclone theme gives a TextMate scope. */
+function syntaxColors({ name, tokenColors }: CycloneTheme) {
   return (scope: string): string => {
-    const color = settings?.findLast(rule =>
-      [rule.scope ?? []]
-        .flat()
-        .flatMap(scopes => scopes.split(","))
-        .some(value => value.trim() === scope)
-    )?.settings.foreground;
+    const color = tokenColors.findLast(rule => rule.scope.includes(scope))
+      ?.settings.foreground;
     if (!color) {
-      throw new Error(`Missing "${scope}" color in the ${name} Shiki theme`);
+      throw new Error(`Missing "${scope}" color in the ${name} theme`);
     }
 
     return color;
   };
 }
 
-function mapShiki(theme: ShikiTheme, id: string): ShikiTheme {
-  return { ...theme, ...shikiTheme(id) };
-}
-
-/** Map a theme for VS Code or Cursor, which read `tokenColors` instead of `settings`. */
-function mapEditor<TTheme extends object>(theme: TTheme, id: string): TTheme {
-  const { colors, settings: tokenColors } = shikiTheme(id);
-
-  return { ...theme, colors, tokenColors };
+/** Map a theme for VS Code or Cursor. */
+function mapEditor<TTheme extends object>(
+  theme: TTheme,
+  {
+    colors,
+    tokenColors,
+    semanticHighlighting,
+    semanticTokenColors
+  }: CycloneTheme
+): TTheme {
+  return {
+    ...theme,
+    colors,
+    tokenColors,
+    semanticHighlighting,
+    semanticTokenColors
+  };
 }
 
 const ANSI_COLORS = [
@@ -134,9 +128,10 @@ const ANSI_COLORS = [
   "White"
 ];
 
-function mapGhostty(theme: GhosttyTheme, id: string): GhosttyTheme {
-  const { bg, fg, colors } = shikiTheme(id);
-
+function mapGhostty(
+  theme: GhosttyTheme,
+  { bg, fg, colors }: CycloneTheme
+): GhosttyTheme {
   return {
     ...theme,
     background: bg,
@@ -148,8 +143,11 @@ function mapGhostty(theme: GhosttyTheme, id: string): GhosttyTheme {
   };
 }
 
-function mapSandpack(theme: SandpackTheme, id: string): SandpackTheme {
-  const syntax = syntaxColors(shikiTheme(id));
+function mapSandpack(
+  theme: SandpackTheme,
+  cyclone: CycloneTheme
+): SandpackTheme {
+  const syntax = syntaxColors(cyclone);
 
   return {
     ...theme,
@@ -168,10 +166,9 @@ function mapSandpack(theme: SandpackTheme, id: string): SandpackTheme {
   };
 }
 
-function mapZed(theme: ZedTheme, id: string): ZedTheme {
-  const shiki = shikiTheme(id);
-  const { bg, fg, colors } = shiki;
-  const syntax = syntaxColors(shiki);
+function mapZed(theme: ZedTheme, cyclone: CycloneTheme): ZedTheme {
+  const { bg, fg, colors } = cyclone;
+  const syntax = syntaxColors(cyclone);
 
   return {
     ...theme,
@@ -265,11 +262,11 @@ function mapZed(theme: ZedTheme, id: string): ZedTheme {
  * Generate all Cyclone themes in one pass, so extensions list every theme in a
  * single `package.json`. Razorwind's default pass per theme would write a
  * `package-<theme>.json` for each. `refine` adjusts the theme the preset maps
- * for the plugin.
+ * for the plugin, using the complete Cyclone theme.
  */
 function allThemes<TTheme>(
   factory: (options: any) => Plugin,
-  refine: (theme: TTheme, id: string) => TTheme = theme => theme
+  refine: (theme: TTheme, cyclone: CycloneTheme) => TTheme = theme => theme
 ): (options?: any) => Plugin {
   return ({
     mapTheme: mapPresetTheme,
@@ -286,7 +283,10 @@ function allThemes<TTheme>(
             .filter(({ id }) => !isSharedThemeId(id))
             .map(({ id, tokens }) => [
               id,
-              refine(mapPresetTheme({ [id]: tokens }), id)
+              refine(
+                mapPresetTheme({ [id]: tokens }),
+                createShikiTheme(id, tokenColors(tokens))
+              )
             ])
         )
     }),
@@ -322,7 +322,7 @@ export default defineConfig({
         allThemes(notepadPlusPlus),
         allThemes(sandpack, mapSandpack),
         allThemes(scalar),
-        allThemes(shiki, mapShiki),
+        allThemes<ShikiTheme>(shiki, (_theme, cyclone) => cyclone),
         presetPlugin(allThemes(storybook), {
           cssVarPrefix: "storm",
           skipGuidelines: true

@@ -1,158 +1,71 @@
-import { describe, expect, it, vi } from "vitest";
+/* -------------------------------------------------------------------
 
-vi.mock("@razorwind/color-variants", () => ({
-  default: () => ({ name: "color-variants" })
-}));
+                   🗲 Storm Software - Cyclone UI
 
-vi.mock("@razorwind/core", () => ({
-  defineConfig: <T>(config: T) => config
-}));
+ This code was released as part of the Cyclone UI project. Cyclone UI
+ is maintained by Storm Software under the Apache-2.0 license, and is
+ free for commercial and private use. For more information, please visit
+ our licensing page at https://stormsoftware.com/licenses/projects/cyclone-ui.
 
-vi.mock("@razorwind/core/plugin", () => ({
-  definePlugin: <T>(plugin: T) => plugin
-}));
+ Website:                  https://stormsoftware.com
+ Repository:               https://github.com/storm-software/cyclone-ui
+ Documentation:            https://docs.stormsoftware.com/projects/cyclone-ui
+ Contact:                  https://stormsoftware.com/contact
 
-vi.mock("@razorwind/css/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
+ SPDX-License-Identifier:  Apache-2.0
 
-vi.mock("@razorwind/design-md/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
+ ------------------------------------------------------------------- */
 
-vi.mock("@razorwind/docgen/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
+import { describe, expect, it } from "vitest";
+import { createShikiTheme } from "../src/shiki";
 
-vi.mock("@razorwind/llms/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
+/** Stands in for the token lookup, so the theme shows which token each color came from. */
+const token = (path: string) => `[${path}]`;
 
-vi.mock("@razorwind/shadcn/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
+const foreground = (theme: string, scope: string) =>
+  createShikiTheme(theme, token).tokenColors.findLast(rule =>
+    rule.scope.includes(scope)
+  )?.settings.foreground;
 
-vi.mock("@razorwind/storybook/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
-
-vi.mock("@razorwind/tamagui/generate", () => ({
-  default: (options: unknown = {}) => options
-}));
-
-vi.mock("@razorwind/shiki/generate", () => ({
-  default: (options: unknown) => options
-}));
-
-type Token = { $value: string };
-type MappedTheme = {
-  colors: Record<string, string>;
-  fg: string;
-  name: string;
-  settings: Array<{
-    scope: string[];
-    settings: { foreground: string };
-  }>;
-};
-type ShikiPlugin = {
-  mapTheme: (tokens: unknown) => MappedTheme | MappedTheme[];
-};
-
-const color = ($value: string): Token => ({ $value });
-
-const semanticColors = (prefix: string) => ({
-  color: {
-    emphasis: color(`${prefix}-emphasis`),
-    ink: color(`${prefix}-ink`),
-    subtle: color(`${prefix}-subtle`),
-    outline: color(`${prefix}-outline`),
-    hairline: color(`${prefix}-hairline`),
-    canvas: color(`${prefix}-canvas`),
-    sunken: color(`${prefix}-sunken`),
-    danger: { primary: color(`${prefix}-danger`) },
-    warning: { primary: color(`${prefix}-warning`) },
-    success: { primary: color(`${prefix}-success`) },
-    info: { primary: color(`${prefix}-info`) },
-    discovery: { primary: color(`${prefix}-discovery`) }
-  } as Record<string, unknown>
-});
-
-const setting = (theme: MappedTheme, scope: string) =>
-  theme.settings.find(candidate => candidate.scope.includes(scope))?.settings
-    .foreground;
-
-describe("Shiki theme mapping", () => {
-  it("maps the latest semantic token roles for each named theme", async () => {
-    const config = (await import("../../../razorwind.config")).default as {
-      plugins: unknown[];
-    };
-    const shikiPlugin = config.plugins.find(
-      (plugin): plugin is ShikiPlugin =>
-        typeof plugin === "object" &&
-        plugin !== null &&
-        "mapTheme" in plugin &&
-        typeof plugin.mapTheme === "function"
-    );
-
-    expect(shikiPlugin).toBeDefined();
-
-    const dark = shikiPlugin!.mapTheme({
-      theme: "dark",
-      tokens: semanticColors("dark")
-    }) as MappedTheme;
-    const light = shikiPlugin!.mapTheme({
-      theme: "light",
-      tokens: semanticColors("light")
-    }) as MappedTheme;
-
-    expect(dark.fg).toBe("dark-emphasis");
-    expect(dark.colors).toMatchObject({
-      "editor.background": "dark-canvas",
-      "editorCursor.foreground": "dark-info",
-      "editor.selectionBackground": "dark-emphasis",
-      "editor.selectionForeground": "dark-canvas",
-      "editor.inactiveSelectionBackground": "dark-sunken",
-      "editorIndentGuide.background1": "dark-hairline",
-      "editorIndentGuide.activeBackground1": "dark-subtle"
+describe("createShikiTheme", () => {
+  it("names the theme after its id", () => {
+    expect(createShikiTheme("darkHighContrast", token)).toMatchObject({
+      name: "cyclone-dark-high-contrast",
+      displayName: "Cyclone Dark High Contrast",
+      type: "dark",
+      bg: "[canvas]",
+      fg: "[emphasis]",
+      semanticHighlighting: true
     });
-    expect(setting(dark, "comment")).toBe("dark-subtle");
-    expect(setting(dark, "string")).toBe("dark-success");
-    expect(setting(dark, "constant")).toBe("dark-warning");
-    expect(setting(dark, "keyword")).toBe("dark-info");
-    expect(setting(dark, "entity.name.function")).toBe("dark-info");
-    expect(setting(dark, "entity.name.type")).toBe("dark-discovery");
-    expect(setting(dark, "entity.other.attribute-name")).toBe("dark-info");
-    expect(setting(dark, "invalid")).toBe("dark-danger");
-
-    expect(light.fg).toBe("light-emphasis");
-    expect(light.colors["editor.background"]).toBe("light-canvas");
-    expect(setting(light, "string")).toBe("light-success");
+    expect(createShikiTheme("lightDimmed", token).type).toBe("light");
   });
 
-  it("resolves token aliases to literal colors", async () => {
-    const config = (await import("../../../razorwind.config")).default as {
-      plugins: unknown[];
-    };
-    const shikiPlugin = config.plugins.find(
-      (plugin): plugin is ShikiPlugin =>
-        typeof plugin === "object" &&
-        plugin !== null &&
-        "mapTheme" in plugin &&
-        typeof plugin.mapTheme === "function"
+  it("maps color tokens to syntax and editor colors", () => {
+    const { colors, semanticTokenColors } = createShikiTheme("dark", token);
+
+    expect(foreground("dark", "keyword")).toBe("[discovery.primary-hovered]");
+    expect(foreground("dark", "entity.name.function")).toBe(
+      "[info.primary-hovered]"
     );
-    const tokens = semanticColors("light");
+    expect(semanticTokenColors.function).toBe("[info.primary-hovered]");
+    expect(colors["editor.background"]).toBe("[canvas]");
+    // 20% opacity as a hex suffix
+    expect(colors["editor.selectionBackground"]).toBe("[brand.primary]33");
+  });
 
-    tokens.color.subtle = color("{color.neutral.7}");
-    Object.assign(tokens.color, {
-      neutral: { 7: color("#959698") }
-    });
+  it("uses darker brand and muted text on light canvases", () => {
+    expect(foreground("dark", "string")).toBe("[brand.primary]");
+    expect(foreground("light", "string")).toBe("[brand.primary-active]");
+    expect(foreground("dark", "comment")).toBe("[subtle]");
+    expect(foreground("light", "comment")).toBe("[subtle-hovered]");
+  });
 
-    const light = shikiPlugin!.mapTheme({
-      theme: "light",
-      tokens
-    }) as MappedTheme;
-
-    expect(light.colors["editorLineNumber.foreground"]).toBe("#959698");
-    expect(setting(light, "comment")).toBe("#959698");
+  it("keeps accents saturated in high contrast", () => {
+    expect(foreground("darkHighContrast", "keyword")).toBe(
+      "[discovery.primary]"
+    );
+    expect(foreground("lightHighContrast", "string")).toBe(
+      "[brand.primary-hovered]"
+    );
   });
 });
