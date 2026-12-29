@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Confetti Burst Animation
 
+## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst-animation%400.0.174) (12/29/2026)
+
+### Features
+
+- **confetti-burst-animation:** Update the package to include the "-animation" prefix ([052bccb58](https://github.com/storm-software/cyclone-ui/commit/052bccb58))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.173**
+
 ## [0.0.173](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.173) (12/29/2026)
 
 ### Updated Dependencies

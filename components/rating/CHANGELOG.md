@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Rating
 
+## [0.0.199](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.199) (12/29/2026)
+
+### Features
+
+- **confetti-burst-animation:** Update the package to include the "-animation" prefix ([052bccb58](https://github.com/storm-software/cyclone-ui/commit/052bccb58))
+
+### Updated Dependencies
+
+- Updated **confetti-burst-animation** to **v0.0.174**
+- Updated **field** to **v0.5.203**
+- Updated **form** to **v0.9.190**
+- Updated **helpers** to **v0.3.187**
+- Updated **icons** to **v0.0.191**
+- Updated **tokens** to **v0.3.173**
+
 ## [0.0.198](https://github.com/storm-software/cyclone-ui/releases/tag/rating%400.0.198) (12/29/2026)
 
 ### Updated Dependencies

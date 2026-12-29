@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.173](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.173) (12/29/2026)
+
+### Features
+
+- **cli:** Add `codegen` command to the application ([db17e3352](https://github.com/storm-software/cyclone-ui/commit/db17e3352))
+
 ## [0.3.171](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.171) (12/28/2026)
 
 ### Features

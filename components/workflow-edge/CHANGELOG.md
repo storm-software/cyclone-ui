@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Workflow Edge
 
+## [0.0.68](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-edge%400.0.68) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.184**
+- Updated **button** to **v0.6.199**
+- Updated **icons** to **v0.0.191**
+- Updated **workflow** to **v0.0.62**
+
 ## [0.0.67](https://github.com/storm-software/cyclone-ui/releases/tag/workflow-edge%400.0.67) (12/29/2026)
 
 ### Updated Dependencies

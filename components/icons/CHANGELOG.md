@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.191](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.191) (12/29/2026)
+
+### Features
+
+- **cli:** Add `codegen` command to the application ([db17e3352](https://github.com/storm-software/cyclone-ui/commit/db17e3352))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.187**
+
 ## [0.0.190](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.190) (12/29/2026)
 
 ### Updated Dependencies

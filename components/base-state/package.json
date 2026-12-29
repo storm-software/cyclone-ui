@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/base-state",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "private": false,
   "description": "The shared layout behind SuccessState and ErrorState: a centered title, an optional illustration, then labeled details (BaseState.Detail), descriptions (BaseState.Description) and actions (BaseState.Actions). It sets no theme, role or illustration of its own. Use it to build another result state; use SuccessState or ErrorState directly for those outcomes.",
   "repository": {

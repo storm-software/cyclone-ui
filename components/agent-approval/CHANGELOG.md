@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Agent Approval
 
+## [0.0.24](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.24) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.184**
+- Updated **button** to **v0.6.199**
+- Updated **code-block** to **v0.6.201**
+- Updated **container** to **v0.6.195**
+- Updated **copy-button** to **v0.0.111**
+- Updated **heading-text** to **v0.5.185**
+- Updated **helpers** to **v0.3.187**
+- Updated **icons** to **v0.0.191**
+- Updated **tag** to **v0.0.193**
+- Updated **terminal** to **v0.0.94**
+- Updated **trace** to **v0.0.94**
+
 ## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.23) (12/29/2026)
 
 ### Updated Dependencies

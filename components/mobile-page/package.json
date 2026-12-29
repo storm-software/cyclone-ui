@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/mobile-page",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "type": "module",
   "description": "A phone screen template with compound parts (MobilePage.Header, MobilePage.BackButton, MobilePage.Icon, MobilePage.Title, MobilePage.Actions, MobilePage.Content, MobilePage.Footer). The header and footer use the floating surface and cover the status bar and the bottom safe area. Blocks such as Notifications and EmailClient show the page's Back button in their own header when they are inside one.",
   "repository": {

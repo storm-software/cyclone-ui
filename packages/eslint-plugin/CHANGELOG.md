@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - ESLint Plugin
 
+## [0.0.174](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.174) (12/29/2026)
+
+### Features
+
+- **cli:** Add `codegen` command to the application ([db17e3352](https://github.com/storm-software/cyclone-ui/commit/db17e3352))
+- **confetti-burst-animation:** Update the package to include the "-animation" prefix ([052bccb58](https://github.com/storm-software/cyclone-ui/commit/052bccb58))
+
 ## [0.0.173](https://github.com/storm-software/cyclone-ui/releases/tag/eslint-plugin%400.0.173) (12/29/2026)
 
 ### Features

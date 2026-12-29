@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.177](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.177) (12/29/2026)
+
+### Features
+
+- **cli:** Add `codegen` command to the application ([db17e3352](https://github.com/storm-software/cyclone-ui/commit/db17e3352))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.184**
+- Updated **theme-builder** to **v0.0.174**
+
 ## [0.6.176](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.176) (12/29/2026)
 
 ### Updated Dependencies

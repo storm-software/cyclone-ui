@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Trace
 
+## [0.0.94](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.94) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.184**
+- Updated **button** to **v0.6.199**
+- Updated **code-block** to **v0.6.201**
+- Updated **collapsible** to **v0.3.194**
+- Updated **dialog** to **v0.3.202**
+- Updated **helpers** to **v0.3.187**
+- Updated **icons** to **v0.0.191**
+- Updated **visually-hidden** to **v0.5.184**
+
 ## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.93) (12/29/2026)
 
 ### Updated Dependencies
