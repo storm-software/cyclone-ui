@@ -4389,8 +4389,8 @@ export const manifest: DesignSystemManifest = {
       roles: []
     },
     {
-      name: "@cyclone-ui/confetti-burst",
-      jsx: ["ConfettiBurst"],
+      name: "@cyclone-ui/confetti-burst-animation",
+      jsx: ["ConfettiBurstAnimation"],
       roles: []
     },
     {

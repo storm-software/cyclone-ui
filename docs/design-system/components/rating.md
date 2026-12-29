@@ -25,7 +25,7 @@ pnpm install
 ```
 
 - **File:** `Rating.tsx`. The CLI writes it to `<path>/rating/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Confetti Burst](./confetti-burst.md) and [Icons](../icons/index.md). Imports between copied components become relative paths.
+- **Also copies:** [Confetti Burst Animation](./confetti-burst-animation.md) and [Icons](../icons/index.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`.
 
 ## Import
@@ -55,7 +55,7 @@ import { Heart } from "@cyclone-ui/icons";
 | -------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Rating` | A Tamagui `View` row with `role="slider"`, or `role="img"` when `readOnly`. It is focusable (`tabIndex={0}`) when it is interactive. | The frame. It holds the value, handles the keyboard, and draws `max` icons.                                                                                                 |
 
-Each icon is a `View` with `aria-hidden`. It shows the empty icon, and the filled icon on top in a clipped `View` whose width follows the fill. An interactive rating splits each icon into one hit area for each `precision` step. Two [`ConfettiBurst`](./confetti-burst.md) layers sit on the hit areas for the highest value and the value one step below it.
+Each icon is a `View` with `aria-hidden`. It shows the empty icon, and the filled icon on top in a clipped `View` whose width follows the fill. An interactive rating splits each icon into one hit area for each `precision` step. Two [`ConfettiBurstAnimation`](./confetti-burst-animation.md) layers sit on the hit areas for the highest value and the value one step below it.
 
 ## Examples
 
@@ -126,7 +126,7 @@ The stories show each state. See [Examples](#examples).
 
 - [Slider](./slider.md)
 - [Field](./field.md)
-- [Confetti burst](./confetti-burst.md)
+- [Confetti burst animation](./confetti-burst-animation.md)
 - [Design tokens](../tokens/index.md)
 
 ## Source

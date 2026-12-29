@@ -1,12 +1,12 @@
 {
-  "name": "@cyclone-ui/confetti-burst",
+  "name": "@cyclone-ui/confetti-burst-animation",
   "version": "0.0.173",
   "type": "module",
   "description": "An invisible anchor that bursts a ring of accent-colored confetti squares out of its position when its burst() handle is called. Size the spread and piece count with props. Web only (Web Animations API); it does nothing on native or when the user prefers reduced motion.",
   "repository": {
     "type": "github",
     "url": "https://github.com/storm-software/cyclone-ui.git",
-    "directory": "components/confetti-burst"
+    "directory": "components/confetti-burst-animation"
   },
   "private": false,
   "files": [
@@ -38,9 +38,9 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
-    "./ConfettiBurst": {
-      "import": "./dist/ConfettiBurst.mjs",
-      "require": "./dist/ConfettiBurst.cjs"
+    "./ConfettiBurstAnimation": {
+      "import": "./dist/ConfettiBurstAnimation.mjs",
+      "require": "./dist/ConfettiBurstAnimation.cjs"
     },
     "./*": "./*"
   }

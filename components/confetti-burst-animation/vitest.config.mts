@@ -6,12 +6,12 @@ export default defineConfig(() => ({
     tsconfigPaths: true
   },
   root: import.meta.dirname,
-  cacheDir: "../../node_modules/.vite/components/confetti-burst",
+  cacheDir: "../../node_modules/.vite/components/confetti-burst-animation",
   plugins: [componentDistJsx()],
   // tsconfig uses `jsx: preserve`; tests need the JSX transformed.
   oxc: { jsx: { runtime: "automatic" as const } },
   test: {
-    name: "confetti-burst",
+    name: "confetti-burst-animation",
     watch: false,
     globals: true,
     environment: "node",
@@ -22,7 +22,7 @@ export default defineConfig(() => ({
     ],
     reporters: ["default"],
     coverage: {
-      reportsDirectory: "../../coverage/components/confetti-burst",
+      reportsDirectory: "../../coverage/components/confetti-burst-animation",
       provider: "v8" as const
     }
   }

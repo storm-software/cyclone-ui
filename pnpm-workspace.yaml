@@ -22,7 +22,7 @@ catalog:
   "@powerlines/tsdoc": ^0.2.211
   "@powerlines/plugin-tsdown": ^0.1.621
   "@powerlines/plugin-env": ^0.16.429
-  "@razorwind/color-variants": ^0.0.92
+  "@razorwind/color-variants": ^0.0.94
   "@react-stately/color": ^3.10.1
   "@rehookify/datepicker": ^6.6.8
   "@shell-shock/core": ^0.17.39
@@ -102,16 +102,16 @@ catalog:
   "@nx/storybook": 24.0.3
   "@nx/vite": 24.0.3
   "@nx/vitest": 24.0.3
-  "@razorwind/core": ^0.0.115
-  "@razorwind/css": ^0.0.97
-  "@razorwind/design-md": ^0.0.112
-  "@razorwind/nx": ^0.0.110
-  "@razorwind/storybook": ^0.0.115
-  "@razorwind/style-dictionary": ^0.0.100
-  "@razorwind/shadcn": ^0.0.110
-  "@razorwind/shell-shock": ^0.0.36
-  "@razorwind/tailwindcss": ^0.0.113
-  "@razorwind/tamagui": ^0.0.120
+  "@razorwind/core": ^0.0.116
+  "@razorwind/css": ^0.0.99
+  "@razorwind/design-md": ^0.0.114
+  "@razorwind/nx": ^0.0.112
+  "@razorwind/storybook": ^0.0.116
+  "@razorwind/style-dictionary": ^0.0.102
+  "@razorwind/shadcn": ^0.0.112
+  "@razorwind/shell-shock": ^0.0.37
+  "@razorwind/tailwindcss": ^0.0.114
+  "@razorwind/tamagui": ^0.0.122
   "@storm-software/cloudflare-tools": ^0.71.315
   "@storm-software/config": ^1.138.99
   "@storm-software/config-tools": ^1.190.163
@@ -181,8 +181,8 @@ catalog:
   react-refresh: ^0.10.0
   recharts: 3.8.0
   lightweight-charts: ^5.4.0
-  react-email: ^6.11.22
-  "@react-email/ui": ^6.11.22
+  react-email: ^6.11.23
+  "@react-email/ui": ^6.11.23
   "@opentelemetry/api": ^1.10.0
   motion: ^11.18.2
   next: ^16.5.3
@@ -195,7 +195,7 @@ catalog:
   tsdown: ^0.22.14
   copyfiles: ^2.4.1
   verdaccio: 6.7.2
-  vite: ^8.4.5
+  vite: ^8.4.6
   vite-plugin-react-native-web: ^1.2.0
   vitest: ~4.1.12
   untyped: ^2.0.0
@@ -208,21 +208,21 @@ catalog:
   style-dictionary: ^5.8.1
   "@maskito/phone": 3.11.1
   libphonenumber-js: 1.12.31
-  "@razorwind/shiki": ^0.0.89
+  "@razorwind/shiki": ^0.0.90
   shiki: ^4.8.2
-  "@razorwind/llms": ^0.0.50
-  "@razorwind/maplibre": ^0.0.15
+  "@razorwind/llms": ^0.0.52
+  "@razorwind/maplibre": ^0.0.16
   maplibre-gl: ^5.24.2
-  "@razorwind/docgen": ^0.0.113
+  "@razorwind/docgen": ^0.0.114
   ui-ux-pro-max-cli: ^2.15.0
   "@power-plant/core": ^0.0.98
   line-md: ^3.0.5
   "@shell-shock/plugin-mcp": ^0.1.17
   "@shell-shock/plugin-skills": ^0.0.30
-  "@razorwind/eslint": ^0.0.44
-  "@razorwind/stylelint": ^0.0.43
+  "@razorwind/eslint": ^0.0.45
+  "@razorwind/stylelint": ^0.0.45
   "@sourcebook/config": ^0.0.17
-  "@tanstack/react-virtual": ^3.15.4
+  "@tanstack/react-virtual": ^3.15.5
   "@xyflow/react": 13.0.3
   "@nx/maven": 24.0.3
   tsx: ^4.23.16

@@ -1629,11 +1629,11 @@ A composable chart that draws bars and lines on the same axes, built on Recharts
 | --- | --- | --- |
 | `../../components/composed-chart/src/ComposedChart.tsx` | `component` |  |
 
-## @cyclone-ui/confetti-burst
+## @cyclone-ui/confetti-burst-animation
 
 An invisible anchor that bursts a ring of accent-colored confetti squares out of its position when its burst() handle is called. Size the spread and piece count with props. Web only (Web Animations API); it does nothing on native or when the user prefers reduced motion.
 
-- **Name:** `@cyclone-ui/confetti-burst`
+- **Name:** `@cyclone-ui/confetti-burst-animation`
 - **Type:** `component`
 - **Version:** `0.0.172`
 
@@ -1651,7 +1651,7 @@ An invisible anchor that bursts a ring of accent-colored confetti squares out of
 ### Files
 | Path | Type | Target |
 | --- | --- | --- |
-| `../../components/confetti-burst/src/ConfettiBurst.tsx` | `component` |  |
+| `../../components/confetti-burst-animation/src/ConfettiBurstAnimation.tsx` | `component` |  |
 
 ## @cyclone-ui/confirmation
 
@@ -5812,7 +5812,7 @@ A row of icons, stars by default, for displaying or selecting a rating. It can b
 
 ### Dependencies
 
-- `@cyclone-ui/confetti-burst`: `workspace:*`
+- `@cyclone-ui/confetti-burst-animation`: `workspace:*`
 - `@cyclone-ui/helpers`: `workspace:*`
 - `@cyclone-ui/icons`: `workspace:*`
 - `@tamagui/core`: `catalog:`

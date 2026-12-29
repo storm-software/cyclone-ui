@@ -18,7 +18,7 @@
     "react-native": "catalog:"
   },
   "dependencies": {
-    "@cyclone-ui/confetti-burst": "workspace:*",
+    "@cyclone-ui/confetti-burst-animation": "workspace:*",
     "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@tamagui/core": "catalog:"

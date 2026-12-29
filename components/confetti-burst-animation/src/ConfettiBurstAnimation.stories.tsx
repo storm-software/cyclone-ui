@@ -20,11 +20,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Text, Theme, View } from "@tamagui/core";
 import { useRef } from "react";
 import { expect, userEvent, within } from "storybook/test";
-import type { ConfettiBurstHandle, ConfettiBurstProps } from "./ConfettiBurst";
-import { ConfettiBurst } from "./ConfettiBurst";
+import type {
+  ConfettiBurstAnimationHandle,
+  ConfettiBurstAnimationProps
+} from "./ConfettiBurstAnimation";
+import { ConfettiBurstAnimation } from "./ConfettiBurstAnimation";
 
-const BurstButton = (args: ConfettiBurstProps) => {
-  const confetti = useRef<ConfettiBurstHandle>(null);
+const BurstButton = (args: ConfettiBurstAnimationProps) => {
+  const confetti = useRef<ConfettiBurstAnimationHandle>(null);
 
   return (
     <View
@@ -40,14 +43,14 @@ const BurstButton = (args: ConfettiBurstProps) => {
       cursor="pointer"
       onPress={() => confetti.current?.burst()}>
       <Text color="primary">Celebrate</Text>
-      <ConfettiBurst testID="confetti" {...args} ref={confetti} />
+      <ConfettiBurstAnimation testID="confetti" {...args} ref={confetti} />
     </View>
   );
 };
 
-const meta: Meta<typeof ConfettiBurst> = {
-  title: "Display/ConfettiBurst",
-  component: ConfettiBurst,
+const meta: Meta<typeof ConfettiBurstAnimation> = {
+  title: "Display/ConfettiBurstAnimation",
+  component: ConfettiBurstAnimation,
   tags: ["autodocs"],
   args: {
     spread: 24,

@@ -17,7 +17,7 @@ component:
 
 The ripple is drawn through a grid of small squares. This gives it a pixelated look.
 
-Use it to show where a press landed on a custom pressable surface. [Button](./button.md) and [Tag](./tag.md) already include it. For a one-time celebration, use [Confetti burst](./confetti-burst.md).
+Use it to show where a press landed on a custom pressable surface. [Button](./button.md) and [Tag](./tag.md) already include it. For a one-time celebration, use [Confetti burst animation](./confetti-burst-animation.md).
 
 ## Installation
 
@@ -116,7 +116,7 @@ The layer has `aria-hidden` and `pointerEvents: none`. The ripple is decoration.
 
 - [Button](./button.md), which uses `RippleAnimation`
 - [Tag](./tag.md), which uses `RippleAnimation`
-- [Confetti burst](./confetti-burst.md)
+- [Confetti burst animation](./confetti-burst-animation.md)
 - [RedactedAnimation](./redacted-animation.md)
 - [Design tokens](../tokens/index.md)
 

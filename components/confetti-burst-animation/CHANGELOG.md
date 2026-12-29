@@ -1,6 +1,6 @@
 ![Cyclone UI's logo banner](https://public.storm-cdn.com/cyclone-ui/media/banner-1280x320-dark.gif)
 
-# Changelog for Cyclone UI - Confetti Burst
+# Changelog for Cyclone UI - Confetti Burst Animation
 
 ## [0.0.173](https://github.com/storm-software/cyclone-ui/releases/tag/confetti-burst%400.0.173) (12/29/2026)
 

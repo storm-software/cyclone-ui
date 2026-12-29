@@ -39,9 +39,9 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 <!-- END header -->
 
-# Confetti Burst
+# Confetti Burst Animation
 
-A `ConfettiBurst` that celebrates an action by bursting a ring of accent-colored confetti squares out of its position. It renders an invisible, zero-size anchor; call `burst()` on its ref to play the animation (web only, skipped when the user prefers reduced motion).
+A `ConfettiBurstAnimation` that celebrates an action by bursting a ring of accent-colored confetti squares out of its position. It renders an invisible, zero-size anchor; call `burst()` on its ref to play the animation (web only, skipped when the user prefers reduced motion).
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -81,25 +81,25 @@ A `ConfettiBurst` that celebrates an action by bursting a ring of accent-colored
 Copy the component into your project with the [Cyclone UI CLI](../../docs/packages/cli.md), then install the packages that it adds:
 
 ```bash
-pnpm exec cyclone-ui add confetti-burst
+pnpm exec cyclone-ui add confetti-burst-animation
 pnpm install
 ```
 
-The [component reference](../../docs/design-system/components/confetti-burst.md) lists the files that the CLI copies and the components it copies with them.
+The [component reference](../../docs/design-system/components/confetti-burst-animation.md) lists the files that the CLI copies and the components it copies with them.
 
-The `@cyclone-ui/confetti-burst` package is not published to npm yet. After it is published, you can also install it with a package manager:
+The `@cyclone-ui/confetti-burst-animation` package is not published to npm yet. After it is published, you can also install it with a package manager:
 
 Using [pnpm](http://pnpm.io):
 
 ```bash
-pnpm add -D @cyclone-ui/confetti-burst
+pnpm add -D @cyclone-ui/confetti-burst-animation
 ```
 
 <details>
   <summary>Using npm</summary>
 
 ```bash
-npm install -D @cyclone-ui/confetti-burst
+npm install -D @cyclone-ui/confetti-burst-animation
 ```
 
 </details>
@@ -108,7 +108,7 @@ npm install -D @cyclone-ui/confetti-burst
   <summary>Using yarn</summary>
 
 ```bash
-yarn add -D @cyclone-ui/confetti-burst
+yarn add -D @cyclone-ui/confetti-burst-animation
 ```
 
 </details>
@@ -118,14 +118,14 @@ yarn add -D @cyclone-ui/confetti-burst
 Place the burst inside a positioned element; it centers itself on that element.
 
 ```tsx
-import type { ConfettiBurstHandle } from "@cyclone-ui/confetti-burst"
-import { ConfettiBurst } from "@cyclone-ui/confetti-burst"
+import type { ConfettiBurstAnimationHandle } from "@cyclone-ui/confetti-burst-animation"
+import { ConfettiBurstAnimation } from "@cyclone-ui/confetti-burst-animation"
 
-const confetti = useRef<ConfettiBurstHandle>(null)
+const confetti = useRef<ConfettiBurstAnimationHandle>(null)
 
 ;<View position="relative" onPress={() => confetti.current?.burst()}>
   <Star />
-  <ConfettiBurst ref={confetti} spread={24} />
+  <ConfettiBurstAnimation ref={confetti} spread={24} />
 </View>
 ```
 
@@ -139,15 +139,15 @@ This project is built using [Nx](https://nx.dev). As a result, many of the usual
 
 ### Building
 
-Run `nx build confetti-burst` to build the library.
+Run `nx build confetti-burst-animation` to build the library.
 
 ### Running unit tests
 
-Run `nx test confetti-burst` to execute the unit tests via [Vitest](https://vitest.dev).
+Run `nx test confetti-burst-animation` to execute the unit tests via [Vitest](https://vitest.dev).
 
 ### Linting
 
-Run `nx lint confetti-burst` to run [ESLint](https://eslint.org/) on the package.
+Run `nx lint confetti-burst-animation` to run [ESLint](https://eslint.org/) on the package.
 
 <!-- START footer -->
 <!-- prettier-ignore-start -->

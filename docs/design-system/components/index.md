@@ -213,7 +213,7 @@ The pages below describe the public parts and props. Choose a semantic token for
 | [Package Command Code Block](./package-command-code-block.md) | A tabbed code block that shows the equivalent npm, pnpm, yarn, bun, deno, and vlt command for an ni-style command (install, run, exec, uninstall and others), each with a copy button. |
 | [PDF Document Display](./pdf-document-display.md) | Renders one page of a PDF from a URL or FileResult using react-pdf, with a spinner and PDF icon placeholder while loading or after an error. |
 | [Themeable Gradient](./themeable-gradient.md) | A ThemeableGradient component that renders a diagonal LinearGradient. |
-| [Confetti Burst](./confetti-burst.md) | An invisible anchor that bursts a ring of accent-colored confetti squares out of its position when its burst() handle is called. |
+| [Confetti Burst Animation](./confetti-burst-animation.md) | An invisible anchor that bursts a ring of accent-colored confetti squares out of its position when its burst() handle is called. |
 | [Redacted Animation](./redacted-animation.md) | A RedactedAnimation wrapper that briefly covers its children with an accent-colored mask, then slides the mask away to the left or right to reveal the content. |
 | [Ripple Animation](./ripple-animation.md) | A RippleAnimation layer that fills its positioned parent and, when its ripple() handle is called with a press event, grows a fading circle out of the press point (or the center, for a keyboard press). |
 | [Color Compositions](./color-compositions.md) | An animated display component reproducing Ellsworth Kelly's "Colors for a Large Wall" as a grid of colored panels. |

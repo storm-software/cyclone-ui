@@ -27,7 +27,7 @@ export { ColorArea, ColorAreaThumb, getColorAreaLayers, parseColor } from "../..
 export { ColorCompositions } from "../../../components/color-compositions/dist/index.mjs";
 export { CHECKERBOARD, ColorPicker, formatColor, toColor } from "../../../components/color-picker/dist/index.mjs";
 export { ComposedChart } from "../../../components/composed-chart/dist/index.mjs";
-export { ConfettiBurst } from "../../../components/confetti-burst/dist/index.mjs";
+export { ConfettiBurstAnimation } from "../../../components/confetti-burst-animation/dist/index.mjs";
 export { Container } from "../../../components/container/dist/index.mjs";
 export { ContextMenu, getContextMenuSize } from "../../../components/context-menu/dist/index.mjs";
 export { CreditCardInput, getCreditCardBrand } from "../../../components/credit-card-input/dist/index.mjs";

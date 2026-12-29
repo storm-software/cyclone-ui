@@ -334,7 +334,7 @@
       "path": "./packages/eslint-plugin"
     },
     {
-      "path": "./components/confetti-burst"
+      "path": "./components/confetti-burst-animation"
     },
     {
       "path": "./packages/stylelint-plugin"

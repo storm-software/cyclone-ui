@@ -16,4 +16,4 @@
 
  ------------------------------------------------------------------- */
 
-export * from "./ConfettiBurst";
+export * from "./ConfettiBurstAnimation";

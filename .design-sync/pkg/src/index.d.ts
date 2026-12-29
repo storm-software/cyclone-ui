@@ -25,7 +25,7 @@ export * from "../../../components/color-area/dist/index.mjs";
 export * from "../../../components/color-compositions/dist/index.mjs";
 export * from "../../../components/color-picker/dist/index.mjs";
 export * from "../../../components/composed-chart/dist/index.mjs";
-export * from "../../../components/confetti-burst/dist/index.mjs";
+export * from "../../../components/confetti-burst-animation/dist/index.mjs";
 export * from "../../../components/container/dist/index.mjs";
 export * from "../../../components/context-menu/dist/index.mjs";
 export * from "../../../components/credit-card-input/dist/index.mjs";

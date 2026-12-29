@@ -1579,9 +1579,9 @@
       ]
     },
     {
-      "name": "@cyclone-ui/confetti-burst",
+      "name": "@cyclone-ui/confetti-burst-animation",
       "type": "registry:component",
-      "title": "@cyclone-ui/confetti-burst",
+      "title": "@cyclone-ui/confetti-burst-animation",
       "description": "An invisible anchor that bursts a ring of accent-colored confetti squares out of its position when its burst() handle is called. Size the spread and piece count with props. Web only (Web Animations API); it does nothing on native or when the user prefers reduced motion.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
@@ -1592,7 +1592,7 @@
       ],
       "files": [
         {
-          "path": "components/confetti-burst/src/ConfettiBurst.tsx",
+          "path": "components/confetti-burst-animation/src/ConfettiBurstAnimation.tsx",
           "type": "registry:component"
         }
       ]
@@ -9410,7 +9410,7 @@
         "react-native@^0.87.1"
       ],
       "registryDependencies": [
-        "@cyclone-ui/confetti-burst",
+        "@cyclone-ui/confetti-burst-animation",
         "@cyclone-ui/icons"
       ],
       "files": [

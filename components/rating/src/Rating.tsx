@@ -18,8 +18,8 @@
 
 "use client";
 
-import type { ConfettiBurstHandle } from "@cyclone-ui/confetti-burst";
-import { ConfettiBurst } from "@cyclone-ui/confetti-burst";
+import type { ConfettiBurstAnimationHandle } from "@cyclone-ui/confetti-burst-animation";
+import { ConfettiBurstAnimation } from "@cyclone-ui/confetti-burst-animation";
 import type { FormControlSize } from "@cyclone-ui/helpers";
 import {
   getFormFocusRing,
@@ -163,8 +163,8 @@ export const Rating = forwardRef<TamaguiElement, RatingProps>(
     );
     const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
     const [hover, setHover] = useState<number | null>(null);
-    const penultimateConfetti = useRef<ConfettiBurstHandle>(null);
-    const highestConfetti = useRef<ConfettiBurstHandle>(null);
+    const penultimateConfetti = useRef<ConfettiBurstAnimationHandle>(null);
+    const highestConfetti = useRef<ConfettiBurstAnimationHandle>(null);
 
     const controlled = valueProp !== undefined;
     const value = roundRatingValue(
@@ -354,14 +354,14 @@ export const Rating = forwardRef<TamaguiElement, RatingProps>(
                         setValue(segmentValue === value ? null : segmentValue)
                       }>
                       {segmentValue === penultimateValue && (
-                        <ConfettiBurst
+                        <ConfettiBurstAnimation
                           ref={penultimateConfetti}
                           spread={20}
                           testID="rating-penultimate-confetti"
                         />
                       )}
                       {segmentValue === max && (
-                        <ConfettiBurst
+                        <ConfettiBurstAnimation
                           ref={highestConfetti}
                           spread={38}
                           testID="rating-highest-confetti"

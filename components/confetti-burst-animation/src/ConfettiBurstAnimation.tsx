@@ -22,12 +22,15 @@ import type { TamaguiElement, ViewProps } from "@tamagui/core";
 import { View } from "@tamagui/core";
 import { forwardRef, useImperativeHandle, useRef } from "react";
 
-export interface ConfettiBurstHandle {
+export interface ConfettiBurstAnimationHandle {
   /** Burst the confetti. Does nothing on native or with reduced motion. */
   burst: () => void;
 }
 
-export interface ConfettiBurstProps extends Omit<ViewProps, "children"> {
+export interface ConfettiBurstAnimationProps extends Omit<
+  ViewProps,
+  "children"
+> {
   /** The base distance, in pixels, that the confetti flies from the centre. */
   spread?: number;
   /** The number of confetti squares in each burst. */
@@ -110,9 +113,9 @@ const burstConfetti = (
  * An invisible anchor centred on its positioned parent that bursts confetti
  * out of that centre when `burst()` is called on its ref.
  */
-export const ConfettiBurst = forwardRef<
-  ConfettiBurstHandle,
-  ConfettiBurstProps
+export const ConfettiBurstAnimation = forwardRef<
+  ConfettiBurstAnimationHandle,
+  ConfettiBurstAnimationProps
 >(({ spread = 24, count = 16, ...props }, forwardedRef) => {
   const containerRef = useRef<TamaguiElement>(null);
 
@@ -147,4 +150,4 @@ export const ConfettiBurst = forwardRef<
   );
 });
 
-ConfettiBurst.displayName = "ConfettiBurst";
+ConfettiBurstAnimation.displayName = "ConfettiBurstAnimation";
