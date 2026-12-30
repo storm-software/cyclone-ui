@@ -18,121 +18,287 @@
 
 "use client";
 
-import { AgentApproval } from "@cyclone-ui/agent-approval";
+import { AgentApproval, AgentApprovalCard } from "@cyclone-ui/agent-approval";
 import { BodyText } from "@cyclone-ui/body-text";
-import { Button } from "@cyclone-ui/button";
-import { Container } from "@cyclone-ui/container";
-import { InputValue } from "@cyclone-ui/input/InputValue";
-import { Plan } from "@cyclone-ui/plan";
+import {
+  Cancel,
+  Circle,
+  Confirm,
+  ConfirmCircle,
+  ConfirmSquare,
+  Square
+} from "@cyclone-ui/icons";
+import { Input } from "@cyclone-ui/input";
 import { View } from "@tamagui/core";
 import { useId, useState } from "react";
-import { ActionButton, useAgentThreads } from "./parts";
-import type { AgentThread, AgentThreadQuestion } from "./types";
+import { ActionButton, ThemedIcon, useAgentThreads } from "./parts";
+import type {
+  AgentThread,
+  AgentThreadPlan,
+  AgentThreadQuestion
+} from "./types";
+
+/** One answer to pick: a row with its name, and what it means under it. */
+const Option = ({
+  label,
+  description,
+  multiple,
+  pressed,
+  disabled,
+  onPress
+}: {
+  label: string;
+  description?: string;
+  multiple?: boolean;
+  pressed: boolean;
+  disabled: boolean;
+  onPress: () => void;
+}) => {
+  const id = useId();
+  const Mark = multiple
+    ? pressed
+      ? ConfirmSquare
+      : Square
+    : pressed
+      ? ConfirmCircle
+      : Circle;
+
+  return (
+    <View
+      render="button"
+      role="button"
+      {...({ type: "button" } as object)}
+      disabled={disabled}
+      aria-disabled={disabled || undefined}
+      aria-pressed={pressed}
+      aria-label={label}
+      aria-describedby={description ? id : undefined}
+      flexDirection="row"
+      alignItems="center"
+      gap="2xl"
+      paddingHorizontal="2xl"
+      paddingVertical="xl"
+      borderWidth={1}
+      borderRadius="control"
+      borderColor={pressed ? "primary" : "hairline hover:hairline-hovered"}
+      // The same shape in both states: v3 can leave a hover stuck otherwise.
+      backgroundColor={
+        pressed ? "primary/10 hover:primary/10" : "surface hover:surface"
+      }
+      boxShadow="none focus-visible:ring-offset"
+      outlineStyle="none"
+      transition="200ms"
+      cursor={disabled ? "not-allowed" : "pointer"}
+      onPress={disabled ? undefined : onPress}>
+      <ThemedIcon size={18} color={pressed ? "primary" : "subtle"}>
+        <Mark animated={false} />
+      </ThemedIcon>
+      <View flex={1} minWidth={0} gap="sm" alignItems="flex-start">
+        <BodyText
+          size="sm"
+          fontWeight="medium"
+          color="emphasis"
+          textAlign="left">
+          {label}
+        </BodyText>
+        {description ? (
+          <BodyText
+            id={id}
+            size="xs"
+            color={pressed ? "ink" : "subtle"}
+            textAlign="left">
+            {description}
+          </BodyText>
+        ) : null}
+      </View>
+    </View>
+  );
+};
 
 /** A question's options, and a text box for any other answer. */
 const Question = ({
   thread,
-  question
+  question,
+  first
 }: {
   thread: AgentThread;
   question: AgentThreadQuestion;
+  /** Whether nothing waits before it, which opens it. */
+  first: boolean;
 }) => {
   const { onQuestionAnswer, onQuestionSkip } = useAgentThreads().props;
-  const id = useId();
+  const [expanded, setExpanded] = useState<boolean>();
   const [picked, setPicked] = useState<string[]>([]);
   const [text, setText] = useState("");
   const answers = [...picked, ...(text.trim() ? [text.trim()] : [])];
+  const textLabel = question.options?.length ? "Another answer" : "Your answer";
 
   return (
-    <Container
-      variant="tertiary"
+    <AgentApprovalCard
       role="group"
-      aria-labelledby={id}
-      gap="xl"
-      padding="3xl">
-      <BodyText id={id} size="sm" fontWeight="medium" color="emphasis">
-        {question.question}
-      </BodyText>
-      {question.options?.length ? (
-        <View flexDirection="row" flexWrap="wrap" gap="lg">
-          {question.options.map(({ label, description }) => {
-            const pressed = picked.includes(label);
+      aria-label={question.question}
+      title={question.question}
+      status="Needs answer"
+      statusTheme="warning"
+      expanded={expanded ?? first}
+      onExpandedChange={setExpanded}
+      footer={
+        onQuestionAnswer || onQuestionSkip ? (
+          <View
+            flexDirection="row"
+            flexWrap="wrap"
+            justifyContent="flex-end"
+            gap="xl">
+            {onQuestionSkip ? (
+              <ActionButton onAction={() => onQuestionSkip(thread, question)}>
+                Skip
+              </ActionButton>
+            ) : null}
+            {onQuestionAnswer ? (
+              <ActionButton
+                variant="primary"
+                icon={<Confirm />}
+                disabled={answers.length === 0}
+                onAction={() => onQuestionAnswer(thread, question, answers)}>
+                Answer
+              </ActionButton>
+            ) : null}
+          </View>
+        ) : null
+      }>
+      {question.options?.map(({ label, description }) => {
+        const pressed = picked.includes(label);
 
-            return (
-              <Button
-                key={label}
-                size="sm"
-                flexGrow={0}
-                variant={pressed ? "primary" : "quaternary"}
-                aria-pressed={pressed}
-                tooltip={description}
-                disabled={!onQuestionAnswer}
-                onPress={() =>
-                  setPicked(current =>
-                    pressed
-                      ? current.filter(item => item !== label)
-                      : question.multiple
-                        ? [...current, label]
-                        : [label]
-                  )
-                }>
-                <Button.Text>{label}</Button.Text>
-              </Button>
-            );
-          })}
-        </View>
+        return (
+          <Option
+            key={label}
+            label={label}
+            description={description}
+            multiple={question.multiple}
+            pressed={pressed}
+            disabled={!onQuestionAnswer}
+            onPress={() =>
+              setPicked(current =>
+                pressed
+                  ? current.filter(item => item !== label)
+                  : question.multiple
+                    ? [...current, label]
+                    : [label]
+              )
+            }
+          />
+        );
+      })}
+      {onQuestionAnswer ? (
+        <Input size="sm">
+          <Input.TextBox>
+            <Input.TextBox.Value
+              aria-label={textLabel}
+              placeholder={textLabel}
+              value={text}
+              onChange={(event: CustomEvent<string>) => setText(event.detail)}
+            />
+          </Input.TextBox>
+        </Input>
       ) : null}
-      {onQuestionAnswer || onQuestionSkip ? (
-        <View
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="flex-end"
-          gap="lg">
-          {onQuestionAnswer ? (
-            <View
-              flex={1}
-              minWidth={0}
-              borderWidth={1}
-              borderColor="hairline focus-within:primary"
-              borderRadius="md"
-              backgroundColor="canvas">
-              <InputValue
-                aria-label={
-                  question.options?.length ? "Another answer" : "Your answer"
-                }
-                placeholder={
-                  question.options?.length ? "Another answer" : "Your answer"
-                }
-                placeholderTextColor="primary-disabled"
-                paddingVertical="lg"
-                value={text}
-                onChange={(event: CustomEvent<string>) => setText(event.detail)}
-              />
+    </AgentApprovalCard>
+  );
+};
+
+/** A plan's steps, to approve or reject. */
+const PlanReview = ({
+  thread,
+  plan,
+  first
+}: {
+  thread: AgentThread;
+  plan: AgentThreadPlan;
+  /** Whether nothing waits before it, which opens it. */
+  first: boolean;
+}) => {
+  const { onPlanDecision } = useAgentThreads().props;
+  const [expanded, setExpanded] = useState<boolean>();
+
+  return (
+    <AgentApprovalCard
+      title={`Plan: ${plan.title}`}
+      tag={
+        <BodyText size="sm" color="subtle" whiteSpace="nowrap">
+          {plan.steps.length === 1 ? "1 step" : `${plan.steps.length} steps`}
+        </BodyText>
+      }
+      status="Needs review"
+      statusTheme="warning"
+      expanded={expanded ?? first}
+      onExpandedChange={setExpanded}
+      footer={
+        onPlanDecision ? (
+          <View
+            flexDirection="row"
+            flexWrap="wrap"
+            alignItems="center"
+            gap="xl">
+            <BodyText size="xs" color="subtle" flex={1} minWidth={160}>
+              Send a message to change the plan.
+            </BodyText>
+            <View flexDirection="row" gap="xl" marginLeft="auto">
+              <ActionButton
+                theme="danger"
+                icon={<Cancel />}
+                onAction={() => onPlanDecision(thread, plan, false)}>
+                Reject plan
+              </ActionButton>
+              <ActionButton
+                variant="primary"
+                icon={<Confirm />}
+                onAction={() => onPlanDecision(thread, plan, true)}>
+                Approve plan
+              </ActionButton>
             </View>
-          ) : null}
-          {onQuestionSkip ? (
-            <ActionButton onAction={() => onQuestionSkip(thread, question)}>
-              Skip
-            </ActionButton>
-          ) : null}
-          {onQuestionAnswer ? (
-            <ActionButton
-              variant="primary"
-              disabled={answers.length === 0}
-              onAction={() => onQuestionAnswer(thread, question, answers)}>
-              Answer
-            </ActionButton>
-          ) : null}
-        </View>
-      ) : null}
-    </Container>
+          </View>
+        ) : null
+      }>
+      {/* Not `Plan.Step`, which dims a waiting step and cuts it to one line:
+          these are to be read. `ol` renders as a row unless told otherwise. */}
+      <View
+        render="ol"
+        flexDirection="column"
+        gap="lg"
+        margin={0}
+        padding={0}
+        style={{ listStyle: "none" }}>
+        {plan.steps.map((step, index) => (
+          <View
+            // Steps are positional, and can repeat.
+            // eslint-disable-next-line react/no-array-index-key
+            key={index}
+            render="li"
+            flexDirection="row"
+            gap="xl">
+            <ThemedIcon size={16} color="subtle">
+              <Circle animated={false} />
+            </ThemedIcon>
+            <BodyText size="sm" color="ink" flex={1} minWidth={0}>
+              {step}
+            </BodyText>
+          </View>
+        ))}
+      </View>
+      {typeof plan.details === "string" ? (
+        <BodyText size="sm" color="subtle">
+          {plan.details}
+        </BodyText>
+      ) : (
+        plan.details
+      )}
+    </AgentApprovalCard>
   );
 };
 
 /** What the agent waits for: approvals, questions and a plan to review. */
 export const Requests = ({ thread }: { thread: AgentThread }) => {
   const { props, run } = useAgentThreads();
-  const { onApprovalDecision, onPlanDecision } = props;
+  const { onApprovalDecision } = props;
   const { approvals = [], questions = [], plan } = thread;
   const firstPending = approvals.find(request => request.status === "pending");
   const decide = onApprovalDecision
@@ -154,56 +320,21 @@ export const Requests = ({ thread }: { thread: AgentThread }) => {
           onReject={decide?.(false)}
         />
       ))}
-      {questions.map(question => (
-        <Question key={question.id} thread={thread} question={question} />
+      {questions.map((question, index) => (
+        <Question
+          key={question.id}
+          thread={thread}
+          question={question}
+          first={!firstPending && index === 0}
+        />
       ))}
       {plan ? (
-        <Container variant="tertiary" gap="xl" padding="3xl">
-          <Plan>
-            <Plan.Header>
-              <Plan.Title>{`Plan: ${plan.title}`}</Plan.Title>
-              <Plan.Description>
-                {plan.steps.length === 1
-                  ? "1 step"
-                  : `${plan.steps.length} steps`}
-              </Plan.Description>
-            </Plan.Header>
-            <Plan.Content>
-              {plan.steps.map((step, index) => (
-                // Steps are positional, and can repeat.
-                // eslint-disable-next-line react/no-array-index-key
-                <Plan.Step key={index}>{step}</Plan.Step>
-              ))}
-              {typeof plan.details === "string" ? (
-                <BodyText size="sm" color="subtle">
-                  {plan.details}
-                </BodyText>
-              ) : (
-                plan.details
-              )}
-            </Plan.Content>
-          </Plan>
-          {onPlanDecision ? (
-            <View
-              flexDirection="row"
-              flexWrap="wrap"
-              alignItems="center"
-              gap="lg">
-              <BodyText size="xs" color="subtle" flex={1} minWidth={160}>
-                Send a message to change the plan.
-              </BodyText>
-              <ActionButton
-                onAction={() => onPlanDecision(thread, plan, false)}>
-                Reject plan
-              </ActionButton>
-              <ActionButton
-                variant="primary"
-                onAction={() => onPlanDecision(thread, plan, true)}>
-                Approve plan
-              </ActionButton>
-            </View>
-          ) : null}
-        </Container>
+        <PlanReview
+          key={plan.id}
+          thread={thread}
+          plan={plan}
+          first={!firstPending && questions.length === 0}
+        />
       ) : null}
     </View>
   );

@@ -467,6 +467,102 @@ export const Card: Story = {
   }
 };
 
+export const StickyHeader: Story = {
+  args: {
+    options: { data: [...defaultData, ...defaultData] },
+    stickyHeader: true,
+    maxHeight: 360
+  },
+  play: async ({ canvasElement }) => {
+    // Story tsconfigs have no DOM lib.
+    const root = canvasElement as any;
+    const header = root.querySelector("thead");
+    const scroller = root.querySelector(".cyclone-scroll-view");
+    const top = header.getBoundingClientRect().top;
+
+    scroller.scrollTop = 300;
+    await waitFor(async () => {
+      await expect(scroller.scrollTop).toBe(300);
+      await expect(
+        Math.abs(header.getBoundingClientRect().top - top)
+      ).toBeLessThan(1);
+      // The rows end at the header, which can be see-through.
+      await expect(root.querySelector("tbody").style.clipPath).toContain(
+        "inset(300px"
+      );
+    });
+    scroller.scrollTop = 0;
+  }
+};
+
+export const SolidHeaderFooter: Story = {
+  args: {
+    options: { data: defaultData },
+    pageSize: 5,
+    solidHeaderFooter: true
+  }
+};
+
+export const SeeThroughStickyHeader: Story = {
+  args: { ...StickyHeader.args, solidHeaderFooter: false },
+  play: StickyHeader.play
+};
+
+const coloredColumns = columns.map<(typeof columns)[number]>(column =>
+  "accessorKey" in column && column.accessorKey === "role"
+    ? { ...column, meta: { color: "data-blue-emphasis" as const } }
+    : column
+);
+
+const getRowColor: DataTableProps<Person>["getRowColor"] = ({ index }) =>
+  index === 1
+    ? "data-green-emphasis"
+    : index === 3
+      ? "data-red-emphasis"
+      : undefined;
+
+const renderColored = ({ options, ...props }: any) => (
+  <DataTable<Person>
+    {...props}
+    options={{ ...options, columns: coloredColumns }}
+  />
+);
+
+export const Colors: Story = {
+  args: {
+    options: { data: defaultData, enableRowSelection: true },
+    getRowColor,
+    pageSize: 5
+  },
+  render: renderColored,
+  play: async ({ canvasElement }) => {
+    const root = canvasElement as any;
+    const image = (selector: string) =>
+      (globalThis as any).getComputedStyle(root.querySelector(selector))
+        .backgroundImage;
+
+    // The lines lean opposite ways.
+    await expect(image("tbody tr:nth-child(2)")).toContain("(45deg");
+    await expect(image("tbody td[data-column-id=role]")).toContain("(-45deg");
+    await expect(image("tbody tr:nth-child(1)")).toBe("none");
+  }
+};
+
+export const SolidColors: Story = {
+  args: { ...Colors.args, colorPattern: "solid" },
+  render: renderColored
+};
+
+export const ColoredCards: Story = {
+  args: {
+    ...Colors.args,
+    variant: "card",
+    stickyHeader: true,
+    maxHeight: 300
+  },
+  render: renderColored
+};
+
 export const Discovery: Story = {
   args: {
     theme: "discovery",

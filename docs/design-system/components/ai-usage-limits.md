@@ -135,6 +135,7 @@ The examples are the stories in [`AIUsageLimits.stories.tsx`](../../../component
 | `Base`           | Anthropic, OpenAI and DeepSeek, with their logos, a Details action and an upgrade footer. The play function checks the featured limit, the meter colors and the spend row, then switches to the second provider and checks an over-limit row and an unlimited one. |
 | `SingleProvider` | One provider: no tabs, and four meters.                                                                                                                                                                                                                            |
 | `Pace`           | A subscription's 5-hour and 7-day limits with `pace`: one under, one on and one over the pace of its period. The play function checks the pace bar under and over the used part, and both tooltips.                                                                |
+| `LastSeen`       | Providers with a `lastSeenAt`: the time since each was last used, under its title.                                                                                                                                                                                 |
 | `OverLimit`      | A featured limit at 125% (red) and a row at 92% (amber).                                                                                                                                                                                                           |
 
 ## Props
@@ -149,7 +150,7 @@ The examples are the stories in [`AIUsageLimits.stories.tsx`](../../../component
 | `footer`    | `ReactNode`         | -              | Under the limits, inside the card, such as an upgrade prompt.                                                                                 |
 | `pace`      | `boolean`           | `false`        | Shows the time left in each limit's period and whether its usage is over, under or on pace for it, and marks the expected share on its meter. |
 
-An `AIUsageProvider` has a unique `name` (its tab), an optional `icon` (its logo, whose brand color also paints the meters of limits without a logo), an optional `plan`, and `limits`. An `AIUsageLimit` has:
+An `AIUsageProvider` has a unique `name` (its tab), an optional `icon` (its logo, whose brand color also paints the meters of limits without a logo), an optional `plan`, an optional `lastSeenAt` (when it was last used, shown under the title as `Seen 3 hours 50 minutes ago`), and `limits`. An `AIUsageLimit` has:
 
 | Field      | Type                       | Required | Description                                                                       |
 | ---------- | -------------------------- | -------- | --------------------------------------------------------------------------------- |

@@ -22,19 +22,19 @@ catalog:
   "@powerlines/tsdoc": ^0.2.211
   "@powerlines/plugin-tsdown": ^0.1.621
   "@powerlines/plugin-env": ^0.16.429
-  "@razorwind/color-variants": ^0.0.94
+  "@razorwind/color-variants": ^0.0.95
   "@react-stately/color": ^3.10.1
   "@rehookify/datepicker": ^6.6.8
-  "@shell-shock/core": ^0.17.39
-  "@shell-shock/eslint-plugin": ^0.0.103
-  "@shell-shock/nx": ^0.0.112
-  "@shell-shock/preset-cli": ^0.9.51
+  "@shell-shock/core": ^0.17.41
+  "@shell-shock/eslint-plugin": ^0.0.105
+  "@shell-shock/nx": ^0.0.114
+  "@shell-shock/preset-cli": ^0.9.53
   "@storm-software/eslint-plugin-pnpm": ^0.0.126
   "@storybook/addon-docs": ^10.6.11
   "@storybook/addon-vitest": ^10.6.11
   "@storybook/react": ^10.6.11
   "@storybook/react-vite": ^10.6.11
-  "@stryke/date": ^0.0.30
+  "@stryke/date": ^0.0.32
   "@tamagui/accordion": 3.3.2
   "@tamagui/adapt": 3.3.2
   "@tamagui/animate-presence": 3.3.2
@@ -102,16 +102,16 @@ catalog:
   "@nx/storybook": 24.2.1
   "@nx/vite": 24.2.1
   "@nx/vitest": 24.2.1
-  "@razorwind/core": ^0.0.116
-  "@razorwind/css": ^0.0.99
-  "@razorwind/design-md": ^0.0.114
-  "@razorwind/nx": ^0.0.112
-  "@razorwind/storybook": ^0.0.116
-  "@razorwind/style-dictionary": ^0.0.102
-  "@razorwind/shadcn": ^0.0.112
-  "@razorwind/shell-shock": ^0.0.37
-  "@razorwind/tailwindcss": ^0.0.114
-  "@razorwind/tamagui": ^0.0.122
+  "@razorwind/core": ^0.0.117
+  "@razorwind/css": ^0.0.100
+  "@razorwind/design-md": ^0.0.115
+  "@razorwind/nx": ^0.0.113
+  "@razorwind/storybook": ^0.0.117
+  "@razorwind/style-dictionary": ^0.0.103
+  "@razorwind/shadcn": ^0.0.113
+  "@razorwind/shell-shock": ^0.0.38
+  "@razorwind/tailwindcss": ^0.0.115
+  "@razorwind/tamagui": ^0.0.123
   "@storm-software/cloudflare-tools": ^0.71.315
   "@storm-software/config": ^1.138.99
   "@storm-software/config-tools": ^1.190.163
@@ -126,15 +126,15 @@ catalog:
   "@storm-software/tsconfig": ^0.48.229
   "@storm-software/untyped": ^0.24.305
   "@storm-software/workspace-tools": ^1.297.35
-  "@stryke/async": ^0.1.46
-  "@stryke/env": ^0.20.137
-  "@stryke/helpers": ^0.10.58
-  "@stryke/hooks": ^0.4.135
-  "@stryke/json": ^0.15.42
-  "@stryke/path": ^0.29.45
-  "@stryke/string-format": ^0.17.60
-  "@stryke/type-checks": ^0.6.51
-  "@stryke/types": ^0.12.46
+  "@stryke/async": ^0.1.48
+  "@stryke/env": ^0.20.139
+  "@stryke/helpers": ^0.10.60
+  "@stryke/hooks": ^0.4.137
+  "@stryke/json": ^0.15.44
+  "@stryke/path": ^0.29.47
+  "@stryke/string-format": ^0.17.62
+  "@stryke/type-checks": ^0.6.53
+  "@stryke/types": ^0.12.48
   "@swc-node/register": 1.11.1
   "@swc/core": 1.15.41
   "@swc/helpers": 0.5.23
@@ -208,32 +208,32 @@ catalog:
   style-dictionary: ^5.8.1
   "@maskito/phone": 3.11.1
   libphonenumber-js: 1.12.31
-  "@razorwind/shiki": ^0.0.90
-  shiki: ^4.8.2
-  "@razorwind/llms": ^0.0.52
-  "@razorwind/maplibre": ^0.0.16
+  "@razorwind/shiki": ^0.0.91
+  shiki: ^4.8.3
+  "@razorwind/llms": ^0.0.53
+  "@razorwind/maplibre": ^0.0.17
   maplibre-gl: ^5.24.2
-  "@razorwind/docgen": ^0.0.114
+  "@razorwind/docgen": ^0.0.115
   ui-ux-pro-max-cli: ^2.15.0
-  "@power-plant/core": ^0.0.98
+  "@power-plant/core": ^0.0.100
   line-md: ^3.0.5
-  "@shell-shock/plugin-mcp": ^0.1.17
-  "@shell-shock/plugin-skills": ^0.0.30
-  "@razorwind/eslint": ^0.0.45
-  "@razorwind/stylelint": ^0.0.45
-  "@razorwind/chrome": ^0.0.50
-  "@razorwind/cursor": ^0.0.91
-  "@razorwind/ghostty": ^0.0.90
-  "@razorwind/mermaid": ^0.0.6
-  "@razorwind/notepad-plus-plus": ^0.0.90
-  "@razorwind/preset": ^0.0.53
-  "@razorwind/sandpack": ^0.0.50
-  "@razorwind/scalar": ^0.0.6
-  "@razorwind/thunderbird": ^0.0.50
-  "@razorwind/vivaldi": ^0.0.64
-  "@razorwind/vsce": ^0.0.93
-  "@razorwind/zed": ^0.0.90
-  "@razorwind/zsh": ^0.0.90
+  "@shell-shock/plugin-mcp": ^0.1.19
+  "@shell-shock/plugin-skills": ^0.0.32
+  "@razorwind/eslint": ^0.0.46
+  "@razorwind/stylelint": ^0.0.46
+  "@razorwind/chrome": ^0.0.51
+  "@razorwind/cursor": ^0.0.92
+  "@razorwind/ghostty": ^0.0.91
+  "@razorwind/mermaid": ^0.0.7
+  "@razorwind/notepad-plus-plus": ^0.0.91
+  "@razorwind/preset": ^0.0.54
+  "@razorwind/sandpack": ^0.0.51
+  "@razorwind/scalar": ^0.0.7
+  "@razorwind/thunderbird": ^0.0.51
+  "@razorwind/vivaldi": ^0.0.65
+  "@razorwind/vsce": ^0.0.94
+  "@razorwind/zed": ^0.0.91
+  "@razorwind/zsh": ^0.0.91
   "@sourcebook/config": ^0.0.17
   "@tanstack/react-virtual": ^3.15.5
   "@xyflow/react": 13.0.3
@@ -241,9 +241,11 @@ catalog:
   tsx: ^4.23.16
   "@nx/docker": 24.2.1
   yaml: ^2.9.1
-  rimraf: ^6.1.6
+  rimraf: ^6.1.7
   "@next/playwright": 16.4.4
   "@playwright/test": 1.64.1
+  "@fontsource/jetbrains-mono": ^6.0.1
+  "@tailwindcss/browser": ^4.3.5
 catalogs:
   mobile:
     "@babel/core": ^7.29.21

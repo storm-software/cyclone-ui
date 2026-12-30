@@ -18,7 +18,7 @@
 
 import { Claude, Deepseek, OpenAI } from "@cyclone-ui/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import type { AIUsageRequest } from "./AIUsageList";
 import { AIUsageList } from "./AIUsageList";
 
@@ -173,6 +173,48 @@ export const Filters: Story = {
     await expect(
       canvas.getByRole("img", { name: "Truncated at max tokens" })
     ).toBeVisible();
+  }
+};
+
+/** Pressing a column's name sorts by it: highest first, lowest first, then not. */
+export const Sorting: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const costs = () =>
+      canvas
+        .getAllByText(/^\$[\d.]+$/)
+        .map(cell => Number(cell.textContent?.slice(1)));
+    const cost = await canvas.findByText("Cost");
+
+    await userEvent.click(cost);
+    await waitFor(() =>
+      expect(costs()).toEqual(costs().toSorted((a, b) => b - a))
+    );
+    await userEvent.click(cost);
+    await waitFor(() =>
+      expect(costs()).toEqual(costs().toSorted((a, b) => a - b))
+    );
+    await userEvent.click(cost);
+    await waitFor(() => expect(costs()[0]).toBe(0.0666));
+  }
+};
+
+/** Unchecking a model hides its requests, also from the count and the total. */
+export const ColumnFilter: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // Hovering a header readies its filter. Request's comes first.
+    await userEvent.hover(canvas.getByText("Model"));
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Filter" })[1]!
+    );
+    const option = await screen.findByText("Embeddings (2)");
+    await waitFor(() => expect(option).toBeVisible());
+    await userEvent.click(option);
+    await waitFor(() => expect(canvas.getByText("Last 6 calls")).toBeVisible());
+    await expect(canvas.getByText("$0.7367 billed")).toBeVisible();
+    await expect(canvas.queryByText("/v1/embeddings")).not.toBeInTheDocument();
   }
 };
 

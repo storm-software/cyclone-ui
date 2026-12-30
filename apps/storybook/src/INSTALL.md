@@ -52,3 +52,13 @@ import { ColorPaletteBlock } from "./blocks"
 ## Regenerate
 
 Re-run Razorwind generate when tokens change to refresh docs under `apps/storybook/src/`.
+
+## Screenshots
+
+### Dark
+
+![Dark — Storybook sidebar and toolbar with a story open](./screenshots/dark/manager.png)
+
+### Light
+
+![Light — Storybook sidebar and toolbar with a story open](./screenshots/light/manager.png)

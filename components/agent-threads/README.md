@@ -78,7 +78,9 @@ An `AgentThreads` block for running coding agents side by side: a sidebar of thr
 - Completion of commands, skills and files as you type
 - Unsent text and the last settings, saved across reloads if you want
 - The diff of each turn or of the whole branch, with commit, push and pull request buttons
+- Replies under the agent's icon, the assistant's name ("Claude" for all of Anthropic's models, "ChatGPT" for OpenAI's) and the time
 - Turns to rewind (the chat, or its files too) or fork
+- A Chat and Terminal switch, if you render the agent's own interface with `renderTerminal`
 - An interactive terminal, voice dictation, scheduled tasks, and devices reached through a remote relay
 - `fullScreen` drops the outer border and rounded corners, always or only under a media query such as `"max-sm"` (in CSS, so server-rendered HTML already matches)
 - Inside a [`MobilePage`](../mobile-page/README.md) the thread's header is the page's: the page's Back button comes first, on the `floating` color

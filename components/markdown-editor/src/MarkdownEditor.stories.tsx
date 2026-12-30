@@ -21,6 +21,7 @@ import { View } from "@tamagui/core";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import type { MarkdownEditorProps } from "./MarkdownEditor";
 import { MarkdownEditor } from "./MarkdownEditor";
+import { MarkdownPreview } from "./MarkdownPreview";
 
 const RELEASE_NOTES = `# Moving search to the new index
 
@@ -228,4 +229,22 @@ export const ReadOnly: Story = {
 export const FullScreen: Story = {
   args: { fullScreen: true, flex: 1 },
   parameters: { layout: "fullscreen" }
+};
+
+/** `color` on `MarkdownPreview`: paragraphs as strong as the bold text in them. */
+export const PreviewColor: Story = {
+  render: () => (
+    <MarkdownPreview
+      source={"Search is **ready**.\n\n- One item"}
+      color="emphasis"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const color = (text: string | RegExp) =>
+      (globalThis as any).getComputedStyle(canvas.getByText(text)).color;
+
+    await expect(color(/Search is/)).toBe(color("ready"));
+    await expect(color("One item")).toBe(color("ready"));
+  }
 };

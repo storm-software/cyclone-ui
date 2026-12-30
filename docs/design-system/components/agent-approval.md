@@ -115,6 +115,21 @@ The examples are the stories in [`AgentApproval.stories.tsx`](../../../component
 | `onApprove` | `(request: AgentApprovalRequest) => void` | None | Adds an Approve button while the request is pending. |
 | `onReject` | `(request: AgentApprovalRequest) => void` | None | Adds a Reject button while the request is pending. |
 
+### AgentApprovalCard
+
+The row and card of an `AgentApproval` without the request, for other things an agent waits for, such as a question or a plan. It accepts the `View` props except `children`, `expanded`, `defaultExpanded` and `onExpandedChange` as above, and these props:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | Required | What waits. |
+| `status` | `string` | Required | What it waits for, at the end of the row, such as "Needs answer". |
+| `statusTheme` | `string` | None | The theme of `status`, such as `warning`. |
+| `statusColor` | `"primary" \| "emphasis" \| "subtle" \| "on-secondary"` | `"primary"` | The color of `status`. |
+| `leading` | `ReactNode` | None | Shown before the title, such as a time. |
+| `tag` | `ReactNode` | None | A badge or a short text beside the status. |
+| `children` | `ReactNode` | None | The details, in the inner panel. |
+| `footer` | `ReactNode` | None | Under the panel, such as the buttons that decide. |
+
 ### AgentApprovalRequest
 
 | Field | Type | Required | Description |
@@ -134,7 +149,7 @@ The examples are the stories in [`AgentApproval.stories.tsx`](../../../component
 | `decidedBy` | `string` | No | Who decided: a person, or the policy that auto-approved it. |
 | `reason` | `ReactNode` | No | Why it was decided that way, such as a rejection's reason. |
 
-The package also exports the `AgentApprovalProps`, `AgentApprovalDetail`, `AgentApprovalRisk`, and `AgentApprovalStatus` types.
+The package also exports the `AgentApprovalProps`, `AgentApprovalCardProps`, `AgentApprovalDetail`, `AgentApprovalRisk`, and `AgentApprovalStatus` types.
 
 ## Related
 

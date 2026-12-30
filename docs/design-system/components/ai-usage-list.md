@@ -17,6 +17,8 @@ component:
 
 The header counts the requests shown and totals their cost. The All, Capped, and Errors filters narrow the list to requests that stopped at the output token limit or failed, and the count and total follow the filter.
 
+Pressing a column's name sorts by it: highest (or last) first, then lowest first, then back to the order of `requests`. Sorting by a second column breaks the ties of the first. The Request and Model columns also have a filter button, shown while the pointer is over the header, that lists their values to check or uncheck. The count and total follow these filters too.
+
 It is built on [Data Table](./data-table.md) and its [expandable rows](./data-table.md#expandable-rows).
 
 For plan limits and usage across providers and models, use [AI Usage Limits](./ai-usage-limits.md).
@@ -95,7 +97,7 @@ Below the `sm` breakpoint the time, model, tokens, and latency columns hide. The
 | --- | --- | --- |
 | Header | An `<h2>` title, the "Last N calls" count, and the "$X billed" total | Sums the requests the filter shows. |
 | Filters | A [Toggle Group](./toggle-group.md) named "Filter requests" with All, Capped, and Errors | Narrows the list by status. |
-| Table | A [Data Table](./data-table.md) without pagination, in a rounded frame with a hairline border | One row per request. |
+| Table | A [Data Table](./data-table.md) without pagination, with its sorting on every column and its filters on Request and Model | One row per request. |
 | Status icon | A check (completed), a warning triangle (capped, `warning` theme), or a cross (error, `danger` theme), as an image named after the status | Shows how the request ended. |
 | Expand column | The Data Table expand button, in the last column | Opens and closes a request's details. |
 | Details | A grid of label and value pairs under the open row | The request ID, model, status, input tokens, output tokens, and latency. |
@@ -114,6 +116,8 @@ The examples are the stories in [`AIUsageList.stories.tsx`](../../../components/
 | --- | --- |
 | `Base` | Eight requests, one capped and one failed. The play function checks the count and total, opens a request by clicking its row, opens another with its chevron (which closes the first), and closes it. |
 | `Filters` | The play function picks Errors and Capped and checks the rows, count, and total for each. |
+| `Sorting` | The play function sorts by cost, highest first, then lowest first, then back to newest first. |
+| `ColumnFilter` | The play function unchecks a model in the Model column's filter and checks the rows, count, and total. |
 | `Empty` | No requests: "Last 0 calls" and the Data Table's empty row. |
 
 ## Props

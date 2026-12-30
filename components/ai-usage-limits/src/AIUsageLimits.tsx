@@ -82,6 +82,11 @@ export interface AIUsageProvider {
    * The provider's limits, such as one per model and a spend cap. The first
    * is featured with a large count.
    */
+  /**
+   * When the provider was last used. Shows how long ago that was under its
+   * title: `Seen 3 hours 50 minutes ago`.
+   */
+  lastSeenAt?: Date | string | number;
   limits: AIUsageLimit[];
 }
 
@@ -240,6 +245,27 @@ const formatRemaining = (milliseconds: number) => {
   );
 };
 
+// `3 hours 50 minutes ago`: the largest unit that isn't zero and the one below
+// it. A date ahead of the clock is `just now`.
+const formatLastSeen = (milliseconds: number) => {
+  const minutes = Math.floor(milliseconds / 60_000);
+  const units: [number, string][] = [
+    [Math.floor(minutes / 1440), "day"],
+    [Math.floor(minutes / 60) % 24, "hour"],
+    [minutes % 60, "minute"]
+  ];
+  const first = units.findIndex(([value]) => value > 0);
+  if (first === -1) {
+    return "just now";
+  }
+
+  return `${units
+    .slice(first, first + 2)
+    .filter(([value]) => value > 0)
+    .map(([value, unit]) => `${value} ${unit}${value === 1 ? "" : "s"}`)
+    .join(" ")} ago`;
+};
+
 const PACE_LABELS = { over: "Over pace", under: "Under pace", on: "On pace" };
 
 // ponytail: "around" is a fixed 5 points of the limit; make it a prop if a
@@ -277,8 +303,8 @@ const getPace = (limit: AIUsageLimit, now: number) => {
   };
 };
 
-// The time, by the minute: the time left shows minutes at most. Only what
-// `pace` shows calls it, so the clock starts when `pace` turns on.
+// The time, by the minute: the times shown have minutes at most. Only what
+// `pace` and `lastSeenAt` show calls it, so the clock runs only for them.
 const useNow = () => {
   // ponytail: the server's clock can be a minute behind the client's at
   // hydration; take `now` as a prop if that mismatch shows up.
@@ -290,6 +316,17 @@ const useNow = () => {
   }, []);
 
   return now;
+};
+
+const LastSeen = ({ date }: { date: Date | string | number }) => {
+  const elapsed = Math.max(useNow() - new Date(date).getTime(), 0);
+
+  // A date that doesn't parse shows nothing.
+  return Number.isNaN(elapsed) ? null : (
+    <BodyText size="xxs" color="subtle" fontVariant={["tabular-nums"]}>
+      {`Seen ${formatLastSeen(elapsed)}`}
+    </BodyText>
+  );
 };
 
 // The same as the `Progress` tooltip's.
@@ -777,6 +814,9 @@ export function AIUsageLimits({
               {[provider.name, provider.plan].filter(Boolean).join(" · ")}
             </Label>
           )}
+          {provider?.lastSeenAt != null && (
+            <LastSeen date={provider.lastSeenAt} />
+          )}
         </View>
         {action}
       </View>
@@ -809,6 +849,7 @@ export function AIUsageLimits({
       )}
       {featured && (
         <View
+          backgroundColor="surface"
           borderWidth={1}
           borderColor="hairline"
           borderRadius="container"

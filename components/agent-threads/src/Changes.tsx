@@ -19,7 +19,7 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { Button } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import {
   CodeBlock,
   CodeElement,
@@ -29,9 +29,9 @@ import {
   useCodeTokens
 } from "@cyclone-ui/code-block";
 import { ArrowUp, Close, Git } from "@cyclone-ui/icons";
-import { InputValue } from "@cyclone-ui/input/InputValue";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 import { ScrollView } from "@cyclone-ui/scroll-view";
+import { TextArea } from "@cyclone-ui/text-area";
 import { Trace } from "@cyclone-ui/trace";
 import { useEvent, View } from "@tamagui/core";
 import { Fragment, useEffect, useMemo, useState } from "react";
@@ -160,62 +160,66 @@ const GitActions = ({ thread }: { thread: AgentThread }) => {
 
   return (
     <View
-      gap="lg"
+      gap="xl"
       padding="3xl"
       flexShrink={0}
+      backgroundColor="elevated"
       borderTopWidth={1}
       borderTopColor="hairline">
       {onCommit && git.uncommitted ? (
-        <View
-          borderWidth={1}
-          borderColor="hairline focus-within:primary"
-          borderRadius="md"
-          backgroundColor="canvas">
-          <InputValue
-            aria-label="Commit message"
-            placeholder="Commit message"
-            placeholderTextColor="primary-disabled"
-            paddingVertical="lg"
-            value={message}
-            onChange={(event: CustomEvent<string>) => setMessage(event.detail)}
-          />
-        </View>
+        <TextArea
+          size="sm"
+          aria-label="Commit message"
+          placeholder="Commit message"
+          value={message}
+          onChange={(event: CustomEvent<string>) => setMessage(event.detail)}
+        />
       ) : null}
-      <View flexDirection="row" flexWrap="wrap" gap="lg">
-        {onCommit ? (
-          <ActionButton
-            variant={git.uncommitted ? "primary" : "quaternary"}
-            icon={<Git />}
-            disabled={working || !git.uncommitted || !message.trim()}
-            onAction={async () => {
-              await onCommit(thread, message.trim());
-              setMessage("");
-            }}>
-            {git.uncommitted ? "Commit" : "Committed"}
-          </ActionButton>
-        ) : null}
-        {onPush ? (
-          <ActionButton
-            icon={<ArrowUp />}
-            disabled={!git.unpushed}
-            onAction={() => onPush(thread)}>
-            {git.unpushed ? `Push ${git.unpushed}` : "Pushed"}
-          </ActionButton>
-        ) : null}
-        {pullRequest ? (
-          <Trace.Link href={pullRequest.url} external={true}>
-            <Trace.Line>
-              <Trace.Title>{`Pull request #${pullRequest.number}`}</Trace.Title>
-            </Trace.Line>
-          </Trace.Link>
-        ) : onCreatePullRequest ? (
-          <ActionButton
-            disabled={git.branch === git.base}
-            onAction={() => onCreatePullRequest(thread)}>
-            Create PR
-          </ActionButton>
-        ) : null}
-      </View>
+      <ActionButtons gap="xl">
+        <ActionButtons.Secondary>
+          {onPush ? (
+            <ActionButton
+              icon={<ArrowUp />}
+              disabled={!git.unpushed}
+              onAction={() => onPush(thread)}>
+              {git.unpushed ? `Push ${git.unpushed}` : "Pushed"}
+            </ActionButton>
+          ) : null}
+          {pullRequest ? (
+            <Button
+              variant="quaternary"
+              size="sm"
+              render="a"
+              role="link"
+              href={pullRequest.url}
+              aria-label={`Pull request #${pullRequest.number} (opens in a new tab)`}
+              target="_blank"
+              rel="noreferrer">
+              <Button.Text>{`Pull request #${pullRequest.number}`}</Button.Text>
+            </Button>
+          ) : onCreatePullRequest ? (
+            <ActionButton
+              disabled={git.branch === git.base}
+              onAction={() => onCreatePullRequest(thread)}>
+              Create PR
+            </ActionButton>
+          ) : null}
+        </ActionButtons.Secondary>
+        <ActionButtons.Primary>
+          {onCommit ? (
+            <ActionButton
+              variant={git.uncommitted ? "primary" : "quaternary"}
+              icon={<Git />}
+              disabled={working || !git.uncommitted || !message.trim()}
+              onAction={async () => {
+                await onCommit(thread, message.trim());
+                setMessage("");
+              }}>
+              {git.uncommitted ? "Commit" : "Committed"}
+            </ActionButton>
+          ) : null}
+        </ActionButtons.Primary>
+      </ActionButtons>
     </View>
   );
 };
@@ -320,6 +324,7 @@ export const Changes = ({
         ) : null}
       </View>
       <ScrollView
+        size="lg"
         flex={1}
         minHeight={0}
         role="region"

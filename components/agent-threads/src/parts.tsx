@@ -258,7 +258,7 @@ export const PaneHeader = ({
       paddingHorizontal="3xl"
       borderBottomWidth={1}
       borderBottomColor="hairline"
-      {...(header && { backgroundColor: "floating" })}
+      backgroundColor={header ? "floating" : "elevated"}
       {...props}>
       {header ? <MobilePage.BackButton /> : null}
       {children}

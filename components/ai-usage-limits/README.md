@@ -72,6 +72,7 @@ A compact card of plan limits and usage for one or more AI providers: the first 
 - One tab per provider, with optional provider and model logos
 - A featured limit with its usage history, percentage used and reset date, and rows for the others, such as per-model tokens or a spend cap
 - Meters in the brand color of the limit's or provider's logo, amber from 90% and red past the limit
+- `lastSeenAt`: how long ago each provider was last used, under its title
 - `pace`: the time left in each limit's period and whether its usage is over, under or on pace, marked on the meter
 - Tooltips on the meters: exact amounts used and left on the meter, and the amount expected by now on the pace bar
 

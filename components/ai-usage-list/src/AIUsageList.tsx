@@ -19,15 +19,24 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { createDataTableExpandColumn, DataTable } from "@cyclone-ui/data-table";
+import {
+  createDataTableExpandColumn,
+  DataTable,
+  DataTableHeader
+} from "@cyclone-ui/data-table";
 import type { IconProps } from "@cyclone-ui/icons";
 import { Alert, Close, Confirm } from "@cyclone-ui/icons";
-import { Table, TableCellText } from "@cyclone-ui/table";
+import { TableCellText } from "@cyclone-ui/table";
 import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
 import { Text, useMedia, View } from "@tamagui/core";
-import type { ColumnDef, Row } from "@tanstack/react-table";
+import type {
+  ColumnDef,
+  ColumnFiltersState,
+  HeaderContext,
+  Row
+} from "@tanstack/react-table";
 import type { ComponentType, ReactNode } from "react";
 import { useMemo, useState } from "react";
 
@@ -157,12 +166,21 @@ const End = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-// In a View: a `th` centers its text.
-const HeaderText = ({ children, end }: { children: string; end?: boolean }) => (
-  <View width="100%" alignItems={end ? "flex-end" : "flex-start"}>
-    <Table.HeaderText color="subtle">{children}</Table.HeaderText>
+// Over the numbers, on the right edge of their column.
+const EndHeader = (props: HeaderContext<AIUsageRequest, unknown>) => (
+  // Takes back the header's own right padding (`3xl`), which the cells don't
+  // have. Not `width="100%"`, which would keep the margin from widening it.
+  <View flexGrow={1} alignItems="flex-end" marginRight={-13}>
+    <DataTableHeader {...props} />
   </View>
 );
+
+// The columns that filter by a list of their values. The others hold a
+// different value in nearly every row.
+const FILTERED = {
+  request: (request: AIUsageRequest) => request.endpoint,
+  model: (request: AIUsageRequest) => request.model
+};
 
 const StatusIcon = ({ status }: { status: AIUsageStatus }) => (
   <Text
@@ -184,7 +202,9 @@ const StatusIcon = ({ status }: { status: AIUsageStatus }) => (
 const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
   {
     id: "time",
-    header: () => <HeaderText>Time</HeaderText>,
+    accessorFn: request => new Date(request.date).getTime(),
+    enableColumnFilter: false,
+    header: DataTableHeader,
     cell: ({ row }) => (
       <TableCellText
         color={SUBTLE}
@@ -197,7 +217,8 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
   {
     id: "request",
     meta: { grow: true },
-    header: () => <HeaderText>Request</HeaderText>,
+    accessorFn: FILTERED.request,
+    header: DataTableHeader,
     cell: ({ row: { original } }) => {
       const status = original.status ?? "completed";
 
@@ -237,7 +258,8 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
   },
   {
     id: "model",
-    header: () => <HeaderText>Model</HeaderText>,
+    accessorFn: FILTERED.model,
+    header: DataTableHeader,
     cell: ({ row: { original } }) => (
       <View flexDirection="row" alignItems="center" gap="lg">
         <ModelIcon color={SUBTLE} icon={original.modelIcon} />
@@ -247,18 +269,22 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
   },
   {
     id: "tokens",
-    header: () => <HeaderText end={true}>Tokens</HeaderText>,
-    cell: ({ row: { original } }) => (
+    accessorFn: request => request.inputTokens + request.outputTokens,
+    enableColumnFilter: false,
+    header: EndHeader,
+    cell: ({ getValue }) => (
       <End>
         <TableCellText color={SUBTLE} fontVariant={["tabular-nums"]}>
-          {compact.format(original.inputTokens + original.outputTokens)}
+          {compact.format(getValue<number>())}
         </TableCellText>
       </End>
     )
   },
   {
     id: "latency",
-    header: () => <HeaderText end={true}>Latency</HeaderText>,
+    accessorFn: request => request.latency,
+    enableColumnFilter: false,
+    header: EndHeader,
     cell: ({ row }) => (
       <End>
         <TableCellText color={SUBTLE} fontVariant={["tabular-nums"]}>
@@ -269,7 +295,9 @@ const getColumns = (compactLayout: boolean): ColumnDef<AIUsageRequest>[] => [
   },
   {
     id: "cost",
-    header: () => <HeaderText end={true}>Cost</HeaderText>,
+    accessorFn: request => request.cost,
+    enableColumnFilter: false,
+    header: EndHeader,
     cell: ({ row }) => (
       <End>
         <TableCellText
@@ -349,8 +377,9 @@ const renderDetails = ({ original }: Row<AIUsageRequest>) => (
 /**
  * A log of AI API requests: each row shows the request's time, status,
  * endpoint, model, tokens, latency and cost, and expands to show its ID,
- * status and token split. The header totals the shown requests' cost, and
- * All, Capped and Errors filters narrow the list.
+ * status and token split. Every column sorts, and the endpoint and model
+ * columns filter. The header totals the shown requests' cost, and All, Capped
+ * and Errors filters narrow the list.
  */
 export function AIUsageList({
   requests,
@@ -358,6 +387,7 @@ export function AIUsageList({
   ...props
 }: AIUsageListProps) {
   const [filter, setFilter] = useState<AIUsageFilter>("all");
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   // One request open at a time.
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const compactLayout = Boolean(
@@ -365,10 +395,22 @@ export function AIUsageList({
   );
   const columns = useMemo(() => getColumns(compactLayout), [compactLayout]);
 
-  const visible =
-    filter === "all"
-      ? requests
-      : requests.filter(request => request.status === filter);
+  const data = useMemo(
+    () =>
+      filter === "all"
+        ? requests
+        : requests.filter(request => request.status === filter),
+    [filter, requests]
+  );
+  // The rows left by the column filters, whose values are the unchecked ones.
+  const visible = data.filter(request =>
+    columnFilters.every(
+      ({ id, value }) =>
+        !(value as string[]).includes(
+          FILTERED[id as keyof typeof FILTERED](request)
+        )
+    )
+  );
   const billed = visible.reduce((total, request) => total + request.cost, 0);
 
   return (
@@ -409,38 +451,32 @@ export function AIUsageList({
           ))}
         </ToggleGroup>
       </View>
-      <View
-        borderWidth={1}
-        borderColor="hairline"
-        borderRadius="container"
-        overflow="hidden">
-        <DataTable<AIUsageRequest>
-          pageSize={false}
-          // Tucks the last row's divider under the frame's border.
-          marginBottom={-1}
-          renderExpandedRow={renderDetails}
-          options={{
-            data: visible,
-            columns,
-            getRowId: request => request.id,
-            state: {
-              expanded: expandedId ? { [expandedId]: true } : {},
-              columnVisibility: compactLayout ? COMPACT_HIDDEN : {}
-            },
-            onExpandedChange: updater => {
-              const current = expandedId ? { [expandedId]: true } : {};
-              const next = (
-                typeof updater === "function" ? updater(current) : updater
-              ) as Record<string, boolean>;
+      <DataTable<AIUsageRequest>
+        pageSize={false}
+        renderExpandedRow={renderDetails}
+        options={{
+          data,
+          columns,
+          getRowId: request => request.id,
+          state: {
+            expanded: expandedId ? { [expandedId]: true } : {},
+            columnVisibility: compactLayout ? COMPACT_HIDDEN : {},
+            columnFilters
+          },
+          onColumnFiltersChange: setColumnFilters,
+          onExpandedChange: updater => {
+            const current = expandedId ? { [expandedId]: true } : {};
+            const next = (
+              typeof updater === "function" ? updater(current) : updater
+            ) as Record<string, boolean>;
 
-              setExpandedId(
-                Object.keys(next).find(id => next[id] && id !== expandedId) ??
-                  null
-              );
-            }
-          }}
-        />
-      </View>
+            setExpandedId(
+              Object.keys(next).find(id => next[id] && id !== expandedId) ??
+                null
+            );
+          }
+        }}
+      />
     </View>
   );
 }

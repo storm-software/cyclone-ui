@@ -99,18 +99,14 @@ export interface AgentApprovalRequest {
   reason?: ReactNode;
 }
 
-export interface AgentApprovalProps extends Omit<ViewProps, "children"> {
+export interface AgentApprovalProps
+  extends
+    Omit<ViewProps, "children">,
+    Pick<
+      AgentApprovalCardProps,
+      "expanded" | "defaultExpanded" | "onExpandedChange"
+    > {
   request: AgentApprovalRequest;
-  /** Whether the details show. Leave unset to let the component keep it. */
-  expanded?: boolean;
-  /**
-   * Whether the details show at first, when `expanded` is unset.
-   *
-   * @defaultValue false
-   */
-  defaultExpanded?: boolean;
-  /** Called when a press expands or collapses the details. */
-  onExpandedChange?: (expanded: boolean) => void;
   /** Adds an Approve button while the request is pending. */
   onApprove?: (request: AgentApprovalRequest) => void;
   /** Adds a Reject button while the request is pending. */
@@ -241,29 +237,62 @@ const RequestCode = ({
   );
 };
 
+export interface AgentApprovalCardProps extends Omit<ViewProps, "children"> {
+  /** What waits, such as "Refund 3 duplicate charges". */
+  title: ReactNode;
+  /** Before the title, such as a time. */
+  leading?: ReactNode;
+  /** A badge or a short text beside the status. Small screens show it under the title. */
+  tag?: ReactNode;
+  /** What it waits for, at the end of the row, such as "Needs approval". */
+  status: string;
+  /** The theme of `status`. */
+  statusTheme?: string;
+  /**
+   * The color of `status`.
+   *
+   * @defaultValue "primary"
+   */
+  statusColor?: Tone["color"];
+  /** Whether the details show. Leave unset to let the component keep it. */
+  expanded?: boolean;
+  /**
+   * Whether the details show at first, when `expanded` is unset.
+   *
+   * @defaultValue false
+   */
+  defaultExpanded?: boolean;
+  /** Called when a press expands or collapses the details. */
+  onExpandedChange?: (expanded: boolean) => void;
+  /** The details, in a panel of their own. */
+  children?: ReactNode;
+  /** Under the panel, such as the buttons that decide. */
+  footer?: ReactNode;
+}
+
 /**
- * A change an AI agent asks to make, as a row with its time, title, risk and
- * status. Pressing it expands it into a card with all of its details and the
- * tool call it would run, with Approve and Reject buttons while it waits, or
- * the decision, who made it, when and why once it is decided.
+ * The frame of an `AgentApproval`, for other things an agent waits for: a row
+ * that expands into a card, with its details in an inner panel and its buttons
+ * under them.
  */
-export const AgentApproval = ({
-  request,
+export const AgentApprovalCard = ({
+  title,
+  leading,
+  tag,
+  status,
+  statusTheme,
+  statusColor = "primary",
   expanded: expandedProp,
   defaultExpanded = false,
   onExpandedChange,
-  onApprove,
-  onReject,
+  children,
+  footer,
   ...props
-}: AgentApprovalProps) => {
+}: AgentApprovalCardProps) => {
   const nonce = useNonce();
-  const now = useNow();
   const [ownExpanded, setOwnExpanded] = useState(defaultExpanded);
   const expanded = expandedProp ?? ownExpanded;
   const id = useId();
-  const status = STATUSES[request.status];
-  const pending = request.status === "pending";
-  const time = new Date(request.decidedAt ?? request.requestedAt);
 
   return (
     <View {...props}>
@@ -311,51 +340,34 @@ export const AgentApproval = ({
               />
             </View>
           </Text>
-          <BodyText
-            render="time"
-            {...({ dateTime: time.toISOString() } as object)}
-            size="xs"
-            color="subtle"
-            textAlign="center"
-            // The text sits in a flex box, which `textAlign` doesn't center.
-            justifyContent="center"
-            // Wide enough for "Yesterday".
-            width="72px"
-            flexShrink={0}
-            display="flex max-sm:none">
-            {formatApprovalTime(time, now)}
-          </BodyText>
+          {leading}
           <View flex={1} minWidth={0} alignItems="flex-start" gap="lg">
             <Heading6Text color="emphasis" textAlign="left">
-              {request.title}
+              {title}
             </Heading6Text>
-            {/* Small screens have no room for a risk column. */}
-            {request.risk ? (
-              <View display="none max-sm:flex">
-                <RiskTag risk={request.risk} />
-              </View>
-            ) : null}
+            {/* Small screens have no room for a tag column. */}
+            {tag ? <View display="none max-sm:flex">{tag}</View> : null}
           </View>
-          {/* Fixed-width columns, so the risks, times and statuses line up
+          {/* Fixed-width columns, so the tags, times and statuses line up
               from row to row. */}
           <View
             display="flex max-sm:none"
             width="120px"
             flexShrink={0}
             alignItems="center">
-            {request.risk ? <RiskTag risk={request.risk} /> : null}
+            {tag}
           </View>
           <BodyText
-            theme={status.theme}
+            theme={statusTheme}
             size="sm"
             fontWeight="medium"
-            color={status.color}
+            color={statusColor}
             textAlign="right"
             // Wide enough for "Needs approval".
             width="128px max-sm:auto"
             whiteSpace="nowrap"
             flexShrink={0}>
-            {status.label}
+            {status}
           </BodyText>
         </View>
         {/* Stays mounted so it can ease open and closed. Collapsed, it is
@@ -374,128 +386,171 @@ export const AgentApproval = ({
             <View gap="2xl" paddingHorizontal="2xl" paddingBottom="2xl">
               <Container variant="sunken" tight={true} overflow="hidden">
                 <View gap="xl" padding="2xl">
-                  {request.description ? (
-                    // A `div`, as a `p` can't hold blocks such as a ScrollView.
-                    <BodyText
-                      render="div"
-                      size="sm"
-                      color="ink"
-                      wordBreak="break-word">
-                      {request.description}
-                    </BodyText>
-                  ) : null}
-                  {request.details?.length ? (
-                    <View
-                      render="dl"
-                      flexDirection="row"
-                      flexWrap="wrap"
-                      columnGap="4xl"
-                      rowGap="md"
-                      margin={0}>
-                      {request.details.map(detail => (
-                        <View
-                          key={detail.label}
-                          flexDirection="row-reverse"
-                          alignItems="baseline"
-                          maxWidth="100%"
-                          gap="lg">
-                          {/* Read label first, shown after the value: "$1,240.00 total". */}
-                          <BodyText render="dt" size="sm" color="subtle">
-                            {detail.label}
-                          </BodyText>
-                          <BodyText
-                            render="dd"
-                            size="sm"
-                            color="emphasis"
-                            fontFamily="code"
-                            fontWeight="normal"
-                            lineHeight={1.6}
-                            // Wraps what has no spaces, such as a long id.
-                            flexShrink={1}
-                            minWidth={0}
-                            wordBreak="break-word"
-                            margin={0}>
-                            {detail.value}
-                          </BodyText>
-                        </View>
-                      ))}
-                    </View>
-                  ) : null}
-                  <BodyText size="xs" color="subtle">
-                    {request.agent
-                      ? `Requested by ${request.agent} on `
-                      : "Requested on "}
-                    {formatApprovalDateTime(new Date(request.requestedAt))}
-                  </BodyText>
-                  {request.terminal || request.request ? (
-                    // Room for the line's focus ring under the text above.
-                    <View marginTop="lg">
-                      {request.terminal ? (
-                        <Terminal {...request.terminal} />
-                      ) : (
-                        <RequestCode
-                          code={request.request ?? ""}
-                          lang={request.requestLanguage}
-                        />
-                      )}
-                    </View>
-                  ) : null}
+                  {children}
                 </View>
               </Container>
-              {pending ? (
-                onApprove || onReject ? (
-                  <View
-                    flexDirection="row"
-                    justifyContent="flex-end"
-                    flexWrap="wrap"
-                    gap="xl">
-                    {onReject ? (
-                      <Button
-                        theme="danger"
-                        variant="quaternary"
-                        size="sm"
-                        flexGrow={0}
-                        onPress={() => onReject(request)}>
-                        <Button.Icon>
-                          <Cancel />
-                        </Button.Icon>
-                        <Button.Text>Reject</Button.Text>
-                      </Button>
-                    ) : null}
-                    {onApprove ? (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        flexGrow={0}
-                        onPress={() => onApprove(request)}>
-                        <Button.Icon>
-                          <Confirm />
-                        </Button.Icon>
-                        <Button.Text>Approve</Button.Text>
-                      </Button>
-                    ) : null}
-                  </View>
-                ) : (
-                  <BodyText size="sm" color="subtle">
-                    Waiting for a decision.
-                  </BodyText>
-                )
-              ) : (
-                <View gap="lg">
-                  <BodyText size="sm" color="emphasis">
-                    {decisionText(request)}
-                  </BodyText>
-                  {request.reason ? (
-                    <BodyText size="sm" color="subtle">
-                      {request.reason}
-                    </BodyText>
-                  ) : null}
-                </View>
-              )}
+              {footer}
             </View>
           </View>
         </View>
       </View>
     </View>
+  );
+};
+
+/**
+ * A change an AI agent asks to make, as a row with its time, title, risk and
+ * status. Pressing it expands it into a card with all of its details and the
+ * tool call it would run, with Approve and Reject buttons while it waits, or
+ * the decision, who made it, when and why once it is decided.
+ */
+export const AgentApproval = ({
+  request,
+  onApprove,
+  onReject,
+  ...props
+}: AgentApprovalProps) => {
+  const now = useNow();
+  const status = STATUSES[request.status];
+  const pending = request.status === "pending";
+  const time = new Date(request.decidedAt ?? request.requestedAt);
+
+  return (
+    <AgentApprovalCard
+      {...props}
+      title={request.title}
+      leading={
+        <BodyText
+          render="time"
+          {...({ dateTime: time.toISOString() } as object)}
+          size="xs"
+          color="subtle"
+          textAlign="center"
+          // The text sits in a flex box, which `textAlign` doesn't center.
+          justifyContent="center"
+          // Wide enough for "Yesterday".
+          width="72px"
+          flexShrink={0}
+          display="flex max-sm:none">
+          {formatApprovalTime(time, now)}
+        </BodyText>
+      }
+      tag={request.risk ? <RiskTag risk={request.risk} /> : undefined}
+      status={status.label}
+      statusTheme={status.theme}
+      statusColor={status.color}
+      footer={
+        pending ? (
+          onApprove || onReject ? (
+            <View
+              flexDirection="row"
+              justifyContent="flex-end"
+              flexWrap="wrap"
+              gap="xl">
+              {onReject ? (
+                <Button
+                  theme="danger"
+                  variant="quaternary"
+                  size="sm"
+                  flexGrow={0}
+                  onPress={() => onReject(request)}>
+                  <Button.Icon>
+                    <Cancel />
+                  </Button.Icon>
+                  <Button.Text>Reject</Button.Text>
+                </Button>
+              ) : null}
+              {onApprove ? (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  flexGrow={0}
+                  onPress={() => onApprove(request)}>
+                  <Button.Icon>
+                    <Confirm />
+                  </Button.Icon>
+                  <Button.Text>Approve</Button.Text>
+                </Button>
+              ) : null}
+            </View>
+          ) : (
+            <BodyText size="sm" color="subtle">
+              Waiting for a decision.
+            </BodyText>
+          )
+        ) : (
+          <View gap="lg">
+            <BodyText size="sm" color="emphasis">
+              {decisionText(request)}
+            </BodyText>
+            {request.reason ? (
+              <BodyText size="sm" color="subtle">
+                {request.reason}
+              </BodyText>
+            ) : null}
+          </View>
+        )
+      }>
+      {request.description ? (
+        // A `div`, as a `p` can't hold blocks such as a ScrollView.
+        <BodyText render="div" size="sm" color="ink" wordBreak="break-word">
+          {request.description}
+        </BodyText>
+      ) : null}
+      {request.details?.length ? (
+        <View
+          render="dl"
+          flexDirection="row"
+          flexWrap="wrap"
+          columnGap="4xl"
+          rowGap="md"
+          margin={0}>
+          {request.details.map(detail => (
+            <View
+              key={detail.label}
+              flexDirection="row-reverse"
+              alignItems="baseline"
+              maxWidth="100%"
+              gap="lg">
+              {/* Read label first, shown after the value: "$1,240.00 total". */}
+              <BodyText render="dt" size="sm" color="subtle">
+                {detail.label}
+              </BodyText>
+              <BodyText
+                render="dd"
+                size="sm"
+                color="emphasis"
+                fontFamily="code"
+                fontWeight="normal"
+                lineHeight={1.6}
+                // Wraps what has no spaces, such as a long id.
+                flexShrink={1}
+                minWidth={0}
+                wordBreak="break-word"
+                margin={0}>
+                {detail.value}
+              </BodyText>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      <BodyText size="xs" color="subtle">
+        {request.agent ? `Requested by ${request.agent} on ` : "Requested on "}
+        {formatApprovalDateTime(new Date(request.requestedAt))}
+      </BodyText>
+      {request.terminal || request.request ? (
+        // Room for the line's focus ring under the text above.
+        <View marginTop="lg">
+          {request.terminal ? (
+            <Terminal {...request.terminal} />
+          ) : (
+            <RequestCode
+              code={request.request ?? ""}
+              lang={request.requestLanguage}
+            />
+          )}
+        </View>
+      ) : null}
+    </AgentApprovalCard>
   );
 };

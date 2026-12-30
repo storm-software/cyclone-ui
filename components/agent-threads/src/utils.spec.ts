@@ -23,6 +23,8 @@ import {
   formatAge,
   formatDuration,
   formatSchedule,
+  formatTime,
+  getAssistantName,
   getCompletedWord,
   getSnoozeOptions,
   groupAgentThreads,
@@ -52,6 +54,45 @@ const thread = (id: string, rest?: Partial<AgentThread>): AgentThread => ({
 });
 
 const question = { id: "q", question: "Which one?" };
+
+describe("getAssistantName", () => {
+  it.each([
+    ["claude-code", "claude-opus-5-6", "Claude"],
+    ["claude-code", "", "Claude"],
+    ["claude-code", "sonnet", "Claude"],
+    ["opencode", "anthropic/claude-sonnet-5-6", "Claude"],
+    ["cursor", "claude-sonnet-5-6", "Claude"],
+    ["codex", "gpt-5.3-codex", "ChatGPT"],
+    ["codex", "", "ChatGPT"],
+    ["opencode", "openai/o3", "ChatGPT"],
+    ["cursor", "auto", "Cursor"],
+    ["cursor", "composer-2", "Cursor"],
+    ["opencode", "deepseek/deepseek-r1-distill-llama-70b", "DeepSeek"],
+    ["opencode", "google/gemini-3.1-pro", "Gemini"],
+    ["opencode", "xai/grok-4.7", "Grok"],
+    ["opencode", "openai-compatible/qwen3-coder", "Qwen"],
+    ["opencode", "ollama/something", undefined],
+    ["opencode", "", undefined]
+  ])("names %s with %j %s", (agent, model, name) => {
+    expect(getAssistantName({ agent, model })).toBe(name);
+  });
+
+  it("reads the model's name when its id doesn't tell", () => {
+    expect(
+      getAssistantName({ agent: "opencode", model: "m1" }, "Kimi K2")
+    ).toBe("Kimi");
+  });
+});
+
+describe("formatTime", () => {
+  it("adds the date when it isn't today", () => {
+    const today = formatTime(new Date(2026, 11, 25, 9, 5), NOW);
+    expect(today).toMatch(/9.05/);
+    expect(today).not.toMatch(/25/);
+    expect(formatTime(new Date(2026, 11, 24, 9, 5), NOW)).toMatch(/24/);
+    expect(formatTime(new Date(2025, 11, 25, 9, 5), NOW)).toMatch(/2025/);
+  });
+});
 
 describe("groupAgentThreads", () => {
   const group = (...threads: AgentThread[]) =>

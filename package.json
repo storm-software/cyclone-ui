@@ -72,6 +72,7 @@
     "view-config": "pnpm exec storm-config"
   },
   "devDependencies": {
+    "@fontsource/jetbrains-mono": "catalog:",
     "@nx/devkit": "catalog:",
     "@nx/docker": "catalog:",
     "@nx/eslint-plugin": "catalog:",
@@ -125,6 +126,7 @@
     "@swc-node/register": "catalog:",
     "@swc/core": "catalog:",
     "@swc/helpers": "catalog:",
+    "@tailwindcss/browser": "catalog:",
     "@tamagui/cli": "catalog:",
     "@taplo/cli": "catalog:",
     "@types/node": "catalog:",

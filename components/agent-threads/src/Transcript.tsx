@@ -33,11 +33,18 @@ import {
   ActionButton,
   ChangeCount,
   Prompt,
+  resolveAgent,
+  ThemedIcon,
   THREAD_WIDTH,
   useAgentThreads
 } from "./parts";
 import type { AgentThread, AgentThreadTurn } from "./types";
-import { formatDuration, hasChanges } from "./utils";
+import {
+  formatDuration,
+  formatTime,
+  getAssistantName,
+  hasChanges
+} from "./utils";
 
 /** Asks whether to rewind only the chat, or the files too. */
 const RewindDialog = ({
@@ -91,6 +98,45 @@ const RewindDialog = ({
         </Modal.Footer>
       </Modal.Frame>
     </Modal>
+  );
+};
+
+/** Who answered a turn, and when: "Claude · 3:42 PM", after the agent's icon. */
+const Byline = ({
+  thread,
+  turn
+}: {
+  thread: AgentThread;
+  turn: AgentThreadTurn;
+}) => {
+  const { props, now } = useAgentThreads();
+  const settings = turn.settings ?? thread.settings;
+  const { agent, name, icon } = resolveAgent(props.agents, settings.agent);
+  const model = agent?.models.find(({ id }) => id === settings.model);
+  // When the reply was done, or for one in progress, when it was asked for.
+  const date = new Date(new Date(turn.sentAt).getTime() + (turn.duration ?? 0));
+
+  return (
+    <PromptMessage.Header gap="lg">
+      <ThemedIcon size={18} color="ink">
+        {icon}
+      </ThemedIcon>
+      <BodyText size="xs" color="emphasis" fontWeight="600" numberOfLines={1}>
+        {getAssistantName(settings, model?.name) ?? name}
+      </BodyText>
+      <BodyText size="xs" color="subtle" aria-hidden={true}>
+        ·
+      </BodyText>
+      <BodyText
+        render="time"
+        size="xs"
+        color="subtle"
+        fontVariant={["tabular-nums"]}
+        flexShrink={0}
+        {...({ dateTime: date.toISOString() } as object)}>
+        {formatTime(date, now)}
+      </BodyText>
+    </PromptMessage.Header>
   );
 };
 
@@ -196,6 +242,12 @@ export const Transcript = ({
                     ) : null}
                   </PromptMessage.Actions>
                 </PromptMessage>
+                {running ||
+                turn.activity != null ||
+                turn.response != null ||
+                hasChanges(turn) ? (
+                  <Byline thread={thread} turn={turn} />
+                ) : null}
                 <Activity turn={turn} working={running} />
                 {turn.response == null ? null : (
                   <PromptMessage>

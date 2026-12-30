@@ -45,6 +45,13 @@ const guidelinePreview = {
   import: 'import { Guideline } from "@cyclone-ui/guideline";'
 };
 
+/**
+ * Whether to save theme previews and show them in each `INSTALL.md`. CI builds
+ * have no browser and don't commit the output. Locally, run
+ * `pnpm playwright:install` once.
+ */
+const screenshots = !process.env.CI;
+
 export default defineConfig({
   name: "cyclone-ui",
   title: "Cyclone UI",
@@ -92,6 +99,7 @@ export default defineConfig({
     shiki({
       outputPath: "packages/shiki/src",
       fileName: "theme.json",
+      screenshots,
       mapTheme: (spec: Schema) =>
         createShikiTheme(
           String(spec.theme ?? "dark"),
@@ -151,7 +159,8 @@ export default defineConfig({
     // Theme-only `@theme` blocks, so React Email's `<Tailwind theme>` can load them
     tailwindcss({
       cssPath: "packages/tokens/src/tailwindcss/tokens.css",
-      includeImport: false
+      includeImport: false,
+      screenshots: screenshots && { color: "brand-primary" }
     }),
     styleDictionary({
       platforms: {
@@ -174,6 +183,7 @@ export default defineConfig({
     storybook({
       outputPath: "apps/storybook/src",
       guidelinePreview,
+      screenshots,
       mapTheme: (tokens: any) => {
         const tokenValue = (token: unknown) => {
           if (

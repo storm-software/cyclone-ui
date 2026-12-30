@@ -439,10 +439,11 @@ const Demo = (props: AgentThreadsProps) => {
         item.id === id ? { ...item, ...change(item) } : item
       )
     );
-  const turn = (prompt: string) => ({
+  const turn = (prompt: string, { agent, model }: AgentThreadSettings) => ({
     id: newId(),
     prompt,
-    sentAt: new Date()
+    sentAt: new Date(),
+    settings: { agent, model }
   });
   const removeQueued = (thread: AgentThread, id: string) =>
     update(thread.id, item => ({
@@ -477,7 +478,7 @@ const Demo = (props: AgentThreadsProps) => {
             git: draft.worktree
               ? { branch: "new-worktree", base: "main" }
               : undefined,
-            turns: [turn(draft.message.text)]
+            turns: [turn(draft.message.text, draft.settings)]
           },
           ...current
         ]);
@@ -498,7 +499,7 @@ const Demo = (props: AgentThreadsProps) => {
                 status: "working",
                 updatedAt: new Date(),
                 plan: undefined,
-                turns: [...item.turns, turn(message.text)]
+                turns: [...item.turns, turn(message.text, item.settings)]
               }
         );
       }}
@@ -513,7 +514,7 @@ const Demo = (props: AgentThreadsProps) => {
       onQueuedSteer={(thread, message) => {
         removeQueued(thread, message.id);
         update(thread.id, item => ({
-          turns: [...item.turns, turn(message.text)]
+          turns: [...item.turns, turn(message.text, item.settings)]
         }));
       }}
       onQueuedRemove={(thread, message) => removeQueued(thread, message.id)}
@@ -800,8 +801,9 @@ export const AnswerQuestion: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await openThread(canvasElement, /^Require login/);
-    const answer = canvas.getByRole("button", { name: "Answer" });
+    const answer = await canvas.findByRole("button", { name: "Answer" });
     await expect(answer).toBeDisabled();
+    await expect(canvas.getByText("Then back to the page")).toBeVisible();
     await userEvent.click(
       canvas.getByRole("button", { name: "Redirect to login" })
     );
@@ -809,6 +811,9 @@ export const AnswerQuestion: Story = {
     await userEvent.click(
       canvas.getByRole("button", { name: "Show a message" })
     );
+    await expect(
+      canvas.getByRole("button", { name: "Redirect to login" })
+    ).toHaveAttribute("aria-pressed", "false");
     await userEvent.type(
       canvas.getByRole("textbox", { name: "Another answer" }),
       "with a login button"
@@ -842,7 +847,25 @@ export const ReviewPlan: Story = {
   args: { defaultThread: "dark-mode" },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Approve plan" }));
+    // The plan is as wide as the composer under it.
+    const plan = canvas.getByRole("group", { name: "Waiting for you" });
+    const composer = canvas.getByRole("textbox", { name: /message/i });
+    await waitFor(() =>
+      expect(plan.getBoundingClientRect().right).toBeGreaterThan(
+        composer.getBoundingClientRect().right
+      )
+    );
+    // Its row folds it, and opens it again.
+    const row = canvas.getByRole("button", { name: /Needs review/ });
+    await expect(row).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(row);
+    await waitFor(() =>
+      expect(canvas.queryByRole("button", { name: "Approve plan" })).toBeNull()
+    );
+    await userEvent.click(row);
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Approve plan" })
+    );
     await expect(args.onPlanDecision).toHaveBeenCalledWith(
       expect.objectContaining({ id: "dark-mode" }),
       expect.objectContaining({ id: "p1" }),
@@ -1216,6 +1239,11 @@ export const ReviewChanges: Story = {
       ).toBeNull()
     );
 
+    // The menu gives focus back as it closes, which would take the typing below.
+    await waitFor(() =>
+      expect(panel.getByRole("button", { name: /^Show/ })).toHaveFocus()
+    );
+
     const commit = panel.getByRole("button", { name: "Commit" });
     await expect(commit).toBeDisabled();
     await userEvent.type(
@@ -1538,7 +1566,11 @@ export const RichReply: Story = {
             prompt: "List the directories in the workspace root",
             sentAt: minutesAgo(15),
             duration: 18_000,
-            response: <BodyText size="sm">docs, packages and tools</BodyText>,
+            response: (
+              <BodyText size="sm" color="emphasis">
+                docs, packages and tools
+              </BodyText>
+            ),
             responseText: "docs, packages and tools"
           }
         ]
@@ -1565,6 +1597,97 @@ export const RichReply: Story = {
       await expect(forkBox.left).toBeGreaterThanOrEqual(copyBox.right);
       await expect(forkBox.left - copyBox.right).toBeLessThan(24);
     });
+  }
+};
+
+/** Each reply says who gave it, also after the thread moved to another model. */
+export const Assistants: Story = {
+  args: {
+    threads: [
+      {
+        id: "assistants",
+        title: "Compare the assistants",
+        projectId: "storefront",
+        settings: settings("cursor", "auto"),
+        status: "idle",
+        updatedAt: minutesAgo(1),
+        turns: [
+          {
+            id: "t1",
+            prompt: "Which tests are slow?",
+            sentAt: new Date(2025, 0, 2, 9, 30),
+            duration: 120_000,
+            response: "The hydration tests.",
+            settings: { agent: "claude-code", model: "claude-opus-5-6" }
+          },
+          {
+            id: "t2",
+            prompt: "Why?",
+            sentAt: minutesAgo(3),
+            duration: 20_000,
+            response: "They render the whole page.",
+            settings: { agent: "codex", model: "gpt-5" }
+          },
+          {
+            id: "t3",
+            prompt: "Make them faster.",
+            sentAt: minutesAgo(2),
+            duration: 20_000,
+            response: "They now render one component each."
+          }
+        ]
+      }
+    ]
+  },
+  play: async ({ canvasElement }) => {
+    const log = within(await within(canvasElement).findByRole("log"));
+    await expect(log.getByText("Claude")).toBeInTheDocument();
+    await expect(log.getByText(/2025/)).toHaveTextContent(/9.32/);
+    await expect(log.getByText("ChatGPT")).toBeInTheDocument();
+    await expect(log.getByText("Cursor")).toBeInTheDocument();
+  }
+};
+
+/**
+ * `renderTerminal`: the agent's own interface in place of the transcript, here
+ * a placeholder. A real one is a terminal emulator that your app brings.
+ */
+export const AgentTerminal: Story = {
+  args: {
+    threads: THREADS.slice(0, 2),
+    defaultThread: THREADS[0]!.id,
+    renderTerminal: thread =>
+      thread.id === THREADS[0]!.id ? (
+        <View flex={1} padding="3xl" backgroundColor="canvas">
+          <BodyText>The interface of the agent</BodyText>
+        </View>
+      ) : null
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.queryByText("The interface of the agent")
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Agent terminal" })
+    );
+    await expect(
+      within(canvas.getByRole("region", { name: "Agent terminal" })).getByText(
+        "The interface of the agent"
+      )
+    ).toBeVisible();
+    await expect(canvas.queryByRole("log")).not.toBeInTheDocument();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Chat" }));
+    await expect(canvas.getByRole("log")).toBeVisible();
+
+    // A thread without one has no switch.
+    await userEvent.click(canvas.getByText(THREADS[1]!.title));
+    await waitFor(() =>
+      expect(
+        canvas.queryByRole("button", { name: "Agent terminal" })
+      ).not.toBeInTheDocument()
+    );
   }
 };
 

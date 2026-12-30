@@ -92,6 +92,34 @@ Pass `renderExpandedRow` to give each row details. The grid adds a leading colum
 
 Rows expand independently. `options.getRowCanExpand` limits which rows expand, `options.initialState.expanded` opens rows on the first render, and `options.state.expanded` with `options.onExpandedChange` controls them, for example to keep one row open at a time. To put the chevron column somewhere else, such as last, add `createDataTableExpandColumn()` to `options.columns` yourself.
 
+### Sticky header
+
+Set `stickyHeader` to keep the header (and the selection bar) in view while the rows scroll under it. The table then scrolls inside `maxHeight`, which defaults to `80vh` (480 pixels on native, where `maxHeight` must be a number and applies to the rows). The pagination footer stays below the scrolling area.
+
+```tsx
+<DataTable stickyHeader={true} maxHeight={480} options={{ data, columns }} />
+```
+
+A sticky header fills the header and the pagination footer with the `surface` color, which covers the rows that scroll under it. Set `solidHeaderFooter={false}` to make them see-through instead; rows can then flash behind the header while they scroll. Set `solidHeaderFooter` without `stickyHeader` to fill them in a table that doesn't scroll.
+
+### Row and column colors
+
+Return a color from `getRowColor` to tint a row, and set `meta.color` on a column to tint it, header included. Colors are theme or color tokens, such as `data-red-emphasis`.
+
+```tsx
+<DataTable
+  getRowColor={row => (row.original.overdue ? "data-red-emphasis" : undefined)}
+  options={{
+    data,
+    columns: [
+      { accessorKey: "total", header: DataTableHeader, meta: { color: "data-blue-emphasis" } }
+    ]
+  }}
+/>
+```
+
+The default `colorPattern`, `lines`, draws a faint wash with diagonal lines that lean one way for rows and the other way for columns, so they cross where a tinted row meets a tinted column. `solid` draws the wash alone. Native always draws `solid`. Color alone does not reach screen readers, so also show its meaning in a cell.
+
 ## Anatomy
 
 ```tsx
@@ -143,6 +171,11 @@ The examples are the stories in [`DataTable.stories.tsx`](../../../components/da
 | `ExpandableRows` | `renderExpandedRow` with a summary and tags, and 5 rows per page. The play function expands row 2 with its button, expands row 3 by clicking its name, and collapses row 3. |
 | `ExpandableCards` | `variant="card"` with row selection and row 2 open (`initialState.expanded`). The details are their own card under the row. |
 | `ExpandColumnLast` | `createDataTableExpandColumn()` at the end of `options.columns`, so the chevrons sit on the right edge. |
+| `StickyHeader` | `stickyHeader` with a `maxHeight` of 360. The play function scrolls the rows and checks that the header stays in place. |
+| `SolidHeaderFooter` | `solidHeaderFooter` without a sticky header, and 5 rows per page. |
+| `SeeThroughStickyHeader` | The `StickyHeader` table with `solidHeaderFooter={false}`. |
+| `Colors`, `SolidColors` | Two tinted rows (`getRowColor`) and a tinted role column (`meta.color`), with each `colorPattern`. |
+| `ColoredCards` | The same colors with `variant="card"` and `stickyHeader`. |
 
 The helper cells have their own stories in [`DataTableCells.stories.tsx`](../../../components/data-table/src/DataTableCells.stories.tsx), with five customers.
 
@@ -166,6 +199,10 @@ The helper cells have their own stories in [`DataTableCells.stories.tsx`](../../
 | `resizable` | `boolean` | `false` | Lets the user drag column edges. The table then uses a fixed layout and the sum of column sizes as its width. |
 | `reorderable` | `boolean` | `false` | Lets the user drag a header onto another header. The selection and actions columns stay at the edges. |
 | `variant` | `"standard" \| "card"` | `"standard"` | `standard` divides rows with hairlines. `card` draws the header, each row, and the pagination footer as separate rounded cards. |
+| `stickyHeader` | `boolean` | `false` | Keeps the header in view while the rows scroll inside `maxHeight` (default `80vh`). See [Sticky header](#sticky-header). |
+| `solidHeaderFooter` | `boolean` | The value of `stickyHeader` | Fills the header and the pagination footer with the `surface` color. The `card` variant is always filled. |
+| `getRowColor` | `(row: Row<TData>) => DataTableColor \| undefined` | - | Tints a row with the returned color. See [Row and column colors](#row-and-column-colors). |
+| `colorPattern` | `"lines" \| "solid"` | `"lines"` | How row and column colors are drawn. |
 | `rowActions` | `DataTableRowAction[] \| ((row: Row<TData>) => DataTableRowAction[])` | - | A trailing actions column. An array, or a function that returns actions for one row. |
 | `onRowAction` | `(value: string, row: Row<TData>) => void` | - | Called with the action `value` and the row. |
 | `renderExpandedRow` | `(row: Row<TData>) => ReactNode` | - | Makes rows expandable and renders an open row's details in a full-width row under it. See [Expandable rows](#expandable-rows). |

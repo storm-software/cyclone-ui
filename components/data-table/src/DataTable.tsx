@@ -52,12 +52,18 @@ import { matchSorter } from "@stryke/helpers/match-sorter";
 import { titleCase } from "@stryke/string-format/title-case";
 import { isNumber } from "@stryke/type-checks/is-number";
 import type { SelectOption } from "@stryke/types/form";
-import type { TamaguiElement, ThemeName } from "@tamagui/core";
+import type {
+  ColorTokens,
+  TamaguiElement,
+  ThemeName,
+  ThemeTokens
+} from "@tamagui/core";
 import {
   createStyledContext,
   getTokens,
   getVariableValue,
   isWeb,
+  useTheme,
   View
 } from "@tamagui/core";
 import { withStaticProperties } from "@tamagui/helpers";
@@ -114,6 +120,12 @@ declare module "@tanstack/react-table" {
      * Gives this column the table's spare width, instead of the last column.
      */
     grow?: boolean;
+
+    /**
+     * Tints the column, header included, with this color, such as
+     * `data-blue-emphasis`.
+     */
+    color?: DataTableColor;
   }
 }
 
@@ -167,6 +179,10 @@ export interface DataTableRowAction {
 
 export type DataTableVariant = "standard" | "card";
 
+export type DataTableColor = ColorTokens | ThemeTokens;
+
+export type DataTableColorPattern = "lines" | "solid";
+
 export interface DataTableProps<TData extends RowData> extends TableProps {
   options: DataTableOptions<TData>;
   pageSize?: number | null | false;
@@ -183,6 +199,32 @@ export interface DataTableProps<TData extends RowData> extends TableProps {
    * and the pagination footer as separate rounded cards.
    */
   variant?: DataTableVariant;
+
+  /**
+   * Keeps the header in view while the rows scroll under it. The table then
+   * scrolls inside `maxHeight` (`80vh` by default, 480px on native).
+   */
+  stickyHeader?: boolean;
+
+  /**
+   * Fills the header and the pagination footer with the `surface` color. On by
+   * default with `stickyHeader`, where `false` makes the header see-through and
+   * rows can flash behind it while they scroll. Cards are always filled.
+   */
+  solidHeaderFooter?: boolean;
+
+  /**
+   * Tints a row with the returned color, such as `data-red-emphasis`. Tint a
+   * column with its `meta.color`.
+   */
+  getRowColor?: (row: Row<TData>) => DataTableColor | undefined;
+
+  /**
+   * How row and column colors are drawn: `lines` is a faint wash with diagonal
+   * lines that lean one way for rows and the other for columns, `solid` is the
+   * wash alone. Native always draws `solid`.
+   */
+  colorPattern?: DataTableColorPattern;
 
   /**
    * Adds a trailing column whose button opens a menu of these actions, or of
@@ -225,6 +267,9 @@ const UTILITY_COLUMN_IDS = new Set([
 const ROW_CONTROL_SELECTOR =
   'a, button, input, label, select, textarea, [role="button"], [role="checkbox"]';
 
+// Not `surface-active`: it is mid-grey in light mode, which hides muted text.
+const SELECTED_BACKGROUND = "ink-active/8";
+
 // Cards are drawn on the cells: a `tr` can't be rounded.
 const getCardCellProps = (index: number, count: number) => ({
   backgroundColor: "surface",
@@ -236,6 +281,54 @@ const getCardCellProps = (index: number, count: number) => ({
     ? { borderTopRightRadius: "card", borderBottomRightRadius: "card" }
     : {})
 });
+
+// `color` is a CSS color. Drawn as an image, so it lies over the hover and
+// selection backgrounds instead of replacing them.
+const TINT_PATTERNS: Record<
+  DataTableColorPattern,
+  (color: string, angle: number) => string
+> = {
+  lines: (color, angle) =>
+    `repeating-linear-gradient(${angle}deg, ${fade(color, 22)} 0 1px, ${fade(color, 7)} 1px 7px)`,
+  solid: color => `linear-gradient(${fade(color, 12)}, ${fade(color, 12)})`
+};
+
+const TINT_ANGLES = { row: 45, column: -45 } as const;
+
+const fade = (color: string, percent: number) =>
+  `color-mix(in oklab, ${color} ${percent}%, transparent)`;
+
+/** Props that tint a row or a column's cell. */
+const useTint = (pattern: DataTableColorPattern) => {
+  const theme = useTheme() as Record<string, unknown>;
+
+  return (
+    axis: keyof typeof TINT_ANGLES,
+    color: DataTableColor | undefined
+  ): { style?: { backgroundImage: string }; backgroundColor?: any } => {
+    if (!color) {
+      return {};
+    }
+    if (!isWeb) {
+      return { backgroundColor: `${color}/12` };
+    }
+
+    const name = String(color);
+    const cssColor = theme[name]
+      ? `var(--${name})`
+      : String(
+          getVariableValue(
+            (getTokens().color as Record<string, any>)[name] ?? name
+          )
+        );
+
+    return {
+      style: {
+        backgroundImage: TINT_PATTERNS[pattern](cssColor, TINT_ANGLES[axis])
+      }
+    };
+  };
+};
 
 const getSelectionColumn = <TData extends RowData>(): ColumnDef<TData> => ({
   id: SELECTION_COLUMN_ID,
@@ -676,12 +769,57 @@ const useInitialContentSizedColumns = <TData extends RowData>(
   }, [columnIds, enabled, table, tableRef]);
 };
 
-/** Scrolls a table that is wider than its container sideways. */
-const TableScroller = ({ children }: { children: ReactNode }) => {
+// Room above the table, inside the scroll container that would clip it, for
+// header buttons taller than their row. Taken back with a negative margin.
+const HEADER_OVERFLOW = 6;
+
+// Hides the rows that scrolled past the sticky header, which can be
+// see-through. `shift` is how far the header moves before it sticks.
+// ponytail: browsers scroll before this runs, so rows can flash behind a
+// see-through header; `solidHeaderFooter` covers them.
+const clipScrolledRows = (event: any, shift: number) => {
+  const hidden = event.currentTarget.scrollTop - shift;
+
+  event.currentTarget.querySelector("tbody").style.clipPath =
+    hidden > 0 ? `inset(${hidden}px -100vmax -100vmax)` : "";
+};
+
+/**
+ * Scrolls a table that is wider than its container sideways, and one taller
+ * than `maxHeight` vertically (on native, the body does that itself).
+ */
+const TableScroller = ({
+  maxHeight,
+  headerOverflow,
+  headerShift,
+  children
+}: {
+  maxHeight?: DataTableProps<any>["maxHeight"];
+  headerOverflow: number;
+  headerShift: number;
+  children: ReactNode;
+}) => {
   const nonce = useNonce();
 
   return isWeb ? (
-    <View maxWidth="100%" overflowX="auto" className={SCROLL_VIEW_CLASS_NAME}>
+    <View
+      maxWidth="100%"
+      marginTop={-headerOverflow}
+      overflowX="auto"
+      className={SCROLL_VIEW_CLASS_NAME}
+      {...(maxHeight === undefined
+        ? { overflowY: "hidden" }
+        : {
+            maxHeight,
+            onScroll: (event: any) => clipScrolledRows(event, headerShift),
+            overflowY: "auto",
+            style: {
+              // Keeps the sticky header's z-index inside the table.
+              isolation: "isolate",
+              // Rows focused by keyboard stop below the sticky header.
+              scrollPaddingTop: 96
+            } as any
+          })}>
       <style nonce={nonce}>{SCROLL_VIEW_STYLES}</style>
       {children}
     </View>
@@ -701,6 +839,10 @@ function DataTableImpl<TData extends RowData>({
   resizable = false,
   reorderable = false,
   variant = "standard",
+  stickyHeader = false,
+  solidHeaderFooter = stickyHeader,
+  getRowColor,
+  colorPattern = "lines",
   rowActions,
   onRowAction,
   renderExpandedRow,
@@ -710,6 +852,12 @@ function DataTableImpl<TData extends RowData>({
   // Native has no table layout to line the columns up, so each takes its size.
   const fixedColumns = resizable || !isWeb;
   const card = variant === "card";
+  const cardGap = Number(getVariableValue(getTokens().space["2xl"]));
+  // A solid header is tall enough for its buttons, and sticks to the very top so
+  // that no rows show above it.
+  const headerOverflow = solidHeaderFooter ? 0 : HEADER_OVERFLOW;
+  const headerShift = solidHeaderFooter && card ? cardGap : 0;
+  const getTint = useTint(colorPattern);
 
   // Margins (and their `m*` shorthands) space the whole data table,
   // pagination included, not just the scrolling table.
@@ -719,9 +867,19 @@ function DataTableImpl<TData extends RowData>({
     (/^m(?:argin|[belrstxy]?$)/.test(key) ? margins : tableProps)[key] = value;
   });
 
+  let maxHeight: DataTableProps<TData>["maxHeight"];
+  if (stickyHeader) {
+    // Native has no `vh`.
+    maxHeight = rest.maxHeight ?? (isWeb ? "80vh" : 480);
+    delete tableProps.maxHeight;
+  }
+
   const data = options.data;
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [ownSorting, setSorting] = useState<SortingState>([]);
+  const [ownColumnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  // The headers read these from the context, so it needs the controlled ones.
+  const sorting = options.state?.sorting ?? ownSorting;
+  const columnFilters = options.state?.columnFilters ?? ownColumnFilters;
   const [columnOrder, setColumnOrder] = useState<ColumnOrderState>(
     () => options.initialState?.columnOrder ?? []
   );
@@ -816,6 +974,18 @@ function DataTableImpl<TData extends RowData>({
     return (isWeb ? { width } : { width, flexGrow: grows ? width : 0 }) as any;
   };
 
+  const getCellTintProps = (column: Column<TData>) => {
+    const { style, ...tint } = getTint("column", column.columnDef.meta?.color);
+
+    return {
+      ...tint,
+      style: {
+        ...style,
+        ...(fixedColumns ? getColumnStyle(column) : undefined)
+      }
+    };
+  };
+
   const leafColumnIds = table.getVisibleLeafColumns().map(column => column.id);
   const isReorderable = (column: Column<TData>) =>
     reorderable &&
@@ -860,6 +1030,16 @@ function DataTableImpl<TData extends RowData>({
       )
   );
 
+  // Native has no sticky position: the rows scroll in their own view instead.
+  const scrollBody = (body: ReactNode) =>
+    stickyHeader && !isWeb ? (
+      <ScrollView size="lg" maxHeight={maxHeight} nestedScrollEnabled={true}>
+        {body}
+      </ScrollView>
+    ) : (
+      body
+    );
+
   return (
     <DataTableContext.Provider
       sorting={sorting}
@@ -873,7 +1053,10 @@ function DataTableImpl<TData extends RowData>({
         {/* Columns never shrink below their content; a table wider than its
             container scrolls sideways instead of overflowing it. The scrollbar
             is the themed one from `ScrollView`. */}
-        <TableScroller>
+        <TableScroller
+          maxHeight={maxHeight}
+          headerOverflow={headerOverflow}
+          headerShift={headerShift}>
           <Table
             ref={tableRef as any}
             {...(isWeb
@@ -883,15 +1066,17 @@ function DataTableImpl<TData extends RowData>({
             alignCells={{ x: "start", y: "center" }}
             alignHeaderCells={{ x: "start", y: "center" }}
             {...{ sizing: "content" }}
+            // Clipping would cut off header buttons, and hold the sticky header.
+            {...(isWeb
+              ? { overflow: "visible", marginTop: headerOverflow }
+              : {})}
             {...tableProps}
             style={
               [
                 rest.style,
                 {
                   borderCollapse: "separate",
-                  borderSpacing: card
-                    ? `0 ${getVariableValue(getTokens().space["2xl"])}px`
-                    : 0
+                  borderSpacing: card ? `0 ${cardGap}px` : 0
                 },
                 resizable
                   ? {
@@ -914,7 +1099,15 @@ function DataTableImpl<TData extends RowData>({
                 ))}
               </colgroup>
             )}
-            <Table.Header>
+            <Table.Header
+              {...(stickyHeader && isWeb
+                ? {
+                    position: "sticky",
+                    // Where it starts, unless it closes the gap above.
+                    top: headerOverflow + (card ? cardGap : 0) - headerShift,
+                    zIndex: "20"
+                  }
+                : {})}>
               {selectedRows.length > 0 && (
                 <Table.Row header={true}>
                   <Table.Cell
@@ -978,6 +1171,11 @@ function DataTableImpl<TData extends RowData>({
                         }
                         {...(card
                           ? getCardCellProps(index, headerGroup.headers.length)
+                          : solidHeaderFooter
+                            ? { backgroundColor: "surface" }
+                            : {})}
+                        {...(solidHeaderFooter
+                          ? { paddingVertical: "2xl" }
                           : {})}
                         // Match the body cells so the checkboxes line up.
                         {...(header.column.id === SELECTION_COLUMN_ID
@@ -1013,11 +1211,7 @@ function DataTableImpl<TData extends RowData>({
                               onDragEnd: handleColumnDragEnd
                             } as any)
                           : {})}
-                        style={
-                          fixedColumns
-                            ? getColumnStyle(header.column)
-                            : undefined
-                        }
+                        {...getCellTintProps(header.column)}
                         {...({
                           colSpan: header.colSpan,
                           ...(header.colSpan === 1
@@ -1099,118 +1293,156 @@ function DataTableImpl<TData extends RowData>({
                 );
               })}
             </Table.Header>
-            <Table.Body>
-              {tableRows.map(row => {
-                const cells = row.getVisibleCells();
-                const canExpand = expandable && row.getCanExpand();
-                const expanded = canExpand && row.getIsExpanded();
-                const detailCells = detailOffset > 0 ? 2 : 1;
+            {scrollBody(
+              <Table.Body>
+                {tableRows.map(row => {
+                  const cells = row.getVisibleCells();
+                  const canExpand = expandable && row.getCanExpand();
+                  const expanded = canExpand && row.getIsExpanded();
+                  const detailCells = detailOffset > 0 ? 2 : 1;
+                  const selected = row.getIsSelected();
+                  const rowColor = getRowColor?.(row);
+                  // Drawn on the row, not its cells, so the lines run unbroken
+                  // across it. A row can't be rounded, so a card is clipped.
+                  const rowTint = rowColor
+                    ? {
+                        ...(card
+                          ? {
+                              backgroundColor: selected
+                                ? SELECTED_BACKGROUND
+                                : "surface hover:surface-hovered"
+                            }
+                          : {}),
+                        ...(isWeb || !selected ? getTint("row", rowColor) : {})
+                      }
+                    : {};
+                  if (card && rowTint.style) {
+                    Object.assign(rowTint.style, {
+                      clipPath: `inset(0 round ${getVariableValue(getTokens().radius.card)}px)`
+                    });
+                  }
+                  const cardCellBackground = rowColor
+                    ? { backgroundColor: "transparent" }
+                    : {};
 
-                return (
-                  <Fragment key={row.id}>
-                    <Table.Row
-                      aria-selected={row.getIsSelected()}
-                      // An explicit `undefined` would wipe the row's hover background.
-                      // Cards paint the cells instead; a row background would show
-                      // square behind their rounded corners.
-                      {...(card
-                        ? { backgroundColor: "transparent" }
-                        : row.getIsSelected()
-                          ? { backgroundColor: "surface-active" }
-                          : expanded
-                            ? { backgroundColor: "surface" }
-                            : {})}
-                      // Native rows expand with their toggle: the check below
-                      // needs the DOM.
-                      {...(canExpand && isWeb
-                        ? {
-                            cursor: "pointer",
-                            onClick: (event: any) => {
-                              // Also skips clicks in portaled menus, whose
-                              // React events bubble through the row.
-                              if (
-                                event.currentTarget.contains(event.target) &&
-                                !event.target.closest(ROW_CONTROL_SELECTOR)
-                              ) {
-                                row.toggleExpanded();
+                  return (
+                    <Fragment key={row.id}>
+                      <Table.Row
+                        aria-selected={row.getIsSelected()}
+                        // An explicit `undefined` would wipe the row's hover background.
+                        // Cards paint the cells instead; a row background would show
+                        // square behind their rounded corners.
+                        {...(card
+                          ? { backgroundColor: "transparent" }
+                          : row.getIsSelected()
+                            ? { backgroundColor: SELECTED_BACKGROUND }
+                            : expanded
+                              ? { backgroundColor: "surface" }
+                              : {})}
+                        {...rowTint}
+                        // Native rows expand with their toggle: the check below
+                        // needs the DOM.
+                        {...(canExpand && isWeb
+                          ? {
+                              cursor: "pointer",
+                              onClick: (event: any) => {
+                                // Also skips clicks in portaled menus, whose
+                                // React events bubble through the row.
+                                if (
+                                  event.currentTarget.contains(event.target) &&
+                                  !event.target.closest(ROW_CONTROL_SELECTOR)
+                                ) {
+                                  row.toggleExpanded();
+                                }
                               }
                             }
-                          }
-                        : {})}>
-                      {cells.map((cell, index) => (
-                        <Table.Cell
-                          key={cell.id}
-                          {...(card
-                            ? {
-                                ...getCardCellProps(index, cells.length),
-                                transition: "200ms",
-                                backgroundColor: row.getIsSelected()
-                                  ? "surface-active"
-                                  : "surface group-hover/row:surface-hovered"
-                              }
-                            : expanded
-                              ? { borderBottomWidth: 0 }
-                              : {})}
-                          style={
-                            fixedColumns
-                              ? getColumnStyle(cell.column)
-                              : undefined
-                          }
-                          {...({ "data-column-id": cell.column.id } as any)}>
-                          {flexRender(
-                            cell.column.columnDef.cell,
-                            cell.getContext()
-                          )}
-                        </Table.Cell>
-                      ))}
-                    </Table.Row>
-                    {expanded && (
-                      <Table.Row
-                        backgroundColor={
-                          card
-                            ? "transparent"
-                            : row.getIsSelected()
-                              ? "surface-active"
-                              : "surface"
-                        }>
-                        {detailOffset > 0 && (
+                          : {})}>
+                        {cells.map((cell, index) => (
                           <Table.Cell
-                            {...(card ? getCardCellProps(0, detailCells) : {})}
-                            {...({ colSpan: detailOffset } as any)}
-                          />
-                        )}
-                        <Table.Cell
-                          {...(card
-                            ? getCardCellProps(detailCells - 1, detailCells)
-                            : // Close under the row it belongs to.
-                              { paddingTop: 0 })}
-                          {...({ colSpan: columnCount - detailOffset } as any)}>
-                          {/* Zero intrinsic width so long details wrap instead
+                            key={cell.id}
+                            {...(card
+                              ? {
+                                  ...getCardCellProps(index, cells.length),
+                                  transition: "200ms",
+                                  backgroundColor: row.getIsSelected()
+                                    ? SELECTED_BACKGROUND
+                                    : "surface group-hover/row:surface-hovered",
+                                  ...cardCellBackground
+                                }
+                              : expanded
+                                ? { borderBottomWidth: 0 }
+                                : {})}
+                            {...getCellTintProps(cell.column)}
+                            {...({ "data-column-id": cell.column.id } as any)}>
+                            {flexRender(
+                              cell.column.columnDef.cell,
+                              cell.getContext()
+                            )}
+                          </Table.Cell>
+                        ))}
+                      </Table.Row>
+                      {expanded && (
+                        <Table.Row
+                          backgroundColor={
+                            card
+                              ? "transparent"
+                              : row.getIsSelected()
+                                ? SELECTED_BACKGROUND
+                                : "surface"
+                          }
+                          {...rowTint}>
+                          {detailOffset > 0 && (
+                            <Table.Cell
+                              {...(card
+                                ? {
+                                    ...getCardCellProps(0, detailCells),
+                                    ...cardCellBackground
+                                  }
+                                : {})}
+                              {...({ colSpan: detailOffset } as any)}
+                            />
+                          )}
+                          <Table.Cell
+                            {...(card
+                              ? {
+                                  ...getCardCellProps(
+                                    detailCells - 1,
+                                    detailCells
+                                  ),
+                                  ...cardCellBackground
+                                }
+                              : // Close under the row it belongs to.
+                                { paddingTop: 0 })}
+                            {...({
+                              colSpan: columnCount - detailOffset
+                            } as any)}>
+                            {/* Zero intrinsic width so long details wrap instead
                               of widening the columns above (it still fills the
                               cell). */}
-                          <View width={0} minWidth="100%">
-                            {renderExpandedRow?.(row)}
-                          </View>
-                        </Table.Cell>
-                      </Table.Row>
-                    )}
-                  </Fragment>
-                );
-              })}
-              {tableRows.length === 0 && (
-                <Table.Row>
-                  <Table.Cell
-                    {...(card ? getCardCellProps(0, 1) : {})}
-                    {...({ colSpan: columnCount } as any)}>
-                    <Empty>
-                      <Empty.Header>
-                        <Empty.Title>No data to display</Empty.Title>
-                      </Empty.Header>
-                    </Empty>
-                  </Table.Cell>
-                </Table.Row>
-              )}
-            </Table.Body>
+                            <View width={0} minWidth="100%">
+                              {renderExpandedRow?.(row)}
+                            </View>
+                          </Table.Cell>
+                        </Table.Row>
+                      )}
+                    </Fragment>
+                  );
+                })}
+                {tableRows.length === 0 && (
+                  <Table.Row>
+                    <Table.Cell
+                      {...(card ? getCardCellProps(0, 1) : {})}
+                      {...({ colSpan: columnCount } as any)}>
+                      <Empty>
+                        <Empty.Header>
+                          <Empty.Title>No data to display</Empty.Title>
+                        </Empty.Header>
+                      </Empty>
+                    </Table.Cell>
+                  </Table.Row>
+                )}
+              </Table.Body>
+            )}
           </Table>
         </TableScroller>
         {/* Outside the scroll container so its scrollbar sits between the rows
@@ -1220,7 +1452,16 @@ function DataTableImpl<TData extends RowData>({
             paddingHorizontal="xl"
             {...(card
               ? { ...getCardCellProps(0, 1), paddingVertical: "xl" }
-              : { paddingTop: "3xl", paddingBottom: "xl" })}
+              : solidHeaderFooter
+                ? {
+                    backgroundColor: "surface",
+                    paddingVertical: "xl",
+                    borderWidth: 0,
+                    borderTopWidth: 1,
+                    borderStyle: "solid",
+                    borderColor: "hairline"
+                  }
+                : { paddingTop: "3xl", paddingBottom: "xl" })}
             // A resizable table can be narrower than its container.
             maxWidth={resizable ? table.getTotalSize() : undefined}>
             <DataTablePagination

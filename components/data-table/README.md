@@ -74,6 +74,8 @@ A package containing the `DataTable` component used by Storm Software
 - Row selection checkboxes (`options.enableRowSelection`), with a selection bar for `DataTable.SelectionAction` buttons.
 - A row actions menu for each row (`rowActions`, `onRowAction`).
 - `resizable` and `reorderable` columns.
+- A sticky header (`stickyHeader`) over rows that scroll inside `maxHeight`, with a solid header and footer that `solidHeaderFooter={false}` makes see-through.
+- Row and column colors (`getRowColor`, `meta.color`), drawn as diagonal lines or solid (`colorPattern`).
 - Variants: `standard` (hairline rows, default) and `card` (rounded cards).
 - Helper cells: `DataTableAvatarCell`, `DataTableCopyCell`, and `DataTableViewButton` (or a whole column from `createDataTableViewColumn`) to open a row's detail view through `onView` or `href`.
 

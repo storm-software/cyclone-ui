@@ -21,3 +21,9 @@ import "./packages/tokens/src/tailwindcss/tokens.css"
 ## Regenerate
 
 Re-run Razorwind generate when design tokens change so `packages/tokens/src/tailwindcss/tokens.css` stays in sync.
+
+## Screenshots
+
+### Cyclone UI (Dark High Contrast)
+
+![Cyclone UI (Dark High Contrast) — Card with a heading on a theme color](./screenshots/INSTALL-dark-high-contrast/tokens-dark-high-contrast/card.png)

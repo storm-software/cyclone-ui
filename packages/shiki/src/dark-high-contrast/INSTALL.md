@@ -41,3 +41,9 @@ await highlighter.loadTheme(theme)
 Pass the theme id to `codeToHtml`, `codeToTokens`, or `getTokenStyle`:
 
 - `cyclone-dark-high-contrast` — Cyclone Dark High Contrast
+
+## Screenshots
+
+### Cyclone Dark High Contrast
+
+![Cyclone Dark High Contrast — TypeScript with comments and strings](./screenshots/theme/typescript.png)

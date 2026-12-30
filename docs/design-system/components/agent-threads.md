@@ -29,7 +29,7 @@ pnpm install
 ```
 
 - **Files:** `AgentThreads.tsx`, `Changes.tsx`, `CompletionTextarea.tsx`, `Composer.tsx`, `Devices.tsx`, `NewThread.tsx`, `Requests.tsx`, `Schedules.tsx`, `Sidebar.tsx`, `TerminalPanel.tsx`, `ThreadMenu.tsx`, `Transcript.tsx`, `parts.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/agent-threads/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Plan](./plan.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
+- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/helpers-tamagui`, and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -95,6 +95,22 @@ Each thread is in one section, the first that fits:
 
 Needs you is listed first, then Pinned, Active, Working, Snoozed, Settled, and Archived. The last three are folded, but search finds their threads.
 
+### Who answered
+
+The agent's part of a turn starts with its icon, the assistant's name, and the time the reply was done, such as "Claude · 3:42 PM", with the date in front when it isn't today. The name comes from the model: "Claude" for all of Anthropic's models, "ChatGPT" for OpenAI's, "DeepSeek", "Gemini", "Grok", "Cursor", and so on, whichever agent runs them. A model that doesn't tell, such as `auto`, goes by its agent. `getAssistantName` returns the same name.
+
+A turn uses the thread's `settings`. If a thread can move to another agent or model, keep the ones each turn ran with in its `settings`, so that older replies keep their name.
+
+### Replies that aren't text
+
+Pass `responseText` with a `response` that isn't a string. Its Copy button then sits in one row with Fork, so don't add your own to the reply. Text you render yourself brings its own color: for Markdown, use `<MarkdownPreview color="emphasis" />` from [Markdown Editor](./markdown-editor.md) to match the replies that are strings.
+
+### Questions and plans
+
+Questions and plans are cards that fold, like an approval's. The first one that waits starts open, and the rest start folded: approvals come first, then questions, then the plan.
+
+A question lists its `options` as rows, each with its `description` under it, above a box for any other answer. One row can be picked, or several with `multiple`, and a typed answer is sent along with them.
+
 ### Sending while the agent works
 
 `onSend` says how to deliver a message. `start` begins a turn. While `status` is `working`, Enter or the send button sends `queue`, which waits for the turn to end, and Ctrl+Enter sends `steer`, which joins it.
@@ -127,7 +143,7 @@ A new thread starts with the agent, model, effort and permissions of the last on
 
 ### Changes and Git
 
-The Changes panel shows `git.changes`, the whole branch, or the `changes` of one turn. Each file takes a unified diff in `patch`. Commit needs `git.uncommitted` and a message, Push needs `git.unpushed`, and Create PR turns into a link once `git.pullRequest` is set.
+The Changes panel shows `git.changes`, the whole branch, or the `changes` of one turn. Each file takes a unified diff in `patch`. Commit needs `git.uncommitted` and a message, Push needs `git.unpushed`, and Create PR turns into a link once `git.pullRequest` is set. The commit message can have several lines. The buttons follow [Action Buttons](./button.md): Commit at the end of the row, or first when they don't fit and stack.
 
 To send the diffs of older turns only when they are needed, leave out their `changes` and set `hasChanges`. The panel calls `onLoadChanges` when it shows such a turn, and waits for the turn to get its `changes`. If that fails, it offers to try again.
 
@@ -140,6 +156,10 @@ Rewind asks whether to go back in the chat only, or to restore the files too, th
 `onTerminalInput` receives each line with its newline, or `\x03` for Ctrl+C. Add commands and their output to the thread's `terminal`; one without an `exitCode` is running, and gets the next line. The up and down arrows go through earlier commands.
 
 It works line by line, so full-screen programs such as `vim` need a terminal emulator.
+
+### The agent's own interface
+
+Pass `renderTerminal` to show the interface that the agent has in a terminal, such as Claude Code's. The header then switches between Chat and Terminal, and the node you return takes the place of the transcript, above the composer. It is mounted only while it shows. Bring the terminal emulator yourself, such as [xterm.js](https://xtermjs.org) on the web. Return `null` for a thread that has none.
 
 ### Devices and scheduled tasks
 
@@ -212,6 +232,7 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | `onArchivedChange`        | `(thread: AgentThread, archived: boolean) => void \| Promise<void>`                                          | None     | Archives or unarchives a thread.                                                                                                                                                       |
 | `onDelete`                | `(thread: AgentThread) => void \| Promise<void>`                                                             | None     | Called once the user confirms.                                                                                                                                                         |
 | `onTerminalInput`         | `(thread: AgentThread, data: string) => void \| Promise<void>`                                               | None     | Shows the terminal. Called with what the user types: a line ending in a newline, for the shell or the running command, or `\x03` for Ctrl+C.                                           |
+| `renderTerminal`          | `(thread: AgentThread) => ReactNode`          | None                                                         | Renders the agent's own interface, which the header's Chat and Terminal switch shows in place of the transcript. Return `null` for a thread without one. |
 | `onTranscribe`            | `(audio: Blob) => string \| Promise<string>`                                                                 | None     | Shows a microphone button in the composers, and turns the recorded speech into text.                                                                                                   |
 | `schedules`               | `AgentThreadSchedule[]`                                                                                      | None     | The scheduled tasks. Shows Scheduled tasks in the sidebar.                                                                                                                             |
 | `onScheduleSave`          | `(schedule: Omit<AgentThreadSchedule, "id"> & { id?: string }) => void \| Promise<void>`                     | None     | Adds a scheduled task (without an `id`), or saves a changed one.                                                                                                                       |
@@ -297,6 +318,7 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | `sentAt`       | `AgentThreadsDate`        | Required | When it was sent.                                                                                                                                   |
 | `activity`     | `ReactNode`               | None     | What the agent did, such as `Tool`, `Terminal`, `Reasoning` or `Subagent` lines. It shows while the agent works, then folds under "Worked for 20s". |
 | `duration`     | `number`                  | None     | How long the turn took, in milliseconds, once it is done.                                                                                           |
+| `settings`     | `{ agent, model }`        | None     | The agent and model that answered it, for the name and icon above the reply. Defaults to the thread's `settings`.                                   |
 | `response`     | `ReactNode`               | None     | The agent's reply. A string is shown as text that keeps its line breaks.                                                                            |
 | `responseText` | `string`                  | None     | The reply as plain text or Markdown, for its Copy button. Pass it when `response` isn't a string.                                                   |
 | `changes`      | `AgentThreadFileChange[]` | None     | The files the turn changed.                                                                                                                         |

@@ -138,6 +138,7 @@ export const TerminalPanel = ({
         </IconButton>
       </PaneHeader>
       <ScrollView
+        size="lg"
         ref={scrollRef as never}
         {...followProps}
         flex={1}

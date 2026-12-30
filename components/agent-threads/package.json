@@ -38,7 +38,6 @@
     "@cyclone-ui/modal": "workspace:*",
     "@cyclone-ui/model-selector": "workspace:*",
     "@cyclone-ui/navigation-sidebar": "workspace:*",
-    "@cyclone-ui/plan": "workspace:*",
     "@cyclone-ui/prompt-input": "workspace:*",
     "@cyclone-ui/prompt-message": "workspace:*",
     "@cyclone-ui/scroll-view": "workspace:*",

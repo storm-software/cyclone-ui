@@ -132,6 +132,12 @@ export interface AgentThreadTurn {
   activity?: ReactNode;
   /** How long the turn took, in milliseconds, once it is done. */
   duration?: number;
+  /**
+   * The agent and model that answered it, for the name and icon above the
+   * reply. Defaults to the thread's `settings`; pass it for turns from before
+   * those changed.
+   */
+  settings?: Pick<AgentThreadSettings, "agent" | "model">;
   /** The agent's reply. A string is shown as text that keeps its line breaks. */
   response?: ReactNode;
   /**
@@ -443,6 +449,13 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
    * newline, for the shell or the running command, or `\x03` for Ctrl+C.
    */
   onTerminalInput?: (thread: AgentThread, data: string) => Action;
+  /**
+   * Renders the agent's own interface for the open thread, such as a terminal
+   * emulator. When it returns a node, the header switches between Chat and
+   * Terminal, and the node takes the place of the transcript. It is only
+   * mounted while it shows.
+   */
+  renderTerminal?: (thread: AgentThread) => ReactNode;
   /**
    * Shows a microphone button in the composers, and turns the recorded speech
    * into text.

@@ -9,7 +9,7 @@ This design system uses [Razorwind packages](https://github.com/storm-software/r
 - The corresponding Razorwind configuration file (in `razorwind.config.ts`)
 - The design tokens JSON files (in `packages/themes/src/tokens`)
 
-Then regenerate the theme files by running `pnpm nx run monorepo:generate-themes`.
+Then regenerate the theme files by running `pnpm nx run monorepo:generate-themes`. This also saves theme screenshots, which need `pnpm playwright:install` once. Set `CI=1` to skip them, but don't commit the `INSTALL.md` files from that run: they lose their Screenshots section.
 
 ## Storybook Validations
 

@@ -71,6 +71,7 @@ An `AIUsageList` log of AI API requests with their status, endpoint, model, toke
 
 - One row per request: time, status icon, endpoint, model (with an optional logo), total tokens, latency and cost
 - Rows open one at a time into the request ID, status, input and output tokens and exact latency
+- Sorting by every column, and filters on the endpoint and model columns
 - All, Capped and Errors filters, with the count and the total billed for the requests shown
 - Built on the Cyclone UI Data Table and its expandable rows
 - On small screens the time and model move under the endpoint and the numeric columns hide

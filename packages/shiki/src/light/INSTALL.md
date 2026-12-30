@@ -41,3 +41,9 @@ await highlighter.loadTheme(theme)
 Pass the theme id to `codeToHtml`, `codeToTokens`, or `getTokenStyle`:
 
 - `cyclone-light` — Cyclone Light
+
+## Screenshots
+
+### Cyclone Light
+
+![Cyclone Light — TypeScript with comments and strings](./screenshots/theme/typescript.png)

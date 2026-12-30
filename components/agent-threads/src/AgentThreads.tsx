@@ -21,7 +21,7 @@
 import { Alert } from "@cyclone-ui/alert";
 import { AlertDialog } from "@cyclone-ui/alert-dialog";
 import { BodyText } from "@cyclone-ui/body-text";
-import { ActionButtons } from "@cyclone-ui/button";
+import { ActionButtons, Button } from "@cyclone-ui/button";
 import { Close, Console, Diff, Menu } from "@cyclone-ui/icons";
 import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import { ScrollView } from "@cyclone-ui/scroll-view";
@@ -128,6 +128,8 @@ const Confirm = ({
 /** The open thread's title, where it works, and its panels' buttons. */
 const ThreadHeader = ({
   thread,
+  agentTerminal,
+  onAgentTerminalChange,
   terminalOpen,
   onToggleTerminal,
   changesOpen,
@@ -135,6 +137,9 @@ const ThreadHeader = ({
   onOpenSidebar
 }: {
   thread?: AgentThread;
+  /** Whether the agent's own interface shows, for threads that have one. */
+  agentTerminal?: boolean;
+  onAgentTerminalChange: (open: boolean) => void;
   terminalOpen: boolean;
   onToggleTerminal: () => void;
   changesOpen: boolean;
@@ -183,6 +188,23 @@ const ThreadHeader = ({
       </View>
       {thread ? (
         <>
+          {agentTerminal === undefined ? null : (
+            <View role="group" aria-label="View" flexDirection="row" gap="xs">
+              {[false, true].map(terminal => (
+                <Button
+                  key={String(terminal)}
+                  size="sm"
+                  variant={terminal === agentTerminal ? "secondary" : "ghost"}
+                  flexGrow={0}
+                  // The panel of commands has a Terminal button, too.
+                  aria-label={terminal ? "Agent terminal" : "Chat"}
+                  aria-pressed={terminal === agentTerminal}
+                  onPress={() => onAgentTerminalChange(terminal)}>
+                  <Button.Text>{terminal ? "Terminal" : "Chat"}</Button.Text>
+                </Button>
+              ))}
+            </View>
+          )}
           {props.onTerminalInput || thread.terminal ? (
             <IconButton
               label="Terminal"
@@ -252,6 +274,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     onArchivedChange: _onArchivedChange,
     onDelete: _onDelete,
     onTerminalInput: _onTerminalInput,
+    renderTerminal,
     onTranscribe: _onTranscribe,
     schedules: _schedules,
     onScheduleSave: _onScheduleSave,
@@ -287,11 +310,16 @@ export const AgentThreads = (props: AgentThreadsProps) => {
   const [schedulesOpen, setSchedulesOpen] = useState(false);
   const [devicesOpen, setDevicesOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  // The thread that shows the agent's own interface; opening another shows its chat.
+  const [agentTerminalId, setAgentTerminalId] = useState<string>();
   const [changesOpen, setChangesOpen] = useState(false);
   const [changesTurn, setChangesTurn] = useState<string>();
   const sidebarOverlay = useMedia()["max-md"] ?? false;
 
   const active = threads.find(item => item.id === threadId);
+  const agentTerminal = active && renderTerminal?.(active);
+  const agentTerminalOpen =
+    Boolean(agentTerminal) && agentTerminalId === active?.id;
   const setDraft = (id: string, text: string) => {
     draftsRef.current = { ...draftsRef.current, [id]: text };
     setDrafts(draftsRef.current);
@@ -333,6 +361,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     confirm: setConfirm,
     open: (id: string | null) => {
       setThreadId(id);
+      setAgentTerminalId(undefined);
       setSchedulesOpen(false);
       setSidebarOpen(false);
       setChangesTurn(undefined);
@@ -431,6 +460,10 @@ export const AgentThreads = (props: AgentThreadsProps) => {
             <>
               <ThreadHeader
                 thread={active}
+                agentTerminal={agentTerminal ? agentTerminalOpen : undefined}
+                onAgentTerminalChange={open =>
+                  setAgentTerminalId(open ? active?.id : undefined)
+                }
                 terminalOpen={terminalOpen}
                 onToggleTerminal={() => {
                   // The terminal opens where the keyboard is.
@@ -443,14 +476,25 @@ export const AgentThreads = (props: AgentThreadsProps) => {
               />
               {active ? (
                 <>
-                  <Transcript
-                    key={active.id}
-                    thread={active}
-                    onOpenChanges={turn => {
-                      setChangesTurn(turn);
-                      setChangesOpen(true);
-                    }}
-                  />
+                  {agentTerminalOpen ? (
+                    <View
+                      key={`agent-terminal-${active.id}`}
+                      role="region"
+                      aria-label="Agent terminal"
+                      flex={1}
+                      minHeight={0}>
+                      {agentTerminal}
+                    </View>
+                  ) : (
+                    <Transcript
+                      key={active.id}
+                      thread={active}
+                      onOpenChanges={turn => {
+                        setChangesTurn(turn);
+                        setChangesOpen(true);
+                      }}
+                    />
+                  )}
                   <View
                     width="100%"
                     maxWidth={THREAD_WIDTH}
@@ -465,7 +509,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                     paddingTop="lg">
                     {alert}
                     {/* Scrolls, so the composer stays in view. */}
-                    <ScrollView flexShrink={1} minHeight={0}>
+                    <ScrollView size="lg" flexShrink={1} minHeight={0}>
                       <Requests key={active.id} thread={active} />
                     </ScrollView>
                     <ThreadComposer

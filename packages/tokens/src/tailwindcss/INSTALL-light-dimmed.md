@@ -21,3 +21,9 @@ import "./packages/tokens/src/tailwindcss/tokens.css"
 ## Regenerate
 
 Re-run Razorwind generate when design tokens change so `packages/tokens/src/tailwindcss/tokens.css` stays in sync.
+
+## Screenshots
+
+### Cyclone UI (Light Dimmed)
+
+![Cyclone UI (Light Dimmed) — Card with a heading on a theme color](./screenshots/INSTALL-light-dimmed/tokens-light-dimmed/card.png)

@@ -14,6 +14,7 @@ devenv shell -- node tools/scripts/src/razorwind-merge.mjs --install
 
 Git does not load driver definitions from `.gitattributes`, so each clone needs
 this setup. Linked worktrees share the repository's local Git configuration.
+Generation also saves theme screenshots, so run `pnpm playwright:install` once.
 Keep the generated output patterns in sync with `razorwind.config.ts`.
 
 The file driver temporarily keeps the current output and queues regeneration.

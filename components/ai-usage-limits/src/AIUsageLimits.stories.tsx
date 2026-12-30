@@ -356,6 +356,35 @@ export const Pace: Story = {
   }
 };
 
+// Dated from when the story opens, half a minute back so the minutes don't tick
+// over under the play function.
+const LastSeenCard = (props: AIUsageLimitsProps) => {
+  const [seenProviders] = useState(() => {
+    const now = Date.now() - 30_000;
+    const ages = [3 * HOUR + 50 * 60_000, 25 * HOUR, 0];
+
+    return providers.map((provider, index) => ({
+      ...provider,
+      lastSeenAt: now - ages[index]!
+    }));
+  });
+
+  return <AIUsageLimits {...props} providers={seenProviders} />;
+};
+
+export const LastSeen: Story = {
+  render: args => <LastSeenCard {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(canvas.getByText("Seen 3 hours 50 minutes ago")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "OpenAI" }));
+    await expect(canvas.getByText("Seen 1 day 1 hour ago")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "DeepSeek" }));
+    await expect(canvas.getByText("Seen just now")).toBeVisible();
+  }
+};
+
 export const OverLimit: Story = {
   args: {
     providers: [

@@ -111,11 +111,12 @@ The examples are the stories in [`MarkdownEditor.stories.tsx`](../../../componen
 
 ### `MarkdownPreview`
 
-`MarkdownPreview` accepts the `View` props and adds one:
+`MarkdownPreview` accepts the `View` props and adds these:
 
-| Prop     | Type     | Default  | Description             |
-| -------- | -------- | -------- | ----------------------- |
-| `source` | `string` | Required | The Markdown to render. |
+| Prop     | Type         | Default  | Description                                                |
+| -------- | ------------ | -------- | ---------------------------------------------------------- |
+| `source` | `string`     | Required | The Markdown to render.                                    |
+| `color`  | A text color | `"ink"`  | The text's color, such as `emphasis` for an agent's reply. |
 
 ### Utilities
 
