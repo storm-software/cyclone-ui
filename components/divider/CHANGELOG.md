@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Divider
 
+## [0.0.183](https://github.com/storm-software/cyclone-ui/releases/tag/divider%400.0.183) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.176**
+
 ## [0.0.182](https://github.com/storm-software/cyclone-ui/releases/tag/divider%400.0.182) (12/30/2026)
 
 ### Updated Dependencies

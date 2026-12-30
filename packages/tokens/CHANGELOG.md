@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.176](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.176) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
 ## [0.3.175](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.175) (12/30/2026)
 
 ### Bug Fixes

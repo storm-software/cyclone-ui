@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Asyncapi Docs
 
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/asyncapi-docs%400.0.46) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **button** to **v0.6.202**
+- Updated **code-block** to **v0.6.204**
+- Updated **field** to **v0.5.206**
+- Updated **form** to **v0.9.193**
+- Updated **heading-text** to **v0.5.188**
+- Updated **inline-code-text** to **v0.5.186**
+- Updated **input** to **v0.6.206**
+- Updated **link** to **v0.5.200**
+- Updated **markdown-editor** to **v0.0.85**
+- Updated **modal** to **v0.0.172**
+- Updated **openapi-docs** to **v0.0.46**
+- Updated **text-area** to **v0.1.208**
+- Updated **type-table** to **v0.0.199**
+
 ## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/asyncapi-docs%400.0.45) (12/30/2026)
 
 ### Updated Dependencies

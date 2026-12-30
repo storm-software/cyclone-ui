@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Prompt Message
 
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.99) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.135**
+- Updated **body-text** to **v0.5.187**
+- Updated **button** to **v0.6.202**
+- Updated **code-block** to **v0.6.204**
+- Updated **container** to **v0.6.198**
+- Updated **copy-button** to **v0.0.114**
+- Updated **icons** to **v0.0.194**
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-message%400.0.98) (12/30/2026)
 
 ### Updated Dependencies

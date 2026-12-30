@@ -2,6 +2,33 @@
 
 # Changelog for Cyclone UI - Openapi Docs
 
+## [0.0.46](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.46) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **anchor** to **v0.0.198**
+- Updated **body-text** to **v0.5.187**
+- Updated **button** to **v0.6.202**
+- Updated **code-block** to **v0.6.204**
+- Updated **copy-button** to **v0.0.114**
+- Updated **field** to **v0.5.206**
+- Updated **form** to **v0.9.193**
+- Updated **heading-text** to **v0.5.188**
+- Updated **icons** to **v0.0.194**
+- Updated **inline-code-text** to **v0.5.186**
+- Updated **input** to **v0.6.206**
+- Updated **markdown-editor** to **v0.0.85**
+- Updated **modal** to **v0.0.172**
+- Updated **table-of-contents** to **v0.0.195**
+- Updated **text-area** to **v0.1.208**
+- Updated **toggle** to **v0.0.190**
+- Updated **toggle-group** to **v0.0.190**
+- Updated **type-table** to **v0.0.199**
+
 ## [0.0.45](https://github.com/storm-software/cyclone-ui/releases/tag/openapi-docs%400.0.45) (12/30/2026)
 
 ### Updated Dependencies

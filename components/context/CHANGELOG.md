@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Context
 
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/context%400.0.99) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **button** to **v0.6.202**
+- Updated **circular-progress** to **v0.0.185**
+- Updated **context-menu** to **v0.0.195**
+- Updated **icons** to **v0.0.194**
+- Updated **popover** to **v0.5.205**
+- Updated **progress** to **v0.5.188**
+- Updated **text-area** to **v0.1.208**
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/context%400.0.98) (12/30/2026)
 
 ### Updated Dependencies

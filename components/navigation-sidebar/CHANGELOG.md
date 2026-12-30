@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Navigation Sidebar
 
+## [0.0.141](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.141) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.135**
+- Updated **body-text** to **v0.5.187**
+- Updated **icons** to **v0.0.194**
+- Updated **kbd** to **v0.0.149**
+- Updated **scroll-view** to **v0.5.199**
+
 ## [0.0.140](https://github.com/storm-software/cyclone-ui/releases/tag/navigation-sidebar%400.0.140) (12/30/2026)
 
 ### Updated Dependencies

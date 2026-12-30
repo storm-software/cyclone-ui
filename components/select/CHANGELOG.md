@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Select
 
+## [0.6.209](https://github.com/storm-software/cyclone-ui/releases/tag/select%400.6.209) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **context-menu** to **v0.0.195**
+- Updated **field** to **v0.5.206**
+- Updated **form** to **v0.9.193**
+- Updated **helpers** to **v0.3.190**
+- Updated **icons** to **v0.0.194**
+- Updated **input** to **v0.6.206**
+- Updated **search-input** to **v0.1.209**
+- Updated **tooltip** to **v0.5.199**
+
 ## [0.6.208](https://github.com/storm-software/cyclone-ui/releases/tag/select%400.6.208) (12/30/2026)
 
 ### Updated Dependencies

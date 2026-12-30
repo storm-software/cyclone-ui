@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Table of Contents
 
+## [0.0.195](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.195) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **helpers** to **v0.3.190**
+- Updated **icons** to **v0.0.194**
+
 ## [0.0.194](https://github.com/storm-software/cyclone-ui/releases/tag/table-of-contents%400.0.194) (12/30/2026)
 
 ### Updated Dependencies

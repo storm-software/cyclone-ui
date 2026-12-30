@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Code Block
 
+## [0.6.204](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.204) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.202**
+- Updated **copy-button** to **v0.0.114**
+- Updated **helpers** to **v0.3.190**
+- Updated **icons** to **v0.0.194**
+- Updated **scroll-view** to **v0.5.199**
+- Updated **shiki** to **v0.0.177**
+
 ## [0.6.203](https://github.com/storm-software/cyclone-ui/releases/tag/code-block%400.6.203) (12/30/2026)
 
 ### Updated Dependencies

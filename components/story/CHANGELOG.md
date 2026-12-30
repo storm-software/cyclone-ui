@@ -2,6 +2,32 @@
 
 # Changelog for Cyclone UI - Story
 
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.109) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **button** to **v0.6.202**
+- Updated **code-block** to **v0.6.204**
+- Updated **copy-button** to **v0.0.114**
+- Updated **field** to **v0.5.206**
+- Updated **form** to **v0.9.193**
+- Updated **heading-text** to **v0.5.188**
+- Updated **helpers** to **v0.3.190**
+- Updated **icons** to **v0.0.194**
+- Updated **input** to **v0.6.206**
+- Updated **kbd** to **v0.0.149**
+- Updated **number-input** to **v0.0.207**
+- Updated **scroll-view** to **v0.5.199**
+- Updated **select** to **v0.6.209**
+- Updated **skeleton** to **v0.0.171**
+- Updated **switch** to **v0.5.206**
+- Updated **theme-select** to **v0.0.110**
+
 ## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/story%400.0.108) (12/30/2026)
 
 ### Updated Dependencies

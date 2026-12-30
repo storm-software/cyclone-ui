@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Tool
 
+## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.97) (12/30/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Significant visual improvements/fixes to the `AgentThreads` display ([9f1cf588f](https://github.com/storm-software/cyclone-ui/commit/9f1cf588f))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **code-block** to **v0.6.204**
+- Updated **confirmation** to **v0.0.95**
+- Updated **drawer** to **v0.1.205**
+- Updated **icons** to **v0.0.194**
+- Updated **trace** to **v0.0.97**
+
 ## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/tool%400.0.96) (12/30/2026)
 
 ### Updated Dependencies

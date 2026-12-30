@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - AI Usage Limits
 
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-limits%400.0.6) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.187**
+- Updated **button** to **v0.6.202**
+- Updated **eyebrow-text** to **v0.5.187**
+- Updated **helpers** to **v0.3.190**
+- Updated **icons** to **v0.0.194**
+- Updated **progress** to **v0.5.188**
+- Updated **toggle** to **v0.0.190**
+- Updated **toggle-group** to **v0.0.190**
+- Updated **tooltip** to **v0.5.199**
+
 ## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-limits%400.0.5) (12/30/2026)
 
 ### Bug Fixes
