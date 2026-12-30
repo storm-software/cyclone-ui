@@ -2,6 +2,24 @@
 
 # Changelog for Cyclone UI - Incident
 
+## [0.0.71](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.71) (12/30/2026)
+
+### Features
+
+- **topographic-background:** Add support for user-provided colors ([1ebebd40f](https://github.com/storm-software/cyclone-ui/commit/1ebebd40f))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.134**
+- Updated **body-text** to **v0.5.186**
+- Updated **button** to **v0.6.201**
+- Updated **change-ticket** to **v0.0.64**
+- Updated **context-menu** to **v0.0.194**
+- Updated **icons** to **v0.0.193**
+- Updated **progress** to **v0.5.187**
+- Updated **prompt-input** to **v0.0.99**
+- Updated **timeline** to **v0.0.188**
+
 ## [0.0.70](https://github.com/storm-software/cyclone-ui/releases/tag/incident%400.0.70) (12/29/2026)
 
 ### Updated Dependencies

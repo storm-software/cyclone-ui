@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.193](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.193) (12/30/2026)
+
+### Features
+
+- **topographic-background:** Add support for user-provided colors ([1ebebd40f](https://github.com/storm-software/cyclone-ui/commit/1ebebd40f))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.189**
+
 ## [0.0.192](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.192) (12/29/2026)
 
 ### Updated Dependencies

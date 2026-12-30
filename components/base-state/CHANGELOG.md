@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Base State
 
+## [0.0.6](https://github.com/storm-software/cyclone-ui/releases/tag/base-state%400.0.6) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.186**
+- Updated **button** to **v0.6.201**
+- Updated **empty** to **v0.0.77**
+- Updated **heading-text** to **v0.5.187**
+- Updated **link** to **v0.5.199**
+
 ## [0.0.5](https://github.com/storm-software/cyclone-ui/releases/tag/base-state%400.0.5) (12/29/2026)
 
 ### Updated Dependencies

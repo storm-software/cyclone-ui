@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - Popover
 
+## [0.5.204](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.204) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.186**
+- Updated **button** to **v0.6.201**
+- Updated **container** to **v0.6.197**
+- Updated **heading-text** to **v0.5.187**
+- Updated **scroll-view** to **v0.5.198**
+- Updated **sheet** to **v0.0.203**
+
 ## [0.5.203](https://github.com/storm-software/cyclone-ui/releases/tag/popover%400.5.203) (12/29/2026)
 
 ### Updated Dependencies

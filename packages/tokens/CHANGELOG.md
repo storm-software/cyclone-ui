@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Tokens
 
+## [0.3.175](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.175) (12/30/2026)
+
+### Bug Fixes
+
+- **data-table:** Added sticky header and row/column coloring ([d1e78220a](https://github.com/storm-software/cyclone-ui/commit/d1e78220a))
+
 ## [0.3.174](https://github.com/storm-software/cyclone-ui/releases/tag/tokens%400.3.174) (12/29/2026)
 
 ### Bug Fixes

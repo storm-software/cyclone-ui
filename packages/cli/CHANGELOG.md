@@ -2,6 +2,17 @@
 
 # Changelog for Cyclone UI - CLI
 
+## [0.6.179](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.179) (12/30/2026)
+
+### Bug Fixes
+
+- **data-table:** Added sticky header and row/column coloring ([d1e78220a](https://github.com/storm-software/cyclone-ui/commit/d1e78220a))
+
+### Updated Dependencies
+
+- Updated **registry-api** to **v0.3.186**
+- Updated **theme-builder** to **v0.0.176**
+
 ## [0.6.178](https://github.com/storm-software/cyclone-ui/releases/tag/cli%400.6.178) (12/29/2026)
 
 ### Bug Fixes

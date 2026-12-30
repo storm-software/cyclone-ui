@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.189](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.189) (12/30/2026)
+
+### Features
+
+- **topographic-background:** Add support for user-provided colors ([1ebebd40f](https://github.com/storm-software/cyclone-ui/commit/1ebebd40f))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.175**
+
 ## [0.3.188](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.188) (12/29/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Model Context Protocol Docs
 
+## [0.0.40](https://github.com/storm-software/cyclone-ui/releases/tag/model-context-protocol-docs%400.0.40) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.186**
+- Updated **code-block** to **v0.6.203**
+- Updated **copy-button** to **v0.0.113**
+- Updated **heading-text** to **v0.5.187**
+- Updated **inline-code-text** to **v0.5.185**
+- Updated **markdown-editor** to **v0.0.84**
+- Updated **openapi-docs** to **v0.0.45**
+
 ## [0.0.39](https://github.com/storm-software/cyclone-ui/releases/tag/model-context-protocol-docs%400.0.39) (12/29/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Shiki
 
+## [0.0.176](https://github.com/storm-software/cyclone-ui/releases/tag/shiki%400.0.176) (12/30/2026)
+
+### Bug Fixes
+
+- **data-table:** Added sticky header and row/column coloring ([d1e78220a](https://github.com/storm-software/cyclone-ui/commit/d1e78220a))
+
 ## [0.0.175](https://github.com/storm-software/cyclone-ui/releases/tag/shiki%400.0.175) (12/29/2026)
 
 ### Bug Fixes

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Email
 
+## [0.0.158](https://github.com/storm-software/cyclone-ui/releases/tag/email%400.0.158) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.175**
+
 ## [0.0.157](https://github.com/storm-software/cyclone-ui/releases/tag/email%400.0.157) (12/29/2026)
 
 ### Updated Dependencies

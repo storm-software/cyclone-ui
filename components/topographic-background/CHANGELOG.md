@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Topographic Background
 
+## [0.0.117](https://github.com/storm-software/cyclone-ui/releases/tag/topographic-background%400.0.117) (12/30/2026)
+
+### Features
+
+- **topographic-background:** Add support for user-provided colors ([1ebebd40f](https://github.com/storm-software/cyclone-ui/commit/1ebebd40f))
+
 ## [0.0.28](https://github.com/storm-software/cyclone-ui/releases/tag/topographic-background%400.0.28) (11/24/2026)
 
 ### Features

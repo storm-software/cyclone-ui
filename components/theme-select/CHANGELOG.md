@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Theme Select
 
+## [0.0.109](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.109) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.205**
+- Updated **form** to **v0.9.192**
+- Updated **select** to **v0.6.208**
+
 ## [0.0.108](https://github.com/storm-software/cyclone-ui/releases/tag/theme-select%400.0.108) (12/29/2026)
 
 ### Updated Dependencies

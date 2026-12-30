@@ -2,6 +2,29 @@
 
 # Changelog for Cyclone UI - Change Ticket
 
+## [0.0.64](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.64) (12/30/2026)
+
+### Features
+
+- **topographic-background:** Add support for user-provided colors ([1ebebd40f](https://github.com/storm-software/cyclone-ui/commit/1ebebd40f))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.87**
+- Updated **avatar** to **v0.0.134**
+- Updated **body-text** to **v0.5.186**
+- Updated **button** to **v0.6.201**
+- Updated **context-menu** to **v0.0.194**
+- Updated **drawer** to **v0.1.204**
+- Updated **eyebrow-text** to **v0.5.186**
+- Updated **file-picker** to **v0.5.209**
+- Updated **heading-text** to **v0.5.187**
+- Updated **helpers** to **v0.3.189**
+- Updated **icons** to **v0.0.193**
+- Updated **link** to **v0.5.199**
+- Updated **prompt-input** to **v0.0.99**
+- Updated **tag** to **v0.0.195**
+
 ## [0.0.63](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.63) (12/29/2026)
 
 ### Updated Dependencies

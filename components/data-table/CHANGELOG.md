@@ -2,6 +2,34 @@
 
 # Changelog for Cyclone UI - Data Table
 
+## [0.6.211](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.211) (12/30/2026)
+
+### Bug Fixes
+
+- **data-table:** Added sticky header and row/column coloring ([d1e78220a](https://github.com/storm-software/cyclone-ui/commit/d1e78220a))
+
+### Updated Dependencies
+
+- Updated **avatar** to **v0.0.134**
+- Updated **body-text** to **v0.5.186**
+- Updated **button** to **v0.6.201**
+- Updated **checkbox** to **v0.5.205**
+- Updated **context-menu** to **v0.0.194**
+- Updated **copy-button** to **v0.0.113**
+- Updated **empty** to **v0.0.77**
+- Updated **field** to **v0.5.205**
+- Updated **form** to **v0.9.192**
+- Updated **heading-text** to **v0.5.187**
+- Updated **helpers** to **v0.3.189**
+- Updated **icons** to **v0.0.193**
+- Updated **pagination** to **v0.8.201**
+- Updated **popover** to **v0.5.204**
+- Updated **scroll-view** to **v0.5.198**
+- Updated **search-input** to **v0.1.208**
+- Updated **select** to **v0.6.208**
+- Updated **state** to **v0.0.191**
+- Updated **table** to **v0.4.200**
+
 ## [0.6.210](https://github.com/storm-software/cyclone-ui/releases/tag/data-table%400.6.210) (12/29/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,26 @@
 
 # Changelog for Cyclone UI - Agent Approval
 
+## [0.0.26](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.26) (12/30/2026)
+
+### Bug Fixes
+
+- **data-table:** Added sticky header and row/column coloring ([d1e78220a](https://github.com/storm-software/cyclone-ui/commit/d1e78220a))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.186**
+- Updated **button** to **v0.6.201**
+- Updated **code-block** to **v0.6.203**
+- Updated **container** to **v0.6.197**
+- Updated **copy-button** to **v0.0.113**
+- Updated **heading-text** to **v0.5.187**
+- Updated **helpers** to **v0.3.189**
+- Updated **icons** to **v0.0.193**
+- Updated **tag** to **v0.0.195**
+- Updated **terminal** to **v0.0.96**
+- Updated **trace** to **v0.0.96**
+
 ## [0.0.25](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval%400.0.25) (12/29/2026)
 
 ### Updated Dependencies

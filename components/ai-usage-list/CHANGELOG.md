@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - AI Usage List
 
+## [0.0.93](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.93) (12/30/2026)
+
+### Bug Fixes
+
+- **data-table:** Added sticky header and row/column coloring ([d1e78220a](https://github.com/storm-software/cyclone-ui/commit/d1e78220a))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.186**
+- Updated **data-table** to **v0.6.211**
+- Updated **icons** to **v0.0.193**
+- Updated **table** to **v0.4.200**
+- Updated **toggle** to **v0.0.189**
+- Updated **toggle-group** to **v0.0.189**
+
 ## [0.0.92](https://github.com/storm-software/cyclone-ui/releases/tag/ai-usage-list%400.0.92) (12/29/2026)
 
 ### Updated Dependencies

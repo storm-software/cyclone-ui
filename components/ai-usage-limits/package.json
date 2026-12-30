@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/ai-usage-limits",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "type": "module",
   "description": "A compact card of plan limits and usage for one or more AI providers, with optional provider and model logos. Tabs pick the provider, its first limit shows large with a usage history, the percentage used and the reset date, and its other limits (such as per-model tokens or a spend cap) show as rows. Meters use the brand color of the limit's or provider's logo, and turn amber from 90% and red past the limit. The pace prop compares each limit's usage with the share of its period that has passed.",
   "repository": {
