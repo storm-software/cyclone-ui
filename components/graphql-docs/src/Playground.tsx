@@ -92,6 +92,10 @@ export interface GraphQLPlaygroundProps {
   title: string;
   /** Markdown shown under the title. */
   description?: string | null;
+  /** Shows a `DEPRECATED` label under the title. */
+  deprecated?: boolean;
+  /** Markdown shown after the label, such as what to use instead. */
+  deprecationReason?: string | null;
   /** The initial operation document. */
   query: string;
   /** The initial variables. */
@@ -106,12 +110,20 @@ export const GraphQLPlayground = ({
   endpoint,
   title,
   description,
+  deprecated = false,
+  deprecationReason,
   query,
   variables
 }: GraphQLPlaygroundProps) => {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<PlaygroundResult>();
+  const details = [
+    description,
+    deprecationReason ? `**Deprecated:** ${deprecationReason}` : undefined
+  ]
+    .filter(Boolean)
+    .join("\n\n");
   const formName = `graphql-playground-${useId()}`;
   const initialValues = useMemo(
     () => ({
@@ -184,10 +196,11 @@ export const GraphQLPlayground = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>{title}</Modal.Title>
-            {description ? (
+            {deprecated ? <CodeTag>DEPRECATED</CodeTag> : null}
+            {details ? (
               // a div: the Markdown renders blocks, which a <p> can't hold
               <Modal.Description render="div">
-                <MarkdownPreview source={description} gap="xl" />
+                <MarkdownPreview source={details} gap="xl" />
               </Modal.Description>
             ) : null}
           </Modal.Header>

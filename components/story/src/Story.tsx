@@ -270,6 +270,8 @@ const STORY_CODE_STYLES = `
 .story-code-chevron { display: flex; transform: rotate(-90deg); transition: transform 150ms ease; }
 .story-code-chevron[data-open="true"] { transform: rotate(0deg); }
 .story-code-chevron svg path { stroke-width: 1.8; }
+@keyframes story-code-label-in { from { opacity: 0; } }
+.story-code-label { animation: story-code-label-in 400ms ease; }
 .story-code-panel[data-lines="1"] .story-code-copy { top: 50%; transform: translateY(-50%); }
 .story-code-panel { display: grid !important; grid-template-rows: 0fr; transition: grid-template-rows 200ms ease; }
 .story-code-panel[data-open="true"] { grid-template-rows: 1fr; }
@@ -280,6 +282,7 @@ const STORY_CODE_STYLES = `
 }
 @media (prefers-reduced-motion: reduce) {
   .story-code-chevron, .story-code-panel { transition: none; }
+  .story-code-label { animation: none; }
 }
 `;
 
@@ -348,14 +351,16 @@ const StoryCodeToggle = styled(XStack, {
   // The frame already draws the side and bottom edges. A second border there
   // stacks on it. The top border separates this bar from the surface above.
   // The bottom border is added only while the source is open, where the bar
-  // meets that surface. The radius lets the frame's surface show in the
-  // corners, the same way a TypeTable row does.
+  // meets that surface. Only the top corners round, letting the frame's
+  // surface show in them, the same way a TypeTable row does. The bottom ones
+  // stay square against the source; the frame clips them while it's closed.
   overflow: "hidden",
   borderWidth: 0,
   borderTopWidth: 1,
   borderBottomWidth: 0,
   borderColor: "hairline",
-  borderRadius: "card",
+  borderTopLeftRadius: "card",
+  borderTopRightRadius: "card",
   backgroundColor: "elevated hover:elevated-hovered",
   cursor: "pointer"
 });
@@ -548,7 +553,8 @@ export function Story<TProps extends object>({
   const [previewTheme, setPreviewTheme] = useState("base");
   const [previewKey, setPreviewKey] = useState(0);
   const [refreshSpin, setRefreshSpin] = useState(0);
-  const [codeOpen, setCodeOpen] = useState(false);
+  // `undefined` until first toggled, so the label doesn't animate on mount.
+  const [codeOpen, setCodeOpen] = useState<boolean>();
   const propsChanged = entries.some(([name, control]) => {
     if (!(name in values)) return false;
     const initialValue = fromFieldValue(
@@ -762,7 +768,7 @@ export function Story<TProps extends object>({
             borderBottomWidth={codeOpen ? 1 : 0}
             // The stack props omit the DOM button `type`.
             {...{ type: "button" }}
-            aria-expanded={codeOpen}
+            aria-expanded={!!codeOpen}
             aria-controls={`${id}-source`}
             onPress={() => setCodeOpen(open => !open)}>
             <View
@@ -775,12 +781,16 @@ export function Story<TProps extends object>({
               aria-hidden={true}>
               <ChevronDown size={16} color="currentColor" animated={false} />
             </View>
-            <BodyText
-              size="sm"
-              color="emphasis"
-              fontWeight="medium">
-              {codeOpen ? "Hide code" : "Show code"}
-            </BodyText>
+            {/* The key remounts the label, which replays its animation. */}
+            <View
+              key={String(codeOpen)}
+              className={
+                codeOpen === undefined ? undefined : "story-code-label"
+              }>
+              <BodyText size="sm" color="emphasis" fontWeight="medium">
+                {codeOpen ? "Hide code" : "Show code"}
+              </BodyText>
+            </View>
           </StoryCodeToggle>
           <View
             id={`${id}-source`}

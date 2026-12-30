@@ -80,6 +80,50 @@ const SCROLL_TRACKING_CSS = `
   }
 `;
 
+/** For small screens: a button in the bottom right corner that opens upward. */
+export const Floating: Story = {
+  parameters: { layout: "fullscreen" },
+  args: { floating: true },
+  render: args => (
+    <div style={{ padding: 24 }}>
+      {items.map(item => (
+        <section key={item.url} style={{ minHeight: 480 }}>
+          <h2 id={item.url.slice(1)}>{item.title}</h2>
+          <p>
+            A table of contents keeps long-form documentation understandable
+            without taking readers away from the page.
+          </p>
+        </section>
+      ))}
+      <TableOfContents {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const top = (element: unknown) =>
+      (
+        element as { getBoundingClientRect: () => { top: number } }
+      ).getBoundingClientRect().top;
+    const toggle = canvas.getByRole("button", {
+      name: "Expand table of contents"
+    });
+
+    await expect(canvas.queryByRole("link", { name: "Overview" })).toBeNull();
+    await userEvent.click(toggle);
+    const link = canvas.getByRole("link", { name: "Overview" });
+    await waitFor(() => expect(top(link)).toBeLessThan(top(toggle) - 100));
+
+    await userEvent.keyboard("{Escape}");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(toggle);
+    await userEvent.click(canvas.getByRole("heading", { name: "Overview" }));
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(toggle);
+    await userEvent.click(link);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  }
+};
+
 export const ScrollTracking: Story = {
   parameters: { layout: "fullscreen" },
   render: args => (

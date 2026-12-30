@@ -18,6 +18,7 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
+import { ClipboardList, Star, Wrench } from "@cyclone-ui/icons";
 import { MobilePage } from "@cyclone-ui/mobile-page";
 import { Tool } from "@cyclone-ui/tool";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -25,6 +26,7 @@ import { View } from "@tamagui/core";
 import { useRef, useState } from "react";
 import {
   expect,
+  fireEvent,
   fn,
   mocked,
   screen,
@@ -231,6 +233,11 @@ const THREADS: AgentThread[] = [
         changes: [ROUTE_CHANGE]
       }
     ],
+    context: {
+      usedTokens: 10_660,
+      maxTokens: 128_000,
+      usage: { inputTokens: 8420, outputTokens: 1260, reasoningTokens: 980 }
+    },
     approvals: [
       {
         id: "migrate",
@@ -595,6 +602,49 @@ const Demo = (props: AgentThreadsProps) => {
           )
         }));
       }}
+      onRetry={
+        props.onRetry &&
+        (async (thread, from) => {
+          await props.onRetry?.(thread, from);
+          update(thread.id, item => ({
+            status: "working",
+            turns: [
+              ...item.turns.slice(
+                0,
+                item.turns.findIndex(({ id }) => id === from.id)
+              ),
+              turn(from.prompt, item.settings)
+            ]
+          }));
+        })
+      }
+      onEdit={
+        props.onEdit &&
+        (async (thread, from, prompt) => {
+          await props.onEdit?.(thread, from, prompt);
+          update(thread.id, item => ({
+            status: "working",
+            turns: [
+              ...item.turns.slice(
+                0,
+                item.turns.findIndex(({ id }) => id === from.id)
+              ),
+              turn(prompt, item.settings)
+            ]
+          }));
+        })
+      }
+      onFeedback={
+        props.onFeedback &&
+        (async (thread, from, feedback) => {
+          await props.onFeedback?.(thread, from, feedback);
+          update(thread.id, item => ({
+            turns: item.turns.map(old =>
+              old.id === from.id ? { ...old, feedback } : old
+            )
+          }));
+        })
+      }
       onFork={thread => {
         const id = newId();
         setThreads(current => [
@@ -803,7 +853,10 @@ export const AnswerQuestion: Story = {
     await openThread(canvasElement, /^Require login/);
     const answer = await canvas.findByRole("button", { name: "Answer" });
     await expect(answer).toBeDisabled();
-    await expect(canvas.getByText("Then back to the page")).toBeVisible();
+    // It fades in.
+    await waitFor(() =>
+      expect(canvas.getByText("Then back to the page")).toBeVisible()
+    );
     await userEvent.click(
       canvas.getByRole("button", { name: "Redirect to login" })
     );
@@ -823,6 +876,12 @@ export const AnswerQuestion: Story = {
       expect.objectContaining({ id: "login" }),
       expect.objectContaining({ id: "q1" }),
       ["Show a message", "with a login button"]
+    );
+    // And out, before it is removed.
+    await waitFor(() =>
+      expect(
+        canvas.queryByRole("textbox", { name: "Another answer" })
+      ).toBeNull()
     );
   }
 };
@@ -914,6 +973,13 @@ export const QueueAndSteer: Story = {
     const steer = {
       name: "This message is queued. Click to steer it instead: Then update the CI image too"
     };
+    // The text is under the message, on the right.
+    const steerBox = queued.getByRole("button", steer).getBoundingClientRect();
+    const messageBox = queued
+      .getByText("Then update the CI image too")
+      .getBoundingClientRect();
+    await expect(steerBox.top).toBeGreaterThan(messageBox.bottom);
+    await expect(steerBox.right).toBeGreaterThan(messageBox.right);
     await userEvent.click(queued.getByRole("button", steer));
     await waitFor(() => expect(canvas.queryByRole("button", steer)).toBeNull());
     await expect(
@@ -941,6 +1007,123 @@ export const QueueAndSteer: Story = {
       await canvas.findByRole("button", { name: "Send" })
     ).toBeDisabled();
     await expect(canvas.queryByText("Thinking...")).toBeNull();
+  }
+};
+
+/**
+ * As the composer narrows, its footer drops the agent's icon and the mode's
+ * text, puts the model and effort in one menu, hides the context's percentage,
+ * and then cuts the model and effort short.
+ */
+export const NarrowFooter: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    const form = canvas
+      .getByRole("textbox", { name: /message/i })
+      .closest("form") as HTMLElement;
+    const footer = within(form);
+    const state = () => ({
+      mode: footer.queryByText("Agent") !== null,
+      effort: footer.queryByRole("button", { name: /^Effort:/ }) !== null,
+      percent: footer.queryByText(/%$/) !== null
+    });
+    const seen: string[] = [];
+    for (let width = 900; width >= 320; width -= 20) {
+      form.style.width = `${width}px`;
+      // It always settles on one row, inside the composer.
+      await waitFor(() => {
+        const boxes = footer
+          .getAllByRole("button")
+          .map(button => button.getBoundingClientRect());
+        const middles = boxes.map(({ top, height }) => top + height / 2);
+        void expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(
+          4
+        );
+        void expect(Math.max(...boxes.map(({ right }) => right))).toBeLessThan(
+          form.getBoundingClientRect().right
+        );
+      });
+      const { mode, effort, percent } = state();
+      const step = [mode && "mode", effort && "effort", percent && "percent"]
+        .filter(Boolean)
+        .join(" ");
+      if (seen.at(-1) !== step) seen.push(step);
+    }
+    await expect(seen).toEqual([
+      "mode effort percent",
+      "effort percent",
+      "percent",
+      ""
+    ]);
+
+    // The combined menu's rows open the efforts and the models.
+    const trigger = footer.getByRole("button", { name: /^Model:.*Effort:/ });
+    await userEvent.click(trigger);
+    await userEvent.click(
+      await page.findByRole("button", { name: /^Effort:/ })
+    );
+    await userEvent.click(await page.findByRole("button", { name: /^Low/ }));
+    await expect(args.onSettingsChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "share-links" }),
+      expect.objectContaining({ effort: "low" })
+    );
+    await waitFor(() =>
+      expect(page.queryByRole("button", { name: /^Effort:/ })).toBeNull()
+    );
+    await expect(trigger).toBeInTheDocument();
+    await expect(trigger).toHaveAccessibleName(/Effort: Low$/);
+  }
+};
+
+/** With `cache`, the composer shows how long the prompt cache stays warm. */
+export const PromptCache: Story = {
+  args: {
+    defaultThread: "release-notes",
+    onKeepWarm: fn(),
+    onCompact: fn(),
+    onHandoff: fn(),
+    threads: THREADS.map(thread => ({
+      ...thread,
+      context: {
+        usedTokens: 117_000,
+        maxTokens: 300_000,
+        cost: 3.18
+      },
+      cache: {
+        // Past for "flaky-test".
+        expiresAt: new Date(thread.updatedAt).getTime() + 40 * 60_000,
+        rewarmCost: 0.47
+      }
+    }))
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    for (const [name, handler] of [
+      ["Keep warm", args.onKeepWarm],
+      ["Compact", args.onCompact],
+      ["Handoff", args.onHandoff]
+    ] as const) {
+      await userEvent.click(
+        canvas.getByRole("button", { name: /^Cache warm, \d+m left$/ })
+      );
+      await userEvent.click(await screen.findByRole("button", { name }));
+      await expect(handler).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "release-notes" })
+      );
+      await waitFor(() =>
+        expect(screen.queryByRole("button", { name })).toBeNull()
+      );
+    }
+
+    await openThread(canvasElement, /^Fix the flaky/);
+    await expect(
+      await canvas.findByRole("button", { name: /^Cache cold.*\$0\.47$/ })
+    ).toBeVisible();
+
+    // A turn in progress keeps it warm.
+    await openThread(canvasElement, /^Upgrade to TypeScript/);
+    await expect(await canvas.findByText("Cache warm")).toBeVisible();
   }
 };
 
@@ -1074,7 +1257,7 @@ export const NewThread: Story = {
     await userEvent.click(
       await screen.findByRole("button", { name: /^GPT-5 B/ })
     );
-    await userEvent.click(canvas.getByRole("button", { name: "Plan" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Mode: Agent" }));
     await userEvent.type(
       canvas.getByRole("textbox", { name: "Message" }),
       "Add a sitemap{Enter}"
@@ -1263,6 +1446,48 @@ export const ReviewChanges: Story = {
   }
 };
 
+/** The files the thread changed, on top of the composer. Each opens its diff. */
+export const ChangedFiles: Story = {
+  args: {
+    threads: [{ ...THREADS[0]!, status: "idle", approvals: undefined }]
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const files = within(canvas.getByRole("group", { name: "Changed files" }));
+    // Resting on a file shows its full path.
+    const row = files.getByRole("button", { name: /src\/share\/route.ts/ });
+    await userEvent.hover(row);
+    await waitFor(() =>
+      expect(
+        within(canvasElement.ownerDocument.body).getByRole("tooltip")
+      ).toHaveTextContent("src/share/route.ts")
+    );
+    await userEvent.unhover(row);
+    await userEvent.click(
+      files.getByRole("button", { name: /src\/share\/route.ts/ })
+    );
+    const panel = within(canvas.getByRole("region", { name: "Changes" }));
+    const diff = panel.getByRole("button", { name: /src\/share\/route.ts/ });
+    await expect(diff).toHaveAttribute("aria-expanded", "true");
+
+    // A folded file unfolds when it is picked again.
+    await userEvent.click(diff);
+    await expect(diff).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(
+      files.getByRole("button", { name: /src\/share\/route.ts/ })
+    );
+    await expect(diff).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(files.getByRole("button", { name: "2 Files" }));
+    // The list closes before it is removed.
+    await waitFor(() =>
+      expect(
+        files.queryByRole("button", { name: /src\/share\/route.ts/ })
+      ).toBeNull()
+    );
+  }
+};
+
 /** Rewinding removes a message, and puts it back in the composer. */
 export const Rewind: Story = {
   args: {
@@ -1342,7 +1567,7 @@ export const Organize: Story = {
     ).toBeVisible();
 
     // Search also finds settled threads.
-    const search = sidebar.getByRole("textbox", { name: "Search threads" });
+    const search = sidebar.getByRole("combobox", { name: "Search threads" });
     await userEvent.type(search, "flaky");
     await waitFor(() =>
       expect(
@@ -1354,7 +1579,9 @@ export const Organize: Story = {
     ).toBeNull();
 
     await choose(/^Delete$/);
-    const dialog = within(await screen.findByRole("alertdialog"));
+    const dialog = within(
+      await screen.findByRole("dialog", { name: /^Delete "/ })
+    );
     await userEvent.click(dialog.getByRole("button", { name: "Delete" }));
     await expect(
       await sidebar.findByText('No threads match "flaky".')
@@ -1394,6 +1621,129 @@ export const InteractiveTerminal: Story = {
     const command = await canvas.findByRole("textbox", { name: "Command" });
     await userEvent.type(command, "{ArrowUp}{ArrowUp}");
     await expect(command).toHaveValue("git status --short");
+  }
+};
+
+/**
+ * Drag the edge of the sidebar, the changes or the terminal to resize it, or
+ * focus the edge and use the arrow keys, Home and End.
+ */
+export const ResizePanels: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const panelOf = (separator: HTMLElement) =>
+      separator.parentElement!.getBoundingClientRect();
+    const separator = (name: string) =>
+      canvas.findByRole("separator", { name: `Resize ${name}` });
+
+    // 16px a key press, from the least size (Home) to the most (End).
+    const sidebar = await separator("sidebar");
+    sidebar.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(panelOf(sidebar).width).toBe(316));
+    await userEvent.keyboard("{Home}");
+    await waitFor(() => expect(panelOf(sidebar).width).toBe(220));
+    await expect(sidebar).toHaveAttribute("aria-valuenow", "220");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Changes" }));
+    const changes = await separator("changes");
+    changes.focus();
+    await userEvent.keyboard("{Home}{ArrowLeft}");
+    await waitFor(() => expect(panelOf(changes).width).toBe(336));
+
+    // Dragged 60px taller from its edge.
+    await userEvent.click(canvas.getByRole("button", { name: "Terminal" }));
+    const terminal = await separator("terminal");
+    const { height, top } = panelOf(terminal);
+    const pointer = { button: 0, pointerId: 1, clientX: 600 };
+    await fireEvent.pointerDown(terminal, { ...pointer, clientY: top });
+    await fireEvent.pointerMove(terminal, { ...pointer, clientY: top + 60 });
+    await fireEvent.pointerUp(terminal, { ...pointer, clientY: top + 60 });
+    // It is sized in whole pixels, also from where the window squeezed it.
+    await waitFor(() =>
+      expect(panelOf(terminal).height).toBe(Math.round(height) - 60)
+    );
+
+    // A panel that closes comes back at its size.
+    await userEvent.click(canvas.getByRole("button", { name: "Changes" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Changes" }));
+    const reopened = await separator("changes");
+    await expect(panelOf(reopened).width).toBe(336);
+  }
+};
+
+/** Keeps the state of its own buttons, as an app would. */
+const CustomActionsDemo = (props: AgentThreadsProps) => {
+  const [previews, setPreviews] = useState<string[]>([]);
+
+  return (
+    <Demo
+      {...props}
+      headerToggles={({ id }) => [
+        {
+          id: "tools",
+          label: "Tools",
+          icon: <Wrench />,
+          pressed: previews.includes(id),
+          onPress: () =>
+            setPreviews(current =>
+              current.includes(id)
+                ? current.filter(item => item !== id)
+                : [...current, id]
+            )
+        }
+      ]}
+    />
+  );
+};
+
+/**
+ * Your own icon toggles in the header, options in a thread's menu, and buttons
+ * in the sidebar's footer.
+ */
+export const CustomActions: Story = {
+  args: {
+    onPinnedChange: fn(),
+    menuOptions: fn(() => [
+      { id: "star", label: "Add to favorites", icon: <Star />, onSelect: fn() },
+      {
+        id: "copy",
+        label: "Copy link",
+        icon: <ClipboardList />,
+        onSelect: fn()
+      }
+    ]),
+    sidebarButtons: [
+      { id: "usage", label: "Usage", icon: <Wrench />, onPress: fn() }
+    ]
+  },
+  render: args => (
+    <View height={860} padding="2xl">
+      <CustomActionsDemo {...args} />
+    </View>
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const tools = canvas.getByRole("button", { name: "Tools" });
+    await expect(tools).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(tools);
+    await expect(tools).toHaveAttribute("aria-pressed", "true");
+
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: /^Options for/ }).at(-1)!
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Copy link" })
+    );
+    const results = mocked(args.menuOptions!).mock.results;
+    await expect(
+      results.some(
+        ({ value }) => mocked(value[1].onSelect).mock.calls.length > 0
+      )
+    ).toBe(true);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Usage" }));
+    await expect(args.sidebarButtons![0]!.onPress).toHaveBeenCalled();
   }
 };
 
@@ -1542,6 +1892,17 @@ export const RemoteRelay: Story = {
       dialog.getByRole("button", { name: "Pair a device" })
     );
     await expect(await dialog.findByText("K7QF-2M9X")).toBeVisible();
+    // The statuses line up, with or without a button in the row.
+    const [laptop, buildBox] = ["Laptop", "Build box"].map(name =>
+      within(dialog.getByRole("group", { name }))
+        .getByText(/^(?:Online|Connecting)$/)
+        .getBoundingClientRect()
+    );
+    await expect(
+      Math.abs(
+        laptop!.x + laptop!.width / 2 - buildBox!.x - buildBox!.width / 2
+      )
+    ).toBeLessThan(1);
     await userEvent.keyboard("{Escape}");
     await expect(
       await canvas.findByRole("textbox", { name: "Message" })
@@ -1597,6 +1958,58 @@ export const RichReply: Story = {
       await expect(forkBox.left).toBeGreaterThanOrEqual(copyBox.right);
       await expect(forkBox.left - copyBox.right).toBeLessThan(24);
     });
+  }
+};
+
+/** Retry and Edit under each message; Retry and feedback under each reply. */
+export const RetryEditFeedback: Story = {
+  args: {
+    onRetry: fn(),
+    onEdit: fn(),
+    onFeedback: fn(),
+    threads: [
+      {
+        id: "retry",
+        title: "List the directories",
+        projectId: "storefront",
+        settings: settings("claude-code", "claude-sonnet-5-6"),
+        status: "idle",
+        updatedAt: minutesAgo(15),
+        turns: [
+          {
+            id: "t1",
+            prompt: "List the directories in the workspace root",
+            sentAt: minutesAgo(15),
+            duration: 18_000,
+            response: "docs, packages and tools"
+          }
+        ]
+      }
+    ]
+  },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const good = await canvas.findByRole("button", { name: "Good response" });
+    await userEvent.click(good);
+    await expect(args.onFeedback).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "retry" }),
+      expect.objectContaining({ id: "t1" }),
+      "like"
+    );
+    await waitFor(() => expect(good).toHaveAttribute("aria-pressed", "true"));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+    const box = await canvas.findByRole("textbox", { name: "Edit message" });
+    await userEvent.clear(box);
+    await userEvent.type(box, "List the packages{Enter}");
+    await expect(args.onEdit).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "retry" }),
+      expect.objectContaining({ id: "t1" }),
+      "List the packages"
+    );
+    // The edited message is asked again, so the agent is at work.
+    await expect(await canvas.findByText("List the packages")).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Retry" })).toBeNull();
   }
 };
 

@@ -561,6 +561,7 @@ export { FilterRemove } from "./icons/FilterRemove";
 export { FilterVariant } from "./icons/FilterVariant";
 export { Fingerprint } from "./icons/Fingerprint";
 export { FingerprintPattern } from "./icons/FingerprintPattern";
+export { Fire } from "./icons/Fire";
 export { Flag } from "./icons/Flag";
 export { Flask } from "./icons/Flask";
 export { Flat } from "./icons/Flat";

@@ -17,7 +17,7 @@
  ------------------------------------------------------------------- */
 
 import { BodyText } from "@cyclone-ui/body-text";
-import { Context } from "@cyclone-ui/context";
+import { CacheStatus, Context } from "@cyclone-ui/context";
 import { Anthropic, OpenAI } from "@cyclone-ui/icons";
 import { ModelSelector } from "@cyclone-ui/model-selector";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -458,6 +458,63 @@ const EffortMenu = () => {
       </ModelSelector.Content>
     </ModelSelector>
   );
+};
+
+/** The prompt cache's time left beside the context, once a turn has ended. */
+export const WithCacheStatus: Story = {
+  render: function Render(args) {
+    const [expiresAt, setExpiresAt] = useState(() => Date.now() + 50 * 60_000);
+    const [status, setStatus] = useState<ChatStatus>("ready");
+    // A turn, or Keep warm, writes the cache again.
+    const send = () => {
+      setStatus("streaming");
+      setTimeout(() => {
+        setStatus("ready");
+        setExpiresAt(Date.now() + 60 * 60_000);
+      }, 1500);
+    };
+
+    return (
+      <PromptInput {...args} status={status} onSubmit={send}>
+        <PromptInput.Textarea />
+        <PromptInput.Footer>
+          <PromptInput.Tools>
+            <PromptInput.AddAttachments />
+          </PromptInput.Tools>
+          <PromptInput.Tools>
+            <CacheStatus
+              expiresAt={expiresAt}
+              processing={status === "streaming"}
+              cost={3.18}
+              rewarmCost={0.47}
+              onKeepWarm={send}
+            />
+            <Context usedTokens={117_000} maxTokens={300_000} />
+            <PromptInput.Submit />
+          </PromptInput.Tools>
+        </PromptInput.Footer>
+      </PromptInput>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Cache warm, 50m left" })
+    );
+    await userEvent.click(
+      await body.findByRole("button", { name: "Keep warm" })
+    );
+    await expect(await canvas.findByText("Cache warm")).toBeVisible();
+    await expect(
+      await canvas.findByRole(
+        "button",
+        { name: "Cache warm, 60m left" },
+        { timeout: 5000 }
+      )
+    ).toBeVisible();
+  }
 };
 
 export const WithTools: Story = {

@@ -73,11 +73,13 @@ An `AgentThreads` block for running coding agents side by side: a sidebar of thr
 - Threads that run Claude Code, Codex, Cursor, OpenCode or your own agent, in a project folder or their own Git worktree
 - Menus for the model, effort and permissions, and a plan mode button
 - A sidebar that lists the threads that wait for you first, with search, and a menu to pin, settle, snooze, fork, archive or delete
+- Your own buttons in the sidebar's footer with `sidebarButtons`
 - Commands and edits to allow or deny, questions to answer, and plans to review
 - Messages that queue under the turn while the agent works, and can be steered into it, and a send button that stops the turn while the composer is empty
 - Completion of commands, skills and files as you type
 - Unsent text and the last settings, saved across reloads if you want
 - The diff of each turn or of the whole branch, with commit, push and pull request buttons
+- The files the thread changed, listed on top of the composer, each of which opens its diff
 - Replies under the agent's icon, the assistant's name ("Claude" for all of Anthropic's models, "ChatGPT" for OpenAI's) and the time
 - Turns to rewind (the chat, or its files too) or fork
 - A Chat and Terminal switch, if you render the agent's own interface with `renderTerminal`

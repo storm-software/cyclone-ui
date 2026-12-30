@@ -86,6 +86,14 @@ const usd = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 4
 });
+const usdCents = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD"
+});
+
+/** Dollars and cents, with more decimals below a cent. */
+export const formatUsd = (value: number) =>
+  (value > 0 && value < 0.01 ? usd : usdCents).format(value);
 
 // Opens almost at once and lingers briefly, so the pointer can reach the card.
 const HOVERABLE = { delay: { open: 10, close: 100 } };
@@ -157,7 +165,13 @@ const ContextRoot = ({
   );
 };
 
-export type ContextTriggerProps = ButtonProps;
+export type ContextTriggerProps = ButtonProps & {
+  /**
+   * Shows only the ring, to save room. The percentage stays in the accessible
+   * name.
+   */
+  hidePercent?: boolean;
+};
 
 /**
  * A small ghost button with the percentage used and a ring. Hovering or
@@ -167,6 +181,7 @@ const ContextTrigger = forwardRef<TamaguiElement, ContextTriggerProps>(
   (
     {
       children,
+      hidePercent = false,
       onPress,
       onMouseEnter,
       onMouseLeave,
@@ -230,7 +245,9 @@ const ContextTrigger = forwardRef<TamaguiElement, ContextTriggerProps>(
           {...props}>
           {children ?? (
             <>
-              <Button.Text fontVariant={["tabular-nums"]}>{used}</Button.Text>
+              {hidePercent ? null : (
+                <Button.Text fontVariant={["tabular-nums"]}>{used}</Button.Text>
+              )}
               <CircularProgress
                 aria-hidden={true}
                 size={16}
@@ -280,8 +297,8 @@ const ContextContent = ({
   );
 };
 
-// One label and value pair on a row.
-const ContextRow = forwardRef<
+/** One label and value pair on a row of a card. */
+export const ContextRow = forwardRef<
   TamaguiElement,
   ViewProps & { label: ReactNode; value: ReactNode }
 >(({ label, value, ...props }, forwardedRef) => (

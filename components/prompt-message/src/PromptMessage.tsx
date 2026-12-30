@@ -142,7 +142,7 @@ export type PromptMessageContentVariant =
 
 export interface PromptMessageContentProps extends ViewProps {
   /**
-   * The surface. Defaults to a neutral bubble for the person's messages and
+   * The surface. Defaults to a neutral, borderless bubble for the person's messages and
    * `ghost` for the others.
    */
   variant?: PromptMessageContentVariant;
@@ -186,7 +186,11 @@ const PromptMessageContent = forwardRef<
           })}
       {...props}>
       {variant !== "tinted" && variant !== "ghost" && (
-        <ContainerBackground variant={variant ?? "surface"} />
+        <ContainerBackground
+          variant={variant ?? "elevated"}
+          // The default bubble stands out by its shade alone.
+          {...(variant === undefined && { borderWidth: 0 })}
+        />
       )}
       {isText(children) ? (
         <BodyText

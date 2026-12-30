@@ -402,7 +402,7 @@ const OperationView = ({
                 </HeadingMediumText>
               </DocsHeading>
               {field.isDeprecated ? (
-                <CodeTag theme="warning">DEPRECATED</CodeTag>
+                <CodeTag>DEPRECATED</CodeTag>
               ) : null}
             </XStack>
             <Markdown source={field.description} />
@@ -420,6 +420,8 @@ const OperationView = ({
                 endpoint={endpoint}
                 title={field.name}
                 description={field.description}
+                deprecated={field.isDeprecated}
+                deprecationReason={field.deprecationReason}
                 query={example.query}
                 variables={example.variables}
               />
@@ -671,7 +673,9 @@ const GraphQLDocsImpl = ({
                       {title}
                     </HeadingTitleText>
                   </DocsHeading>
-                  {endpoint ? <CodeTag>{endpoint}</CodeTag> : null}
+                  {endpoint ? (
+                    <CodeTag theme="brand">{endpoint}</CodeTag>
+                  ) : null}
                 </XStack>
                 <DownloadSpecButton
                   spec={introspection}

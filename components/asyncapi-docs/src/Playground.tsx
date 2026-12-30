@@ -46,7 +46,7 @@ interface LogEntry {
 const LOG_THEMES = {
   sent: "info",
   received: "success",
-  info: "base",
+  info: "brand",
   error: "danger"
 } as const;
 
@@ -297,7 +297,7 @@ export const AsyncAPIPlayground = ({
                       ? "success"
                       : status === "connecting"
                         ? "warning"
-                        : "base"
+                        : "brand"
                   }>
                   {status === "open"
                     ? "Connected"

@@ -120,8 +120,9 @@ const TraceIconFrame = styled(Text, {
   justifyContent: "center",
   flexShrink: 0,
   width: 16,
-  height: 16,
-  transition: "200ms"
+  height: 16
+  // No `transition`: the icon has its own for its color. One here too would run
+  // before it, so the icon would change in twice the time of the title.
 });
 
 export type TraceIconProps = GetProps<typeof TraceIconFrame>;
@@ -288,6 +289,17 @@ TraceCollapsibleRoot.displayName = "Trace.Collapsible";
 
 export type TraceCollapsibleTriggerProps = CollapsibleHeaderProps;
 
+const getChevronProps = (status: TraceStatus | undefined) =>
+  status === "error"
+    ? ({ theme: "danger", iconColor: "primary" } as const)
+    : {
+        iconColor:
+          status === "pending"
+            ? // The line's 0.6 opacity.
+              "ink/60 group-hover/trace:emphasis/60"
+            : "ink group-hover/trace:emphasis"
+      };
+
 /** The button that opens and closes the line, with a chevron after it. */
 const TraceCollapsibleTrigger = forwardRef<
   TamaguiElement,
@@ -305,13 +317,16 @@ const TraceCollapsibleTrigger = forwardRef<
     gap="lg"
     margin={RING_INSET}
     paddingVertical={0}
+    // The ghost header's own rule, which a failed line drew in `danger`.
+    borderBottomWidth={0}
     borderRadius="sm"
     iconSize={16}
-    // The chevron sits outside the line, so it takes a failed line's color here.
-    {...(isValidElement<TraceLineProps>(children) &&
-    children.props.status === "error"
-      ? { theme: "danger", iconColor: "primary" }
-      : { iconColor: "ink group-hover/trace:emphasis" })}
+    // The chevron sits outside the line, so it takes the line's color here.
+    {...getChevronProps(
+      isValidElement<TraceLineProps>(children)
+        ? children.props.status
+        : undefined
+    )}
     {...props}>
     {children}
   </Collapsible.Header>

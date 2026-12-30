@@ -21,6 +21,9 @@
       "path": "../trace"
     },
     {
+      "path": "../tooltip"
+    },
+    {
       "path": "../time-picker"
     },
     {
@@ -69,6 +72,9 @@
       "path": "../icons"
     },
     {
+      "path": "../../packages/helpers"
+    },
+    {
       "path": "../form"
     },
     {
@@ -82,6 +88,9 @@
     },
     {
       "path": "../context-menu"
+    },
+    {
+      "path": "../context"
     },
     {
       "path": "../container"

@@ -9,6 +9,15 @@ The [Storybook](https://storybook.js.org) app for the Cyclone UI design system. 
 - Has documentation pages for the tokens, colors, typography, and fonts (`src/Tokens.mdx`, `src/Colors.mdx`, `src/Typography.mdx`, `src/Fonts.mdx`).
 - Runs the stories' play functions as tests with Vitest (the `test` target).
 
+## Theme Style
+
+<table>
+  <tr>
+    <td align="center"><img src="./src/screenshots/light/manager.png" alt="Light — Storybook sidebar and toolbar with a story open" /><br /><sub>Light</sub></td>
+    <td align="center"><img src="./src/screenshots/dark/manager.png" alt="Dark — Storybook sidebar and toolbar with a story open" /><br /><sub>Dark</sub></td>
+  </tr>
+</table>
+
 ## Installation
 
 This app is private to the repository. Install the workspace dependencies from the repository root:

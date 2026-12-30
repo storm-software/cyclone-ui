@@ -27,8 +27,10 @@ import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { isWeb, useMedia, View } from "@tamagui/core";
 import { useControllableState } from "@tamagui/use-controllable-state";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Keyboard } from "react-native";
+import type { ChangesTarget } from "./Changes";
 import { Changes } from "./Changes";
 import { ThreadComposer } from "./Composer";
 import { DevicesDialog } from "./Devices";
@@ -39,13 +41,16 @@ import {
   IconButton,
   PaneHeader,
   PaneIcon,
+  PANEL_SIZES,
   resolveAgent,
+  THREAD_MIN_WIDTH,
   THREAD_WIDTH,
   useAgentThreads
 } from "./parts";
 import { Requests } from "./Requests";
 import { Schedules } from "./Schedules";
 import { Sidebar } from "./Sidebar";
+import { Splitter } from "./Splitter";
 import { TerminalPanel } from "./TerminalPanel";
 import { ThreadMenu } from "./ThreadMenu";
 import { Transcript } from "./Transcript";
@@ -56,8 +61,6 @@ import type {
 } from "./types";
 import { groupAgentThreads, readSaved, updateSaved } from "./utils";
 
-const SIDEBAR_WIDTH = 300;
-const CHANGES_WIDTH = 460;
 // The new thread page's key in the drafts; threads use their ids.
 const NEW_THREAD = "\0new";
 
@@ -125,6 +128,30 @@ const Confirm = ({
   );
 };
 
+/** An icon button in the header that stays lit while it is on. */
+const HeaderToggle = ({
+  label,
+  pressed,
+  onPress,
+  children
+}: {
+  label: string;
+  pressed?: boolean;
+  onPress: () => void;
+  children: ReactNode;
+}) => (
+  <IconButton
+    label={label}
+    aria-pressed={pressed}
+    // Without the hover wash, which would cover the color right after a click.
+    {...(pressed
+      ? { backgroundColor: "elevated-active", ghostOpacity: 0 }
+      : null)}
+    onPress={onPress}>
+    {children}
+  </IconButton>
+);
+
 /** The open thread's title, where it works, and its panels' buttons. */
 const ThreadHeader = ({
   thread,
@@ -146,7 +173,7 @@ const ThreadHeader = ({
   onToggleChanges: () => void;
   onOpenSidebar: () => void;
 }) => {
-  const { props } = useAgentThreads();
+  const { props, run } = useAgentThreads();
   const project = props.projects?.find(item => item.id === thread?.projectId);
   const device = props.devices?.find(item => item.id === project?.deviceId);
   const place = thread
@@ -206,21 +233,28 @@ const ThreadHeader = ({
             </View>
           )}
           {props.onTerminalInput || thread.terminal ? (
-            <IconButton
+            <HeaderToggle
               label="Terminal"
-              aria-pressed={terminalOpen}
-              variant={terminalOpen ? "tertiary" : "ghost"}
+              pressed={terminalOpen}
               onPress={onToggleTerminal}>
               <Console />
-            </IconButton>
+            </HeaderToggle>
           ) : null}
-          <IconButton
+          <HeaderToggle
             label="Changes"
-            aria-pressed={changesOpen}
-            variant={changesOpen ? "tertiary" : "ghost"}
+            pressed={changesOpen}
             onPress={onToggleChanges}>
             <Diff />
-          </IconButton>
+          </HeaderToggle>
+          {props.headerToggles?.(thread).map(toggle => (
+            <HeaderToggle
+              key={toggle.id}
+              label={toggle.label}
+              pressed={toggle.pressed}
+              onPress={() => void run(toggle.onPress)}>
+              {toggle.icon}
+            </HeaderToggle>
+          ))}
           <ThreadMenu thread={thread} />
         </>
       ) : null}
@@ -234,7 +268,8 @@ const ThreadHeader = ({
  * it asks (approvals, questions and plans), and a composer that starts, queues
  * or steers. Its diff, with commit, push and pull request buttons, and its
  * terminal open in panels. It fills its container, which must have a height,
- * and on small screens the sidebar and the diff open over the thread.
+ * and on small screens the sidebar and the diff open over the thread. Drag the
+ * edge of the sidebar, the diff or the terminal to resize it.
  */
 export const AgentThreads = (props: AgentThreadsProps) => {
   const {
@@ -254,6 +289,9 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     onComplete: _onComplete,
     onSend: _onSend,
     onStop: _onStop,
+    onKeepWarm: _onKeepWarm,
+    onCompact: _onCompact,
+    onHandoff: _onHandoff,
     onQueuedSteer: _onQueuedSteer,
     onQueuedEdit: _onQueuedEdit,
     onQueuedRemove: _onQueuedRemove,
@@ -268,6 +306,9 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     onCreatePullRequest: _onCreatePullRequest,
     onRewind: _onRewind,
     onFork: _onFork,
+    onRetry: _onRetry,
+    onEdit: _onEdit,
+    onFeedback: _onFeedback,
     onPinnedChange: _onPinnedChange,
     onSettledChange: _onSettledChange,
     onSnooze: _onSnooze,
@@ -275,6 +316,9 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     onDelete: _onDelete,
     onTerminalInput: _onTerminalInput,
     renderTerminal,
+    headerToggles: _headerToggles,
+    menuOptions: _menuOptions,
+    sidebarButtons: _sidebarButtons,
     onTranscribe: _onTranscribe,
     schedules: _schedules,
     onScheduleSave: _onScheduleSave,
@@ -314,12 +358,29 @@ export const AgentThreads = (props: AgentThreadsProps) => {
   const [agentTerminalId, setAgentTerminalId] = useState<string>();
   const [changesOpen, setChangesOpen] = useState(false);
   const [changesTurn, setChangesTurn] = useState<string>();
+  const [changesTarget, setChangesTarget] = useState<ChangesTarget>();
+  // Kept here, so a panel that closes comes back at its size.
+  const [sidebarWidth, setSidebarWidth] = useState<number>(
+    PANEL_SIZES.sidebar.initial
+  );
+  const [changesWidth, setChangesWidth] = useState<number>(
+    PANEL_SIZES.changes.initial
+  );
+  const [terminalHeight, setTerminalHeight] = useState<number>(
+    PANEL_SIZES.terminal.initial
+  );
   const sidebarOverlay = useMedia()["max-md"] ?? false;
 
   const active = threads.find(item => item.id === threadId);
   const agentTerminal = active && renderTerminal?.(active);
   const agentTerminalOpen =
     Boolean(agentTerminal) && agentTerminalId === active?.id;
+  /** Opens the Changes panel at a turn or the branch, and at one of its files. */
+  const openChanges = (turn?: string, path?: string) => {
+    setChangesTurn(turn);
+    setChangesTarget(path === undefined ? undefined : { path });
+    setChangesOpen(true);
+  };
   const setDraft = (id: string, text: string) => {
     draftsRef.current = { ...draftsRef.current, [id]: text };
     setDrafts(draftsRef.current);
@@ -365,6 +426,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
       setSchedulesOpen(false);
       setSidebarOpen(false);
       setChangesTurn(undefined);
+      setChangesTarget(undefined);
       setError(undefined);
     },
     addToDraft: (
@@ -434,9 +496,11 @@ export const AgentThreads = (props: AgentThreadsProps) => {
           bottom={0}
           left={0}
           zIndex={30}
-          width={SIDEBAR_WIDTH}
+          width={sidebarWidth}
+          minWidth={`${PANEL_SIZES.sidebar.min}px max-md:0px`}
           maxWidth="85%"
-          flexShrink={0}
+          // Gives way to the thread, down to its least width.
+          flexShrink={1}
           borderRightWidth={1}
           borderRightColor="hairline"
           backgroundColor="elevated">
@@ -449,8 +513,17 @@ export const AgentThreads = (props: AgentThreadsProps) => {
             }}
             onOpenDevices={() => setDevicesOpen(true)}
           />
+          <Splitter
+            panel="sidebar"
+            label="Resize sidebar"
+            size={sidebarWidth}
+            onSizeChange={setSidebarWidth}
+          />
         </View>
-        <View flex={1} minWidth={0} minHeight={0}>
+        <View
+          flex={1}
+          minWidth={`${THREAD_MIN_WIDTH}px max-md:0px`}
+          minHeight={0}>
           {schedulesOpen ? (
             <>
               <Schedules onOpenSidebar={() => setSidebarOpen(true)} />
@@ -471,7 +544,10 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                   setTerminalOpen(!terminalOpen);
                 }}
                 changesOpen={changesOpen}
-                onToggleChanges={() => setChangesOpen(!changesOpen)}
+                onToggleChanges={() => {
+                  setChangesTarget(undefined);
+                  setChangesOpen(!changesOpen);
+                }}
                 onOpenSidebar={() => setSidebarOpen(true)}
               />
               {active ? (
@@ -482,17 +558,14 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                       role="region"
                       aria-label="Agent terminal"
                       flex={1}
-                      minHeight={0}>
+                      minHeight={isWeb ? 120 : 0}>
                       {agentTerminal}
                     </View>
                   ) : (
                     <Transcript
                       key={active.id}
                       thread={active}
-                      onOpenChanges={turn => {
-                        setChangesTurn(turn);
-                        setChangesOpen(true);
-                      }}
+                      onOpenChanges={openChanges}
                     />
                   )}
                   <View
@@ -522,12 +595,15 @@ export const AgentThreads = (props: AgentThreadsProps) => {
                           ({ [active.id]: _files, ...others }) => others
                         )
                       }
+                      onOpenChanges={openChanges}
                     />
                   </View>
                   {terminalOpen ? (
                     <TerminalPanel
                       key={`terminal-${active.id}`}
                       thread={active}
+                      height={terminalHeight}
+                      onHeightChange={setTerminalHeight}
                       onClose={() => setTerminalOpen(false)}
                     />
                   ) : null}
@@ -553,16 +629,32 @@ export const AgentThreads = (props: AgentThreadsProps) => {
             right={0}
             bottom={0}
             zIndex={15}
-            width={CHANGES_WIDTH}
-            maxWidth="100%"
-            flexShrink={0}
+            width={changesWidth}
+            minWidth={`${PANEL_SIZES.changes.min}px max-lg:0px`}
+            // Over the thread, it stops at the sidebar.
+            maxWidth={
+              isWeb && !sidebarOverlay
+                ? `calc(100% - ${sidebarWidth}px)`
+                : "100%"
+            }
+            flexShrink={1}
             borderLeftWidth={1}
             borderLeftColor="hairline"
             backgroundColor="canvas">
+            <Splitter
+              panel="changes"
+              label="Resize changes"
+              size={changesWidth}
+              onSizeChange={setChangesWidth}
+            />
             <Changes
               thread={active}
               turnId={changesTurn}
-              onTurnChange={setChangesTurn}
+              target={changesTarget}
+              onTurnChange={turn => {
+                setChangesTurn(turn);
+                setChangesTarget(undefined);
+              }}
               onClose={() => setChangesOpen(false)}
             />
           </View>

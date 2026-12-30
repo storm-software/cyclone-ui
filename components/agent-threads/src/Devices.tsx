@@ -86,29 +86,39 @@ export const DevicesDialog = ({
                       {device.relay ? "Remote relay" : "Direct connection"}
                     </BodyText>
                   </View>
-                  <Tag
-                    size="sm"
-                    variant="secondary"
-                    circular={true}
-                    theme={status.theme}>
-                    <Tag.Text>{status.label}</Tag.Text>
-                  </Tag>
-                  {device.relay && onDeviceConnectedChange ? (
-                    <ActionButton
-                      aria-label={
-                        device.status === "offline"
-                          ? `Connect ${device.name}`
-                          : `Disconnect ${device.name}`
-                      }
-                      onAction={() =>
-                        onDeviceConnectedChange(
-                          device,
+                  <View
+                    // Phones have no room for both beside the name.
+                    flexDirection="row max-sm:column-reverse"
+                    alignItems="center max-sm:flex-end"
+                    gap="xl">
+                    {device.relay && onDeviceConnectedChange ? (
+                      <ActionButton
+                        aria-label={
                           device.status === "offline"
-                        )
-                      }>
-                      {device.status === "offline" ? "Connect" : "Disconnect"}
-                    </ActionButton>
-                  ) : null}
+                            ? `Connect ${device.name}`
+                            : `Disconnect ${device.name}`
+                        }
+                        onAction={() =>
+                          onDeviceConnectedChange(
+                            device,
+                            device.status === "offline"
+                          )
+                        }>
+                        {device.status === "offline" ? "Connect" : "Disconnect"}
+                      </ActionButton>
+                    ) : null}
+                    {/* Last, and as wide in every row, so the statuses line up
+                        whether or not a row has a button. */}
+                    <Tag
+                      size="sm"
+                      variant="secondary"
+                      circular={true}
+                      minWidth={104}
+                      justifyContent="center"
+                      theme={status.theme}>
+                      <Tag.Text>{status.label}</Tag.Text>
+                    </Tag>
+                  </View>
                 </View>
               );
             })}
@@ -118,28 +128,36 @@ export const DevicesDialog = ({
               </BodyText>
             ) : null}
             {code ? (
-              <View
-                role="status"
-                flexDirection="row"
-                alignItems="center"
-                gap="xl"
-                padding="2xl"
-                borderWidth={1}
-                borderColor="hairline"
-                borderRadius="md">
-                <View flex={1} minWidth={0} gap="xs">
-                  <BodyText size="xs" color="subtle">
-                    Enter this code on the other device
-                  </BodyText>
-                  <BodyText size="lg" color="primary" fontFamily="code">
+              <View role="status" gap="xl" marginTop="7xl">
+                <BodyText size="sm" color="subtle" textAlign="center">
+                  Enter this code on the other device
+                </BodyText>
+                <View
+                  position="relative"
+                  alignItems="center"
+                  justifyContent="center"
+                  paddingVertical="5xl"
+                  borderWidth={1}
+                  borderColor="hairline"
+                  borderRadius="md">
+                  <BodyText size="3xl" color="primary" fontFamily="code">
                     {code}
                   </BodyText>
+                  {/* Out of the row, so the code is centered in the box. */}
+                  <View
+                    position="absolute"
+                    top={0}
+                    bottom={0}
+                    right={13}
+                    justifyContent="center">
+                    <CopyButton value={code} aria-label="Copy code" />
+                  </View>
                 </View>
-                <CopyButton value={code} aria-label="Copy code" />
               </View>
             ) : onPairDevice ? (
               <ActionButton
-                alignSelf="flex-start"
+                variant="ghost"
+                alignSelf="center"
                 onAction={async () => setCode(await onPairDevice())}>
                 Pair a device
               </ActionButton>

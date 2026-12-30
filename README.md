@@ -50,6 +50,10 @@
 ## Table of Contents
 
 - [Quick Features](#quick-features)
+- [Theme Style](#theme-style)
+    - [Tokens](#tokens)
+    - [Shiki](#shiki)
+    - [Storybook](#storybook)
 - [Getting Started](#getting-started)
   - [Environment Configuration Help](#environment-configuration-help)
   - [Build](#build)
@@ -78,16 +82,55 @@
 
 # Quick Features
 
-<div align="center">
-<img src="./assets/showcase/components-dark.webp" width="94%" alt="A sample of Cyclone UI components in the dark theme: system status, OAuth consent, user profile, chat, notifications, charts, schedule, email, and form fields" />
-</div>
-
 - **195 component packages** for [Tamagui](https://tamagui.dev), for web and React Native: forms, overlays, layout, navigation, data display, charts, AI chat and agent output, text, and motion. Each has a [catalog page](./docs/design-system/components/index.md) with installation, usage, anatomy, examples, and props.
 - **Copy-and-own installs.** Like shadcn/ui, the [`cyclone-ui` CLI](./docs/packages/cli.md) copies component source into your project and adds the packages it needs.
 - **Design tokens and themes.** The token JSON in `packages/tokens/src/tokens` generates the Tamagui config, CSS variables, and six themes (light, dark, and their dimmed and high-contrast forms) with [Razorwind](https://github.com/storm-software/razorwind). See [Tokens](./docs/design-system/tokens/index.md).
 - **Fonts, icons, and illustrations.** The [Storm Sans and Storm Serif](./docs/design-system/fonts/index.md) font families, 585 animated [icons](./docs/design-system/icons/index.md), and 34 themed [illustrations](./docs/design-system/illustrations/index.md).
 - **Framework integrations** for [Next.js](./docs/packages/nextjs.md) and [Vite](./docs/packages/vite.md), with [Tailwind CSS](./docs/packages/guides/tailwind.md) interop.
 - **A Storybook** with the stories of every component ([`apps/storybook`](./apps/storybook/README.md)).
+
+# Theme Style
+
+Razorwind saves these demo screenshots when themes are generated. They show the six Cyclone UI themes on the token cards, the Shiki code samples, and the Storybook manager.
+
+### Tokens
+
+<table>
+  <tr>
+    <td align="center"><img src="./packages/tokens/src/tailwindcss/screenshots/INSTALL-light/tokens-light/card.png" alt="Cyclone UI (Light) — Card with a heading on a theme color" /><br /><sub>Light</sub></td>
+    <td align="center"><img src="./packages/tokens/src/tailwindcss/screenshots/INSTALL-light-dimmed/tokens-light-dimmed/card.png" alt="Cyclone UI (Light Dimmed) — Card with a heading on a theme color" /><br /><sub>Light Dimmed</sub></td>
+    <td align="center"><img src="./packages/tokens/src/tailwindcss/screenshots/INSTALL-light-high-contrast/tokens-light-high-contrast/card.png" alt="Cyclone UI (Light High Contrast) — Card with a heading on a theme color" /><br /><sub>Light High Contrast</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./packages/tokens/src/tailwindcss/screenshots/INSTALL-dark/tokens-dark/card.png" alt="Cyclone UI (Dark) — Card with a heading on a theme color" /><br /><sub>Dark</sub></td>
+    <td align="center"><img src="./packages/tokens/src/tailwindcss/screenshots/INSTALL-dark-dimmed/tokens-dark-dimmed/card.png" alt="Cyclone UI (Dark Dimmed) — Card with a heading on a theme color" /><br /><sub>Dark Dimmed</sub></td>
+    <td align="center"><img src="./packages/tokens/src/tailwindcss/screenshots/INSTALL-dark-high-contrast/tokens-dark-high-contrast/card.png" alt="Cyclone UI (Dark High Contrast) — Card with a heading on a theme color" /><br /><sub>Dark High Contrast</sub></td>
+  </tr>
+</table>
+
+### Shiki
+
+<table>
+  <tr>
+    <td align="center"><img src="./packages/shiki/src/light/screenshots/theme/typescript.png" alt="Cyclone Light — TypeScript with comments and strings" /><br /><sub>Light</sub></td>
+    <td align="center"><img src="./packages/shiki/src/light-dimmed/screenshots/theme/typescript.png" alt="Cyclone Light Dimmed — TypeScript with comments and strings" /><br /><sub>Light Dimmed</sub></td>
+    <td align="center"><img src="./packages/shiki/src/light-high-contrast/screenshots/theme/typescript.png" alt="Cyclone Light High Contrast — TypeScript with comments and strings" /><br /><sub>Light High Contrast</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./packages/shiki/src/dark/screenshots/theme/typescript.png" alt="Cyclone Dark — TypeScript with comments and strings" /><br /><sub>Dark</sub></td>
+    <td align="center"><img src="./packages/shiki/src/dark-dimmed/screenshots/theme/typescript.png" alt="Cyclone Dark Dimmed — TypeScript with comments and strings" /><br /><sub>Dark Dimmed</sub></td>
+    <td align="center"><img src="./packages/shiki/src/dark-high-contrast/screenshots/theme/typescript.png" alt="Cyclone Dark High Contrast — TypeScript with comments and strings" /><br /><sub>Dark High Contrast</sub></td>
+  </tr>
+</table>
+
+### Storybook
+
+<table>
+  <tr>
+    <td align="center"><img src="./apps/storybook/src/screenshots/light/manager.png" alt="Light — Storybook sidebar and toolbar with a story open" /><br /><sub>Light</sub></td>
+    <td align="center"><img src="./apps/storybook/src/screenshots/dark/manager.png" alt="Dark — Storybook sidebar and toolbar with a story open" /><br /><sub>Dark</sub></td>
+  </tr>
+</table>
 
 # Getting Started
 

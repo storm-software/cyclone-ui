@@ -71,7 +71,7 @@ A `NavigationSidebar` block for app and docs navigation: a workspace switcher, a
 - `Item` is a link with `href`, or a button without it. It takes an optional `icon`, `end` content such as a count, and `active` and `disabled` states.
 - `Folder` expands to show nested items. `defaultOpen` opens it on mount.
 - `Account` shows the signed-in user, with initials or an `avatar`.
-- Fills its container. `bordered` makes it a rounded card. For collapse, resize or a mobile overlay, put it in `Page.SideNav` or `DocsPage.SideNav`.
+- Fills its container. `bordered` makes it a rounded card, and `compact` about halves its padding and gaps. For collapse, resize or a mobile overlay, put it in `Page.SideNav` or `DocsPage.SideNav`.
 
 ## Installing
 

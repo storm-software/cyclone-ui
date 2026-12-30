@@ -132,6 +132,7 @@ The examples are the stories in [`NavigationSidebar.stories.tsx`](../../../compo
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `bordered` | `boolean` | `false` | Makes the sidebar a rounded card with a `surface` background, a `hairline` border, and hidden overflow. |
+| `compact` | `boolean` | `false` | About halves the padding and gaps of the header, body, groups, items, folders, and footer, for a dense list. |
 | `aria-label` | `string` | - | The accessible name of the navigation landmark. |
 | `render` | element name | `"nav"` | The element to render. Set `"div"` inside a parent that is already a navigation landmark, such as `Page.SideNav`. |
 

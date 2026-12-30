@@ -39,7 +39,14 @@ import { Trace } from "@cyclone-ui/trace";
 import type { TamaguiElement } from "@tamagui/core";
 import { View, withStaticProperties } from "@tamagui/core";
 import type { ReactNode } from "react";
-import { forwardRef, isValidElement } from "react";
+import {
+  Children,
+  createContext,
+  forwardRef,
+  Fragment,
+  isValidElement,
+  use
+} from "react";
 
 export type { ToolApproval, ToolState };
 
@@ -132,16 +139,61 @@ export const getStatusBadge = (status: ToolState) => {
 
 export type ToolProps = TraceCollapsibleProps;
 
+const hasOutput = ({
+  output,
+  errorText
+}: Pick<ToolOutputProps, "output" | "errorText">) =>
+  Boolean(errorText) || (output != null && output !== "");
+
+/** Whether a tool's children show nothing when the line opens. */
+// ponytail: reads the JSX inside the tool, so a custom component counts as
+// something to show even when it renders nothing.
+const isEmpty = (children: ReactNode): boolean =>
+  Children.toArray(children).every(child => {
+    if (
+      !isValidElement<
+        ToolInputProps & ToolOutputProps & { children?: ReactNode }
+      >(child)
+    ) {
+      return false;
+    }
+    const { type, props } = child;
+    if (type === ToolHeader) return true;
+    if (type === ToolInput) return props.input === undefined;
+    if (type === ToolOutput) return !hasOutput(props);
+
+    return (
+      (type === ToolContent || type === Fragment) &&
+      isEmpty(props.children)
+    );
+  });
+
+/** Whether the nearest `Tool` has nothing to open. */
+const ToolEmptyContext = createContext(false);
+
 /**
  * A tool call: a line that opens to its input and output. Put a
- * `Tool.Header` and a `Tool.Content` inside it.
+ * `Tool.Header` and a `Tool.Content` inside it. While there is no input or
+ * output to show, it is a plain line without a chevron.
  */
 const ToolRoot = forwardRef<TamaguiElement, ToolProps>(
-  (props, forwardedRef) => (
-    <Trace>
-      <Trace.Collapsible ref={forwardedRef} {...props} />
-    </Trace>
-  )
+  ({ children, ...props }, forwardedRef) => {
+    const empty = isEmpty(children);
+
+    return (
+      <ToolEmptyContext value={empty}>
+        {empty ? (
+          <Trace ref={forwardedRef}>{children}</Trace>
+        ) : (
+          <Trace>
+            <Trace.Collapsible ref={forwardedRef} {...props}>
+              {children}
+            </Trace.Collapsible>
+          </Trace>
+        )}
+      </ToolEmptyContext>
+    );
+  }
 );
 
 ToolRoot.displayName = "Tool";
@@ -162,7 +214,7 @@ export type ToolHeaderProps = Omit<TraceCollapsibleTriggerProps, "type"> &
 
 /**
  * The line: an icon and "Running …", "Ran …", "Failed to run …" or
- * "Denied …" for the part's state, and a chevron. Children follow the title,
+ * "Denied …" for the part's state, and a chevron if it opens. Children follow the title,
  * such as a `Trace.Description`.
  */
 const ToolHeader = forwardRef<TamaguiElement, ToolHeaderProps>(
@@ -184,15 +236,24 @@ const ToolHeader = forwardRef<TamaguiElement, ToolHeaderProps>(
     const line = getToolLine(state, { approval, preliminary, isStreaming });
     const name = title ?? (type === "dynamic-tool" ? toolName : type?.slice(5));
 
-    return (
+    const empty = use(ToolEmptyContext);
+    const content = (
+      <>
+        <Trace.Icon>{icon ?? line.icon}</Trace.Icon>
+        <Trace.Title>
+          {line.verb} {name}
+        </Trace.Title>
+        {children}
+      </>
+    );
+
+    return empty ? (
+      <Trace.Line ref={forwardedRef} status={line.status}>
+        {content}
+      </Trace.Line>
+    ) : (
       <Trace.Collapsible.Trigger ref={forwardedRef} {...props}>
-        <Trace.Line status={line.status}>
-          <Trace.Icon>{icon ?? line.icon}</Trace.Icon>
-          <Trace.Title>
-            {line.verb} {name}
-          </Trace.Title>
-          {children}
-        </Trace.Line>
+        <Trace.Line status={line.status}>{content}</Trace.Line>
       </Trace.Collapsible.Trigger>
     );
   }
@@ -203,7 +264,14 @@ ToolHeader.displayName = "Tool.Header";
 export type ToolContentProps = TraceCollapsibleContentProps;
 
 /** The call's detail, indented under the line: its input and output. */
-const ToolContent = Trace.Collapsible.Content;
+const ToolContent = forwardRef<TamaguiElement, ToolContentProps>(
+  (props, forwardedRef) =>
+    use(ToolEmptyContext) ? null : (
+      <Trace.Collapsible.Content ref={forwardedRef} {...props} />
+    )
+);
+
+ToolContent.displayName = "Tool.Content";
 
 type ToolCodeProps = Omit<CodeBlockProps, "children"> & {
   /** The small label above the code. Pass `""` for none. */
@@ -283,7 +351,7 @@ const ToolOutput = forwardRef<TamaguiElement, ToolOutputProps>(
         </ToolCode>
       );
     }
-    if (output == null) return null;
+    if (!hasOutput({ output })) return null;
     if (isValidElement(output)) return output;
 
     return (

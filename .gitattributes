@@ -80,10 +80,12 @@ pnpm-lock.yaml linguist-generated=true
 /packages/stylelint-plugin/src/INSTALL.md merge=razorwind linguist-generated=true
 /packages/shiki/src/*/theme.json merge=razorwind linguist-generated=true
 /packages/shiki/src/*/INSTALL.md merge=razorwind linguist-generated=true
+/packages/shiki/src/*/screenshots/** merge=razorwind linguist-generated=true
 /maps/styles/__generated__/** merge=razorwind linguist-generated=true
 /docs/themes/** merge=razorwind linguist-generated=true
 /docs/llms/** merge=razorwind linguist-generated=true
 /apps/storybook/src/INSTALL.md merge=razorwind linguist-generated=true
+/apps/storybook/src/screenshots/** merge=razorwind linguist-generated=true
 /apps/storybook/src/Tokens.mdx merge=razorwind linguist-generated=true
 /apps/storybook/src/Colors.mdx merge=razorwind linguist-generated=true
 /apps/storybook/src/Typography.mdx merge=razorwind linguist-generated=true

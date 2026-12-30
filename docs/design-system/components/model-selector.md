@@ -173,7 +173,7 @@ The examples are the stories in [`ModelSelector.stories.tsx`](../../../component
 
 ### ModelSelector.Trigger
 
-`ModelSelector.Trigger` accepts the [`Button`](./button.md) props. It is a `ghost` button of size `sm` that doesn't grow in a row.
+`ModelSelector.Trigger` accepts the [`Button`](./button.md) props. It is a `ghost` button of size `sm` that doesn't grow in a row. It doesn't shrink either, unless you pass `flexShrink={1}` and a `minWidth`: then the selected option's text is cut short with an ellipsis.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

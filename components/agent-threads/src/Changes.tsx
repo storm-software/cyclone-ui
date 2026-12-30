@@ -33,8 +33,10 @@ import { ModelSelector } from "@cyclone-ui/model-selector";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import { TextArea } from "@cyclone-ui/text-area";
 import { Trace } from "@cyclone-ui/trace";
-import { useEvent, View } from "@tamagui/core";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import type { TamaguiElement } from "@tamagui/core";
+import { isWeb, useEvent, View } from "@tamagui/core";
+import type { RefObject } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActionButton,
   ChangeCount,
@@ -114,14 +116,50 @@ const STATUS_LABELS = {
   renamed: "Renamed"
 } as const;
 
+/** A file to show in the panel. */
+export interface ChangesTarget {
+  path: string;
+}
+
+// The room above a file that is scrolled to.
+const TARGET_GAP = 16;
+
 // Longer diffs start folded, which keeps the panel quick.
 const MAX_OPEN_LINES = 400;
 
-const FileChange = ({ change }: { change: AgentThreadFileChange }) => {
+const FileChange = ({
+  change,
+  target,
+  scrollRef
+}: {
+  change: AgentThreadFileChange;
+  /** Unfolds the file and scrolls to it, each time this is another object. */
+  target?: ChangesTarget;
+  scrollRef: RefObject<TamaguiElement | null>;
+}) => {
   const { path, previousPath, status = "modified", patch } = change;
   const [open, setOpen] = useState(
-    change.additions + change.deletions <= MAX_OPEN_LINES
+    Boolean(target) || change.additions + change.deletions <= MAX_OPEN_LINES
   );
+  const [lastTarget, setLastTarget] = useState(target);
+  if (target !== lastTarget) {
+    setLastTarget(target);
+    if (target) setOpen(true);
+  }
+  const ref = useRef<TamaguiElement>(null);
+  useEffect(() => {
+    // ponytail: native only opens the panel; measure the file to scroll there.
+    if (!isWeb || !target) return;
+    const scroller = scrollRef.current as HTMLElement | null;
+    const file = ref.current as HTMLElement | null;
+    // Not `scrollIntoView`, which would scroll the page too.
+    if (scroller && file) {
+      scroller.scrollTop +=
+        file.getBoundingClientRect().top -
+        scroller.getBoundingClientRect().top -
+        TARGET_GAP;
+    }
+  }, [scrollRef, target]);
   const line = (
     <Trace.Line>
       <Trace.Title color="primary">{path}</Trace.Title>
@@ -134,15 +172,19 @@ const FileChange = ({ change }: { change: AgentThreadFileChange }) => {
     </Trace.Line>
   );
 
-  return patch ? (
-    <Trace.Collapsible open={open} onOpenChange={setOpen}>
-      <Trace.Collapsible.Trigger>{line}</Trace.Collapsible.Trigger>
-      <Trace.Collapsible.Content>
-        {open ? <Patch path={path} patch={patch} /> : null}
-      </Trace.Collapsible.Content>
-    </Trace.Collapsible>
-  ) : (
-    line
+  return (
+    <View ref={ref} minWidth={0}>
+      {patch ? (
+        <Trace.Collapsible open={open} onOpenChange={setOpen}>
+          <Trace.Collapsible.Trigger>{line}</Trace.Collapsible.Trigger>
+          <Trace.Collapsible.Content>
+            {open ? <Patch path={path} patch={patch} /> : null}
+          </Trace.Collapsible.Content>
+        </Trace.Collapsible>
+      ) : (
+        line
+      )}
+    </View>
   );
 };
 
@@ -263,15 +305,19 @@ const ALL_CHANGES = "\0all";
 export const Changes = ({
   thread,
   turnId,
+  target,
   onTurnChange,
   onClose
 }: {
   thread: AgentThread;
   /** The turn to show. The whole branch when missing. */
   turnId?: string;
+  /** The file to scroll to. */
+  target?: ChangesTarget;
   onTurnChange: (turn: string | undefined) => void;
   onClose: () => void;
 }) => {
+  const scrollRef = useRef<TamaguiElement>(null);
   // The open turn stays, also when its changes turn out to be none.
   const turns = thread.turns.filter(
     item => hasChanges(item) || (item.changes && item.id === turnId)
@@ -324,6 +370,7 @@ export const Changes = ({
         ) : null}
       </View>
       <ScrollView
+        ref={scrollRef as never}
         size="lg"
         flex={1}
         minHeight={0}
@@ -337,6 +384,8 @@ export const Changes = ({
                 // Folds and opens anew for each turn.
                 key={`${turn?.id ?? ""}:${change.path}`}
                 change={change}
+                target={target?.path === change.path ? target : undefined}
+                scrollRef={scrollRef}
               />
             ))
           ) : turn && !turn.changes ? (

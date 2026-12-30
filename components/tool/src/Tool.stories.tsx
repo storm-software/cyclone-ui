@@ -124,8 +124,12 @@ export const States: Story = {
       "Failed to run pnpm lint",
       "Waiting to run git push"
     ]) {
-      await expect(canvas.getByRole("button", { name })).toBeVisible();
+      await expect(canvas.getByText(name)).toBeVisible();
     }
+    // Only the calls with an output or an error open.
+    await expect(
+      canvas.getAllByRole("button").map(button => button.textContent?.trim())
+    ).toEqual(["Ran git status --short", "Failed to run pnpm dev"]);
 
     const failed = canvas.getByRole("button", {
       name: "Failed to run pnpm dev"
@@ -178,6 +182,26 @@ export const InputAndOutput: Story = {
     await userEvent.keyboard(" ");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await userEvent.keyboard(" ");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  }
+};
+
+/** A call that waits for approval opens to its input. Its chevron is as faint as its title. */
+export const WaitingWithInput: Story = {
+  render: () => (
+    <Tool>
+      <Tool.Header type={SEARCH.type} state="approval-requested" />
+      <Tool.Content>
+        <Tool.Input input={SEARCH.input} />
+        <Tool.Output output={undefined} errorText={undefined} />
+      </Tool.Content>
+    </Tool>
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("button", {
+      name: "Waiting to run searchDocs"
+    });
+    await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
   }
 };
@@ -237,7 +261,7 @@ export const Streaming: Story = {
     const canvas = within(canvasElement);
 
     await expect(
-      canvas.getByRole("button", { name: "Running node --version" })
+      canvas.getByText("Running node --version")
     ).toBeVisible();
     await waitFor(
       async () =>
@@ -311,11 +335,11 @@ export const Approval: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: "Approve" }));
     await expect(
-      canvas.getByRole("button", { name: "Running rm -rf dist" })
+      canvas.getByText("Running rm -rf dist")
     ).toBeVisible();
     await waitFor(async () =>
       expect(
-        canvas.getByRole("button", { name: "Ran rm -rf dist" })
+        canvas.getByText("Ran rm -rf dist")
       ).toBeVisible()
     );
   }
@@ -328,7 +352,7 @@ export const ApprovalDenied: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: "Deny" }));
     await expect(
-      canvas.getByRole("button", { name: "Denied rm -rf dist" })
+      canvas.getByText("Denied rm -rf dist")
     ).toBeVisible();
   }
 };

@@ -107,7 +107,7 @@ Also accepts the props of a Tamagui `XStack`.
 | `playground` | `boolean` | `true` | Show a "Try it" button that sends queries and mutations to `endpoint`. |
 | `depth` | `number` | `2` | How many object levels the example selection goes. |
 
-`GraphQLSignature` (`kind`, `signature`, `deprecated`, and `children` for extra actions), `GraphQLKindLabel`, `GraphQLTypeFields` (`introspection`, `type`, `id`) and `GraphQLPlayground` (`endpoint`, `title`, `query`, `variables`) are exported for custom layouts.
+`GraphQLSignature` (`kind`, `signature`, `deprecated`, and `children` for extra actions), `GraphQLKindLabel`, `GraphQLTypeFields` (`introspection`, `type`, `id`) and `GraphQLPlayground` (`endpoint`, `title`, `description`, `deprecated`, `deprecationReason`, `query`, `variables`) are exported for custom layouts.
 
 ## Behavior
 

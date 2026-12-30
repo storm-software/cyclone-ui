@@ -25,7 +25,7 @@ import type { GetProps } from "@tamagui/core";
 import { createStyledHOC, styled, View } from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "react-native";
 import { isScrolledToEnd } from "./utilities";
 
@@ -35,6 +35,8 @@ const RAIL_LEFT = 9;
 const LABEL_GAP = 24;
 const RAIL_CURVE_RADIUS = 8;
 const ACTIVE_MARKER_SIZE = 7;
+// The open floating panel; leaves a gap at both sides of a narrow phone.
+const FLOATING_WIDTH = "min(300px, calc(100vw - 48px))";
 const MOTION_DURATION = 240;
 const MOTION_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -43,6 +45,8 @@ const TABLE_OF_CONTENTS_MOTION = `
 .table-of-contents-panel { display: grid !important; grid-template-rows: 0fr; min-height: 0 !important; transition: grid-template-rows ${MOTION_DURATION}ms ${MOTION_EASING}; }
 .table-of-contents-panel[data-open="true"] { grid-template-rows: 1fr; }
 .table-of-contents-panel-clip { min-height: 0 !important; overflow: hidden !important; }
+.table-of-contents-panel[data-floating="true"] { width: 0; transition: grid-template-rows ${MOTION_DURATION}ms ${MOTION_EASING}, width ${MOTION_DURATION}ms ${MOTION_EASING}; }
+.table-of-contents-panel[data-floating="true"][data-open="true"] { width: ${FLOATING_WIDTH}; }
 .table-of-contents-heading { background-color: transparent !important; color: var(--subtle); transition: background-color 160ms ease, color 160ms ease; }
 @media (hover: hover) {
   .table-of-contents-heading:hover { color: var(--subtle-hovered); }
@@ -108,7 +112,21 @@ interface BrowserWindow {
   ) => void;
 }
 
+interface FloatingRoot {
+  contains: (target: unknown) => boolean;
+  querySelector: (selector: string) => { focus: () => void } | null;
+}
+
 interface BrowserDocument {
+  activeElement: unknown;
+  addEventListener: (
+    type: "pointerdown" | "keydown",
+    listener: (event: { target?: unknown; key?: string }) => void
+  ) => void;
+  removeEventListener: (
+    type: "pointerdown" | "keydown",
+    listener: (event: { target?: unknown; key?: string }) => void
+  ) => void;
   getElementById: (id: string) => BrowserElement | null;
   scrollingElement: ScrollMetrics | null;
 }
@@ -153,7 +171,33 @@ const TableOfContentsFrame = styled(YStack, {
   render: "nav",
   width: "100%",
   minWidth: 240,
-  maxWidth: 360
+  maxWidth: 360,
+
+  variants: {
+    /**
+     * Shows a button in the bottom right corner of the page, closed by default,
+     * that opens the links upward over the page.
+     */
+    floating: {
+      true: {
+        position: "fixed",
+        right: 16,
+        bottom: 16,
+        zIndex: "40",
+        // The heading stays first in the DOM and the tab order, below the links.
+        flexDirection: "column-reverse",
+        width: "auto",
+        minWidth: 0,
+        borderWidth: 1,
+        borderColor: "hairline",
+        borderRadius: "xl",
+        boxShadow: "color-shadow-resting-raised",
+        backgroundColor: "floating/70",
+        backdropFilter: "blur(12px)",
+        transition: "160ms"
+      }
+    }
+  } as const
 });
 
 const TableOfContentsHeading = styled(XStack, {
@@ -648,6 +692,7 @@ export const TableOfContents = createStyledHOC(
     {
       items,
       children = "On this page",
+      floating = false,
       ...props
     }: GetProps<typeof TableOfContentsFrame> & TableOfContentsExtraProps,
     forwardedRef
@@ -656,7 +701,8 @@ export const TableOfContents = createStyledHOC(
     const { activeIndex, scrolledToEnd, setActiveUrl } =
       useActiveTableOfContentsItem(items);
     const prefersReducedMotion = usePrefersReducedMotion();
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(!floating);
+    const panelRef = useRef<{ parentElement: FloatingRoot | null }>(null);
     const minDepth = items.length ? Math.min(...items.map(getItemDepth)) : 0;
     const activePathIndexes = useMemo(() => {
       const result = new Set([activeIndex]);
@@ -674,24 +720,69 @@ export const TableOfContents = createStyledHOC(
       return result;
     }, [activeIndex, items, minDepth]);
 
+    // The floating panel covers the page, so a press outside or Escape closes it.
+    useEffect(() => {
+      const browserDocument = getBrowserGlobals().document;
+      if (
+        Platform.OS !== "web" ||
+        !floating ||
+        !expanded ||
+        !browserDocument
+      ) {
+        return;
+      }
+
+      const handlePointerDown = (event: { target?: unknown }) => {
+        if (!panelRef.current?.parentElement?.contains(event.target)) {
+          setExpanded(false);
+        }
+      };
+      const handleKeyDown = (event: { key?: string }) => {
+        if (event.key !== "Escape") return;
+
+        // Focus inside the closing links moves back to the button.
+        const root = panelRef.current?.parentElement;
+        if (root?.contains(browserDocument.activeElement)) {
+          root.querySelector("button")?.focus();
+        }
+        setExpanded(false);
+      };
+      browserDocument.addEventListener("pointerdown", handlePointerDown);
+      browserDocument.addEventListener("keydown", handleKeyDown);
+
+      return () => {
+        browserDocument.removeEventListener("pointerdown", handlePointerDown);
+        browserDocument.removeEventListener("keydown", handleKeyDown);
+      };
+    }, [expanded, floating]);
+
     if (items.length === 0) return null;
 
     return (
       <TableOfContentsFrame
         ref={forwardedRef}
         aria-label="Table of contents"
+        floating={floating}
+        {...(floating && {
+          // More opaque under the links; brightens on hover while closed. The
+          // light theme's hovered surface is darker, so only dark uses it.
+          backgroundColor: expanded
+            ? "floating/90"
+            : "floating/70 hover:floating/100 dark:hover:floating-hovered/95"
+        })}
         {...props}>
         <TableOfContentsHeading
           group="tableOfContentsHeading"
           // A styled stack does not type `type`; a button defaults to submit.
           {...({ type: "button" } as object)}
           className="table-of-contents-heading"
+          {...(floating && { paddingHorizontal: "4xl", minHeight: 44 })}
           aria-expanded={expanded}
           aria-label={
             expanded ? "Collapse table of contents" : "Expand table of contents"
           }
           onPress={() => setExpanded(current => !current)}>
-          {expanded ? (
+          {expanded || floating ? (
             <List aria-hidden={true} color="currentColor" size="5xl" animated={true} />
           ) : (
             <MenuUnfoldRight
@@ -709,16 +800,28 @@ export const TableOfContents = createStyledHOC(
         ) : null}
         {Platform.OS === "web" || expanded ? (
           <View
+            ref={panelRef as never}
             className="table-of-contents-panel"
+            data-floating={floating ? "true" : undefined}
             data-open={expanded ? "true" : undefined}
-            width="100%">
+            {...(!floating && { width: "100%" })}>
             <View
               className="table-of-contents-panel-clip"
               width="100%"
               pointerEvents={expanded ? "auto" : "none"}
               {...{ inert: !expanded }}
               aria-hidden={expanded ? undefined : true}>
-              <TableOfContentsItems marginTop="3xl">
+              <TableOfContentsItems
+                {...(floating
+                  ? {
+                      // Fixed, so the labels don't rewrap as the panel widens.
+                      width: FLOATING_WIDTH,
+                      maxHeight: "min(60vh, 480px)",
+                      overflowY: "auto",
+                      paddingTop: "xl",
+                      paddingHorizontal: "4xl"
+                    }
+                  : { marginTop: "3xl" })}>
                 <TableOfContentsRail
                   items={items}
                   activeIndex={activeIndex}
@@ -742,7 +845,10 @@ export const TableOfContents = createStyledHOC(
                           paddingLeft={
                             RAIL_LEFT + depth * LEVEL_INDENT + LABEL_GAP
                           }
-                          onPress={() => setActiveUrl(item.url)}>
+                          onPress={() => {
+                            setActiveUrl(item.url);
+                            if (floating) setExpanded(false);
+                          }}>
                           <TableOfContentsLinkText
                             active={activePathIndexes.has(index)}
                             reducedMotion={prefersReducedMotion}>

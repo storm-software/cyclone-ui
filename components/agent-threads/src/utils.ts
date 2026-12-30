@@ -19,6 +19,7 @@
 import type { PromptInputFile } from "@cyclone-ui/prompt-input";
 import type {
   AgentThread,
+  AgentThreadFileChange,
   AgentThreadsAgent,
   AgentThreadSchedule,
   AgentThreadsCompletionRequest,
@@ -186,6 +187,54 @@ export const getAssistantName = (
 /** Whether a turn changed files, also when they aren't loaded yet. */
 export const hasChanges = (turn: AgentThreadTurn) =>
   turn.changes ? turn.changes.length > 0 : Boolean(turn.hasChanges);
+
+/** A file changed in a thread, and the turn whose diff shows it. */
+export interface AgentThreadChangedFile {
+  change: AgentThreadFileChange;
+  /** Missing when the branch's changes show it. */
+  turnId?: string;
+}
+
+/**
+ * The files a thread's turns changed. They come from the branch's changes,
+ * without the files no turn touched, or else from the turns: each file as its
+ * latest turn left it, with the lines of all turns counted.
+ */
+export const getChangedFiles = (
+  thread: AgentThread
+): AgentThreadChangedFile[] => {
+  const files = new Map<string, AgentThreadChangedFile>();
+  for (const turn of thread.turns) {
+    for (const change of turn.changes ?? []) {
+      const before =
+        files.get(change.path) ??
+        (change.previousPath ? files.get(change.previousPath) : undefined);
+      if (change.previousPath) files.delete(change.previousPath);
+      files.set(change.path, {
+        turnId: turn.id,
+        change: {
+          ...change,
+          additions: change.additions + (before?.change.additions ?? 0),
+          deletions: change.deletions + (before?.change.deletions ?? 0)
+        }
+      });
+    }
+  }
+  const branch = thread.git?.changes;
+  if (!branch) return [...files.values()];
+  if (!thread.turns.some(hasChanges)) return [];
+  // Turns that aren't loaded yet can have changed any of the branch's files.
+  const partial = thread.turns.some(turn => !turn.changes && turn.hasChanges);
+
+  return branch
+    .filter(
+      ({ path, previousPath }) =>
+        partial ||
+        files.has(path) ||
+        (previousPath !== undefined && files.has(previousPath))
+    )
+    .map(change => ({ change }));
+};
 
 /** The times the menu offers to snooze a thread until. */
 export const getSnoozeOptions = (now = new Date()) => {

@@ -74,6 +74,7 @@ A `Context` meter for AI chat inputs: how much of the model's context window the
 - `cost` (in US dollars) adds a total cost row. No pricing data is bundled.
 - Opens on hover, keyboard focus and press, so it works with a mouse, a keyboard and a touch screen. On small screens the card is a bottom sheet.
 - The card never takes focus, so hovering it while typing keeps the caret in place.
+- `CacheStatus` shows beside it whether the prompt cache is still warm: the minutes left, a menu with the costs, **Keep warm**, **Compact** and **Handoff**, and what a new message costs once it is cold.
 - The parts compose for custom cards, and `useContextValue()` reads the usage.
 
 ## Installation

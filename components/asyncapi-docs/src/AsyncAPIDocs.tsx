@@ -35,7 +35,11 @@ import {
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { Link } from "@cyclone-ui/link";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
-import { CodeTag, ContentTypeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
+import {
+  CodeTag,
+  ContentTypeTag,
+  DataColorTag
+} from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
   ApiDocsColumns,
   apiSectionId,
@@ -101,7 +105,7 @@ const formatSample = (value: unknown) =>
 const AuthRow = ({ auth }: { auth: AsyncAPIAuthRequirement }) => (
   <YStack gap="md" paddingHorizontal="3xl" paddingVertical="2xl">
     <XStack alignItems="center" flexWrap="wrap" gap="xl">
-      <CodeTag>{auth.location}</CodeTag>
+      <DataColorTag>{auth.location}</DataColorTag>
       <InlineCodeText
         size="sm"
         color="subtle"
@@ -169,10 +173,10 @@ export const AsyncAPIMessageView = ({
               href={link}
               textDecorationLine="none"
               aria-label={`${messageId} message`}>
-              <CodeTag>{messageId}</CodeTag>
+              <DataColorTag>{messageId}</DataColorTag>
             </Link>
           ) : (
-            <CodeTag>{messageId}</CodeTag>
+            <DataColorTag>{messageId}</DataColorTag>
           )}
           {message.contentType ? (
             <ContentTypeTag>{message.contentType}</ContentTypeTag>
@@ -600,7 +604,7 @@ const AsyncAPIDocsImpl = ({
                       {document.info.title}
                     </HeadingTitleText>
                   </DocsHeading>
-                  <CodeTag>{`v${document.info.version}`}</CodeTag>
+                  <CodeTag theme="brand">{`v${document.info.version}`}</CodeTag>
                 </XStack>
                 <DownloadSpecButton
                   spec={document}

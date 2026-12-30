@@ -223,7 +223,15 @@ export const Searchable: Story = {
     await document.findByRole("listbox");
     if (inSheet) {
       const sheetSearch = await document.findByLabelText("Search options");
-      await waitFor(() => expect(sheetSearch).toHaveFocus());
+      // Focus moves into the sheet, but not to its search input, which would
+      // open the on-screen keyboard.
+      await waitFor(() =>
+        expect(canvasElement.ownerDocument.activeElement).toHaveAttribute(
+          "role",
+          "dialog"
+        )
+      );
+      await userEvent.click(sheetSearch);
       await userEvent.keyboard("berry");
       await waitFor(() => expect(optionNames()).toEqual(berries));
 

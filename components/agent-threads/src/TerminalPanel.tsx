@@ -18,8 +18,7 @@
 
 "use client";
 
-import { BodyText } from "@cyclone-ui/body-text";
-import { Close } from "@cyclone-ui/icons";
+import { Close, ConsoleLine } from "@cyclone-ui/icons";
 import { InputValue } from "@cyclone-ui/input/InputValue";
 import { useKeyboardOverlap } from "@cyclone-ui/prompt-input";
 import { ScrollView, useNativeFollowEnd } from "@cyclone-ui/scroll-view";
@@ -32,12 +31,14 @@ import {
   ActionButton,
   IconButton,
   PaneHeader,
+  PANEL_SIZES,
   PaneTitle,
+  ThemedIcon,
   useAgentThreads
 } from "./parts";
+import { Splitter } from "./Splitter";
 import type { AgentThread } from "./types";
 
-const TERMINAL_HEIGHT = 280;
 const NO_COMMANDS: NonNullable<AgentThread["terminal"]> = [];
 
 /**
@@ -46,9 +47,13 @@ const NO_COMMANDS: NonNullable<AgentThread["terminal"]> = [];
  */
 export const TerminalPanel = ({
   thread,
+  height,
+  onHeightChange,
   onClose
 }: {
   thread: AgentThread;
+  height: number;
+  onHeightChange: (height: number) => void;
   onClose: () => void;
 }) => {
   const { props, run } = useAgentThreads();
@@ -118,9 +123,13 @@ export const TerminalPanel = ({
       ref={rootRef}
       role="region"
       aria-label="Terminal"
-      height={TERMINAL_HEIGHT}
-      maxHeight="50%"
-      flexShrink={0}
+      // Positions its splitter.
+      position="relative"
+      height={height}
+      // Gives way to the messages, down to its least height.
+      {...(isWeb
+        ? { minHeight: PANEL_SIZES.terminal.min, flexShrink: 1 }
+        : { maxHeight: "50%", flexShrink: 0 })}
       borderTopWidth={1}
       borderTopColor="hairline"
       // Not a transform: gaining one moves the input to another native parent,
@@ -128,6 +137,12 @@ export const TerminalPanel = ({
       {...(focused && keyboardOverlap > 0
         ? { top: -keyboardOverlap, backgroundColor: "canvas" }
         : {})}>
+      <Splitter
+        panel="terminal"
+        label="Resize terminal"
+        size={height}
+        onSizeChange={onHeightChange}
+      />
       <PaneHeader minHeight={44}>
         <PaneTitle>Terminal</PaneTitle>
         {running ? (
@@ -163,12 +178,13 @@ export const TerminalPanel = ({
         flexDirection="row"
         alignItems="center"
         flexShrink={0}
+        height={52}
         paddingLeft="3xl"
         borderTopWidth={1}
         borderTopColor="hairline focus-within:primary">
-        <BodyText aria-hidden={true} fontFamily="code" color="subtle">
-          {running ? ">" : "$"}
-        </BodyText>
+        <ThemedIcon size={20}>
+          <ConsoleLine animated={false} />
+        </ThemedIcon>
         <InputValue
           aria-label={running ? `Input for ${last.command}` : "Command"}
           placeholder={running ? "Type to answer the command" : "Run a command"}
@@ -176,7 +192,6 @@ export const TerminalPanel = ({
           fontFamily="code"
           autoCapitalize="none"
           spellCheck={false}
-          paddingVertical="xl"
           value={text}
           onChange={(event: CustomEvent<string>) => setText(event.detail)}
           {...(isWeb

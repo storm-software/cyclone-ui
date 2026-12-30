@@ -88,8 +88,9 @@ const ThreadRow = ({
     <View
       flexDirection="row"
       alignItems="center"
+      group={"thread" as never}
+      position="relative"
       borderRadius="md"
-      paddingRight="md"
       backgroundColor={
         active ? "floating-active" : "transparent hover:floating-hovered"
       }>
@@ -103,9 +104,10 @@ const ThreadRow = ({
         alignItems="stretch"
         flex={1}
         minWidth={0}
-        gap="lg"
-        paddingVertical="lg"
-        paddingHorizontal="xl"
+        gap="md"
+        // Lines up with the compact sidebar's labels and items.
+        paddingVertical={5}
+        paddingHorizontal={9}
         borderWidth={0}
         borderRadius="md"
         backgroundColor="transparent"
@@ -145,7 +147,10 @@ const ThreadRow = ({
           </BodyText>
         </View>
       </View>
-      <ThreadMenu thread={thread} />
+      <ThreadMenu
+        thread={thread}
+        over={active ? "floating-active" : "floating-hovered"}
+      />
     </View>
   );
 };
@@ -162,8 +167,15 @@ export const Sidebar = ({
   schedulesOpen: boolean;
   onOpenDevices: () => void;
 }) => {
-  const { props, now, open } = useAgentThreads();
-  const { threads, projects, schedules, devices, onCreateThread } = props;
+  const { props, now, open, run } = useAgentThreads();
+  const {
+    threads,
+    projects,
+    schedules,
+    devices,
+    sidebarButtons,
+    onCreateThread
+  } = props;
   const [query, setQuery] = useState("");
   const search = query.trim().toLocaleLowerCase();
   const found = search
@@ -180,11 +192,12 @@ export const Sidebar = ({
   const offline = devices?.filter(device => device.status !== "online").length;
 
   return (
-    <NavigationSidebar aria-label="Threads">
-      <NavigationSidebar.Header gap="4xl">
+    <NavigationSidebar aria-label="Threads" compact={true}>
+      <NavigationSidebar.Header>
         {onCreateThread ? (
           <Button
             variant="primary"
+            size="sm"
             width="100%"
             flexGrow={0}
             aria-current={composing ? "page" : undefined}
@@ -192,9 +205,7 @@ export const Sidebar = ({
             <Button.Icon>
               <Pencil />
             </Button.Icon>
-            <Button.Text>
-              New thread
-            </Button.Text>
+            <Button.Text>New thread</Button.Text>
           </Button>
         ) : null}
         <SearchInput
@@ -231,17 +242,13 @@ export const Sidebar = ({
           );
         })}
         {sections.length === 0 ? (
-          <BodyText
-            size="sm"
-            color="subtle"
-            paddingHorizontal="xl"
-            role="status">
+          <BodyText size="sm" color="subtle" padding={9} role="status">
             {search ? `No threads match "${query.trim()}".` : "No threads yet."}
           </BodyText>
         ) : null}
       </NavigationSidebar.Body>
-      {schedules || devices ? (
-        <NavigationSidebar.Footer gap="md">
+      {schedules || devices || sidebarButtons?.length ? (
+        <NavigationSidebar.Footer>
           {schedules ? (
             <NavigationSidebar.Item
               icon={
@@ -268,6 +275,18 @@ export const Sidebar = ({
               Devices
             </NavigationSidebar.Item>
           ) : null}
+          {sidebarButtons?.map(button => (
+            <NavigationSidebar.Item
+              key={button.id}
+              icon={
+                button.icon ? (
+                  <ThemedIcon color="ink">{button.icon}</ThemedIcon>
+                ) : undefined
+              }
+              onPress={() => void run(button.onPress)}>
+              {button.label}
+            </NavigationSidebar.Item>
+          ))}
         </NavigationSidebar.Footer>
       ) : null}
     </NavigationSidebar>

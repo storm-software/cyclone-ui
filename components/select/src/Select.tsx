@@ -788,7 +788,9 @@ const SelectGroupImpl = createStyledHOC(
           onBlur?.();
         } else if (
           next &&
-          !next.closest?.("[data-context-menu-item], [data-select-search]")
+          !next.closest?.("[data-context-menu-item], [data-select-search]") &&
+          // The menu's bottom sheet, which takes the focus as it opens.
+          !next.matches?.("[data-adapted-sheet]")
         ) {
           handleOpenChanged(false);
         }

@@ -26,6 +26,7 @@ import type { ScrollViewProps } from "@cyclone-ui/scroll-view";
 import { ScrollView } from "@cyclone-ui/scroll-view";
 import type { GetProps } from "@tamagui/core";
 import {
+  createStyledContext,
   createStyledHOC,
   styled,
   Text,
@@ -35,8 +36,13 @@ import {
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 
+const NavigationSidebarContext = createStyledContext<{ compact: boolean }>({
+  compact: false
+});
+
 const NavigationSidebarFrame = styled(View, {
   displayName: "NavigationSidebar",
+  context: NavigationSidebarContext,
   render: "nav",
   flexGrow: 1,
   flexShrink: 1,
@@ -53,6 +59,11 @@ const NavigationSidebarFrame = styled(View, {
         borderRadius: "2xl",
         overflow: "hidden"
       }
+    },
+    /** About half the padding and gaps, for a dense list. */
+    compact: {
+      true: {},
+      false: {}
     }
   } as const
 });
@@ -61,20 +72,35 @@ export type NavigationSidebarProps = GetProps<typeof NavigationSidebarFrame>;
 
 const NavigationSidebarHeader = styled(View, {
   displayName: "NavigationSidebarHeader",
+  context: NavigationSidebarContext,
   flexShrink: 0,
   flexDirection: "column",
   gap: "2xl",
   padding: "4xl",
-  paddingBottom: "2xl"
+  paddingBottom: "2xl",
+
+  variants: {
+    compact: {
+      // Between the `xl` (7px) and `2xl` (10px) steps, here and below.
+      true: { gap: 9, padding: 9, paddingBottom: 5 }
+    }
+  } as const
 });
 
 const NavigationSidebarBodyContent = styled(View, {
   displayName: "NavigationSidebarBodyContent",
+  context: NavigationSidebarContext,
   flexDirection: "column",
   gap: "md",
   paddingHorizontal: "4xl",
   paddingTop: "md",
-  paddingBottom: "4xl"
+  paddingBottom: "4xl",
+
+  variants: {
+    compact: {
+      true: { gap: "xs", paddingHorizontal: 9, paddingBottom: 9 }
+    }
+  } as const
 });
 
 /** The scroll container between the header and footer. */
@@ -86,12 +112,19 @@ const NavigationSidebarBody = ({ children, ...props }: ScrollViewProps) => (
 
 const NavigationSidebarFooter = styled(View, {
   displayName: "NavigationSidebarFooter",
+  context: NavigationSidebarContext,
   flexShrink: 0,
   flexDirection: "column",
   gap: "2xl",
   padding: "4xl",
   borderTopWidth: 1,
-  borderTopColor: "hairline"
+  borderTopColor: "hairline",
+
+  variants: {
+    compact: {
+      true: { gap: "xs", padding: 9 }
+    }
+  } as const
 });
 
 // Icons paint with `currentColor`, which a View frame doesn't set.
@@ -282,13 +315,34 @@ const NavigationSidebarSearch = createStyledHOC(
 
 const NavigationSidebarGroupLabel = styled(BodyText, {
   displayName: "NavigationSidebarGroupLabel",
+  context: NavigationSidebarContext,
   render: "span",
   size: "xs",
   color: "subtle",
   fontWeight: "500",
   paddingHorizontal: "2xl",
   paddingTop: "4xl",
-  paddingBottom: "md"
+  paddingBottom: "md",
+
+  variants: {
+    compact: {
+      true: { paddingHorizontal: 9, paddingTop: 9 }
+    }
+  } as const
+});
+
+const NavigationSidebarGroupFrame = styled(View, {
+  displayName: "NavigationSidebarGroup",
+  context: NavigationSidebarContext,
+  role: "group",
+  flexDirection: "column",
+  gap: "md",
+
+  variants: {
+    compact: {
+      true: { gap: "xs" }
+    }
+  } as const
 });
 
 export interface NavigationSidebarGroupProps {
@@ -305,23 +359,20 @@ const NavigationSidebarGroup = ({
   const labelId = useId();
 
   return (
-    <View
-      role="group"
-      aria-labelledby={label ? labelId : undefined}
-      flexDirection="column"
-      gap="md">
+    <NavigationSidebarGroupFrame aria-labelledby={label ? labelId : undefined}>
       {label ? (
         <NavigationSidebarGroupLabel id={labelId}>
           {label}
         </NavigationSidebarGroupLabel>
       ) : null}
       {children}
-    </View>
+    </NavigationSidebarGroupFrame>
   );
 };
 
 const NavigationSidebarItemFrame = styled(View, {
   displayName: "NavigationSidebarItem",
+  context: NavigationSidebarContext,
   render: "a",
   flexDirection: "row",
   alignItems: "center",
@@ -344,6 +395,14 @@ const NavigationSidebarItemFrame = styled(View, {
     active: {
       true: {
         backgroundColor: "secondary"
+      }
+    },
+    compact: {
+      true: {
+        gap: "xl",
+        minHeight: "8xl",
+        paddingHorizontal: 9,
+        paddingVertical: 5
       }
     },
     disabled: {
@@ -454,12 +513,19 @@ const NavigationSidebarItem = createStyledHOC(
 
 const NavigationSidebarFolderItems = styled(View, {
   displayName: "NavigationSidebarFolderItems",
+  context: NavigationSidebarContext,
   flexDirection: "column",
   gap: "md",
   marginLeft: "4xl",
   paddingLeft: "lg",
   borderLeftWidth: 1,
-  borderLeftColor: "hairline"
+  borderLeftColor: "hairline",
+
+  variants: {
+    compact: {
+      true: { gap: "xs", marginLeft: 9, paddingLeft: "md" }
+    }
+  } as const
 });
 
 export interface NavigationSidebarFolderProps {
@@ -560,7 +626,7 @@ const NavigationSidebarAccount = createStyledHOC(
 
 /**
  * A sidebar for app and docs navigation. It fills its container, so it sits
- * on its own (pass `bordered` for a card) or inside `Page.SideNav`, which is
+ * on its own (pass `bordered` for a card, `compact` for tighter spacing) or inside `Page.SideNav`, which is
  * already a navigation landmark (pass `render="div"` there). Compose:
  *
  * - `Header`: a workspace `Switcher`, a `Search` button and anything else

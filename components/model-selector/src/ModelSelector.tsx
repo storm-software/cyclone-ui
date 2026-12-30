@@ -144,7 +144,8 @@ export type ModelSelectorTriggerProps = ButtonProps & {
 
 /**
  * A small ghost button that opens the menu: the selected option (its
- * `children`), after an optional `icon` and muted `label`, and a chevron.
+ * `children`), after an optional `icon` and muted `label`, and a chevron. With
+ * `flexShrink={1}` and a `minWidth`, the option's text truncates in a tight row.
  */
 const ModelSelectorTrigger = forwardRef<
   TamaguiElement,
@@ -167,7 +168,10 @@ const ModelSelectorTrigger = forwardRef<
       {...props}>
       {icon && <Button.Icon>{icon}</Button.Icon>}
       {label && <Button.Text color="subtle">{label}</Button.Text>}
-      <Button.Text>{children}</Button.Text>
+      {/* Cut short with an ellipsis in a trigger that is allowed to shrink. */}
+      <Button.Text numberOfLines={1} flexShrink={1} minWidth={0}>
+        {children}
+      </Button.Text>
       <Button.Icon>
         <ChevronDown />
       </Button.Icon>

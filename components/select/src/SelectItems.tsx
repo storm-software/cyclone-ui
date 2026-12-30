@@ -83,21 +83,10 @@ export const SelectItem = ({
 };
 
 // The search input of a searchable select's bottom sheet, which covers the text
-// box typed in elsewhere. Its own component so its effect runs where it
-// mounts: the sheet mounts the menu's contents after it opens.
+// box typed in elsewhere. Not focused on open, which would bring up the
+// on-screen keyboard along with the sheet.
 const SelectSearch = (): JSX.Element => {
   const { search, setSearch } = use(SelectBehaviorContext);
-  const { open } = SelectContext.useStyledContext();
-  const ref = useRef<HTMLElement>(null);
-
-  // Opening the sheet focuses its first focusable element, the search's icon
-  // button; type straight into the search instead. A passive effect runs
-  // after that.
-  useEffect(() => {
-    if (open) {
-      ref.current?.querySelector?.("input")?.focus();
-    }
-  }, [open]);
 
   return (
     // The search is local UI state, not part of the select's field: hide the
@@ -105,7 +94,7 @@ const SelectSearch = (): JSX.Element => {
     <FormControlContext value={undefined}>
       {/* Its own `field` group: groups flow through context into the portal,
           so it would otherwise follow the select field's hover. */}
-      <View ref={ref as any} group="field" data-select-search>
+      <View group="field" data-select-search>
         <SearchInput
           size="sm"
           value={search ?? ""}

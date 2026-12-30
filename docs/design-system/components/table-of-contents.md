@@ -71,11 +71,12 @@ The `url` of each item must match the `id` of a heading on the page. The compone
 
 ## Examples
 
-The examples are the stories in [`TableOfContents.stories.tsx`](../../../components/table-of-contents/src/TableOfContents.stories.tsx). Both stories use five items at depths 2 and 3, with the title `On this page`.
+The examples are the stories in [`TableOfContents.stories.tsx`](../../../components/table-of-contents/src/TableOfContents.stories.tsx). The stories use five items at depths 2 and 3, with the title `On this page`.
 
 | Stories          | What they show                                                                                                       |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `Base`           | The title, the rail, and the links alone, without the headings they point to.                                      |
+| `Floating`       | The button in the bottom right corner that opens the links upward over the page. |
 | `ScrollTracking` | The list in a sticky sidebar next to a scrolling article with matching heading `id`s. Scroll the article to move the active item. |
 
 ## Props
@@ -86,6 +87,7 @@ The examples are the stories in [`TableOfContents.stories.tsx`](../../../compone
 | --- | --- | --- | --- |
 | `items` | `readonly TableOfContentsItem[]` | — | Headings in document order. The component renders nothing when the array is empty. |
 | `children` | `ReactNode` | `"On this page"` | The title above the links. |
+| `floating` | `boolean` | `false` | Shows a button in the bottom right corner of the page, closed by default, that opens the links upward. Use it on small screens. |
 
 ### `TableOfContentsItem`
 
@@ -99,6 +101,7 @@ The examples are the stories in [`TableOfContents.stories.tsx`](../../../compone
 
 - **Active item:** On web, the component finds the last heading above the activation line (35% of the window height, at most 180px). It updates on scroll, resize, and `hashchange`. When the reader scrolls to the end of the content, the last item becomes active.
 - **Press:** Pressing a link sets that item as active.
+- **Floating:** With `floating`, the component has a fixed position and a blurred, translucent surface that brightens on hover while it is closed. Pressing a link, pressing outside, or pressing <kbd>Escape</kbd> closes it. To show it only on small screens, pass `display="none max-lg:flex"`.
 - **Rail:** An SVG path joins the item markers. A `hairline` path shows the full rail. A `primary` path shows the active part. Depth changes use a curve.
 - **Link color:** Links use `primary-inactive`. They use `primary-hovered` on hover. Links on the active path use `primary` and the `medium` font weight.
 - **Native platforms:** The scroll tracking runs only when `Platform.OS` is `web`.

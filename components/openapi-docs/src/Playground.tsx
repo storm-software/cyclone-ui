@@ -246,6 +246,9 @@ export const OpenAPIPlayground = ({
         <Modal.Content>
           <Modal.Header closable={true}>
             <Modal.Title>{title}</Modal.Title>
+            {entry.operation.deprecated ? (
+              <CodeTag>DEPRECATED</CodeTag>
+            ) : null}
             {entry.operation.description ? (
               // a div: the Markdown renders blocks, which a <p> can't hold
               <Modal.Description render="div">

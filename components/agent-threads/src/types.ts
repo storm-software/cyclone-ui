@@ -17,7 +17,9 @@
  ------------------------------------------------------------------- */
 
 import type { AgentApprovalRequest } from "@cyclone-ui/agent-approval";
+import type { CacheStatusProps, ContextProps } from "@cyclone-ui/context";
 import type { PromptInputFile } from "@cyclone-ui/prompt-input";
+import type { PromptMessageFeedbackValue } from "@cyclone-ui/prompt-message";
 import type { MediaQueryKey, ViewProps } from "@tamagui/core";
 import type { ReactNode } from "react";
 
@@ -145,6 +147,11 @@ export interface AgentThreadTurn {
    * `response` isn't a string.
    */
   responseText?: string;
+  /**
+   * The Good response / Bad response toggle under the reply, with
+   * `onFeedback`. Leave it out to let the toggles keep their own state.
+   */
+  feedback?: PromptMessageFeedbackValue;
   /** The files the turn changed. */
   changes?: AgentThreadFileChange[];
   /**
@@ -227,6 +234,18 @@ export interface AgentThread {
   /** A plan that waits for a review. */
   plan?: AgentThreadPlan;
   queue?: AgentThreadQueuedMessage[];
+  /**
+   * How much of the model's context window the thread uses, shown in the
+   * composer. Without it, nothing shows.
+   */
+  context?: Pick<ContextProps, "usedTokens" | "maxTokens" | "usage" | "cost">;
+  /**
+   * The state of the model's prompt cache, shown beside `context` in the
+   * composer: when it goes cold, and what the next message costs after that.
+   * It always shows as warm while the thread is `working`. Without it, nothing
+   * shows.
+   */
+  cache?: Pick<CacheStatusProps, "expiresAt" | "rewarmCost">;
   terminal?: AgentThreadCommand[];
   pinned?: boolean;
   /** Finished: out of the way, but still searchable. */
@@ -317,6 +336,38 @@ export interface AgentThreadDraft {
 
 type Action = void | Promise<void>;
 
+/** A button of your own in the open thread's header. */
+export interface AgentThreadsHeaderToggle {
+  id: string;
+  /** Its accessible name and tooltip. */
+  label: string;
+  /** Sized and colored like the other icons, such as one from `@cyclone-ui/icons`. */
+  icon: ReactNode;
+  /** Whether it is on. Leave unset for a button that isn't a toggle. */
+  pressed?: boolean;
+  onPress: () => Action;
+}
+
+/** A button of your own in the sidebar's footer. */
+export interface AgentThreadsSidebarButton {
+  id: string;
+  label: string;
+  /** Sized and colored like the other icons, such as one from `@cyclone-ui/icons`. */
+  icon?: ReactNode;
+  onPress: () => Action;
+}
+
+/** An option of your own in a thread's menu. */
+export interface AgentThreadsMenuOption {
+  id: string;
+  label: string;
+  /** Sized and colored like the other icons, such as one from `@cyclone-ui/icons`. */
+  icon?: ReactNode;
+  /** Shows it in the danger color, like Delete. */
+  danger?: boolean;
+  onSelect: () => Action;
+}
+
 /**
  * The data comes from your server, so the component doesn't change it: update
  * the props from the callbacks. A control shows only when its callback is set,
@@ -367,6 +418,21 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
   ) => Action;
   /** Stops the turn in progress. */
   onStop?: (thread: AgentThread) => Action;
+  /**
+   * Shows Keep warm in the menu of a thread's `cache`: sends a small message,
+   * so the cache doesn't go cold.
+   */
+  onKeepWarm?: (thread: AgentThread) => Action;
+  /**
+   * Shows Compact in the menu of a thread's `cache`: summarizes the
+   * conversation, to free up its context.
+   */
+  onCompact?: (thread: AgentThread) => Action;
+  /**
+   * Shows Handoff in the menu of a thread's `cache`: writes a summary to
+   * continue from in a new thread.
+   */
+  onHandoff?: (thread: AgentThread) => Action;
   /** Sends a queued message into the turn in progress. */
   onQueuedSteer?: (
     thread: AgentThread,
@@ -432,6 +498,29 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
     turn: AgentThreadTurn,
     options: { files: boolean }
   ) => Action;
+  /**
+   * Shows Retry under each message and reply: asks the agent to answer `turn`
+   * again. Turns after it are usually dropped, as with a rewind.
+   */
+  onRetry?: (thread: AgentThread, turn: AgentThreadTurn) => Action;
+  /**
+   * Shows Edit under each message, which edits it in place. Called with the
+   * new text on Save; the agent usually answers it again from that turn.
+   */
+  onEdit?: (
+    thread: AgentThread,
+    turn: AgentThreadTurn,
+    prompt: string
+  ) => Action;
+  /**
+   * Shows Good response and Bad response under each reply. Called with
+   * `null` when the selected one is pressed again. Store it in `feedback`.
+   */
+  onFeedback?: (
+    thread: AgentThread,
+    turn: AgentThreadTurn,
+    feedback: PromptMessageFeedbackValue
+  ) => Action;
   /** Copies a thread up to and including `turn`, or all of it. */
   onFork?: (
     thread: AgentThread,
@@ -456,6 +545,21 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
    * mounted while it shows.
    */
   renderTerminal?: (thread: AgentThread) => ReactNode;
+  /**
+   * Your own icon buttons in the open thread's header, after Terminal and
+   * Changes. Keep `pressed` in your state, and change it from `onPress`.
+   */
+  headerToggles?: (thread: AgentThread) => AgentThreadsHeaderToggle[];
+  /**
+   * Your own options in a thread's menu, in the sidebar and the header. They
+   * come before Delete.
+   */
+  menuOptions?: (thread: AgentThread) => AgentThreadsMenuOption[];
+  /**
+   * Your own buttons in the sidebar's footer, after Scheduled tasks and
+   * Devices.
+   */
+  sidebarButtons?: AgentThreadsSidebarButton[];
   /**
    * Shows a microphone button in the composers, and turns the recorded speech
    * into text.

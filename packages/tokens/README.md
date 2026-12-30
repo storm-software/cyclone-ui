@@ -47,6 +47,7 @@ A package containing the Cyclone UI default design tokens
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [Quick Features](#quick-features)
+- [Theme Style](#theme-style)
 - [Installing](#installing)
 - [Usage](#usage)
 - [Reduced Package Size](#reduced-package-size)
@@ -73,6 +74,21 @@ A package containing the Cyclone UI default design tokens
 - A Tailwind CSS v4 theme (`@cyclone-ui/tokens/tailwind.css`) that maps
   Cyclone themes and tokens onto Tailwind classes
 - The primitive and semantic design token JSON sources
+
+## Theme Style
+
+<table>
+  <tr>
+    <td align="center"><img src="./src/tailwindcss/screenshots/INSTALL-light/tokens-light/card.png" alt="Cyclone UI (Light) — Card with a heading on a theme color" /><br /><sub>Light</sub></td>
+    <td align="center"><img src="./src/tailwindcss/screenshots/INSTALL-light-dimmed/tokens-light-dimmed/card.png" alt="Cyclone UI (Light Dimmed) — Card with a heading on a theme color" /><br /><sub>Light Dimmed</sub></td>
+    <td align="center"><img src="./src/tailwindcss/screenshots/INSTALL-light-high-contrast/tokens-light-high-contrast/card.png" alt="Cyclone UI (Light High Contrast) — Card with a heading on a theme color" /><br /><sub>Light High Contrast</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./src/tailwindcss/screenshots/INSTALL-dark/tokens-dark/card.png" alt="Cyclone UI (Dark) — Card with a heading on a theme color" /><br /><sub>Dark</sub></td>
+    <td align="center"><img src="./src/tailwindcss/screenshots/INSTALL-dark-dimmed/tokens-dark-dimmed/card.png" alt="Cyclone UI (Dark Dimmed) — Card with a heading on a theme color" /><br /><sub>Dark Dimmed</sub></td>
+    <td align="center"><img src="./src/tailwindcss/screenshots/INSTALL-dark-high-contrast/tokens-dark-high-contrast/card.png" alt="Cyclone UI (Dark High Contrast) — Card with a heading on a theme color" /><br /><sub>Dark High Contrast</sub></td>
+  </tr>
+</table>
 
 ## Installing
 

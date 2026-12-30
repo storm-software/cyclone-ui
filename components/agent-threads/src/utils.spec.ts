@@ -28,6 +28,7 @@ import {
   getCompletedWord,
   getSnoozeOptions,
   groupAgentThreads,
+  getChangedFiles,
   hasChanges,
   parsePatch,
   readSaved,
@@ -412,5 +413,54 @@ describe("hasChanges", () => {
     expect(hasChanges(turn)).toBe(false);
     expect(hasChanges({ ...turn, hasChanges: true })).toBe(true);
     expect(hasChanges({ ...turn, hasChanges: true, changes: [] })).toBe(false);
+  });
+});
+
+describe("getChangedFiles", () => {
+  const change = (path: string, additions = 1, previousPath?: string) => ({
+    path,
+    previousPath,
+    additions,
+    deletions: 1
+  });
+  const turn = (id: string, ...changes: ReturnType<typeof change>[]) => ({
+    id,
+    prompt: "",
+    sentAt: 0,
+    changes
+  });
+
+  it("merges the turns, and opens a file at its latest", () => {
+    const files = getChangedFiles(
+      thread("t", {
+        turns: [
+          turn("1", change("a"), change("b")),
+          turn("2", change("a", 2)),
+          turn("3", change("c", 4, "b"))
+        ]
+      })
+    );
+    expect(
+      files.map(file => [file.change.path, file.change.additions, file.turnId])
+    ).toEqual([
+      ["a", 3, "2"],
+      ["c", 5, "3"]
+    ]);
+  });
+
+  it("leaves out the branch's files that no turn touched", () => {
+    const git = { branch: "x", changes: [change("a", 9), change("z")] };
+    expect(getChangedFiles(thread("t", { git }))).toEqual([]);
+    expect(
+      getChangedFiles(thread("t", { git, turns: [turn("1", change("a"))] }))
+    ).toEqual([{ change: git.changes[0] }]);
+  });
+
+  it("keeps all of the branch's files while a turn isn't loaded", () => {
+    const git = { branch: "x", changes: [change("a"), change("z")] };
+    const unloaded = { id: "1", prompt: "", sentAt: 0, hasChanges: true };
+    expect(
+      getChangedFiles(thread("t", { git, turns: [unloaded] }))
+    ).toHaveLength(2);
   });
 });

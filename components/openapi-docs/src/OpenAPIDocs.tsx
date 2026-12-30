@@ -45,12 +45,23 @@ import { ToggleText } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { TypeNode } from "@cyclone-ui/type-table";
 import { TypeTable } from "@cyclone-ui/type-table";
-import { styled, useMedia, View, withStaticProperties } from "@tamagui/core";
+import {
+  isWeb,
+  styled,
+  useMedia,
+  View,
+  withStaticProperties
+} from "@tamagui/core";
 import { XStack, YStack } from "@tamagui/stacks";
 import type { GetProps } from "@tamagui/web";
 import type { ReactNode } from "react";
 import { createContext, Fragment, useContext, useMemo, useState } from "react";
-import { CodeTag, ContentTypeTag, OpenAPIMethodLabel } from "./MethodLabel";
+import {
+  CodeTag,
+  ContentTypeTag,
+  DataColorTag,
+  OpenAPIMethodLabel
+} from "./MethodLabel";
 import { OpenAPIPlayground } from "./Playground";
 import type {
   AuthRequirement,
@@ -397,7 +408,7 @@ const PARAMETER_SECTIONS = [
 const AuthRow = ({ auth }: { auth: AuthRequirement }) => (
   <YStack gap="xl" paddingHorizontal="3xl" paddingVertical="2xl">
     <XStack alignItems="center" flexWrap="wrap" gap="xl">
-      <CodeTag>{auth.location}</CodeTag>
+      <DataColorTag>{auth.location}</DataColorTag>
       <InlineCodeText
         size="sm"
         color="emphasis"
@@ -514,9 +525,7 @@ const OperationView = ({
                 </HeadingMediumText>
               </DocsHeading>
               {operation.deprecated ? (
-                <OpenAPIMethodLabel theme="warning">
-                  Deprecated
-                </OpenAPIMethodLabel>
+                <CodeTag>DEPRECATED</CodeTag>
               ) : null}
             </XStack>
             <Markdown source={operation.description} />
@@ -793,7 +802,8 @@ export const apiSectionId = (name: string) =>
 
 /**
  * Pins a table of contents to the right of an API reference. It follows the
- * page as it scrolls, and stacks above the reference below the `lg` breakpoint.
+ * page as it scrolls. Below the `lg` breakpoint a button in the bottom right
+ * corner opens it instead.
  */
 export const ApiDocsColumns = ({
   items,
@@ -812,7 +822,16 @@ export const ApiDocsColumns = ({
       alignItems="flex-start max-lg:stretch"
       flexDirection="row-reverse max-lg:column"
       gap="7xl max-lg:5xl">
+      {/* Native has no fixed position, so its contents stay stacked. */}
+      {isWeb ? (
+        <TableOfContents
+          items={items}
+          floating={true}
+          display="none max-lg:flex"
+        />
+      ) : null}
       <View
+        display={isWeb ? "flex max-lg:none" : "flex"}
         alignSelf="flex-start max-lg:stretch"
         position="sticky max-lg:relative"
         top="4xl max-lg:auto"
@@ -980,7 +999,7 @@ const OpenAPIDocsImpl = ({
                       {document.info.title}
                     </HeadingTitleText>
                   </DocsHeading>
-                  <CodeTag>{`v${document.info.version}`}</CodeTag>
+                  <CodeTag theme="brand">{`v${document.info.version}`}</CodeTag>
                 </XStack>
                 <DownloadSpecButton
                   spec={document}

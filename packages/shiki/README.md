@@ -47,6 +47,7 @@ A package containing various [shiki](https://github.com/shikijs/shiki) themes fo
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [Quick Features](#quick-features)
+- [Theme Style](#theme-style)
 - [Installing](#installing)
 - [Usage](#usage)
 - [Reduced Package Size](#reduced-package-size)
@@ -71,6 +72,21 @@ A package containing various [shiki](https://github.com/shikijs/shiki) themes fo
   dimmed, and dark high contrast
 - Theme colors generated from the Cyclone UI design tokens
 - Plain JSON files with no runtime code
+
+## Theme Style
+
+<table>
+  <tr>
+    <td align="center"><img src="./src/light/screenshots/theme/typescript.png" alt="Cyclone Light — TypeScript with comments and strings" /><br /><sub>Light</sub></td>
+    <td align="center"><img src="./src/light-dimmed/screenshots/theme/typescript.png" alt="Cyclone Light Dimmed — TypeScript with comments and strings" /><br /><sub>Light Dimmed</sub></td>
+    <td align="center"><img src="./src/light-high-contrast/screenshots/theme/typescript.png" alt="Cyclone Light High Contrast — TypeScript with comments and strings" /><br /><sub>Light High Contrast</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./src/dark/screenshots/theme/typescript.png" alt="Cyclone Dark — TypeScript with comments and strings" /><br /><sub>Dark</sub></td>
+    <td align="center"><img src="./src/dark-dimmed/screenshots/theme/typescript.png" alt="Cyclone Dark Dimmed — TypeScript with comments and strings" /><br /><sub>Dark Dimmed</sub></td>
+    <td align="center"><img src="./src/dark-high-contrast/screenshots/theme/typescript.png" alt="Cyclone Dark High Contrast — TypeScript with comments and strings" /><br /><sub>Dark High Contrast</sub></td>
+  </tr>
+</table>
 
 ## Installing
 

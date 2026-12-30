@@ -22,7 +22,9 @@ import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
 import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
+import { ContextMenu } from "@cyclone-ui/context-menu";
 import {
+  Shimmer,
   ClaudeCode,
   Console,
   CursorAi,
@@ -307,17 +309,24 @@ export const ChangeCount = ({
   </View>
 );
 
-/** The person's message: its files, and its text in a box as wide as the thread. */
+/** The person's message: its files, and its text in a bubble, on the right. */
 export const Prompt = ({
   text,
-  files
+  files,
+  maxWidth
 }: {
   text: string;
   files?: PromptInputFile[];
+  /** The bubble's, instead of its default share of the row. */
+  maxWidth?: ViewProps["maxWidth"];
 }) => (
   <>
     {files?.length ? (
-      <View flexDirection="row" flexWrap="wrap" gap="lg" alignSelf="flex-start">
+      <View
+        flexDirection="row"
+        flexWrap="wrap"
+        justifyContent="flex-end"
+        gap="lg">
         {files.map(file => (
           <Attachment
             key={file.url}
@@ -330,12 +339,26 @@ export const Prompt = ({
       </View>
     ) : null}
     {text ? (
-      <PromptMessage.Content alignSelf="stretch" maxWidth="100%">
+      <PromptMessage.Content {...(maxWidth !== undefined && { maxWidth })}>
         {text}
       </PromptMessage.Content>
     ) : null}
   </>
 );
+
+/**
+ * The resizable panels' sizes in pixels: the widths of the sidebar and the
+ * changes, and the height of the terminal. With `THREAD_MIN_WIDTH`, the least
+ * widths fit side by side at 1024px, the smallest screen that shows them all.
+ */
+export const PANEL_SIZES = {
+  sidebar: { initial: 300, min: 220, max: 480 },
+  changes: { initial: 460, min: 320, max: 960 },
+  terminal: { initial: 280, min: 160, max: 720 }
+} as const;
+
+/** The open thread's least width, beside the sidebar and the changes. */
+export const THREAD_MIN_WIDTH = 460;
 
 /** The most a thread's messages and composer widen to. */
 export const THREAD_WIDTH = 960;
@@ -343,12 +366,16 @@ export const THREAD_WIDTH = 960;
 /** Tighter than a button's own padding, so the composer's footer fits a line. */
 export const FOOTER_PADDING = "2xl";
 
-/** The model, effort, permission and plan mode menus. */
+/** The model, effort and permission menus, and the Agent / Plan mode toggle. */
 export const SettingsMenus = ({
   settings,
   onChange,
   agents,
-  disabled
+  disabled,
+  hideAgentIcon = false,
+  hideModeText = false,
+  combineEffort = false,
+  truncate = false
 }: {
   settings: AgentThreadSettings;
   /** Without it, the menus are disabled. */
@@ -356,7 +383,19 @@ export const SettingsMenus = ({
   /** The agents to pick a model of. */
   agents: readonly AgentThreadsAgent[];
   disabled?: boolean;
+  /** Leaves out the agent's icon, to save room. */
+  hideAgentIcon?: boolean;
+  /** Shows the mode toggle as only its icon, to save room. */
+  hideModeText?: boolean;
+  /** Puts the model and the effort in one menu, to save room. */
+  combineEffort?: boolean;
+  /**
+   * Lets the menus' text be cut short in a row that doesn't wrap: the model and
+   * effort first, and then the permissions.
+   */
+  truncate?: boolean;
 }) => {
+  const [modelOpen, setModelOpen] = useState(false);
   const { agent, name, icon } = resolveAgent(agents, settings.agent);
   const model = agent?.models.find(item => item.id === settings.model);
   const modelName = model?.name ?? settings.model;
@@ -371,68 +410,147 @@ export const SettingsMenus = ({
     }))
   );
 
+  const modelValue = `${settings.agent}:${settings.model}`;
+  const pickModel = (value: string) => {
+    const next = models.find(item => item.key === value);
+    if (next) onChange?.(changeModel(settings, next.agent, next.option.id));
+  };
+  const pickEffort = (value: string) =>
+    onChange?.({ ...settings, effort: value });
+  const effortName = effort?.name ?? "Default";
+  const combined = combineEffort && Boolean(agent?.efforts?.length);
+
+  const modelItems = agents.map((item, index) => (
+    <Fragment key={item.id}>
+      {index > 0 ? <ModelSelector.Separator /> : null}
+      <ModelSelector.Group
+        heading={resolveAgent(agents, item.id).name}
+        icon={resolveAgent(agents, item.id).icon}>
+        {item.models.map(option => (
+          <ModelSelector.Item
+            key={option.id}
+            value={`${item.id}:${option.id}`}
+            description={option.description}>
+            {option.name}
+          </ModelSelector.Item>
+        ))}
+      </ModelSelector.Group>
+    </Fragment>
+  ));
+  const effortItems = (
+    // The combined menu's row already names it.
+    <ModelSelector.Group
+      {...(combined ? { "aria-label": "Effort" } : { heading: "Effort" })}>
+      {agent?.efforts?.map(option => (
+        <ModelSelector.Item
+          key={option.id}
+          value={option.id}
+          description={option.description}>
+          {option.name}
+        </ModelSelector.Item>
+      ))}
+    </ModelSelector.Group>
+  );
+  // A row of the combined menu, which opens a submenu.
+  const renderSubmenu = (
+    label: string,
+    current: string,
+    value: string | undefined,
+    onPick: (value: string) => void,
+    items: ReactNode
+  ) => (
+    <ContextMenu.Item
+      aria-label={`${label}: ${current}`}
+      items={
+        // Only for its `value` and `onValueChange`, which differ per submenu:
+        // it has no content of its own to open.
+        <ModelSelector
+          size="sm"
+          shouldAdapt={false}
+          value={value}
+          onValueChange={next => {
+            setModelOpen(false);
+            onPick(next);
+          }}>
+          {items}
+        </ModelSelector>
+      }>
+      <ContextMenu.Item.Label>{label}</ContextMenu.Item.Label>
+      <ContextMenu.Item.Text color="subtle" paddingLeft="3xl">
+        {current}
+      </ContextMenu.Item.Text>
+    </ContextMenu.Item>
+  );
+
   return (
     <>
-      <ThemedIcon size={22} color="ink" disabled={isDisabled}>
-        {icon}
-      </ThemedIcon>
+      {hideAgentIcon ? null : (
+        <ThemedIcon size={22} color="ink" disabled={isDisabled}>
+          {icon}
+        </ThemedIcon>
+      )}
+      {/* The same menu, combined or not: the composer switches as it measures
+          its room, which mustn't close the menu or drop its button's focus. */}
       <ModelSelector
         size="sm"
-        value={`${settings.agent}:${settings.model}`}
-        onValueChange={value => {
-          const next = models.find(item => item.key === value);
-          if (next)
-            onChange?.(changeModel(settings, next.agent, next.option.id));
-        }}>
+        open={modelOpen}
+        onOpenChange={setModelOpen}
+        value={combined ? undefined : modelValue}
+        onValueChange={combined ? undefined : pickModel}>
         <ModelSelector.Trigger
           paddingHorizontal={FOOTER_PADDING}
+          // Gives way before the permissions do: so much more that they don't
+          // lose a fraction of a pixel, which would already cut them short.
+          {...(truncate && { flexShrink: 100_000, minWidth: 88 })}
           disabled={isDisabled}
-          aria-label={`Model: ${name}, ${modelName}`}>
-          {modelName}
+          aria-label={
+            combined
+              ? `Model: ${name}, ${modelName}. Effort: ${effortName}`
+              : `Model: ${name}, ${modelName}`
+          }>
+          {combined && effort ? (
+            <>
+              {modelName} <Text color="subtle">{effort.name}</Text>
+            </>
+          ) : (
+            modelName
+          )}
         </ModelSelector.Trigger>
         <ModelSelector.Content>
-          {agents.map((item, index) => (
-            <Fragment key={item.id}>
-              {index > 0 ? <ModelSelector.Separator /> : null}
-              <ModelSelector.Group
-                heading={resolveAgent(agents, item.id).name}
-                icon={resolveAgent(agents, item.id).icon}>
-                {item.models.map(option => (
-                  <ModelSelector.Item
-                    key={option.id}
-                    value={`${item.id}:${option.id}`}
-                    description={option.description}>
-                    {option.name}
-                  </ModelSelector.Item>
-                ))}
-              </ModelSelector.Group>
-            </Fragment>
-          ))}
+          {combined ? (
+            <>
+              {renderSubmenu(
+                "Effort",
+                effortName,
+                settings.effort,
+                pickEffort,
+                effortItems
+              )}
+              {renderSubmenu(
+                "Model",
+                modelName,
+                modelValue,
+                pickModel,
+                modelItems
+              )}
+            </>
+          ) : (
+            modelItems
+          )}
         </ModelSelector.Content>
       </ModelSelector>
-      {agent?.efforts?.length ? (
+      {agent?.efforts?.length && !combined ? (
         <ModelSelector
           size="sm"
           value={settings.effort}
-          onValueChange={value => onChange?.({ ...settings, effort: value })}>
+          onValueChange={pickEffort}>
           <ModelSelector.Trigger
             label="Effort"
             paddingHorizontal={FOOTER_PADDING}
             disabled={isDisabled}>
-            {effort?.name ?? "Default"}
+            {effortName}
           </ModelSelector.Trigger>
-          <ModelSelector.Content>
-            <ModelSelector.Group heading="Effort">
-              {agent.efforts.map(option => (
-                <ModelSelector.Item
-                  key={option.id}
-                  value={option.id}
-                  description={option.description}>
-                  {option.name}
-                </ModelSelector.Item>
-              ))}
-            </ModelSelector.Group>
-          </ModelSelector.Content>
+          <ModelSelector.Content>{effortItems}</ModelSelector.Content>
         </ModelSelector>
       ) : null}
       <ModelSelector
@@ -446,6 +564,7 @@ export const SettingsMenus = ({
         }>
         <ModelSelector.Trigger
           paddingHorizontal={FOOTER_PADDING}
+          {...(truncate && { flexShrink: 1, minWidth: 0 })}
           disabled={isDisabled}
           aria-label={`Permissions: ${PERMISSIONS[settings.permission].name}`}>
           {PERMISSIONS[settings.permission].name}
@@ -464,18 +583,24 @@ export const SettingsMenus = ({
         </ModelSelector.Content>
       </ModelSelector>
       <Button
-        variant={settings.plan ? "tertiary" : "ghost"}
+        variant="ghost"
         size="sm"
         paddingHorizontal={FOOTER_PADDING}
         flexGrow={0}
         disabled={isDisabled}
-        aria-pressed={settings.plan}
-        tooltip="Propose a plan before changing files"
+        aria-label={`Mode: ${settings.plan ? "Plan" : "Agent"}`}
+        tooltip={
+          settings.plan
+            ? "Plan: proposes a plan before changing files"
+            : "Agent: works right away. Press to plan first"
+        }
         onPress={() => onChange?.({ ...settings, plan: !settings.plan })}>
         <Button.Icon>
-          <MapTrifold />
+          {settings.plan ? <MapTrifold /> : <Shimmer />}
         </Button.Icon>
-        <Button.Text>Plan</Button.Text>
+        {hideModeText ? null : (
+          <Button.Text>{settings.plan ? "Plan" : "Agent"}</Button.Text>
+        )}
       </Button>
     </>
   );

@@ -2215,6 +2215,10 @@
       "import": "./dist/icons/FingerprintPattern.mjs",
       "require": "./dist/icons/FingerprintPattern.cjs"
     },
+    "./icons/Fire": {
+      "import": "./dist/icons/Fire.mjs",
+      "require": "./dist/icons/Fire.cjs"
+    },
     "./icons/Flag": {
       "import": "./dist/icons/Flag.mjs",
       "require": "./dist/icons/Flag.cjs"

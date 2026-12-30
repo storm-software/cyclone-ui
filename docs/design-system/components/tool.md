@@ -112,6 +112,7 @@ The examples are the stories in [`Tool.stories.tsx`](../../../components/tool/sr
 | --- | --- |
 | `States` | One line per state: done, failed, denied, running, still running when the chat stopped, and waiting for approval. The play function checks each title and opens the failed call's error. |
 | `InputAndOutput` | A `tool-searchDocs` call titled from its type, open to its JSON input and output. The play function closes and reopens it with Space. |
+| `WaitingWithInput` | A call waiting for approval that opens to its input. |
 | `Streaming` | Three commands that stream their input, run and finish, the last one with an error. |
 | `Approval`, `ApprovalDenied` | A [Confirmation](./confirmation.md) that turns into "Running rm -rf dist" and then "Ran rm -rf dist" when approved, or "Denied rm -rf dist" when denied. |
 | `OutputInSheet` | "Read package.json" opens the file in a [Drawer](./drawer.md). The play function opens it, closes it with Escape, and opens it again. |
@@ -185,7 +186,7 @@ The exported types are `ToolProps`, `ToolHeaderProps`, `ToolContentProps`, `Tool
 
 ## Accessibility
 
-- `Tool.Header` is a button with `aria-expanded`, named by its title. The title says the state in words ("Running", "Failed to run"), so it does not rely on color or motion.
+- `Tool.Header` is a button with `aria-expanded`, named by its title. While the call has no input or output to show, it is plain text without a chevron. The title says the state in words ("Running", "Failed to run"), so it does not rely on color or motion.
 - The icon is hidden from assistive tech.
 - The code blocks are scrollable regions that you can focus with the keyboard.
 

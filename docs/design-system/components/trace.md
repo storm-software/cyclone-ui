@@ -220,7 +220,7 @@ The exported types are `TraceProps`, `TraceStatus`, `TraceLineProps`, `TraceIcon
 ## Behavior
 
 - Lines are `ink`. When the collapsible trigger, link or button around a line is hovered, the line's title, icons and chevron darken to `emphasis`.
-- A collapsible line animates its height as it opens and closes, and its chevron turns over.
+- A collapsible line animates its height as it opens and closes, and its chevron, in the line's color, turns over.
 - A running title shimmers with a sweep of the `emphasis` color on the web. The shimmer stops when the reader prefers reduced motion; the title still says what is happening.
 
 ## Variants and states

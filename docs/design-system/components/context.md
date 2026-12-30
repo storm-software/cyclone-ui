@@ -9,6 +9,8 @@ component:
   stories:
     - title: AI/Context
       file: components/context/src/Context.stories.tsx
+    - title: AI/Cache Status
+      file: components/context/src/CacheStatus.stories.tsx
 ---
 
 # Context
@@ -26,14 +28,14 @@ pnpm exec cyclone-ui add context
 pnpm install
 ```
 
-- **File:** `Context.tsx`. The CLI writes it to `<path>/context/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Body Text](./body-text.md), [Button](./button.md), [Circular Progress](./circular-progress.md), [Container](./container.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Popover](./popover.md), [Progress](./progress.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Sheet](./sheet.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
+- **Files:** `CacheStatus.tsx` and `Context.tsx`. The CLI writes them to `<path>/context/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Badge](./badge.md), [Body Text](./body-text.md), [Button](./button.md), [Circular Progress](./circular-progress.md), [Container](./container.md), [Context Menu](./context-menu.md), [Heading Text](./heading-text.md), [Icons](../icons/index.md), [Popover](./popover.md), [Progress](./progress.md), [Ripple Animation](./ripple-animation.md), [Scroll View](./scroll-view.md), [Sheet](./sheet.md), and [Tooltip](./tooltip.md). Imports between copied components become relative paths.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/popper`, and `@tamagui/use-controllable-state`.
 
 ## Import
 
 ```tsx
-import { Context, useContextValue } from "@cyclone-ui/context";
+import { CacheStatus, Context, useContextValue } from "@cyclone-ui/context";
 ```
 
 ## Usage
@@ -74,6 +76,33 @@ const usage = message.metadata?.usage;
 ```
 
 `Context` has no pricing data. To show a cost, work it out from your provider's prices and pass it as `cost`, in US dollars.
+
+### Prompt cache
+
+`CacheStatus` is optional, and sits beside `Context`. It shows whether the model provider still has the conversation cached, since a message sent after the cache goes cold pays to write all of it again:
+
+```tsx
+<CacheStatus
+  expiresAt={lastTurnEndedAt + 60 * 60_000}
+  processing={status === "streaming"}
+  cost={3.18}
+  rewarmCost={0.47}
+  onKeepWarm={() => sendMessage("Reply with just ok.")}
+  onCompact={compact}
+  onHandoff={startHandoff}
+/>
+<Context usedTokens={117_000} maxTokens={300_000} />
+```
+
+| State | Shows | On press or hover |
+| --- | --- | --- |
+| `processing` | "Cache warm" with a `success` dot | Nothing |
+| 10 minutes or more left | The minutes left with a `success` dot | A press opens a [Context Menu](./context-menu.md) with the costs, **Keep warm**, **Compact** and **Handoff** |
+| Under 10 minutes left | The minutes left in the `warning` theme | The same menu |
+| Cold | "Cache cold" in the `danger` theme | Hovering shows a tooltip with `rewarmCost`. On touch screens, a press shows it |
+| No `expiresAt`, not `processing` | Nothing | |
+
+It counts down by itself and rounds minutes up. It has no pricing data and sends nothing: `onKeepWarm` should send a small message, and the app then passes a new `expiresAt`.
 
 ## Anatomy
 
@@ -138,9 +167,24 @@ The examples are the stories in [`Context.stories.tsx`](../../../components/cont
 | `onOpenChange` | `(open: boolean) => void` | None | Called with the new open state. |
 | `children` | `ReactNode` | A `Context.Trigger` and a `Context.Content` | Custom parts. |
 
+### CacheStatus
+
+`CacheStatus` accepts the [`Button`](./button.md) props except `children`, `tooltip` and `theme`, and these props:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `expiresAt` | `Date \| number \| string` | None | When the cache goes cold: the end of the last turn plus the cache's lifetime. |
+| `processing` | `boolean` | `false` | Whether a turn is in progress, which keeps the cache warm. |
+| `cost` | `number` | None | The conversation's cost so far, in US dollars, shown in the menu as "Current cost". |
+| `rewarmCost` | `number` | None | What a new message costs once the cache is cold, in US dollars. |
+| `onKeepWarm` | `() => void` | None | Shows **Keep warm** in the menu. |
+| `onCompact` | `() => void` | None | Shows **Compact** in the menu, which should summarize the conversation. |
+| `onHandoff` | `() => void` | None | Shows **Handoff** in the menu, which should write a summary to continue from in a new conversation. |
+| `hideLabel` | `boolean` | `false` | Leaves out "Cache warm" and "Cache cold", to save room. They stay in the accessible name. |
+
 ### Context.Trigger
 
-`Context.Trigger` accepts the [`Button`](./button.md) props. Its `children` replace the percentage and the ring.
+`Context.Trigger` accepts the [`Button`](./button.md) props. Its `children` replace the percentage and the ring. In a tight row, `hidePercent` shows only the ring; the percentage stays in the accessible name.
 
 ### Context.Content
 
@@ -158,7 +202,7 @@ These parts accept the `View` props. Their `children` replace their default cont
 
 `useContextValue()` returns the usage of the nearest `Context`: `usedTokens`, `maxTokens`, `usage`, `cost`, `ratio` (the share used, from 0 to 1), and `setOpen`. It throws outside one.
 
-The exported types are `ContextProps`, `ContextUsage`, `ContextValue`, `ContextTriggerProps`, `ContextContentProps`, `ContextContentHeaderProps`, `ContextContentBodyProps`, `ContextContentFooterProps`, and `ContextUsageProps`. For React Server Components, the parts are also exported as `ContextTrigger`, `ContextContent`, `ContextContentHeader`, `ContextContentBody`, `ContextContentFooter`, `ContextInputUsage`, `ContextOutputUsage`, `ContextReasoningUsage`, and `ContextCacheUsage`.
+The exported types are `CacheStatusProps`, `ContextProps`, `ContextUsage`, `ContextValue`, `ContextTriggerProps`, `ContextContentProps`, `ContextContentHeaderProps`, `ContextContentBodyProps`, `ContextContentFooterProps`, and `ContextUsageProps`. For React Server Components, the parts are also exported as `ContextTrigger`, `ContextContent`, `ContextContentHeader`, `ContextContentBody`, `ContextContentFooter`, `ContextInputUsage`, `ContextOutputUsage`, `ContextReasoningUsage`, and `ContextCacheUsage`.
 
 ## Behavior
 
@@ -190,5 +234,7 @@ The exported types are `ContextProps`, `ContextUsage`, `ContextValue`, `ContextT
 
 ## Source
 
+- [`components/context/src/CacheStatus.tsx`](../../../components/context/src/CacheStatus.tsx)
+- [`components/context/src/CacheStatus.stories.tsx`](../../../components/context/src/CacheStatus.stories.tsx)
 - [`components/context/src/Context.tsx`](../../../components/context/src/Context.tsx)
 - [`components/context/src/Context.stories.tsx`](../../../components/context/src/Context.stories.tsx)

@@ -44,6 +44,7 @@ import {
   styled,
   Theme,
   useComposedRefs,
+  useMedia,
   View,
   withStaticProperties
 } from "@tamagui/core";
@@ -523,6 +524,8 @@ const TimePickerTextBoxValue = createStyledHOC(
   Input.TextBox.Value,
   ({ children, value: valueProp, onKeyDown, ...props }, forwardedRef) => {
     const { size } = InputContext.useStyledContext();
+    // Where the clock is a bottom sheet (`Popover`'s `max-sm`).
+    const inSheet = Boolean((useMedia() as Record<string, boolean>)["max-sm"]);
     const fieldState = use(TimePickerFieldContext);
     const ref = useComposedRefs(forwardedRef, fieldState?.inputRef);
     const fieldOnKeyDown = fieldState?.onKeyDown;
@@ -543,6 +546,8 @@ const TimePickerTextBoxValue = createStyledHOC(
         value={valueProp ?? fieldState?.value}
         onKeyDown={handleKeyDown}
         nativePaddingInline={16 * getFormSizeScale(size)}
+        // A tap opens the clock's sheet without the on-screen keyboard.
+        {...(isWeb && inSheet && { inputMode: "none" as const })}
         {...props}>
         {children}
       </Input.TextBox.Value>

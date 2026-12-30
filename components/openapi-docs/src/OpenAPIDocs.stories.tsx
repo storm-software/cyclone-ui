@@ -178,6 +178,11 @@ export const Deprecated: StoryObj<typeof OpenAPIOperation> = {
     await expect(canvas.getByText("DEPRECATED")).toBeVisible();
     await expect(canvas.getByText("X-API-Key")).toBeVisible();
     await expect(canvas.getByText("or")).toBeVisible();
+
+    // the label comes before the text that says what to use instead
+    await userEvent.click(canvas.getByRole("button", { name: "Try it" }));
+    const dialog = await screen.findByRole("dialog");
+    await expect(dialog).toHaveTextContent(/DEPRECATED.*instead/);
   }
 };
 

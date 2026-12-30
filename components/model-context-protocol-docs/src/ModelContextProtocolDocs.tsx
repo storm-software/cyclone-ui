@@ -35,7 +35,7 @@ import {
 } from "@cyclone-ui/heading-text";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import { MarkdownPreview } from "@cyclone-ui/markdown-editor/MarkdownPreview";
-import { CodeTag } from "@cyclone-ui/openapi-docs/MethodLabel";
+import { CodeTag, DataColorTag } from "@cyclone-ui/openapi-docs/MethodLabel";
 import {
   ApiDocsColumns,
   DocsHeading,
@@ -343,7 +343,7 @@ export const ModelContextProtocolTool = ({
                 {title}
               </HeadingMediumText>
             </DocsHeading>
-            <CodeTag>{tool.name}</CodeTag>
+            <DataColorTag>{tool.name}</DataColorTag>
             {hints.map(hint => (
               <CodeTag key={hint} theme={HINT_THEMES[hint]}>
                 {hint}
@@ -477,7 +477,9 @@ const ModelContextProtocolDocsImpl = ({
                     {document.serverInfo.title ?? document.serverInfo.name}
                   </HeadingTitleText>
                 </DocsHeading>
-                <CodeTag>{`v${document.serverInfo.version}`}</CodeTag>
+                <CodeTag theme="brand">
+                  {`v${document.serverInfo.version}`}
+                </CodeTag>
               </XStack>
               <DownloadSpecButton
                 spec={document}

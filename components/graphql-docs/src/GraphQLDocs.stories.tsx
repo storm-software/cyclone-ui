@@ -144,6 +144,7 @@ export const Deprecated: StoryObj<typeof GraphQLOperation> = {
       introspection={exampleIntrospection}
       kind="mutation"
       name="legacyCreateOrder"
+      endpoint={exampleEndpoint}
     />
   ),
   play: async ({ canvasElement }) => {
@@ -153,6 +154,11 @@ export const Deprecated: StoryObj<typeof GraphQLOperation> = {
     await expect(
       canvas.getByRole("article", { name: "legacyCreateOrder" })
     ).toHaveTextContent("createOrder instead.");
+
+    // the label comes before the text that says what to use instead
+    await userEvent.click(canvas.getByRole("button", { name: "Try it" }));
+    const dialog = await screen.findByRole("dialog");
+    await expect(dialog).toHaveTextContent(/DEPRECATED.*createOrder instead/);
   }
 };
 

@@ -27,11 +27,13 @@
     "@cyclone-ui/chat": "workspace:*",
     "@cyclone-ui/code-block": "workspace:*",
     "@cyclone-ui/container": "workspace:*",
+    "@cyclone-ui/context": "workspace:*",
     "@cyclone-ui/context-menu": "workspace:*",
     "@cyclone-ui/copy-button": "workspace:*",
     "@cyclone-ui/empty": "workspace:*",
     "@cyclone-ui/field": "workspace:*",
     "@cyclone-ui/form": "workspace:*",
+    "@cyclone-ui/helpers": "workspace:*",
     "@cyclone-ui/icons": "workspace:*",
     "@cyclone-ui/input": "workspace:*",
     "@cyclone-ui/mobile-page": "workspace:*",
@@ -48,7 +50,9 @@
     "@cyclone-ui/terminal": "workspace:*",
     "@cyclone-ui/text-area": "workspace:*",
     "@cyclone-ui/time-picker": "workspace:*",
+    "@cyclone-ui/tooltip": "workspace:*",
     "@cyclone-ui/trace": "workspace:*",
+    "@tamagui/animate-presence": "catalog:",
     "@tamagui/core": "catalog:",
     "@tamagui/helpers-tamagui": "catalog:",
     "@tamagui/use-controllable-state": "catalog:"
@@ -111,6 +115,10 @@
     "./Sidebar": {
       "import": "./dist/Sidebar.mjs",
       "require": "./dist/Sidebar.cjs"
+    },
+    "./Splitter": {
+      "import": "./dist/Splitter.mjs",
+      "require": "./dist/Splitter.cjs"
     },
     "./TerminalPanel": {
       "import": "./dist/TerminalPanel.mjs",

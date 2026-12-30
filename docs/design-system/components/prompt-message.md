@@ -133,7 +133,7 @@ The examples are the stories in [`PromptMessage.stories.tsx`](../../../component
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `from` | `"user" \| "assistant" \| "system"` | `"assistant"` | Who sent the message. A `user` message sits at the end of the row, and its content defaults to a `surface` bubble. The others sit at the start, unframed. |
+| `from` | `"user" \| "assistant" \| "system"` | `"assistant"` | Who sent the message. A `user` message sits at the end of the row, and its content defaults to a borderless `elevated` bubble. The others sit at the start, unframed. |
 | `avatar` | `ReactNode` | None | An avatar, such as an [`Avatar`](./avatar.md), beside the message, level with its top. |
 
 ### PromptMessage.Header
@@ -146,11 +146,11 @@ The examples are the stories in [`PromptMessage.stories.tsx`](../../../component
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"tertiary" \| "primary" \| "tinted" \| "ghost"` | A neutral bubble for `from="user"`, `"ghost"` otherwise | The surface. |
+| `variant` | `"tertiary" \| "primary" \| "tinted" \| "ghost"` | A neutral, borderless bubble for `from="user"`, `"ghost"` otherwise | The surface. |
 
 | Variant | Looks | Use for |
 | --- | --- | --- |
-| `tertiary` | The [Container](./container.md) `tertiary` variant: a neutral bubble with a border. Text is `ink`. | The person's messages. |
+| `tertiary` | The [Container](./container.md) `tertiary` variant: a neutral bubble with a border. Text is `ink`. | A framed bubble. |
 | `primary` | The Container `primary` variant. Text is `on-primary`. | A strong bubble, such as the person's messages in a colored theme. |
 | `tinted` | A `primary/10` wash. Text is `primary`. With a status `theme` (`danger`, `warning`, `success`, `info`), it takes that color. | Errors (`theme="danger"`) and notices. |
 | `ghost` | No frame. It spans the row. | The agent's replies. |

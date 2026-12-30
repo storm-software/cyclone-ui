@@ -41,6 +41,7 @@ import {
   Text,
   Theme,
   useComposedRefs,
+  useMedia,
   useTheme,
   View
 } from "@tamagui/core";
@@ -209,6 +210,8 @@ export const SelectValue = createStyledHOC(
     forwardedRef
   ) => {
     const nonce = useNonce();
+    // Where the menu is a bottom sheet (`Popover`'s `max-sm`).
+    const inSheet = Boolean((useMedia() as Record<string, boolean>)["max-sm"]);
     const { disabled, size, value, variant, name, open } =
       SelectContext.useStyledContext();
     const {
@@ -290,6 +293,9 @@ export const SelectValue = createStyledHOC(
                 ...getFormControlAriaProps(formControl),
                 ...(invalid && { "aria-invalid": true }),
                 autoComplete: "off",
+                // The sheet covers this input and has its own search: a tap
+                // here opens the sheet without the on-screen keyboard.
+                inputMode: inSheet ? "none" : undefined,
                 readOnly: formControl?.readOnly,
                 placeholder,
                 value: search ?? label,

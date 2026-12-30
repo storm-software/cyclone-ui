@@ -553,6 +553,7 @@ import { FilterRemove } from "./icons/FilterRemove";
 import { FilterVariant } from "./icons/FilterVariant";
 import { Fingerprint } from "./icons/Fingerprint";
 import { FingerprintPattern } from "./icons/FingerprintPattern";
+import { Fire } from "./icons/Fire";
 import { Flag } from "./icons/Flag";
 import { Flask } from "./icons/Flask";
 import { Flat } from "./icons/Flat";
@@ -1753,6 +1754,7 @@ export const allIcons: { [component: string]: IconComponent } = {
   FilterVariant,
   Fingerprint,
   FingerprintPattern,
+  Fire,
   Flag,
   Flask,
   Flat,

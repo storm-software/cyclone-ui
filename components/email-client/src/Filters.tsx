@@ -30,7 +30,7 @@ import type { CallbackContext, FieldAtoms } from "@cyclone-ui/state/form";
 import { Toggle } from "@cyclone-ui/toggle";
 import { ToggleGroup } from "@cyclone-ui/toggle-group";
 import type { ViewProps } from "@tamagui/core";
-import { isWeb, styled, View } from "@tamagui/core";
+import { getMedia, isWeb, styled, View } from "@tamagui/core";
 import {
   createContext,
   use,
@@ -87,9 +87,11 @@ const FilterValueInput = ({
   const spec = EMAIL_CLIENT_FILTER_FIELDS[filter.field];
   const inputRef = useRef<HTMLDivElement>(null);
 
-  // The popover focuses its frame; the value is what a new filter needs.
+  // The popover focuses its frame; the value is what a new filter needs. Not in
+  // a bottom sheet (`Popover`'s `max-sm`), which the on-screen keyboard would
+  // open along with. `useMedia` isn't settled on the first render.
   useEffect(() => {
-    if (isWeb) {
+    if (isWeb && !(getMedia() as Record<string, boolean>)["max-sm"]) {
       inputRef.current?.querySelector("input")?.focus();
     }
   }, []);

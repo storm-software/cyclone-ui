@@ -18,8 +18,10 @@
 
 "use client";
 
+import type { AgentApprovalRequest } from "@cyclone-ui/agent-approval";
 import { AgentApproval, AgentApprovalCard } from "@cyclone-ui/agent-approval";
 import { BodyText } from "@cyclone-ui/body-text";
+import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
   Cancel,
   Circle,
@@ -29,7 +31,9 @@ import {
   Square
 } from "@cyclone-ui/icons";
 import { Input } from "@cyclone-ui/input";
-import { View } from "@tamagui/core";
+import { AnimatePresence, useIsPresent } from "@tamagui/animate-presence";
+import { isWeb, View } from "@tamagui/core";
+import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { ActionButton, ThemedIcon, useAgentThreads } from "./parts";
 import type {
@@ -37,6 +41,58 @@ import type {
   AgentThreadPlan,
   AgentThreadQuestion
 } from "./types";
+
+// `grid-template-rows` eases an auto height, as in `AgentApproval`. It ends
+// before the fade does, which removes the request.
+const MOTION = `
+.agent-threads-request { display: grid !important; grid-template-rows: 1fr; transition: grid-template-rows 180ms ease; }
+@starting-style { .agent-threads-request { grid-template-rows: 0fr; } }
+.agent-threads-request[data-closing="true"] { grid-template-rows: 0fr; }
+.agent-threads-request-clip { min-height: 0 !important; overflow: hidden !important; }
+@media (prefers-reduced-motion: reduce) {
+  .agent-threads-request { transition: none; }
+}
+`;
+
+/**
+ * Opens its content's space as it fades in, and closes it as it fades out. For
+ * a child of `AnimatePresence`.
+ */
+export const Appear = ({
+  children,
+  paddingTop = "xl"
+}: {
+  children: ReactNode;
+  /** The room above, which closes with the content. */
+  paddingTop?: "0" | "xl";
+}) => {
+  const present = useIsPresent();
+  const nonce = useNonce();
+
+  return (
+    <>
+      {isWeb ? <style nonce={nonce}>{MOTION}</style> : null}
+      <View
+        className="agent-threads-request"
+        data-closing={present ? undefined : "true"}
+        // It is answered once it closes.
+        pointerEvents={present ? "auto" : "none"}
+        {...({ inert: !present } as object)}>
+        <View className="agent-threads-request-clip">
+          <View
+            // Naming `exit` keeps the exit timing (see `Alert`).
+            transition={{ duration: "250ms", exit: "200ms ease-out" }}
+            opacity="1 enter:0 exit:0"
+            y="zero enter:4xl exit:4xl"
+            // Not a gap, which would stay until a closed request is removed.
+            paddingTop={paddingTop}>
+            {children}
+          </View>
+        </View>
+      </View>
+    </>
+  );
+};
 
 /** One answer to pick: a row with its name, and what it means under it. */
 const Option = ({
@@ -112,6 +168,37 @@ const Option = ({
         ) : null}
       </View>
     </View>
+  );
+};
+
+/** A command or an edit to allow or deny. */
+const Approval = ({
+  request,
+  first,
+  onApprove,
+  onReject
+}: {
+  request: AgentApprovalRequest;
+  /** Whether it is the first that waits, which opens it. */
+  first: boolean;
+  onApprove?: (request: AgentApprovalRequest) => void;
+  onReject?: (request: AgentApprovalRequest) => void;
+}) => {
+  // Forgotten once `first` changes: a decided request folds, and the next one
+  // opens.
+  const [toggled, setToggled] = useState<{
+    first: boolean;
+    expanded: boolean;
+  }>();
+
+  return (
+    <AgentApproval
+      request={request}
+      expanded={toggled?.first === first ? toggled.expanded : first}
+      onExpandedChange={expanded => setToggled({ first, expanded })}
+      onApprove={onApprove}
+      onReject={onReject}
+    />
   );
 };
 
@@ -306,36 +393,41 @@ export const Requests = ({ thread }: { thread: AgentThread }) => {
         void run(() => onApprovalDecision(thread, request, approved))
     : undefined;
 
-  if (approvals.length === 0 && questions.length === 0 && !plan) return null;
+  const waiting = approvals.length > 0 || questions.length > 0 || Boolean(plan);
 
   return (
-    <View role="group" aria-label="Waiting for you" gap="xl">
-      {approvals.map(request => (
-        <AgentApproval
-          // A decided request folds, and the next one opens.
-          key={`${request.id}:${request.id === firstPending?.id}`}
-          request={request}
-          defaultExpanded={request.id === firstPending?.id}
-          onApprove={decide?.(true)}
-          onReject={decide?.(false)}
-        />
-      ))}
-      {questions.map((question, index) => (
-        <Question
-          key={question.id}
-          thread={thread}
-          question={question}
-          first={!firstPending && index === 0}
-        />
-      ))}
-      {plan ? (
-        <PlanReview
-          key={plan.id}
-          thread={thread}
-          plan={plan}
-          first={!firstPending && questions.length === 0}
-        />
-      ) : null}
+    // Stays mounted, so the last request can close.
+    <View {...(waiting && { role: "group", "aria-label": "Waiting for you" })}>
+      <AnimatePresence>
+        {approvals.map(request => (
+          <Appear key={`approval-${request.id}`}>
+            <Approval
+              request={request}
+              first={request.id === firstPending?.id}
+              onApprove={decide?.(true)}
+              onReject={decide?.(false)}
+            />
+          </Appear>
+        ))}
+        {questions.map((question, index) => (
+          <Appear key={`question-${question.id}`}>
+            <Question
+              thread={thread}
+              question={question}
+              first={!firstPending && index === 0}
+            />
+          </Appear>
+        ))}
+        {plan ? (
+          <Appear key={`plan-${plan.id}`}>
+            <PlanReview
+              thread={thread}
+              plan={plan}
+              first={!firstPending && questions.length === 0}
+            />
+          </Appear>
+        ) : null}
+      </AnimatePresence>
     </View>
   );
 };

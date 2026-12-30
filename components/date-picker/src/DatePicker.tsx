@@ -41,6 +41,7 @@ import {
   createStyledHOC,
   isWeb,
   useComposedRefs,
+  useMedia,
   withStaticProperties
 } from "@tamagui/core";
 import type { RefObject } from "react";
@@ -288,6 +289,8 @@ const DatePickerTextBoxValue = createStyledHOC(
     forwardedRef
   ) => {
     const { mode, separator, size } = DatePickerContext.useStyledContext();
+    // Where the calendar is a bottom sheet (`Popover`'s `max-sm`).
+    const inSheet = Boolean((useMedia() as Record<string, boolean>)["max-sm"]);
     const fieldState = use(DatePickerFieldContext);
     const ref = useComposedRefs(forwardedRef, fieldState?.inputRef);
     const fieldOnKeyDown = fieldState?.onKeyDown;
@@ -317,6 +320,8 @@ const DatePickerTextBoxValue = createStyledHOC(
               : placeholder
         }
         nativePaddingInline={16 * getFormSizeScale(size)}
+        // A tap opens the calendar's sheet without the on-screen keyboard.
+        {...(isWeb && inSheet && { inputMode: "none" as const })}
         {...props}>
         {children}
       </Input.TextBox.Value>

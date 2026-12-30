@@ -31,6 +31,7 @@ import {
   Trash,
   Undo
 } from "@cyclone-ui/icons";
+import { isWeb, View } from "@tamagui/core";
 import { useGetThemedIcon } from "@tamagui/helpers-tamagui";
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
@@ -41,13 +42,23 @@ import { getSnoozeOptions } from "./utils";
 interface MenuItem {
   id: string;
   label: string;
-  icon: ReactNode;
+  icon?: ReactNode;
   danger?: boolean;
   onSelect: () => void;
 }
 
-/** A thread's menu: pin, settle, snooze, fork, archive and delete. */
-export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
+/** A thread's menu: pin, settle, snooze, fork, archive, your own and delete. */
+export const ThreadMenu = ({
+  thread,
+  over
+}: {
+  thread: AgentThread;
+  /**
+   * The background of the `thread` group's row that the button floats over. It
+   * then only shows while the row is hovered, it has focus or its menu is open.
+   */
+  over?: string;
+}) => {
   const {
     props,
     now,
@@ -68,7 +79,8 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
     onSnooze,
     onFork,
     onArchivedChange,
-    onDelete
+    onDelete,
+    menuOptions
   } = props;
   const snoozed =
     thread.snoozedUntil !== undefined && new Date(thread.snoozedUntil) > now;
@@ -114,7 +126,7 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
     items.push({
       id: "fork",
       label: "Fork",
-      icon: <ForkRight />,
+      icon: <ForkRight variant="bold" />,
       onSelect: () =>
         void run(async () => {
           const id = await onFork(thread);
@@ -132,6 +144,15 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
     });
   }
 
+  for (const option of menuOptions?.(thread) ?? []) {
+    items.push({
+      ...option,
+      // Its id can't be mistaken for one of those above.
+      id: `custom-${option.id}`,
+      onSelect: () => void run(option.onSelect)
+    });
+  }
+
   if (onDelete) {
     items.push({
       id: "delete",
@@ -139,7 +160,6 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
       icon: <Trash />,
       danger: true,
       onSelect: () => {
-        opensDialogRef.current = true;
         confirm({
           title: `Delete "${thread.title}"?`,
           description:
@@ -156,14 +176,16 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
 
   if (items.length === 0) return null;
 
-  return (
+  const menu = (
     <ContextMenu
       size="sm"
+      separator={false}
       placement="bottom-end"
       open={open}
       onOpenChange={setOpen}
       onValueChange={(value: string) => {
         setOpen(false);
+        if (value === "delete") opensDialogRef.current = true;
         items.find(item => item.id === value)?.onSelect();
       }}>
       <ContextMenu.Trigger asChild={true}>
@@ -184,14 +206,35 @@ export const ThreadMenu = ({ thread }: { thread: AgentThread }) => {
               key={item.id}
               value={item.id}
               theme={item.danger ? "danger" : undefined}>
-              <ContextMenu.Item.Icon>
-                {getThemedIcon(item.icon)}
-              </ContextMenu.Item.Icon>
+              {item.icon ? (
+                <ContextMenu.Item.Icon>
+                  {getThemedIcon(item.icon)}
+                </ContextMenu.Item.Icon>
+              ) : null}
               <ContextMenu.Item.Text>{item.label}</ContextMenu.Item.Text>
             </ContextMenu.Item>
           ))}
         </ContextMenu.Content.ScrollView>
       </ContextMenu.Content>
     </ContextMenu>
+  );
+
+  return over ? (
+    <View
+      // Touch screens can't hover, so there it sits beside the text instead.
+      position={"absolute touchable:relative" as never}
+      top="0 touchable:auto"
+      bottom="0 touchable:auto"
+      right={0}
+      justifyContent="center"
+      paddingHorizontal="md"
+      borderRadius="md"
+      backgroundColor={`${over}/70 touchable:transparent` as never}
+      {...(isWeb && { backdropFilter: "blur(6px)" })}
+      opacity={open ? 1 : "0 group-hover/thread:1 focus-within:1 touchable:1"}>
+      {menu}
+    </View>
+  ) : (
+    menu
   );
 };

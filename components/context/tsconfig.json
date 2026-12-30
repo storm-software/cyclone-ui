@@ -30,6 +30,12 @@
       "path": "../circular-progress"
     },
     {
+      "path": "../context-menu"
+    },
+    {
+      "path": "../icons"
+    },
+    {
       "path": "../popover"
     },
     {

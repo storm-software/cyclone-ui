@@ -22,13 +22,20 @@ import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
 import { Chat } from "@cyclone-ui/chat";
 import { Empty } from "@cyclone-ui/empty";
-import { BackupRestore, Diff, ForkRight, Loading } from "@cyclone-ui/icons";
+import {
+  BackupRestore,
+  Diff,
+  ForkRight,
+  Loading,
+  Pencil,
+  Update
+} from "@cyclone-ui/icons";
 import { Modal } from "@cyclone-ui/modal";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 import { Trace } from "@cyclone-ui/trace";
-import { isWeb } from "@tamagui/core";
+import { isWeb, View } from "@tamagui/core";
 import { useState } from "react";
-import { QueuedMessages } from "./Composer";
+import { MessageEditor, QueuedMessages } from "./Composer";
 import {
   ActionButton,
   ChangeCount,
@@ -100,6 +107,15 @@ const RewindDialog = ({
     </Modal>
   );
 };
+
+// A message's actions show while it is hovered or has the keyboard focus, and
+// always on touch screens. They keep their space, so nothing moves.
+const HOVER_ACTIONS = {
+  transition: "200ms",
+  opacity: isWeb
+    ? "0 group-hover/message:1 group-focus-within/message:1 touchable:1"
+    : 1
+} as const;
 
 /** Who answered a turn, and when: "Claude · 3:42 PM", after the agent's icon. */
 const Byline = ({
@@ -189,9 +205,16 @@ export const Transcript = ({
   onOpenChanges: (turn: string) => void;
 }) => {
   const { props, run, open } = useAgentThreads();
-  const { onRewind, onFork } = props;
+  const { onRewind, onFork, onRetry, onEdit, onFeedback } = props;
   const [rewinding, setRewinding] = useState<AgentThreadTurn>();
+  const [editing, setEditing] = useState<{ turn: string; text: string }>();
   const working = thread.status === "working";
+  // The latest finished reply, whose actions always show.
+  const lastResponse = thread.turns.findLastIndex(
+    (turn, index) =>
+      turn.response != null &&
+      !(working && index === thread.turns.length - 1)
+  );
 
   return (
     <Chat minHeight={isWeb ? 120 : 0}>
@@ -228,79 +251,130 @@ export const Transcript = ({
 
             return (
               <Chat.Item key={turn.id} scrollAnchor={true} gap="4xl">
-                <PromptMessage from="user">
-                  <Prompt text={turn.prompt} files={turn.files} />
-                  <PromptMessage.Actions>
-                    <PromptMessage.Copy value={turn.prompt} />
-                    {/* The files change under the agent while it works. */}
-                    {onRewind && !working ? (
-                      <PromptMessage.Action
-                        label="Rewind to here"
-                        onPress={() => setRewinding(turn)}>
-                        <BackupRestore />
-                      </PromptMessage.Action>
-                    ) : null}
-                  </PromptMessage.Actions>
-                </PromptMessage>
-                {running ||
-                turn.activity != null ||
-                turn.response != null ||
-                hasChanges(turn) ? (
-                  <Byline thread={thread} turn={turn} />
-                ) : null}
-                <Activity turn={turn} working={running} />
-                {turn.response == null ? null : (
-                  <PromptMessage>
-                    <PromptMessage.Content>
-                      {turn.response}
-                    </PromptMessage.Content>
-                    {running || !(copyText || onFork) ? null : (
-                      <PromptMessage.Actions>
-                        {copyText ? (
-                          <PromptMessage.Copy value={copyText} />
-                        ) : null}
-                        {onFork ? (
-                          <PromptMessage.Action
-                            label="Fork from here"
-                            onPress={() =>
-                              void run(async () => {
-                                const id = await onFork(thread, turn);
-                                if (id) open(id);
-                              })
-                            }>
-                            <ForkRight />
-                          </PromptMessage.Action>
-                        ) : null}
-                      </PromptMessage.Actions>
-                    )}
+                {onEdit && editing?.turn === turn.id ? (
+                  <MessageEditor
+                    label="Edit message"
+                    files={turn.files}
+                    text={editing.text}
+                    onTextChange={text => setEditing({ turn: turn.id, text })}
+                    onSave={() =>
+                      run(() => onEdit(thread, turn, editing.text.trim()))
+                    }
+                    onClose={() => setEditing(undefined)}
+                  />
+                ) : (
+                  <PromptMessage from="user" group="message">
+                    <Prompt text={turn.prompt} files={turn.files} />
+                    <PromptMessage.Actions {...HOVER_ACTIONS}>
+                      <PromptMessage.Copy value={turn.prompt} />
+                      {/* The files change under the agent while it works. */}
+                      {onEdit && !working ? (
+                        <PromptMessage.Action
+                          label="Edit"
+                          onPress={() =>
+                            setEditing({ turn: turn.id, text: turn.prompt })
+                          }>
+                          <Pencil />
+                        </PromptMessage.Action>
+                      ) : null}
+                      {onRetry && !working ? (
+                        <PromptMessage.Action
+                          label="Retry"
+                          onPress={() => void run(() => onRetry(thread, turn))}>
+                          <Update />
+                        </PromptMessage.Action>
+                      ) : null}
+                      {onRewind && !working ? (
+                        <PromptMessage.Action
+                          label="Rewind to here"
+                          onPress={() => setRewinding(turn)}>
+                          <BackupRestore />
+                        </PromptMessage.Action>
+                      ) : null}
+                    </PromptMessage.Actions>
                   </PromptMessage>
                 )}
-                {hasChanges(turn) ? (
-                  <Button
-                    variant="quaternary"
-                    size="sm"
-                    flexGrow={0}
-                    alignSelf="flex-start"
-                    onPress={() => onOpenChanges(turn.id)}>
-                    <Button.Icon>
-                      <Diff />
-                    </Button.Icon>
-                    <Button.Text>
-                      {!turn.changes
-                        ? "Files changed"
-                        : turn.changes.length === 1
-                          ? "1 file changed"
-                          : `${turn.changes.length} files changed`}
-                    </Button.Text>
-                    {turn.changes ? (
-                      <ChangeCount
-                        additions={additions ?? 0}
-                        deletions={deletions ?? 0}
-                      />
-                    ) : null}
-                  </Button>
-                ) : null}
-                {running ? <Thinking /> : null}
+                {/* Hovering any part of the agent's turn shows its actions. */}
+                <View group="message" gap="4xl" alignItems="stretch">
+                  {running ||
+                  turn.activity != null ||
+                  turn.response != null ||
+                  hasChanges(turn) ? (
+                    <Byline thread={thread} turn={turn} />
+                  ) : null}
+                  <Activity turn={turn} working={running} />
+                  {turn.response == null ? null : (
+                    <PromptMessage>
+                      <PromptMessage.Content>
+                        {turn.response}
+                      </PromptMessage.Content>
+                      {running ||
+                      !(copyText || onFeedback || onRetry || onFork) ? null : (
+                        <PromptMessage.Actions
+                          {...(index !== lastResponse && HOVER_ACTIONS)}>
+                          {copyText ? (
+                            <PromptMessage.Copy value={copyText} />
+                          ) : null}
+                          {onFeedback ? (
+                            <PromptMessage.Feedback
+                              value={turn.feedback}
+                              onValueChange={feedback =>
+                                void run(() => onFeedback(thread, turn, feedback))
+                              }
+                            />
+                          ) : null}
+                          {onRetry && !working ? (
+                            <PromptMessage.Action
+                              label="Retry"
+                              onPress={() =>
+                                void run(() => onRetry(thread, turn))
+                              }>
+                              <Update />
+                            </PromptMessage.Action>
+                          ) : null}
+                          {onFork ? (
+                            <PromptMessage.Action
+                              label="Fork from here"
+                              onPress={() =>
+                                void run(async () => {
+                                  const id = await onFork(thread, turn);
+                                  if (id) open(id);
+                                })
+                              }>
+                              <ForkRight variant="bold" />
+                            </PromptMessage.Action>
+                          ) : null}
+                        </PromptMessage.Actions>
+                      )}
+                    </PromptMessage>
+                  )}
+                  {hasChanges(turn) ? (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      flexGrow={0}
+                      alignSelf="flex-start"
+                      onPress={() => onOpenChanges(turn.id)}>
+                      <Button.Icon>
+                        <Diff />
+                      </Button.Icon>
+                      <Button.Text>
+                        {!turn.changes
+                          ? "Files changed"
+                          : turn.changes.length === 1
+                            ? "1 file changed"
+                            : `${turn.changes.length} files changed`}
+                      </Button.Text>
+                      {turn.changes ? (
+                        <ChangeCount
+                          additions={additions ?? 0}
+                          deletions={deletions ?? 0}
+                        />
+                      ) : null}
+                    </Button>
+                  ) : null}
+                  {running ? <Thinking /> : null}
+                </View>
               </Chat.Item>
             );
           })}

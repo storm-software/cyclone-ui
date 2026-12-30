@@ -55,7 +55,8 @@ const MethodLabelFrame = styled(XStack, {
   backgroundColor: "primary/15"
 });
 
-// A small tinted label in the code font, such as a method or a media type.
+// A small tinted label in the code font, such as a method or a media type. The
+// default gray is reserved for `DEPRECATED`: give other tags a theme.
 export const CodeTag = ({
   children,
   ...props

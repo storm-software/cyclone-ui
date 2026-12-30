@@ -45,9 +45,11 @@ import type {
 import {
   Children,
   cloneElement,
+  createContext,
   forwardRef,
   Fragment,
   isValidElement,
+  useContext,
   useEffect,
   useRef,
   useState
@@ -370,7 +372,11 @@ export const CodeBlockCopyButton = ({
   containerRef,
   ...props
 }: CodeBlockCopyButtonProps) => (
-  <CopyButton animate={false} {...props} value={() => getCopyText(containerRef.current)} />
+  <CopyButton
+    animate={false}
+    {...props}
+    value={() => getCopyText(containerRef.current)}
+  />
 );
 
 const DefaultActions = ({ children, className }: CodeBlockActionsProps) =>
@@ -524,37 +530,62 @@ const CodeBlockImpl = createStyledHOC(
 
 export type CodeBlockTabsProps = ComponentProps<typeof TamaguiTabs>;
 
+/** Whether the tab list has room to spare after its last tab. */
+const TabsSpaceContext = createContext<[boolean, (hasSpace: boolean) => void]>([
+  false,
+  () => {}
+]);
+
 export const CodeBlockTabs = forwardRef<TamaguiElement, CodeBlockTabsProps>(
-  ({ children, className, ...props }, forwardedRef) => (
-    <TamaguiTabs
-      ref={forwardedRef}
-      flexDirection="column"
-      width="100%"
-      marginVertical="4xl"
-      {...props}
-      className={`cyclone-code-block-tabs${className ? ` ${className}` : ""}`}>
-      {children}
-    </TamaguiTabs>
-  )
+  ({ children, className, ...props }, forwardedRef) => {
+    const space = useState(false);
+
+    return (
+      <TabsSpaceContext.Provider value={space}>
+        <TamaguiTabs
+          ref={forwardedRef}
+          flexDirection="column"
+          width="100%"
+          marginVertical="4xl"
+          {...props}
+          className={`cyclone-code-block-tabs${
+            className ? ` ${className}` : ""
+          }`}>
+          {children}
+        </TamaguiTabs>
+      </TabsSpaceContext.Provider>
+    );
+  }
 );
 
 export type CodeBlockTabsListProps = ComponentProps<typeof TamaguiTabs.List>;
 export const CodeBlockTabsList = forwardRef<
   TamaguiElement,
   CodeBlockTabsListProps
->(({ "aria-label": ariaLabel, ...props }, forwardedRef) => (
-  <TamaguiTabs.List
-    ref={forwardedRef}
-    {...props}
-    flexDirection="row"
-    width="100%"
-    gap="md"
-    overflowX="auto"
-    overflowY="hidden"
-    backgroundColor="transparent"
-    aria-label={ariaLabel ?? "Code samples"}
-  />
-));
+>(({ "aria-label": ariaLabel, children, ...props }, forwardedRef) => {
+  const [, setHasSpace] = useContext(TabsSpaceContext);
+
+  return (
+    <TamaguiTabs.List
+      ref={forwardedRef}
+      {...props}
+      flexDirection="row"
+      width="100%"
+      gap="md"
+      overflowX="auto"
+      overflowY="hidden"
+      backgroundColor="transparent"
+      aria-label={ariaLabel ?? "Code samples"}>
+      {children}
+      {/* Takes the leftover width, so its size says if the tabs fill the list. */}
+      <View
+        aria-hidden
+        flexGrow={1}
+        onLayout={event => setHasSpace(event.nativeEvent.layout.width > 0)}
+      />
+    </TamaguiTabs.List>
+  );
+});
 
 export type CodeBlockTabsTriggerProps = ComponentProps<
   typeof TamaguiTabs.Tab
@@ -627,27 +658,32 @@ export const CodeBlockTabsTrigger = forwardRef<
 
 export type CodeBlockTabProps = ComponentProps<typeof TamaguiTabs.Content>;
 export const CodeBlockTab = forwardRef<TamaguiElement, CodeBlockTabProps>(
-  ({ className, ...props }, forwardedRef) => (
-    <TamaguiTabs.Content
-      ref={forwardedRef}
-      {...props}
-      flexGrow={1}
-      minHeight={0}
-      width="100%"
-      marginTop={-1}
-      borderWidth={1}
-      borderTopWidth={1}
-      borderColor="hairline"
-      borderBottomLeftRadius="container"
-      borderBottomRightRadius="container"
-      overflow="hidden"
-      backgroundColor="elevated"
-      outlineStyle="none"
-      className={`cyclone-code-block-tabs-content${
-        className ? ` ${className}` : ""
-      }`}
-    />
-  )
+  ({ className, ...props }, forwardedRef) => {
+    const [hasSpace] = useContext(TabsSpaceContext);
+
+    return (
+      <TamaguiTabs.Content
+        ref={forwardedRef}
+        {...props}
+        flexGrow={1}
+        minHeight={0}
+        width="100%"
+        marginTop={-1}
+        borderWidth={1}
+        borderTopWidth={1}
+        borderColor="hairline"
+        borderTopRightRadius={hasSpace ? "container" : 0}
+        borderBottomLeftRadius="container"
+        borderBottomRightRadius="container"
+        overflow="hidden"
+        backgroundColor="elevated"
+        outlineStyle="none"
+        className={`cyclone-code-block-tabs-content${
+          className ? ` ${className}` : ""
+        }`}
+      />
+    );
+  }
 );
 
 export type CodeBlockHeaderProps = GetProps<typeof CodeBlockHeader>;
