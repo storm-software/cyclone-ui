@@ -72,7 +72,7 @@ A package containing various helper utilities used in Storm Software application
 - Token value normalization, including Tailwind-style arbitrary values such as
   `[12px]`
 - Font size and font weight helpers for `styled.dynamic` variants
-- Form control sizes (`sm`, `md`, `lg`) and the shared form-control context
+- Form control sizes (`xs`, `sm`, `md`, `lg`) and the shared form-control context
   with hooks for fields
 - Brand colors of the logos in `@cyclone-ui/icons` (`getBrandColor`,
   `BRAND_COLORS`)
@@ -109,12 +109,12 @@ yarn add -D @cyclone-ui/helpers
 Build a size variant for a Tamagui styled component:
 
 ```tsx
-import { styled, View } from "@tamagui/core";
+import { styled, View } from "@tamagui/core"
 import {
   formSizeVariants,
   getFormFontSize,
   getFormSizeToken
-} from "@cyclone-ui/helpers";
+} from "@cyclone-ui/helpers"
 
 export const Box = styled(View, {
   variants: {
@@ -123,7 +123,7 @@ export const Box = styled(View, {
       ...getFormFontSize(size, env)
     }))
   }
-});
+})
 ```
 
 See the [package documentation](../../docs/packages/helpers.md) for every
