@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Icons
 
+## [0.0.196](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.196) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.192**
+
 ## [0.0.195](https://github.com/storm-software/cyclone-ui/releases/tag/icons%400.0.195) (12/31/2026)
 
 ### Bug Fixes

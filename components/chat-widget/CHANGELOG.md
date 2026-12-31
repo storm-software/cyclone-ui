@@ -2,6 +2,27 @@
 
 # Changelog for Cyclone UI - Chat Widget
 
+## [0.0.78](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.78) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.90**
+- Updated **avatar** to **v0.0.137**
+- Updated **badge** to **v0.3.204**
+- Updated **button** to **v0.6.204**
+- Updated **chat** to **v0.0.94**
+- Updated **container** to **v0.6.200**
+- Updated **context-menu** to **v0.0.197**
+- Updated **icons** to **v0.0.196**
+- Updated **prompt-input** to **v0.0.102**
+- Updated **prompt-message** to **v0.0.101**
+- Updated **suggestion** to **v0.0.101**
+- Updated **trace** to **v0.0.99**
+
 ## [0.0.77](https://github.com/storm-software/cyclone-ui/releases/tag/chat-widget%400.0.77) (12/31/2026)
 
 ### Bug Fixes

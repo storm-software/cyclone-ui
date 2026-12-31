@@ -2,6 +2,20 @@
 
 # Changelog for Cyclone UI - Terminal
 
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/terminal%400.0.99) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.204**
+- Updated **code-block** to **v0.6.206**
+- Updated **copy-button** to **v0.0.116**
+- Updated **icons** to **v0.0.196**
+- Updated **trace** to **v0.0.99**
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/terminal%400.0.98) (12/31/2026)
 
 ### Bug Fixes

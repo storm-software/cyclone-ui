@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Run Log
 
+## [0.0.90](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.90) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.204**
+- Updated **icons** to **v0.0.196**
+- Updated **scroll-view** to **v0.5.201**
+- Updated **tabs** to **v0.3.200**
+- Updated **toggle** to **v0.0.192**
+- Updated **toggle-group** to **v0.0.192**
+
 ## [0.0.89](https://github.com/storm-software/cyclone-ui/releases/tag/run-log%400.0.89) (12/31/2026)
 
 ### Bug Fixes

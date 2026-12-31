@@ -2,6 +2,21 @@
 
 # Changelog for Cyclone UI - Trace
 
+## [0.0.99](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.99) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **button** to **v0.6.204**
+- Updated **code-block** to **v0.6.206**
+- Updated **collapsible** to **v0.3.199**
+- Updated **dialog** to **v0.3.207**
+- Updated **helpers** to **v0.3.192**
+- Updated **icons** to **v0.0.196**
+
 ## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/trace%400.0.98) (12/31/2026)
 
 ### Bug Fixes

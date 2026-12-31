@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Collapsible
 
+## [0.3.199](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.199) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **accordion** to **v0.3.203**
+
 ## [0.3.198](https://github.com/storm-software/cyclone-ui/releases/tag/collapsible%400.3.198) (12/31/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Progress
 
+## [0.5.190](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.190) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **tooltip** to **v0.5.201**
+
 ## [0.5.189](https://github.com/storm-software/cyclone-ui/releases/tag/progress%400.5.189) (12/31/2026)
 
 ### Updated Dependencies

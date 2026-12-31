@@ -2,6 +2,52 @@
 
 # Changelog for Cyclone UI - Agent Threads
 
+## [0.0.23](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.23) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.29**
+- Updated **alert** to **v0.4.206**
+- Updated **alert-dialog** to **v0.4.208**
+- Updated **attachment** to **v0.0.90**
+- Updated **button** to **v0.6.204**
+- Updated **chat** to **v0.0.94**
+- Updated **code-block** to **v0.6.206**
+- Updated **container** to **v0.6.200**
+- Updated **context** to **v0.0.101**
+- Updated **context-menu** to **v0.0.197**
+- Updated **copy-button** to **v0.0.116**
+- Updated **empty** to **v0.0.80**
+- Updated **field** to **v0.5.208**
+- Updated **form** to **v0.9.195**
+- Updated **helpers** to **v0.3.192**
+- Updated **icons** to **v0.0.196**
+- Updated **input** to **v0.6.208**
+- Updated **mobile-page** to **v0.0.15**
+- Updated **modal** to **v0.0.174**
+- Updated **model-selector** to **v0.0.98**
+- Updated **navigation-sidebar** to **v0.0.143**
+- Updated **number-input** to **v0.0.209**
+- Updated **prompt-input** to **v0.0.102**
+- Updated **prompt-message** to **v0.0.101**
+- Updated **reorder** to **v0.0.61**
+- Updated **scroll-view** to **v0.5.201**
+- Updated **search-input** to **v0.1.211**
+- Updated **select** to **v0.6.211**
+- Updated **state** to **v0.0.194**
+- Updated **switch** to **v0.5.208**
+- Updated **tag** to **v0.0.198**
+- Updated **terminal** to **v0.0.99**
+- Updated **text-area** to **v0.1.210**
+- Updated **time-picker** to **v0.0.196**
+- Updated **tool** to **v0.0.99**
+- Updated **tooltip** to **v0.5.201**
+- Updated **trace** to **v0.0.99**
+
 ## [0.0.22](https://github.com/storm-software/cyclone-ui/releases/tag/agent-threads%400.0.22) (12/31/2026)
 
 ### Bug Fixes

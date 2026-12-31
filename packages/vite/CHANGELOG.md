@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Vite
 
+## [0.0.160](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.160) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **theme-builder** to **v0.0.179**
+- Updated **tokens** to **v0.3.178**
+
 ## [0.0.159](https://github.com/storm-software/cyclone-ui/releases/tag/vite%400.0.159) (12/31/2026)
 
 ### Updated Dependencies

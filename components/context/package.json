@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/context",
-  "version": "0.0.100",
+  "version": "0.0.101",
   "type": "module",
   "description": "Context, a meter of how much of the model's context window an AI conversation has used. The root takes usedTokens, maxTokens, an optional usage breakdown (input, output, reasoning and cached input tokens, in the AI SDK's LanguageModelUsage shape) and an optional cost in US dollars. Context.Trigger is a small ghost button with the percentage used and a CircularProgress ring; hovering, focusing or pressing it opens a Popover card (a bottom sheet on small screens) with the used and maximum tokens in compact notation, a Progress bar, a row per kind of token and, when cost is set, the total cost. The parts (ContentHeader, ContentBody, ContentFooter and the InputUsage, OutputUsage, ReasoningUsage and CacheUsage rows) compose for custom cards, and useContextValue reads the usage. CacheStatus, to show beside it, says whether the conversation's prompt cache is still warm: \"Cache warm\" during a turn, then the minutes until expiresAt (in the warning theme under 10), with a ContextMenu of the costs and Keep warm, Compact and Handoff actions, and in the danger theme once it is cold, with a tooltip of what a new message costs.",
   "repository": {

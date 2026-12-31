@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Agent Approval List
 
+## [0.0.21](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval-list%400.0.21) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **agent-approval** to **v0.0.29**
+- Updated **button** to **v0.6.204**
+- Updated **empty** to **v0.0.80**
+- Updated **icons** to **v0.0.196**
+- Updated **mobile-page** to **v0.0.15**
+- Updated **scroll-view** to **v0.5.201**
+- Updated **tag** to **v0.0.198**
+
 ## [0.0.20](https://github.com/storm-software/cyclone-ui/releases/tag/agent-approval-list%400.0.20) (12/31/2026)
 
 ### Bug Fixes

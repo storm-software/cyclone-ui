@@ -2,6 +2,16 @@
 
 # Changelog for Cyclone UI - Helpers
 
+## [0.3.192](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.192) (12/31/2026)
+
+### Bug Fixes
+
+- **helpers:** Add the `xs` size to the documented form control sizes ([127b98b41](https://github.com/storm-software/cyclone-ui/commit/127b98b41))
+
+### Updated Dependencies
+
+- Updated **tokens** to **v0.3.178**
+
 ## [0.3.191](https://github.com/storm-software/cyclone-ui/releases/tag/helpers%400.3.191) (12/31/2026)
 
 ### Updated Dependencies
