@@ -2,6 +2,13 @@
 
 # Changelog for Cyclone UI - Circular Progress
 
+## [0.0.186](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.186) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.188**
+- Updated **tooltip** to **v0.5.200**
+
 ## [0.0.185](https://github.com/storm-software/cyclone-ui/releases/tag/circular-progress%400.0.185) (12/30/2026)
 
 ### Updated Dependencies

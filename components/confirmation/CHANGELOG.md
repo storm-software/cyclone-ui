@@ -2,6 +2,19 @@
 
 # Changelog for Cyclone UI - Confirmation
 
+## [0.0.96](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.96) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.188**
+- Updated **button** to **v0.6.203**
+- Updated **container** to **v0.6.199**
+- Updated **icons** to **v0.0.195**
+
 ## [0.0.95](https://github.com/storm-software/cyclone-ui/releases/tag/confirmation%400.0.95) (12/30/2026)
 
 ### Updated Dependencies

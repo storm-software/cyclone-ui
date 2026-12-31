@@ -2,6 +2,12 @@
 
 # Changelog for Cyclone UI - Skeleton
 
+## [0.0.172](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.172) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.191**
+
 ## [0.0.171](https://github.com/storm-software/cyclone-ui/releases/tag/skeleton%400.0.171) (12/30/2026)
 
 ### Updated Dependencies

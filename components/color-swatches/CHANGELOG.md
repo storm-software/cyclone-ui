@@ -2,6 +2,15 @@
 
 # Changelog for Cyclone UI - Color Swatches
 
+## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/color-swatches%400.0.66) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **field** to **v0.5.207**
+- Updated **form** to **v0.9.194**
+- Updated **helpers** to **v0.3.191**
+- Updated **tokens** to **v0.3.177**
+
 ## [0.0.65](https://github.com/storm-software/cyclone-ui/releases/tag/color-swatches%400.0.65) (12/30/2026)
 
 ### Updated Dependencies

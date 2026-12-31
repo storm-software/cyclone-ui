@@ -1,6 +1,6 @@
 {
   "name": "@cyclone-ui/tokens",
-  "version": "0.3.176",
+  "version": "0.3.177",
   "type": "module",
   "description": "A package containing various themes for the Cyclone UI.",
   "repository": {

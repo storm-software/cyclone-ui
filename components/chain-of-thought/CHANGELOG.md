@@ -2,6 +2,22 @@
 
 # Changelog for Cyclone UI - Chain of Thought
 
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.98) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **body-text** to **v0.5.188**
+- Updated **code-block** to **v0.6.205**
+- Updated **icons** to **v0.0.195**
+- Updated **illustrations** to **v0.0.117**
+- Updated **tag** to **v0.0.197**
+- Updated **task** to **v0.0.98**
+- Updated **trace** to **v0.0.98**
+
 ## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/chain-of-thought%400.0.97) (12/30/2026)
 
 ### Updated Dependencies

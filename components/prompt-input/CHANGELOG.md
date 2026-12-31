@@ -2,6 +2,23 @@
 
 # Changelog for Cyclone UI - Prompt Input
 
+## [0.0.101](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.101) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.89**
+- Updated **body-text** to **v0.5.188**
+- Updated **button** to **v0.6.203**
+- Updated **context** to **v0.0.100**
+- Updated **file-picker** to **v0.5.211**
+- Updated **icons** to **v0.0.195**
+- Updated **input** to **v0.6.207**
+- Updated **model-selector** to **v0.0.97**
+
 ## [0.0.100](https://github.com/storm-software/cyclone-ui/releases/tag/prompt-input%400.0.100) (12/30/2026)
 
 ### Bug Fixes

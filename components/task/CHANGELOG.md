@@ -2,6 +2,18 @@
 
 # Changelog for Cyclone UI - Task
 
+## [0.0.98](https://github.com/storm-software/cyclone-ui/releases/tag/task%400.0.98) (12/31/2026)
+
+### Bug Fixes
+
+- **agent-threads:** Added support for automations to `AgentThreads` component ([50ef4ab21](https://github.com/storm-software/cyclone-ui/commit/50ef4ab21))
+
+### Updated Dependencies
+
+- Updated **icons** to **v0.0.195**
+- Updated **inline-code-text** to **v0.5.187**
+- Updated **trace** to **v0.0.98**
+
 ## [0.0.97](https://github.com/storm-software/cyclone-ui/releases/tag/task%400.0.97) (12/30/2026)
 
 ### Updated Dependencies

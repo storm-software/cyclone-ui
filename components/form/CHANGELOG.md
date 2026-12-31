@@ -2,6 +2,14 @@
 
 # Changelog for Cyclone UI - Form
 
+## [0.9.194](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.194) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.3.191**
+- Updated **state** to **v0.0.193**
+- Updated **tokens** to **v0.3.177**
+
 ## [0.9.193](https://github.com/storm-software/cyclone-ui/releases/tag/form%400.9.193) (12/30/2026)
 
 ### Updated Dependencies

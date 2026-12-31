@@ -2,6 +2,25 @@
 
 # Changelog for Cyclone UI - Change Ticket
 
+## [0.0.66](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.66) (12/31/2026)
+
+### Updated Dependencies
+
+- Updated **attachment** to **v0.0.89**
+- Updated **avatar** to **v0.0.136**
+- Updated **body-text** to **v0.5.188**
+- Updated **button** to **v0.6.203**
+- Updated **context-menu** to **v0.0.196**
+- Updated **drawer** to **v0.1.206**
+- Updated **eyebrow-text** to **v0.5.188**
+- Updated **file-picker** to **v0.5.211**
+- Updated **heading-text** to **v0.5.189**
+- Updated **helpers** to **v0.3.191**
+- Updated **icons** to **v0.0.195**
+- Updated **link** to **v0.5.201**
+- Updated **prompt-input** to **v0.0.101**
+- Updated **tag** to **v0.0.197**
+
 ## [0.0.65](https://github.com/storm-software/cyclone-ui/releases/tag/change-ticket%400.0.65) (12/30/2026)
 
 ### Updated Dependencies
