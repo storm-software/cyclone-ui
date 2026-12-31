@@ -26,9 +26,9 @@ import {
   AlertCircle,
   Clock,
   CloseCircle,
-  ConfirmCircle,
-  Loading
+  ConfirmCircle
 } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type {
   TraceCollapsibleContentProps,
   TraceCollapsibleProps,
@@ -112,7 +112,7 @@ export const getToolLine = (
     };
   }
 
-  return { status: "running", verb: "Running", icon: <Loading /> };
+  return { status: "running", verb: "Running", icon: <SpinCube /> };
 };
 
 const STATUS_LABELS: Record<ToolState, string> = {
@@ -163,8 +163,7 @@ const isEmpty = (children: ReactNode): boolean =>
     if (type === ToolOutput) return !hasOutput(props);
 
     return (
-      (type === ToolContent || type === Fragment) &&
-      isEmpty(props.children)
+      (type === ToolContent || type === Fragment) && isEmpty(props.children)
     );
   });
 

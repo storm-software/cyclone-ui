@@ -54,7 +54,6 @@
     "@cyclone-ui/scroll-view": "workspace:*",
     "@cyclone-ui/select": "workspace:*",
     "@cyclone-ui/skeleton": "workspace:*",
-    "@cyclone-ui/spinner": "workspace:*",
     "@cyclone-ui/state": "workspace:*",
     "@cyclone-ui/stepper": "workspace:*",
     "@cyclone-ui/suggestion": "workspace:*",

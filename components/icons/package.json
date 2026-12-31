@@ -4931,6 +4931,10 @@
       "import": "./dist/vectors/SearchTrigger.mjs",
       "require": "./dist/vectors/SearchTrigger.cjs"
     },
+    "./vectors/SpinCube": {
+      "import": "./dist/vectors/SpinCube.mjs",
+      "require": "./dist/vectors/SpinCube.cjs"
+    },
     "./vectors/StormLogoIcon": {
       "import": "./dist/vectors/StormLogoIcon.mjs",
       "require": "./dist/vectors/StormLogoIcon.cjs"

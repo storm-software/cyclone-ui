@@ -25,11 +25,11 @@ import { Field } from "@cyclone-ui/field";
 import { Form } from "@cyclone-ui/form";
 import { HeadingLargeText } from "@cyclone-ui/heading-text";
 import { Email, Inbox, Mail, Plus, Trash } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import { getInputSize, Input } from "@cyclone-ui/input";
 import { MobilePage } from "@cyclone-ui/mobile-page";
 import { Modal } from "@cyclone-ui/modal";
 import { Select } from "@cyclone-ui/select";
-import { Spinner } from "@cyclone-ui/spinner";
 import type { ViewProps } from "@tamagui/core";
 import { useMedia, View } from "@tamagui/core";
 import type { ReactNode } from "react";
@@ -209,8 +209,7 @@ export const Mailboxes = ({
         </View>
         {loading ? (
           <View alignItems="center" paddingVertical="12xl">
-            {/* Spinner only resolves `$` tokens, so pass the variable. */}
-            <Spinner size="large" color="var(--subtle)" />
+            <SpinCube size={32} color="subtle" />
           </View>
         ) : (
           <View

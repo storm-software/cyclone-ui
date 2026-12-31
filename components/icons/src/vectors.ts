@@ -31,5 +31,6 @@ export * from "./vectors/InfoCircle";
 export * from "./vectors/MenuToggle";
 export * from "./vectors/PdfIcon";
 export * from "./vectors/SearchTrigger";
+export * from "./vectors/SpinCube";
 export * from "./vectors/StormLogoIcon";
 export * from "./vectors/StormLogoText";

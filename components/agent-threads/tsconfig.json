@@ -39,6 +39,9 @@
       "path": "../switch"
     },
     {
+      "path": "../../packages/state"
+    },
+    {
       "path": "../select"
     },
     {
@@ -48,10 +51,16 @@
       "path": "../scroll-view"
     },
     {
+      "path": "../reorder"
+    },
+    {
       "path": "../prompt-message"
     },
     {
       "path": "../prompt-input"
+    },
+    {
+      "path": "../number-input"
     },
     {
       "path": "../navigation-sidebar"

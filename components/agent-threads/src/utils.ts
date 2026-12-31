@@ -21,11 +21,16 @@ import type {
   AgentThread,
   AgentThreadFileChange,
   AgentThreadsAgent,
-  AgentThreadSchedule,
+  AgentThreadsAutomationEvent,
+  AgentThreadScheduleTrigger,
   AgentThreadsCompletionRequest,
   AgentThreadsDate,
+  AgentThreadsDevice,
   AgentThreadSettings,
   AgentThreadsPermission,
+  AgentThreadsProject,
+  AgentThreadsProps,
+  AgentThreadTrigger,
   AgentThreadTurn
 } from "./types";
 
@@ -478,12 +483,11 @@ export const WEEKDAYS = [
   "Saturday"
 ];
 
-/** When a scheduled task runs: "Weekdays at 9:00 AM". */
-export const formatSchedule = ({
+const formatSchedule = ({
   repeat,
   time = "09:00",
   weekday = 1
-}: Pick<AgentThreadSchedule, "repeat" | "time" | "weekday">) => {
+}: AgentThreadScheduleTrigger) => {
   if (repeat === "hourly") return "Every hour";
   const [hours, minutes] = time.split(":").map(Number);
   const at = new Date(2000, 0, 1, hours, minutes).toLocaleTimeString(
@@ -499,3 +503,89 @@ export const formatSchedule = ({
 
   return `${days} at ${at}`;
 };
+
+/** A number with its unit: "$100", "75%", "5 GB". */
+const formatValue = (value: number, unit = "") =>
+  unit === "$"
+    ? `$${value}`
+    : `${value}${unit && unit !== "%" ? " " : ""}${unit}`;
+
+/**
+ * What starts an automation: "Weekdays at 9:00 AM", or "Usage left above 75%,
+ * in the last 12 hours before it resets (Work)".
+ */
+export const formatTrigger = (
+  trigger: AgentThreadTrigger,
+  events: readonly AgentThreadsAutomationEvent[] = []
+) => {
+  if (trigger.type === "schedule") return formatSchedule(trigger);
+  const event = events.find(item => item.id === trigger.event);
+  const { value, withinHours, sources = [] } = trigger;
+  const limit =
+    value === undefined
+      ? ""
+      : ` ${event?.value?.comparison ?? "at"} ${formatValue(value, event?.value?.unit)}`;
+  const hours = withinHours
+    ? `, in the last ${withinHours === 1 ? "hour" : `${withinHours} hours`} before it resets`
+    : "";
+  const names = sources.map(
+    id => event?.sources?.find(item => item.id === id)?.name ?? id
+  );
+
+  return `${event?.name ?? trigger.event}${limit}${hours}${
+    names.length > 0 ? ` (${names.join(", ")})` : ""
+  }`;
+};
+
+/** What to show for a rejected promise of a callback. */
+export const getErrorMessage = (error: unknown) =>
+  error instanceof Error && error.message
+    ? error.message
+    : "Something went wrong. Try again.";
+
+/** What is wrong with a number that was typed, if anything. */
+export const getNumberError = (
+  value: unknown,
+  min = -Infinity,
+  max = Infinity
+) => {
+  const number =
+    value === "" || value === undefined || value === null
+      ? Number.NaN
+      : Number(value);
+
+  return !Number.isFinite(number)
+    ? "Enter a number."
+    : number < min
+      ? `Must be at least ${min}.`
+      : number > max
+        ? `Must be at most ${max}.`
+        : undefined;
+};
+
+/** The device a thread, draft or automation is on: its own, or its project's. */
+export const getDevice = (
+  { devices, projects }: Pick<AgentThreadsProps, "devices" | "projects">,
+  { deviceId, projectId }: { deviceId?: string; projectId?: string }
+) => {
+  const id =
+    deviceId ?? projects?.find(item => item.id === projectId)?.deviceId;
+
+  return devices?.find(item => item.id === id);
+};
+
+/** The projects on a device. Those that don't name one are on every device. */
+export const getDeviceProjects = (
+  projects: readonly AgentThreadsProject[],
+  device?: AgentThreadsDevice
+) =>
+  device
+    ? projects.filter(item => !item.deviceId || item.deviceId === device.id)
+    : [...projects];
+
+/**
+ * Whether a text can be where SSH connects to. It never starts with a dash,
+ * which `ssh` would read as an option.
+ */
+export const isSshTarget = (text: string) =>
+  /^[a-z\d[][\w.@:/[\]%+-]*$/i.test(text);

@@ -1581,12 +1581,18 @@ importers:
       '@cyclone-ui/navigation-sidebar':
         specifier: workspace:*
         version: link:../navigation-sidebar
+      '@cyclone-ui/number-input':
+        specifier: workspace:*
+        version: link:../number-input
       '@cyclone-ui/prompt-input':
         specifier: workspace:*
         version: link:../prompt-input
       '@cyclone-ui/prompt-message':
         specifier: workspace:*
         version: link:../prompt-message
+      '@cyclone-ui/reorder':
+        specifier: workspace:*
+        version: link:../reorder
       '@cyclone-ui/scroll-view':
         specifier: workspace:*
         version: link:../scroll-view
@@ -1596,6 +1602,9 @@ importers:
       '@cyclone-ui/select':
         specifier: workspace:*
         version: link:../select
+      '@cyclone-ui/state':
+        specifier: workspace:*
+        version: link:../../packages/state
       '@cyclone-ui/switch':
         specifier: workspace:*
         version: link:../switch
@@ -4202,9 +4211,6 @@ importers:
       '@cyclone-ui/skeleton':
         specifier: workspace:*
         version: link:../skeleton
-      '@cyclone-ui/spinner':
-        specifier: workspace:*
-        version: link:../spinner
       '@cyclone-ui/state':
         specifier: workspace:*
         version: link:../../packages/state

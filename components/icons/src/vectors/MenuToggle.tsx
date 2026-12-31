@@ -67,7 +67,7 @@ const Icon = ({
   closedGap = 6,
   ...props
 }: ThemedIconBodyProps<MenuToggleProps>) => {
-  const color = useIconColor((props.color || "on-primary") as string);
+  const color = useIconColor(props.color);
 
   // Both values animate from wherever they currently are, so changing state
   // mid-animation reverses smoothly instead of jumping.

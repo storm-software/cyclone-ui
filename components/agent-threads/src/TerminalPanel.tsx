@@ -29,6 +29,7 @@ import type { KeyboardEvent } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   ActionButton,
+  DeviceLabel,
   IconButton,
   PaneHeader,
   PANEL_SIZES,
@@ -38,6 +39,7 @@ import {
 } from "./parts";
 import { Splitter } from "./Splitter";
 import type { AgentThread } from "./types";
+import { getDevice } from "./utils";
 
 const NO_COMMANDS: NonNullable<AgentThread["terminal"]> = [];
 
@@ -58,6 +60,7 @@ export const TerminalPanel = ({
 }) => {
   const { props, run } = useAgentThreads();
   const { onTerminalInput } = props;
+  const device = getDevice(props, thread);
   const commands = thread.terminal ?? NO_COMMANDS;
   const last = commands.at(-1);
   const running = last !== undefined && last.exitCode === undefined;
@@ -145,6 +148,7 @@ export const TerminalPanel = ({
       />
       <PaneHeader minHeight={44}>
         <PaneTitle>Terminal</PaneTitle>
+        {device ? <DeviceLabel device={device} /> : null}
         {running ? (
           <ActionButton onAction={interrupt}>Stop command</ActionButton>
         ) : null}

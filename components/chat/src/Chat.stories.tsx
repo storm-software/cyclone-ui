@@ -18,12 +18,8 @@
 
 import { Attachment } from "@cyclone-ui/attachment";
 import { BodyText } from "@cyclone-ui/body-text";
-import {
-  AiGenerate2,
-  ConfirmCircle,
-  Console,
-  Loading
-} from "@cyclone-ui/icons";
+import { AiGenerate2, ConfirmCircle, Console } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type {
   PromptInputFile,
   PromptInputMessage
@@ -231,7 +227,7 @@ const ReasoningLine = ({
       <Trace.Collapsible.Trigger>
         <Trace.Line status={running ? "running" : undefined}>
           <Trace.Icon>
-            {running ? <Loading /> : <ConfirmCircle animated={true} />}
+            {running ? <SpinCube /> : <ConfirmCircle animated={true} />}
           </Trace.Icon>
           <Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
         </Trace.Line>

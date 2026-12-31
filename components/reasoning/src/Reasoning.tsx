@@ -18,7 +18,8 @@
 
 "use client";
 
-import { ConfirmCircle, Loading } from "@cyclone-ui/icons";
+import { ConfirmCircle } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type {
   TraceCollapsibleContentProps,
   TraceCollapsibleProps,
@@ -173,7 +174,7 @@ const ReasoningLine = forwardRef<TamaguiElement, ReasoningLineProps>(
         ref={forwardedRef}
         status={isStreaming ? "running" : undefined}>
         <Trace.Icon>
-          {isStreaming ? <Loading /> : <ConfirmCircle animated={true} />}
+          {isStreaming ? <SpinCube /> : <ConfirmCircle animated={true} />}
         </Trace.Icon>
         <Trace.Title>{getThinkingMessage(isStreaming, duration)}</Trace.Title>
       </Trace.Line>

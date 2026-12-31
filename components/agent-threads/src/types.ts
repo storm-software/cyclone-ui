@@ -88,6 +88,26 @@ export interface AgentThreadsDevice {
   status: "online" | "connecting" | "offline";
   /** Whether it is reached through the remote relay instead of directly. */
   relay?: boolean;
+  /** Where SSH connects to, for a device set up over SSH, shown under its name. */
+  ssh?: string;
+}
+
+/** A remote device to set up over SSH. */
+export interface AgentThreadsNewDevice {
+  /** Where to connect, as given to `ssh`: `user@host`, or a configured host. */
+  target: string;
+  /** What to call it. Without one, that is up to you, such as its host. */
+  name?: string;
+}
+
+/** What lets one more device join. */
+export interface AgentThreadsPairing {
+  /** A one-time code to enter on the other device. */
+  code: string;
+  /** The command to run on the other device, shown instead of the code. */
+  command?: string;
+  /** Until when it works. */
+  expiresAt?: AgentThreadsDate;
 }
 
 /** A folder that threads work in. */
@@ -216,6 +236,8 @@ export interface AgentThread {
   title: string;
   /** The project's `id`. Without one, the thread has no folder. */
   projectId?: string;
+  /** The `id` of the device it runs on. Defaults to its project's. */
+  deviceId?: string;
   settings: AgentThreadSettings;
   /**
    * `working` from a message until the end of its turn, also while the agent
@@ -255,27 +277,119 @@ export interface AgentThread {
   archived?: boolean;
 }
 
-/** A prompt that starts a new thread on a schedule. */
-export interface AgentThreadSchedule {
-  id: string;
-  name: string;
-  prompt: string;
-  projectId?: string;
-  settings: AgentThreadSettings;
+/** Starts an automation again and again, at a time. */
+export interface AgentThreadScheduleTrigger {
+  type: "schedule";
   /** `weekly` runs on `weekday`. */
   repeat: "hourly" | "daily" | "weekdays" | "weekly";
   /** When it runs, as `HH:mm`. Not used by `hourly`. */
   time?: string;
-  /** The day a `weekly` task runs, from 0 (Sunday) to 6. */
+  /** The day a `weekly` automation runs, from 0 (Sunday) to 6. */
   weekday?: number;
-  enabled: boolean;
-  nextRunAt?: AgentThreadsDate;
 }
 
-/** A scheduled task to start from: it fills the form of a new one. */
-export type AgentThreadScheduleTemplate = Pick<
-  AgentThreadSchedule,
-  "name" | "prompt" | "repeat" | "time" | "weekday"
+/** Starts an automation when something happens. */
+export interface AgentThreadEventTrigger {
+  type: "event";
+  /** The `id` of one of the `automationEvents`. */
+  event: string;
+  /** The value that starts it, for an event that has a `value`. */
+  value?: number;
+  /**
+   * Starts it only in the last hours before the value resets, for an event
+   * that has `withinHours`. Without it, that can be at any time.
+   */
+  withinHours?: number;
+  /** The `id`s of the event's `sources` to watch. Without any, all of them. */
+  sources?: string[];
+}
+
+export type AgentThreadTrigger =
+  AgentThreadScheduleTrigger | AgentThreadEventTrigger;
+
+/**
+ * Something that can start an automation: a value that passes a limit, such as
+ * the usage that is left, or without a `value`, something that happens, such
+ * as a failed check. Your server watches for it.
+ */
+export interface AgentThreadsAutomationEvent {
+  id: string;
+  /** Such as "Usage left" or "A check fails". */
+  name: string;
+  /** A short line about it, such as how often it is checked. */
+  description?: string;
+  /** The value it watches. */
+  value?: {
+    /** Whether it starts once the value is above or below the limit. */
+    comparison: "above" | "below";
+    /** `$` goes before the number, and others after it. */
+    unit?: string;
+    /** The limit a new automation starts with. */
+    defaultValue?: number;
+    min?: number;
+    max?: number;
+  };
+  /**
+   * For a value that resets, such as a weekly allowance: lets the automation
+   * start only in the last hours before that. This is what a new one starts
+   * with.
+   */
+  withinHours?: number;
+  /**
+   * What it can be watched on, such as accounts or repositories. One with a
+   * `deviceId` is only offered for automations on that device.
+   */
+  sources?: (AgentThreadsOption & { deviceId?: string })[];
+}
+
+/** A prompt that starts a new thread by itself, at a time or on an event. */
+export interface AgentThreadAutomation {
+  id: string;
+  name: string;
+  prompt: string;
+  projectId?: string;
+  /** The `id` of the device it runs on. Defaults to its project's. */
+  deviceId?: string;
+  settings: AgentThreadSettings;
+  /** What starts it. */
+  trigger: AgentThreadTrigger;
+  enabled: boolean;
+  /** When it runs next, or for an event, when it is checked next. */
+  nextRunAt?: AgentThreadsDate;
+  /**
+   * A line about its latest check or run, such as why it didn't start: "62% is
+   * left".
+   */
+  note?: string;
+}
+
+/** An automation as it is saved. A new one has no `id` yet. */
+export type AgentThreadAutomationDraft = Omit<AgentThreadAutomation, "id"> & {
+  id?: string;
+};
+
+/** What an automation would do if its event were checked now. */
+export interface AgentThreadAutomationPreview {
+  /** What was checked, such as each account it watches. */
+  checks?: {
+    /** Unique among the checks. */
+    name: string;
+    /** Whether it lets the automation start. Leave unset if that isn't known. */
+    passed?: boolean;
+    /** Why, such as "62% is left". */
+    reason?: string;
+  }[];
+  /**
+   * The threads it would start, the first one first, such as "Security review
+   * (Work)". Empty if it wouldn't start.
+   */
+  starts: string[];
+}
+
+/** An automation to start from: it fills the form of a new one. */
+export type AgentThreadAutomationTemplate = Pick<
+  AgentThreadAutomation,
+  "name" | "prompt" | "trigger"
 >;
 
 /** A message from the composer. */
@@ -318,6 +432,8 @@ export interface AgentThreadsCompletion {
 /** What a new thread starts with. */
 export interface AgentThreadDraft {
   projectId?: string;
+  /** The `id` of the device to run on, if there are any `devices`. */
+  deviceId?: string;
   /** Whether to create a Git worktree for it. */
   worktree: boolean;
   /**
@@ -393,8 +509,11 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
   onCreateThread?: (
     draft: AgentThreadDraft
   ) => string | void | Promise<string | void>;
-  /** Shows Add project in the new thread's project menu. */
-  onAddProject?: () => void;
+  /**
+   * Shows Add project in the new thread's project menu. Called with the device
+   * picked there, if there are any `devices`.
+   */
+  onAddProject?: (device?: AgentThreadsDevice) => void;
   /**
    * Shows a menu for the branch a new worktree starts from, and lists the
    * project's branches for it.
@@ -556,7 +675,7 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
    */
   menuOptions?: (thread: AgentThread) => AgentThreadsMenuOption[];
   /**
-   * Your own buttons in the sidebar's footer, after Scheduled tasks and
+   * Your own buttons in the sidebar's footer, after Automations and
    * Devices.
    */
   sidebarButtons?: AgentThreadsSidebarButton[];
@@ -565,32 +684,70 @@ export interface AgentThreadsProps extends Omit<ViewProps, "children"> {
    * into text.
    */
   onTranscribe?: (audio: Blob) => string | Promise<string>;
-  /** The scheduled tasks. Shows Scheduled tasks in the sidebar. */
-  schedules?: AgentThreadSchedule[];
   /**
-   * Tasks to start a new scheduled task from. Picking one fills the form;
-   * nothing is saved until the user adds the task.
+   * The prompts that start threads by themselves, on a schedule or an event.
+   * Shows Automations in the sidebar.
    */
-  scheduleTemplates?: AgentThreadScheduleTemplate[];
-  /** Adds a scheduled task (without an `id`), or saves a changed one. */
-  onScheduleSave?: (
-    schedule: Omit<AgentThreadSchedule, "id"> & { id?: string }
-  ) => Action;
-  /** Runs a scheduled task now. */
-  onScheduleRun?: (schedule: AgentThreadSchedule) => Action;
-  onScheduleDelete?: (schedule: AgentThreadSchedule) => Action;
-  /** The machines threads run on. Shows Devices in the sidebar. */
+  automations?: AgentThreadAutomation[];
+  /**
+   * What can start an automation besides a schedule. Without any, automations
+   * only run on schedules.
+   */
+  automationEvents?: AgentThreadsAutomationEvent[];
+  /**
+   * Automations to start a new one from. Picking one fills the form; nothing
+   * is saved until the user adds it.
+   */
+  automationTemplates?: AgentThreadAutomationTemplate[];
+  /** Adds an automation (without an `id`), or saves a changed one. */
+  onAutomationSave?: (automation: AgentThreadAutomationDraft) => Action;
+  /**
+   * Lets the user reorder the automations. Called with their `id`s in the new
+   * order; pass `automations` back in it. When several could start at once,
+   * your server starts the first one first.
+   */
+  onAutomationsReorder?: (ids: string[]) => Action;
+  /**
+   * Shows Check now in the form of an automation that starts on an event:
+   * resolves to what it would do now. Called with the form as it is, saved or
+   * not, so don't save or start anything.
+   */
+  onAutomationCheck?: (
+    automation: AgentThreadAutomationDraft
+  ) => AgentThreadAutomationPreview | Promise<AgentThreadAutomationPreview>;
+  /** Runs an automation now, whatever starts it. */
+  onAutomationRun?: (automation: AgentThreadAutomation) => Action;
+  onAutomationDelete?: (automation: AgentThreadAutomation) => Action;
+  /**
+   * The machines threads run on. Shows Devices in the sidebar. With several,
+   * each thread shows its device, and new threads and automations pick one.
+   */
   devices?: AgentThreadsDevice[];
   /** Connects or disconnects a device that uses the relay. */
   onDeviceConnectedChange?: (
     device: AgentThreadsDevice,
     connected: boolean
   ) => Action;
+  /** Shows Rename in each device's menu. */
+  onDeviceRename?: (device: AgentThreadsDevice, name: string) => Action;
   /**
-   * Shows Pair a device. Resolves to a one-time code to enter on the other
-   * device.
+   * Shows Remove in the menu of each device with `relay` or `ssh`: the others
+   * are not remote. Called once the user confirms.
    */
-  onPairDevice?: () => string | Promise<string>;
+  onDeviceRemove?: (device: AgentThreadsDevice) => Action;
+  /**
+   * Shows Add a device, which sets one up over SSH. Resolve once it is in
+   * `devices`. Nothing can answer a password prompt, so SSH has to sign in
+   * with a key. `target` is what the user typed: check it, and pass it to `ssh`
+   * as an argument after `--`, not through a shell.
+   */
+  onAddDevice?: (device: AgentThreadsNewDevice) => Action;
+  /**
+   * Shows Add a device, which lets one join with a one-time code. Resolves to
+   * the code, or to a command to run on the other device.
+   */
+  onPairDevice?: () =>
+    string | AgentThreadsPairing | Promise<string | AgentThreadsPairing>;
   /**
    * The `localStorage` key that unsent text and the settings of the last new
    * thread are saved under, so both survive a reload. Attached files are not

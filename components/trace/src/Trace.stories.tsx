@@ -27,10 +27,10 @@ import {
   Document,
   Edit,
   ExternalLink,
-  Loading,
   Search,
   Web
 } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
 import { useEffect, useState } from "react";
@@ -96,7 +96,7 @@ export const Status: Story = {
       </Trace.Line>
       <Trace.Line status="running">
         <Trace.Icon>
-          <Loading />
+          <SpinCube />
         </Trace.Icon>
         <Trace.Title>Running pnpm build</Trace.Title>
       </Trace.Line>
@@ -218,7 +218,9 @@ const StreamingReasoning = () => {
       <Trace.Collapsible open={open ?? running} onOpenChange={setOpen}>
         <Trace.Collapsible.Trigger>
           <Trace.Line status={running ? "running" : undefined}>
-            <Trace.Icon>{running ? <Loading /> : <ConfirmCircle animated={true} />}</Trace.Icon>
+            <Trace.Icon>
+              {running ? <SpinCube /> : <ConfirmCircle animated={true} />}
+            </Trace.Icon>
             <Trace.Title>{running ? "Thinking" : "Thought for 5s"}</Trace.Title>
           </Trace.Line>
         </Trace.Collapsible.Trigger>
@@ -235,10 +237,9 @@ export const Streaming: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await expect(canvas.getByRole("button", { name: /Thinking/ })).toHaveAttribute(
-      "aria-expanded",
-      "true"
-    );
+    await expect(
+      canvas.getByRole("button", { name: /Thinking/ })
+    ).toHaveAttribute("aria-expanded", "true");
     // Closes on its own once the thinking is done.
     await waitFor(
       async () =>
@@ -380,7 +381,9 @@ export const Nested: Story = {
                 </Trace.Line>
               </Trace.Collapsible.Trigger>
               <Trace.Collapsible.Content>
-                {"ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with \"frozen-lockfile\""}
+                {
+                  'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile"'
+                }
               </Trace.Collapsible.Content>
             </Trace.Collapsible>
           </Trace>

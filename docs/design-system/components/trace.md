@@ -77,7 +77,7 @@ const [open, setOpen] = useState<boolean>()
 ;<Trace.Collapsible open={open ?? running} onOpenChange={setOpen}>
   <Trace.Collapsible.Trigger>
     <Trace.Line status={running ? "running" : undefined}>
-      <Trace.Icon>{running ? <Loading /> : <ConfirmCircle />}</Trace.Icon>
+      <Trace.Icon>{running ? <SpinCube /> : <ConfirmCircle />}</Trace.Icon>
       <Trace.Title>{running ? "Thinking" : "Thought for 5s"}</Trace.Title>
     </Trace.Line>
   </Trace.Collapsible.Trigger>

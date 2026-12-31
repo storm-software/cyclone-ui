@@ -59,15 +59,21 @@ const resolveIconSize = (size: IconProps["size"]): IconProps["size"] => {
 
 /**
  * Wrap an icon body with Tamagui's `themed`, preserving the v2 size token
- * semantics for string `size` values.
+ * semantics for string `size` values. An icon without a `color` paints with the
+ * theme's `primary`: `themed` would paint it black, since Cyclone UI themes have
+ * no `color` key.
  */
 export function themedIcon<P extends IconProps>(
   Component: FC<ThemedIconBodyProps<P>>
 ): FC<P> {
   const Themed = themed(Component as unknown as FC<IconProps>);
 
-  const Wrapped = ({ size, ...props }: P) => (
-    <Themed {...props} size={resolveIconSize(size)} />
+  const Wrapped = ({ size, color, ...props }: P) => (
+    <Themed
+      {...props}
+      color={color ?? "primary"}
+      size={resolveIconSize(size)}
+    />
   );
 
   // keep the `themed` HOC marker so `styled()` treats the icon the same way

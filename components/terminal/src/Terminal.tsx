@@ -23,7 +23,8 @@ import { Button } from "@cyclone-ui/button";
 import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
 import type { CopyButtonProps } from "@cyclone-ui/copy-button";
 import { CopyButton } from "@cyclone-ui/copy-button";
-import { Console, Loading, Trash } from "@cyclone-ui/icons";
+import { Console, Trash } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type {
   TraceCollapsibleContentProps,
   TraceCollapsibleProps,
@@ -227,7 +228,7 @@ const TerminalStatus = ({ children }: TerminalStatusProps) =>
     // A View can't carry `color` in v3, so this Text passes it to the icon's
     // `currentColor`.
     <Text display="flex" color="subtle" aria-hidden={true}>
-      {children ?? <Loading size={16} color="currentColor" />}
+      {children ?? <SpinCube size={16} color="currentColor" />}
     </Text>
   ) : null;
 

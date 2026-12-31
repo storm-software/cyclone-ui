@@ -1,6 +1,6 @@
 ---
 title: Agent Approval
-description: A change an AI agent asks to make, as a row with its risk, status, and time that expands to all of its details with Approve and Reject buttons, or the decision once it is made.
+description: A change an AI agent asks to make, as a row with its risk, status, and time that expands to all of its details with Approve and Deny buttons, or the decision once it is made.
 documentType: reference
 tags: [component, ai, agent, approval]
 component:
@@ -13,7 +13,7 @@ component:
 
 # Agent Approval
 
-`AgentApproval` shows one change an AI agent asks to make, as a row: when it was asked for or decided, its title, a risk badge, and its status. Pressing the row expands it into a card with all of the request's details. A pending request shows Reject and Approve buttons. A decided request shows the decision, who made it, when, and why.
+`AgentApproval` shows one change an AI agent asks to make, as a row: when it was asked for or decided, its title, a risk badge, and its status. Pressing the row expands it into a card with all of the request's details. A pending request shows Deny and Approve buttons. A decided request shows the decision, who made it, when, and why.
 
 For a queue of requests, use [Agent Approval List](./agent-approval-list.md), which is made of these rows.
 
@@ -61,7 +61,7 @@ const request: AgentApprovalRequest = {
 
 The component doesn't change the request. Update `request` from the callbacks, for example by setting `status`, `decidedAt`, and `decidedBy`.
 
-- Approve and Reject show while the request is pending, each only when you pass its callback. Without either, it says "Waiting for a decision."
+- Approve and Deny show while the request is pending, each only when you pass its callback. Without either, it says "Waiting for a decision."
 - A request that isn't pending shows its decision, such as "Rejected by Sam Ortega on Dec 17, 2026, 5:12 PM", and its `reason` under it.
 - To control the expansion, pass `expanded` and update it from `onExpandedChange`.
 
@@ -81,7 +81,7 @@ The details wrap and show whole, so the panel grows with them. To limit a long p
 | --- | --- | --- |
 | Row | A button: a chevron, a `<time>`, the title, the risk [Tag](./tag.md), and the status | Pressing it expands or collapses the details. |
 | Details | The `description`, the `details` as a `<dl>`, who asked and when, and a Show request toggle over a [Code Block](./code-block.md) or the [Terminal](./terminal.md) of a command that ran, in a `sunken` [Container](./container.md) | Shows inside the expanded card. |
-| Actions | Reject and Approve [Buttons](./button.md) | Show on an expanded pending request. |
+| Actions | Deny and Approve [Buttons](./button.md) | Show on an expanded pending request. |
 | Decision | The decision, who made it and when, and the `reason` | Shows on an expanded request that isn't pending. |
 
 ## Accessibility
@@ -113,7 +113,7 @@ The examples are the stories in [`AgentApproval.stories.tsx`](../../../component
 | `defaultExpanded` | `boolean` | `false` | Whether the details show at first, when `expanded` is unset. |
 | `onExpandedChange` | `(expanded: boolean) => void` | None | Called when a press expands or collapses the details. |
 | `onApprove` | `(request: AgentApprovalRequest) => void` | None | Adds an Approve button while the request is pending. |
-| `onReject` | `(request: AgentApprovalRequest) => void` | None | Adds a Reject button while the request is pending. |
+| `onReject` | `(request: AgentApprovalRequest) => void` | None | Adds a Deny button while the request is pending. |
 
 ### AgentApprovalCard
 

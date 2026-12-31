@@ -24,13 +24,16 @@ import type { ButtonProps } from "@cyclone-ui/button";
 import { Button } from "@cyclone-ui/button";
 import { ContextMenu } from "@cyclone-ui/context-menu";
 import {
-  Shimmer,
   ClaudeCode,
+  Computer,
+  ComputerOff,
   Console,
   CursorAi,
   MapTrifold,
   OpenAI,
-  Opencode
+  Opencode,
+  Server,
+  Shimmer
 } from "@cyclone-ui/icons";
 import { MobilePage, useMobilePage } from "@cyclone-ui/mobile-page";
 import { ModelSelector } from "@cyclone-ui/model-selector";
@@ -46,6 +49,7 @@ import type { ReactNode } from "react";
 import { createContext, Fragment, use, useState } from "react";
 import type {
   AgentThreadsAgent,
+  AgentThreadsDevice,
   AgentThreadSettings,
   AgentThreadsPermission,
   AgentThreadsProps
@@ -177,6 +181,88 @@ export const ThemedIcon = ({
     </Text>
   );
 };
+
+/** A device's icon: remote ones look like servers. */
+export const DeviceIcon = ({
+  device,
+  ...props
+}: {
+  device: AgentThreadsDevice;
+  size?: number;
+  color?: string;
+}) => (
+  <ThemedIcon {...props}>
+    {device.status === "offline" ? (
+      <ComputerOff />
+    ) : device.relay || device.ssh ? (
+      <Server />
+    ) : (
+      <Computer />
+    )}
+  </ThemedIcon>
+);
+
+export const DEVICE_STATUSES = {
+  online: { label: "Online", theme: "success" },
+  connecting: { label: "Connecting", theme: "warning" },
+  offline: { label: "Offline", theme: undefined }
+} as const;
+
+/** "Build box, offline": a device, and its status unless it can be used. */
+export const describeDevice = ({ name, status }: AgentThreadsDevice) =>
+  status === "online" ? name : `${name}, ${status}`;
+
+/** The device something runs on: its icon and name. */
+export const DeviceLabel = ({
+  device,
+  ...props
+}: ViewProps & { device: AgentThreadsDevice }) => (
+  <View
+    flexDirection="row"
+    alignItems="center"
+    gap="lg"
+    minWidth={0}
+    role="img"
+    aria-label={`On ${describeDevice(device)}`}
+    {...props}>
+    <DeviceIcon device={device} size={14} color="emphasis" />
+    <BodyText render="span" size="xs" color="emphasis" numberOfLines={1}>
+      {device.name}
+    </BodyText>
+  </View>
+);
+
+/** Buttons to pick one or several of. */
+export const Choices = ({
+  label,
+  options,
+  selected,
+  onSelect
+}: {
+  label: string;
+  options: readonly { id: string; name: string }[];
+  selected: readonly string[];
+  onSelect: (id: string) => void;
+}) => (
+  <View role="group" aria-label={label} gap="lg">
+    <BodyText size="sm" color="primary" fontWeight="600">
+      {label}
+    </BodyText>
+    <View flexDirection="row" flexWrap="wrap" gap="lg">
+      {options.map(({ id, name }) => (
+        <Button
+          key={id}
+          variant={selected.includes(id) ? "secondary" : "quaternary"}
+          size="sm"
+          flexGrow={0}
+          aria-pressed={selected.includes(id)}
+          onPress={() => onSelect(id)}>
+          <Button.Text>{name}</Button.Text>
+        </Button>
+      ))}
+    </View>
+  </View>
+);
 
 /** A small ghost icon button with a tooltip. Its child is the icon. */
 export const IconButton = ({

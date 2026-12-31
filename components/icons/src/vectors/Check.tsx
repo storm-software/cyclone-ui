@@ -40,7 +40,7 @@ const Icon = ({
   style,
   ...props
 }: ThemedIconBodyProps<CheckProps>) => {
-  const color = useIconColor((props.color || "on-primary") as string);
+  const color = useIconColor(props.color);
 
   // A single progress value drives both strokes, so the check is drawn at a
   // constant speed along its full length (no hand-off timing between lines).

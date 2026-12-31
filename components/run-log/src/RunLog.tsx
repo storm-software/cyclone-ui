@@ -21,7 +21,8 @@
 import type { BodyTextProps } from "@cyclone-ui/body-text";
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Close, Confirm, Loading, Square } from "@cyclone-ui/icons";
+import { Close, Confirm, Square } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type { ScrollViewProps } from "@cyclone-ui/scroll-view";
 import { ScrollView, useNativeFollowEnd } from "@cyclone-ui/scroll-view";
 import { Tabs } from "@cyclone-ui/tabs";
@@ -137,7 +138,7 @@ const LEVEL_COLORS: Record<RunLogLevel, { theme?: string; color: string }> = {
 const PANEL_MAX_HEIGHT = 360;
 
 const STATUS_ICONS: Record<RunLogStatus | RunLogStepStatus, ReactNode> = {
-  running: <Loading size={14} color="currentColor" />,
+  running: <SpinCube size={14} color="currentColor" />,
   done: <Confirm size={14} color="currentColor" animated={true} />,
   error: <Close size={14} color="currentColor" animated={true} />,
   stopped: <Square size={14} color="currentColor" animated={true} />,
@@ -153,9 +154,7 @@ const StatusIcon = ({
 }) => (
   <Text
     display="flex"
-    theme={
-      status === "error" ? "danger" : undefined
-    }
+    theme={status === "error" ? "danger" : undefined}
     color={status === "error" || status === "done" ? "primary" : "subtle"}>
     {STATUS_ICONS[status]}
   </Text>

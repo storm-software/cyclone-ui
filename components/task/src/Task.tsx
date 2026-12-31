@@ -18,7 +18,8 @@
 
 "use client";
 
-import { AlertCircle, ConfirmCircle, Loading } from "@cyclone-ui/icons";
+import { AlertCircle, ConfirmCircle } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type { InlineCodeTextProps } from "@cyclone-ui/inline-code-text";
 import { InlineCodeText } from "@cyclone-ui/inline-code-text";
 import type {
@@ -157,7 +158,7 @@ TaskRoot.displayName = "Task";
 // An element, not a component: `Trace.Icon` sizes and colors its child.
 const getStatusIcon = (status: TraceStatus | undefined) =>
   status === "running" ? (
-    <Loading />
+    <SpinCube />
   ) : status === "error" ? (
     <AlertCircle animated={true} />
   ) : (
@@ -207,7 +208,10 @@ const TaskContent = forwardRef<TamaguiElement, TaskContentProps>(
     const { isOpen } = useTaskInternal();
 
     return (
-      <Trace.Collapsible.Content ref={forwardedRef} forceMount={true} {...props}>
+      <Trace.Collapsible.Content
+        ref={forwardedRef}
+        forceMount={true}
+        {...props}>
         {/* Hidden steps leave the tab order and the accessibility tree.
             `inert` is untyped on View, so it's spread. */}
         <Trace {...{ inert: !isOpen }}>{children}</Trace>
@@ -258,7 +262,8 @@ export type TaskItemFileProps = InlineCodeTextProps;
 
 /**
  * A file name inside an item's title, in the line's color. It has no fill, so
- * a running title's shimmer shows through it.
+ * a running title's shimmer shows through it, and no border or padding, which
+ * the truncating title would clip.
  */
 const TaskItemFile = forwardRef<TamaguiElement, TaskItemFileProps>(
   (props, forwardedRef) => (
@@ -267,6 +272,10 @@ const TaskItemFile = forwardRef<TamaguiElement, TaskItemFileProps>(
       size="xs"
       color="inherit"
       backgroundColor="transparent"
+      borderWidth={0}
+      paddingTop={0}
+      paddingBottom={0}
+      paddingHorizontal={0}
       {...props}
     />
   )

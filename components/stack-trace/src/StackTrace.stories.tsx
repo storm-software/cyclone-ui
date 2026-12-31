@@ -17,7 +17,8 @@
  ------------------------------------------------------------------- */
 
 import { CodeBlock, CodeElement, Pre } from "@cyclone-ui/code-block";
-import { Console, Loading } from "@cyclone-ui/icons";
+import { Console } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import { Trace } from "@cyclone-ui/trace";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { View } from "@tamagui/core";
@@ -187,7 +188,7 @@ const ToolRun = () => {
       ) : (
         <Trace.Line status="running">
           <Trace.Icon>
-            <Loading />
+            <SpinCube />
           </Trace.Icon>
           <Trace.Title>Running pnpm prisma db seed</Trace.Title>
         </Trace.Line>

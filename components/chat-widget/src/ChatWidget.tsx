@@ -25,7 +25,8 @@ import { Button } from "@cyclone-ui/button";
 import { Chat } from "@cyclone-ui/chat";
 import { containerShadows } from "@cyclone-ui/container";
 import { ContextMenu } from "@cyclone-ui/context-menu";
-import { ChatRound, ChevronDown, Close, Loading } from "@cyclone-ui/icons";
+import { ChatRound, ChevronDown, Close } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type { PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
@@ -365,7 +366,7 @@ export const ChatWidget = ({
                         <PromptMessage from="assistant">
                           <Trace.Line status="running">
                             <Trace.Icon>
-                              <Loading />
+                              <SpinCube />
                             </Trace.Icon>
                             <Trace.Title>Thinking...</Trace.Title>
                           </Trace.Line>

@@ -51,9 +51,6 @@
       "path": "../../packages/state"
     },
     {
-      "path": "../spinner"
-    },
-    {
       "path": "../skeleton"
     },
     {

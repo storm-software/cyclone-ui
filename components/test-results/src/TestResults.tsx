@@ -25,9 +25,9 @@ import {
   CloseCircle,
   ConfirmCircle,
   Document,
-  Loading,
   MinusCircle
 } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import { Progress } from "@cyclone-ui/progress";
 import type {
   TraceCollapsibleContentProps,
@@ -150,7 +150,9 @@ const TestResultsHeader = forwardRef<TamaguiElement, TestResultsHeaderProps>(
           status={
             !summary ? "running" : summary.failed > 0 ? "error" : undefined
           }>
-          <Trace.Icon>{summary ? <CheckList3 animated={true} /> : <Loading />}</Trace.Icon>
+          <Trace.Icon>
+            {summary ? <CheckList3 animated={true} /> : <SpinCube />}
+          </Trace.Icon>
           {children ?? (
             <>
               <TestResultsSummary />
@@ -389,7 +391,7 @@ const STATUS_ICONS: Record<TestResultStatus, ReactNode> = {
   passed: <ConfirmCircle animated={true} />,
   failed: <CloseCircle animated={true} />,
   skipped: <MinusCircle animated={true} />,
-  running: <Loading />
+  running: <SpinCube />
 };
 
 const STATUS_LABELS: Record<TestResultStatus, string> = {
@@ -457,9 +459,7 @@ const TestStatusIcon = forwardRef<TamaguiElement, TestStatusProps>(
     const { status } = use(TestContext);
 
     return (
-      <Trace.Icon
-        ref={forwardedRef}
-        {...props}>
+      <Trace.Icon ref={forwardedRef} {...props}>
         {children ?? STATUS_ICONS[status]}
       </Trace.Icon>
     );

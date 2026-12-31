@@ -24,9 +24,14 @@ import { ModelSelector } from "@cyclone-ui/model-selector";
 import { useEvent, View } from "@tamagui/core";
 import { useEffect, useState } from "react";
 import { Composer } from "./Composer";
-import { THREAD_WIDTH, useAgentThreads } from "./parts";
+import {
+  describeDevice,
+  DEVICE_STATUSES,
+  THREAD_WIDTH,
+  useAgentThreads
+} from "./parts";
 import type { AgentThreadSettings } from "./types";
-import { restoreSettings } from "./utils";
+import { getDevice, getDeviceProjects, restoreSettings } from "./utils";
 
 // Not a project's id.
 const ADD_PROJECT = "\0add";
@@ -45,21 +50,27 @@ export const NewThread = ({
   const {
     agents,
     projects = [],
-    devices,
+    devices = [],
     onCreateThread,
     onAddProject,
     onListBranches
   } = props;
   const [projectId, setProjectId] = useState<string>();
+  const [deviceId, setDeviceId] = useState<string>();
   const [worktree, setWorktree] = useState(false);
   const [picked, setPicked] = useState<AgentThreadSettings>();
   // Both belong to a project, so another project starts without them.
   const [branches, setBranches] = useState<{ of: string; names: string[] }>();
   const [picks, setPicks] = useState<{ of: string; branch: string }>();
   const settings = picked ?? restoreSettings(agents, lastSettings);
-  const project = projects.find(item => item.id === projectId) ?? projects[0];
-  const deviceOf = (id?: string) => devices?.find(item => item.id === id);
-  const device = deviceOf(project?.deviceId);
+  // With several devices one is picked first, and then a project on it.
+  const several = devices.length > 1;
+  const device =
+    devices.find(item => item.id === deviceId) ??
+    getDevice(props, { projectId: projects[0]?.id }) ??
+    (several ? devices[0] : undefined);
+  const available = several ? getDeviceProjects(projects, device) : projects;
+  const project = available.find(item => item.id === projectId) ?? available[0];
   const unreachable = device !== undefined && device.status !== "online";
   // A project that is a folder of repositories: the thread works in those
   // that stay picked, which is all of them at first.
@@ -144,25 +155,47 @@ export const NewThread = ({
             gap="md"
             paddingHorizontal="xl"
             paddingTop="xl">
+            {several && device ? (
+              <ModelSelector
+                size="sm"
+                value={device.id}
+                onValueChange={setDeviceId}>
+                <ModelSelector.Trigger label="Device">
+                  {describeDevice(device)}
+                </ModelSelector.Trigger>
+                <ModelSelector.Content>
+                  <ModelSelector.Group heading="Devices">
+                    {devices.map(item => (
+                      <ModelSelector.Item
+                        key={item.id}
+                        value={item.id}
+                        description={DEVICE_STATUSES[item.status].label}>
+                        {item.name}
+                      </ModelSelector.Item>
+                    ))}
+                  </ModelSelector.Group>
+                </ModelSelector.Content>
+              </ModelSelector>
+            ) : null}
             {projects.length > 0 || onAddProject ? (
               <ModelSelector
                 size="sm"
                 value={project?.id}
                 onValueChange={next =>
-                  next === ADD_PROJECT ? onAddProject?.() : setProjectId(next)
+                  next === ADD_PROJECT
+                    ? onAddProject?.(device)
+                    : setProjectId(next)
                 }>
                 <ModelSelector.Trigger label="Project">
                   {project?.name ?? "None"}
                 </ModelSelector.Trigger>
                 <ModelSelector.Content>
                   <ModelSelector.Group heading="Projects">
-                    {projects.map(item => (
+                    {available.map(item => (
                       <ModelSelector.Item
                         key={item.id}
                         value={item.id}
-                        description={[deviceOf(item.deviceId)?.name, item.path]
-                          .filter(Boolean)
-                          .join(" · ")}>
+                        description={item.path}>
                         {item.name}
                       </ModelSelector.Item>
                     ))}
@@ -271,6 +304,7 @@ export const NewThread = ({
             }
             const id = await onCreateThread({
               projectId: project?.id,
+              deviceId: device?.id,
               worktree: ownWorktree,
               base,
               members: repos.length > 0 ? members : undefined,

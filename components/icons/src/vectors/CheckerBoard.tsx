@@ -34,7 +34,7 @@ import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
 const Icon = (props: ThemedIconBodyProps<IconProps>) => {
-  const color = useIconColor((props.color || "on-primary") as string);
+  const color = useIconColor(props.color);
 
   return (
     <Svg width="790" height="640" viewBox="0 0 790 718" fill="none" {...props}>

@@ -1,6 +1,6 @@
 ---
 title: Agent Approval List
-description: A queue of the changes an AI agent asks to make, where each row shows a request's risk, status, and time, and expands to all of its details with Approve and Reject buttons, or the decision once it is made.
+description: A queue of the changes an AI agent asks to make, where each row shows a request's risk, status, and time, and expands to all of its details with Approve and Deny buttons, or the decision once it is made.
 documentType: reference
 tags: [component, ai, agent, approval, queue, block]
 component:
@@ -15,11 +15,11 @@ component:
 
 `AgentApprovalList` lists the changes an AI agent asks to make. Each row is an [Agent Approval](./agent-approval.md) that shows, in columns that line up from row to row, when the request was asked for or decided (such as `Now`, `9:41`, `Yesterday`, or `Mon`), its title, a risk badge, and its status (Needs approval, Approved, Auto-approved, Rejected, Skipped, or Expired), right-aligned at the end. The header counts the requests that wait for a decision.
 
-Pressing a row expands it into a card with all of the request's details: why the agent wants the change, facts such as an amount or an account, which agent asked and when, and the tool call it would run behind a Show request toggle. A pending request shows Reject and Approve buttons. A decided request shows the decision, who made it, when, and why. Any number of rows can be expanded at once.
+Pressing a row expands it into a card with all of the request's details: why the agent wants the change, facts such as an amount or an account, which agent asked and when, and the tool call it would run behind a Show request toggle. A pending request shows Deny and Approve buttons. A decided request shows the decision, who made it, when, and why. Any number of rows can be expanded at once.
 
 The requests that wait come first, then the others, each from the newest to the oldest by the time on their row, whatever order you pass them in. Every pending request shows. Of the others the latest five do, and a See more button under them shows ten older ones at a time.
 
-The first pending request starts expanded. Once a request you pressed Approve or Reject on is decided, it collapses and the next pending one expands, so you can work down the queue. Until its `status` in `requests` changes it stays open: while a passkey prompt is up, or after the decision failed, the request on screen is the one being decided.
+The first pending request starts expanded. Once a request you pressed Approve or Deny on is decided, it collapses and the next pending one expands, so you can work down the queue. Until its `status` in `requests` changes it stays open: while a passkey prompt is up, or after the decision failed, the request on screen is the one being decided.
 
 ## Installation
 
@@ -86,7 +86,7 @@ The component doesn't change the requests. Update `requests` from the callbacks,
 />
 ```
 
-- Approve and Reject show on expanded pending requests, each only when you pass its callback. Without either, a pending request says "Waiting for a decision."
+- Approve and Deny show on expanded pending requests, each only when you pass its callback. Without either, a pending request says "Waiting for a decision."
 - A request that isn't pending shows its decision, such as "Rejected by Sam Ortega on Dec 17, 2026, 5:12 PM", and its `reason` under it.
 
 See [Agent Approval](./agent-approval.md#statuses-risk-and-times) for how a row shows its status, risk, and times.
@@ -147,7 +147,7 @@ The examples are the stories in [`AgentApprovalList.stories.tsx`](../../../compo
 | `requests` | `AgentApprovalRequest[]` | Required | The requests, in any order. The list sorts them. |
 | `title` | `string` | `"Approvals"` | The heading, and the list's name. |
 | `onApprove` | `(request: AgentApprovalRequest) => void` | None | Adds an Approve button to expanded pending requests. |
-| `onReject` | `(request: AgentApprovalRequest) => void` | None | Adds a Reject button to expanded pending requests. |
+| `onReject` | `(request: AgentApprovalRequest) => void` | None | Adds a Deny button to expanded pending requests. |
 | `errors` | `Record<string, string \| undefined>` | None | Why a decision didn't go through, by request `id`. The message shows under its request. |
 
 The `AgentApprovalRequest` type comes from [Agent Approval](./agent-approval.md#agentapprovalrequest). The package also exports the `AgentApprovalListProps` type.

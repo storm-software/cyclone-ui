@@ -26,11 +26,11 @@ import { pickNativeFiles } from "@cyclone-ui/file-picker/pickNativeFiles";
 import {
   ArrowUp,
   AudioLines,
-  Loading,
   Microphone,
   Plus,
   Square
 } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import { InputValue } from "@cyclone-ui/input/InputValue";
 import type { GetProps, TamaguiElement, ViewProps } from "@tamagui/core";
 import {
@@ -237,7 +237,9 @@ const KEYBOARD_GAP = 12;
  * How much of the bottom of a native view the open keyboard covers, plus a gap.
  * Always 0 on the web, where the browser scrolls a field into view.
  */
-export const useKeyboardOverlap = (viewRef: RefObject<TamaguiElement | null>) => {
+export const useKeyboardOverlap = (
+  viewRef: RefObject<TamaguiElement | null>
+) => {
   const [overlap, setOverlap] = useState(0);
   // Measured once per opening: making room for the overlap moves the view.
   const bottomRef = useRef<number | null>(null);
@@ -548,7 +550,9 @@ const PromptInputHeader = forwardRef<TamaguiElement, PromptInputHeaderProps>(
         paddingTop="2xl"
         {...props}>
         {children ??
-          files.map(file => <PromptInputAttachment key={file.id} data={file} />)}
+          files.map(file => (
+            <PromptInputAttachment key={file.id} data={file} />
+          ))}
       </View>
     );
   }
@@ -839,7 +843,7 @@ const PromptInputMicrophone = forwardRef<
         {state === "recording" ? (
           <AudioLines variant="loop" />
         ) : state === "transcribing" ? (
-          <Loading />
+          <SpinCube />
         ) : (
           <Microphone animated={true} />
         )}
@@ -886,7 +890,7 @@ const PromptInputSubmit = forwardRef<TamaguiElement, PromptInputSubmitProps>(
           {!isWaiting ? (
             <ArrowUp animated={true} />
           ) : status === "submitted" ? (
-            <Loading />
+            <SpinCube />
           ) : (
             <Square variant="filled" animated={true} />
           )}

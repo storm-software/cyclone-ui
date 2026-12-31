@@ -42,7 +42,7 @@ export interface AgentApprovalListProps extends Omit<ViewProps, "children"> {
   title?: string;
   /** Adds an Approve button to expanded pending requests. */
   onApprove?: (request: AgentApprovalRequest) => void;
-  /** Adds a Reject button to expanded pending requests. */
+  /** Adds a Deny button to expanded pending requests. */
   onReject?: (request: AgentApprovalRequest) => void;
   /**
    * Why a decision didn't go through, by request `id`. The message shows
@@ -64,7 +64,7 @@ const timeOf = ({ decidedAt, requestedAt }: AgentApprovalRequest) =>
  * A queue of the changes an AI agent asks to make. The header counts the
  * requests that wait for a decision; each row shows a request's title, risk,
  * status and time. Pressing a row expands it to all of its details and the
- * tool call it would run, with Approve and Reject buttons while it waits, or
+ * tool call it would run, with Approve and Deny buttons while it waits, or
  * the decision, who made it, when and why once it is decided.
  *
  * The requests that wait come first, then the latest of the others, with a
@@ -94,7 +94,7 @@ export const AgentApprovalList = ({
     () => new Set()
   );
   const [waited, setWaited] = useState(false);
-  // Those whose Approve or Reject was pressed. A press can still fail, or wait
+  // Those whose Approve or Deny was pressed. A press can still fail, or wait
   // for a passkey, so the request stays open until its status has changed.
   const [pressed, setPressed] = useState<readonly string[]>([]);
   const decided = pressed.filter(id => {

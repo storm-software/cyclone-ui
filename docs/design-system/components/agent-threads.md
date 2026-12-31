@@ -1,6 +1,6 @@
 ---
 title: Agent Threads
-description: A block for running coding agents side by side, with a sidebar of threads that lists those waiting for you first, approvals, questions, and plans to answer, a composer that queues or steers messages, diffs with commit and pull request buttons, a terminal, scheduled tasks, and remote devices.
+description: A block for running coding agents side by side, with a sidebar of threads that lists those waiting for you first, approvals, questions, and plans to answer, a composer that queues or steers messages, diffs with commit and pull request buttons, a terminal, automations that start on a schedule or an event, and several remote devices.
 documentType: reference
 tags: [component, ai, agent, threads, coding, block]
 component:
@@ -28,8 +28,8 @@ pnpm exec cyclone-ui add agent-threads
 pnpm install
 ```
 
-- **Files:** `AgentThreads.tsx`, `Changes.tsx`, `CompletionTextarea.tsx`, `Composer.tsx`, `Devices.tsx`, `NewThread.tsx`, `Requests.tsx`, `Schedules.tsx`, `Sidebar.tsx`, `TerminalPanel.tsx`, `ThreadMenu.tsx`, `Transcript.tsx`, `parts.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/agent-threads/`. `path` comes from `components.json` and defaults to `components`.
-- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context](./context.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
+- **Files:** `AgentThreads.tsx`, `Automations.tsx`, `Changes.tsx`, `CompletionTextarea.tsx`, `Composer.tsx`, `Devices.tsx`, `NewThread.tsx`, `Requests.tsx`, `Sidebar.tsx`, `TerminalPanel.tsx`, `ThreadMenu.tsx`, `Transcript.tsx`, `parts.tsx`, `types.ts`, and `utils.ts`. The CLI writes them to `<path>/agent-threads/`. `path` comes from `components.json` and defaults to `components`.
+- **Also copies:** [Agent Approval](./agent-approval.md), [Alert](./alert.md), [Alert Dialog](./alert-dialog.md), [Attachment](./attachment.md), [Body Text](./body-text.md), [Button](./button.md), [Chat](./chat.md), [Code Block](./code-block.md), [Container](./container.md), [Context](./context.md), [Context Menu](./context-menu.md), Copy Button, [Empty](./empty.md), [Field](./field.md), [Form](./form.md), [Icons](../icons/index.md), [Input](./input.md), [Modal](./modal.md), [Model Selector](./model-selector.md), [Navigation Sidebar](./navigation-sidebar.md), [Prompt Input](./prompt-input.md), [Prompt Message](./prompt-message.md), [Reorder](./reorder.md), [Scroll View](./scroll-view.md), [Search Input](./search-input.md), [Select](./select.md), [Switch](./switch.md), [Tag](./tag.md), [Terminal](./terminal.md), [Text Area](./text-area.md), [Time Picker](./time-picker.md), and [Trace](./trace.md), with the components that they use.
 - **Adds to `package.json`:** `@tamagui/core`, `@tamagui/helpers-tamagui`, and `@tamagui/use-controllable-state`.
 
 ## Import
@@ -165,9 +165,102 @@ It works line by line, so full-screen programs such as `vim` need a terminal emu
 
 Pass `renderTerminal` to show the interface that the agent has in a terminal, such as Claude Code's. The header then switches between Chat and Terminal, and the node you return takes the place of the transcript, above the composer. It is mounted only while it shows. Bring the terminal emulator yourself, such as [xterm.js](https://xtermjs.org) on the web. Return `null` for a thread that has none.
 
-### Devices and scheduled tasks
+### Devices
 
-Pass `devices` and give each project a `deviceId`. A thread on a device that isn't `online` can be read, but not answered, until the device connects. `schedules` adds a page of prompts that start a thread on a schedule.
+One block can cover several devices. Pass `devices` and give each project a `deviceId`, or a thread its own `deviceId` when it has no project or runs elsewhere. With more than one device:
+
+- Each thread shows its device in the sidebar, the header, and the terminal. The search finds threads by it, too.
+- A new thread and an automation pick a device first, and then a project on it. `onCreateThread` and `onAutomationSave` get the `deviceId`. A project without one is offered on every device.
+
+A thread on a device that isn't `online` can be read, but not answered, until the device connects.
+
+**Devices** in the sidebar's footer lists them. Its **Add a device** button shows with either of these callbacks:
+
+- `onAddDevice` sets up a device over SSH. It gets the `target` the user typed, such as `build@10.0.0.7`, and an optional `name`. Resolve once the device is in `devices`; until then the form shows that it is working. A rejected promise shows its message and keeps the form. Nothing can answer a password prompt, so SSH has to sign in with a key. Check `target` on your server, and pass it to `ssh` as an argument after `--`, never through a shell.
+- `onPairDevice` lets a device that you can't reach join by itself. Return a one-time code, or an object with the `command` to run on the device and when it expires. The dialog says so when a new device appears in `devices`.
+
+```tsx
+<AgentThreads
+  devices={devices}
+  onAddDevice={({ target, name }) => api.addServer(target, name)}
+  onPairDevice={async () => {
+    const { code, expiresAt } = await api.pair()
+
+    return { code, expiresAt, command: `mindctl relay join ${origin} ${code}` }
+  }}
+/>
+```
+
+Each device can have an options menu:
+
+- `onDeviceRename` adds **Rename**, which edits the name in place.
+- `onDeviceRemove` adds **Remove** to devices with `relay` or `ssh`, and asks first. The other devices aren't remote, so they stay.
+
+### Automations
+
+`automations` adds a page of prompts that start a thread by themselves. The `trigger` of each says when:
+
+- `{ type: "schedule", repeat, time, weekday }` runs every hour, every day, on weekdays, or every week.
+- `{ type: "event", event, value, withinHours, sources }` runs when something happens, such as when enough usage is left.
+
+`automationEvents` lists the events to pick from, and what each needs. An event with a `value` starts once that passes a limit the user sets. With `withinHours`, it can wait for the last hours before the value resets, to use what would be lost. `sources` are what it can be watched on, such as accounts; one with a `deviceId` is only offered on that device. An event with none of these just happens:
+
+```tsx
+<AgentThreads
+  automations={automations}
+  onAutomationSave={automation => api.saveAutomation(automation)}
+  automationEvents={[
+    {
+      id: "usage-remaining",
+      name: "Subscription usage left",
+      value: {
+        comparison: "above",
+        unit: "%",
+        defaultValue: 75,
+        min: 0,
+        max: 99
+      },
+      withinHours: 12,
+      sources: [{ id: "work", name: "Work", deviceId: "laptop" }]
+    },
+    {
+      id: "spend",
+      name: "API spend this month",
+      value: { comparison: "below", unit: "$", defaultValue: 100 }
+    },
+    { id: "check-failed", name: "A check fails on a pull request" }
+  ]}
+/>
+```
+
+Your server watches for the events and starts the threads, so the page can be closed. Set an automation's `note` to say what the latest check found, such as "62% is left". Without `automationEvents`, automations only run on schedules.
+
+With `onAutomationsReorder`, the user can drag the automations into another order, or move them with the arrow keys. It gets the `id`s in the new order: save it, and pass `automations` back in it. When several could start at once, start the first one first.
+
+With `onAutomationCheck`, the form of an automation that starts on an event has a **Check now** button. It gets the automation as the form has it, saved or not, and returns what that would do now. Don't save or start anything:
+
+```tsx
+<AgentThreads
+  automations={automations}
+  onAutomationsReorder={ids => api.orderAutomations(ids)}
+  onAutomationCheck={async automation => {
+    const accounts = await api.checkUsage(automation)
+
+    return {
+      checks: accounts.map(({ name, left, ready }) => ({
+        name,
+        passed: ready,
+        reason: `${left}% is left`
+      })),
+      starts: accounts
+        .filter(({ ready }) => ready)
+        .map(({ name }) => `${automation.name} (${name})`)
+    }
+  }}
+/>
+```
+
+The result goes away once the form changes. A rejected promise shows its message in its place.
 
 ### Your own buttons and menu options
 
@@ -199,12 +292,17 @@ Pass `devices` and give each project a `deviceId`. A thread on a device that isn
 
 Keep `pressed` in your state, or leave it out for a button that isn't a toggle. As with the other callbacks, a rejected promise shows its message above the composer.
 
-`sidebarButtons` adds buttons to the sidebar's footer, after Scheduled tasks and Devices. The footer also shows when these are the only buttons in it:
+`sidebarButtons` adds buttons to the sidebar's footer, after Automations and Devices. The footer also shows when these are the only buttons in it:
 
 ```tsx
 <AgentThreads
   sidebarButtons={[
-    { id: "settings", label: "Settings", icon: <Settings />, onPress: openSettings }
+    {
+      id: "settings",
+      label: "Settings",
+      icon: <Settings />,
+      onPress: openSettings
+    }
   ]}
 />
 ```
@@ -229,16 +327,17 @@ By default the block draws a border and rounded corners. Set `fullScreen` when i
 
 ### On a phone
 
-Inside a [Mobile Page](./mobile-page.md), the headers of the open thread and of the scheduled tasks are the page's header: they take its `floating` color and start with its Back button, then the agent's icon. Give the block `flex={1}`, as it shares the page's height with the safe areas. The `InMobilePage` story shows it.
+Inside a [Mobile Page](./mobile-page.md), the headers of the open thread and of the automations are the page's header: they take its `floating` color and start with its Back button, then the agent's icon. Give the block `flex={1}`, as it shares the page's height with the safe areas. The `InMobilePage` story shows it.
 
 ## Accessibility
 
-- The sidebar is a navigation landmark, and the open thread has `aria-current="page"`. Each row's name includes its agent, project, branch, and state.
+- The sidebar is a navigation landmark, and the open thread has `aria-current="page"`. Each row's name includes its agent, project, branch, device, and state.
 - State is always written out, not only shown as a color.
 - The terminal's output is a log, so screen readers announce new lines.
 - Errors are announced as alerts.
 - The completions are a listbox: focus stays in the text box, and `aria-activedescendant` names the active option.
-- Delete and rewind ask first.
+- Delete, rewind, and removing a device ask first.
+- Automations move with the arrow keys on their handle, or with up and down buttons on touch screens. The result of Check now is announced.
 - Each panel's edge is a focusable `separator` ("Resize sidebar", "Resize changes", "Resize terminal") with its size in `aria-valuenow`.
 - A message's actions show while it is hovered or has keyboard focus. The latest finished reply's actions always show, and so do all of them on touch screens.
 - The composer's mode button reads "Agent", or "Plan" in plan mode. When its footer doesn't fit on one row, it drops the extra spacing, then the agent's icon, then the mode's text. Next, it puts the model and effort in one menu, hides the context's percentage (the ring stays), and cuts the model and effort short with an ellipsis. On native it goes by the screen's width, and wraps rather than cutting text short.
@@ -261,14 +360,14 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | `defaultThread`           | `string \| null`                                                                                               | None     | The thread open at first when uncontrolled. Defaults to the first in the list.                                                                                                         |
 | `onThreadChange`          | `(thread: string \| null) => void`                                                                             | None     | Called with the id of the thread that opens.                                                                                                                                           |
 | `onCreateThread`          | `(draft: AgentThreadDraft) => string \| void \| Promise<string \| void>`                                       | None     | Shows New thread. Return the thread's id to open it. A rejected promise keeps the message in the composer.                                                                             |
-| `onAddProject`            | `() => void`                                                                                                   | None     | Shows Add project in the new thread's project menu.                                                                                                                                    |
+| `onAddProject`            | `(device?: AgentThreadsDevice) => void`                                                                        | None     | Shows Add project in the new thread's project menu.                                                                                                                                    |
 | `onListBranches`          | `(project: AgentThreadsProject) => string[] \| Promise<string[]>`                                              | None     | Shows a menu for the branch a new worktree starts from, and lists the project's branches for it.                                                                                       |
 | `onComplete`              | `(request: AgentThreadsCompletionRequest) => AgentThreadsCompletion[] \| Promise<AgentThreadsCompletion[]>`    | None     | Completes commands and files in the composers, on the web.                                                                                                                             |
 | `onSend`                  | `(thread: AgentThread, message: AgentThreadMessage, delivery: AgentThreadDelivery) => void \| Promise<void>`   | None     | Shows the composer. A rejected promise keeps the message in it.                                                                                                                        |
 | `onStop`                  | `(thread: AgentThread) => void \| Promise<void>`                                                               | None     | Stops the turn in progress.                                                                                                                                                            |
-| `onKeepWarm` | `(thread: AgentThread) => void \| Promise<void>` | None | Shows Keep warm in the menu of a thread's `cache`. Send a small message, so the cache doesn't go cold. |
-| `onCompact` | `(thread: AgentThread) => void \| Promise<void>` | None | Shows Compact in the menu of a thread's `cache`. Summarize the conversation, to free up its context. |
-| `onHandoff` | `(thread: AgentThread) => void \| Promise<void>` | None | Shows Handoff in the menu of a thread's `cache`. Write a summary to continue from in a new thread. |
+| `onKeepWarm`              | `(thread: AgentThread) => void \| Promise<void>`                                                               | None     | Shows Keep warm in the menu of a thread's `cache`. Send a small message, so the cache doesn't go cold.                                                                                 |
+| `onCompact`               | `(thread: AgentThread) => void \| Promise<void>`                                                               | None     | Shows Compact in the menu of a thread's `cache`. Summarize the conversation, to free up its context.                                                                                   |
+| `onHandoff`               | `(thread: AgentThread) => void \| Promise<void>`                                                               | None     | Shows Handoff in the menu of a thread's `cache`. Write a summary to continue from in a new thread.                                                                                     |
 | `onQueuedSteer`           | `(thread: AgentThread, message: AgentThreadQueuedMessage) => void \| Promise<void>`                            | None     | Sends a queued message into the turn in progress.                                                                                                                                      |
 | `onQueuedEdit`            | `(thread: AgentThread, message: AgentThreadQueuedMessage, text: string) => void \| Promise<void>`              | None     | Saves a queued message's new text.                                                                                                                                                     |
 | `onQueuedRemove`          | `(thread: AgentThread, message: AgentThreadQueuedMessage) => void \| Promise<void>`                            | None     | Removes a queued message. Without `onQueuedEdit`, also called to edit it in the composer.                                                                                              |
@@ -295,15 +394,22 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | `renderTerminal`          | `(thread: AgentThread) => ReactNode`                                                                           | None     | Renders the agent's own interface, which the header's Chat and Terminal switch shows in place of the transcript. Return `null` for a thread without one.                               |
 | `headerToggles`           | `(thread: AgentThread) => AgentThreadsHeaderToggle[]`                                                          | None     | Your own icon buttons in the open thread's header, after Terminal and Changes.                                                                                                         |
 | `menuOptions`             | `(thread: AgentThread) => AgentThreadsMenuOption[]`                                                            | None     | Your own options in a thread's menu, before Delete.                                                                                                                                    |
-| `sidebarButtons`          | `AgentThreadsSidebarButton[]`                                                                                  | None     | Your own buttons in the sidebar's footer, after Scheduled tasks and Devices.                                                                                                           |
+| `sidebarButtons`          | `AgentThreadsSidebarButton[]`                                                                                  | None     | Your own buttons in the sidebar's footer, after Automations and Devices.                                                                                                               |
 | `onTranscribe`            | `(audio: Blob) => string \| Promise<string>`                                                                   | None     | Shows a microphone button in the composers, and turns the recorded speech into text.                                                                                                   |
-| `schedules`               | `AgentThreadSchedule[]`                                                                                        | None     | The scheduled tasks. Shows Scheduled tasks in the sidebar.                                                                                                                             |
-| `onScheduleSave`          | `(schedule: Omit<AgentThreadSchedule, "id"> & { id?: string }) => void \| Promise<void>`                       | None     | Adds a scheduled task (without an `id`), or saves a changed one.                                                                                                                       |
-| `onScheduleRun`           | `(schedule: AgentThreadSchedule) => void \| Promise<void>`                                                     | None     | Runs a scheduled task now.                                                                                                                                                             |
-| `onScheduleDelete`        | `(schedule: AgentThreadSchedule) => void \| Promise<void>`                                                     | None     | Deletes a scheduled task, once the user confirms.                                                                                                                                      |
+| `automations`             | `AgentThreadAutomation[]`                                                                                      | None     | The prompts that start threads by themselves. Shows Automations in the sidebar.                                                                                                        |
+| `automationEvents`        | `AgentThreadsAutomationEvent[]`                                                                                | None     | What can start an automation besides a schedule.                                                                                                                                       |
+| `automationTemplates`     | `AgentThreadAutomationTemplate[]`                                                                              | None     | Automations to start a new one from: each has a `name`, `prompt` and `trigger`.                                                                                                        |
+| `onAutomationSave`        | `(automation: Omit<AgentThreadAutomation, "id"> & { id?: string }) => void \| Promise<void>`                   | None     | Adds an automation (without an `id`), or saves a changed one.                                                                                                                          |
+| `onAutomationsReorder`    | `(ids: string[]) => void \| Promise<void>`                                                                     | None     | Lets the user reorder the automations. Called with their `id`s in the new order.                                                                                                       |
+| `onAutomationCheck`       | `(automation: AgentThreadAutomationDraft) => AgentThreadAutomationPreview \| Promise<AgentThreadAutomationPreview>`| None     | Shows Check now for an automation that starts on an event.                                                                                                                             |
+| `onAutomationRun`         | `(automation: AgentThreadAutomation) => void \| Promise<void>`                                                 | None     | Runs an automation now, whatever starts it.                                                                                                                                            |
+| `onAutomationDelete`      | `(automation: AgentThreadAutomation) => void \| Promise<void>`                                                 | None     | Deletes an automation, once the user confirms.                                                                                                                                         |
 | `devices`                 | `AgentThreadsDevice[]`                                                                                         | None     | The machines threads run on. Shows Devices in the sidebar.                                                                                                                             |
 | `onDeviceConnectedChange` | `(device: AgentThreadsDevice, connected: boolean) => void \| Promise<void>`                                    | None     | Connects or disconnects a device that uses the relay.                                                                                                                                  |
-| `onPairDevice`            | `() => string \| Promise<string>`                                                                              | None     | Shows Pair a device. Resolves to a one-time code to enter on the other device.                                                                                                         |
+| `onDeviceRename`          | `(device: AgentThreadsDevice, name: string) => void \| Promise<void>`                                          | None     | Shows Rename in each device's menu.                                                                                                                                                    |
+| `onDeviceRemove`          | `(device: AgentThreadsDevice) => void \| Promise<void>`                                                        | None     | Shows Remove in the menu of each device with `relay` or `ssh`, and asks first.                                                                                                         |
+| `onAddDevice`             | `(device: { target: string; name?: string }) => void \| Promise<void>`                                         | None     | Shows Add a device, which sets one up over SSH.                                                                                                                                        |
+| `onPairDevice`            | `() => string \| AgentThreadsPairing \| Promise<string \| AgentThreadsPairing>`                                | None     | Shows Add a device, which lets one join with a one-time code or command.                                                                                                               |
 | `storageKey`              | `string`                                                                                                       | None     | The `localStorage` key that unsent text and the last settings are saved under. Without it, they are lost on a reload.                                                                  |
 | `fullScreen`              | `boolean \| MediaQueryKey`                                                                                     | `false`  | Fills the page edge to edge: drops the border and rounded corners. A media query key, such as `"max-md"`, does so only under that query.                                               |
 
@@ -376,31 +482,41 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | `name`   | `string`                                | Required | The name shown.                                                     |
 | `status` | `"online" \| "connecting" \| "offline"` | Required | Its state.                                                          |
 | `relay`  | `boolean`                               | None     | Whether it is reached through the remote relay instead of directly. |
+| `ssh`    | `string`                                | None     | Where SSH connects to, shown under its name.                        |
+
+### AgentThreadsPairing
+
+| Prop        | Type               | Default  | Description                                                        |
+| ----------- | ------------------ | -------- | ------------------------------------------------------------------ |
+| `code`      | `string`           | Required | A one-time code to enter on the other device.                      |
+| `command`   | `string`           | None     | The command to run on the other device, shown instead of the code. |
+| `expiresAt` | `AgentThreadsDate` | None     | Until when it works.                                               |
 
 ### AgentThread
 
-| Prop           | Type                                        | Default  | Description                                                                                                                                      |
-| -------------- | ------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `id`           | `string`                                    | Required | A unique id.                                                                                                                                     |
-| `title`        | `string`                                    | Required | The title.                                                                                                                                       |
-| `projectId`    | `string`                                    | None     | The project's `id`. Without one, the thread has no folder.                                                                                       |
-| `settings`     | `AgentThreadSettings`                       | Required | How its agent runs.                                                                                                                              |
-| `status`       | `"idle" \| "working" \| "done" \| "failed"` | Required | `working` from a message until the end of its turn, also while the agent waits for an answer. `done` and `failed` stay until the thread is read. |
-| `updatedAt`    | `AgentThreadsDate`                          | Required | When it last changed.                                                                                                                            |
-| `worktree`     | `boolean`                                   | None     | Whether it has its own Git worktree.                                                                                                             |
-| `git`          | `AgentThreadGit`                            | None     | The state of its branch.                                                                                                                         |
-| `turns`        | `AgentThreadTurn[]`                         | Required | The turns, oldest first.                                                                                                                         |
-| `approvals`    | `AgentApprovalRequest[]`                    | None     | Commands and edits the agent asks to make. Pending ones wait for you.                                                                            |
-| `questions`    | `AgentThreadQuestion[]`                     | None     | Questions that wait for an answer.                                                                                                               |
-| `plan`         | `AgentThreadPlan`                           | None     | A plan that waits for a review.                                                                                                                  |
-| `context` | `{ usedTokens: number; maxTokens: number; usage?: ContextUsage; cost?: number }` | None | How much of the model's context window the thread uses, shown in the composer. |
-| `cache` | `{ expiresAt?: AgentThreadsDate; rewarmCost?: number }` | None | When the prompt cache goes cold, and what a message costs after that, shown beside `context`. See [Prompt cache](./context.md#prompt-cache). |
-| `queue`        | `AgentThreadQueuedMessage[]`                | None     | Messages that wait for the turn in progress to end.                                                                                              |
-| `terminal`     | `AgentThreadCommand[]`                      | None     | The commands run in its terminal.                                                                                                                |
-| `pinned`       | `boolean`                                   | None     | Whether it is pinned.                                                                                                                            |
-| `settled`      | `boolean`                                   | None     | Finished: out of the way, but still searchable.                                                                                                  |
-| `snoozedUntil` | `AgentThreadsDate`                          | None     | Hidden until this time, or until the agent needs an answer.                                                                                      |
-| `archived`     | `boolean`                                   | None     | Whether it is archived.                                                                                                                          |
+| Prop           | Type                                                                             | Default  | Description                                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`           | `string`                                                                         | Required | A unique id.                                                                                                                                     |
+| `title`        | `string`                                                                         | Required | The title.                                                                                                                                       |
+| `projectId`    | `string`                                                                         | None     | The project's `id`. Without one, the thread has no folder.                                                                                       |
+| `deviceId`     | `string`                                                                         | None     | The `id` of the device it runs on. Defaults to its project's.                                                                                    |
+| `settings`     | `AgentThreadSettings`                                                            | Required | How its agent runs.                                                                                                                              |
+| `status`       | `"idle" \| "working" \| "done" \| "failed"`                                      | Required | `working` from a message until the end of its turn, also while the agent waits for an answer. `done` and `failed` stay until the thread is read. |
+| `updatedAt`    | `AgentThreadsDate`                                                               | Required | When it last changed.                                                                                                                            |
+| `worktree`     | `boolean`                                                                        | None     | Whether it has its own Git worktree.                                                                                                             |
+| `git`          | `AgentThreadGit`                                                                 | None     | The state of its branch.                                                                                                                         |
+| `turns`        | `AgentThreadTurn[]`                                                              | Required | The turns, oldest first.                                                                                                                         |
+| `approvals`    | `AgentApprovalRequest[]`                                                         | None     | Commands and edits the agent asks to make. Pending ones wait for you.                                                                            |
+| `questions`    | `AgentThreadQuestion[]`                                                          | None     | Questions that wait for an answer.                                                                                                               |
+| `plan`         | `AgentThreadPlan`                                                                | None     | A plan that waits for a review.                                                                                                                  |
+| `context`      | `{ usedTokens: number; maxTokens: number; usage?: ContextUsage; cost?: number }` | None     | How much of the model's context window the thread uses, shown in the composer.                                                                   |
+| `cache`        | `{ expiresAt?: AgentThreadsDate; rewarmCost?: number }`                          | None     | When the prompt cache goes cold, and what a message costs after that, shown beside `context`. See [Prompt cache](./context.md#prompt-cache).     |
+| `queue`        | `AgentThreadQueuedMessage[]`                                                     | None     | Messages that wait for the turn in progress to end.                                                                                              |
+| `terminal`     | `AgentThreadCommand[]`                                                           | None     | The commands run in its terminal.                                                                                                                |
+| `pinned`       | `boolean`                                                                        | None     | Whether it is pinned.                                                                                                                            |
+| `settled`      | `boolean`                                                                        | None     | Finished: out of the way, but still searchable.                                                                                                  |
+| `snoozedUntil` | `AgentThreadsDate`                                                               | None     | Hidden until this time, or until the agent needs an answer.                                                                                      |
+| `archived`     | `boolean`                                                                        | None     | Whether it is archived.                                                                                                                          |
 
 ### AgentThreadTurn
 
@@ -476,20 +592,59 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | `output`   | `string` | Required | Its output so far.                                          |
 | `exitCode` | `number` | None     | The exit code. While there is none, the command is running. |
 
-### AgentThreadSchedule
+### AgentThreadAutomation
 
-| Prop        | Type                                            | Default  | Description                                         |
-| ----------- | ----------------------------------------------- | -------- | --------------------------------------------------- |
-| `id`        | `string`                                        | Required | A unique id.                                        |
-| `name`      | `string`                                        | Required | The name shown.                                     |
-| `prompt`    | `string`                                        | Required | The prompt.                                         |
-| `projectId` | `string`                                        | None     | The project's `id`.                                 |
-| `settings`  | `AgentThreadSettings`                           | Required | How its agent runs.                                 |
-| `repeat`    | `"hourly" \| "daily" \| "weekdays" \| "weekly"` | Required | `weekly` runs on `weekday`.                         |
-| `time`      | `string`                                        | None     | When it runs, as `HH:mm`. Not used by `hourly`.     |
-| `weekday`   | `number`                                        | None     | The day a `weekly` task runs, from 0 (Sunday) to 6. |
-| `enabled`   | `boolean`                                       | Required | Whether it runs.                                    |
-| `nextRunAt` | `AgentThreadsDate`                              | None     | When it runs next.                                  |
+| Prop        | Type                  | Default  | Description                                                                      |
+| ----------- | --------------------- | -------- | -------------------------------------------------------------------------------- |
+| `id`        | `string`              | Required | A unique id.                                                                     |
+| `name`      | `string`              | Required | The name shown.                                                                  |
+| `prompt`    | `string`              | Required | The prompt.                                                                      |
+| `projectId` | `string`              | None     | The project's `id`.                                                              |
+| `deviceId`  | `string`              | None     | The `id` of the device it runs on. Defaults to its project's.                    |
+| `settings`  | `AgentThreadSettings` | Required | How its agent runs.                                                              |
+| `trigger`   | `AgentThreadTrigger`  | Required | What starts it: an `AgentThreadScheduleTrigger` or an `AgentThreadEventTrigger`. |
+| `enabled`   | `boolean`             | Required | Whether it runs by itself.                                                       |
+| `nextRunAt` | `AgentThreadsDate`    | None     | When it runs next, or for an event, when it is checked next.                     |
+| `note`      | `string`              | None     | A line about its latest check or run, such as why it didn't start.               |
+
+`AgentThreadAutomationDraft` is the same, but its `id` is optional: a new automation has none.
+
+### AgentThreadAutomationPreview
+
+| Prop     | Type                                                     | Default  | Description                                                                                         |
+| -------- | -------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `checks` | `{ name: string; passed?: boolean; reason?: string }[]` | None     | What was checked, each with a unique `name`. Leave `passed` unset if the result isn't known.        |
+| `starts` | `string[]`                                               | Required | The threads it would start, the first one first. Empty if it wouldn't start.                        |
+
+### AgentThreadScheduleTrigger
+
+| Prop      | Type                                            | Default  | Description                                               |
+| --------- | ----------------------------------------------- | -------- | --------------------------------------------------------- |
+| `type`    | `"schedule"`                                    | Required | Runs again and again, at a time.                          |
+| `repeat`  | `"hourly" \| "daily" \| "weekdays" \| "weekly"` | Required | `weekly` runs on `weekday`.                               |
+| `time`    | `string`                                        | None     | When it runs, as `HH:mm`. Not used by `hourly`.           |
+| `weekday` | `number`                                        | None     | The day a `weekly` automation runs, from 0 (Sunday) to 6. |
+
+### AgentThreadEventTrigger
+
+| Prop          | Type       | Default  | Description                                                            |
+| ------------- | ---------- | -------- | ---------------------------------------------------------------------- |
+| `type`        | `"event"`  | Required | Runs when something happens.                                           |
+| `event`       | `string`   | Required | The `id` of one of the `automationEvents`.                             |
+| `value`       | `number`   | None     | The value that starts it, for an event that has a `value`.             |
+| `withinHours` | `number`   | None     | Starts it only in the last hours before the value resets.              |
+| `sources`     | `string[]` | None     | The `id`s of the event's `sources` to watch. Without any, all of them. |
+
+### AgentThreadsAutomationEvent
+
+| Prop          | Type                                                                                                   | Default  | Description                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------- |
+| `id`          | `string`                                                                                               | Required | A unique id.                                                                        |
+| `name`        | `string`                                                                                               | Required | The name shown, such as "Usage left".                                               |
+| `description` | `string`                                                                                               | None     | A short line about it.                                                              |
+| `value`       | `{ comparison: "above" \| "below"; unit?: string; defaultValue?: number; min?: number; max?: number }` | None     | The value it watches, and on which side of the limit it starts.                     |
+| `withinHours` | `number`                                                                                               | None     | For a value that resets: the hours before that in which a new automation may start. |
+| `sources`     | `(AgentThreadsOption & { deviceId?: string })[]`                                                       | None     | What it can be watched on, such as accounts.                                        |
 
 ### AgentThreadsCompletionRequest
 
@@ -513,6 +668,7 @@ The examples are the stories in [`AgentThreads.stories.tsx`](../../../components
 | Prop        | Type                  | Default  | Description                                                                     |
 | ----------- | --------------------- | -------- | ------------------------------------------------------------------------------- |
 | `projectId` | `string`              | None     | The project's `id`.                                                             |
+| `deviceId`  | `string`              | None     | The `id` of the device to run on, if there are any `devices`.                   |
 | `worktree`  | `boolean`             | Required | Whether to create a Git worktree for it.                                        |
 | `base`      | `string`              | None     | The branch the worktree starts from. Without one, the project's current branch. |
 | `settings`  | `AgentThreadSettings` | Required | How its agent runs.                                                             |

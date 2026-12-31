@@ -19,12 +19,8 @@
 "use client";
 
 import { BodyText } from "@cyclone-ui/body-text";
-import {
-  AlertCircle,
-  Circle,
-  ConfirmCircle,
-  Loading
-} from "@cyclone-ui/icons";
+import { AlertCircle, Circle, ConfirmCircle } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type { TagProps } from "@cyclone-ui/tag";
 import { Tag } from "@cyclone-ui/tag";
 import type {
@@ -93,7 +89,8 @@ export type ChainOfThoughtContentProps = TaskContentProps;
  */
 const ChainOfThoughtContent = TaskContent;
 
-export type ChainOfThoughtStepStatus = "complete" | "active" | "pending" | "error";
+export type ChainOfThoughtStepStatus =
+  "complete" | "active" | "pending" | "error";
 
 const LINE_STATUS: Record<ChainOfThoughtStepStatus, TraceStatus | undefined> = {
   complete: undefined,
@@ -105,7 +102,7 @@ const LINE_STATUS: Record<ChainOfThoughtStepStatus, TraceStatus | undefined> = {
 // An element, not a component: `Trace.Icon` sizes and colors its child.
 const getStatusIcon = (status: TraceStatus | undefined) =>
   status === "running" ? (
-    <Loading />
+    <SpinCube />
   ) : status === "error" ? (
     <AlertCircle animated={true} />
   ) : status === "pending" ? (
@@ -206,32 +203,28 @@ export type ChainOfThoughtImageProps = ViewProps & {
 };
 
 /** An image a step produced or read, such as a chart or a screenshot. */
-const ChainOfThoughtImage = forwardRef<TamaguiElement, ChainOfThoughtImageProps>(
-  ({ caption, children, ...props }, forwardedRef) => (
+const ChainOfThoughtImage = forwardRef<
+  TamaguiElement,
+  ChainOfThoughtImageProps
+>(({ caption, children, ...props }, forwardedRef) => (
+  <View ref={forwardedRef} render="figure" margin={0} gap="xl" {...props}>
     <View
-      ref={forwardedRef}
-      render="figure"
-      margin={0}
-      gap="xl"
-      {...props}>
-      <View
-        alignItems="center"
-        justifyContent="center"
-        maxHeight={352}
-        overflow="hidden"
-        borderRadius="lg"
-        backgroundColor="sunken"
-        padding="3xl">
-        {children}
-      </View>
-      {caption != null && (
-        <BodyText render="figcaption" size="xs" color="subtle">
-          {caption}
-        </BodyText>
-      )}
+      alignItems="center"
+      justifyContent="center"
+      maxHeight={352}
+      overflow="hidden"
+      borderRadius="lg"
+      backgroundColor="sunken"
+      padding="3xl">
+      {children}
     </View>
-  )
-);
+    {caption != null && (
+      <BodyText render="figcaption" size="xs" color="subtle">
+        {caption}
+      </BodyText>
+    )}
+  </View>
+));
 
 ChainOfThoughtImage.displayName = "ChainOfThought.Image";
 

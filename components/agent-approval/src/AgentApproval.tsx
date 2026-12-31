@@ -25,12 +25,7 @@ import { Container } from "@cyclone-ui/container";
 import { CopyButton } from "@cyclone-ui/copy-button";
 import { Heading6Text } from "@cyclone-ui/heading-text";
 import { useNonce } from "@cyclone-ui/helpers/nonce";
-import {
-  Cancel,
-  ChevronRight,
-  Code as CodeIcon,
-  Confirm
-} from "@cyclone-ui/icons";
+import { ChevronRight, Code as CodeIcon } from "@cyclone-ui/icons";
 import { Tag } from "@cyclone-ui/tag";
 import type { TerminalProps } from "@cyclone-ui/terminal";
 import { Terminal } from "@cyclone-ui/terminal";
@@ -109,7 +104,7 @@ export interface AgentApprovalProps
   request: AgentApprovalRequest;
   /** Adds an Approve button while the request is pending. */
   onApprove?: (request: AgentApprovalRequest) => void;
-  /** Adds a Reject button while the request is pending. */
+  /** Adds a Deny button while the request is pending. */
   onReject?: (request: AgentApprovalRequest) => void;
 }
 
@@ -401,7 +396,7 @@ export const AgentApprovalCard = ({
 /**
  * A change an AI agent asks to make, as a row with its time, title, risk and
  * status. Pressing it expands it into a card with all of its details and the
- * tool call it would run, with Approve and Reject buttons while it waits, or
+ * tool call it would run, with Approve and Deny buttons while it waits, or
  * the decision, who made it, when and why once it is decided.
  */
 export const AgentApproval = ({
@@ -449,15 +444,11 @@ export const AgentApproval = ({
               gap="xl">
               {onReject ? (
                 <Button
-                  theme="danger"
-                  variant="quaternary"
+                  variant="outlined"
                   size="sm"
                   flexGrow={0}
                   onPress={() => onReject(request)}>
-                  <Button.Icon>
-                    <Cancel />
-                  </Button.Icon>
-                  <Button.Text>Reject</Button.Text>
+                  <Button.Text>Deny</Button.Text>
                 </Button>
               ) : null}
               {onApprove ? (
@@ -466,9 +457,6 @@ export const AgentApproval = ({
                   size="sm"
                   flexGrow={0}
                   onPress={() => onApprove(request)}>
-                  <Button.Icon>
-                    <Confirm />
-                  </Button.Icon>
                   <Button.Text>Approve</Button.Text>
                 </Button>
               ) : null}

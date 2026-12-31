@@ -58,7 +58,7 @@ const Icon = ({
   strokeWidth = 1.5,
   ...props
 }: ThemedIconBodyProps<AccordionToggleProps>) => {
-  const color = useIconColor((props.color || "primary") as string);
+  const color = useIconColor(props.color);
 
   const compressLengthPosition = useMotionValue(0);
   const compressLengthPlayback = animate(compressLengthPosition, 14, {

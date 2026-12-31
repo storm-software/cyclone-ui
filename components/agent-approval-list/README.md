@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Agent Approval List
 
-An `AgentApprovalList` queue of the changes an AI agent asks to make. Each row shows a request's title, risk, status and time, and expands to all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.
+An `AgentApprovalList` queue of the changes an AI agent asks to make. Each row shows a request's title, risk, status and time, and expands to all of its details and the tool call it would run, with Approve and Deny buttons while it waits, or the decision, who made it, when and why once it is decided.
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -71,7 +71,7 @@ An `AgentApprovalList` queue of the changes an AI agent asks to make. Each row s
 - A "3 waiting" count of the pending requests in the header
 - Aligned columns for each request's time (`Now`, `9:41`, `Yesterday`, `Mon`), title, risk badge (low, medium or high) and right-aligned status
 - Rows that expand to the request's description, facts, agent and time, and its tool call behind a Show request toggle
-- Approve and Reject buttons on pending requests when you pass `onApprove` and `onReject`
+- Approve and Deny buttons on pending requests when you pass `onApprove` and `onReject`
 - The decision, who made it, when and why on approved, auto-approved, rejected, skipped and expired requests
 - Pending requests first, then the latest of the others, with a See more button for older ones
 - The first pending request starts expanded, and the list moves on to the next once a decision has gone through

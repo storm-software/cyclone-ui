@@ -210,7 +210,7 @@ export const Base: Story = {
     await expect(row(/Email the Q3/)).toHaveAttribute("aria-expanded", "true");
 
     // Rejecting works the same way.
-    await userEvent.click(canvas.getByRole("button", { name: "Reject" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Deny" }));
     await waitFor(async () =>
       expect(canvas.getByText("1 waiting")).toBeVisible()
     );

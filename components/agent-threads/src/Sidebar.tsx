@@ -20,16 +20,27 @@
 
 import { BodyText } from "@cyclone-ui/body-text";
 import { Button } from "@cyclone-ui/button";
-import { Calendar, Computer, Pencil } from "@cyclone-ui/icons";
+import { Computer, Lightning, Pencil } from "@cyclone-ui/icons";
 import { NavigationSidebar } from "@cyclone-ui/navigation-sidebar";
 import { SearchInput } from "@cyclone-ui/search-input";
 import { View } from "@tamagui/core";
 import { useState } from "react";
-import { resolveAgent, ThemedIcon, useAgentThreads } from "./parts";
+import {
+  describeDevice,
+  DeviceLabel,
+  resolveAgent,
+  ThemedIcon,
+  useAgentThreads
+} from "./parts";
 import { ThreadMenu } from "./ThreadMenu";
 import type { AgentThread } from "./types";
 import type { AgentThreadsSectionId } from "./utils";
-import { formatAge, getWaitingFor, groupAgentThreads } from "./utils";
+import {
+  formatAge,
+  getDevice,
+  getWaitingFor,
+  groupAgentThreads
+} from "./utils";
 
 const SECTION_LABELS: Record<AgentThreadsSectionId, string> = {
   waiting: "Needs you",
@@ -83,6 +94,9 @@ const ThreadRow = ({
   const place = [project?.name ?? "No project", thread.git?.branch]
     .filter(Boolean)
     .join(" · ");
+  // Goes without saying while there is only one.
+  const device =
+    (props.devices?.length ?? 0) > 1 ? getDevice(props, thread) : undefined;
 
   return (
     <View
@@ -98,7 +112,9 @@ const ThreadRow = ({
         render="button"
         {...({ type: "button" } as object)}
         aria-current={active ? "page" : undefined}
-        aria-label={`${thread.title}, ${agent.name}, ${place}, ${status.label}`}
+        aria-label={`${thread.title}, ${agent.name}, ${place}, ${
+          device ? `on ${describeDevice(device)}, ` : ""
+        }${status.label}`}
         // A button lays out in a row by default.
         flexDirection="column"
         alignItems="stretch"
@@ -146,6 +162,13 @@ const ThreadRow = ({
             {status.label}
           </BodyText>
         </View>
+        {device ? (
+          // Under the project, past the agent's icon.
+          <View flexDirection="row" alignItems="center" gap="lg">
+            <View width={18} flexShrink={0} />
+            <DeviceLabel device={device} />
+          </View>
+        ) : null}
       </View>
       <ThreadMenu
         thread={thread}
@@ -158,20 +181,20 @@ const ThreadRow = ({
 /** The threads in their sections, with search, and what else can be opened. */
 export const Sidebar = ({
   activeId,
-  onOpenSchedules,
-  schedulesOpen,
+  onOpenAutomations,
+  automationsOpen,
   onOpenDevices
 }: {
   activeId: string | null;
-  onOpenSchedules: () => void;
-  schedulesOpen: boolean;
+  onOpenAutomations: () => void;
+  automationsOpen: boolean;
   onOpenDevices: () => void;
 }) => {
   const { props, now, open, run } = useAgentThreads();
   const {
     threads,
     projects,
-    schedules,
+    automations,
     devices,
     sidebarButtons,
     onCreateThread
@@ -183,12 +206,13 @@ export const Sidebar = ({
         [
           thread.title,
           thread.git?.branch,
-          projects?.find(item => item.id === thread.projectId)?.name
+          projects?.find(item => item.id === thread.projectId)?.name,
+          getDevice(props, thread)?.name
         ].some(text => text?.toLocaleLowerCase().includes(search))
       )
     : threads;
   const sections = groupAgentThreads(found, now);
-  const composing = activeId === null && !schedulesOpen;
+  const composing = activeId === null && !automationsOpen;
   const offline = devices?.filter(device => device.status !== "online").length;
 
   return (
@@ -225,7 +249,7 @@ export const Sidebar = ({
             <ThreadRow
               key={thread.id}
               thread={thread}
-              active={thread.id === activeId && !schedulesOpen}
+              active={thread.id === activeId && !automationsOpen}
             />
           ));
 
@@ -247,16 +271,16 @@ export const Sidebar = ({
           </BodyText>
         ) : null}
       </NavigationSidebar.Body>
-      {schedules || devices || sidebarButtons?.length ? (
+      {automations || devices || sidebarButtons?.length ? (
         <NavigationSidebar.Footer>
-          {schedules ? (
+          {automations ? (
             <NavigationSidebar.Item
               icon={
-                <Calendar aria-hidden={true} size={16} color="currentColor" />
+                <Lightning aria-hidden={true} size={16} color="currentColor" />
               }
-              active={schedulesOpen}
-              onPress={onOpenSchedules}>
-              Scheduled tasks
+              active={automationsOpen}
+              onPress={onOpenAutomations}>
+              Automations
             </NavigationSidebar.Item>
           ) : null}
           {devices ? (

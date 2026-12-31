@@ -41,7 +41,7 @@ This package is part of the <b>🌀 Cyclone UI</b> monorepo. The repository cont
 
 # Agent Approval
 
-An `AgentApproval` row for a change an AI agent asks to make. It shows the request's title, risk, status and time, and expands to all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided. For a queue of them, use [`AgentApprovalList`](../agent-approval-list/README.md).
+An `AgentApproval` row for a change an AI agent asks to make. It shows the request's title, risk, status and time, and expands to all of its details and the tool call it would run, with Approve and Deny buttons while it waits, or the decision, who made it, when and why once it is decided. For a queue of them, use [`AgentApprovalList`](../agent-approval-list/README.md).
 
 <!-- START doctoc -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -71,7 +71,7 @@ An `AgentApproval` row for a change an AI agent asks to make. It shows the reque
 
 - A row with the request's time (`Now`, `9:41`, `Yesterday`, `Mon`), title, risk badge (low, medium or high) and right-aligned status
 - Expands to the request's description, facts, agent and time, and its tool call behind a Show request toggle
-- Approve and Reject buttons while the request is pending, when you pass `onApprove` and `onReject`
+- Approve and Deny buttons while the request is pending, when you pass `onApprove` and `onReject`
 - The decision, who made it, when and why on approved, auto-approved, rejected, skipped and expired requests
 - Long details wrap and show whole, without a scroll bar of their own
 - Keeps its own expanded state, or takes it from `expanded` and `onExpandedChange`

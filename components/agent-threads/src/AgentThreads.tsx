@@ -30,6 +30,7 @@ import { useControllableState } from "@tamagui/use-controllable-state";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Keyboard } from "react-native";
+import { Automations } from "./Automations";
 import type { ChangesTarget } from "./Changes";
 import { Changes } from "./Changes";
 import { ThreadComposer } from "./Composer";
@@ -38,6 +39,7 @@ import { NewThread } from "./NewThread";
 import type { ConfirmRequest } from "./parts";
 import {
   AgentThreadsProvider,
+  DeviceLabel,
   IconButton,
   PaneHeader,
   PaneIcon,
@@ -48,7 +50,6 @@ import {
   useAgentThreads
 } from "./parts";
 import { Requests } from "./Requests";
-import { Schedules } from "./Schedules";
 import { Sidebar } from "./Sidebar";
 import { Splitter } from "./Splitter";
 import { TerminalPanel } from "./TerminalPanel";
@@ -59,7 +60,13 @@ import type {
   AgentThreadSettings,
   AgentThreadsProps
 } from "./types";
-import { groupAgentThreads, readSaved, updateSaved } from "./utils";
+import {
+  getDevice,
+  getErrorMessage,
+  groupAgentThreads,
+  readSaved,
+  updateSaved
+} from "./utils";
 
 // The new thread page's key in the drafts; threads use their ids.
 const NEW_THREAD = "\0new";
@@ -175,14 +182,13 @@ const ThreadHeader = ({
 }) => {
   const { props, run } = useAgentThreads();
   const project = props.projects?.find(item => item.id === thread?.projectId);
-  const device = props.devices?.find(item => item.id === project?.deviceId);
+  const device = thread && getDevice(props, thread);
   const place = thread
     ? [
         resolveAgent(props.agents, thread.settings.agent).name,
         project?.name,
         thread.git?.branch &&
-          `${thread.git.branch}${thread.worktree ? " (worktree)" : ""}`,
-        device?.name
+          `${thread.git.branch}${thread.worktree ? " (worktree)" : ""}`
       ]
         .filter(Boolean)
         .join(" · ")
@@ -208,9 +214,20 @@ const ThreadHeader = ({
           {thread?.title ?? "New thread"}
         </BodyText>
         {place ? (
-          <BodyText size="xs" color="subtle" numberOfLines={1}>
-            {place}
-          </BodyText>
+          <View flexDirection="row" alignItems="center" gap="xl">
+            {/* First, so a long branch doesn't push it out. */}
+            {device ? (
+              <DeviceLabel device={device} flexShrink={0} maxWidth="50%" />
+            ) : null}
+            <BodyText
+              size="xs"
+              color="subtle"
+              numberOfLines={1}
+              flexShrink={1}
+              minWidth={0}>
+              {place}
+            </BodyText>
+          </View>
         ) : null}
       </View>
       {thread ? (
@@ -320,12 +337,19 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     menuOptions: _menuOptions,
     sidebarButtons: _sidebarButtons,
     onTranscribe: _onTranscribe,
-    schedules: _schedules,
-    onScheduleSave: _onScheduleSave,
-    onScheduleRun: _onScheduleRun,
-    onScheduleDelete: _onScheduleDelete,
+    automations: _automations,
+    automationEvents: _automationEvents,
+    automationTemplates: _automationTemplates,
+    onAutomationSave: _onAutomationSave,
+    onAutomationsReorder: _onAutomationsReorder,
+    onAutomationCheck: _onAutomationCheck,
+    onAutomationRun: _onAutomationRun,
+    onAutomationDelete: _onAutomationDelete,
     devices: _devices,
     onDeviceConnectedChange: _onDeviceConnectedChange,
+    onDeviceRename: _onDeviceRename,
+    onDeviceRemove: _onDeviceRemove,
+    onAddDevice: _onAddDevice,
     onPairDevice: _onPairDevice,
     ...frameProps
   } = props;
@@ -351,7 +375,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
   const [error, setError] = useState<string>();
   const [confirm, setConfirm] = useState<ConfirmRequest>();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [schedulesOpen, setSchedulesOpen] = useState(false);
+  const [automationsOpen, setAutomationsOpen] = useState(false);
   const [devicesOpen, setDevicesOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   // The thread that shows the agent's own interface; opening another shows its chat.
@@ -410,11 +434,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
 
         return true;
       } catch (error_) {
-        setError(
-          error_ instanceof Error && error_.message
-            ? error_.message
-            : "Something went wrong. Try again."
-        );
+        setError(getErrorMessage(error_));
 
         return false;
       }
@@ -423,7 +443,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
     open: (id: string | null) => {
       setThreadId(id);
       setAgentTerminalId(undefined);
-      setSchedulesOpen(false);
+      setAutomationsOpen(false);
       setSidebarOpen(false);
       setChangesTurn(undefined);
       setChangesTarget(undefined);
@@ -506,12 +526,16 @@ export const AgentThreads = (props: AgentThreadsProps) => {
           backgroundColor="elevated">
           <Sidebar
             activeId={active?.id ?? null}
-            schedulesOpen={schedulesOpen}
-            onOpenSchedules={() => {
-              setSchedulesOpen(true);
+            automationsOpen={automationsOpen}
+            onOpenAutomations={() => {
+              setAutomationsOpen(true);
               setSidebarOpen(false);
             }}
-            onOpenDevices={() => setDevicesOpen(true)}
+            onOpenDevices={() => {
+              // The dialog shows its own errors, not an earlier one.
+              setError(undefined);
+              setDevicesOpen(true);
+            }}
           />
           <Splitter
             panel="sidebar"
@@ -524,9 +548,9 @@ export const AgentThreads = (props: AgentThreadsProps) => {
           flex={1}
           minWidth={`${THREAD_MIN_WIDTH}px max-md:0px`}
           minHeight={0}>
-          {schedulesOpen ? (
+          {automationsOpen ? (
             <>
-              <Schedules onOpenSidebar={() => setSidebarOpen(true)} />
+              <Automations onOpenSidebar={() => setSidebarOpen(true)} />
               {alert}
             </>
           ) : (
@@ -620,7 +644,7 @@ export const AgentThreads = (props: AgentThreadsProps) => {
             </>
           )}
         </View>
-        {active && changesOpen && !schedulesOpen ? (
+        {active && changesOpen && !automationsOpen ? (
           <View
             role="region"
             aria-label="Changes"
@@ -659,7 +683,11 @@ export const AgentThreads = (props: AgentThreadsProps) => {
             />
           </View>
         ) : null}
-        <DevicesDialog open={devicesOpen} onOpenChange={setDevicesOpen} />
+        <DevicesDialog
+          open={devicesOpen}
+          onOpenChange={setDevicesOpen}
+          alert={alert}
+        />
         <Confirm request={confirm} onClose={() => setConfirm(undefined)} />
       </View>
     </AgentThreadsProvider>

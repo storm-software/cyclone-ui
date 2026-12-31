@@ -26,10 +26,10 @@ import {
   BackupRestore,
   Diff,
   ForkRight,
-  Loading,
   Pencil,
   Update
 } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import { Modal } from "@cyclone-ui/modal";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
 import { Trace } from "@cyclone-ui/trace";
@@ -189,7 +189,7 @@ const Activity = ({
 const Thinking = () => (
   <Trace.Line status="running">
     <Trace.Icon color="primary">
-      <Loading />
+      <SpinCube />
     </Trace.Icon>
     <Trace.Title size="sm">Thinking...</Trace.Title>
   </Trace.Line>
@@ -212,8 +212,7 @@ export const Transcript = ({
   // The latest finished reply, whose actions always show.
   const lastResponse = thread.turns.findLastIndex(
     (turn, index) =>
-      turn.response != null &&
-      !(working && index === thread.turns.length - 1)
+      turn.response != null && !(working && index === thread.turns.length - 1)
   );
 
   return (
@@ -319,7 +318,9 @@ export const Transcript = ({
                             <PromptMessage.Feedback
                               value={turn.feedback}
                               onValueChange={feedback =>
-                                void run(() => onFeedback(thread, turn, feedback))
+                                void run(() =>
+                                  onFeedback(thread, turn, feedback)
+                                )
                               }
                             />
                           ) : null}

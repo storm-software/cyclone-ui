@@ -19,11 +19,11 @@
 "use client";
 
 import { getSized } from "@cyclone-ui/helpers";
-import { Lightbulb } from "../icons/Lightbulb";
 import type { IconProps } from "@tamagui/helpers-icon";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { memo, useEffect, useMemo, useState } from "react";
 import { Circle, G, Svg } from "react-native-svg";
+import { Lightbulb } from "../icons/Lightbulb";
 import { useIconColor } from "../use-icon-color";
 import type { ThemedIconBodyProps } from "./themed-icon";
 import { themedIcon } from "./themed-icon";
@@ -37,7 +37,7 @@ const Icon = ({
   size = 24,
   ...props
 }: ThemedIconBodyProps<DiscoveryCircleProps>) => {
-  const color = useIconColor((props.color || "primary") as string);
+  const color = useIconColor(props.color);
 
   const diameter = 24;
   const strokeWidth = 2;

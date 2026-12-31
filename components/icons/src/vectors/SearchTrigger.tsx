@@ -61,7 +61,7 @@ const Icon = ({
   strokeWidth = 2,
   ...props
 }: ThemedIconBodyProps<SearchTriggerProps>) => {
-  const color = useIconColor((props.color || "on-primary") as string);
+  const color = useIconColor(props.color);
 
   // Animates from wherever it currently is, so toggling mid-animation reverses
   // smoothly instead of jumping.

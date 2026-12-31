@@ -23,7 +23,6 @@ import { AgentApproval, AgentApprovalCard } from "@cyclone-ui/agent-approval";
 import { BodyText } from "@cyclone-ui/body-text";
 import { useNonce } from "@cyclone-ui/helpers/nonce";
 import {
-  Cancel,
   Circle,
   Confirm,
   ConfirmCircle,
@@ -35,6 +34,7 @@ import { AnimatePresence, useIsPresent } from "@tamagui/animate-presence";
 import { isWeb, View } from "@tamagui/core";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
+import { useChangedFiles } from "./Composer";
 import { ActionButton, ThemedIcon, useAgentThreads } from "./parts";
 import type {
   AgentThread,
@@ -292,7 +292,7 @@ const Question = ({
   );
 };
 
-/** A plan's steps, to approve or reject. */
+/** A plan's steps, to approve or deny. */
 const PlanReview = ({
   thread,
   plan,
@@ -330,16 +330,14 @@ const PlanReview = ({
             </BodyText>
             <View flexDirection="row" gap="xl" marginLeft="auto">
               <ActionButton
-                theme="danger"
-                icon={<Cancel />}
+                variant="outlined"
                 onAction={() => onPlanDecision(thread, plan, false)}>
-                Reject plan
+                Deny
               </ActionButton>
               <ActionButton
                 variant="primary"
-                icon={<Confirm />}
                 onAction={() => onPlanDecision(thread, plan, true)}>
-                Approve plan
+                Approve
               </ActionButton>
             </View>
           </View>
@@ -387,6 +385,7 @@ export const Requests = ({ thread }: { thread: AgentThread }) => {
   const { props, run } = useAgentThreads();
   const { onApprovalDecision } = props;
   const { approvals = [], questions = [], plan } = thread;
+  const listed = useChangedFiles(thread).length > 0;
   const firstPending = approvals.find(request => request.status === "pending");
   const decide = onApprovalDecision
     ? (approved: boolean) => (request: (typeof approvals)[number]) =>
@@ -397,7 +396,10 @@ export const Requests = ({ thread }: { thread: AgentThread }) => {
 
   return (
     // Stays mounted, so the last request can close.
-    <View {...(waiting && { role: "group", "aria-label": "Waiting for you" })}>
+    <View
+      // As wide as the changed files under them, or else the message box.
+      marginHorizontal={listed ? "4xl" : 0}
+      {...(waiting && { role: "group", "aria-label": "Waiting for you" })}>
       <AnimatePresence>
         {approvals.map(request => (
           <Appear key={`approval-${request.id}`}>

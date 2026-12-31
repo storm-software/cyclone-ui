@@ -69,7 +69,7 @@ const Icon = ({
   pointing = "right",
   ...props
 }: ThemedIconBodyProps<ArrowProps>) => {
-  const color = useIconColor((props.color || "on-primary") as string);
+  const color = useIconColor(props.color);
 
   // A single length value extends towards 24 when complete and compresses
   // back to 1 otherwise, so a reversal mid-animation starts from where it is.

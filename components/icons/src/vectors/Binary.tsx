@@ -36,7 +36,7 @@ const Icon = ({
   strokeWidth = 1,
   ...props
 }: ThemedIconBodyProps<BinaryProps>) => {
-  const color = useIconColor((props.color || "on-primary") as string);
+  const color = useIconColor(props.color);
 
   // Line
 

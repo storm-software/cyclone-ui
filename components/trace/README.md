@@ -116,7 +116,8 @@ yarn add -D @cyclone-ui/trace
 ## Usage
 
 ```tsx
-import { ConfirmCircle, Console, Loading } from "@cyclone-ui/icons"
+import { ConfirmCircle, Console } from "@cyclone-ui/icons"
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube"
 import { Trace } from "@cyclone-ui/trace"
 
 export function Example({ running }: { running: boolean }) {
@@ -132,7 +133,7 @@ export function Example({ running }: { running: boolean }) {
       <Trace.Collapsible defaultOpen={running}>
         <Trace.Collapsible.Trigger>
           <Trace.Line status={running ? "running" : undefined}>
-            <Trace.Icon>{running ? <Loading /> : <Console />}</Trace.Icon>
+            <Trace.Icon>{running ? <SpinCube /> : <Console />}</Trace.Icon>
             <Trace.Title>
               {running ? "Running pnpm build" : "Ran pnpm build"}
             </Trace.Title>

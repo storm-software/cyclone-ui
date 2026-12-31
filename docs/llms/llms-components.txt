@@ -133,7 +133,7 @@ A layout compound component for an admin page with Banner, TopNav (Start, Middle
 
 ## @cyclone-ui/agent-approval
 
-A change an AI agent asks to make, as a row with its time, title, risk and status. Pressing it expands it to all of the request's details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.
+A change an AI agent asks to make, as a row with its time, title, risk and status. Pressing it expands it to all of the request's details and the tool call it would run, with Approve and Deny buttons while it waits, or the decision, who made it, when and why once it is decided.
 
 - **Name:** `@cyclone-ui/agent-approval`
 - **Type:** `component`
@@ -169,7 +169,7 @@ A change an AI agent asks to make, as a row with its time, title, risk and statu
 
 ## @cyclone-ui/agent-approval-list
 
-A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.
+A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Deny buttons while it waits, or the decision, who made it, when and why once it is decided.
 
 - **Name:** `@cyclone-ui/agent-approval-list`
 - **Type:** `component`
@@ -202,7 +202,7 @@ A queue of the changes an AI agent asks to make: how many wait for a decision, a
 
 ## @cyclone-ui/agent-threads
 
-An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, OpenCode) side by side. A sidebar lists the threads that wait for you first, then pinned, active, working, snoozed, settled and archived ones, with search and a menu to pin, settle, snooze, fork, archive or delete. A new thread picks a project folder or its own Git worktree, the agent, model, effort, permissions and plan mode. The open thread shows its turns, approvals, questions and plans to review, and a composer with voice dictation that queues messages, steers the current turn or stops it. Panels show the diff of each turn with commit, push and pull request buttons, and an interactive terminal. Turns can be rewound (the chat, or its files too) or forked, and dialogs manage scheduled tasks and the devices reached through a remote relay.
+An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, OpenCode) side by side. A sidebar lists the threads that wait for you first, then pinned, active, working, snoozed, settled and archived ones, with search and a menu to pin, settle, snooze, fork, archive or delete. A new thread picks a project folder or its own Git worktree, the agent, model, effort, permissions and plan mode. The open thread shows its turns, approvals, questions and plans to review, and a composer with voice dictation that queues messages, steers the current turn or stops it. Panels show the diff of each turn with commit, push and pull request buttons, and an interactive terminal. Turns can be rewound (the chat, or its files too) or forked, and automations start threads on a schedule or an event, such as the usage that is left. One block covers several devices: each thread shows the one it runs on, and new ones are added over SSH or with a pairing code.
 
 - **Name:** `@cyclone-ui/agent-threads`
 - **Type:** `component`
@@ -219,6 +219,7 @@ An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, Ope
 - `@cyclone-ui/chat`: `workspace:*`
 - `@cyclone-ui/code-block`: `workspace:*`
 - `@cyclone-ui/container`: `workspace:*`
+- `@cyclone-ui/context`: `workspace:*`
 - `@cyclone-ui/context-menu`: `workspace:*`
 - `@cyclone-ui/copy-button`: `workspace:*`
 - `@cyclone-ui/empty`: `workspace:*`
@@ -231,16 +232,20 @@ An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, Ope
 - `@cyclone-ui/modal`: `workspace:*`
 - `@cyclone-ui/model-selector`: `workspace:*`
 - `@cyclone-ui/navigation-sidebar`: `workspace:*`
+- `@cyclone-ui/number-input`: `workspace:*`
 - `@cyclone-ui/prompt-input`: `workspace:*`
 - `@cyclone-ui/prompt-message`: `workspace:*`
+- `@cyclone-ui/reorder`: `workspace:*`
 - `@cyclone-ui/scroll-view`: `workspace:*`
 - `@cyclone-ui/search-input`: `workspace:*`
 - `@cyclone-ui/select`: `workspace:*`
+- `@cyclone-ui/state`: `workspace:*`
 - `@cyclone-ui/switch`: `workspace:*`
 - `@cyclone-ui/tag`: `workspace:*`
 - `@cyclone-ui/terminal`: `workspace:*`
 - `@cyclone-ui/text-area`: `workspace:*`
 - `@cyclone-ui/time-picker`: `workspace:*`
+- `@cyclone-ui/tooltip`: `workspace:*`
 - `@cyclone-ui/trace`: `workspace:*`
 - `@tamagui/animate-presence`: `catalog:`
 - `@tamagui/core`: `catalog:`
@@ -259,6 +264,7 @@ An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, Ope
 | Path | Type | Target |
 | --- | --- | --- |
 | `../../components/agent-threads/src/AgentThreads.tsx` | `component` |  |
+| `../../components/agent-threads/src/Automations.tsx` | `component` |  |
 | `../../components/agent-threads/src/Changes.tsx` | `component` |  |
 | `../../components/agent-threads/src/CompletionTextarea.tsx` | `component` |  |
 | `../../components/agent-threads/src/Composer.tsx` | `component` |  |
@@ -266,7 +272,6 @@ An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, Ope
 | `../../components/agent-threads/src/NewThread.tsx` | `component` |  |
 | `../../components/agent-threads/src/parts.tsx` | `component` |  |
 | `../../components/agent-threads/src/Requests.tsx` | `component` |  |
-| `../../components/agent-threads/src/Schedules.tsx` | `component` |  |
 | `../../components/agent-threads/src/Sidebar.tsx` | `component` |  |
 | `../../components/agent-threads/src/Splitter.tsx` | `component` |  |
 | `../../components/agent-threads/src/TerminalPanel.tsx` | `component` |  |
@@ -1724,6 +1729,7 @@ Context, a meter of how much of the model's context window an AI conversation ha
 - `@cyclone-ui/button`: `workspace:*`
 - `@cyclone-ui/circular-progress`: `workspace:*`
 - `@cyclone-ui/context-menu`: `workspace:*`
+- `@cyclone-ui/icons`: `workspace:*`
 - `@cyclone-ui/popover`: `workspace:*`
 - `@cyclone-ui/progress`: `workspace:*`
 - `@tamagui/core`: `catalog:`
@@ -4235,6 +4241,7 @@ Animated Tamagui icon components for web and React Native covering the Material 
 | `../../components/icons/src/vectors/MenuToggle.tsx` | `component` |  |
 | `../../components/icons/src/vectors/PdfIcon.tsx` | `component` |  |
 | `../../components/icons/src/vectors/SearchTrigger.tsx` | `component` |  |
+| `../../components/icons/src/vectors/SpinCube.tsx` | `component` |  |
 | `../../components/icons/src/vectors/StormLogoIcon.tsx` | `component` |  |
 | `../../components/icons/src/vectors/StormLogoText.tsx` | `component` |  |
 | `../../components/icons/src/vectors/themed-icon.tsx` | `component` |  |

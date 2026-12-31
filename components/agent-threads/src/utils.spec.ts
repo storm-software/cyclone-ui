@@ -22,14 +22,18 @@ import {
   changeModel,
   formatAge,
   formatDuration,
-  formatSchedule,
   formatTime,
+  formatTrigger,
   getAssistantName,
+  getChangedFiles,
   getCompletedWord,
+  getDevice,
+  getDeviceProjects,
+  getNumberError,
   getSnoozeOptions,
   groupAgentThreads,
-  getChangedFiles,
   hasChanges,
+  isSshTarget,
   parsePatch,
   readSaved,
   restoreSettings,
@@ -269,11 +273,110 @@ describe("times", () => {
     expect(monday(new Date(2026, 11, 28, 8))).toEqual(new Date(2027, 0, 4, 9));
   });
 
-  it("describes a schedule", () => {
-    expect(formatSchedule({ repeat: "hourly" })).toBe("Every hour");
+  it("describes what starts an automation", () => {
+    expect(formatTrigger({ type: "schedule", repeat: "hourly" })).toBe(
+      "Every hour"
+    );
     expect(
-      formatSchedule({ repeat: "weekly", weekday: 5, time: "14:30" })
+      formatTrigger({
+        type: "schedule",
+        repeat: "weekly",
+        weekday: 5,
+        time: "14:30"
+      })
     ).toMatch(/^Every Friday at (2:30\sPM|14:30)$/);
+
+    const events = [
+      {
+        id: "usage",
+        name: "Usage left",
+        value: { comparison: "above" as const, unit: "%" },
+        sources: [{ id: "a", name: "Work" }]
+      },
+      {
+        id: "spend",
+        name: "Spend",
+        value: { comparison: "below" as const, unit: "$" }
+      },
+      { id: "failed", name: "A check fails" }
+    ];
+    expect(
+      formatTrigger(
+        {
+          type: "event",
+          event: "usage",
+          value: 0,
+          withinHours: 12,
+          sources: ["a", "gone"]
+        },
+        events
+      )
+    ).toBe(
+      "Usage left above 0%, in the last 12 hours before it resets (Work, gone)"
+    );
+    expect(
+      formatTrigger({ type: "event", event: "spend", value: 100 }, events)
+    ).toBe("Spend below $100");
+    expect(formatTrigger({ type: "event", event: "failed" }, events)).toBe(
+      "A check fails"
+    );
+    // One that is no longer offered.
+    expect(formatTrigger({ type: "event", event: "gone", value: 5 })).toBe(
+      "gone at 5"
+    );
+  });
+});
+
+describe("devices", () => {
+  const lists = {
+    devices: [
+      { id: "a", name: "A", status: "online" as const },
+      { id: "b", name: "B", status: "offline" as const }
+    ],
+    projects: [
+      { id: "on-a", name: "one", deviceId: "a" },
+      { id: "on-b", name: "two", deviceId: "b" },
+      { id: "anywhere", name: "three" }
+    ]
+  };
+
+  it("finds the device of a thread, its own before its project's", () => {
+    expect(getDevice(lists, { projectId: "on-b" })?.id).toBe("b");
+    expect(getDevice(lists, { projectId: "on-b", deviceId: "a" })?.id).toBe(
+      "a"
+    );
+    expect(getDevice(lists, { projectId: "anywhere" })).toBeUndefined();
+    expect(getDevice({}, { projectId: "on-a" })).toBeUndefined();
+  });
+
+  it("lists a device's projects, with those that are on every one", () => {
+    expect(
+      getDeviceProjects(lists.projects, lists.devices[1]).map(({ id }) => id)
+    ).toEqual(["on-b", "anywhere"]);
+    expect(getDeviceProjects(lists.projects)).toHaveLength(3);
+  });
+
+  it("refuses what ssh would read as an option, or a shell as more", () => {
+    expect(
+      ["build@10.0.0.7", "gpu", "ssh://me@host:22", "me@[::1]"].every(
+        isSshTarget
+      )
+    ).toBe(true);
+    expect(
+      ["-oProxyCommand=id", "a b", "a;b", "$(id)", "a\nb", ""].some(isSshTarget)
+    ).toBe(false);
+  });
+});
+
+describe("getNumberError", () => {
+  it("takes a number in its limits, and nothing else", () => {
+    expect(getNumberError("0", 0, 99)).toBeUndefined();
+    expect(getNumberError(99, 0, 99)).toBeUndefined();
+    expect(getNumberError("-1", 0, 99)).toBe("Must be at least 0.");
+    expect(getNumberError("120", 0, 99)).toBe("Must be at most 99.");
+    for (const value of ["", undefined, null, "x"]) {
+      expect(getNumberError(value)).toBe("Enter a number.");
+    }
   });
 });
 

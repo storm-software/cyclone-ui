@@ -44,8 +44,72 @@ interface MenuItem {
   label: string;
   icon?: ReactNode;
   danger?: boolean;
+  /** Whether it moves the focus, which then doesn't return to the button. */
+  movesFocus?: boolean;
   onSelect: () => void;
 }
+
+/** An Options button, and its menu. */
+export const OptionsMenu = ({
+  label,
+  items,
+  open,
+  onOpenChange
+}: {
+  /** The button's accessible name. */
+  label: string;
+  items: MenuItem[];
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) => {
+  // Icons default to black; these follow the item's text color.
+  const getThemedIcon = useGetThemedIcon({ size: 16, color: "currentColor" });
+  const movesFocusRef = useRef(false);
+
+  return (
+    <ContextMenu
+      size="sm"
+      separator={false}
+      placement="bottom-end"
+      open={open}
+      onOpenChange={onOpenChange}
+      onValueChange={(value: string) => {
+        onOpenChange(false);
+        const item = items.find(({ id }) => id === value);
+        movesFocusRef.current = Boolean(item?.movesFocus);
+        item?.onSelect();
+      }}>
+      <ContextMenu.Trigger asChild={true}>
+        <IconButton label={label} tooltip="Options">
+          <DotsHorizontal />
+        </IconButton>
+      </ContextMenu.Trigger>
+      <ContextMenu.Content
+        onCloseAutoFocus={event => {
+          if (movesFocusRef.current) {
+            movesFocusRef.current = false;
+            event.cancel();
+          }
+        }}>
+        <ContextMenu.Content.ScrollView>
+          {items.map(item => (
+            <ContextMenu.Item
+              key={item.id}
+              value={item.id}
+              theme={item.danger ? "danger" : undefined}>
+              {item.icon ? (
+                <ContextMenu.Item.Icon>
+                  {getThemedIcon(item.icon)}
+                </ContextMenu.Item.Icon>
+              ) : null}
+              <ContextMenu.Item.Text>{item.label}</ContextMenu.Item.Text>
+            </ContextMenu.Item>
+          ))}
+        </ContextMenu.Content.ScrollView>
+      </ContextMenu.Content>
+    </ContextMenu>
+  );
+};
 
 /** A thread's menu: pin, settle, snooze, fork, archive, your own and delete. */
 export const ThreadMenu = ({
@@ -68,11 +132,6 @@ export const ThreadMenu = ({
     open: openThread
   } = useAgentThreads();
   const [open, setOpen] = useState(false);
-  // Icons default to black; these follow the item's text color.
-  const getThemedIcon = useGetThemedIcon({ size: 16, color: "currentColor" });
-  // Set when a choice opens a dialog, which keeps focus: the menu doesn't
-  // return it to its button.
-  const opensDialogRef = useRef(false);
   const {
     onPinnedChange,
     onSettledChange,
@@ -159,6 +218,8 @@ export const ThreadMenu = ({
       label: "Delete",
       icon: <Trash />,
       danger: true,
+      // To the dialog.
+      movesFocus: true,
       onSelect: () => {
         confirm({
           title: `Delete "${thread.title}"?`,
@@ -177,46 +238,12 @@ export const ThreadMenu = ({
   if (items.length === 0) return null;
 
   const menu = (
-    <ContextMenu
-      size="sm"
-      separator={false}
-      placement="bottom-end"
+    <OptionsMenu
+      label={`Options for ${thread.title}`}
+      items={items}
       open={open}
       onOpenChange={setOpen}
-      onValueChange={(value: string) => {
-        setOpen(false);
-        if (value === "delete") opensDialogRef.current = true;
-        items.find(item => item.id === value)?.onSelect();
-      }}>
-      <ContextMenu.Trigger asChild={true}>
-        <IconButton label={`Options for ${thread.title}`} tooltip="Options">
-          <DotsHorizontal />
-        </IconButton>
-      </ContextMenu.Trigger>
-      <ContextMenu.Content
-        onCloseAutoFocus={event => {
-          if (opensDialogRef.current) {
-            opensDialogRef.current = false;
-            event.cancel();
-          }
-        }}>
-        <ContextMenu.Content.ScrollView>
-          {items.map(item => (
-            <ContextMenu.Item
-              key={item.id}
-              value={item.id}
-              theme={item.danger ? "danger" : undefined}>
-              {item.icon ? (
-                <ContextMenu.Item.Icon>
-                  {getThemedIcon(item.icon)}
-                </ContextMenu.Item.Icon>
-              ) : null}
-              <ContextMenu.Item.Text>{item.label}</ContextMenu.Item.Text>
-            </ContextMenu.Item>
-          ))}
-        </ContextMenu.Content.ScrollView>
-      </ContextMenu.Content>
-    </ContextMenu>
+    />
   );
 
   return over ? (

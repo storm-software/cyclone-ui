@@ -28,7 +28,6 @@ import {
   AiGenerate2Alt,
   ConfirmCircle,
   Email,
-  Loading,
   Magnify,
   ModelContextProtocol,
   Pencil,
@@ -38,6 +37,7 @@ import {
   Undo2,
   Wrench
 } from "@cyclone-ui/icons";
+import { SpinCube } from "@cyclone-ui/icons/vectors/SpinCube";
 import type { ChatStatus, PromptInputMessage } from "@cyclone-ui/prompt-input";
 import { PromptInput } from "@cyclone-ui/prompt-input";
 import { PromptMessage } from "@cyclone-ui/prompt-message";
@@ -341,7 +341,7 @@ export const AgentChat = ({
                 <PromptMessage avatar={AgentAvatar}>
                   <Trace.Line status="running">
                     <Trace.Icon>
-                      <Loading />
+                      <SpinCube />
                     </Trace.Icon>
                     <Trace.Title>Thinking...</Trace.Title>
                   </Trace.Line>

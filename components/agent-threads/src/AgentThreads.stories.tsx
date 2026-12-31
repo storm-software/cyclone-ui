@@ -37,8 +37,10 @@ import {
 import { AgentThreads } from "./AgentThreads";
 import type {
   AgentThread,
+  AgentThreadAutomation,
+  AgentThreadAutomationDraft,
   AgentThreadsAgent,
-  AgentThreadSchedule,
+  AgentThreadsAutomationEvent,
   AgentThreadsCompletionRequest,
   AgentThreadsDevice,
   AgentThreadSettings,
@@ -405,15 +407,44 @@ const THREADS: AgentThread[] = [
   }
 ];
 
-const SCHEDULES: AgentThreadSchedule[] = [
+const EVENTS: AgentThreadsAutomationEvent[] = [
+  {
+    id: "usage-remaining",
+    name: "Subscription usage left",
+    description: "Checked every five minutes, for each account by itself.",
+    value: {
+      comparison: "above",
+      unit: "%",
+      defaultValue: 75,
+      min: 0,
+      max: 99
+    },
+    withinHours: 12,
+    sources: [
+      { id: "work", name: "Work · 7d", deviceId: "laptop" },
+      { id: "personal", name: "Personal · 7d", deviceId: "laptop" },
+      { id: "ci", name: "CI · 7d", deviceId: "build-box" }
+    ]
+  },
+  {
+    id: "spend",
+    name: "API spend this month",
+    value: { comparison: "below", unit: "$", defaultValue: 100, min: 1 }
+  },
+  {
+    id: "check-failed",
+    name: "A check fails on a pull request"
+  }
+];
+
+const AUTOMATIONS: AgentThreadAutomation[] = [
   {
     id: "triage",
     name: "Triage new issues",
     prompt: "Label the issues opened since yesterday, and draft replies.",
     projectId: "storefront",
     settings: settings("claude-code", "claude-sonnet-5-6"),
-    repeat: "weekdays",
-    time: "09:00",
+    trigger: { type: "schedule", repeat: "weekdays", time: "09:00" },
     enabled: true,
     nextRunAt: inHours(18)
   },
@@ -421,19 +452,34 @@ const SCHEDULES: AgentThreadSchedule[] = [
     id: "deps",
     name: "Update dependencies",
     prompt: "Update the minor versions, and open a pull request.",
-    projectId: "storefront",
+    projectId: "pipeline",
     settings: settings("codex", "gpt-5"),
-    repeat: "weekly",
-    weekday: 1,
-    time: "07:30",
+    trigger: { type: "schedule", repeat: "weekly", weekday: 1, time: "07:30" },
     enabled: false
+  },
+  {
+    id: "security",
+    name: "Security review",
+    prompt: "Review the changes since the last review for security problems.",
+    projectId: "storefront",
+    settings: settings("claude-code", "claude-opus-5-6"),
+    trigger: {
+      type: "event",
+      event: "usage-remaining",
+      value: 75,
+      withinHours: 12,
+      sources: ["work"]
+    },
+    enabled: true,
+    nextRunAt: inHours(30),
+    note: "Work resets in 2 days"
   }
 ];
 
 /** Stands in for the server: changes the data from the callbacks. */
 const Demo = (props: AgentThreadsProps) => {
   const [threads, setThreads] = useState(props.threads);
-  const [schedules, setSchedules] = useState(props.schedules);
+  const [automations, setAutomations] = useState(props.automations);
   const [devices, setDevices] = useState(props.devices);
   const nextIdRef = useRef(0);
   const newId = () => `new-${nextIdRef.current++}`;
@@ -468,7 +514,7 @@ const Demo = (props: AgentThreadsProps) => {
     <AgentThreads
       {...props}
       threads={threads}
-      schedules={schedules}
+      automations={automations}
       devices={devices}
       onCreateThread={async draft => {
         await props.onCreateThread?.(draft);
@@ -478,6 +524,7 @@ const Demo = (props: AgentThreadsProps) => {
             id,
             title: draft.message.text.slice(0, 60),
             projectId: draft.projectId,
+            deviceId: draft.deviceId,
             settings: draft.settings,
             status: "working",
             updatedAt: new Date(),
@@ -705,21 +752,67 @@ const Demo = (props: AgentThreadsProps) => {
               : {};
         });
       }}
-      onScheduleSave={schedule => {
-        void props.onScheduleSave?.(schedule);
-        setSchedules((current = []) =>
-          schedule.id
+      onAutomationSave={automation => {
+        void props.onAutomationSave?.(automation);
+        setAutomations((current = []) =>
+          automation.id
             ? current.map(item =>
-                item.id === schedule.id
-                  ? { ...schedule, id: schedule.id }
+                item.id === automation.id
+                  ? { ...automation, id: automation.id }
                   : item
               )
-            : [...current, { ...schedule, id: newId() }]
+            : [...current, { ...automation, id: newId() }]
         );
       }}
-      onScheduleRun={props.onScheduleRun}
-      onScheduleDelete={schedule =>
-        setSchedules(current => current?.filter(({ id }) => id !== schedule.id))
+      onAutomationsReorder={
+        props.onAutomationsReorder &&
+        (async ids => {
+          await props.onAutomationsReorder?.(ids);
+          setAutomations(current =>
+            ids.flatMap(id => current?.filter(item => item.id === id) ?? [])
+          );
+        })
+      }
+      onAutomationCheck={props.onAutomationCheck}
+      onAutomationRun={props.onAutomationRun}
+      onAutomationDelete={automation =>
+        setAutomations(current =>
+          current?.filter(({ id }) => id !== automation.id)
+        )
+      }
+      onAddDevice={
+        props.onAddDevice &&
+        (async device => {
+          await props.onAddDevice?.(device);
+          setDevices((current = []) => [
+            ...current,
+            {
+              id: newId(),
+              name: device.name ?? device.target.split("@").at(-1)!,
+              status: "online",
+              relay: true,
+              ssh: device.target
+            }
+          ]);
+        })
+      }
+      onDeviceRename={
+        props.onDeviceRename &&
+        (async (device, name) => {
+          await props.onDeviceRename?.(device, name);
+          setDevices(current =>
+            current?.map(item =>
+              item.id === device.id ? { ...item, name } : item
+            )
+          );
+        })
+      }
+      onDeviceRemove={
+        props.onDeviceRemove &&
+        (async device => {
+          await props.onDeviceRemove?.(device);
+          setDevices(current => current?.filter(({ id }) => id !== device.id));
+        })
       }
       onDeviceConnectedChange={(device, connected) =>
         setDevices(current =>
@@ -778,7 +871,8 @@ const meta: Meta<typeof AgentThreads> = {
     agents: AGENTS,
     projects: PROJECTS,
     devices: DEVICES,
-    schedules: SCHEDULES,
+    automations: AUTOMATIONS,
+    automationEvents: EVENTS,
     onAddProject: fn(),
     onCreateThread: fn(),
     onSend: fn(),
@@ -790,9 +884,33 @@ const meta: Meta<typeof AgentThreads> = {
     onPush: fn(),
     onRewind: fn(),
     onTerminalInput: fn(),
-    onScheduleSave: fn(),
-    onScheduleRun: fn(),
+    onAutomationSave: fn(),
+    onAutomationsReorder: fn(),
+    onAutomationCheck: fn(({ name, trigger }: AgentThreadAutomationDraft) => {
+      const limit = trigger.type === "event" ? (trigger.value ?? 0) : 0;
+
+      return {
+        checks: [
+          {
+            name: "Work · 7d",
+            passed: limit < 92,
+            reason: "92% is left, and it resets in 9 hours"
+          },
+          {
+            name: "Personal · 7d",
+            passed: false,
+            reason: "It resets in 4 days"
+          },
+          { name: "CI · 7d", reason: "Its usage couldn't be read" }
+        ],
+        starts: limit < 92 ? [`${name} (Work)`] : []
+      };
+    }),
+    onAutomationRun: fn(),
+    onDeviceRename: fn(),
+    onDeviceRemove: fn(),
     onTranscribe: () => "Add a test for expired links",
+    onAddDevice: fn(),
     onPairDevice: () => "K7QF-2M9X"
   },
   render: args =>
@@ -919,11 +1037,11 @@ export const ReviewPlan: Story = {
     await expect(row).toHaveAttribute("aria-expanded", "true");
     await userEvent.click(row);
     await waitFor(() =>
-      expect(canvas.queryByRole("button", { name: "Approve plan" })).toBeNull()
+      expect(canvas.queryByRole("button", { name: "Approve" })).toBeNull()
     );
     await userEvent.click(row);
     await userEvent.click(
-      await canvas.findByRole("button", { name: "Approve plan" })
+      await canvas.findByRole("button", { name: "Approve" })
     );
     await expect(args.onPlanDecision).toHaveBeenCalledWith(
       expect.objectContaining({ id: "dark-mode" }),
@@ -931,7 +1049,7 @@ export const ReviewPlan: Story = {
       true
     );
     await waitFor(() =>
-      expect(canvas.queryByRole("button", { name: "Approve plan" })).toBeNull()
+      expect(canvas.queryByRole("button", { name: "Approve" })).toBeNull()
     );
   }
 };
@@ -1265,6 +1383,7 @@ export const NewThread: Story = {
     await waitFor(() =>
       expect(args.onCreateThread).toHaveBeenCalledWith({
         projectId: "storefront",
+        deviceId: "laptop",
         worktree: true,
         settings: {
           agent: "codex",
@@ -1747,24 +1866,43 @@ export const CustomActions: Story = {
   }
 };
 
-/** Prompts that start a thread on a schedule. */
-export const ScheduledTasks: Story = {
+const openAutomations = async (canvasElement: HTMLElement) => {
+  const canvas = within(canvasElement);
+  await userEvent.click(canvas.getByRole("button", { name: "Automations" }));
+
+  return canvas;
+};
+
+const openNewAutomation = async (canvasElement: HTMLElement) => {
+  const canvas = await openAutomations(canvasElement);
+  await userEvent.click(canvas.getByRole("button", { name: "New automation" }));
+
+  return within(await screen.findByRole("dialog"));
+};
+
+const pickOption = async (
+  dialog: ReturnType<typeof within>,
+  name: RegExp,
+  option: string
+) => {
+  await userEvent.click(dialog.getByRole("combobox", { name }));
+  await userEvent.click(await screen.findByRole("option", { name: option }));
+};
+
+/** Prompts that start a thread by themselves, here on a schedule. */
+export const ScheduledAutomations: Story = {
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Scheduled tasks" })
-    );
+    const canvas = await openAutomations(canvasElement);
     await userEvent.click(
       canvas.getByRole("switch", {
-        name: "Run Update dependencies on schedule"
+        name: "Run Update dependencies automatically"
       })
     );
-    await expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+    await expect(args.onAutomationSave).toHaveBeenLastCalledWith(
       expect.objectContaining({ id: "deps", enabled: true })
     );
 
-    await userEvent.click(canvas.getByRole("button", { name: "New task" }));
-    const dialog = within(await screen.findByRole("dialog"));
+    const dialog = await openNewAutomation(canvasElement);
     await userEvent.type(
       dialog.getByRole("textbox", { name: /Name/ }),
       "Check links"
@@ -1773,15 +1911,21 @@ export const ScheduledTasks: Story = {
       dialog.getByRole("textbox", { name: /Prompt/ }),
       "Find broken links in the docs"
     );
-    await userEvent.click(dialog.getByRole("button", { name: "Add task" }));
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Add automation" })
+    );
     await waitFor(() =>
-      expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+      expect(args.onAutomationSave).toHaveBeenLastCalledWith(
         expect.objectContaining({
           name: "Check links",
           prompt: "Find broken links in the docs",
           projectId: "storefront",
-          repeat: "daily",
-          time: "09:00",
+          deviceId: "laptop",
+          trigger: expect.objectContaining({
+            type: "schedule",
+            repeat: "daily",
+            time: "09:00"
+          }),
           enabled: true
         })
       )
@@ -1789,6 +1933,202 @@ export const ScheduledTasks: Story = {
     await expect(
       await canvas.findByRole("group", { name: "Check links" })
     ).toBeVisible();
+  }
+};
+
+/**
+ * An automation can also start on one of the `automationEvents`, such as the
+ * usage that is left shortly before it resets.
+ */
+export const TriggeredAutomations: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = await openAutomations(canvasElement);
+    await expect(
+      canvas.getByText(
+        "Subscription usage left above 75%, in the last 12 hours before it resets (Work · 7d)"
+      )
+    ).toBeVisible();
+
+    const dialog = await openNewAutomation(canvasElement);
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: /Name/ }),
+      "Clean up the docs"
+    );
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: /Prompt/ }),
+      "Fix what is out of date"
+    );
+    await userEvent.click(dialog.getByRole("button", { name: "On an event" }));
+    // Only the accounts of the device it runs on.
+    await expect(
+      dialog.queryByRole("button", { name: "CI · 7d" })
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Personal · 7d" })
+    );
+    const limit = dialog.getByRole("spinbutton", { name: /Start when above/ });
+    await userEvent.clear(limit);
+    await userEvent.type(limit, "120");
+    const add = dialog.getByRole("button", { name: "Add automation" });
+    await userEvent.click(add);
+    // It fades in.
+    await waitFor(() =>
+      expect(dialog.getByText("Must be at most 99.")).toBeVisible()
+    );
+    await expect(args.onAutomationSave).not.toHaveBeenCalled();
+    await userEvent.clear(limit);
+    await userEvent.type(limit, "60");
+    await waitFor(() =>
+      expect(dialog.queryByText("Must be at most 99.")).not.toBeInTheDocument()
+    );
+    await userEvent.click(add);
+    await waitFor(() =>
+      expect(args.onAutomationSave).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          name: "Clean up the docs",
+          deviceId: "laptop",
+          trigger: {
+            type: "event",
+            event: "usage-remaining",
+            value: 60,
+            withinHours: 12,
+            sources: ["personal"]
+          }
+        })
+      )
+    );
+  }
+};
+
+/**
+ * The automations are in the order they start in when several could: drag one
+ * by its handle, or move it with the arrow keys.
+ */
+export const ReorderAutomations: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = await openAutomations(canvasElement);
+    const getNames = () =>
+      within(canvas.getByRole("list", { name: "Automations" }))
+        .getAllByRole("group")
+        .map(item => item.getAttribute("aria-label"));
+    canvas.getByRole("button", { name: "Move Security review" }).focus();
+    await userEvent.keyboard("{ArrowUp}");
+    await waitFor(() =>
+      expect(args.onAutomationsReorder).toHaveBeenLastCalledWith([
+        "triage",
+        "security",
+        "deps"
+      ])
+    );
+    await waitFor(() =>
+      expect(getNames()).toEqual([
+        "Triage new issues",
+        "Security review",
+        "Update dependencies"
+      ])
+    );
+
+    // One that isn't saved goes back to where it was.
+    mocked(args.onAutomationsReorder!).mockRejectedValueOnce(
+      new Error("Could not save the order.")
+    );
+    await userEvent.keyboard("{ArrowUp}");
+    // It fades in.
+    await waitFor(() =>
+      expect(canvas.getByText("Could not save the order.")).toBeVisible()
+    );
+    await waitFor(() => expect(getNames()[0]).toBe("Triage new issues"));
+  }
+};
+
+/** Check now shows what an event would start, before anything is saved. */
+export const CheckAutomation: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = await openAutomations(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Edit Security review" })
+    );
+    const dialog = within(await screen.findByRole("dialog"));
+    const check = dialog.getByRole("button", { name: "Check now" });
+    await userEvent.click(check);
+    const result = dialog.getByRole("status", { name: "Check result" });
+    await waitFor(() =>
+      expect(result).toHaveTextContent(
+        "It would start now: Security review (Work)."
+      )
+    );
+    await expect(args.onAutomationCheck).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        id: "security",
+        trigger: expect.objectContaining({ value: 75, sources: ["work"] })
+      })
+    );
+
+    // It was about the form as it was then.
+    const limit = dialog.getByRole("spinbutton", { name: /Start when above/ });
+    await userEvent.clear(limit);
+    await userEvent.type(limit, "95");
+    await waitFor(() => expect(result).toBeEmptyDOMElement());
+    await userEvent.click(check);
+    await waitFor(() =>
+      expect(result).toHaveTextContent("It wouldn't start now.")
+    );
+
+    // What can't be checked isn't sent.
+    const calls = mocked(args.onAutomationCheck!).mock.calls.length;
+    await userEvent.clear(limit);
+    await userEvent.type(limit, "120");
+    await userEvent.click(check);
+    await waitFor(() =>
+      expect(result).toHaveTextContent("Limit: Must be at most 99.")
+    );
+    await expect(args.onAutomationCheck).toHaveBeenCalledTimes(calls);
+
+    await userEvent.clear(limit);
+    await userEvent.type(limit, "75");
+    mocked(args.onAutomationCheck!).mockRejectedValueOnce(
+      new Error("Could not read the usage.")
+    );
+    await userEvent.click(check);
+    await waitFor(() =>
+      expect(result).toHaveTextContent("Could not read the usage.")
+    );
+    await expect(args.onAutomationSave).not.toHaveBeenCalled();
+
+    // A schedule has nothing to check.
+    await userEvent.click(
+      dialog.getByRole("button", { name: "On a schedule" })
+    );
+    await waitFor(() => expect(check).not.toBeInTheDocument());
+  }
+};
+
+/** A field that is wrong doesn't hold up the form once it is out of it. */
+export const SwitchTrigger: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = await openAutomations(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Edit Security review" })
+    );
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEvent.clear(
+      dialog.getByRole("spinbutton", { name: /Start when above/ })
+    );
+    const save = dialog.getByRole("button", { name: "Save" });
+    await userEvent.click(save);
+    await expect(args.onAutomationSave).not.toHaveBeenCalled();
+    await userEvent.click(
+      dialog.getByRole("button", { name: "On a schedule" })
+    );
+    await userEvent.click(save);
+    await waitFor(() =>
+      expect(args.onAutomationSave).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          id: "security",
+          trigger: expect.objectContaining({ type: "schedule" })
+        })
+      )
+    );
   }
 };
 
@@ -1824,31 +2164,29 @@ export const SeveralRepositories: Story = {
   }
 };
 
-/** A new scheduled task starts from a template, which fills its form. */
-export const ScheduleTemplates: Story = {
+/** A new automation starts from a template, which fills its form. */
+export const AutomationTemplates: Story = {
   args: {
-    scheduleTemplates: [
+    automationTemplates: [
       {
         name: "Write the changelog",
         prompt: "Write this week's changelog from the merged pull requests.",
-        repeat: "weekly",
-        weekday: 5,
-        time: "16:00"
+        trigger: {
+          type: "schedule",
+          repeat: "weekly",
+          weekday: 5,
+          time: "16:00"
+        }
       },
       {
-        name: "Triage new issues",
-        prompt: "Label and answer the issues opened since yesterday.",
-        repeat: "daily"
+        name: "Fix failing checks",
+        prompt: "Find out why the check fails, and fix the cause.",
+        trigger: { type: "event", event: "check-failed" }
       }
     ]
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Scheduled tasks" })
-    );
-    await userEvent.click(canvas.getByRole("button", { name: "New task" }));
-    const dialog = within(await screen.findByRole("dialog"));
+    const dialog = await openNewAutomation(canvasElement);
     await userEvent.click(
       dialog.getByRole("button", { name: "Write the changelog" })
     );
@@ -1857,20 +2195,267 @@ export const ScheduleTemplates: Story = {
         "Write the changelog"
       )
     );
-    // Nothing is saved until the task is added.
-    await expect(args.onScheduleSave).not.toHaveBeenCalled();
-    await userEvent.click(dialog.getByRole("button", { name: "Add task" }));
+    // Nothing is saved until the automation is added.
+    await expect(args.onAutomationSave).not.toHaveBeenCalled();
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Add automation" })
+    );
     await waitFor(() =>
-      expect(args.onScheduleSave).toHaveBeenLastCalledWith(
+      expect(args.onAutomationSave).toHaveBeenLastCalledWith(
         expect.objectContaining({
           name: "Write the changelog",
           prompt: "Write this week's changelog from the merged pull requests.",
-          repeat: "weekly",
-          weekday: 5,
-          time: "16:00"
+          trigger: {
+            type: "schedule",
+            repeat: "weekly",
+            weekday: 5,
+            time: "16:00"
+          }
         })
       )
     );
+  }
+};
+
+const ONLINE = DEVICES.map(device => ({
+  ...device,
+  status: "online" as const
+}));
+
+/**
+ * One block for several devices: the threads show where they run, and a new
+ * automation or thread picks a device, and then a project on it.
+ */
+export const SeveralDevices: Story = {
+  args: { devices: ONLINE },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("button", {
+        name: /^Why is the nightly build.* on Build box,/
+      })
+    ).toBeVisible();
+
+    const dialog = await openNewAutomation(canvasElement);
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: /Name/ }),
+      "Free up disk space"
+    );
+    await userEvent.type(
+      dialog.getByRole("textbox", { name: /Prompt/ }),
+      "Delete old builds"
+    );
+    await pickOption(dialog, /Device/, "Build box");
+    await waitFor(() =>
+      expect(dialog.getByRole("combobox", { name: /Project/ })).toHaveValue(
+        "pipeline"
+      )
+    );
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Add automation" })
+    );
+    await waitFor(() =>
+      expect(args.onAutomationSave).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          projectId: "pipeline",
+          deviceId: "build-box"
+        })
+      )
+    );
+
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "New thread" }));
+    await userEvent.click(
+      await canvas.findByRole("button", { name: /^Device(?!s)/ })
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Build box O/ })
+    );
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: /^Project.*pipeline/ })
+      ).toBeVisible()
+    );
+    // The menu gives the focus back as it closes.
+    await waitFor(() =>
+      expect(canvas.getByRole("button", { name: /^Device(?!s)/ })).toHaveFocus()
+    );
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Message" }),
+      "Why is it slow?{Enter}"
+    );
+    await waitFor(() =>
+      expect(args.onCreateThread).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          projectId: "pipeline",
+          deviceId: "build-box"
+        })
+      )
+    );
+  }
+};
+
+/** Devices adds a remote one over SSH, and keeps the form if that fails. */
+export const AddDevice: Story = {
+  args: {
+    onAddDevice: fn(({ target }) =>
+      target.endsWith("down")
+        ? Promise.reject(new Error(`Could not reach ${target}.`))
+        : undefined
+    )
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^Devices/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    // The dialog moves the focus to it a moment after it opens.
+    await waitFor(() =>
+      expect(dialog.getByRole("button", { name: /Close/ })).toHaveFocus()
+    );
+    await userEvent.click(dialog.getByRole("button", { name: "Add a device" }));
+    const target = dialog.getByRole("textbox", { name: /SSH destination/ });
+    await waitFor(() => expect(target).toHaveFocus());
+    // Not a destination: ssh would read it as an option.
+    await userEvent.type(target, "-oProxyCommand=id");
+    const add = dialog.getByRole("button", { name: "Add device" });
+    await userEvent.click(add);
+    await waitFor(() =>
+      expect(dialog.getByText(/Enter it as you would for ssh/)).toBeVisible()
+    );
+    await expect(args.onAddDevice).not.toHaveBeenCalled();
+
+    await userEvent.clear(target);
+    await userEvent.type(target, "build@down");
+    await waitFor(() =>
+      expect(
+        dialog.queryByText(/Enter it as you would for ssh/)
+      ).not.toBeInTheDocument()
+    );
+    await userEvent.click(add);
+    await waitFor(() =>
+      expect(dialog.getByText("Could not reach build@down.")).toBeVisible()
+    );
+    await expect(target).toHaveValue("build@down");
+
+    await userEvent.clear(target);
+    await userEvent.type(target, "build@10.0.0.7");
+    await userEvent.type(dialog.getByRole("textbox", { name: /Name/ }), "GPU");
+    await waitFor(() => expect(add).toBeEnabled());
+    await userEvent.click(add);
+    await expect(
+      await dialog.findByRole("group", { name: "GPU" })
+    ).toBeVisible();
+    await expect(args.onAddDevice).toHaveBeenLastCalledWith({
+      target: "build@10.0.0.7",
+      name: "GPU"
+    });
+  }
+};
+
+/** A device's menu renames it, or removes a remote one. */
+export const ManageDevices: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const pick = async (device: string, option: string) => {
+      await userEvent.click(
+        screen.getByRole("button", { name: `Options for ${device}` })
+      );
+      await userEvent.click(
+        await screen.findByRole("button", { name: option })
+      );
+    };
+    await userEvent.click(canvas.getByRole("button", { name: /^Devices/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await waitFor(() =>
+      expect(dialog.getByRole("button", { name: /Close/ })).toHaveFocus()
+    );
+
+    await pick("Build box", "Rename");
+    const name = await dialog.findByRole("textbox", {
+      name: "Name of Build box"
+    });
+    await waitFor(() => expect(name).toHaveFocus());
+    // Escape leaves the name, not the dialog.
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(name).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(
+        dialog.getByRole("button", { name: "Options for Build box" })
+      ).toHaveFocus()
+    );
+    await expect(
+      dialog.getByRole("group", { name: "Build box" })
+    ).toBeVisible();
+
+    await pick("Build box", "Rename");
+    const again = await dialog.findByRole("textbox", {
+      name: "Name of Build box"
+    });
+    await waitFor(() => expect(again).toHaveFocus());
+    await userEvent.clear(again);
+    await userEvent.type(again, "  CI runner {Enter}");
+    await expect(
+      await dialog.findByRole("group", { name: "CI runner" })
+    ).toBeVisible();
+    await expect(args.onDeviceRename).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: "build-box" }),
+      "CI runner"
+    );
+
+    // This machine isn't remote, so it stays.
+    await userEvent.click(
+      dialog.getByRole("button", { name: "Options for Laptop" })
+    );
+    await screen.findByRole("button", { name: "Rename" });
+    await expect(
+      screen.queryByRole("button", { name: "Remove" })
+    ).not.toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Rename" })
+      ).not.toBeInTheDocument()
+    );
+
+    await pick("CI runner", "Remove");
+    await expect(
+      await screen.findByText('Remove "CI runner"?')
+    ).toBeInTheDocument();
+    await expect(args.onDeviceRemove).not.toHaveBeenCalled();
+    // The menu's own Remove fades out.
+    await waitFor(() =>
+      expect(screen.getAllByRole("button", { name: "Remove" })).toHaveLength(1)
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Remove" }));
+    await waitFor(() =>
+      expect(
+        dialog.queryByRole("group", { name: "CI runner" })
+      ).not.toBeInTheDocument()
+    );
+    await expect(dialog.getByRole("group", { name: "Laptop" })).toBeVisible();
+  }
+};
+
+/** Pairing can give a command to run on the other device, and an expiry. */
+export const PairWithCommand: Story = {
+  args: {
+    onAddDevice: undefined,
+    onPairDevice: () => ({
+      code: "ABCDE-FGHIJ",
+      command: "mindctl relay join https://router.example.com ABCDE-FGHIJ",
+      expiresAt: new Date(Date.now() + 600_000)
+    })
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^Devices/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEvent.click(dialog.getByRole("button", { name: "Add a device" }));
+    await userEvent.click(dialog.getByRole("button", { name: "Get a code" }));
+    await expect(await dialog.findByText(/mindctl relay join/)).toBeVisible();
+    await expect(dialog.getByText(/^Works once, until/)).toBeVisible();
   }
 };
 
@@ -1888,9 +2473,9 @@ export const RemoteRelay: Story = {
     await expect(
       await dialog.findByRole("button", { name: "Disconnect Build box" })
     ).toBeVisible();
-    await userEvent.click(
-      dialog.getByRole("button", { name: "Pair a device" })
-    );
+    await userEvent.click(dialog.getByRole("button", { name: "Add a device" }));
+    await userEvent.click(dialog.getByRole("button", { name: "With a code" }));
+    await userEvent.click(dialog.getByRole("button", { name: "Get a code" }));
     await expect(await dialog.findByText("K7QF-2M9X")).toBeVisible();
     // The statuses line up, with or without a button in the row.
     const [laptop, buildBox] = ["Laptop", "Build box"].map(name =>
@@ -2121,7 +2706,7 @@ export const Failure: Story = {
 };
 
 export const Empty: Story = {
-  args: { threads: [], schedules: [], devices: [] }
+  args: { threads: [], automations: [], devices: [] }
 };
 
 // Story tsconfigs have no DOM lib.

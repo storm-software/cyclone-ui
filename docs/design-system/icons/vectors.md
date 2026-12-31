@@ -41,7 +41,7 @@ export function Example() {
 
 ## Common props
 
-Each vector takes the `IconProps` from `@tamagui/helpers-icon`. Most set `size` to `24`. A string `size` is first looked up in the Tamagui `size` tokens. A `color` is read with `useCurrentColor`. Each vector has its own default color, listed below.
+Each vector takes the `IconProps` from `@tamagui/helpers-icon`. Most set `size` to `24`. A string `size` is first looked up in the Tamagui `size` tokens. A `color` is read with `useCurrentColor`. The default color is the `primary` color of the theme. On a filled `primary` surface, pass `color="on-primary"`; `Button.Icon` does this for you.
 
 ## Catalog
 
@@ -49,34 +49,40 @@ Each vector takes the `IconProps` from `@tamagui/helpers-icon`. Most set `size` 
 
 These five share one prop: `isComplete` (`boolean`, default `true`). Setting it to `false` resets the drawing. Setting it back to `true` plays the draw animation.
 
-| Export | Default color | Notes |
-| --- | --- | --- |
-| `AlertCircle` | `primary` | `getIconByTheme` uses it for `danger` and `warning` themes. |
-| `CheckCircle` | `on-primary` | `getIconByTheme` uses it for `success` themes. |
-| `ErrorCircle` | `primary` | `getIconByTheme` uses it for `error` themes. |
-| `DiscoveryCircle` | `primary` | `getIconByTheme` uses it for `discovery` themes. |
-| `InfoCircle` | `primary` | `AlertCircle`, flipped on the X axis. `getIconByTheme` uses it for `info` themes. |
+| Export | Notes |
+| --- | --- |
+| `AlertCircle` | `getIconByTheme` uses it for `danger` and `warning` themes. |
+| `CheckCircle` | `getIconByTheme` uses it for `success` themes. |
+| `ErrorCircle` | `getIconByTheme` uses it for `error` themes. |
+| `DiscoveryCircle` | `getIconByTheme` uses it for `discovery` themes. |
+| `InfoCircle` | `AlertCircle`, flipped on the X axis. `getIconByTheme` uses it for `info` themes. |
 
 ### Marks and arrows
 
-| Export | Props | Default color | Notes |
-| --- | --- | --- | --- |
-| `Check` | `isComplete` | `on-primary` | A check mark. It draws when `isComplete` is `true`. |
-| `Arrow` | `pointing`, `isComplete`, `animateShrink` | `on-primary` | `pointing` is `"up"`, `"right"` (default), `"down"`, or `"left"`. `isComplete` and `animateShrink` default to `true`. |
-| `RightArrow`, `LeftArrow`, `UpArrow`, `DownArrow` | `Arrow` props, without `pointing` | `on-primary` | `Arrow` with a fixed direction. |
+| Export | Props | Notes |
+| --- | --- | --- |
+| `Check` | `isComplete` | A check mark. It draws when `isComplete` is `true`. |
+| `Arrow` | `pointing`, `isComplete`, `animateShrink` | `pointing` is `"up"`, `"right"` (default), `"down"`, or `"left"`. `isComplete` and `animateShrink` default to `true`. |
+| `RightArrow`, `LeftArrow`, `UpArrow`, `DownArrow` | `Arrow` props, without `pointing` | `Arrow` with a fixed direction. |
 
 ### State indicators
 
-| Export | Props | Default color | Notes |
-| --- | --- | --- | --- |
-| `AccordionToggle` | `isExpanded` (default `false`) | `primary` | An icon that rotates between `-90deg` and `0deg`. |
-| `MenuToggle` | `isOpen`, `isHovered` (both default `false`) | `on-primary` | A menu icon that animates for the open and hover states. |
-| `SearchTrigger` | `isLoading` (default `false`) | `on-primary` | A search icon that animates for the loading state. |
-| `Binary` | `state` (`"off"` or `"on"`, default `"off"`) | `on-primary` | An on/off indicator. |
+| Export | Props | Notes |
+| --- | --- | --- |
+| `AccordionToggle` | `isExpanded` (default `false`) | An icon that rotates between `-90deg` and `0deg`. |
+| `MenuToggle` | `isOpen`, `isHovered` (both default `false`) | A menu icon that animates for the open and hover states. |
+| `SearchTrigger` | `isLoading` (default `false`) | A search icon that animates for the loading state. |
+| `Binary` | `state` (`"off"` or `"on"`, default `"off"`) | An on/off indicator. |
+
+### Loading
+
+| Export | Props | Notes |
+| --- | --- | --- |
+| `SpinCube` | `variant` (`"regular"`, `"bold"`, or `"filled"`, default `"regular"`), `animated` (default `true`) | A cube that tumbles on two axes. `regular` draws only the edges, `bold` draws them twice as thick, and `filled` adds translucent faces with thin edges. With `animated={false}`, or when the user prefers reduced motion, it holds a still angle. The `size` is the box that the cube turns in, so the side of the cube is a little over half of it. Adapted from [Spin Cube](https://animshelf.dev/ui-blocks/loader-cube/) by Animshelf (MIT). |
 
 ### Background patterns
 
-`BackgroundNoise`, `CheckerBoard`, and `Diagonal` take only the common props. Their default color is `on-primary`. The `BackgroundNoise` story sets a `height` of `200` and a `width` of `600`.
+`BackgroundNoise`, `CheckerBoard`, and `Diagonal` take only the common props. The `BackgroundNoise` story sets a `height` of `200` and a `width` of `600`.
 
 ### Brand and file graphics
 
@@ -96,12 +102,13 @@ Each vector has a stories file next to it in [`components/icons/src/vectors`](..
 | --- | --- |
 | `Arrow.stories.tsx` | `Base`, `Up`, `Right`, `Down`, `Left` |
 | `DiscoveryCircle.stories.tsx` | `Base`, `Small` |
+| `SpinCube.stories.tsx` | `Base`, `Bold`, `Filled`, `Still`, `Sizes`, `Themes` |
 | `StormLogoIcon.stories.tsx` | `Base`, `Brand`, `Danger`, `Warning`, `Info`, `Discovery`, `Success` |
 | `StormLogoText.stories.tsx` | The `StormLogoIcon` set, plus `Thick`, `Outlined`, `ThickOutlined`, `Medium`, `ThickMedium`, `Tall`, `ThickTall`, and `TallOutlined` |
 
 ## Accessibility
 
-The logos set `role="img"` on the SVG. The source sets no label on them or on the other vectors. Pair a status vector with visible text, or add a label.
+The logos set `role="img"` on the SVG. `SpinCube` sets `role="progressbar"` and the label `Loading`, which you can replace with `aria-label`. The source sets no label on the logos or on the other vectors. Pair a status vector with visible text, or add a label.
 
 ## Related
 

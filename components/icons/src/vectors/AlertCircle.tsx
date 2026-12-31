@@ -35,7 +35,7 @@ const Icon = ({
   size = 24,
   ...props
 }: ThemedIconBodyProps<AlertCircleProps>) => {
-  const color = useIconColor((props.color || "primary") as string);
+  const color = useIconColor(props.color);
 
   const diameter = 24;
   const strokeWidth = 2;

@@ -68,7 +68,7 @@ import type {
   AgentThreadsCompletionRequest,
   AgentThreadSettings
 } from "./types";
-import { getChangedFiles, toFile } from "./utils";
+import { getChangedFiles, getDevice, toFile } from "./utils";
 
 /** Opens the Changes panel at a turn, or the branch, and at one of its files. */
 type OpenChanges = (turn?: string, path?: string) => void;
@@ -599,6 +599,17 @@ const PATH_TOOLTIP_DELAY = { open: 300 };
  * The files changed in the thread, in a tab on top of the message box. A file
  * opens its diff in the Changes panel.
  */
+/** The files listed above the message box: none where there is no box. */
+export const useChangedFiles = (thread: AgentThread) => {
+  const { props } = useAgentThreads();
+  const { onSend } = props;
+  const device = getDevice(props, thread);
+
+  return onSend && (!device || device.status === "online")
+    ? getChangedFiles(thread)
+    : [];
+};
+
 const ChangedFiles = ({
   thread,
   onOpenChanges
@@ -606,7 +617,7 @@ const ChangedFiles = ({
   thread: AgentThread;
   onOpenChanges: OpenChanges;
 }) => {
-  const files = getChangedFiles(thread);
+  const files = useChangedFiles(thread);
   const media = useMedia();
   // A phone has little room for them above the keyboard.
   const small = media["max-md"] ?? false;
@@ -735,11 +746,10 @@ export const ThreadComposer = ({
   onOpenChanges: OpenChanges;
 }) => {
   const { props, run } = useAgentThreads();
-  const { onSend, onStop, onSettingsChange, agents, projects, devices } = props;
+  const { onSend, onStop, onSettingsChange, agents } = props;
   const agent = resolveAgent(agents, thread.settings.agent);
   const working = thread.status === "working";
-  const project = projects?.find(item => item.id === thread.projectId);
-  const device = devices?.find(item => item.id === project?.deviceId);
+  const device = getDevice(props, thread);
 
   if (device && device.status !== "online") {
     return (

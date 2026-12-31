@@ -134,7 +134,7 @@
       "name": "@cyclone-ui/agent-approval",
       "type": "registry:component",
       "title": "@cyclone-ui/agent-approval",
-      "description": "A change an AI agent asks to make, as a row with its time, title, risk and status. Pressing it expands it to all of the request's details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
+      "description": "A change an AI agent asks to make, as a row with its time, title, risk and status. Pressing it expands it to all of the request's details and the tool call it would run, with Approve and Deny buttons while it waits, or the decision, who made it, when and why once it is decided.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
@@ -170,7 +170,7 @@
       "name": "@cyclone-ui/agent-approval-list",
       "type": "registry:component",
       "title": "@cyclone-ui/agent-approval-list",
-      "description": "A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Reject buttons while it waits, or the decision, who made it, when and why once it is decided.",
+      "description": "A queue of the changes an AI agent asks to make: how many wait for a decision, and a row for each request with its risk, status and time. Expanding a request shows all of its details and the tool call it would run, with Approve and Deny buttons while it waits, or the decision, who made it, when and why once it is decided.",
       "dependencies": ["@tamagui/core@3.3.2"],
       "devDependencies": [
         "@storybook/react-vite@^10.6.11",
@@ -200,7 +200,7 @@
       "name": "@cyclone-ui/agent-threads",
       "type": "registry:component",
       "title": "@cyclone-ui/agent-threads",
-      "description": "An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, OpenCode) side by side. A sidebar lists the threads that wait for you first, then pinned, active, working, snoozed, settled and archived ones, with search and a menu to pin, settle, snooze, fork, archive or delete. A new thread picks a project folder or its own Git worktree, the agent, model, effort, permissions and plan mode. The open thread shows its turns, approvals, questions and plans to review, and a composer with voice dictation that queues messages, steers the current turn or stops it. Panels show the diff of each turn with commit, push and pull request buttons, and an interactive terminal. Turns can be rewound (the chat, or its files too) or forked, and dialogs manage scheduled tasks and the devices reached through a remote relay.",
+      "description": "An AgentThreads block for running coding agents (Claude Code, Codex, Cursor, OpenCode) side by side. A sidebar lists the threads that wait for you first, then pinned, active, working, snoozed, settled and archived ones, with search and a menu to pin, settle, snooze, fork, archive or delete. A new thread picks a project folder or its own Git worktree, the agent, model, effort, permissions and plan mode. The open thread shows its turns, approvals, questions and plans to review, and a composer with voice dictation that queues messages, steers the current turn or stops it. Panels show the diff of each turn with commit, push and pull request buttons, and an interactive terminal. Turns can be rewound (the chat, or its files too) or forked, and automations start threads on a schedule or an event, such as the usage that is left. One block covers several devices: each thread shows the one it runs on, and new ones are added over SSH or with a pairing code.",
       "dependencies": [
         "@tamagui/animate-presence@3.3.2",
         "@tamagui/core@3.3.2",
@@ -235,8 +235,10 @@
         "@cyclone-ui/modal",
         "@cyclone-ui/model-selector",
         "@cyclone-ui/navigation-sidebar",
+        "@cyclone-ui/number-input",
         "@cyclone-ui/prompt-input",
         "@cyclone-ui/prompt-message",
+        "@cyclone-ui/reorder",
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/search-input",
         "@cyclone-ui/select",
@@ -245,11 +247,16 @@
         "@cyclone-ui/terminal",
         "@cyclone-ui/text-area",
         "@cyclone-ui/time-picker",
+        "@cyclone-ui/tooltip",
         "@cyclone-ui/trace"
       ],
       "files": [
         {
           "path": "components/agent-threads/src/AgentThreads.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/agent-threads/src/Automations.tsx",
           "type": "registry:component"
         },
         {
@@ -278,10 +285,6 @@
         },
         {
           "path": "components/agent-threads/src/Requests.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "components/agent-threads/src/Schedules.tsx",
           "type": "registry:component"
         },
         {
@@ -2114,7 +2117,6 @@
         "@cyclone-ui/scroll-view",
         "@cyclone-ui/select",
         "@cyclone-ui/skeleton",
-        "@cyclone-ui/spinner",
         "@cyclone-ui/stepper",
         "@cyclone-ui/suggestion",
         "@cyclone-ui/switch",
@@ -7832,6 +7834,10 @@
         },
         {
           "path": "components/icons/src/vectors/SearchTrigger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/icons/src/vectors/SpinCube.tsx",
           "type": "registry:component"
         },
         {
