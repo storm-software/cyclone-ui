@@ -17,6 +17,7 @@
 
  ------------------------------------------------------------------- */
 
+import { fileURLToPath } from "node:url";
 import { $, argv, chalk, echo } from "zx";
 
 try {
@@ -47,20 +48,18 @@ try {
     );
   }
 
-  // Nx creates hundreds of GitHub releases over one kept-alive socket and never
-  // retries, so a socket GitHub has just closed fails the release (ECONNRESET).
-  // Use a new connection per request. On any other failure Nx prompts, so stdin
-  // is closed to make it exit instead of hanging until the timeout.
-  const disableKeepAlive = `--import=data:text/javascript,${encodeURIComponent(
-    `import https from "node:https"; https.globalAgent.keepAlive = false;`
+  // Nx creates hundreds of GitHub releases and never retries, so the preload
+  // adds retries. On any other failure Nx prompts, so stdin is closed to make it
+  // exit instead of hanging until the timeout.
+  const preload = `--require=${JSON.stringify(
+    fileURLToPath(new URL("retry-github-releases.cjs", import.meta.url))
   )}`;
 
   proc = $({
     stdio: ["ignore", "pipe", "pipe"],
     env: {
       ...process.env,
-      NODE_OPTIONS:
-        `${process.env.NODE_OPTIONS ?? ""} ${disableKeepAlive}`.trim()
+      NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} ${preload}`.trim()
     }
   })`pnpm exec storm-git release --base=${base} --head=${head}`.timeout(
     `${30 * 60}s`
